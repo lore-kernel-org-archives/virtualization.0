@@ -1,91 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928187;
-	b=yMADcNCH0lFcuywUKZp+N98F1w8mde5NlE59mlojQCqFqvh7ebHUpIqvvYSBTLSBPbts
-	 eHRQApGd7n8sZtV1D0UhKqA2HYI7UX/XDMHWVCQ+XoRnGhzF5gT4Pg+Lpg7oJPQ5rvMfi
-	 f1uL5j0mklZ8eFj++132G7bPUmleZRE+Wq121dzwn/cVfzh3ZPCHvEb2QAu9jLJbPyB6f
-	 5J6qNpRwfuXGHFz1uxf8hpkAqtch1m47rlgDimYrrkPZioZuGkTMP56QyZfLCX3ZJK8lW
-	 fw5SB5wg+KcA2wS0AMHbKN+qvOEIQLRSMViH6rztQfbcoo3RF0Vsf1TxZ5r4MyCAhlg==
+	t=1795928768;
+	b=UkOtZ0tvzDoV1daWw/UFHLPBhBa4h0amyA0MZ1ynbEh+Hbisa5pjv5PLLO/S7wyUa/XE
+	 pPVPN+li30yuZzPD9A2+1V7Jb8x2XpeP+3WIDdVFl0nFFcaurfJoPFZg2rYjShYtDrJUh
+	 lT6ZjH4Q1NfIzru56BiUmqbZWj9Vm3SfnbeuwdIIvCaG5YqP45uXB0Hx4yMq9tN8+Wm+4
+	 BdGHF6r4yXeZU5en0WEjeXa8bdO4ijo1fiqLb29NpHFYy/p272FVVk2mzx5qETjOlFTCz
+	 y6ji/n04als+97vQA3FPgM2QMwDbbfkCXrtQff7GIAwODAbW6CtxIj67rXLzgJ1rKFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928187;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
-	 Content-Type;
-	bh=7S/tjyAZjQUhCMqfHXum2qrh/cLXE1ZXgTsxv7VOpiU=;
-	b=B1sVbmUYHrpjHFNpLFt/h9MY/PJPMHTQ62haNDC6jzDlU/iYlBIMp1/teVxfINyQYp5U
-	 Gv+OaOkWe9xr/FvlzGTX1LLaaueoOc/a9wnFYvLgsqvCbo4pCzTuHCqisWlSYfdViIuGT
-	 VEgagCFMNRV6OzhCd2Bac1BtfPHWnraiq4BN/OXrohtUOQN5MEzS1EskKhrsupxp6DXyN
-	 SjsCUd/K8xIhAuxC8J2t+wQvxs4zo6oSUqGpae2+A6fq7K7fiwFIZWqtqoSjxtA7qmcQd
-	 9kNHAn1IwOBVuGIo7xo1V3AkqGbyh64dz8YOHIKqxCWcs1NVIIt6hicEJu6kcXzG1Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+	b=DC9QNWhRKJw51ThPXw73a3+FQEvFlAOapakhfgmzMfVSRniCBnPZC8olxmpEmomi9eru
+	 G4OJ9og6MgwGfoKBDJWJyX1N0ZHEO3k6PKZgFxszqlRE/4z/njePe4UFcTrGTQsLMxH7V
+	 eSJF9G1gTVIRtC9csn9kNM8rKJiBocujopNelSopVxo2ZkkLRmX6qtBlYwmWTtY6Mv/kf
+	 6bYpWAnPYYGwiO3goNsZI1V1D9/YQuBT+GXG86XFaE5E9dGTNKB13mTG/FQisd9m0Kklf
+	 ThWn8dmJ1JlVnVsO2G+tPjKka6MF1fETOLnP1zHW3WympdmflEXkb93xf7EsWM94JTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fIxkVyTr;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b="U4/PBA5S";
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stV45aqX;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1782C606A325
-	for <virtualization@lists.linux.dev>; Sun, 29 Nov 2026 04:56:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1782C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54A5606A323
+	for <virtualization@lists.linux.dev>; Sun, 29 Nov 2026 05:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B54A5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fIxkVyTr;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=U4/PBA5S
-DKIM-Signature: a=rsa-sha256; b=fIxkVyTrR1iik/fmnyENiP0zstnSVegIH4tg3mh5h3xETPjLO0HqtJpaQSaWFEL3x9LAMCQb0WZ6Twka64VpFLjh6nZbk/kOOG6Lae6ww2Mq2YLtJ5jw65hTD755BWn8VsFOIfA7B4IyYrRjdqbyLW27AiHg9pTbJOIeX2B83Ss/79UDyfnEvYz45yJBK/8hoLwCvzfuPncu1LcBifHGoaLosNk6p0JAE1DTBS8LcfLjypi+9vqDqfEqQNs9U9Ry3oLaRS8u/0nHXrAV4XDm65cR3NVMFw4s5AN49IULrL0aW3rG/hOwlklQxYz8n05eYo5Q7kyjUoBfgdo2UZnfAg==; s=purelymail3; d=atomlin.com; v=1; bh=32Llucxk+HYJHkNALK3L7yqvQWVdlba7jlVbvrgWyVc=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=U4/PBA5SiWi8vjG2I9fofP+z+DFVPIdHghe7C4LV0l1gEMWRuSt0kD/spSaq2uxREMsM6+dS3j1GDiZD2YqyIf6EG0tLXFfk/wz6ZqvYxY5C9X65W0S53jTg+lYrcN0RzwgNaB/5TfB7TUcg1tU+2OmHKrkx159//b1mxxyH6IldM40uaxhBzxJF/MKmVf5f55fUuy+sNi9nuETw7njUby6VJa/EKXsq9FdDntcwM8QlTipTVxsathw/pDyTjaJpRA45TsNZzgVp+xIYstuqpRiVNjt+gQU2X+p534cZe3yOWlNsyqEysh9KbwnPR5OPHim3BsVnaBzXKc3BOKsJ9w==; s=purelymail3; d=purelymail.com; v=1; bh=32Llucxk+HYJHkNALK3L7yqvQWVdlba7jlVbvrgWyVc=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: virtualization@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -2023949301;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 04:54:37 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=stV45aqX
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f048476ab9so64992695ad.0
+        for <virtualization@lists.linux.dev>; Sat, 28 Nov 2026 21:06:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795928767; x=1796533567; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+        b=stV45aqXcHKU9ooGk1hFJi/KMyAf8HDC1R0QN2c7kU3qcO4+DZz7k8/HJ7zKkGAven
+         6biO3KVuyMM+Bps2asRbIjIf6iLasG0gYVLopiAsDQD+83klc95+rlZ2PqZB2kyuX40+
+         8KiCKEPsbXKksaG9KXpW6gCzDnkRWUsB2R71tR8pMWaO0RgovOpfVU5BAJ4antf/LcQz
+         Hpp2HgPNpw6c7CbJ/6qjumETpEFBi4rt8n71mWC6hMpGOAaJop2oGOXVS9n+V6sOjh6Y
+         oYkh8AhCLB5X9oHtu7158Cct38O7OuoD4jfeyKj3TLRTkB9cSVSUkUv+S66QPrDz0CM5
+         r8fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795928767; x=1796533567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7mrJ+TdMdK0gcrljimlLxwwgrPF439AYLKoPKyyMQRs=;
+        b=WhpDVf1o2AGhbrYZ+FR0iTk3J1VSyLdaw6TPvqg1y83WGz73oIZ0I/2RxZ0urpBPEv
+         n4FG8NqdI/S4SG2KWumGQTFfxxg35B/xvOEGRT5v20/EMcfPcK4y0F4S/8YlGSzkSCTg
+         3OCuqmBOZ/PfdEZvv0jXxwHwuEqkx1xiIat1LMLCqBbeifT7JnnHgHrNJtPLDtjvev15
+         BOG8g3INlGhndCtLanfgXq9E5SFIG81WuWAXBan8FWWMrEDqU5u0TDjsukSE+JNzrTGl
+         vs648xpjMXK0fcPeZmMf+ywvmp7x04rdk5up0JCOGyVVXVSeC2Y2OXpFw1mRTLEz2POt
+         onCQ==
+X-Forwarded-Encrypted: i=1; AL+hErHc6ErindLe5XVGO7lhJXg5saOfRB4v60ih8uJNEuyMXaLqN87srNTTyBddXIhOuVLDnvk4519z4F41YuD9Yw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8FQ2CQRHhf7DGTHCUMci2duv3gs3y6S2O9GoT4iwhsPVyHOXz3
+	Py3bEAXWePzr0gfc2fQn9VfQjTd8rqZ5wdfmZNT9t8DKmPz+GgdnKITc
+X-Gm-Gg: AZFdTZeeWQzSeWyX06WowuiV5gKB7jzX2XFfNcln1IeB2rBdb6ueba0IC6Movz7eppg
+	eohccJwBOwsyYRcbMF5iKNyzutJq4hD8zgedMsJVSQZ1Dhfh+gq09B8qowvzC+Q20DmZj75CLex
+	x4jH4LN90mqsTDIK2lwaQ0ROcAHi/AOtzbhRzlF3G0ejNmqV7mjMor4LUph2k9ffxNwKt9bwCvD
+	/MeajV+A7IK8Cf0ydZJx9OEJ7z20yY7PJ3xqNt/9HJz8E7cWZPlQHiVR6umr2WcyRCdLR3iAi97
+	5SfUxYaplBX/+j8gOfWNkRackKBsjSyVv8xY3DOF0b8UaCj6GRn2DnMdYLPA5f6NhlaIsqxAezU
+	nd9xdJ3pK0ent9JBFGWxZKFfixCSrnCniz5W7GIP0EPIwpocGT9c2ePz5AW2VlexMr2O7caq3NY
+	uUvvl86R7OgEH59GpxlcYl/71YBr4SeXcFsJebjBSdDoeYane6ndV8CctpFkrgTQiowgTGAat6o
+	wiKDu0Zg6rHkCNbqIpvE0c6OoABy13V20/KhVCY0uwLv5pElvgnUcQ6S2Zc09UT5DiK7Eo01jkR
+	3Y/sS+J3wgPCKks1mjYxK+BcNUq2mlQ=
+X-Received: by 2002:a17:903:1c2:b0:2f0:5bc6:6bc8 with SMTP id d9443c01a7336-2f05bc66da3mr280864505ad.25.1795928766960;
+        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
+Received: from phi.nguyendp ([116.86.30.120])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm143032385ad.76.2026.11.28.21.06.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:06:06 -0800 (PST)
+From: Nguyen Dinh Phi <phind.uet@gmail.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Asias He <asias@redhat.com>
+Cc: Nguyen Dinh Phi <phind.uet@gmail.com>,
+	kvm@vger.kernel.org,
 	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 00/10] blk: honor isolcpus configuration
-Date: Sat, 28 Nov 2026 23:54:24 -0500
-Message-ID: <20261129045436.255364-1-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
+	netdev@vger.kernel.org
+Subject: [PATCH net v2] vhost/vsock: annotate lockless accesses to guest_cid
+Date: Sun, 29 Nov 2026 13:05:12 +0800
+Message-ID: <20261129050514.1278990-1-phind.uet@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -95,523 +102,88 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
-
-Hi Thomas, Jens, Sebastian, Frederic,
-
-This is version 17 of the series enabling multiqueue devices and managed
-interrupts to adhere to CPU isolation constraints. The series has been
-rebased on v7.4-rc1-3893-g946d9ed1aa02.
-
-Background and Problem
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-Modern multiqueue storage controllers (e.g. NVMe devices) typically
-allocate one hardware queue and interrupt vector per possible CPU. When
-CPU isolation is requested via "isolcpus=3Dmanaged_irq", vector spreading i=
-n
-irq_create_affinity_masks() still distributes vectors across all possible
-CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
-However, that filtering only works when a vector's affinity mask contains
-both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-isolated CPUs receive dedicated vectors whose masks contain no housekeeping
-CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
-completion interrupts for I/O submitted on isolated CPUs targeted directly
-at those isolated cores.
-
-Proposed solution and architecture
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D
-
-Rather than introducing a separate "isolcpus=3D" sub-parameter as explored =
-in
-earlier iterations, this series fixes "isolcpus=3Dmanaged_irq"
-(HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
-generic IRQ affinity allocator, block layer, and virtio-fs:
-
-        1.  Bounded topological CPU grouping
-
-            lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
-            counterpart to group_cpus_evenly() that confines NUMA and CPU
-            locality grouping strictly to a caller-supplied cpumask while
-            preserving two-stage (present-first, non-present second)
-            spreading for CPU hotplug safety.
-
-        2.  Managed and reserved IRQ affinity confinement
-
-            The genirq/affinity subsystem queries
-            housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
-            it to group_mask_cpus_evenly(), restricting managed interrupt
-            vector calculation and distribution exclusively to housekeeping
-            CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
-            configuration queues) are also confined to housekeeping CPUs by
-            default via irq_set_reserved_mask(), while remaining unmanaged
-            so user space can adjust their affinity after probe.
-
-        3.  Block layer and virtio-fs queue mapping
-
-            Both blk-mq and virtio-fs bound their queue counts to the
-            HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
-            CPUs to hardware/request queues first. Any remaining possible
-            CPUs (including isolated CPUs) are then distributed evenly
-            across the active housekeeping-backed queues, allowing tasks on
-            isolated CPUs to submit I/O while completion interrupts fire
-            exclusively on housekeeping cores.
-
-        4.  CPU hotplug protection
-
-            To prevent I/O stalls, the block layer rejects hotplug requests
-            that attempt to offline the last online housekeeping CPU
-            serving a hardware context (hctx) while any isolated CPU mapped
-            to that hctx remains online (with system suspend and
-            hibernation exempted via cpuhp_tasks_frozen).
-
-Please let me know your thoughts.
-
-Changes since v16:
-
- - Dropped the separate "isolcpus=3Dmanaged_irq_strict"
-   (HK_TYPE_MANAGED_IRQ_STRICT) parameter and upgraded
-   "isolcpus=3Dmanaged_irq" (HK_TYPE_MANAGED_IRQ) directly in place across
-   genirq/affinity, blk-mq, and documentation (Daniel Wagner,
-   Sebastian Andrzej Siewior)
-
- - Added patch 7/10 ("virtio-fs: honour isolcpus=3Dmanaged_irq in queue
-   mapping") to cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ
-   housekeeping CPU weight and spread unmapped isolated CPUs across active
-   VQ_REQUEST queues instead of leaving fs->mq_map[cpu] zero-initialised
-   to VQ_HIPRIO
-
- - Added patch 10/10 ("genirq/affinity: Confine pre and post vectors to
-   housekeeping CPUs") introducing irq_set_reserved_mask() so unmanaged
-   pre_vectors and post_vectors default to housekeeping CPUs when
-   isolcpus=3Dmanaged_irq is enabled (Ionut Nechita)
-
- - Filtered the initial hardware affinity mapping loop in
-   blk_mq_map_hw_queues() against the housekeeping constraint mask so
-   isolated CPUs present in an affinity mask are not prematurely marked as
-   mapped to an inactive hctx
-
- - Added kernel-doc comments for blk_mq_num_queues(),
-   blk_mq_map_fallback(), blk_mq_map_queues(), and
-   blk_mq_hctx_can_offline_hk_cpu()
-
- - Collected Tested-by tags from Ionut Nechita
-
- - Rebased onto v7.4-rc1-3893-g946d9ed1aa02
-
- - Link to v16: https://lore.kernel.org/all/20260910164237.500196-1-atomlin=
-@atomlin.com/
-
-Changes since v15:
-
- - Migrated feature naming from "isolcpus=3Dio_queue" (HK_TYPE_IO_QUEUE) to
-   "isolcpus=3Dmanaged_irq_strict" (HK_TYPE_MANAGED_IRQ_STRICT), establishi=
-ng
-   it as the strict, pre-allocation counterpart to "managed_irq"
-
- - Specifying "managed_irq_strict" automatically enables
-   HK_FLAG_MANAGED_IRQ so that dependent subsystems continue to function
-
- - Cleaned up commit bodies across the series, stripping informal
-   scratchpads and adding Co-developed-by attribution where appropriate
-
- - Added new patch 4/9 ("sched/isolation: Prevent out-of-bounds read in
-   isolcpus=3D boot parameter parser"). Incorporated prerequisite bugfix
-   resolving an out-of-bounds read in housekeeping_isolcpus_setup() when
-   sub-parameters lack trailing commas
-
- - Defined HK_TYPE_MANAGED_IRQ_STRICT and HK_FLAG_MANAGED_IRQ_STRICT.
-   Ensured HK_FLAG_MANAGED_IRQ is set when managed_irq_strict is enabled
-
- - Decoupled queue mapping from dynamic cpu_online_mask; eliminated the
-   blk_mq_validate() check and online cpumask snapshotting to avoid TOCTOU
-   races during concurrent CPU hotplug events
-
- - Added cpuhp_tasks_frozen check to ensure suspend, hibernation, and
-   resume transitions are not aborted
-
- - Added blk_mq_map_queue_type() check so CPU offline validation only
-   evaluates hardware contexts actively mapped to the CPU being offlined
-
- - Enhanced warning message to report the offending CPU ID and queue
-   number
-
- - Prioritised affd->calc_sets in irq_calc_affinity_vectors() so multi-set
-   drivers scale vector allocations with requested set sizes to prevent
-   cross-queue contention, while vector spreading remains strictly
-   constrained to housekeeping cores
-
- - Documented "managed_irq_strict" in kernel-parameters.txt, detailing its
-   role in blk-mq queue distribution and genirq affinity masking, as well
-   as its superset relationship with legacy "managed_irq"
-
- - Link to v15: https://lore.kernel.org/lkml/20260521232956.553287-1-atomli=
-n@atomlin.com/
-
-Changes since v14:
-
- - Fixed a division-by-zero by ensuring group_mask_cpus_evenly() safely
-   frees its allocations and returns NULL instead of an empty array if the
-   provided mask yields zero groups.
-
- - Fixed a device probe -ENOSPC regression in blk_mq_num_queues(). If the
-   housekeeping mask intersection evaluated to 0 (e.g., against a localised
-   NUMA node), min_not_zero() would erroneously return the absolute maximum
-   hardware queues. The result is now safely clamped to a minimum of 1.
-
- - Added a mapping verification check to prevent unrelated housekeeping
-   CPUs from aborting the global hotplug offline sequence.
-
- - Aligned the pr_warn format specifier with the unsigned int declaration
-   of hctx->queue_num in blk_mq_hctx_can_offline_hk_cpu().
-
- - Link to v14: https://lore.kernel.org/lkml/20260520215030.496803-1-atomli=
-n@atomlin.com/
-
-Changes since v13:
-
- - Removed ineffective data_race() annotations around mask and
-   cpu_present_mask pointers. Wrapping the pointers failed to suppress
-   KCSAN warnings for the underlying inline bitmap memory accesses.
-
- - Fixed a silent validation bypass in blk_mq_map_hw_queues() caused by
-   overlapping IRQ affinity masks by removing the short-circuiting
-   optimisation and evaluating the active_hctx bitmap in a secondary pass.
-
- - Restored topology-aware multi-queue fallback by correctly routing
-   missing IRQ affinity masks to the map_software path instead of the naive
-   map-all fallback.
-
- - Dropped hctx->queue->disk->disk_name from warning to avoid a UAF.
-
- - Fixed an isolation leak where excess allocated hardware queues were
-   improperly padded with irq_default_affinity. Because these queues are
-   marked as managed, they bypassed user-space IRQ balancing; they are now
-   safely padded with the housekeeping mask.
-
- - Enforced the housekeeping vector cap prior to evaluating driver-provided
-   calc_sets() callbacks, preventing modern multi-queue drivers from
-   bypassing the cap and wasting memory on dead queues.
-
- - Introduced a safety net to the vector calculation to prevent fatal
-   -ENOSPC device probe aborts on heavily isolated systems where the
-   housekeeping CPU count is lower than the device's structural minimum.
-
- - Removed an inaccurate claim stating that the io_queue isolation flag
-   takes precedence over managed_irq. Both flags are parsed, evaluated, and
-   enforced entirely independently by their respective subsystems.
-
- - Link to v13: https://lore.kernel.org/lkml/20260513005509.135966-1-atomli=
-n@atomlin.com/
-
-Changes since v12:
-
- - Resolved TOCTOU race conditions against CPU hotplug events in
-   blk_mq_map_queues() and group_mask_cpus_evenly() by taking lockless
-   snapshots of the online CPU mask prior to algorithmic evaluation.
-
- - Migrated the active_hctx tracking to a dynamically sized bitmap
-   (bitmap_zalloc), resolving a critical out-of-bounds memory write that
-   occurred when hardware queues exceeded the system CPU count.
-
- - Wrapped the disk pointer fetch in blk_mq_hctx_can_offline_hk_cpu() with
-   READ_ONCE() to prevent a TOCTOU NULL pointer dereference against
-   concurrent device teardowns.
-
- - Introduced bitmap_empty() checks to prevent the mapping logic from
-   routing unassigned CPUs into unallocated memory when all mapped CPUs are
-   offline, safely forcing a fallback mapping instead.
-
- - Implemented a native two-stage distribution logic in
-   group_mask_cpus_evenly() that first prioritises physically present CPUs
-   to prevent I/O starvation before distributing remaining vectors to
-   non-present CPUs for hotplug safety.
-
- - Restricted the maximum number of allocated vectors in
-   irq_calc_affinity_vectors() to the weight of the housekeeping mask,
-   preventing drivers from wasting memory on dead hardware queues that
-   physically cannot be routed.
-
- - Added padding logic using irq_default_affinity for sets where isolation
-   constraints yield fewer masks than requested vectors, preserving the 1:1
-   hardware queue mapping sequence for subsequent sets.
-
- - Fixed a logic flaw that prematurely rejected valid offline requests by
-   manually iterating over cpu_online_mask and reverse-mapping to
-   accurately detect isolated CPUs, properly permitting the offlining of
-   non-housekeeping CPUs.
-
- - Corrected an absolute versus relative queue index calculation bug in
-   blk_mq_map_queues() that was overwriting loop iterations, by iterating
-   directly over the generated masks.
-
- - Replaced scoped __free cleanups with traditional goto unwinding in the
-   block layer to align with subsystem styling guidelines.
-
- - Refined the io_queue kernel command-line parameter documentation for
-   better clarity and precision.
-
- - Link to v12: https://lore.kernel.org/lkml/20260422185215.100929-1-atomli=
-n@atomlin.com/
-
-Changes since v11:
-
- - Removed duplicate paragraph from the commit message in patch 11
-   (Marco Crivellari)
-
- - Ensure ZERO_SIZE_PTR is not returned by group_mask_cpus_evenly()
-   (Marco Crivellari)
-
- - Link to v11: https://lore.kernel.org/lkml/20260416192942.1243421-1-atoml=
-in@atomlin.com/
-
-Changes since v10:
-
- - Completely rewrote the isolcpus=3Dio_queue documentation in
-   Documentation/admin-guide/kernel-parameters.txt to clarify its exclusive
-   application to managed IRQs, queue allocation limits, vector exhaustion
-   prevention, and hardware interrupt routing (Ming Lei)
-
- - Fixed a stack frame bloat issue by avoiding the on-stack declaration of
-   struct cpumask (Waiman Long)
-
- - Link to v10: https://lore.kernel.org/linux-nvme/20260401222312.772334-1-=
-atomlin@atomlin.com/
-
-Changes since v9:
-
- - Fixed a page fault regression encountered when initialising secondary
-   queue maps (e.g. NVMe poll queues). Restored the qmap->queue_offset to
-   the mq_map assignment to ensure CPUs are strictly mapped to absolute
-   hardware indices (Keith Busch)
-
- - Corrected the active_hctx tracker to utilise relative queue indices,
-   preventing out-of-bounds mask assignments
-
- - Fixed the blk_mq_validate() sanity check to properly evaluate absolute
-   queue indices against the offset-adjusted loop index
-
- - Corrected typographical errors within block/blk-mq-cpumap.c
-   (Keith Busch)
-
- - Clarified the commit message regarding the removal of the !SMP fallback
-   code, explicitly noting that the core scheduler now mandates SMP
-   unconditionally (Sebastian Andrzej Siewior)
-
- - Added missing "Signed-off-by:" tags to properly record the patch series
-   chain of custody
-
- - Link to v9: https://lore.kernel.org/lkml/20260330221047.630206-1-atomlin=
-@atomlin.com/
-
-Changes since v8:
-
- - Added "Reviewed-by:" tags
-
- - Introduced irq_spread_hk_filter() to safely restrict managed IRQ
-   affinity to housekeeping CPUs (Thomas Gleixner)
-
- - Removed the unsafe global static variable blk_hk_online_mask from
-   blk-mq-cpumap.c and blk-mq.c. blk_mq_online_queue_affinity() now returns
-   a stable pointer, delegating safe intersection to the callers to prevent
-   concurrent modification races (Thomas Gleixner, Hannes Reinecke)
-
- - Resolved BUG: kernel NULL pointer dereference in __blk_mq_all_tag_iter
-   reported by the kernel test robot during cpuhotplug rcutorture stress
-   testing
-
- - Link to v8: https://lore.kernel.org/lkml/20250905-isolcpus-io-queues-v8-=
-0-885984c5daca@kernel.org/
-
-Changes since v7:
-
- - Added commit 524f5eea4bbe ("lib/group_cpus: remove !SMP code")
-
- - Merged the new mapping logic directly into the existing function to
-   avoid special casing
-
- - Refined the group_mask_cpus_evenly() implementation with the following
-   updates:
-
-   - Corrected the function name typo (changed group_masks_cpus_evenly to
-     group_mask_cpus_evenly)
-
-   - Updated the documentation comment to accurately reflect the function's
-     behavior
-
-   - Renamed the cpu_mask argument to mask for consistency
-
- - Added a new patch for aacraid to include the missing number of queues
-   calculation
-
- - Restricted updates to only affect SCSI drivers that support
-   PCI_IRQ_AFFINITY and do not utilise nvme-fabrics
-
- - Removed the __free cleanup attribute usage for cpumask_var_t allocations
-   due to compatibility issues
-
- - Updated the documentation to explicitly highlight the limitations
-   surrounding CPU offlining
-
- - Collected accumulated Reviewed-by and Acked-by tags
-
- - Link to v7: https://patch.msgid.link/20250702-isolcpus-io-queues-v7-0-55=
-7aa7eacce4@kernel.org
-
-Changes since v6:
-
- - Sent out the first part of the series independently:
-   https://lore.kernel.org/all/20250617-isolcpus-queue-counters-v1-0-139236=
-86b54b@kernel.org/
-
- - Added comprehensive kernel command-line documentation
-
- - Added validation logic to ensure the resulting CPU-to-queue mapping is
-   fully operational
-
- - Rewrote the isolcpus mapping code to properly account for active
-   hardware contexts (hctx)
-
- - Introduced blk_mq_map_hk_irq_queues, which utilizes the mask retrieved
-   from irq_get_affinity()
-
- - Refactored blk_mq_map_hk_queues to require the caller to explicitly test
-   for HK_TYPE_MANAGED_IRQ
-
- - Link to v6: https://patch.msgid.link/20250424-isolcpus-io-queues-v6-0-9a=
-53a870ca1f@kernel.org
-
-Changes since v5:
-
- - Reintroduced the io_queue type for the isolcpus kernel parameter
-
- - Prevented the offlining of a housekeeping CPU if an isolated CPU is
-   still present, upgrading this behavior from a simple warning to a hard
-   restriction
-
- - Link to v5: https://lore.kernel.org/r/20250110-isolcpus-io-queues-v5-0-0=
-e4f118680b0@kernel.org
-
-Changes since v4:
-
- - Rebased the series onto the latest for-6.14/block branch.
-
- - Updated the documentation regarding the managed_irq parameters
-
- - Reworded the commit message for "blk-mq: issue warning when offlining
-   hctx with online isolcpus" for better clarity
-
- - Split the input and output parameters in the patch "lib/group_cpus: let
-   group_cpu_evenly return number of groups"
-
- - Dropped the patch "sched/isolation: document HK_TYPE housekeeping
-   option"
-
- - Link to v4: https://lore.kernel.org/r/20241217-isolcpus-io-queues-v4-0-5=
-d355fbb1e14@kernel.org
-
-Changes since v3:
-
- - Added the patch "blk-mq: issue warning when offlining hctx with online
-   isolcpus"
-
- - Fixed the check in group_cpus_evenly(); the condition now properly uses
-   housekeeping_enabled() instead of cpumask_weight(), as the latter always
-   returns a valid mask
-
- - Dropped the Fixes: tag from "lib/group_cpus.c: honor housekeeping config
-   when grouping CPUs"
-
- - Fixed an overlong line warning in the patch "scsi: use block layer
-   helpers to calculate num of queues"
-
- - Dropped the patch "sched/isolation: Add io_queue housekeeping option" in
-   favor of simply documenting the housekeeping hk_type enum
-
- - Added the patch "lib/group_cpus: let group_cpu_evenly return number of
-   groups"
-
- - Collected accumulated Reviewed-by and Acked-by tags
-
- - Split the patchset by moving foundational changes into a separate
-   preparation series:
-   https://lore.kernel.org/linux-nvme/20241202-refactor-blk-affinity-helper=
-s-v6-0-27211e9c2cd5@kernel.org/
-
- - Link to v3: https://lore.kernel.org/r/20240806-isolcpus-io-queues-v3-0-d=
-a0eecfeaf8b@suse.de
-
-Changes since v2:
-
- - Integrated patches from Ming Lei
-   (https://lore.kernel.org/all/20210709081005.421340-1-ming.lei@redhat.com=
-/):
-   "virtio: add APIs for retrieving vq affinity" and "blk-mq: introduce
-   blk_mq_dev_map_queues"
-
- - Replaced all instances of blk_mq_pci_map_queues and
-   blk_mq_virtio_map_queues with the new unified blk_mq_dev_map_queues
-
- - Updated and expanded the helper functions used for calculating the
-   number of queues
-
- - Added the CPU-to-hctx mapping function specifically to support the
-   isolcpus=3Dio_queue parameter
-
- - Documented the hk_type enum and the newly introduced isolcpus=3Dio_queue
-   parameter
-
- - Added the patch "scsi: pm8001: do not overwrite PCI queue mapping"
-
- - Link to v2: https://lore.kernel.org/r/20240627-isolcpus-io-queues-v2-0-2=
-6a32e3c4f75@suse.de
-
-Changes since v1:
-
- - Updated the feature documentation for clarity and completeness
-
- - Split the blk/nvme-pci patch into smaller, logical commits
-
- - Dropped the HK_TYPE_IO_QUEUE macro in favor of reusing
-   HK_TYPE_MANAGED_IRQ
-
- - Link to v1: https://lore.kernel.org/r/20240621-isolcpus-io-queues-v1-0-8=
-b169bf41083@suse.de
-
-Aaron Tomlin (3):
-  sched/isolation: Prevent out-of-bounds read in isolcpus=3D boot
-    parameter parser
-  virtio-fs: honour isolcpus=3Dmanaged_irq in queue mapping
-  genirq/affinity: Restrict managed IRQ affinity to housekeeping CPUs
-
-Daniel Wagner (6):
-  scsi: aacraid: use block layer helpers to calculate num of queues
-  lib/group_cpus: remove dead !SMP code
-  lib/group_cpus: Add group_mask_cpus_evenly()
-  blk-mq: use hk cpus only when isolcpus=3Dmanaged_irq is enabled
-  blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
-  docs: update isolcpus=3Dmanaged_irq documentation
-
-Ionut Nechita (1):
-  genirq/affinity: Confine pre and post vectors to housekeeping CPUs
-
- Documentation/admin-guide/cpu-isolation.rst   |   3 +-
- .../admin-guide/kernel-parameters.txt         |  55 +++---
- Documentation/core-api/housekeeping.rst       |   5 +-
- Documentation/core-api/irq/managed_irq.rst    |  59 +++---
- block/blk-mq-cpumap.c                         | 184 ++++++++++++++++--
- block/blk-mq.c                                |  75 +++++++
- drivers/scsi/aacraid/comminit.c               |   3 +-
- fs/fuse/virtio_fs.c                           |  98 +++++++---
- include/linux/group_cpus.h                    |   3 +
- kernel/irq/affinity.c                         |  57 +++++-
- kernel/sched/isolation.c                      |   2 +
- lib/group_cpus.c                              | 112 +++++++++--
- 12 files changed, 539 insertions(+), 117 deletions(-)
-
---=20
-2.55.0
+Content-Transfer-Encoding: 8bit
+
+vhost_vsock.guest_cid is written by vhost_vsock_set_cid() under
+vhost_vsock_mutex, but it is also read without that mutex in
+vhost_vsock_handle_tx_kick(), and vhost_vsock_get().
+
+KCSAN will report data-race if we issue VHOST_VSOCK_SET_GUEST_CID
+ioctl while the device has TX traffic. For example:
+
+  write to 0xffff88810f1596ac of 4 bytes by task 7914 on cpu 1:
+   vhost_vsock_dev_ioctl+0x25f/0x720
+   __x64_sys_ioctl+0xc2/0x110
+   x64_sys_call+0x299/0x20a0
+   do_syscall_64+0xc9/0x510
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+
+  read to 0xffff88810f1596ac of 4 bytes by task 7910 on cpu 3:
+   vhost_vsock_handle_tx_kick+0x41b/0x740
+   vhost_run_work_list+0x97/0xc0
+   vhost_task_fn+0x98/0x1f0
+   ret_from_fork+0x2e2/0x3c0
+   ret_from_fork_asm+0x1a/0x30
+
+  value changed: 0x0000004d -> 0x00000032
+
+This is a concurrent data race under the Linux kernel memory model, as
+guest_cid can change while lockless readers access it. It does not cause
+incorrect behavior, though: each reader loads the CID once and works
+safely with either the old or the new value, making the outcome
+equivalent to the read occurring just before or just after the ioctl.
+
+Annotate the store with WRITE_ONCE() and the two lockless loads with
+READ_ONCE(). This also guards against compiler re-fetching or tearing 
+if the surrounding code is refactored in the future. 
+
+Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+Signed-off-by: Nguyen Dinh Phi <phind.uet@gmail.com>
+---
+Changes in v2:
+- Document that READ_ONCE()/WRITE_ONCE() are preferred over data_race()
+  to guard against problems if the code is refactored.
+- Add a comment at the store in vhost_vsock_set_cid().
+v1: https://lore.kernel.org/netdev/20261117164916.2332953-1-phind.uet@gmail.com/
+
+ drivers/vhost/vsock.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 3de1f1920717..03a3b833640d 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
+ 
+ 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+ 				   lockdep_is_held(&vhost_vsock_mutex)) {
+-		u32 other_cid = vsock->guest_cid;
++		u32 other_cid = READ_ONCE(vsock->guest_cid);
+ 
+ 		/* Skip instances that have no CID yet */
+ 		if (other_cid == 0)
+@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
+ 		hdr = virtio_vsock_hdr(skb);
+ 
+ 		/* Only accept correctly addressed packets */
+-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
++		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+ 		    le64_to_cpu(hdr->dst_cid) ==
+ 		    vhost_transport_get_local_cid())
+ 			virtio_transport_recv_pkt(&vhost_transport, skb,
+@@ -859,7 +859,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 	if (vsock->guest_cid)
+ 		hash_del_rcu(&vsock->hash);
+ 
+-	vsock->guest_cid = guest_cid;
++	/* Read locklessly by vhost_vsock_get() and the TX kick handler, keep
++	 * both sides marked so a reader can't tear or re-fetch it if the code
++	 * is refactored.
++	 */
++	WRITE_ONCE(vsock->guest_cid, guest_cid);
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+ 	mutex_unlock(&vhost_vsock_mutex);
+ 
+-- 
+2.53.0
 
