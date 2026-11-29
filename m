@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795985156;
-	b=VRqkpZ4/svtQEemsz6fwn1c627paeQfZqMXkkgGNj14PwU2bqYust/H1b0f9p9K+8EFV
-	 9w1yqVWFzK17ZRLVUs8AzQ4xw9Oapsc5hnQ8V9mxZ8nRbyZvXx+x1xFN8yRFl/xcLDh6/
-	 gb1XCwHGpSIwb4ES3e7LoeO9XFhmcGPp1jYJvnmDC261io1vq9FrvThMDhDRDfZBX9Hbu
-	 MNALu5pN7bPm+FcOhArQDBdd9i2b76LzA5PZ2ivSOhcm1k14MicEvVsxdPm2BrnV3X15s
-	 UTuXCO12quZuMFvOKph6jnBoS/FgCNXT+VAarNVCd4fxBiN1p0O+ith93EGMqZarbjw==
+	t=1795988758;
+	b=mPfzoh/bCl6QIeC10+1DcEA7LGqxmrBPh5830D7i06AzyKjZrVrCga8xqQfX7hEtpTpP
+	 2uu5s2kUL2rmG9r2M6P/phVmTDawkzJI5xSHNJkyztYd1LjwwRXq4TIPqwqSYWYdi67hV
+	 RPvY6Xjpcg7/8L+lV+q4ZCEgtyUkiev6GACFFa/fojI+MieUw2YyVkoqDgMIG9ku5+pAC
+	 TBUnZ8lmrDjEtsovpQ8pnkDk0NCr22jrfduu5174pT1Gw2RJgphZ9FlD+zharj8KJc4LR
+	 4dsjf3+bbcr9AxKlIczYv4g+RgJTksoV0GmGrOkZC3W8c+KV6O4mNB/mi7LzMfO4Qtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795985156;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tB5xYvdGuiPKaXYlZhSGPxFg0WTBwfQ458DGTV8Dct4=;
-	b=1ZmoVTdPbviFybhQED96mpaEhByzgS1VqtufWiMOtOW5fj78eL7M3b9xFb/V4kQBshlv
-	 F7m30vp7S4veDUK6f488vRSFqo/o4qIDYK1riASOWplqERZrIL1hAJVNXToQnHgusr79b
-	 +15CJ7+yF3VT8aFLhn5F6Xkol8eHEMCq+wbyQPJjfezh7KRLvOkMTMRx9MEZL1Lu7YGxp
-	 9rnTnea0xYJB2G8zDwrKMVyTuGNpOSTLekcSHlwuRy1QhCJTlwUOYdU5oUavIG6Z1HRSs
-	 c3l8byICqyr+ClLrVRdmuTPG8GERk6GTPz8Cue01AiIjCJRnqMwTX2hEzAfCxy0KsCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988758;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WydxnKd7YqXil4CKJX7u9NWagiVqq/Z2S3wUwB9Mk+g=;
+	b=WsO5rqs8tGnIC/Oyo4qImKNagxWYihe3po0mmth6brcEdoYmKT0MoUE4UQ6lAFS2hMq8
+	 u6KlkpN1wdb8dVCkxBrEa4E/eSrae+y23qDVFMNRYyvvSL5hiRk2wACs1fyC3y80ZwiAu
+	 wQdwPuqdZiRpi6YG0Asl23ndKZIL1dsIx6awcinGjqe1nBYP/MK9XZkyEhZ/6AgRw4/vX
+	 YMjbw0rRd3lDIIXwKCR0EQyDXWtLUgZRsmfqwjQqiMpmWbtBiyD+NHLC4XScqwI9+SXQx
+	 xUnKyJwb4KlBSSZv9xDdFK0D46iNRTZ65myc/EWG4i0YoT5yldS4NVnuS7Ds8+gQ4Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=E2q3E1vj;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=FpAHP4lq;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovEPlVPR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA58606A31C
-	for <virtualization@lists.linux.dev>; Sun, 29 Nov 2026 20:45:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EA58606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D11F606A31C;
+	Sun, 29 Nov 2026 21:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=E2q3E1vj;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=FpAHP4lq
-DKIM-Signature: a=rsa-sha256; b=E2q3E1vji4deddxIbjCV5/32ekqV+6f/op/pWQSj/UPQQaN7pfOegaPf9xcvfHIPFJqHDjLrJinTdUYEdueLmx3IKpMp7QRkyrBrSkVCeQW/htGvseLXx1+87eqmuCUV/Gqs2LF9ywwr+ngdsYUitxlIT/C3bVw/vHDJT0at8agN90GUR552we2lTpwcwIcYS7n+qzNTn75lhUetP4R1kSV/dwgZ2Hip8ahIedgOAPvICZoUV1Sf/bm8vJSSeVJp9qDshuDCQuz7vZ6d7YtB+riYg1U89Fxjgw850XG6upTGH6jvDH0cF1CbP8DR2u6zmQLXP3ZXelPVr9b0rSP/7w==; s=purelymail3; d=atomlin.com; v=1; bh=L9vXlT1/Vgqq6Hp/EgIfnoBlwUO5X2Ulfl/nMR6icr4=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=FpAHP4lqfI0NK6paYjVNEwytw30+uskYW39chjn5b1wg3wVgR4HglOMc39nPRpYR1Zw9Jc/RQYOHV+EPXVAyv2eKMdUw4dKD7B8ZEB5cGSf9gLLHzwdpfiy9tucbsYdGngnhHAJwfxRKuVF67C4ha79ZyyQNjpM1QDiEmbjyBsDXZfiNEG2YJS67nDM4rmBy26aR/2DCovqoHTAw0dckW6Q9l4y8IOm9zxkp2a1rvvcDrLpoq76Fkw6f9pUK8hDb+MEkUg0HTNIk9lo3VufNOmemOpHkEzER9EAEyLQShHDajk/cR+wSm/nd/OREdOAGIw15AkN7cJdJDiOBUZwNvQ==; s=purelymail3; d=purelymail.com; v=1; bh=L9vXlT1/Vgqq6Hp/EgIfnoBlwUO5X2Ulfl/nMR6icr4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: virtualization@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2077753875;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 20:45:50 +0000 (UTC)
-Date: Sun, 29 Nov 2026 15:45:49 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH v17 05/10] blk-mq: use hk cpus only when
- isolcpus=managed_irq is enabled
-Message-ID: <ref3j5pr4hoyeqar3ybwoxdxv7qikqcsx6vh7vg4a6zc346yuj@g6z4apxnyyht>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ovEPlVPR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E461F00923;
+	Sun, 29 Nov 2026 21:45:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795988757;
+	bh=WydxnKd7YqXil4CKJX7u9NWagiVqq/Z2S3wUwB9Mk+g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ovEPlVPRUlXuxxoSNPyQLRKZ4TqStAmqGFJpIOlZSVH23Q1BMCOOuC2Qtrw4v/OQP
+	 Orj8RuSh4OBeUPnVC1BslEK70gIH05WMaUDhTOP+eU1tHYVu7vk2CEdg/qkie4Y8Fi
+	 kBMbRI4lA4UVYikiiBaL2pluzvrSmz6VwigkKelDLHGxMqNHISYAF9l7Le2VqmHk3Z
+	 upsjEK4C67zarMwWtA6C5TDKih4JN8cBv2eISdzOSfcn+ldWXh+y9veEIgoT39ch+8
+	 ObZw6i4oyoPlV1LpSRJK50gPvJ7asASitknHr/uf4H+kJ5erF1Nm//42wUYYMLQype
+	 uoiiIvqtpDEew==
+Date: Sun, 29 Nov 2026 22:45:54 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Aaron Tomlin <atomlin@atomlin.com>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
+	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
+	eperezma@redhat.com, tom.leiming@gmail.com,
+	ionut.nechita@windriver.com, corbet@lwn.net,
+	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
+	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
+	nick.lange@gmail.com, marco.crivellari@suse.com,
+	rishil1999@outlook.com, linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
+ isolcpus= boot parameter parser
+Message-ID: <awydEtc72pVlMgip@pavilion.home>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129045436.255364-6-atomlin@atomlin.com>
- <sashiko-outbox-239409@kernel.org>
+ <20261129045436.255364-5-atomlin@atomlin.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -63,231 +71,49 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239409@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261129045436.255364-5-atomlin@atomlin.com>
 
-On Sun, Nov 29, 2026 at 07:58:48AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] blk-mq: offline housekeeping queues marked active in
->   blk_mq_map_queues()
-> - [Low] blk-mq: commit message examples contradict blk_mq_map_queues()
->   behavior
-> --
+Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a écrit :
+> The "isolcpus=" boot parameter parser in housekeeping_isolcpus_setup()
+> contains an out-of-bounds memory read bug when handling unterminated
+> flags.
 > 
-> commit b027119b22c4d4a60567ed849ca88fa491e6c4b3
-> Author: Daniel Wagner <wagi@kernel.org>
+> When parsing the boot parameter string, the logic expects flags to be
+> comma-separated. If a user passes an unrecognised or legitimate flag
+> at the very end of the string without a trailing comma (e.g.,
+> "isolcpus=unknown"), the strict strncmp() checks will fail.
 > 
-> blk-mq: use hk cpus only when isolcpus=managed_irq is enabled
+> The execution then falls through to a fallback for loop designed to
+> skip the unknown sub-parameter. This inner loop consumes characters until
+> it encounters either a comma or the NULL terminator ('\0'). When the loop
+> terminates due to hitting the end of the string, the str pointer rests
+> exactly on the NULL terminator.
 > 
-> This commit restricts blk-mq queue counting and CPU-to-hctx mapping to
-> housekeeping CPUs when isolcpus=managed_irq is enabled, and distributes
-> remaining isolated CPUs across active hardware queues.
+> However, immediately following this inner loop, the code unconditionally
+> executes str++. This advances the pointer past the end of the string
+> and into uninitialised memory. The outer while (isalpha(*str)) loop
+> subsequently evaluates this out-of-bounds memory. If the adjacent byte
+> happens to be alphabetical, the parser will continue reading garbage
+> data, potentially leading to undefined behavior or boot anomalies.
 > 
-> [ ... ]
+> Fix this by adding a bounds check immediately before the pointer
+> increment. This ensures the parsing loop cleanly terminates when
+> reaching the end of the boot parameter string.
 > 
-> >     A corner case is when the number of online CPUs and present CPUs
-> >     differ and the driver asks for less queues than online CPUs, e.g.
-> >     
-> >         8 online CPUs, 16 possible CPUs
-> >     
-> >         isolcpus=managed_irq,2-3,6-7,12-13
-> >         virtio_blk.num_request_queues=2
-> >     
-> >             Queue mapping:
-> >                     hctx0: default 0 1 2 3 4 5 6 7 8 12 13
-> >                     hctx1: default 9 10 11 14 15
-> 
-> [ ... ]
-> 
-> >         1.  Coarse queue grouping
-> >     
-> >             Because the driver requests only 2 queues, the 10 possible
-> >             housekeeping CPUs are partitioned into two groups: hctx0
-> >             receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
-> >             and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
-> >             offline cores 12-13) are mapped to hctx0 to share submission
-> >             capacity without allocating excess queues.
-> 
-> [ ... ]
-> 
-> >     Noteworthy is that for the normal/default configuration (without
-> >     isolcpus=) the mapping will change for systems which have non
-> >     hyperthreading CPUs. The main assignment loop will completely rely that
-> >     group_mask_cpus_evenly to do the right thing. The old code would
-> >     distribute the CPUs linearly over the hardware context:
-> >     
-> >         queue mapping for /dev/nvme0n1
-> >                 hctx0: default 0 8
-> >                 hctx1: default 1 9
-> >                 hctx2: default 2 10
-> >                 hctx3: default 3 11
-> >                 hctx4: default 4 12
-> >                 hctx5: default 5 13
-> >                 hctx6: default 6 14
-> >                 hctx7: default 7 15
-> >     
-> >     The assign each hardware context the map generated by the
-> >     group_mask_cpus_evenly function:
-> >     
-> >         queue mapping for /dev/nvme0n1
-> >                 hctx0: default 0 1
-> >                 hctx1: default 2 3
-> >                 hctx2: default 4 5
-> >                 hctx3: default 6 7
-> >                 hctx4: default 8 9
-> >                 hctx5: default 10 11
-> >                 hctx6: default 12 13
-> >                 hctx7: default 14 15
-> 
-> [Severity: Low]
-> Do these two examples in the commit message match the actual mapping code?
-> 
-> In the first quoted example, both blk_mq_map_queues() and
-> blk_mq_map_hw_queues() mark hctx0 and hctx1 as active in active_hctx
-> because both receive possible housekeeping CPUs from constraint, and the
-> unassigned-CPU loop then spreads isolated CPUs across both queues via
-> find_next_bit_wrap() (mapping CPUs 2, 6, 12 to hctx0 and CPUs 3, 7, 13 to
-> hctx1) rather than placing all isolated CPUs on hctx0.
-> 
-> In the second quoted example, blk_mq_map_queues() already used
-> group_cpus_evenly() before this patch; when HK_TYPE_MANAGED_IRQ is disabled,
-> constraint is cpu_possible_mask and group_mask_cpus_evenly() produces the
-> same mapping as the baseline code.
+> Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=" to skip unknown sub-parameters")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 
-So, the first example reflects the intended behaviour when active_hctx only
-tracks queues that have at least one online housekeeping CPU. The second
-trailing example is stale from an earlier revision of the series and will
-be dropped from the commit message.
+Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
 
-> 
-> > diff --git a/block/blk-mq-cpumap.c b/block/blk-mq-cpumap.c
-> > index 705da074ad6c7..d63c298010540 100644
-> > --- a/block/blk-mq-cpumap.c
-> > +++ b/block/blk-mq-cpumap.c
-> 
-> [ ... ]
-> 
-> > @@ -56,23 +77,92 @@ unsigned int blk_mq_num_online_queues(unsigned int max_queues)
-> >  void blk_mq_map_queues(struct blk_mq_queue_map *qmap)
-> >  {
-> > -	const struct cpumask *masks;
-> > +	struct cpumask *masks;
-> > +	const struct cpumask *constraint;
-> >  	unsigned int queue, cpu, nr_masks;
-> > +	unsigned long *active_hctx;
-> >  
-> > -	masks = group_cpus_evenly(qmap->nr_queues, &nr_masks);
-> > -	if (!masks) {
-> > -		for_each_possible_cpu(cpu)
-> > -			qmap->mq_map[cpu] = qmap->queue_offset;
-> > -		return;
-> > -	}
-> > +	active_hctx = bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
-> > +	if (!active_hctx)
-> > +		goto fallback;
-> >  
-> > -	for (queue = 0; queue < qmap->nr_queues; queue++) {
-> > -		for_each_cpu(cpu, &masks[queue % nr_masks])
-> > +	if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-> > +		constraint = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-> > +	else
-> > +		constraint = cpu_possible_mask;
-> > +
-> > +	/* Map CPUs to the hardware contexts (hctx) */
-> > +	masks = group_mask_cpus_evenly(qmap->nr_queues, constraint, &nr_masks);
-> > +	if (!masks)
-> > +		goto free_fallback_hctx;
-> > +
-> > +	/*
-> > +	 * Iterate directly over the generated CPU masks.
-> > +	 * Calculate the final, highest hardware queue index that maps to this
-> > +	 * mask. This skips all intermediate overwrites and safely evaluates
-> > +	 * active_hctx only for queues that survive the mapping.
-> > +	 */
-> > +	for (unsigned int idx = 0; idx < nr_masks; idx++) {
-> > +		queue = qmap->nr_queues - 1 -
-> > +			((qmap->nr_queues - 1 - idx) % nr_masks);
-> > +
-> > +		for_each_cpu(cpu, &masks[idx])
-> >  			qmap->mq_map[cpu] = qmap->queue_offset + queue;
-> > +
-> > +		__set_bit(queue, active_hctx);
-> >  	}
-> > +
-> > +	/*
-> > +	 * If the active_hctx bitmap is empty, attempting to route unassigned
-> > +	 * CPUs will map them out-of-bounds. Fall back instead.
-> > +	 */
-> > +	if (bitmap_empty(active_hctx, qmap->nr_queues))
-> > +		goto free_fallback;
-> > +
-> > +	/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-> > +	queue = find_first_bit(active_hctx, qmap->nr_queues);
-> > +	for_each_cpu_andnot(cpu, cpu_possible_mask, constraint) {
-> > +		qmap->mq_map[cpu] = qmap->queue_offset + queue;
-> > +		queue = find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1);
-> > +	}
-> 
-> [ ... ]
-> 
-> > @@ -109,24 +199,82 @@ void blk_mq_map_hw_queues(struct blk_mq_queue_map *qmap,
-> > +	/* Map CPUs to the hardware contexts (hctx) */
-> >  	for (queue = 0; queue < qmap->nr_queues; queue++) {
-> > -		mask = dev->bus->irq_get_affinity(dev, queue + offset);
-> > -		if (!mask)
-> > -			goto fallback;
-> > +		const struct cpumask *affinity_mask;
-> > +
-> > +		affinity_mask = dev->bus->irq_get_affinity(dev, offset + queue);
-> > +		if (!affinity_mask)
-> > +			goto free_map_software;
-> >  
-> > -		for_each_cpu(cpu, mask)
-> > +		for_each_cpu_and(cpu, affinity_mask, constraint) {
-> >  			qmap->mq_map[cpu] = qmap->queue_offset + queue;
-> > +			cpumask_set_cpu(cpu, mask);
-> > +		}
-> > +	}
-> > +
-> > +	/*
-> > +	 * Evaluate active_hctx after mapping to handle overlapping masks.
-> > +	 * This ensures queues that were overwritten do not falsely pass validation.
-> > +	 */
-> > +	for_each_cpu(cpu, mask) {
-> > +		queue = qmap->mq_map[cpu] - qmap->queue_offset;
-> > +		__set_bit(queue, active_hctx);
-> > +	}
-> > +
-> > +	/*
-> > +	 * If no assigned CPU matches the constraint, the active_hctx
-> > +	 * bitmap will be empty. Fall back instead of routing out of bounds.
-> > +	 */
-> > +	if (bitmap_empty(active_hctx, qmap->nr_queues))
-> > +		goto free_fallback;
-> > +
-> > +	/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
-> > +	queue = find_first_bit(active_hctx, qmap->nr_queues);
-> > +	for_each_cpu_andnot(cpu, cpu_possible_mask, mask) {
-> > +		qmap->mq_map[cpu] = qmap->queue_offset + queue;
-> > +		queue = find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1);
-> >  	}
-> 
-> [Severity: High]
-> Can blk_mq_map_queues() and blk_mq_map_hw_queues() map online isolated CPUs
-> to a hardware queue whose assigned housekeeping CPUs are all offline?
+But this should be sent seperately as a fix.
 
-While all possible housekeeping CPUs in constraint must still be mapped in
-qmap->mq_map so offline housekeeping CPUs have a valid mapping if brought
-online later, active_hctx should only mark queues that have at least one
-currently online housekeeping CPU.
-
-I will gate active_hctx on cpu_online(cpu)/cpu_online_mask in both
-blk_mq_map_queues(), blk_mq_map_hw_queues(), and active_vqs in
-virtio_fs_map_queues(). So, unassigned isolated CPUs are only distributed
-across queues backed by an online housekeeping CPU.
-
+Thanks.
 
 -- 
-Aaron Tomlin
+Frederic Weisbecker
+SUSE Labs
