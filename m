@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921078;
-	b=VhayCgzVaq49ycRDCUKenW4DYrFSASd1oZVhjoyvXx11C77uELuvTMBqDnJ6Vr8DB2Ty
-	 Ngie5vs8m6OHWH8joSbz7NeU0380we8wSpO/i7h4LEYZsT+Dsgajty7m1haOHYfAZyz5P
-	 A74fQBvGlwK6Ofp5wxX/cAtOSgistyqeD0XnqxcIyGRxH6n3WTiXx6YIOQ3Gh/S6sXa8v
-	 /wx8nuz5jnkv8s4YuRnzrD87HK2nV0mnEaB7gxddMKoUnjz4PVbZGbs6jdWGL/G8NhmdI
-	 BHL2BcQJ834zgwWQBNmMofuXPRYhlH3ZZU7U4GiOOohej9JMzORc3nlR/yBbmGOrMmQ==
+	t=1795928179;
+	b=fGIR1WRn0QfUo6YxEOKNzE7GcBk0pJBs416bgeue2CnPUB2/1jX/TKsHX6/tIsbDz/Bq
+	 cq0FIx+qxfx2jK+4jSzxwKUG/ZI+JA7g4XnFvR4x01Id1tC51oyN+eg0iYNCNKzHAhmv/
+	 Hcj9bcBgoddAtfCw1Mw83J6u/DKHGgAlyw3UNdno1rV3rCxpKLN5aDjJsWwblleFVl7qE
+	 RgXdFGxju4txHvmd2LOpJgb+OyassyuEF6hkTiDNCnrHwElBNnxKYLZHSTl/1cbWdTPcj
+	 785cn9GdtzowM1quXO8fG0vpgiXC6wD6grm7rSHV7l0XV7je00kDw11s4yw+xlaoCyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921078;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cI6HXsKx9fX9Anx6jIqIDVLh52KCZgxQggGSLYPyDX4=;
-	b=2XW/T6T/6OXDAzWCsHJwjINGEgp4xMlbG7HA0f7z82B52cpGWMY7mxo4oipZR+gOdkdL
-	 Mt4M+WZsXqfYxY5z+wk8YuVveQkrwCdbmEfR2NeluM3Fbw96LTv4G4zrIGkimzj8/t98w
-	 kKxyigQiuiL6Z3wQzH2nH33V8AVThYEyxwSQ7zE/iwYXRGxNzjeYWfZhvTAbUF8S91WFl
-	 oaKMr1dCe/DJtBlcblViFtF5DLZqMXc9aLGUrnalZU7gcdcnKku9p1HZy6OIB8O2L4Elx
-	 tK0HNg3ItDOPJM5pSFEXcbFG4pTXlZs0kBMNWy9GDJRTPy4RXVlflgwAIigsOJhTGaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928179;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=;
+	b=hIrhZxjzwqGPcsKdMT5BI/MxNGOzBWL+zCiUZZwBwqjdUi7NGb+0qiiavrB/WWM96n1q
+	 Wu9Nt/2dYz8cGmQubxjID9h/NcpFVVJS0++0reGqGQYvqzzmg6nH/2p0hfgtCZL6sfqDZ
+	 2b8UdCw8/yOYJbiMFhONT0HQlMWqzQRLhuWDSRLotUqFKeQSP+tQFz4RUcMuaTCd9wAo1
+	 WtaCSgw3DUEGpftwLiHzqUrfLpV8o2TRQw78iUbOtFKChtaBPogN8dbBgmT5ROjwTcvF9
+	 P6gb1YnTeKyRQ5Ehkf3kQfpnbhNEzRY6bsIEKuc0yCJ0h2ZxY4iMRDE/NeRi2zGGuvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhGEhWJg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B04606A335
-	for <virtualization@lists.linux.dev>; Sun, 29 Nov 2026 02:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F67606A31C
+	for <virtualization@lists.linux.dev>; Sun, 29 Nov 2026 04:56:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6F67606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VhGEhWJg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F311F00896;
-	Sun, 29 Nov 2026 02:57:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795921077;
-	bh=cI6HXsKx9fX9Anx6jIqIDVLh52KCZgxQggGSLYPyDX4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VhGEhWJgzkbadpdbK3X1eYFNnAXffPim3ChBCLvigBYtZ73WRNgsG0YccS7q1YxL+
-	 8mL3ejd3JZiOtVrZbXUBD1/N0/ymgibt0yjHRBiS9tR4l7CQ+JxOKGAUGyziNKqkCC
-	 L/V+D7b/7te/855/osVhSpvO7ALAB3+aM7fYdoeoX9H7pyegwH+lvvM2QKN5UP+s6R
-	 Zf+q1MRruE45OBscRz3Ikt0hi3VSpKv2BxpZHn1KdIcdcf4x09wS8t9oHX0LrFReRn
-	 ojkp29Wv9gOtZuXfzvZkajzG96U7e6kKD/nEywlkLl+m8CzpfZT9hSbyE3NtY6n82s
-	 6UjadqyU2s5Iw==
-Message-ID: <sashiko-outbox-239278@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: update RX queue kobjects during device
- unregistration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 02:57:56 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd
+DKIM-Signature: a=rsa-sha256; b=iMnVrp0T20YaLh3QhtSnt2SAR/zDt7WmhPvTGMvmUbiRudaAO6yYQL5S9UAcX342eMGyQy7+X7nQaCQAUSyzvjL32VZgxLHltgnA3jqPqZ/Srrawn2Q0mzxrcfljH6/g46RXUUz5Ng1eG43T8hxt7Js3s+EaeMIRCX56Oe20IdvBxVwWcOG4AJl2Et/UfDNMZylRSBgA8me+OiHd3GbVCRq0B+5wBj8fu0H+jRuwQzkCJ4rnRZ2FGxbIRYUv6QXGm0UXonLcnGL5RVJO5mdDwyESfyKUBMiDGbk0ALOiVQVuch1ZSO+QmaVxBhdIRJwTN0tOV1LT3nP7BnPLOgbp8Q==; s=purelymail3; d=atomlin.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=t9dvOMNdSrcb0+W75fTKMtvzNRCJbl5/1wWptvGbEJyBtiC0Alnes6n8Xh72b1Z3UhwHZ65fnDoJUJl1VCGua6+cMDHk2Hx8G+37b+lQxwEYZyeCpZWhBdW9QQA6e7Ss9v/9NFWS8BafC3e14cvunU6BtdJxKu4Ou+zD1yEZ6R43E4X7GbNX0bZRxF4LS7ast6P7LRwWsk0HpaLQWsqNp8jvhXaNIsbx4U9cQWEXebd7PAhFEMaiC+StMYVYy1LOvb0d+VSSNRY8ymcCln4545WeccO4Na89Efg789OwTTCJP5HHjEFKSkSvL+qJFKzDkMfv/VB/XkhHOWzOkqR6MQ==; s=purelymail3; d=purelymail.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: virtualization@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -527146303;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 29 Nov 2026 04:54:41 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
+Date: Sat, 28 Nov 2026 23:54:28 -0500
+Message-ID: <20261129045436.255364-5-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,30 +96,60 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-> When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
-> calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
-> (such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
-> only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
-> while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
-> then leaks the extra RX queue kobjects and their netdev references,
-> hanging unregister with "waiting for eth0 to become free. Usage count
-> =3D 2".
->=20
-> Update RX queue kobjects under NETREG_UNREGISTERING too, matching
-> netif_set_real_num_tx_queues() from
-> commit 5c56580b74e5 ("net: Adjust TX queue kobjects if number of queues
-> changes during unregister").
->=20
-> Found and verified by unbinding virtio_net with XDP attached in an
-> x86_64 KVM guest (KASAN + NET_DEV_REFCNT_TRACKER).
->=20
-> Fixes: bd0b2e7fe611 ("net: xdp: make the stack take care of the tear down=
-")
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup()
+contains an out-of-bounds memory read bug when handling unterminated
+flags.
 
-Sashiko has reviewed this patch and found no issues.
+When parsing the boot parameter string, the logic expects flags to be
+comma-separated. If a user passes an unrecognised or legitimate flag
+at the very end of the string without a trailing comma (e.g.,
+"isolcpus=3Dunknown"), the strict strncmp() checks will fail.
 
+The execution then falls through to a fallback for loop designed to
+skip the unknown sub-parameter. This inner loop consumes characters until
+it encounters either a comma or the NULL terminator ('\0'). When the loop
+terminates due to hitting the end of the string, the str pointer rests
+exactly on the NULL terminator.
+
+However, immediately following this inner loop, the code unconditionally
+executes str++. This advances the pointer past the end of the string
+and into uninitialised memory. The outer while (isalpha(*str)) loop
+subsequently evaluates this out-of-bounds memory. If the adjacent byte
+happens to be alphabetical, the parser will continue reading garbage
+data, potentially leading to undefined behavior or boot anomalies.
+
+Fix this by adding a bounds check immediately before the pointer
+increment. This ensures the parsing loop cleanly terminates when
+reaching the end of the boot parameter string.
+
+Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unknown=
+ sub-parameters")
+Cc: stable@vger.kernel.org
+Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ kernel/sched/isolation.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+index c0c8b8862cbd..9198f6dbdadb 100644
+--- a/kernel/sched/isolation.c
++++ b/kernel/sched/isolation.c
+@@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str=
+)
+ =09=09}
+=20
+ =09=09pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
++=09=09if (!*str)
++=09=09=09break;
+ =09=09str++;
+ =09}
+=20
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129024754.9593=
--1-yanhaishuang@cmss.chinamobile.com?part=3D1
+2.55.0
+
