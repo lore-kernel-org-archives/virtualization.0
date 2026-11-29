@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795939130;
-	b=NFBvqQhkBLEguKUrenQ8S1LOgvw8HQO/qLYzPnZoO8Jpe9PCIJBoCqH18Q/TiBfIelHF
-	 rcqkjIZ+HvDZahmGjkGYZL7OhJoKVs/lG9B9OW9bRx7I2pnQdTHOymQPGvvlB/3NtgJAF
-	 TZmp+v0Int2uK5PLxi+DaAxVAZXgijJGklh5DA9pq4tL2MI8LaB7aFf7gfeuCqF7e/B6w
-	 3jFTPuhHe5acGBrsW7KlyWuBJS1gkQwxexDXTorK/jHm37G5r1JNHEF1vUJ67/Felht5s
-	 7wUoUt20gR1+8Zz7yA4kQjMqIKw+13rgDwUZUcgJIflTy5veA+8HdGIk8sYq01s5Vzg==
+	t=1795946133;
+	b=J0nq0a7FetySaCPBw0RI2cg3XgYnBKny2qcuGISruokz0mk++IuHLFT+VydA+db19fKw
+	 VGPlvOXzX4C+TVjaM29EotTIlAmCRs1himLRGLYD2Ujc3ydGcicD5OuVCooBqb99LOdtB
+	 B7PJ3tDgap0mYBo46i2H4VHCkfNEB8j2zp6tSB2c53dv7/jP4v/uWjMMh3oTqOy/Xx99i
+	 U5WF/wNNeaJIn5zXwWhJ5C1aYaXrrBQlcSBBayumV6jR4j/5BHFbSRMXIhBV8gS1wkEoH
+	 NPKv7ZvxPf370Uer27xzHhGhkr7AfNtZ4yGPm2YEH3+gZWKz4GnDHYVzvPiPRWBVeUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795939130;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=EIDF5MZO0ZxGPnXEgaBIt6hd7IP0iRyBOSPbGr+3dLE=;
-	b=d5hRMnPpX0L8DkA5PYGOh2b+hkEcbJDhFxaWqSC5SiW2pxaKORt6lKVKgG9Bk046LX2m
-	 iUi4wViPJduElACfORMY5nMCfokUHfWQa1qXMLEYbYamn7eHDskkW76kRKtXe9vU6y8BF
-	 +MyYVIEBWURJF6s/MSIjQmr84brKnS/llVOjk1liR/YOQqxmxUir8EnRrIPz1hmmwtxqw
-	 wb+NMXbSJg/RmyP6kROGT6NFjwQdJ2rkw7HsaVAreOiGOpPfsdDsPu/6Ygr52gNgN5Fpk
-	 hYLvJYKW6Lzi9L6kHp1/NpTkkfUYmjirjse2eOYJxylS4YXfr1ZdebBj2x8I0Kp3XVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946133;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LMz2YIv4QM+RkGiWVq25tIaPgyGAwYex2a/lKh/VQ7I=;
+	b=V5G3/L710k3e9LhxM74vS/AO7dznCol6XqMeqbFyLH+jx1BRcvs+VkpAIX6iHc5YlWKA
+	 YoboAXyc0uGhbo9rzJiJwIXKHX1UTqd18uTatB6nKQEchIiFBZvpHygy90pIxrbB13MkX
+	 BQbNs5Ds4lV10P6cs0DHotVAXXnvP4W4cNY15JZS4vxsMQhqVsLJcX9Uwlbm9IsVgh8s5
+	 1StgT/ETr/GZOEOCDQptJCnqrDeuQ0F0VoqNh56XJ0wtsYooL2baKWEsiG5NHC0erVtKO
+	 lWbHfzSe0KQjPS541w2fgtaQZpoGuB+Rgd6KVgXPAd10fLsPnSn0GBX81znJSTf/70w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8kZdkaK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niSiZb4F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E907E606A32D
-	for <virtualization@lists.linux.dev>; Sun, 29 Nov 2026 07:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E29606A31C;
+	Sun, 29 Nov 2026 09:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8kZdkaK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748BF1F00897;
-	Sun, 29 Nov 2026 07:58:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niSiZb4F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979201F000C1;
+	Sun, 29 Nov 2026 09:55:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795939129;
-	bh=EIDF5MZO0ZxGPnXEgaBIt6hd7IP0iRyBOSPbGr+3dLE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=d8kZdkaKGmIAvIjVQb1uihjUuYSESy+OEEVZZ3xFC8jBy58B60YkFvdz5mMhc5/e1
-	 u23D95qsWGMSkTzh8ahqmO/oWUrTZ81eVyPhznELdk/O9TFOfBmFsr4G3hQNe9x2hZ
-	 LMJhEkLuR9bE8LeN/JjHaVRdWHRZ/PnLiE9JfKLYr+enqS+T2Xk3TDXNJFM+KpGRlQ
-	 X01Cm8ZI/eunkbQ0pHqEFTLFYG34q/1/TbeNPsYCdTkb5MA86tXSA8zUvM7ULcjrGi
-	 1YCC4KTBLr2boVzb9EHsXG+blcp5uNava4BSGFfYKNZsma99lsvpXGeSBFfD7iljss
-	 pG6zJ5YfFeRUw==
-Message-ID: <sashiko-outbox-239410@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aaron Tomlin" <atomlin@atomlin.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 07:58:49 +0000
+	s=k20260515; t=1795946132;
+	bh=LMz2YIv4QM+RkGiWVq25tIaPgyGAwYex2a/lKh/VQ7I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=niSiZb4F6BM11ono9W2DItvMA+YcTkfJIwGKaVfU7f6y2MV28s7skzxG5CeyX3E5F
+	 LluoSoDZp4efK89gsf8c9WuetwumAzQL4e46jyLwCskxYvg88LbkDlqa9Jzf2bpK/o
+	 qZ/NmNLmdnT4YAWcoD6bxe4vxhHXUAnpJdDMejqUWfB6x9t0j2M2UgVRa0R3nTaWIj
+	 FrQcamIdtD7fTQhRW1UhT8NDnnx4x1bRw2XJjprB/zxXKWAaJIGYO/j3VCyM2pxlue
+	 JJlJfCGUqkBb+82W/8pYc4zv66QhFDulBOD5ke+FZCvnOuImz6qETh36THh6ATs3Zl
+	 m9HTXZISTEvvg==
+Date: Sun, 29 Nov 2026 10:55:28 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Flemin Jose <flemin.jose@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, virtualization@lists.linux.dev, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: virtio: Add Qualcomm DCP transport
+Message-ID: <20261129-spry-meticulous-anaconda-3ad018@quoll>
+References: <20261126-jshekhar-qcom-virtio-dcp-v1-0-7b49bda74916@oss.qualcomm.com>
+ <20261126-jshekhar-qcom-virtio-dcp-v1-1-7b49bda74916@oss.qualcomm.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -59,24 +61,113 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261126-jshekhar-qcom-virtio-dcp-v1-1-7b49bda74916@oss.qualcomm.com>
 
-Sashiko has finished reviewing this 10-patch series:
+On Thu, Nov 26, 2026 at 11:53:59AM +0530, Jayant Shekhar wrote:
+> +maintainers:
+> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> +
+> +description: |
+> +  Qualcomm DCP VirtIO transport. The IPCC power-notify channel and
+> +  associated interrupts are required before the transport can access its
+> +  MMIO registers. This is a Qualcomm-specific transport and must not use the
+> +  generic virtio-mmio driver. The DCP VirtIO function is described as a child
+> +  node and is assigned to the registered VirtIO device by this transport.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,dcp-virtio
 
-- Patches 1, 2, 4, 7, and 9: no issues found.
-- Patch 3 ("lib/group_cpus: Add group_mask_cpus_evenly()"): 1 potential
-  issue (1 Low)
-- Patch 5 ("blk-mq: use hk cpus only when isolcpus=3Dmanaged_irq i..."): 2
-  potential issues (1 High, 1 Low)
-- Patch 6 ("blk-mq: prevent offlining hk CPUs with associated on..."): 2
-  potential issues (1 High, 1 Medium)
-- Patch 8 ("genirq/affinity: Restrict managed IRQ affinity to ho..."): 1
-  potential issue (1 High)
-- Patch 10 ("genirq/affinity: Confine pre and post vectors to hou..."):
-  1 potential issue (1 Medium)
+Both this and descripton feels like describing driver.
 
-Detailed reviews have been sent as separate replies to patches 3, 5, 6,
-8, and 10.
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts-extended:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129045436.2553=
-64-1-atomlin@atomlin.com
+There is no such syntax. Please use existing sources as an
+example/starting point.
+
+> +    minItems: 2
+> +    maxItems: 2
+> +    description: The VirtIO-MMIO and DCP power-notify interrupts, in that order.
+> +
+> +  iommus:
+> +    maxItems: 1
+> +
+> +  iommu-ranges:
+> +    $ref: /schemas/types.yaml#/definitions/uint32-array
+> +    description: |
+> +      The firmware-visible IOVA range, specified using the parent bus's
+> +      #address-cells followed by its #size-cells. The DCP transport uses two
+> +      cells for each, encoding a 64-bit IOVA base followed by a 64-bit range
+> +      size.
+> +    items:
+> +      - description: IOVA base, high cell
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +      - description: IOVA base, low cell
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +      - description: IOVA range size, high cell
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +      - description: IOVA range size, low cell
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +
+> +  dma-coherent: true
+> +
+> +  mboxes:
+> +    maxItems: 1
+> +
+> +  mbox-names:
+> +    const: dcp-power-tx
+> +
+> +  display-subsystem:
+> +    $ref: ../display/msm/qcom,dcp.yaml#
+
+1. Need full paths.
+2. Fails tests, fails merging.
+
+
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts-extended
+> +  - iommus
+> +  - iommu-ranges
+> +  - dma-coherent
+> +  - mboxes
+> +  - mbox-names
+> +  - display-subsystem
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +    #include <dt-bindings/mailbox/qcom-ipcc.h>
+> +
+> +    / {
+
+Nope
+
+> +        compatible = "qcom,hawi-mtp", "qcom,hawi";
+> +        model = "Qualcomm Technologies, Inc. Hawi MTP";
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+
+No, really. Neither needed nor correct.
+
+> +
+> +        virtio@9be8000 {
+
+Not correct, how this can be in top-level?
+
+Best regards,
+Krzysztof
+
