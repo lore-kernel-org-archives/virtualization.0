@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006281;
-	b=1oMGeyICP4yNtAg8abXRjpoE1HwGqWxLvREpWC7Iz+1LJXHMlUm1GUpfOME9SH5zMW9+
-	 Xjd5NpdektwYDS/ZS1CErbZXX0exmc9re6RrXzVZNOi/LXVEtSwcBYxBtjSc7cZnkUIit
-	 JxRcuhu6SqYfpZn6rKmm6yaPSRpl3GQFVqbR9dT4wZtLbShqv03NBdkaHE+z11pVBeXIb
-	 wCYup1DnNu5p2VFrjqBJnwJkGoteE4w/EFyWokg3qBYnQUeqjhzq5w9o3cNUOgJhhdK13
-	 unh1JDO3TCRorIERir5H+eMGyFfiNFFC4J1DGEAzHrIHo2Vpq+0GMA9BdGINq6sff0A==
+	t=1796007207;
+	b=T2iwdRLkK1jEjIOjWVfeCQm/FLROAzsbaVTIxiXtQoOU9W2Ed8nyATCu5marsiTGeNSM
+	 yBuPp3oRtORZc3D7Yzzf28Aiar+uybzcTNOA1Ud/x8jbt84yyNxqqUu1CgKRlk/MYziyM
+	 xho6d2YA2ozwYe31BBFXtWhL7ufU0MJVCjra9Jo0LCE3rg3jkwhE5dzFdCwts0nqQOMby
+	 ygmmxzkChsreIOwhL0jLxFEZxo6fln0nQuN9nP6boPgeJp3m4VR3nwtoFiJo+n2BoM2a9
+	 aD5qGIPz1ojfDdQ45Gw7zebsHFYJ02wpOvo7sDbwYAjWli6nHT/w5uxQj9V5GagU04w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007207;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
-	bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=;
-	b=4FKkl3awtpO1QvI6x4QDv2nvh5AA9HWccpHG5vnWRP2OUsUafQyborXz2No2yLPwzSbU
-	 CVxBGj7QRWvHvDc9jQusS7ezHAZT0mO1wQB+Iv0qkVsbbLSrF+2dtyNAqUk3XNgIX0c06
-	 j45NB9ozB4B02rGJ7Si5cCD/C3D/SuIzbOASHZfVVljBQ/WdQKPw1tc1UJs7b/GsmNVW0
-	 kTO9oGub4JagpMGfma4km+nmLieTtlJAPOMWMJgYqWLmmTyzXpeIdEr+QD7vTY1q3b+hT
-	 sHkk0Bx13SOkhqN+J2S+zuoY+Zy0Yg374OEibRpzlOm7gOz91xQUZbmiIM5uBIA8uAQ==
+	bh=OTv44gWY0C6fC7m5MBWDSMHZT3PNenk6nVSAD+dpQt4=;
+	b=TYShO6GMXhOnuC+bLBkLwtMFTa01i80lOYUp0u48cNA0KorxkRHsrIwTnuVezY66t82a
+	 SjZ5vROnXiU53BjzdXmhZ8g+IJB5XIw6XvUjbuJAZix+mWWmkmCU7PK5n4Ug5Z3HIioou
+	 FxlWk9fVzxE2XbruShLWvyQpVKoi8AGiWfabGNE4ZGh3EYRQiq/bjOqgjru+ZtzSS8v2C
+	 fcalW/nyg2B8QPm1PLkZ3uJZWkO4xd+IP1Gg63nOpwn3LxK2kVtURIygXwyHX8zgJk8F7
+	 8U68FG2HjbvFfnbq6i65Uy85DVwqaUH+MUu6BJnhac7d9/OizbQgK5NtiTEz3zQ+hxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B20606A31C
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 02:38:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B20606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAF3606A32D
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 02:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAF3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=TfXST9Qc;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=2JYxSiet
-DKIM-Signature: a=rsa-sha256; b=TfXST9QckeCsOU8ctoNANfCEqzUwT/FfysYQoy2MOTcSMkvpeVBcbzJLs2tYI47sq+15YhsoP0cvbXSXaUGDEvWmzHZJMPak5ICTfqxxO1Es32vJcDo3czF75I0mpVgSTwznw8PNIVHJKkzoXo7b2lybZYTakMqy8EUg4Ysihj6v84ZIAbtSxMEBj2uQFJmE8wgX2YB2N7Qg85g1imIYPXa/G0VHuW+ZTG0z5R6CvxQDeWTd5XocvhwTaVF1ii0yjFzNsp5AT3qwYjOBxBHe/hiBnC3JkBqK0u/5kvGf3Sp3fcA4w/cg3Eg1B9nruo3WZrtT32nI8+EaL9f3nXmDpg==; s=purelymail3; d=atomlin.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=2JYxSietKdhB+vqV7RDG1DXLtAhti3p0FKNCCmDUZcRQBGwLfl0IZGfHICmdK6ZU6xkp/z4MeD04mPU5mXBldAEm8OmQ7PlXVhpPKhmeTVebaEZxowwwmX28fiSgDJfFokSEYZaSG+erXkoF6fDQpItqfmPEY+eAcpNDO45pu8KQrSbMzYJY2vUZo31yrREGim6YQvgo5DiyfhAoIAHjzwCVcrraU9IGKrI1k/txb4dMA6TDLgE+TJn0FLzf8+8VTa7ADz7OhQFm2jy2wYN7VUHptRjGazbcPq/T1FxJKEYosHXZks7z/h9Zbk51f2yfADUW4362zbk1yIKtuhX7rw==; s=purelymail3; d=purelymail.com; v=1; bh=U2mD9oe+1b7GPeQHBTbH96fa/G/2NQyXz9X/BpNAAyI=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im
+DKIM-Signature: a=rsa-sha256; b=1DoYybgqPWyGJEgBcGDPDF5PwRyuuDzBpHxeFgGqAuuyD3rP3TVWJslLBF50kjKPUheZXK4wJ+xytxo7oUDMTDVzAsIAoRgk/adYpzGolf26dJTtCNnW3AxHWs9KkPJjNg5p2VpQEI9DSIxjIkZjkAL2RDdoMtaFLcmwe4vSxxovhFs0rpPfYq4hBlR3CWn43yAC1DR1c3a0sz9yYUmQk3dtuPN7OkBU6IrZcA1y0Y1e+9mHCq9fjK4ZyHleNbtiMe/03Hsbwn2/6Q+ttX8Zw5ZKxizXPqrMctT5XVC4sSygbeJywMJh2BaMAyNoi1F28hoBvCYb5k1cEf0vUDxUaQ==; s=purelymail3; d=atomlin.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=EY1Lz4imYM0cJUCA0cdxGngSysH9TNiyHda5eMO5Ot0cSMYJGW91jaM37MRJ8mJQ0k4FxBPPho1tpGdj7yyV0Vahco+sPHvz6inno9DhyVNlsJ+qrB6Aj43CoO7MXfn4MPxIBt27heIyklm/xZRyXjknEBVerDqwH0jm5zNg9mnyU6N7QMHI/2zdyLkKHtFXme8wi5Knp/IFyeRJBtvKskja8R21BGu5m9GFFqCIU2nr064wy9BCsC4JKojpj2n9PPCQAsyg0kynEpeKFRgWR6JHXTIYmLk82jmq0Bk0Xa5JQQyRYhXcnLXKtSYHI2Yara2eX91PfAGJJKDlAXiqMQ==; s=purelymail3; d=purelymail.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: virtualization@lists.linux.dev
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -390926910;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 187923064;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 02:36:55 +0000 (UTC)
-Date: Sun, 29 Nov 2026 21:36:55 -0500
+          Mon, 30 Nov 2026 02:52:17 +0000 (UTC)
+Date: Sun, 29 Nov 2026 21:52:16 -0500
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: Frederic Weisbecker <frederic@kernel.org>
 Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
@@ -58,12 +58,10 @@ Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
 	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
 	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
- isolcpus= boot parameter parser
-Message-ID: <qqefy7igvkojp7dep5c24g6p4y3oeu5m5essjghdtzbysmlkxe@tfbwuelgvbev>
+Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
+Message-ID: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129045436.255364-5-atomlin@atomlin.com>
- <awydEtc72pVlMgip@pavilion.home>
+ <awykFNkhWy57QU3Y@pavilion.home>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -76,57 +74,120 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <awydEtc72pVlMgip@pavilion.home>
+In-Reply-To: <awykFNkhWy57QU3Y@pavilion.home>
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-On Sun, Nov 29, 2026 at 10:45:54PM +0100, Frederic Weisbecker wrote:
-> Le Sat, Nov 28, 2026 at 11:54:28PM -0500, Aaron Tomlin a =C3=A9crit :
-> > The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup(=
-)
-> > contains an out-of-bounds memory read bug when handling unterminated
-> > flags.
+On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
+> Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a =C3=A9crit :
+> > Hi Thomas, Jens, Sebastian, Frederic,
 > >=20
-> > When parsing the boot parameter string, the logic expects flags to be
-> > comma-separated. If a user passes an unrecognised or legitimate flag
-> > at the very end of the string without a trailing comma (e.g.,
-> > "isolcpus=3Dunknown"), the strict strncmp() checks will fail.
+> > This is version 17 of the series enabling multiqueue devices and manage=
+d
+> > interrupts to adhere to CPU isolation constraints. The series has been
+> > rebased on v7.4-rc1-3893-g946d9ed1aa02.
 > >=20
-> > The execution then falls through to a fallback for loop designed to
-> > skip the unknown sub-parameter. This inner loop consumes characters unt=
-il
-> > it encounters either a comma or the NULL terminator ('\0'). When the lo=
-op
-> > terminates due to hitting the end of the string, the str pointer rests
-> > exactly on the NULL terminator.
+> > Background and Problem
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 > >=20
-> > However, immediately following this inner loop, the code unconditionall=
-y
-> > executes str++. This advances the pointer past the end of the string
-> > and into uninitialised memory. The outer while (isalpha(*str)) loop
-> > subsequently evaluates this out-of-bounds memory. If the adjacent byte
-> > happens to be alphabetical, the parser will continue reading garbage
-> > data, potentially leading to undefined behavior or boot anomalies.
+> > Modern multiqueue storage controllers (e.g. NVMe devices) typically
+> > allocate one hardware queue and interrupt vector per possible CPU. When
+> > CPU isolation is requested via "isolcpus=3Dmanaged_irq", vector spreadi=
+ng in
+> > irq_create_affinity_masks() still distributes vectors across all possib=
+le
+> > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterward=
+s.
+> > However, that filtering only works when a vector's affinity mask contai=
+ns
+> > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
+> > isolated CPUs receive dedicated vectors whose masks contain no housekee=
+ping
+> > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, lea=
+ving
+> > completion interrupts for I/O submitted on isolated CPUs targeted direc=
+tly
+> > at those isolated cores.
 > >=20
-> > Fix this by adding a bounds check immediately before the pointer
-> > increment. This ensures the parsing loop cleanly terminates when
-> > reaching the end of the boot parameter string.
+> > Proposed solution and architecture
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
 > >=20
-> > Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unk=
-nown sub-parameters")
-> > Cc: stable@vger.kernel.org
-> > Reviewed-by: Valentin Schneider <vschneid@redhat.com>
-> > Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+> > Rather than introducing a separate "isolcpus=3D" sub-parameter as explo=
+red in
+> > earlier iterations, this series fixes "isolcpus=3Dmanaged_irq"
+> > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library=
+,
+> > generic IRQ affinity allocator, block layer, and virtio-fs:
+> >=20
+> >         1.  Bounded topological CPU grouping
+> >=20
+> >             lib/group_cpus introduces group_mask_cpus_evenly(), a bound=
+ed
+> >             counterpart to group_cpus_evenly() that confines NUMA and C=
+PU
+> >             locality grouping strictly to a caller-supplied cpumask whi=
+le
+> >             preserving two-stage (present-first, non-present second)
+> >             spreading for CPU hotplug safety.
+> >=20
+> >         2.  Managed and reserved IRQ affinity confinement
+> >=20
+> >             The genirq/affinity subsystem queries
+> >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and pass=
+es
+> >             it to group_mask_cpus_evenly(), restricting managed interru=
+pt
+> >             vector calculation and distribution exclusively to housekee=
+ping
+> >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or de=
+vice
+> >             configuration queues) are also confined to housekeeping CPU=
+s by
+> >             default via irq_set_reserved_mask(), while remaining unmana=
+ged
+> >             so user space can adjust their affinity after probe.
+> >=20
+> >         3.  Block layer and virtio-fs queue mapping
+> >=20
+> >             Both blk-mq and virtio-fs bound their queue counts to the
+> >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeep=
+ing
+> >             CPUs to hardware/request queues first. Any remaining possib=
+le
+> >             CPUs (including isolated CPUs) are then distributed evenly
+> >             across the active housekeeping-backed queues, allowing task=
+s on
+> >             isolated CPUs to submit I/O while completion interrupts fir=
+e
+> >             exclusively on housekeeping cores.
+> >=20
+> >         4.  CPU hotplug protection
+> >=20
+> >             To prevent I/O stalls, the block layer rejects hotplug requ=
+ests
+> >             that attempt to offline the last online housekeeping CPU
+> >             serving a hardware context (hctx) while any isolated CPU ma=
+pped
+> >             to that hctx remains online (with system suspend and
+> >             hibernation exempted via cpuhp_tasks_frozen).
+> >=20
+> > Please let me know your thoughts.
 >=20
-> Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
+> I don't get all the details but I like the idea. Also I like that
+> this is enhancing managed_irq instead of introducing yet another flag.
 >=20
-> But this should be sent seperately as a fix.
-
+> Acked-by: Frederic Weisbecker <frederic@kernel.org>
+>=20
+> Thanks!
 
 Hi Frederic,
 
-Thank you for the review.
+Thank you.
 
-I will drop this patch from the series and post it separately.
+Please note that the next iteration will include a few localised
+corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
+caught by Sashiko AI review, with no changes to the overall
+isolcpus=3Dmanaged_irq design.
 
 Kind regards,
 --=20
