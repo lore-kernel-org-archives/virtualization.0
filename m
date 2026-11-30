@@ -1,105 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058983;
-	b=VCd5ttcvDMmA0S4QZS0mwR1FOxNAP0cFKpWQoHxgi3AN0KnmUJbah2EX0IzjVnE5rzJC
-	 TZ3Vcy3nrFl6OMiwt+yEJQAi51btJiHpWvJ42QE7zOTaWqDZJjNeScCSdkpV4SaqRj2TE
-	 0iUInEGGxnlGNYFrz5cBQxaPn+Vso64LxQGpLr2pTMpnoy+q/QfWBfG7inCa07SCESrwz
-	 QYZzhid7d3djbnv79EwYMMe+LML1O3mbKmc+Dxx/FlTrSXFBdTYwwLpyxC/xOPMGSYHtW
-	 U6Yqi/4K6XyPTtgEPIVQc7N/Pgz59jLWLXwbaRi37sO4IN6pwxX0oWOc9+egWrvGMHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058983;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=riq4Vz3MjNKChjPzPN8jugjfFySNttO73Cw2yZRICQ8=;
-	b=Z5eOZfg4ucuKI4ArnP7sfCCd1DQDhST6tWV5qHpjcGuEdbnaDefWNp/m8CD2e/wBSA8t
-	 AZWtqGyVpQlIjvnehNI5XFqEFMzsVym9F8agD8UcY97UZTavzdGJNXbCec5vfgFQ2Lxfj
-	 PyDGJGf4b5ZVmMbdmjVMhYHSf0Vuoli9qbQRVD0aAvXFuL9t/oNvtp9rSIh+h+BYqRIZ+
-	 vtzMBkdS5CqkyPbsI4BAmnlKi3/ob7AhOL5eNZ4IaDb0/uxfrXahorOfcF4BNQ8FzWb8o
-	 8257mpqxg8ajcepZOYlZLn67s27Kd0N9cy5CVRRxD2kS5uwnK4v4A8EPsclTQfzJokw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OcG22hVy;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796060436;
+	b=rtKBt+Bu5hXOw//0ZOsQFsClOvRCRHg3vL6ekOAwYem6ZDYMsjOWx0HgDfWpDbdveo1u
+	 orluQVO3K+A8pL20nojVt4SAH1zOr6kvPb8jvgSrgYYr6bmB1Gh5VSwZ7QWcAb/LhuZ56
+	 6uVzSZFc1uuCX16YAassm54BRHkK4402RXGJh+afa5A4zma8YeqBt6be+LVfjvErDCHmT
+	 P+mB5IKEHJXRlaJedzpYIofGWFYIQGbOuRCKPKtJegm0g5jPX1GQq+lKFqu8bWpb4j7bg
+	 8+8r+FwrrVPF9gNZ48Rj0v/xJriMEZwaeRDpZDDz+G/cns5xG/YoRztwyOGknxpF6Cg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060436;
+	h=Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+	b=wqAN+JG2lnt+VpuunflFoWsza5w3KkYJFLHLJ8T/apSYS8KfZ1SMWWzqSNqzrixfConh
+	 3cie9V5/jd3IjSKM3G97yNYwYn/PjCpjSupqnErQwjiGdh2U+I2MCgdsYCv6Ywuj9XrvD
+	 B89aTBjtSPFjteZjKvjQcME2OPgOQmQ9DcctyzptzD+Aqn29iIsHjxhTD24CnulsLGQPt
+	 iSgeO6czN73IcdWMYEY9yVZAS9MlkbLlnReaI78ppS6TJNaPNav7w7QVVW1w5yl6yy0mv
+	 cWX84YK4pimyjqo42AradTp1Amxt94q84CzkZ27hIpbgLvGZUcA2rJD1SW4dPj6syOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J16tNHQG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.133
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48BB606A329
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 17:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A48BB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DE1606A682
+	for <virtualization@lists.linux-foundation.org>; Mon, 30 Nov 2026 17:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OcG22hVy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796058981;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=riq4Vz3MjNKChjPzPN8jugjfFySNttO73Cw2yZRICQ8=;
-	b=OcG22hVyjX5rptSbWct1MzZIeLKZIMZWSwklSRef+4glSjKXNZBXtaGMuuVR249GzNsp59
-	1V4c2srPCXLrtMDp3slJYAn+EY+YXgH0I/Wz7I9L2tmkjZYs11UIgr7WTIHhJB0ejr1Q0o
-	LvosY+EMrD3sJi31DZZv/DngTL2YPHc=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-681-wnR-tZhqNNmeLyLCmQynOA-1; Mon, 30 Nov 2026 17:16:19 +0000
-X-MC-Unique: wnR-tZhqNNmeLyLCmQynOA-1
-X-Mimecast-MFC-AGG-ID: wnR-tZhqNNmeLyLCmQynOA_1796058978
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-499ca65ae87so5123618f8f.1
-        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 09:16:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J16tNHQG
+Received: from localhost (localhost [127.0.0.1])
+	by smtp2.osuosl.org (Postfix) with ESMTP id 1E20340185
+	for <virtualization@lists.linux-foundation.org>; Mon, 30 Nov 2026 17:40:36 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+X-Spam-Flag: NO
+X-Spam-Score: -0.35
+X-Spam-Level:
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id v7fRVT3y9lFl for <virtualization@lists.linux-foundation.org>;
+ Mon, 30 Nov 2026 17:40:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 22C6B4016D
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796060435;
+	b=h6LIKVXdUMMgGhdWqyGG9guExjA3uSzKRWhALliv4ULhc+ia+7O4IneREQDrgSe/HqVy
+	 x7ph39ci8NQVm8WWqMH+yYsl2jDe/r9gNJLOddbYD50SAVuva0y6mKNKqYMUnQMBvZIIy
+	 FY5uPO6MvG+zM0Wt0mDZr51FaoyxfizXh0CpsHhbQwxQf6XfdIG34apa8cZ7+Fei/hmT6
+	 RCHaxJXRA71EcALWhtO67AnLdqyI7Q4jCxI+e8+QHjFFTxkO1cX5U3NnSOm/fAthWgFuS
+	 s3XVL0FD3rpW3HhfIkWx21kTdnugzjWD/7Hfo7QM0TDR9yEQvo6v2HC6C0ljyz6e1Ow==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796060435;
+	h=Received-SPF:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+	b=c0Qc65KHx35JTaTE8ArYBqCTm0kUEN6e+8XU+rO/zdjRZTduYxRvQVp/6jaLlhDAxQs5
+	 xz9/rpI3NxSd0QNERFNxtQnPmJ9380vYEtA6S/cV9ihwXVMdzW/bl3pu77AGdu4fE2W1B
+	 uOzmuVA685YdnAn9hs91ZMAnuGzSg/2VirTNSX7xQMiKaJlTY8jH4rFuIXlm4xlcNXvhB
+	 hA11beqLqLZLJQW9YT8c9mPKBu4VZcadTasmtcpohMUfWw1SCLUB6vcE4+GPVFbB+v68P
+	 O2T3FjJLlhDZHdskDSSYeaEoaWp7HNfVs/S3yfz2Thf/nXdriEInsDuf1SUt/KgNs7w==
+ARC-Authentication-Results: i=1; smtp2.osuosl.org; 
+	dmarc=pass header.from=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J16tNHQG;
+	arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com; envelope-from=ukleinek@baylibre.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp2.osuosl.org;
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J16tNHQG
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com [IPv6:2a00:1450:4864:20::42c])
+	by smtp2.osuosl.org (Postfix) with ESMTPS id 22C6B4016D
+	for <virtualization@lists.linux-foundation.org>; Mon, 30 Nov 2026 17:40:33 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so9830990f8f.0
+        for <virtualization@lists.linux-foundation.org>; Mon, 30 Nov 2026 09:40:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796060431; x=1796665231; darn=lists.linux-foundation.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+        b=J16tNHQGezSgrNEYm4P6YmiBCHVQroBxD2BjFSVZyWrLfkUGSi49H51aHY5O1QE3kT
+         6o7nz3mYpK14OyotJeaTVhlgBcMzf7U/iNQldqVIjRdeLP8Gs8c6OSn8yoIwGLVfQkBq
+         qbl3xPGpHgtwfCfbfhg2PoA0gC7V/kpeLKgoGkK2c+sQNOSNb3M7h4enk41claSbwwu9
+         zsiBsCHWd+PA/rblC/IM1zMlJ0iE00X8iCB0KO165VJEYDSCOBi/6z54pSysnJ+Li0C3
+         PNbVVg06gg+GDLMi+WTOKUPcYKZLdmc6CWdOTxVETCBPvOuK6b8dY9GhmToz9nMrpP19
+         CyHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058978; x=1796663778;
+        d=1e100.net; s=20260707; t=1796060431; x=1796665231;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=riq4Vz3MjNKChjPzPN8jugjfFySNttO73Cw2yZRICQ8=;
-        b=xLBWBYRuqNAbCVQ8D7bfjzLYdkUdHgdOQ0Zf5QrsD1RWl4GX0nbJMEKlab92Q0DeK9
-         Bp1qK+FNxcYMK8lavSas+8uK3eHCVzlO7Equfl7ix+yIxhcowuLZddIEkiV8MP06ZuVE
-         hcaeDqdQqpvVqrOYbEfbcdIxBWSXujD7a6K+JDRyzYgGdIi4ZocVO27Ep/+xiaaHidVw
-         /oNKfy+ROsTc0uAA88O63EqjQdegiTPaJ3LV+w5C+vRTte9M9Lazr4p4fEC0G2l7NyH3
-         E2GKLa2LZZSd6k2N2LiSLnUB7iyXTIkMQqR8O/K1jUadBH6v1bWLZbwRfK3JGzpTDXRQ
-         u+3g==
-X-Forwarded-Encrypted: i=1; AL+hErGimtQXwaCKyx+UfYG8dkaELzNuBwg/isgxM4kXGD85u+Rcz57DwyU3OUtepadvHgCx7/BkxERc9Era6jwSbw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8ErKLYcDITiFaig6mmWg0Mgaord65QXPRM2xx5auYqzB0Kkp6r
-	3jCspsk79AXL93Mf6rsjGT0MblQls8Q5bi4Q833ENk1cHUOewpqpnp5vYie0bY7nlh2//f+VZQ/
-	fBds/Zbw/hD/ChajnNegZE2FBMpR1lyMhc7P1Olh8GmPQauzVEJQKgvRlxz6KXN7UHQbl
-X-Gm-Gg: AZFdTZfcR4KIrc9oGORLxu1ddncgUd2J5WBoEv5Vnc5S38ZsKIphc7DEtbCECO32deA
-	CuPqdMjMNLYocaN4WJ4+XuUiv4vOkPGIRGDrqr9xzsC+xpXYATlyTbTln7ej9ioIIS6XttDiBsm
-	ok0fDpojO5GHgXDFNFx7OJm1LXU1A2TmV7mET+QjoXf2GvZsSUmy2TrpXKFG119YaQspOoFPHaN
-	6Xaq9077KGUUqtf+T6t4yAGWl9I8FPxCz4t4GcZM3AOjSvHhEWbqFsDOgqQi4+RwPIhOpjEETyN
-	sjAjQhFL8ErJRngYlFnxk+W7PNMk2B32cFzhJLcEaLgqPV09wm+5vo+g+7IWn2vYD5yN1x3aiNu
-	xiuGjEF6wIi5SOIg6POIW9c1JY1sBvSPS6Kj+IrG1+so=
-X-Received: by 2002:a05:6000:2288:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4abab6de737mr62399587f8f.2.1796058978160;
-        Mon, 30 Nov 2026 09:16:18 -0800 (PST)
-X-Received: by 2002:a05:6000:2288:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4abab6de737mr62399498f8f.2.1796058977470;
-        Mon, 30 Nov 2026 09:16:17 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm67832250f8f.58.2026.11.30.09.16.16
+        bh=sEXP+2OQmCsvlwiOjXo4zj+/IfN6xvvsLAriaFptYII=;
+        b=wU0aw970w02uGIP1GW2764B0X4BWNcOA3bE8udswQhEif7kFB27zkto1q8ryycEc9w
+         MPcqPhhv8HykRAXAN+Vk/vrhJNAf6IbpJTsmsTzZfrSDpBbfzfRmgrBerOqSXKXqC2Xf
+         X8nW7MnyQ5bVy2SiQHnxAFMTFFdVVAJuw5zFYDly4s/Ae8EuTpvJmnX/XYQmXfORYVv8
+         6ZKLvLMTwqomL8PyrMFkJVgmZ7GvYoN4nHEZGMC5IevJ1git+nkLQElBbdKLPLccayFU
+         MknBq4fDhImRyJO0NKopH57Sogdq1YYSCIio7drsnadEOR7ks1ilt2J9eFiR9UMa7FZI
+         QFXw==
+X-Forwarded-Encrypted: i=1; AL+hErHmZuCR6M1mKFrDrAT2p62cuo4n751ALSeZJkaVWrL7cO4zbdLRZMcs55ux9tXA5LOXxtGP6ifB3WCed5oi1Q==@lists.linux-foundation.org
+X-Gm-Message-State: APuU4Z/mqgTZNmfXbdv+Lqq+yBpkPCuTE1OCJSFEWVwWbUCLlQPEtaAY
+	c8V7Gu8ZlyWphpL8VHT0u6TBdjIJ8urg6BIsLTAEwVxHeJg3wNVRL72IHb0qCUX6iF4=
+X-Gm-Gg: AZFdTZd9n0erAUIC6iWkgAtBcaVTwbaJ03Mc6jMC264uzWTcS1P85cEdEDAKJXforGv
+	7wpVUJjMDOOGc9JU47HI3zx8aLH1XQ/03mNBVr4Gm8grByGJg4ioKUVU9dWhxz1D8cy6ueVaK6O
+	ClFoBQXWUs1GXqxXVTyC23koZe9ka3OYI6atgJbMlWe4lnmUxirf50RuA1Nh/B+c7SJewv9pV2u
+	jYhWIxZqGHx63VYYq+hmSQssoIKjRYSZLkSUY4IBV2ZfPs0sAGdnwglkvcKN/3oq9J1DgDf7Dmf
+	IWtLbZ8Erw2YyALBEjRkTyH46AIB3Wp/+uNvq/Q1WInXKOoJZYSvGnqOcMxeQ4+vSCdRXPx+/3p
+	Dxrttz9r7LFlCcukbdfWr2onu6bFbq3Oerr6zvtrLjEHgW8gglBrtLHqA3Qhfwm1o43UBIgKoBN
+	TjREL2NewnmTn+kdwgV1J/KUcSAklikoFJ/z4qsuNfO+Qr+1noXQRNdlDuLgAShBeLteGhkarLO
+	14mmnYGsfsrvl9ckrn//0YiV68zFGX81GcRXU9ymniHqIAY7RckaMDwMBdwpVgf7D9sh9OmqsG5
+	LxHRQOqfrblN5+L8YxDnM2GlsfcngH0onD+DsXqMjtj5Fy4AutVNjvUeaP1T8C2Vq+7sGWblqnC
+	xXLdQxsaZGOU1w8kG
+X-Received: by 2002:a05:600c:b85:b0:4a1:f720:74cd with SMTP id 5b1f17b1804b1-4bb8892ca5amr686724355e9.24.1796060431046;
+        Mon, 30 Nov 2026 09:40:31 -0800 (PST)
+Received: from localhost (p200300f65f125a08442a8896ffafbf0f.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:442a:8896:ffaf:bf0f])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884b39b6sm879800775e9.12.2026.11.30.09.40.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:16:16 -0800 (PST)
-Date: Mon, 30 Nov 2026 12:16:14 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Dragos Tatulea <dtatulea@nvidia.com>
-Cc: "eperezma@redhat.com" <eperezma@redhat.com>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
-	Jason Wang <jasowangio@gmail.com>
-Subject: Re: [REGRESSION] vhost_iotlb: bound map allocation in add_range
- breaks vhost-vdpa on hosts with fragmented memory
-Message-ID: <20261130121224-mutt-send-email-mst@kernel.org>
-References: <0f51918f-88c9-4930-ae5a-616bbe73e7cb@nvidia.com>
- <20261028085839-mutt-send-email-mst@kernel.org>
- <808a6e4e-085d-4723-9489-f17f023949c0@nvidia.com>
- <20261028110041-mutt-send-email-mst@kernel.org>
- <ffef2498-eaba-4349-bdf5-7b035052ae80@nvidia.com>
+        Mon, 30 Nov 2026 09:40:30 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:40:29 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, kvm@vger.kernel.org, 
+	virtualization@lists.linux-foundation.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com, francesco@valla.it, 
+	gubin@cmss.chinamobile.com, jasowangio@gmail.com, jhubbard@nvidia.com, 
+	karthiproffesional@gmail.com, michael.christie@oracle.com, oss.patchbox@gmail.com, 
+	sashiko-bot@kernel.org, shakeel.butt@linux.dev, shunsheng1218@gmail.com, 
+	stjepan.poljak@gmail.com, syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com, 
+	virtualization@lists.linux.dev, yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com, 
+	zhaoguohan@kylinos.cn
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+Message-ID: <aw20CBoztBUHo2O-@monoceros>
+References: <20261130105008-mutt-send-email-mst@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -109,228 +143,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <ffef2498-eaba-4349-bdf5-7b035052ae80@nvidia.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 1_HFIyrHUdCI-pICLG99fF_RVrwF2Es4erKdHdpwK3k_1796058978
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vh3zhuhpbt7durcn"
 Content-Disposition: inline
-
-On Fri, Oct 30, 2026 at 02:47:13PM +0100, Dragos Tatulea wrote:
-> On 28.10.26 16:17, Michael S. Tsirkin wrote:
-> > On Wed, Oct 28, 2026 at 03:46:05PM +0100, Dragos Tatulea wrote:
-> >> On 28.10.26 14:05, Michael S. Tsirkin wrote:
-> >>> On Wed, Oct 28, 2026 at 01:44:30PM +0100, Dragos Tatulea wrote:
-> >>>> Hi,
-> >>>>
-> >>>> We've started seeing regressions for a while in our verification CI for
-> >>>> vDPA Live Migration tests. Occasionally the FW returns a syndrome
-> >>>> related to invalid mappings during device reset.
-> >>>>
-> >>>> We've narrowed this down to commit 1ed35ac7f3fe "vhost_iotlb: bound map
-> >>>> allocation in add_range" which limits the iotlbs to 2K by default. On a
-> >>>> host with fragmented memory you can get easily more than 2K entries.
-> >>>> This results in truncated/incomplete iotlbs mapped to the device and when
-> >>>> the rings happen to be outside of the first 2K mappings the FW will complain
-> >>>> because it got addresses that are not mapped.
-> >>>>
-> >>>> I'm not sure how to fix this though:
-> >>>>
-> >>>> - LLM suggests setting the 2K limit only in VA mode and using 0 as
-> >>>>   before in PA mode because PA mode is limited anyway. Does this
-> >>>>   work?
-> >>>
-> >>> Well no, we do need the limit in PA mode I think.
-> >>>
-> >>> But we should maybe  bound from what's actually being mapped rather than
-> >>> a fixed count. e.g. X entries per pinned page?
-> >> You could have many 1 PAGE_SIZE mappings though. It wouldn't help
-> >> then.
-> > 
-> > it still mostly is 1 entry=1 pinned page
-> > 
-> > sharing is possible but uncommon
-> > 
-> >>> Bounding by bytes instead of entry count is another option.How to get this limit from userspace though? Would RLIMIT_MEMLOCK
-> >> be an option? Although `ulimit -l unlimited` would need to be
-> >> capped to some value...
-> > 
-> > guest ram no?
-> > 
-> >>
-> >> Also, if the entry limit is still there some kind of precedence between
-> >> memory and entry limit needs to be decided.
-> > 
-> > I'd steal a page from rlimit then use that for the entries, when out of
-> > that - steal another page.
-> > 
-> Do you mean something like this [1]?
-
-I worry about poking at mm internals like this. No nice helpers
-to use? Maybe add some? At least pls Cc mm people.
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
 
 
-> Remaining questions:
-> 1) Is it ok to delete max_iotlb_entries? Or keep it initialized to max?
+--vh3zhuhpbt7durcn
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+MIME-Version: 1.0
 
-then we need some other limit, no?
+Hello,
 
-> 2) Is it ok to delete the module specific max_iotlb_entries param? For
->   example mlx5_vdpa_max_iotlb_entries. I don't see much use for it ...
+On Mon, Nov 30, 2026 at 10:50:08AM -0500, Michael S. Tsirkin wrote:
+> Sadly, a bunch of issues still left. Working on testing and merging.
+> Notably vduse is still borken, and v3 of a fix just landed in my
+> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
+> [...]
+> Uwe Kleine-K=F6nig (The Capable Hub) (1):
+>       virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
 
-you are the guy for mlx5. I thought it bounds some other resources?
+While I appreciate that my patch goes in, I'd expected it to be merge
+window material and not go in this late in the stabilization phase. So
+if you respin before Linus pulls for further fixes, feel free to drop my
+patch. (But then please schedule it for the next merge window :-)
 
-> 3) Shouldn't the core or the driver track holes encounter due to
->   incomplete mappings? It would be good to not give bad addresses
->   to the hw/fw...
+Best regards
+Uwe
 
-Big issue is userspace isn't really prepared to handle
-mapping errors.
+--vh3zhuhpbt7durcn
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
 
-> 
-> Thanks,
-> Dragos
-> 
-> [1]:
-> ---
->  drivers/vhost/vdpa.c | 72 +++++++++++++++++++++++++++++++++-----------
->  1 file changed, 54 insertions(+), 18 deletions(-)
-> 
-> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-> index a4d0ce3dac04..224f950a22bd 100644
-> --- a/drivers/vhost/vdpa.c
-> +++ b/drivers/vhost/vdpa.c
-> @@ -34,19 +34,18 @@ enum {
->  
->  #define VHOST_VDPA_DEV_MAX (1U << MINORBITS)
->  
-> -static int max_iotlb_entries = 2048;
-> -module_param(max_iotlb_entries, int, 0444);
-> -MODULE_PARM_DESC(max_iotlb_entries,
-> -		 "Maximum number of iotlb entries. (default: 2048)");
-> -
->  #define VHOST_VDPA_IOTLB_BUCKETS 16
->  
->  struct vhost_vdpa_as {
->  	struct hlist_node hash_link;
->  	struct vhost_iotlb iotlb;
-> +	/* pages charged to RLIMIT_MEMLOCK for the IOTLB entries */
-> +	unsigned long charged_pages;
->  	u32 id;
->  };
-> 
->  struct vhost_vdpa {
->  	struct vhost_dev vdev;
->  	struct iommu_domain *domain;
-> @@ -75,11 +74,41 @@ static void vhost_vdpa_iotlb_unmap(struct vhost_vdpa *v,
->  				   struct vhost_iotlb *iotlb, u64 start,
->  				   u64 last, u32 asid);
->  
-> +static inline struct vhost_vdpa_as *iotlb_to_as(struct vhost_iotlb *iotlb)
-> +{
-> +	return container_of(iotlb, struct vhost_vdpa_as, iotlb);
-> +}
-> +
->  static inline u32 iotlb_to_asid(struct vhost_iotlb *iotlb)
->  {
-> -	struct vhost_vdpa_as *as = container_of(iotlb, struct
-> -						vhost_vdpa_as, iotlb);
-> -	return as->id;
-> +	return iotlb_to_as(iotlb)->id;
-> +}
-> +
-> +static int vhost_vdpa_charge_maps(struct vhost_vdpa *v,
-> +				  struct vhost_vdpa_as *as,
-> +				  unsigned int nmaps)
-> +{
-> +	unsigned long pages = DIV_ROUND_UP(nmaps, (PAGE_SIZE / sizeof(struct vhost_iotlb_map)));
-> +	struct mm_struct *mm = v->vdev.mm;
-> +	unsigned long lock_limit;
-> +
-> +	if (pages > as->charged_pages) {
-> +		lock_limit = PFN_DOWN(rlimit(RLIMIT_MEMLOCK));
-> +		if (pages - as->charged_pages +
-> +		    atomic64_read(&mm->pinned_vm) > lock_limit)
-> +			return -ENOMEM;
-> +		atomic64_add(pages - as->charged_pages, &mm->pinned_vm);
-> +	} else {
-> +		atomic64_sub(as->charged_pages - pages, &mm->pinned_vm);
-> +	}
-> +	as->charged_pages = pages;
-> +
-> +	return 0;
->  }
->  
->  static struct vhost_vdpa_as *asid_to_as(struct vhost_vdpa *v, u32 asid)
-> @@ -114,14 +143,11 @@ static struct vhost_vdpa_as *vhost_vdpa_alloc_as(struct vhost_vdpa *v, u32 asid)
->  
->  	if (asid >= v->vdpa->nas)
->  		return NULL;
-> -	if (max_iotlb_entries <= 0)
-> -		return NULL;
-> -
->  	as = kmalloc_obj(*as);
->  	if (!as)
->  		return NULL;
->  
-> -	vhost_iotlb_init(&as->iotlb, max_iotlb_entries, 0);
-> +	vhost_iotlb_init(&as->iotlb, UINT_MAX, 0);
->  	as->id = asid;
->  	hlist_add_head(&as->hash_link, head);
->  
-> @@ -978,9 +1004,11 @@ static void vhost_vdpa_iotlb_unmap(struct vhost_vdpa *v,
->  	struct vdpa_device *vdpa = v->vdpa;
->  
->  	if (vdpa->use_va)
-> -		return vhost_vdpa_va_unmap(v, iotlb, start, last, asid);
-> +		vhost_vdpa_va_unmap(v, iotlb, start, last, asid);
-> +	else
-> +		vhost_vdpa_pa_unmap(v, iotlb, start, last, asid);
->  
-> -	return vhost_vdpa_pa_unmap(v, iotlb, start, last, asid);
-> +	vhost_vdpa_charge_maps(v, iotlb_to_as(iotlb), iotlb->nmaps);
->  }
->  
->  static int perm_to_iommu_flags(u32 perm)
-> @@ -1011,13 +1039,18 @@ static int vhost_vdpa_map(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
->  	struct vhost_dev *dev = &v->vdev;
->  	struct vdpa_device *vdpa = v->vdpa;
->  	const struct vdpa_config_ops *ops = vdpa->config;
-> -	u32 asid = iotlb_to_asid(iotlb);
-> +	struct vhost_vdpa_as *as = iotlb_to_as(iotlb);
-> +	u32 asid = as->id;
->  	int r = 0;
->  
-> +	r = vhost_vdpa_charge_maps(v, as, iotlb->nmaps + 1);
-> +	if (r)
-> +		return r;
-> +
->  	r = vhost_iotlb_add_range_ctx(iotlb, iova, iova + size - 1,
->  				      pa, perm, opaque);
->  	if (r)
-> -		return r;
-> +		goto uncharge;
->  
->  	if (ops->dma_map) {
->  		r = ops->dma_map(vdpa, asid, iova, size, pa, perm, opaque);
-> @@ -1031,13 +1064,16 @@ static int vhost_vdpa_map(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
->  	}
->  	if (r) {
->  		vhost_iotlb_del_range(iotlb, iova, iova + size - 1);
-> -		return r;
-> +		goto uncharge;
->  	}
->  
->  	if (!vdpa->use_va)
->  		atomic64_add(PFN_DOWN(size), &dev->mm->pinned_vm);
->  
-> -	return 0;
-> +uncharge:
-> +	vhost_vdpa_charge_maps(v, as, iotlb->nmaps);
-> +	return r;
->  }
->  
->  static void vhost_vdpa_unmap(struct vhost_vdpa *v,
-> -- 
-> 2.55.0
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNtQoACgkQj4D7WH0S
+/k5uTAf9HLjTl73tvN0lzsqLISGnk7gOT/o5x9xJczJE/xJWJRYuRv8kKFnoFugT
+NMypzr6czofUotzCmIQaICxLCmJpErb5/z+9w0QJ4Debrtbjl055YsiiJzxRGgcB
+AdFBboTuGCPI78a8YJp59vi38fwGaXt2DKaGj09H5E04jMjIQl/DbE3mycgehMJt
+zibhxtHgksEFJ55l4jbHhtSgoT3FoNukikJu4qn+uC2vruhv5pUg1AICO7wEzNIq
+y65j9kF+n5qI1o/Nm4sKbxmpl3OYERD5hthM2+tRv42YaqMGLFYY6ty3DVxXHcQQ
+HmdwU2oUM9lEkiN4Sef96k6W01p73A==
+=aFay
+-----END PGP SIGNATURE-----
+
+--vh3zhuhpbt7durcn--
