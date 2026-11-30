@@ -1,93 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042678;
-	b=yuS70dq44uoTlmW2bv/kiKBWJNpgKeZe2Zh6uWXQfRsMJ2/W+BqG0MR9BPLIpAgFocHk
-	 jBgzXJ8hH2Ad9x0lMSarA5vbkjkPetX71AlMtITuVp11E9MSqEj8rcxeGwee5OhPa7OTQ
-	 0lnJpQI/AJh1kRNHlBRCc8+jfML+Z9sIQWRdarFMnZGmh0vss/5GgtcR9IjqB/mwil6qt
-	 XynEX6rqumgtCTvGojGYSkuTe6tQxtEm8q1NidY8cAK/9pkqJPgZfa1L4PYXaeXrw7VjR
-	 D6aZlFCrEGgB8xJKtWwV1qnX6EOLWkZOr0pHXpwBYmFPESvTK1K1BNkKLv3a1ET2hpg==
+	t=1796043073;
+	b=QMH8ubHerpk/lMi0vUjk9vQo21MsDoSYogckB+yDZX8+Ht7Jl3rBcBjUq83Q/ApRbijP
+	 4kfJKx/3RZG33nigQ+VcmfNvslopwFLiMeA+L+UvorHtpj6MDcr0kSBCGxtPKx1yn0xHC
+	 frApIQsJP3ZN0F1Ez1AintJVzC33XKIj0HPriP32xXvbOOdYavbzhLKeJRCsyAjWYlrI5
+	 Q295HNUqd/q3U62x5LVfTShiD2hJyUDw5OZc+zmbgeSViMoP9IqbdeglHKvzJk7F/8O1f
+	 1oZGi/2E4p7xIJmnnsQJIFqllLY8sTPppvDElg37uGOdzBYDp6ccFSkyFi6fFIw2nbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042678;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OywimRx4B4+0lug5dNoYMKqYffDYXd/AM6MYslcLV9s=;
-	b=nE0EzmXgtWX7WCUpMal/lI+gzGEo1rwm0yiiT6us0MuNVHSG+Ec/ak1XHyuAPrD2mmdm
-	 +7MZcl/l49eol6ucjntvAWBfk65MlfbVtOxWzzkI4CzKeudwNKdu5gox4r9aDZYoCURhp
-	 ydibeJSskoLttgGYMDp/vPuxrDr2RBWqK1vfNmjB4qkQlHkksqdX2ZVwo36gSaIG2jmWz
-	 NNgXKHpME5fY2ebb5OpyPTywHVkRuWWRl+OzAV/t4XxJdQpdJR84+ReDYg5y/yhu5WCMj
-	 RdgVXRMqQSjyZmGhT+B3JsqFhg8g48d5jTzUAp+KxGHbTB21SIgyEp9Su8DuHaP7vqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043073;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=536uynw1y6RQbWWyCSj3jN4Z0zAcqDLBbAzsRxGPFVk=;
+	b=BWYzFo36BnkSVLZky40Ayq0jcJTM2Xvf5FaqtdDGKuLN0Q92oEvJ7VzC35xGDqKTg/wJ
+	 UYWeEkt0TY+yWth3ubWekLcqKFkpYMS9AoAi+NrD7MxG7IYh3PznQ2o2npc8K79h/iLuA
+	 UFq0ym5jVOXzB6W8WAjKSFvBHuFSTLrmxXDGOdxmUy2/oHrjiTXI1q3tN4x91L0Y79IL4
+	 7Lw8RvlKxXH/xmIC/wJF0zob8qN0wqmBAGz+2WzTSvpy7nm/oBS5K6/JsPkR0L784/NV5
+	 XjEubtabh9TkPBpLea+0pnhERc2+FYzy3zubUnSXft8pEUFXz43nJ4v7A1dfOdxP9bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dfq4CDtk;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EVJpjn1l;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 813B8606A320
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 813B8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEA5606A31C
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DEA5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dfq4CDtk
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso4550442f8f.1
-        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 04:44:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796042676; x=1796647476; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OywimRx4B4+0lug5dNoYMKqYffDYXd/AM6MYslcLV9s=;
-        b=Dfq4CDtkuoJK4QEIWW6eZOtv+1O0AYKK+utrNZFkTtt7WWXClkzzZa1iysZcGAL6UD
-         KjAE0SI5XgxI31DQ08nDdZJk18wgh6CmV/NHvIjwfGEFFqCxLvS9GD9J8OjMRI0MDpGj
-         +awf53wrJ2AnEwcz/fpqpCTeIy7vaQZxUV7QhaQZF/NJCDy+62tNil0Vgc/1qpw/u+b8
-         MveOUGJX4c3owWOGRZ0MAGJPueO5EOUBNtf1iwpLlqTCDbcxORT5zdgodpEneyVBALYW
-         LSU85Z8cpYMWYV2H2PgHfEXi7+8cOimDMqiu7D3nPKikdaiUpxc8XlEmX9ent+Z4eNSK
-         wQgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796042676; x=1796647476;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OywimRx4B4+0lug5dNoYMKqYffDYXd/AM6MYslcLV9s=;
-        b=OCEbiUVXHiM4jULAF5WROasuTgHrqFhkmK0OsLZlBazGa5cAiGUusQ2n2+o9NlqlA9
-         /k70G80ymX20LkuZPVaT9zm+xgJLe195ukjDaaMRZezYHZg07Y6ImF6WO02zno6VUfZf
-         u2wmZN3qbXoe21PhGymMNPHiduz/v7n8FIkvhWWt+EfZgXNh+SYLFD0mS8xBpeeJ6yav
-         UHDHct8m2ZyG+y6rv1tbk/R5N36QjyqdOdmr2N93s9iFYQzraClg7atWywsQgE++nYRb
-         vQGnFHvaM+eVzbzMCO6yEzVDXOnqUrLDGKjzZSYTi9l6MtiSlkb+IM8x+B/M5Kn+u60z
-         U5zw==
-X-Forwarded-Encrypted: i=1; AL+hErHvM57hHDgifvb3CK9BSizoVxZcUalsnvdSLlG/TPpBac5/c6h1ziNJnch0eBgw3AlIUZojhfHqZhoo9kKZhQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8m4tJq4qNp+kLXv9mioSupFPXPRpM5lsCrJlm/ae7Ls6UeDLHl
-	hzPe7p3qjmaVAGqfjtbxFiUauxcyJrobBpUc4grcgK/92f2tl+5pEuHL
-X-Gm-Gg: AZFdTZeDW/VgS+y52e+nrhATy7a1gGFE5SrXzDnXlp91uOXSP/n7FOXp4S0+zGbIBmv
-	YlCowZUW34nMi82ZnWSfdvfLt0WtP9535c8PAV8ler8wWMmBwFv9C3GTRL6zDfgyOn57pDlyDYI
-	KTciNauAMpogdedIkAAxcALYajZhXq0AqsjOtShNxZ2mY+y6VMBTWQhNK/7CUxkt/MiejWM+tUr
-	bowJAfcaXAzLoLuNqH8IFoBOCfYplWFHUr0jcdW1R5yLxPa6W4ds6VDhWr/ONxyR2c4bAW/EiT5
-	8SKaTH8aPRs6RZmRokC0BH9HPrwHMSlWoaV6kujhz68w2/B9qhXodQX2oOocxdt0i9NBoTBplUs
-	BsLpyQ5oUR8QdeHUTfuJoXNsQ3xdmQMFR5BkPW2RX8n7Iovc6JzqJoBgc8B8ID8v2qTcGomCRHM
-	XhxWz+9kMcUT3cMB/m6jtfzukLRuKfJlg1WSkIxqupmlrqqUUdabqTxwp/bQRd4v7COhjNE66Q6
-	BJzc7zIPy89CGR8Zgu+zoMRD8cKf3JoSW/+R74RwBuJ0UFucK9lkKsq+wbMhNoMeS/y1VgOBWKf
-	AN0SWuY1fYGNFJpk3O00TuRwd72r7KUM
-X-Received: by 2002:a05:6000:1acc:b0:4c8:135e:b43c with SMTP id ffacd0b85a97d-4c8135eb4bdmr2705586f8f.6.1796042675701;
-        Mon, 30 Nov 2026 04:44:35 -0800 (PST)
-Received: from NULL.Home ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2e6dsm62120237f8f.6.2026.11.30.04.44.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:44:35 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Jaroslav Kysela <perex@perex.cz>,
-	virtualization@lists.linux.dev,
-	linux-sound@vger.kernel.org
-Subject: [PATCH] ALSA: virtio: report device xruns from the pointer callbacks
-Date: Mon, 30 Nov 2026 12:44:33 +0000
-Message-ID: <20261130124434.474178-1-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=EVJpjn1l
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Z4e21538935
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=536uyn
+	w1y6RQbWWyCSj3jN4Z0zAcqDLBbAzsRxGPFVk=; b=EVJpjn1loP2a7b22X5NKQm
+	oiFFYnJZRZYio15l/VEqqzGAt1U8lcdhg543x/xQ8M0yxw3xpg9slQCqMiWXbcze
+	LlSmeKtXe7s/Nlzg8UaJlwzo5od4I2BagnNUq1qjbTMMDjwTKtzWcfcJq0Qw4q1w
+	n0WW1YagLIm6tLOztB/ubXcQtvfnbX4EgAlTUvnS2WAeApBh+Amf9tRbzXUUQl7b
+	oGE4tadAgOhIHjwTunoLVh3eQI4hJP/wnPYCOKlddz3ptA5j8SN6yXjWrSeZALAq
+	tokG8bnKeko2kazC4zbycpU49boB0NMt5MLpim9ErPeuCy9v4hbSz2zbJk2lzssA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchfhrb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:11 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YR9A2857296
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:10 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggcqut-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:10 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCp9kD16056918
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:10 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D39D458054
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9A13A5803F
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:09 +0000 (GMT)
+Received: from [9.61.151.116] (unknown [9.61.151.116])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTPS
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 12:51:09 +0000 (GMT)
+Message-ID: <5d925678-bd93-47e7-b743-3203ca8464ee@linux.ibm.com>
+Date: Mon, 30 Nov 2026 07:51:08 -0500
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -97,85 +85,55 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC linux v2 1/3] iommu/virtio: Fix out-of-order teardown in
+ viommu_remove()
+To: virtualization@lists.linux.dev
+References: <20261129164704.279261-1-cam@linux.ibm.com>
+ <20261129164704.279261-2-cam@linux.ibm.com>
+Content-Language: en-US
+From: Cam Miller <cam@linux.ibm.com>
+In-Reply-To: <20261129164704.279261-2-cam@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MCBTYWx0ZWRfXwJsG6Pwi5lVk
+ wr/oGTF5x60ftgivgOeg7Q6akCnMx/FnlUTq1nxD9tap2esoGsDEeMlHBkafWXgTYhX92uqNk0O
+ 8hqWyqJoN2ZIhbonkH/5BZXErkrD38z2QuijpMj0PqWbVhlX2QVRZFtbHmbALwD6yNJODeqbNZe
+ GmvKG3GAFcWJp1J37WPCeHy/W9lxkddD3otXLThm8a6UQHgdSu+ecOiHYF1nTJrJcSMjVLMrSOP
+ D/vgAp2oX/ClB9iJbOZLmaxsLavHQIshjK3dXo8a8WY8ziSfZlreDa0VlHPe9+cy9R/BOuJJsto
+ 1zFAoNn/KWkf7Q/Oy0BxsPX32G0KTdDUU2VeN3LzFGI2alLT5UG96Tg7mN5HSXh2P0KLBpDwZJp
+ L2mCEBsmjW/sUHG0KRBwVHWbOLCqZX3G6TGjs6lkih81OZhE4pRRGGW9CV46ewjAmab+wkGi3ij
+ gwArhyTHCQ05zWHQlNg==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d713f cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=SepUdcZm2rsj3DbZAuYA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 1SBeDZ9HIwhurjXo3RbHbODV4Np3m0Ak
+X-Proofpoint-GUID: 1SBeDZ9HIwhurjXo3RbHbODV4Np3m0Ak
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MCBTYWx0ZWRfX3k48/cGfdHi/
+ vc3ENleZ5xNkxJHlxmDUQ5Ba2XilvFBUwog1h3zZ3WMWTy4HQdGH8Hu4TEWW+ad0SdzxxJQ0MVc
+ 4fKTTjGtk9jHzt6X7vV3MaHfGzw1URA=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300050
 
-The pointer callbacks stopped checking xfer_xrun when the ack callback
-was introduced, so an xrun event from the device was never reported.
-Return SNDRV_PCM_POS_XRUN when it is set.
 
-Fixes: fe981e67568c ("ALSA: virtio: use ack callback")
-Signed-off-by: Eric Curtin <ericcurtin17@gmail.com>
----
-Written with LLM assistance; reviewed by me. Not tested with a device that
-sends xrun events.
 
- sound/virtio/virtio_pcm_ops.c | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+On 11/29/26 11:47, Cam Miller wrote:
+> Fix bug in viommu_remove() by swapping out-of-order IOMMU unregistration and
+> sysfs removal steps.
 
-diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-index 1091100a4c98..a4b944a8a484 100644
---- a/sound/virtio/virtio_pcm_ops.c
-+++ b/sound/virtio/virtio_pcm_ops.c
-@@ -435,17 +435,26 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_substream *substream)
-  *                         substream for playback.
-  * @substream: Kernel ALSA substream.
-  *
-- * Context: Any context.
-- * Return: Hardware position in frames inside [0 ... buffer_size) range.
-+ * Context: Any context. Takes and releases the VirtIO substream spinlock.
-+ * Return: Hardware position in frames inside [0 ... buffer_size) range, or
-+ *         SNDRV_PCM_POS_XRUN if the device reported an xrun.
-  */
- static snd_pcm_uframes_t
- virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
- {
- 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
-+	size_t hw_ptr;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->xfer_xrun)
-+			return SNDRV_PCM_POS_XRUN;
-+
-+		hw_ptr = vss->hw_ptr;
-+	}
- 
- 	return snd_pcm_indirect_playback_pointer(substream,
- 		&vss->pcm_indirect,
--		vss->hw_ptr);
-+		hw_ptr);
- }
- 
- /**
-@@ -453,17 +462,26 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
-  *                         substream for capture.
-  * @substream: Kernel ALSA substream.
-  *
-- * Context: Any context.
-- * Return: Hardware position in frames inside [0 ... buffer_size) range.
-+ * Context: Any context. Takes and releases the VirtIO substream spinlock.
-+ * Return: Hardware position in frames inside [0 ... buffer_size) range, or
-+ *         SNDRV_PCM_POS_XRUN if the device reported an xrun.
-  */
- static snd_pcm_uframes_t
- virtsnd_pcm_cp_pointer(struct snd_pcm_substream *substream)
- {
- 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
-+	size_t hw_ptr;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->xfer_xrun)
-+			return SNDRV_PCM_POS_XRUN;
-+
-+		hw_ptr = vss->hw_ptr;
-+	}
- 
- 	return snd_pcm_indirect_capture_pointer(substream,
- 		&vss->pcm_indirect,
--		vss->hw_ptr);
-+		hw_ptr);
- }
- 
- static void virtsnd_pcm_trans_copy(struct snd_pcm_substream *substream,
--- 
-2.56.1
+The line wrap above should be corrrected to the following. I must have forgotten to run checkpatch
+on this patch before sending.
 
+"
+Fix bug in viommu_remove() by swapping out-of-order IOMMU unregistration
+and sysfs removal steps.
+"
