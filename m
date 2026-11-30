@@ -1,62 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045048;
-	b=MARhAWSViVmWlRkgkI5tVah41hnBAhXJTayYrm5p+zJ7SfPn29y8hu7rc+bVKyGV74Gw
-	 uM1Rka9NyBWIGV1B2iokF4DptMbprKkRdmElZM6ErmP6hI8r6WhrXhfFtVcuutLF1ApG2
-	 nCZmrxvF0/5In9Ca6dL5vE2A9kxbuXelYgX/xi24GyhhnEwePd2Ay4AI262vb/rJFXQ5t
-	 cdpHuD3ItguReD18086RelmBwkZzoBZR59+QZPGlLv4LpUIHxP6aYnRGFZZCH3lQSPM6W
-	 l5YEefzqq6Q2iF8q54A+0IhIOrV1QSMMim9SRIzbVu89zBc0DqjYcG0u5VKXRe1skQQ==
+	t=1796046945;
+	b=jbyKxMmndi2/sqFEhF5KQ0/aKDakvC4DAO3+v1TzLCSn18SqBwy//obfEpr/koFqUrwF
+	 YgP9Ejs08H08vjEjtOYe+g4/VafXVS48dPbeXW05wKoJ1Kfmu5GysPECWkG2IBMNj+Rcy
+	 fqcWeuWs3YZNdlQhT7hD7kkNWYW3ymoY/xCV0u3WmFLu3WI+ybCKnhOy6DQrv4KYzvfcn
+	 SS9A3FxbPCJ37YECUDssJ0/adQPur0GAlqLMVf05ykR7u7s+qwwp5HgaZP8h+6G+jqhlE
+	 E8/p4d67OAtyVMvmYwOZoRmsVRJet4i+f3rSVZHFjBEB0l1DQTR61UcMZIObwKLOzPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045048;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vFK4qyaD4M7QoUmfiC5LZJMovPeDqqp18x8cuJbuB4k=;
-	b=KkP+wXeQQiBsIa4PQ8z0K0EBvF8ae9j12QBgyF8rWlyYB0RDCNlzn4GAAEj943rV84En
-	 17yDGSNUdg7vyAGBz8ImCQG9Q7DUcDy+rMyPJVRTsBRN4Ge/29e9HnMS7x5BIMLAUOaTV
-	 +MhFW6Y+VCaJwt3nAbkPDshdSMs5vWwVmUyVyVQl3qeEsgPsqA0PpnB1QJQqmlhZA6y3m
-	 6baA1lHGuKIeDJTRZc2fDMeAgnTjqFEZB1ELFpCivBfI94liFogh+9EuqJ0oRt2tVLne+
-	 L1pRoQvdcFe7EDUVxUAbIdvCWHOJc0xlxvy2qx6xkSWGg4ltKm/o0i+ivGJn1Xd4Fkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046945;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=U+0N4AW6eY6uZbNs7eqJ35NcIlwBYdNYzpdRliIZW7noRjBLYiAojGqP6ao62tkztxl8
+	 Ypa4eX86+rvvHSwOqdaKpDHMOe6/7ecJSQzLRCqAkb6ylbokc+qMq2hFyqLiadwXoPhrA
+	 3VI37L5hTqY+QLeo6ugKphkXINK8bPk8cJD6c++TAyLhbGUi57LgJKrWAooFGgo/kYXTb
+	 C2Rhex9C4oio4ilkTsg0UELb9L3oKZvzLk21lQfAcUaD5u02gw5tU4SRwQkFYZq0eSgGo
+	 1d9pLhuJOPHYB3Abvp8HUR/v72ynmy+3TbUQ/UpAemmB9OIM8YNuPKGBshjRBVaHRtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=iwxEkLcG;
-	arc=none smtp.remote-ip=185.226.149.37
-Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4194606A33E;
-	Mon, 30 Nov 2026 13:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4194606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEF7606A320;
+	Mon, 30 Nov 2026 13:55:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEF7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=iwxEkLcG
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xY1Lx-007hGA-93; Mon, 30 Nov 2026 14:23:33 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=vFK4qyaD4M7QoUmfiC5LZJMovPeDqqp18x8cuJbuB4k=; b=iwxEkLcG1HqX9gbxwP/LUSpVhz
-	GrfV8Ur6bismKDZvAV9ZuGL4vTRBs7nu3IiaeifLEX8PytGOLpwJwweaiFfwHuTIH3SFcfs8f0vxu
-	wL7I5iBdNyDe7XYr9tKBXjAxDPjvqyzA6GgH2H9c7KUTATqKrvHeHIqO7Cnlv+4NedVAufKOyOmTF
-	ioTkEqtvpP/5e1NOmtoO/9f61HiA80PBv01LNF0ghJagehS/hsq65fQrzQTnqabzQafuHftEhkMRM
-	uKcdwJpwpMsntNpwwiYvRyJPEdW4OPMytKQtd/W5JhCHgYnxguSTS1gL/j5dR2njQ2byl8jsNf/m9
-	Wo0lMkQQ==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xY1Lp-0003rw-M6; Mon, 30 Nov 2026 14:23:25 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xY1Lg-007pqZ-H5;
-	Mon, 30 Nov 2026 14:23:16 +0100
-Message-ID: <5f11e584-e8cf-4fa8-8fdf-cdc87235fc0a@rbox.co>
-Date: Mon, 30 Nov 2026 14:23:11 +0100
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D036C22856;
+	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=j6Phc9ldfy1hHNOO3qZXkSA0XPf/KqOUvKnDcCptPNOH4m4e826WAHJofVfMPr5EtGH4ez
+	ooCC0zljzzxjoiSUl81ocJGiCoqrXNvXK+EKzr5k8VmXbsm1pM27/84UbFSq/xiBUFQUPe
+	OPg8vJ9ZMxNh8O3YkXubfvzi3NrWNP8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046943;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=hKlKhec4udbNVrC5aryc4a6FxbULQ5aR5/rnDH1sSZk5TMeYqgdv9nosRUqfC/KyDktz9P
+	gCGyqxMw8kfZcwCQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046941; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=ns65GQRcLFyWuX8qrEzSauh5wkBOcFu1/kJyihLPLcSQYgXG9AdcmxVbzhDIhEXu8meJzP
+	G7WYw1qTAnwC3g4rjoBJMoxFs2aiBrpIs2pVAsSOGAILjCLeOpHkOLCHdCw387U8hoEdw9
+	8+l52C2nYTTdIVlCRRbZGxIYujRhrqc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046941;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
+	b=u4v691iwICChY2u6UAKv1tPXle8Ant4gFDhxoTFzOVyX+S2SsFsXoWF7mj2zMWEXnkTvLj
+	Zd0yu62md2RjWaAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 64FA513408;
+	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id d09UD12ADWvRbgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:55:41 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 67D345138C; Mon, 30 Nov 2026 14:55:40 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:55:40 +0100
+From: Jan Kara <jack@suse.cz>
+To: Sourav Panda <souravpanda@google.com>
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
+	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
+ implementing ->fallocate()
+Message-ID: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
+References: <20261130012354.1894611-1-souravpanda@google.com>
+ <20261130012354.1894611-4-souravpanda@google.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,82 +116,85 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net] vsock/virtio: Fix sock leak on close_timeout race
- with peer close
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Eugenio Perez <eperezma@redhat.com>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130012354.1894611-4-souravpanda@google.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_TWELVE(0.00)[23];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[kernel.org,intel.com,gmail.com,redhat.com,zeniv.linux.org.uk,suse.cz,linux.alibaba.com,lists.linux.dev,vger.kernel.org,kvack.org];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
 
-On 11/30/26 05:59, Hu Xinyao wrote:
-> virtio_transport_close() takes a socket reference and schedules
-> vsk->close_work with vsk->close_work_scheduled set.
->
-> Once a worker dequeues close_work, WORK_STRUCT_PENDING_BIT is cleared
-> before virtio_transport_close_timeout() acquires lock_sock(sk). If a
-> peer RST or SHUTDOWN arrives while close_timeout is waiting for the
-> socket lock, virtio_transport_do_close(vsk, true) sets SOCK_DONE and
-> calls virtio_transport_cancel_close_work(vsk, true), where
-> cancel_delayed_work() returns false and skips releasing the close_work
-> socket reference and removing the socket.
+On Mon 30-11-26 01:23:52, Sourav Panda wrote:
+> vfs_fallocate() returns -ENODEV for anything that is not a regular file
+> or a block device, before it looks at f_op->fallocate.  Let a character
+> device through when its driver implements ->fallocate().  All other
+> character devices keep returning -ENODEV, and since no character device
+> in the tree implements ->fallocate() today, nothing changes for existing
+> drivers.
 > 
-> When virtio_transport_close_timeout() then acquires lock_sock(sk), it
-> sees SOCK_DONE already set, skips virtio_transport_do_close(vsk, false),
-> and clears vsk->close_work_scheduled, permanently leaking the socket
-> reference (and on OP_RST, leaving the socket in the connected table).
-
-Right, the leak is real. And netdev bot reported it some time ago [1].
-Not sure what's the status of that series, though.
-
-[1]
-https://lore.kernel.org/netdev/179003303663.2160803.2038691427232135222@kernel.org/
-
-> Call virtio_transport_cancel_close_work(vsk, false) when SOCK_DONE is
-> already set so whichever side runs last completes the cleanup.
+> The first user is device-dax, in a later patch, where punching a hole
+> releases device memory.  An ioctl could do that too, but
+> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
+> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
+> through ->fallocate() lets an allocator release part of a device-dax
+> mapping with the madvise() call it already uses for shmem.
 > 
-> Found during a GLM-5.4-assisted code audit and verified manually against
-> mainline; compile-tested only (not triggered at runtime).
-
-I'm really curious: did you/GLM try to trigger the leak (and fail), or you
-just didn't try triggering it in the first place?
-
-thanks,
-Michal
-
-> Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
+> The permission and sanity checks in vfs_fallocate() are unchanged and
+> still run before the driver is called.
+> 
+> Signed-off-by: Sourav Panda <souravpanda@google.com>
 > ---
->  net/vmw_vsock/virtio_transport_common.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  fs/open.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
 > 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index 1e762a4..9dade6e 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -1411,10 +1411,10 @@ static void virtio_transport_close_timeout(struct work_struct *work)
->  		(void)virtio_transport_reset(vsk, NULL);
+> diff --git a/fs/open.c b/fs/open.c
+> index bb484b07390ac..0f31caf9e7597 100644
+> --- a/fs/open.c
+> +++ b/fs/open.c
+> @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
+>  	if (S_ISDIR(inode->i_mode))
+>  		return -EISDIR;
 >  
->  		virtio_transport_do_close(vsk, false);
-> +	} else {
-> +		virtio_transport_cancel_close_work(vsk, false);
->  	}
->
-> -	vsk->close_work_scheduled = false;
-> -
->  	release_sock(sk);
->  	sock_put(sk);
->  }
+> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> +	/*
+> +	 * Character devices that implement ->fallocate() (device-dax uses it
+> +	 * for discard, see drivers/dax/device.c) are allowed through; all other
+> +	 * character devices keep -ENODEV.
+> +	 */
+> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> +	    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
+
+I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
+we'll return EOPNOTSUPP a few conditions below. Yes, the error would change
+from ENODEV to EOPNOTSUPP but I don't think that really matters and if
+we're going to support fallocate() for char devices, then better keep it
+consistent with e.g. block devices.
+
+								Honza
+
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
