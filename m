@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.60
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796032127;
-	b=OXhFYOUwvvJIu6EvpJauSyN0q57jgSyzjZ9ULKBowyDVxVJNtohehEKW5jrfcufggtOw
-	 opes3cCWtWinbntJoUT0L+1ni/xglxOoCjY8j1WXhpfiBFCpoZ5tvp2cobI1Aib8YoZO1
-	 wxM0kO9tcxcViZLpzvhORqYTDTq1DNwBwczMcV8byuEKsjnvFC8BWB1LC+BXDjK68tErk
-	 dPKIH7owkAsZS1pjcGeimNDgv6NjOfQxDbXR+28Zuv9G7AVd1S4+dfKHVdqs9NG5eXgmP
-	 j9N8qeuWpccaAfczI4HwmCDJcItBgpYZjSA1yuTnopZUm+dbxqy8dQYS5F1O25TkN9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032127;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ExNxL4XX6mD04M0LyvuKmLhymWZH+Gp1MDR8UWcoyOM=;
-	b=Bh/7Aa6DB1iKPmiR2878B8ulEfvFTZ2FU/KO9Ok+RDueDJGGyEIWBcyeFGvz9ZscPv+w
-	 rHFS3UvYOaiW+YDu9M61IXtS3zPFxnXbninAAqNHBjXCCygOsNhTaXDjsGmoTRh6XXh6K
-	 QDkwRSgIwYoKaWz2MOA5LfnprBieMYQfwKPxOo6i/TbJbrMV80WGrfEcozK+DzN6Wh5UL
-	 OrhE5FuIg3MjHIBwRXA+ToLLwAV7p65+5qELF5KBsEfIxSmG0KWm/9nKGYSAhU34pMClz
-	 wOC7tPoyUSJP8SnXCX/Yz7iABqXjh7Yk2P9KKDUPnMikMxgyqANuEII24M3x25Wxu3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aMBhkFO1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.60
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010060.outbound.protection.outlook.com [52.101.201.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796032304;
+	b=vkoy586vlZ85O72eDlOFyQOgXKMARcH5PjzBQ75ebi68fKqF+uVjKRRV5nA8LGD9osWl
+	 m+VBWOfSy0LYH/IvVYOpqWTmD/dgFP68Ov8IHFpArasisR2/Qf5lZiAtvo9nJL8Xjg4w+
+	 3LNX4LJw6uetxXjPEBFhHSkn1tUxnF2lATIQSb02yUIMDn1nxF7HTlh4yMiTmaxmQ9KLG
+	 unEWFLzrOimbvo117607dxlF+GwkuwF6ebMljpasPyf+JVsyNtgq1LY191IShDsbWUvqM
+	 S28dGO+4e/q3Fn9bqFNVjBzIR9PNkh2nzLB0rVoTRvkgZ1IVbdWtsxr87z5t/Wf/O1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032304;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4+YaiVR3ogqcQDSZzRnOLG534ztUe0BXH07LjIfA5zI=;
+	b=s9YJIhem7X11EhIfZSE/yA5VBmV5byaemP8zKpM0a/2muhYZp3zOFMZZbKA5QLKYBu9X
+	 hVl+HHRJGdd049IMVajTPK4vozZOO7csXsPpQs6RTCmLcEed9Xf8Hl+JeJYZ2Ko+7POZZ
+	 vizqmOV9GGhdIutWgTFGYnPLCNu7pq/ZqZF27WVW3tIUAkNWyj9xbh9KsLN0gBGYKEpEE
+	 DA+qAfFzoOx2Mpr9fPcllipYtUswEmhAbFrKMW7+vX9tzbRifC++Mtb/GywronPXB5Wli
+	 Knam0ba8FWtvwqLHGprfcn485oGQIOf2dUwVzGlLoCYtmP9twsem3deK++kwHt1JO7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ymgpkD+N;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CB4606A32A
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 09:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23CB4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5892360A261F
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 09:51:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5892360A261F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aMBhkFO1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EOM18UFUpS+mdH18snN247TIaH2kJUnlLb/bK1ZrpLcD/6g35vVCZ4dDy1Yo7rXjfTIYyhe1GM1YypkSH2L7JRisJfWXE5iwfm+7aNuPS3+Ewih7ntVHELy2iOUG6uktawGv7nhEpcAqAXhJjmy113yqBLpz28zEb/emSAR3LbBRIaYOtx3s0NGtUMFUEqul0uDjY/dzn/bfYu1MzHNfrxfxBsWjgCVhdzX9jxgygMNHfUPW4/9opQjkb9g47edRm1VlsNTgLausdQeSySMwrCusOnV7FBCn3SiwbpzxUv/gzGzx9ZCvZUKWdbOhJizpnfcbitIsGIqkGLUaUUiChQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ExNxL4XX6mD04M0LyvuKmLhymWZH+Gp1MDR8UWcoyOM=;
- b=CDtzPmQYZvzCCaR6gQwkYoq6fo6dl81/hOxPUGe+UF/xAePSwTf5Z8n23NuDDdhLe5TKHUcOgLsJJGjVYQxP4kIC6pjsFMqkoyHB3GROmmHX+rMJ5AsI1uQl4FUKZwkpVa8AiMwjxuMoF7qlZ0Uqom8/2Qiheb2qAGlXYdZCiJliief/TT1r1bt84biovGoSGJl22IYLpwi3eK0Zp38F75NQdRdQJxkkFqcMeSKp/3sG0HVVb2wR9FEPL4YltSbyyftgJ7hp1eD7tryZKuA7Q0H7XdIxP6ExvTJYAhTD6Pp6cUbgYUw69rc8jO6Hp9gh1w/pO6mDQVupl3Onc2gmoA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ExNxL4XX6mD04M0LyvuKmLhymWZH+Gp1MDR8UWcoyOM=;
- b=aMBhkFO1oFz7EbGjWI2/rCb3N0w1j4oBVRCaMKcIYKTLpcjHUcDaHyV3293db6CPsusoE7hnXSi45CAfOH0IdNqpb1V54+obn7g9tUwYYrvU+vXjjy0YZRSOYoXmZr18ty4LRHjw5XNKODN9QX/PnPD+CbgwIw2kzEP0fXp0VnE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
- by MN0PR12MB6175.namprd12.prod.outlook.com (2603:10b6:208:3c4::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 09:48:37 +0000
-Received: from CY8PR12MB7170.namprd12.prod.outlook.com
- ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
- ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 09:48:37 +0000
-Message-ID: <a5a39831-5177-419a-ac63-143a07296c74@amd.com>
-Date: Mon, 30 Nov 2026 17:48:30 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v10 4/4] drm/virtio: wire blob ioctl creation to
- userptr objects
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
- Chia-I Wu <olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
- dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
- David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Val Packett <val@invisiblethingslab.com>
-References: <20261106082625.812860-1-honghuan@amd.com>
- <20261106082625.812860-5-honghuan@amd.com>
- <e658ea49-9307-4abc-a579-224e8342ff41@collabora.com>
-Content-Language: en-US
-From: "Huang, Honglei" <honghuan@amd.com>
-In-Reply-To: <e658ea49-9307-4abc-a579-224e8342ff41@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TPYP295CA0039.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::10) To CY8PR12MB7170.namprd12.prod.outlook.com
- (2603:10b6:930:5a::18)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ymgpkD+N
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so193732a91.0
+        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 01:51:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796032304; x=1796637104; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4+YaiVR3ogqcQDSZzRnOLG534ztUe0BXH07LjIfA5zI=;
+        b=ymgpkD+NubF5iVj0q0A5+4HLrfaJOOpdeo+/NmYa4N7WhrXZey94RYUgHgAIfylYxz
+         45cPRF+rBDM493Fg+hr3ef5AS0jpkyJ5KhJn8wmlKxJ6blal+thCDDdJTf5yVpoeLSe0
+         zfjsRy7+CP+ihM8j2LcQH1Pd3o/Bpq27HwGPAw9DD2IWLlHtNnJ9rYvRtT8n7N5eZBoU
+         0WnlKYwgoqwYO85EQhm63up8rsYIQ3OpUvDCvljFvGH53G193+/7kUT6paOg7RAVmE2W
+         WntK+TUBs69OI/03mslkGNsxHT9z/XC3n5ZuiOJku6RUYK3FIfnfUOaXpF/TPwnoyEgf
+         rvow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796032304; x=1796637104;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4+YaiVR3ogqcQDSZzRnOLG534ztUe0BXH07LjIfA5zI=;
+        b=o5EH5jjhtSvASsc6lVqSj2dCQjrBbWa5YUVQUOJBGXpn3CVdFLAV6Fj1SxZjNki7ZV
+         1L2DdDqbmq2XlUHPurgJv42xbfYDxO31r/hHQ4BjpLBLZGB62ySAmb/HwlVJ4A9Qg+5C
+         +rHZodQzTiI81/yLpvi085YVCVl1CsMJtiD6AOnhH3W3QHm3i59mZKWv0cjOoYRukRBk
+         5c1yyq+xSylQfcM+f95tVQSXnd+E1NuknHtfHEbyku2MjimwcN+OY7W49OXMufNFN7f/
+         ci6ash7F0Ml72TwrAo0vFKb+3s7e74k9vIpszyOgMngB/z5s8X9+jzJHZdkokYNGc2+m
+         y9hg==
+X-Forwarded-Encrypted: i=1; AL+hErGKAbRLta3lkx3g0y8iDqDrOfu3jTiOL6bK3uUdO1i9ipVpv/6G9UcG5iAv8MrADhajIkDOEEaOH1tcFH2J2w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/svewCngGa9UY/QlG5aanARiYpLXJBfN9vhvlkTafvXJHI0ri/
+	Bslevc9TSo311IUpFmKLz79ydQVZ00ij3VV4Yv8mhB5WQZaJcUkbJqlA
+X-Gm-Gg: AZFdTZdriE15qE/n/v2jxzp/0c1u9a3eCF/Pdg0eRfdT3rMl/Vqnyr9eQyaOR6c/d3b
+	2Wo3QqZKzhTbU2PewGOlZUzQWSApWtPJn+6z6YeA+wVnDsVlOIBLrxLTbL3HrSum/7oW7kLD5az
+	d9swUVZm/gk1CmwQD5BbfkH3Q1zslxll+zbUsZlOzF6sDCNiRL6GjnY1Hd3mbFKadUF/1u+BTiM
+	US0t8L0Ui0dGVt4IoDINkEaD7L8YqhsXduI7icAWFFFiVkmeuOPqlLLdMnqaV2zcoeUoEW+vMZw
+	GHpb0p/Ti0n9HUhbEf+dY4+cpsbJrU5Dd08JtZ+XXB/ZPciqyIwfyT4BocHo+xL39V2/NmkiKIy
+	dimKBgjpvSN+Lq7yxL605FU16lh8t2w2Q8f46WBBHhFdci+QudS4rsj2d2+cIbZiREcwe9dBwQl
+	IAseJuZl4gIHACBSR3yND9krP9s3xg5t4Wd6JCzrpWaRR0DjzT/+jNhNG+OQZtvPzUb1hEeTsY7
+	0BW6MSddyKrg3a4xC4Rh1Z0/C9f2Y6L1WJJPCeTH+1iWeWORhg0LnM3Vh/zmJMrdFal5IyvzTIT
+	x7haOJVfBzYZYHPMmy9GuwMfjuDH/1RkiWy1QaD3f09vSN+VkMcb9zZtikFsISlrkU/7Jn6L9ET
+	w
+X-Received: by 2002:a17:90b:388d:b0:3ac:fe93:a731 with SMTP id 98e67ed59e1d1-3b41cb235d6mr31650630a91.56.1796032303588;
+        Mon, 30 Nov 2026 01:51:43 -0800 (PST)
+Received: from O1PCCC03033100.cn.corp.seagroup.com ([143.92.127.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b50234fb25sm11619112a91.2.2026.11.30.01.51.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:51:43 -0800 (PST)
+From: chenglong ma <longpareto@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio Perez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Xie Yongji <xieyongji@bytedance.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] vduse: don't set VM_IO on the domain file mapping
+Date: Mon, 30 Nov 2026 17:51:35 +0800
+Message-ID: <20261130095135.862-1-longpareto@gmail.com>
+X-Mailer: git-send-email 2.45.2.windows.1
+In-Reply-To: <20261126062915.209-1-longpareto@gmail.com>
+References: <20261126062915.209-1-longpareto@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -103,105 +103,75 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|MN0PR12MB6175:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8fd82760-cc3f-425e-049b-08df4ec71b63
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|261009221227099003|18002099003|22082099003|10067099003|56012099006|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	745gj8IQnNyZrBR4peo6zsBk4E3f5X3csmpCoJswRi1EguZY9IEM6gNnNhP0h698o9IygkgBbvF0bZvOwy466mledY0e3foUimRvhE6YI/IP9QfU2EykOE6ogRnIZhuphyP16V/wObqAxwimG/CBJXf1Fe2SgbG4VjwS6uM1P2nO2RdKDFxGUKTB8hB05m/iQDoqOzzkYcdTTVWn0/qC9roCKy0g0gxq2/y4Fo7A9M1wPIxFzvjS4osV13kX6Y/3Nu4TMw/fPan3pTFPbkVyPEy+lwK+L0YZkYnSMWgNSTBGoUs992syfS+bQUX+xxpcOEOj1naJYU4l0BfH5g8Vtyj7QMSdv118s3oXNuhqKZoHgGax9X3omLfaZwrQ1ZmdSaPt4MnFac/Ab1XYwrXrOuWEtwftOQRaYK2rOHaNy1bbsSsLt95wvM8XnKOyrkkhKQxz56a7h2Kszm0lHrf4IW+DRk5jqNY408NmmfeinokwUO+FR3O1gGKfp5dWT2KgoNRcmDU6kdmPcuFQMKBKj2l5J0E7BjvQMANVLLcDUljpgvAwnh7/O9IQ9c3ZFK6iE7g0HBCrACnrhKNn827Oj5juoZ8jPHSD94ac/nDFxlqAHatcbZvTjsYSbzSpQGRY
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7170.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cHN3WFV1ZFJrY1J1N0VENTZwdVc2TERqS3FabGJxVDNUdm8yVFBFUUF5VjFK?=
- =?utf-8?B?VWRGTFl4dlNtLzVrUEg1Z3F4TStndnRNUWFFdUZaMHRPRTNRb1JBd21NWEFO?=
- =?utf-8?B?VUlySDRoUnRGSzNma21ob25ZaGZQY3hMditmZ2RQcjYwb3k3aGZ2Z0ZZR0Vk?=
- =?utf-8?B?VERGTDB2RFMzVEQ1c0JpVXVBQ0gyNFZiVnB6aWg3NnRkMDJNTnNuc2hzZG1I?=
- =?utf-8?B?Y2FmeXlPWU1QUGsxcU5vY1FITms1dSs2YW01RjlObGNjVmpQM0hES1o3M2hS?=
- =?utf-8?B?Mm9hVmNnbGYrVDFmU0JhbTBmVXppQ0hhLzFkRXFtWGVhZmJtNUhVNmV5Rytr?=
- =?utf-8?B?Rzcrb1hwUEQyQTVYSFBqdmFaVENZKzJCa0ZoZDFUaHg1cmRrdkd5NFZGQWFM?=
- =?utf-8?B?VEowbWxYckpYNmpsb2Z3M05VN1BieE14bWFQYWd5K01jTGxFZmNJdmlmdXJD?=
- =?utf-8?B?Q2JqWVcwdE52QXoram9RcWhZejkyOXdhUm8rRlYyZXM1bXp5aXZ5VVFhRkFL?=
- =?utf-8?B?d0MrVVY2MkVYQ0VibGdNMlp5R0F1dWxaZTYwVkVlMG1CaG0veGllb1VvSnFX?=
- =?utf-8?B?dnRrNzlBMnkzLzdPcXNDY3NHYkQrTGZueUtqcThBV00wcWlybXZXSFZvQzN6?=
- =?utf-8?B?bE1ONVdTYmZjZkYvQXYwRUI5cFBjeWxXeVhFbEw5cUFtZ2xDYmRtTTRQYUlp?=
- =?utf-8?B?V1RyK1lYa2xzWEMrY1pZTUxVdm15NndoN1gydVBNSGg5NmdrbkRFVXJmL05l?=
- =?utf-8?B?WUZmWFo0a3pMbUg3UzhRNFcyTXlnSzd0RGNIUTc0d0Z0V0JrbXFPNENtYlha?=
- =?utf-8?B?ZW10ZnlKZGRLeGVCdHRYT3ZiRDY5anhxL25TeFN4QXJic1FlTEJPbDRiSzFH?=
- =?utf-8?B?aDNiVVNUOFdyNWNuZklMTm1Rb0JYRjBUcFBrVzVTemdkRFB5Wkl6VmJBc2sz?=
- =?utf-8?B?Sk5pMDJwMi9zSkx6aEljRHU0UzUvLzl0SXg5VmFHNU9kK3NjakVJeXhxNWI1?=
- =?utf-8?B?Tno2K3BaaURKUjZST2hMMHFZZktRdUQ0MzRhRWNjVWtYdU5iNENrTVlVNHJ2?=
- =?utf-8?B?Zlgxa2laMVZES3dUcWRiOUREdXVmVTl3amt6MzIvWXFqOEZIcExvcTdyUUF1?=
- =?utf-8?B?NEJ5MXFnM1lia1NhOU9aaUttaTJvdmttdHh1UFp0Qzl5Q25QTnFQNmtTWnlX?=
- =?utf-8?B?bFRucXg2cnBYa2s1UklNMUtlbUNncFlOeWY2S3BTcW56NkxFUnlyVno1Ulox?=
- =?utf-8?B?dTB4aS94VDNPUE81bWdKaXFTNk5xYW9vZjh5c1dKTmIyTVkrZkpqcFVnTjdD?=
- =?utf-8?B?VmlNc09BcHpVUUdMRlIydzFPTVdaRGU1RXhtNEpqZDZab1BsSmhQVzlmdjJh?=
- =?utf-8?B?UnR2aDkrU1AwNmdoUGFRTytISVNtVWF4ejA1SzFTMzVvUUFCcDdhSGwvOC8v?=
- =?utf-8?B?eVpoMFZFUUxyNjdidmx3OUxVWEtRSXpuNlRJcE8xUmtldkt0bDhkK2pZTGJH?=
- =?utf-8?B?TVZCTzVrSlhKV20zUFo1L1k2dWJmVTNTVUhnMVZEamlNM01Db0xuNU9mQXB4?=
- =?utf-8?B?djdOV3BEem5EKzBZSFFzcktqTy8zTUU5TUZRalRuMWhwWndmK0RJbEhLYklI?=
- =?utf-8?B?Slp4Wlc5KzE3M1kxcVlRWjRzelJPYmFOMW5mOG9zbDYrVHFVTU9wNk1QTFQ2?=
- =?utf-8?B?NTZSZ0JYWjIzNWhtdFVnM25wV1JEODZlRWFCLytDdklHcXozbU01bEYycUxz?=
- =?utf-8?B?MW5QMTdocnNOZmpwN0RoamltY0JHNmhWNyt5S2tRcnpkSWo4N0RETmZEQzMv?=
- =?utf-8?B?eUkzT3ZmUGNQWUd5VUZjelcxKzIrWERrbnNENjR2UjB1U3JkV0RWaW1GaXpH?=
- =?utf-8?B?MXE3cWJTdWp6TlIzd1NuK0VPSi9sK2UvWTE5cSt2d1JoVjlZaXhDbUVMUERr?=
- =?utf-8?B?eU01LzdhOXpuR0dKb3RKekJWekx3dHFrSENtbHNiTGYyNkxkOGFEVGJTUmJy?=
- =?utf-8?B?TWJGUk4ranVzTlJDWVVRdGcyQ1FxV25OYmJheFJZNEtlRXA3WXQ3Uk1RV3Nq?=
- =?utf-8?B?UVQ2dkNaYTQ5eXV0S2tHR29zSnQ4NWZVVGxEVUkyWUV3NnVBTktIWEJXNVJu?=
- =?utf-8?B?YkpKdFZxbnhOUjRkUEZmbjZIb3lLR0p3NlNvK3lzN1NpMXEyQi9kM0tnT3Jm?=
- =?utf-8?B?a3BxVVhTclQ5QlUreWJ4cXhMaktrUzNnb0hUWUJjWi9rSHdzcWtZRTE2MlRC?=
- =?utf-8?B?ajFoOVlNQklqd0RkY2dtdERUenBUT3ZNeWxFd3NTVjg2cWdOZkgyVlJIMmdm?=
- =?utf-8?Q?smaCqBEXH1PTbbw8rH?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8fd82760-cc3f-425e-049b-08df4ec71b63
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:48:37.7097
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fFx2x9UYabMXIiKGWtwSlCdq3h6E9E9+pFRm9a+BLuZZS/mtftLgPWye2DYcQwYfQ3deQFHc/2pKxUweAcES3Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6175
+Content-Transfer-Encoding: 8bit
 
+Commit bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page
+fault path") set VM_IO on the domain mapping to keep vhost-vdpa from
+importing it. Since 99fd6bf43d5d, the MM rejects VM_IO on mm-managed
+mappings. As a result, mmap() of the domain file warns and returns
+-EINVAL, breaking VDUSE userspace.
 
+Drop VM_IO so that userspace can mmap the domain file again. This also
+makes shared mappings of VDUSE domain files eligible for import through
+vhost-vdpa. The existing file pointer comparison rejects the target
+domain's own file but allows a file belonging to another VDUSE domain.
+Each imported entry holds a file reference, so accepting another
+domain's file would allow the two domains to hold references to each
+other.
 
-On 11/27/2026 9:59 PM, Dmitry Osipenko wrote:
-> On 11/6/26 11:26, Honglei Huang wrote:
->> @@ -495,10 +516,15 @@ static int verify_blob(struct virtio_gpu_device 
->> *vgdev,
->>       params->blob = true;
->>       params->blob_flags = rc_blob->blob_flags;
->>       params->blob_hints = rc_blob->blob_hints;
->> +    params->userptr = rc_blob->userptr;
->> -    if (vgdev->has_blob_alignment &&
->> -        !IS_ALIGNED(params->size, vgdev->blob_alignment))
->> -        return -EINVAL;
->> +    if (vgdev->has_blob_alignment) {
->> +        if (!IS_ALIGNED(params->size, vgdev->blob_alignment))
->> +            return -EINVAL;
->> +
->> +        if (!IS_ALIGNED(params->userptr, vgdev->blob_alignment))
->> +            return -EINVAL;
->> +    }
-> 
-> There was a bug reported RE the alignment check on [1], my proposal 
-> there is to align allocated size to host page size.
-> 
-> [1] https://lore.kernel.org/dri-devel/20261006154913.2689067-2- 
-> val@invisiblethingslab.com/
-> 
-> In virtio_gpu_userptr_create() I see it rejects size that is not aligned 
-> to PAGE_SIZE, but for VRAM and shmem BOs the driver code implicitly 
-> aligns size to PAGE_SIZE. Could we do the same for userptr for consistency?
+All VDUSE domain files use vduse_domain_fops. Check the file operations
+at import time and reject any such file before taking a reference.
 
-Got it will change.
+Fixes: bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page fault path")
+Cc: stable@vger.kernel.org
+Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Closes: https://lore.kernel.org/r/awWOpS3HR_2FTN3I@gremlin
+Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: chenglong ma <longpareto@gmail.com>
+---
+Please consider this for the 7.4 cycle. The mmap() regression prevents
+VDUSE userspace from accessing the domain mapping.
 
-Regards,
-Honglei
+Changes in v3:
+- Reject imports backed by any VDUSE domain file, as pointed out by
+  Sashiko during review of v2.
+- Drop Lorenzo's Reviewed-by because the import check changed.
+- v2: https://lore.kernel.org/r/20261126062915.209-1-longpareto@gmail.com
 
-> 
+Changes in v2:
+- Move the hotfix request below the cut, add stable and Lorenzo's
+  Reviewed-by, and update the sign-off name.
+- v1: https://lore.kernel.org/r/20261125152800.485-1-longpareto@gmail.com
 
+Tested in QEMU on v7.4-rc2. The domain file could be mapped and a
+coherent vring page faulted in. Imports of both the target domain's
+file and a different domain's file were rejected, with no entry at the
+requested IOVA. An ordinary memfd mapping imported and shared data.
+
+ drivers/vdpa/vdpa_user/iova_domain.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 28a977248a0d..8acd0672fd30 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+ 	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+ 	     map = vhost_iotlb_itree_next(map, start, last)) {
+ 		map_file = (struct vdpa_map_file *)map->opaque;
+-		if (!map_file || map_file->file == domain->file) {
++		if (!map_file || map_file->file->f_op == domain->file->f_op) {
+ 			ret = -EINVAL;
+ 			goto err;
+ 		}
+@@ -588,7 +588,7 @@ static int vduse_domain_mmap(struct file *file, struct vm_area_struct *vma)
+ {
+ 	struct vduse_iova_domain *domain = file->private_data;
+ 
+-	vm_flags_set(vma, VM_IO | VM_DONTDUMP | VM_DONTEXPAND);
++	vm_flags_set(vma, VM_DONTDUMP | VM_DONTEXPAND);
+ 	vma->vm_private_data = domain;
+ 	vma->vm_ops = &vduse_domain_mmap_ops;
+ 
+
+base-commit: 44293796526f4343639f87b2acc53811c78b5d54
