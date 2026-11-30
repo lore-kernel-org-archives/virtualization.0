@@ -1,106 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039721;
-	b=1XBHqi9RWuQPNUOC2pXp4j1rr+ZrDRHrVg886XD2ByfU+OvsBEmrWspLRXPs2T8H9pge
-	 S9Tia/RQF8jzZQ8mXROe8InAyp0cD/XOTh8rHgj6m1Dkg+ApfBxHIpgPk3e0bzCcpsJiU
-	 2aJtlhk15ZqpYjNN3mVPy5ALUzqf+ALdoU1g2Uj0BVjhqcTbGemkI281aFMEo1eYqX/Kz
-	 K4NGWJiViI60FC6PEJ5U4bXt+Hvo2aerBEMV89ly0EZ0HNsVk7ANAKGXg5iF9dfPay8rV
-	 FxuvMrJ7QieOZ/dDaji4ghx9RGMrwd9IpireSguQUF0hZ1SGWg1O+5571/wmu5hmK7w==
+	t=1796039984;
+	b=P2LnvXoKE0anyuSjUjS+Af0B3wx6TdADJpqQERfqNqa8iGEPaqce5cQYg+r2R271fasX
+	 Cp5Gx64YSK3QDo9Rg0s5J07qJRb8ZxIMQcgh7UHJR2C+i8vvGV23vAXiPM8P1LEnVgAlP
+	 oQ9Gqv6rUzKIGRkoYpAKkjtdkWid5oylqQ5Bz5FTE3sFd2tFQoCp6qxwH2WvfUKy0M6xG
+	 v41kJAawNhQcgfC/LqNvbjI3/SDvjOgAG/PB9rXzic0x+UfzhdGwRKKNIeSOsOMJRjT6F
+	 iLtN1y4MglxJQ5yqwmMHEl6i0ZwhoNVJKPavE2ot29RO1ZdojO6JptN9c5aHpZBzsYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039721;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=davxXD30rUVEhtFFHAtXAiePdHBREq3AvAAyw8zfAu4=;
-	b=a3zlDPusksNRpLkiwUQTafRmEzKR9vQ0oeJbI7y6qUUYRDeb/jPQeh1qbi9Vmjgzh0ax
-	 1wZNHSgIgeR830bERPH3VIq2frSNev0Kd1ObZ8ayMtRD+ZcCtyt1FbqU92hoUlUqdl+ko
-	 v06tC81bjfB0W/h1DML/qAu6tA8w9g3LwNXaObo+/3NuOvm3CFjKIyTjdukAGT6LUrXeF
-	 VlQbS2sw4JkpzGIQckdXCSXZUiztXZe1ydvFH4hk0+prtqUP8A2daOxL7rR5IHEoluA4G
-	 tJXRn1JyAKB7ZpJ7b91o5dIMmS+5EyDrpwAcNoo+JmH5BjxcAuidVqZjP2Sux/Wi57A==
+	bh=6QD26UWpxYKvW83erExD6c2P25w2Rr8/2aq+Ga3sZJY=;
+	b=YSGI8yoAOyIYg7KaFk6RjUQWw4X/OZfr0GgJosLUHcr17MLqIlLKhXkHgfp+NYwTRYwn
+	 tUpSmvDeymWoNOjOOy4HEWL+fdATH4RLWW6hi8dHtHTRIZ+MC5wE2HvgLVm/XiIeL3cFC
+	 vruNvYp4FeB6z0QwVtc2IZtUifEjahWc2n9wS+jUQ1yZ+DHmmLn339BzytZ2Nd1Zq4t1k
+	 5YhqJzQ8G16DhaIpYUwiuDi1AJa/gBFQT4m5L6LQGJ1tmD+T7gVwRaQREfqzF2MJ20872
+	 VIIJqeh7+QKh9015aleLrTB6kF2MGP7+DbZusQiJL4vmP/reAGLqn32eD6xc9dVfLSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Id9EYhgG;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMkrRW92;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6307606A31C
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 11:55:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6307606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B2C606A31C
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 11:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1B2C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Id9EYhgG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796039720;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=davxXD30rUVEhtFFHAtXAiePdHBREq3AvAAyw8zfAu4=;
-	b=Id9EYhgGWYBwgRBsO/FAqz7GaLa+TTODI5CvUwIWECHXcwDAGEmJHUw2tV0GhChNiSs9kf
-	6RojNkBWAjhaBLl7jVysK990EJf3FbXLrm91QHgPHVxkDumruRek/LFn8gabZ/piFdeURC
-	qufS3s3814oCmdbAcfGgUA084o6wLMw=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-327-Dz_a8PmoPua1ssfBydKWag-1; Mon, 30 Nov 2026 11:55:18 +0000
-X-MC-Unique: Dz_a8PmoPua1ssfBydKWag-1
-X-Mimecast-MFC-AGG-ID: Dz_a8PmoPua1ssfBydKWag_1796039717
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4aae099f5baso5145702f8f.1
-        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 03:55:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TMkrRW92
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a42b34e930so9180902f8f.2
+        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 03:59:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796039982; x=1796644782; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6QD26UWpxYKvW83erExD6c2P25w2Rr8/2aq+Ga3sZJY=;
+        b=TMkrRW92lF/QhOFc4bCEt5RD1om5lf9Og/8Lh4Ixf9LVnUH3yh4I8uJIUUviGPB7SB
+         hQegYDCSc2+be7OH6AxU5erZFIR+Vek+Ue4ceEd1iSL16kLW3lMqwV1r2xKMQ9QaxvPx
+         2k1vNQBYXCrM/b+XYOHFy5W1NBhHzKQTzHRHM8d4F+iVx5mb3Y6JcZgq6ZK60PSrB+Kb
+         PEPaD0KCQQ37AveXMJT1dH1iimyFaEhKKUnZr74DX1ekuOymQ6Sod9oLoHURvasR4FNX
+         XyRcvNjy8XUKuDp9t1jDoiHr7dwMmVbuQXY0jY9qX8OosFgmMmfsTNCd/0NwVzJ7IWyQ
+         klKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796039717; x=1796644517;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=davxXD30rUVEhtFFHAtXAiePdHBREq3AvAAyw8zfAu4=;
-        b=auXoLzW4yW45RsdWo2a5nSQ4akmqGoidNmpKeyGkaUF5baKcac4QFSaQRj5W3CrcTx
-         n4el6Eel1f0UvZzKHnAqxK+HhK0lyxs2soTQGqSEMRGkWtw7b8XItwUhMMiR8KSASOUD
-         DEiiOf+fSiVSoOr3scvUTfLbpf+z9L3YfQ1cgRnETLoEzF7uC9FobeK5YfcwJhzL8pUN
-         q7Ici/4OjcnvSSPff26BCL4n2fhLfSRMk8Z2NuaAC78vGo4NPvMfnn/ClfT6B0AIv7Dg
-         hN1dkwQ05+cOjMO9tcGNQW+ZviHw4l9J9Hox+Q3H9Y8bbSjmNAEALXVCMGuMXVJYQCgh
-         Buvg==
-X-Forwarded-Encrypted: i=1; AL+hErFJDcMMQEvoqpBIA+rQfo4HwAt561kNpSvF/0UvtgsGZLs+3sHF5NQEqGpuJzJcVD1T54wBKmsND8OeYADeag==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/Ow/vU4lwtSmBhbetMNMh8SOgr+AVrIAMxnFWTFDohYEJ7LP8/
-	5gr7giLrVnBQ08Sst2C3rz/vbGBc/zIQCgE5dMB/I6uZR6zq2WUN4+nZq2f+uA9QlKQoq49r3y8
-	AsoaHy4XuZLcog3TQBwUrxIQF2Keio9Xbc4+KlNF7T6P9lTVxAq13deMfFRgsLPxdCftJ
-X-Gm-Gg: AZFdTZcSmThcGxXqLFAmbW7RIYl9X51RW2PfMXZqa3gj48tiU2DArFB86fk8h50FzuO
-	GiMyviuSr5Y3e9gNzSLTaSzr+pUPMw9+8vkoVYmNyIRue3p+P8qhI5Pk0jZgZSk/AlPrF5w0K6P
-	WzqankLwCK2lVaif3hgGPuDOAyPb3r8fzEys9WNu7ZdKP37hezBElJc0v9XwcukxY0K02SyMK+i
-	k37/Bx8o1Nn1KXw3Ay2C0aeNsp46WRaIi/1j/zBcZSS1fZLjOI88wc4jKJoaJPewu9U1x4TrBGj
-	SMMZPCLbJ1QU1LDC47UC7bGQnSmA5rJKqGtXOecko3CGwGU+QejYgytfeDNlxhgN7142B4kUv0/
-	BBXNg4my2RGWdOcCkYAljWPMTTvOZAhAXZD46dveT9w0=
-X-Received: by 2002:a5d:6691:0:b0:4a6:c3f:9d0e with SMTP id ffacd0b85a97d-4abb3d2c0bemr48124190f8f.44.1796039716469;
-        Mon, 30 Nov 2026 03:55:16 -0800 (PST)
-X-Received: by 2002:a5d:6691:0:b0:4a6:c3f:9d0e with SMTP id ffacd0b85a97d-4abb3d2c0bemr48124153f8f.44.1796039715852;
-        Mon, 30 Nov 2026 03:55:15 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm65140669f8f.3.2026.11.30.03.55.14
+        d=1e100.net; s=20260707; t=1796039982; x=1796644782;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6QD26UWpxYKvW83erExD6c2P25w2Rr8/2aq+Ga3sZJY=;
+        b=Vd2u9dJ6UJt3BSIyJ4Efu9kiOLkZLgN2l1Kuota/8iQ1xG2I91pMRMbp5neq7RByHA
+         FLqH9liwSlUyMCvRdtwrgH3A/D3gc9ksHTELguGTC2OGDIT1j7RLUgGcV1ljhpEYgkGV
+         6YKaUS4jBYHEEln4Uj4bUBWcedJsbhj9SgdXrSH3eZambQAxTYa03iRKte6ibjL3ho15
+         fH++7DNYVCkSuk1S8pyrXeuAddgyXTGi0YgZ52tKi01ZCEw2KOevMInH3eWBX/eHOkGw
+         4FE8Zd2vWgAZgyBoGUtggFYuaWXjgaHXhfFSpu9YZf1wpZgiXCu79f+tRBeWm0boxPcT
+         aLgA==
+X-Forwarded-Encrypted: i=1; AL+hErFMOkyaX5NwplgWQIakrJ5rBWvU2NpxbGZDan000qRwP0HDMjMnwFl8hwaKyoTnFgTPkd8ZFSUV+5s1kKjDuw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z85r+kpkbd2vu9jVC/9j3uM6dQOC5lztU8xrBgXDGIjte6Ino2K
+	UblNl4mF8OaDaCbAY6JjjNrzF2JyIxO/By8lkJ6Snt5r25123sI9i0Af
+X-Gm-Gg: AZFdTZd95LGGWpfcJXWq19nEB3O7Zy5FbJY9ofcMg/bREQvrt9tOXCkOOaR7M8riLcS
+	2eZXRhXZ2VgNZzzXdVIuwx+4SgE2Byxyirio4om2O4ABx4YaMbbDfChcydSWEgjIuXeYxFg8uez
+	m8f9VhyWW475Flyw03sjII5nG+4lBzhtUbR6fAqg2YoxWxngwGzc7dzT8i5C8IlZ49n0FkKUWIl
+	nONH5CGjcS9nv3yTneF34JID6jNrndQO7179RCbJclwOt5eC18gsGBXw36gwHnnN/g+iPASSxeC
+	KcwzGE40PmKCUoYYBaG7Po8fy0+fCzS4In8BT+7p/gcF9On9NMR2cdrUupI66Nf3+RCAN31++KU
+	SrsPy/qITkIcCneEL958P9PjGJsNg6kPcm1bU24KQhEQ+wqSv2WDk6RYyJkXZ/OENgiI9Y2YWY4
+	6Tq6CCSYI+TvKW/30CZL3q+zNnmfCdl8+przvZtgaolftZPxkQLCfnW5M14xg9OVM1NxHnmYcUt
+	2yfmbR3YkH4lX+5OH9bxXXg7/fXxlt1Qs6h40ugcE14x9o1j4IK2QymTfLwr9mqe2IYR30V/1qq
+	Cc/DFE7YMPRK6DFzd6cBljAl3Bk0kaUf
+X-Received: by 2002:a05:600c:1548:b0:4a1:e00b:a10b with SMTP id 5b1f17b1804b1-4bb88800020mr702388755e9.7.1796039981897;
+        Mon, 30 Nov 2026 03:59:41 -0800 (PST)
+Received: from NULL.Home ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1452982215e9.14.2026.11.30.03.59.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:55:15 -0800 (PST)
-Date: Mon, 30 Nov 2026 06:55:12 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Eugenio Perez Martin <eperezma@redhat.com>
-Cc: Seojin An <love09010224@uos.ac.kr>, Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev, security@kernel.org
-Subject: Re: [PATCH] virtio_ring: reject unrepresentable split indirect tables
-Message-ID: <20261130065152-mutt-send-email-mst@kernel.org>
-References: <20261126080209.2898344-1-love09010224@uos.ac.kr>
- <CAJaqyWdLXzosXuFs8iafx0x1moGsOZuWuAQCJqCQUrOt++FCBQ@mail.gmail.com>
- <20261126032258-mutt-send-email-mst@kernel.org>
- <CAJaqyWcJe+sSudFs8aNvzLn5YR1wvCYTDRT3AhdPgfMQTRLCzQ@mail.gmail.com>
- <20261126062833-mutt-send-email-mst@kernel.org>
- <CAJaqyWc5wOnAoub2eUS5aSML6ZGockMUBxBitnF1Cp024WnShQ@mail.gmail.com>
+        Mon, 30 Nov 2026 03:59:40 -0800 (PST)
+From: Eric Curtin <ericcurtin17@gmail.com>
+To: Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Cc: Takashi Iwai <tiwai@suse.de>,
+	Jaroslav Kysela <perex@perex.cz>,
+	virtualization@lists.linux.dev,
+	linux-sound@vger.kernel.org
+Subject: [PATCH] ALSA: virtio: report an xrun when a whole buffer passed unseen
+Date: Mon, 30 Nov 2026 11:59:39 +0000
+Message-ID: <20261130115939.434308-1-ericcurtin17@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -110,121 +97,151 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAJaqyWc5wOnAoub2eUS5aSML6ZGockMUBxBitnF1Cp024WnShQ@mail.gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: iR97fYON0eulTtbdKVeBMBbPY_3FQrhpy79I-6tmIZs_1796039717
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 09:51:08AM +0100, Eugenio Perez Martin wrote:
-> On Thu, Nov 26, 2026 at 12:29 PM Michael S. Tsirkin <mst@redhat.com> wrote:
-> >
-> > On Thu, Nov 26, 2026 at 09:41:31AM +0100, Eugenio Perez Martin wrote:
-> > > On Thu, Nov 26, 2026 at 9:24 AM Michael S. Tsirkin <mst@redhat.com> wrote:
-> > > >
-> > > > On Thu, Nov 26, 2026 at 09:14:36AM +0100, Eugenio Perez Martin wrote:
-> > > > > On Thu, Nov 26, 2026 at 9:02 AM Seojin An <love09010224@uos.ac.kr> wrote:
-> > > > > >
-> > > > > > Split descriptors store the next index as u16. alloc_indirect_split() can
-> > > > > > allocate a larger table, but virtqueue_add_split() feeds the truncated next
-> > > > > > value back into its construction index. With more than 65,536 SG entries,
-> > > > > > the index wraps and later entries replace descriptors at the start of the
-> > > > > > table. The device then consumes a chain different from the caller's SG
-> > > > > > sequence.
-> > > > > >
-> > > > > > Reject split indirect tables whose entry count exceeds the representable
-> > > > > > index range. Keep the existing compatibility policy that permits
-> > > > > > representable indirect chains longer than Queue Size, and leave packed
-> > > > > > indirect descriptors unchanged.
-> > > > > >
-> > > > > > A virtio-gpu render client can reach this condition with a vmalloc-backed
-> > > > > > EXECBUFFER. In a no-vIOMMU QEMU/virgl guest, the resulting command
-> > > > > > substitution provided guest physical read/write and initial-namespace
-> > > > > > uid/euid 0. The virtio-gpu producer needs its own Queue-Size check because
-> > > > > > its current queue error path warns about an add failure but advances
-> > > > > > pending state and reports success.
-> > > > > >
-> > > > > > AI tools assisted the source audit, reproducer construction and patch
-> > > > > > drafting.
-> > > > > >
-> > > > > > Fixes: 9fa29b9df32b ("virtio: indirect ring entries (VIRTIO_RING_F_INDIRECT_DESC)")
-> > > > > > Reported-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-> > > > > > Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
-> > > > > > Cc: stable@vger.kernel.org
-> > > > > > Signed-off-by: Seojin An <love09010224@uos.ac.kr>
-> > > > > > ---
-> > > > > >  drivers/virtio/virtio_ring.c | 14 ++++++++++++--
-> > > > > >  1 file changed, 12 insertions(+), 2 deletions(-)
-> > > > > >
-> > > > > > diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-> > > > > > index f683a2d6a2002..ad9e52584fb52 100644
-> > > > > > --- a/drivers/virtio/virtio_ring.c
-> > > > > > +++ b/drivers/virtio/virtio_ring.c
-> > > > > > @@ -686,9 +686,19 @@ static inline int virtqueue_add_split(struct vring_virtqueue *vq,
-> > > > > >
-> > > > > >         head = vq->free_head;
-> > > > > >
-> > > > > > -       if (virtqueue_use_indirect(vq, total_sg))
-> > > > > > +       if (virtqueue_use_indirect(vq, total_sg)) {
-> > > > > > +               /*
-> > > > > > +                * The core historically permits an indirect chain to exceed the
-> > > > > > +                * queue size.  Preserve that policy, but do not let its 16-bit
-> > > > > > +                * split descriptor links wrap within the allocated table.
-> > > > > > +                */
-> > > > >
-> > > > > Seems like the same code path in the packed vqs also needs this check?
-> > > > >
-> > > > > Also, a question for everybody: is it really too late to forbid
-> > > > > indirect tables bigger than the queue size? It is not guaranteed that
-> > > > > the device will be able to handle it anyway, should we just add a if
-> > > > > (total_sg > vq.split.vring.num) return -E2BIG?
-> > > >
-> > > > It's not too late in that the spec forbids it.  But a bunch of drivers
-> > > > are broken, so for now the best place for this check is in the driver.
-> > > >
-> > >
-> > > Doesn't it make sense to add in virtio_ring as hardening? Fewer places
-> > > where we can miss the check.
-> >
-> >
-> > We can't because we don't know what will break.
-> >
-> 
-> Ok, what about spanning the change across two releases?
-> 
-> In the next release (7.5) prefix each individual call to add_sgs and
-> similar gets prefixed with the sanitization in individual patches, so
-> we can catch and revert individual drivers in -rc window. Then, move
-> the hardening to the virtio core in the release afterwards (7.6).
-> 
-> Would that work?
+If the device completes a whole buffer between two pointer calls, the
+progress wraps to zero and the stream stalls with a full buffer while
+still RUNNING.
 
+Count the bytes completed since the last pointer call and report
+SNDRV_PCM_POS_XRUN when they cover the whole buffer.
 
-No because it takes much longer for this to reach users. Pls let it be,
-there is no reason to make random changes for the sake of a theoretical
-"hardening" unless it is hardening against a wide class of attacks.
+Fixes: fe981e67568c ("ALSA: virtio: use ack callback")
+Signed-off-by: Eric Curtin <ericcurtin17@gmail.com>
+---
+Written with LLM assistance; reviewed by me.
 
-if we have
+ sound/virtio/virtio_pcm.h     |  2 ++
+ sound/virtio/virtio_pcm_msg.c |  8 ++++--
+ sound/virtio/virtio_pcm_ops.c | 47 +++++++++++++++++++++++++++--------
+ 3 files changed, 45 insertions(+), 12 deletions(-)
 
-void foo()
-{
-	if (a < MAX)
-		bar(a);
-
-}
-
-then adding
-
-void bar(int a)
-{
-+	if (a >= MAX)
-+		return;
-}
-
-
-is not hardening, it's dead code.
-
+diff --git a/sound/virtio/virtio_pcm.h b/sound/virtio/virtio_pcm.h
+index 8837dfc12828..c81d3f09fd89 100644
+--- a/sound/virtio/virtio_pcm.h
++++ b/sound/virtio/virtio_pcm.h
+@@ -29,6 +29,7 @@ struct virtio_pcm_msg;
+  *        substream operators.
+  * @buffer_bytes: Current buffer size in bytes.
+  * @hw_ptr: Substream hardware pointer value in bytes [0 ... buffer_bytes).
++ * @hw_unseen: Bytes completed since the last pointer callback.
+  * @xfer_enabled: Data transfer state (0 - off, 1 - on).
+  * @xfer_xrun: Data underflow/overflow state (0 - no xrun, 1 - xrun).
+  * @stopped: True if the substream is stopped and must be released on the device
+@@ -53,6 +54,7 @@ struct virtio_pcm_substream {
+ 	spinlock_t lock;
+ 	size_t buffer_bytes;
+ 	size_t hw_ptr;
++	size_t hw_unseen;
+ 	bool xfer_enabled;
+ 	bool xfer_xrun;
+ 	bool stopped;
+diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
+index 72103f606716..2c5729cb5e29 100644
+--- a/sound/virtio/virtio_pcm_msg.c
++++ b/sound/virtio/virtio_pcm_msg.c
+@@ -315,6 +315,7 @@ static void virtsnd_pcm_msg_complete(struct virtio_pcm_msg *msg,
+ 				     size_t written_bytes)
+ {
+ 	struct virtio_pcm_substream *vss = msg->substream;
++	size_t bytes;
+ 
+ 	/*
+ 	 * hw_ptr always indicates the buffer position of the first I/O message
+@@ -328,9 +329,12 @@ static void virtsnd_pcm_msg_complete(struct virtio_pcm_msg *msg,
+ 	 */
+ 	if (vss->direction == SNDRV_PCM_STREAM_PLAYBACK ||
+ 	    written_bytes <= sizeof(msg->status))
+-		vss->hw_ptr += msg->length;
++		bytes = msg->length;
+ 	else
+-		vss->hw_ptr += written_bytes - sizeof(msg->status);
++		bytes = written_bytes - sizeof(msg->status);
++
++	vss->hw_ptr += bytes;
++	vss->hw_unseen += bytes;
+ 
+ 	if (vss->hw_ptr >= vss->buffer_bytes)
+ 		vss->hw_ptr -= vss->buffer_bytes;
+diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+index 1091100a4c98..c7fdd837d38f 100644
+--- a/sound/virtio/virtio_pcm_ops.c
++++ b/sound/virtio/virtio_pcm_ops.c
+@@ -300,6 +300,7 @@ static int virtsnd_pcm_prepare(struct snd_pcm_substream *substream)
+ 	vss->suspended = false;
+ 	vss->msg_count = 0;
+ 	virtsnd_pcm_msg_reset(vss);
++	vss->hw_unseen = 0;
+ 
+ 	memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
+ 	vss->pcm_indirect.sw_buffer_size =
+@@ -430,6 +431,38 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_substream *substream)
+ 	return 0;
+ }
+ 
++/*
++ * The pointer callback can only report a position inside the buffer, and both
++ * snd_pcm_indirect_{playback,capture}_pointer() and the PCM core derive the
++ * progress from it modulo the buffer size. A whole buffer completed since the
++ * previous call (the elapsed-period work delayed by a buffer time or more while
++ * the device kept completing messages) therefore looks like no progress: for
++ * playback the bytes stay in pcm_indirect.hw_ready and the core's hw_ptr stays a
++ * buffer behind, so nothing more is ever transferred and the stream stalls with
++ * a full buffer while still RUNNING. The device has then played (or captured)
++ * everything the application had provided for, which is an xrun: report it.
++ */
++static snd_pcm_uframes_t
++virtsnd_pcm_pointer(struct snd_pcm_substream *substream,
++		    snd_pcm_uframes_t (*pointer)(struct snd_pcm_substream *,
++						 struct snd_pcm_indirect *,
++						 unsigned int))
++{
++	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
++	size_t hw_ptr, unseen;
++
++	scoped_guard(spinlock_irqsave, &vss->lock) {
++		hw_ptr = vss->hw_ptr;
++		unseen = vss->hw_unseen;
++		vss->hw_unseen = 0;
++	}
++
++	if (unseen >= vss->buffer_bytes)
++		return SNDRV_PCM_POS_XRUN;
++
++	return pointer(substream, &vss->pcm_indirect, hw_ptr);
++}
++
+ /**
+  * virtsnd_pcm_pb_pointer() - Get the current hardware position for the PCM
+  *                         substream for playback.
+@@ -441,11 +474,8 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_substream *substream)
+ static snd_pcm_uframes_t
+ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
+ {
+-	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
+-
+-	return snd_pcm_indirect_playback_pointer(substream,
+-		&vss->pcm_indirect,
+-		vss->hw_ptr);
++	return virtsnd_pcm_pointer(substream,
++				   snd_pcm_indirect_playback_pointer);
+ }
+ 
+ /**
+@@ -459,11 +489,8 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
+ static snd_pcm_uframes_t
+ virtsnd_pcm_cp_pointer(struct snd_pcm_substream *substream)
+ {
+-	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
+-
+-	return snd_pcm_indirect_capture_pointer(substream,
+-		&vss->pcm_indirect,
+-		vss->hw_ptr);
++	return virtsnd_pcm_pointer(substream,
++				   snd_pcm_indirect_capture_pointer);
+ }
+ 
+ static void virtsnd_pcm_trans_copy(struct snd_pcm_substream *substream,
 -- 
-MST
+2.56.1
+
