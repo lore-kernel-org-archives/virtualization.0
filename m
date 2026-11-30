@@ -1,67 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031479;
-	b=pI4upicf5N0BweIhzyoLI3w8VoNRWNio2nFDaZfqkGUSEcn3LSqbGGWbILCUgZDtDaBz
-	 kTNV0jHKO262pUyF+6qHzpDyNc/OZpdAUouB1x63ZXETduqKTZFkH8/+/vgrWUgrezgA9
-	 n3BIq/Ngr6yjYufF7zWXzr5H4L6J7zk1LITW7bl2tYynenBiUiSTpS8zb7Ff9ilVT6//X
-	 /JyLo3juOgGKs1OBi4iIDzg4FRYdzCzMja5CI+AGEf0vUZcrps4Whky330qZV/0gUMJyU
-	 w3t1tIFkVQWq/ofY5sh5W6L1uGwvhTR1M6crMTOJSsTEnXvAgTt9hBlfns/lJ/cF5xg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031479;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
-	b=3FPIhrNhzI9TAhSHsoNPS0ZUkpoes844TwGz6CMHa1PO+X1gUtpQD3pjQdqTgvvcOuev
-	 cBptJTmZ5Gj6BRmLcEXz+E8PXVM1Eyw/X/wnCtfAsi/X3PDhKYbXDPv6WJpdlCAKHeUhw
-	 EAcx0CILIJVoz6jN2SfFl2aHw7+s6BBEXU1jSzpTVcpR1M/Hlj7vh26pmY9gzXbHT8VJ+
-	 A7VpElNif+Hk3l05ZzaCuPeD7aZd8zuPAKzMkHQ7/OcGOMJkcxTkRHhyZ7eg8N3z10aS0
-	 8tY3gNigib1jaHaHFXbR+lUzAb6B3Rpc+mcDl/FvrKjlz6+pl/Nh4CwVQUlcWXwUFSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jM/cm+jb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796032055;
+	b=rY5hLTouQY9vOdZySVpvtY40/WwS0lp3yPf3qdh7LBHqOsnpwMI4DCFQfXAkm11nGEe4
+	 bNfzAQVFOFxZfJCR6KmyLQ5gtmX0DYm/+AfsqcWqIy1kubJYK1NBhFb7sZ+7ilv8hwjcQ
+	 cwtbA1hxCmj2Lwv3c6SUy4XziUElvpmUW1hWt3AGOvwMbjPEydo4ARPuwKOwT3pF8ujcA
+	 HT1WwJEn4LkjTSfIFD5956ECX5S0SCN1Udwq5UPTaSFguccTxKF7pfluBoQJ5plzWqOOI
+	 9am+hn8RJssnZb2QgoIbrxa+kZhU3E1H/ZlXYFxLuzLTLtWvv9bzgW9lx6it1VlyJ1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032055;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zu5N6R4Yi5cCVgmKPM0Srs7vKAJovUJ3d6FtkUgc98Q=;
+	b=w2A4B4gatOuMuziADWokQxvsUoJ4+h3yKjUQnN7Tdn9maLM767uVqI89Vg/pW7FfwXru
+	 Hdg8VOQjyJzqhrGUtwVZWtcYMDzcUlHbLqjbA1hMOI8Acc63yiXe1vFOWa2XSm5ORp1to
+	 DvgzxcMKOPC1wgniShqFJx+9MjC8Kl0gKFcK07/idEn3M+QYiOnMJ3JHjZPUgL+z/zCnY
+	 I46blKYdoBUSBdn53dtbemXLuuwPI+iVmyvspQnh0N4kn/OV2jIYpmnTvMH7A6exTMps3
+	 CIgIIkU/VRkOF442gUT2vcpStHrrVkJ5AMb9DTsSOgK4gMQTaWPgmAC7VG0azAMkS1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jvkj6iK5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.37
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010037.outbound.protection.outlook.com [52.101.193.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67D8606A31C;
-	Mon, 30 Nov 2026 09:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF90606A325
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 09:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF90606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jM/cm+jb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB2D1F00897;
-	Mon, 30 Nov 2026 09:37:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796031478;
-	bh=FVsPhMSAfYCJz9gpwQBfCADPWUZoCfv249TDp11Sao0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jM/cm+jb3wB14gEe0PR8mv1/7lwYYZWZZ54sDP4vEYm9GgbNlfQr4HZovULsPM8Tj
-	 FAjizJ+bgdjm/xFbYC/jS9E19N1uK5vtbrRyqivMVd09IXS0zS418M33UdJmo+OqMm
-	 WNxJS2uKrM/+3bFiDGKAl0CicrprrqVn7kUzIAMXi4cLImBkGHHZmfdMRWrAarUu4i
-	 KuJAEzaPaWNjyWjbNGHrHCf6pky537J330ZJ145s969bEMDr/DMXFrXSeKq+tx/du2
-	 0JhtSK4H47+jrZp08rNmtePp4MaolL1GxuCUs7uA7QrGm798l1Fqsod5gcjE2DGfpC
-	 oQ8ehBjm4JDHw==
-Date: Mon, 30 Nov 2026 10:37:55 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Aaron Tomlin <atomlin@atomlin.com>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
-	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
-	eperezma@redhat.com, tom.leiming@gmail.com,
-	ionut.nechita@windriver.com, corbet@lwn.net,
-	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
-	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
-	nick.lange@gmail.com, marco.crivellari@suse.com,
-	rishil1999@outlook.com, linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <aw1D87cdKwLJ3TMR@localhost.localdomain>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <awykFNkhWy57QU3Y@pavilion.home>
- <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jvkj6iK5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oL1kYLYginOGGAQN98MBZxDHBcJr5oV2oTPKji1xy7Gmd6rS5vx0X30wYfHoflUoVYWddS+4fi02mBlHuh5JqjTO8urvJ1Wx3VZyJXsVstWmASZW9ZdPdwKFrONn5MavzgQF4ZHaDvMfr8KeTaiK9AdgtITji3qq4Mkz2d4Wj9Ii/CXf8oGFvDuePWUKu8fs3Hquemu4H+liFYVKmx/egr961cQWCpHjw0Of8ZiibWYjBhMb9c37zPMvQbAkzq+8JEwGiJvIqSq0DnT9eTTzHlQ4Ed+zCN4YsYqUYGfZ0afqQWDArIBHmUBCwpKafXzo4VdhY8/tD0UygYrdxuyvHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zu5N6R4Yi5cCVgmKPM0Srs7vKAJovUJ3d6FtkUgc98Q=;
+ b=eW0rxdT0wy0OeGi7f36YtPuaFRaxOcaqrJLiqc6SEa8t1C0g//CQczXP30WL8VxhsfNpgvl/W/K+O6dQaPtKN9X7hQMO5n7V+IVTjyKa6KeC3HfGBN41EKMVyy3k+mHz0JA2/Afx8faGDXrYFjfDVTh0+3Ncpq5xrSRmuswi5qwaNs2b1bco30BQNJvz87b9X+16HVix8HO1bSEPjY6WiDe5el0XRkc1tdBSHOT1FMaILzEx0L1CTxUfcz1TZL8zQwH6gPWgbJerGhbM6SsCbH2sy8RjihAyJ4iVGXV3KpNuQnVgBtPEpCHLBQXC2CTrv23Ne5MXnY8pLUJqU9LKsg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zu5N6R4Yi5cCVgmKPM0Srs7vKAJovUJ3d6FtkUgc98Q=;
+ b=jvkj6iK5zfxA3gckYjMmY0VzxVto7C6h0aqeNZ7yoBq8zFK80//b5jmxiD+gU7eSvxhWt1Q3onlTt07JnE18kU4Sx0z3UTpWI9lJLIMqcJ4ESmN7IbiQZEKT1acwZE75XQrJ+gg0e1gRvyBtbtjIvxiQA+ZHiWisiovGOyLNlJ0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
+ by MN0PR12MB6175.namprd12.prod.outlook.com (2603:10b6:208:3c4::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 09:47:32 +0000
+Received: from CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
+ ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 09:47:32 +0000
+Message-ID: <582d3fe6-f55f-4fc4-9874-f7a32f1d81d1@amd.com>
+Date: Mon, 30 Nov 2026 17:47:24 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v10 1/4] drm/virtio: add VIRTIO_GPU_CAPSET_ROCM
+ capability
+To: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
+ Chia-I Wu <olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
+ dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Akihiko Odaki <odaki@rsg.ci.i.u-tokyo.ac.jp>,
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>
+References: <20261106082625.812860-1-honghuan@amd.com>
+ <20261106082625.812860-2-honghuan@amd.com>
+ <f90f752c-d9f8-4280-bed1-1059c075e42d@collabora.com>
+Content-Language: en-US
+From: "Huang, Honglei" <honghuan@amd.com>
+In-Reply-To: <f90f752c-d9f8-4280-bed1-1059c075e42d@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0038.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::15) To CY8PR12MB7170.namprd12.prod.outlook.com
+ (2603:10b6:930:5a::18)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -71,107 +102,130 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|MN0PR12MB6175:EE_
+X-MS-Office365-Filtering-Correlation-Id: d2fcb048-55fc-417b-3a6e-08df4ec6f42c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	mF6D5tswSnRvu+m5V8B7N2Cgcq9Y6ng+T69/Ma5euJGrudvNnT+f2VmeDC7SlwYG3vcZkl+S2ewk2zfKcoH1qUVvlToV0yWCsChEFgqRxiLGXMsvKgTve90GEbdZlxGMOxLnJb1yBY4KJL4nt3tKqhHptx6rTCRTGoowNHXIR3t58Wkr0ZCH89T13aC1oyOUX/F4aoQJ9eLAokQ+JxGSf49AUdQ8otlPcO2Gqc9lAYNMJ+8B8RDeQMqXohu/SyipmJHFQtdhMLWq7VR/O2nyuH6qrBXGqnWN7luJ4+QL3hOCb/ArJcpR81WWLIKBFvnmhTBDIYTgBNGZCULEpXhbfcuHVAFx1gFvgZ2ZCJNapPWCN7mr6su49Czrhmd6M+XkMuTfT+ys2G21GCvhL8KSi4MrOx6ZJefF7xyT+305bDCdLbf1Hxsz4yLA6gbzs/IB2KQgor4TTsJBirq/PyLmws9o8wsHNiXeZQtfgoRfMTRVwY8TX1iV0XzJpP6yIcR5WWiX6m4OTzW+DSaCSq8hlb1wOy9r77mnlvTSx/qPU9XYllXURgn2FhneRzsU4m+JKBb+4AQbCCFX+OHX/INhoEregZrYUmcj7YjgicnqqtpgPYennJAiOBzAMcd5F7XMuVscvRib2KFyeTATRwPQ3iyUAcWheIrIB6xG4/kxHYg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7170.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?V0o4KzZ2U0JjUUF6U2JoUGZOelJnMS9QS2psbEVjSmo2cWlwdVcwK3U5d3k2?=
+ =?utf-8?B?WEJwVS9lQ1RLSzZJN2lUb1dmRWU2bmxzSWgzSGFUcFJ5c3B2elQ2MWZORWZ1?=
+ =?utf-8?B?SDFQRlFwVmg0cFI2OXJQY3BpdDJkdENRWU4waWhJQ0t6UzVqWXZMQWFHL280?=
+ =?utf-8?B?bVR4bVF6RWdSdGxSUVZlSmtoOEZlWGZZVGxZdWZ2MmJIczFJSVQ0V0ZmMmk2?=
+ =?utf-8?B?aWlPSE8xb0NJNE1aWG15NVk5K3ExQTR5YXZCcVNBWDhtYURzcGFsZGFRREtk?=
+ =?utf-8?B?SWtaRTVrdGdmVlRSTUpRRG9Hdk1BNlJGR3RLRlE4T2llcGwycWJIME9MSFA2?=
+ =?utf-8?B?YmFSV0tQZkRPTGI5UWovRC9USEk3RDNKR3F2a2paVENDM0NzUkMySmFQOHNq?=
+ =?utf-8?B?ZHFZTjVjTGJtdlcybXRwVDZremFOU2V5ZlM1MFU2L3JIeENOQU9ydjZsb21o?=
+ =?utf-8?B?bitpZlFTd2FCaE5vaTd3eHUxSnNMUGhycTduZVc4S3dmbkxoY1Brb2F1Q0dw?=
+ =?utf-8?B?dmhzdzM0SURLTElCZ3QvSEdFeXNJd2VkUWFQRmdLVjkxbGFjb3orNGhTQjk5?=
+ =?utf-8?B?ZHAyRUdhV3Y3bm1EbDVhVklYM3JXVXUySHRIaTlDSjVHbDYwTnREM3RrdXZO?=
+ =?utf-8?B?MUxnajNULytTNzU1UnlMRlM3Z2lPZkRJTlQ5bTFHWEptcmVyb1JNNDJjaHRx?=
+ =?utf-8?B?Rkg0TS9VaVZ5Q0Y4Z3pKRGpYK2c3SkJ4OExTUzhac1lYc3BNNXJxdFhNS1h6?=
+ =?utf-8?B?VkVyOHdYT3Z1Zk84eDR6R0JLQWR2VlNQZ1U4UitMUUFvSU5EWGk3dFdra292?=
+ =?utf-8?B?M1IwWnZaNjNqdzY1Vml1c3YwM3V1OFBtS1FpUGk0Z0oxU2krTC9oKy9IdFh1?=
+ =?utf-8?B?YXI0WWNMakNVbjVmbUk3SjJoR1NMSFpGSjFTMFBWVzhnUHNITjY2UGs3eUw4?=
+ =?utf-8?B?cVpKRUlRallwN0hTaHd0dUcwK1YwM1pDNmdrdllNQlBlVDFDaG9yRzFkVEIy?=
+ =?utf-8?B?SW96ZHRYbWdwTmVlS2FCdDQyd1RoK2NsV3VSWVlzODB4dlFvMmcrb3JvSnIx?=
+ =?utf-8?B?T1Y0Zkg4YzY2MnIzdURSdWNnbkpsb0RJVkI0Wnlaa3FBLzNoaTNSdVkxSFcv?=
+ =?utf-8?B?K1BkS0o5cGFidEhiZEN2ampNTDBpcDk3VWRISzNQYjltZFFXblRHT2dKWEZi?=
+ =?utf-8?B?M0h6OUlVRVpqVjhhbFdlTU5OQlNUdlhnRnZONmR3Q1RhOVYxaTJZaXM1bnpv?=
+ =?utf-8?B?N1U0NFVYTlk2aEhtK3FFdUhhV3hJTy9YcUlLN3B1a1V0NWV1NVBYcGYyQmdG?=
+ =?utf-8?B?cW5ua3JCSzQ2NDJpTDBoMmIweml0NEZrUXlOUHVENStLM0dpK1ZQR1dhd2t2?=
+ =?utf-8?B?ODVxNExoekJXamVoVi9md040ZmYwUFhiV3VOZld1c1dVWmIyRjNhR1FDdUdG?=
+ =?utf-8?B?bkdoSlB0RUIvU2FYQUdwVndCa2RrWjUvMUtHc2Q4T0xFQjVxRTEybEUyMUVG?=
+ =?utf-8?B?Z3dkaFNwekZCLzVGbW00T2V1a0JWV04yM1JNakhsOWVNVUUxUkNsb0JDOWtq?=
+ =?utf-8?B?TCtDL2tLM3BLSDF4SHRBR1cvdk1MMFpJTitCVVAvSjlnYmFid29LbUwwd0pG?=
+ =?utf-8?B?Qy85NmFnU3RwV3NNaXZJdEFNWnlyOFZiOTQ2NnUzY1hoYjRkQlUxSHdzQmNq?=
+ =?utf-8?B?UFRRSkwvSEFLWjY5cWN0cyszWnRadkRnWWMrOHVUY3NnZ0ozdTI4OFF5ckN3?=
+ =?utf-8?B?S0QralFsNk0vaS9KWHVjNXhBOGFNS25WNkwrbEVaaHVtTkw5b3dXa2JjbFJi?=
+ =?utf-8?B?Q2FkWXFGZkxFK2M2UkdjY0hNVDZQVi9BTzllY1MvR0d6UmUzYi9zOTR3OGFj?=
+ =?utf-8?B?NEw5UDhpVFUvKzdONUZoalA5d1k0MzkxVnJKbEJrTHBSd0hDNVQyeFU1VE1S?=
+ =?utf-8?B?UlloNUhkempKamlyTEZZOEFuSVV5MzZMU1hGblRaNlJtV2VWdEVoTGN3Sit3?=
+ =?utf-8?B?aHhjMWlFRS9QODFrM0R5N3BxOWJlRmEwTDJFUFROTUxFUlI3akJIbFI2UGNo?=
+ =?utf-8?B?cU80MkEvd3l3RTJlNkIvNG9OWmtXekR3bUNuMGtPcHRBcGo0VlJreFBwd3Y2?=
+ =?utf-8?B?S2xZN1E0V2J1dm10TWpXMkZvb1k4ZzI4Yy9SS2g3M1JYNVpybmZhQ043WjdJ?=
+ =?utf-8?B?M3RBNUJxNGE2bVU3MWpvb0pYVEppcm1xSXRWdHYwckxuU2RqZHlUZCt5QmQ0?=
+ =?utf-8?B?WDZRdy9BMDNxSDhTQWlUeVYvcE8rZ2ZOa0ZDcThwZ0NDbkpzczFDTDdwRTB4?=
+ =?utf-8?B?NnVYZDVRbWNyMk9reEF5M21XT2RQRUwvMXV0NnV4UHlqcGNFMVpGUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d2fcb048-55fc-417b-3a6e-08df4ec6f42c
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:47:31.9729
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nGSq/ykcZGUhVmaIBU34G3XFN0MA1lF2v0phzlhGPU4Zy6PadoY24RodqfMKcRS6qgSEF0KiwHuY+1W49KyFGQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6175
 
-Le Sun, Nov 29, 2026 at 09:52:16PM -0500, Aaron Tomlin a �crit :
-> On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
-> > Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a �crit :
-> > > Hi Thomas, Jens, Sebastian, Frederic,
-> > > 
-> > > This is version 17 of the series enabling multiqueue devices and managed
-> > > interrupts to adhere to CPU isolation constraints. The series has been
-> > > rebased on v7.4-rc1-3893-g946d9ed1aa02.
-> > > 
-> > > Background and Problem
-> > > ======================
-> > > 
-> > > Modern multiqueue storage controllers (e.g. NVMe devices) typically
-> > > allocate one hardware queue and interrupt vector per possible CPU. When
-> > > CPU isolation is requested via "isolcpus=managed_irq", vector spreading in
-> > > irq_create_affinity_masks() still distributes vectors across all possible
-> > > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
-> > > However, that filtering only works when a vector's affinity mask contains
-> > > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-> > > isolated CPUs receive dedicated vectors whose masks contain no housekeeping
-> > > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
-> > > completion interrupts for I/O submitted on isolated CPUs targeted directly
-> > > at those isolated cores.
-> > > 
-> > > Proposed solution and architecture
-> > > ==================================
-> > > 
-> > > Rather than introducing a separate "isolcpus=" sub-parameter as explored in
-> > > earlier iterations, this series fixes "isolcpus=managed_irq"
-> > > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
-> > > generic IRQ affinity allocator, block layer, and virtio-fs:
-> > > 
-> > >         1.  Bounded topological CPU grouping
-> > > 
-> > >             lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
-> > >             counterpart to group_cpus_evenly() that confines NUMA and CPU
-> > >             locality grouping strictly to a caller-supplied cpumask while
-> > >             preserving two-stage (present-first, non-present second)
-> > >             spreading for CPU hotplug safety.
-> > > 
-> > >         2.  Managed and reserved IRQ affinity confinement
-> > > 
-> > >             The genirq/affinity subsystem queries
-> > >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
-> > >             it to group_mask_cpus_evenly(), restricting managed interrupt
-> > >             vector calculation and distribution exclusively to housekeeping
-> > >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
-> > >             configuration queues) are also confined to housekeeping CPUs by
-> > >             default via irq_set_reserved_mask(), while remaining unmanaged
-> > >             so user space can adjust their affinity after probe.
-> > > 
-> > >         3.  Block layer and virtio-fs queue mapping
-> > > 
-> > >             Both blk-mq and virtio-fs bound their queue counts to the
-> > >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
-> > >             CPUs to hardware/request queues first. Any remaining possible
-> > >             CPUs (including isolated CPUs) are then distributed evenly
-> > >             across the active housekeeping-backed queues, allowing tasks on
-> > >             isolated CPUs to submit I/O while completion interrupts fire
-> > >             exclusively on housekeeping cores.
-> > > 
-> > >         4.  CPU hotplug protection
-> > > 
-> > >             To prevent I/O stalls, the block layer rejects hotplug requests
-> > >             that attempt to offline the last online housekeeping CPU
-> > >             serving a hardware context (hctx) while any isolated CPU mapped
-> > >             to that hctx remains online (with system suspend and
-> > >             hibernation exempted via cpuhp_tasks_frozen).
-> > > 
-> > > Please let me know your thoughts.
-> > 
-> > I don't get all the details but I like the idea. Also I like that
-> > this is enhancing managed_irq instead of introducing yet another flag.
-> > 
-> > Acked-by: Frederic Weisbecker <frederic@kernel.org>
-> > 
-> > Thanks!
+
+
+On 11/27/2026 9:19 PM, Dmitry Osipenko wrote:
+> On 11/6/26 11:26, Honglei Huang wrote:
+>> Add a new GPU capability set VIRTIO_GPU_CAPSET_ROCM to support ROCm
+>> compute workloads in virtualized environments.
+>>
+>> ROCm (Radeon Open Compute) is AMD's open-source software platform for
+>> GPU compute and HPC workloads.
+>>
+>> ID 7 is already used by the OpenCL capset (VIRCL), and gfxstream's
+>> rutabaga_gfx has already claimed IDs 7-9 ahead of any spec or kernel
+>> header update, so ROCm uses ID 10 to avoid a further collision. A
+>> matching virtio-gpu specification change is in progress to register this
+>> assignment.
+>>
+>> Also add the matching VIRTGPU_DRM_CAPSET_ROCM alias in virtgpu_drm.h for
+>> consistency with the other capability sets exposed through
+>> DRM_IOCTL_VIRTGPU_GET_CAPS.
+>>
+>> Signed-off-by: Honglei Huang <honghuan@amd.com>
+>> ---
+>>   include/uapi/drm/virtgpu_drm.h  | 1 +
+>>   include/uapi/linux/virtio_gpu.h | 1 +
+>>   2 files changed, 2 insertions(+)
+>>
+>> diff --git a/include/uapi/drm/virtgpu_drm.h b/include/uapi/drm/ 
+>> virtgpu_drm.h
+>> index 95587e12ae..9b886e9772 100644
+>> --- a/include/uapi/drm/virtgpu_drm.h
+>> +++ b/include/uapi/drm/virtgpu_drm.h
+>> @@ -170,6 +170,7 @@ struct drm_virtgpu_3d_wait {
+>>   #define VIRTGPU_DRM_CAPSET_VENUS 4
+>>   #define VIRTGPU_DRM_CAPSET_CROSS_DOMAIN 5
+>>   #define VIRTGPU_DRM_CAPSET_DRM 6
+>> +#define VIRTGPU_DRM_CAPSET_ROCM 10
+>>   struct drm_virtgpu_get_caps {
+>>       __u32 cap_set_id;
+>>       __u32 cap_set_ver;
+>> diff --git a/include/uapi/linux/virtio_gpu.h b/include/uapi/linux/ 
+>> virtio_gpu.h
+>> index 4f530d9005..e22049835e 100644
+>> --- a/include/uapi/linux/virtio_gpu.h
+>> +++ b/include/uapi/linux/virtio_gpu.h
+>> @@ -321,6 +321,7 @@ struct virtio_gpu_cmd_submit {
+>>   #define VIRTIO_GPU_CAPSET_VENUS 4
+>>   #define VIRTIO_GPU_CAPSET_CROSS_DOMAIN 5
+>>   #define VIRTIO_GPU_CAPSET_DRM 6
+>> +#define VIRTIO_GPU_CAPSET_ROCM 10
+>>   /* VIRTIO_GPU_CMD_GET_CAPSET_INFO */
+>>   struct virtio_gpu_get_capset_info {
 > 
-> Hi Frederic,
-> 
-> Thank you.
-> 
-> Please note that the next iteration will include a few localised
-> corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
-> caught by Sashiko AI review, with no changes to the overall
-> isolcpus=managed_irq design.
+> Could you please give a link to the spec change discussion? Please send 
+> it to virtio-comment ML if haven't been done yet.
 
-Ok, feel free to keep my ack then.
+Will send the spec change and return to here.
 
-Thanks, and sorry to react so late on that patchset...
+Regards,
+Honglei
+
 
 > 
-> Kind regards,
-> -- 
-> Aaron Tomlin
 
--- 
-Frederic Weisbecker
-SUSE Labs
