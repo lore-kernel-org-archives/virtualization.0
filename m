@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796049322;
-	b=P7znMb86Ji9JQOWrgz9s6oTMxj7FZRIbx7sAP9cHpSi2zzfbepiD84lJSjA0cat1Ba8j
-	 2Uy+JWv2V1dhzdh503CWETxbivSXHuz+tzWxEckwOa6l8wFj3rOCg7IEfO6OSIx5QRO5p
-	 B+CPHfdnRFFZhcusV0g54L2fgNFq/+E2N3AOQyEMCGYtqzilDA8sL8OfcyfubLrW1yLUR
-	 CBjwQAclepy28OLaXv5ZTnQ2OuRzXKiC0ZpitCz/dEOtng2yZ5zaIreFf5tlwRxE4ttir
-	 x9E0dJOQ/oarg089i7t8EuYewmIqDyDDpKUcg259UuR+LKneUA1kRfzzvg7AJfGtsMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049322;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796049457;
+	b=hL2ydS9jZSbcxbHuZOdeGwWjWSqYyV9zBpZgat/pajg6A+ZRNKHA64EHWKr/hcIFsPMA
+	 tfCS3qQ1uGQMOlNcpy1EtsvtktV95jOAxbHc0E+kCb+1rAZ37ic+PoU9R1VGw6GVpusRH
+	 YqV7W1GL/rXWpK3g30Mhjhm+TgrBiyzHyIon0Xg2+XJrv84PQ41iYNw8Vi2G6WrVJdj38
+	 9fP/O4HPDUlhrHZafbiLm4GFTce5C3kCKMrzuSWsHBlSFLstZX+tlKv/jfIs/mE0FA4Xu
+	 cUe/PJL8GSOVm8eKTs6Xb5rGQCe6E3vYEod8WGiLZsNf2VPiHE8yHcdR3lP7mzwY3KA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049457;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
-	b=G6VmNQd4oh7DeExsWZllWW/ZuVxy1hOvU45Wi1CnLze0U3gdmZd584xGOasfY9N8zR9U
-	 j6h00VfTLMo/ng6dCqCvOFxXQ1XtiXXKDkVkphNdo3ZoYd7aJ2vfedKjLm1XBqG760FMj
-	 O0vJA/pPQ+drCZrXEgP9TH+SxAWGzgnDIaqOnwRRK2B///M1ztoeEWDnA/FQ94QYLuVQY
-	 2vF7HwepTJFCcEoIBSc/21yhktP61do3th9eVzZB38JHqcom3dsvEWm30qkW0pehbWljz
-	 KETb6kRQSFQvZZ1Bztk7dzfDeDaIZhpRM+CPtZEvuPJ0KIImn5wDEHiBdW8/z4F/+JA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=n8zENAQU;
-	arc=fail smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Transfer-Encoding:content-type;
+	bh=TDy8Tc7Iea+fEMov5PKxcIRAqUaHvg+tY+kOpYhBUi4=;
+	b=nwTdBWHN/taDGstLkGYwTn1U9B++HCxIRRXlI5og+D2WHWI6FRf8e2DSFsLPNfLNdtyR
+	 5aKRrqE3lQWEQ+V/BiAMoFYcPgcUdDS9nUgrCfxCgWpBJ+F4YILmQjw3fkOzVQyooIfR+
+	 nAQK5VORMNzfuMR7BHlMy+nycSNWXOW2THGQFFrTVYNy7P7tYCaJ/iXkJcsmzxzpfWooo
+	 i/NRKMPgMKTVkLVsg9XOw5nUtRFcTmrzhZoDffrYlpGtHqfU3tJxvWcPboTBHm2OV3Nb+
+	 NwcsrJB/4GywFKhHpGb/pBba0OgV4oQD7yCfFtX1pd31DRM2Bug+1Gtp7dwR7mDV6iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FV86+itk;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD88E606A31C
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 14:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD88E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36282606A33D
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 14:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36282606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=n8zENAQU
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b315dd057bso63552367b3.1
-        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 06:35:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796049319; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nX4kAp8EHqKa8eBUe8MTQnyk8eSZVcbDDk2kKjWWyugMyj+3gLkbYcGWRKUirAQaKD
-         4OEv7h78GJ8kaG3ldmUSnI9QKYbTT8gtknJk9K0bYKtWDV0qpEZC0fH0KXG76o091iR4
-         x50GF+97odrfC0ItB5IBqsROUKNb8/awN98lC04ER8Oes7VBlifhMk0kzilbZMf47J12
-         OK+CvppqbPW2dHpm85Ob8v0YIH361H12w1I21BwHFzU6c0mwUppIoAB/G/HqiXe0QhF8
-         eZ3vrfmJvQ30LoCl+u5ifcBuXXPHwHk/xJTXDi6tUZgnT1VDBe4KvmEDsBJgYXX7rSnI
-         jmWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
-        fh=HB3IME9hkCJJD+7S8PoZzyb1l30c2QoQOWhhFbYT5bY=;
-        b=KE3SAmVx/qtNaLVlpwcHu5FALcGt0/4ZWHqAuHNn6FkcoXy9GTQ0pa4P+S6yxlVQaU
-         RJd6v1Tm753CHIfVZWKxhqC6jKr6dprCvE6+STaFeHq7tnmVtUHUWmFMY0iG20SMo/zF
-         Er57HzG+Kc4Oe3ObYxuv+jSoAXasGeUM/BJkY2f/GvA5ennL7Xiw3dKUrwlE+6PJXV1V
-         xC5GweO823LskgrNf7wdWyOlBWGiwLZ+eXcQeBcakABElsyvCGU9EXP5MmzMiEMlggNv
-         7xOGqtTEbXVv2++VjA0qINcGjdXKqZsZkRQcFF9ZGAg9zu+JJ0nihTzeNcs8XdDRmFuz
-         Mxnw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1796049319; x=1796654119; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
-        b=n8zENAQU4fD9bYBllOUVixOMZ+EIsnaTuSqcj/6kkmkxq5DTp16PBUnFP5SIq5659y
-         GhLJHq5Js7rZxgR7HoxKAgci8xGAOHj1QnC1rmyMRiYHp2P6k32m5epEFFCga9YWZUOi
-         11MYNfY1RpeFEHO4qT2+FgYvmqOu7v0m1Hc3k=
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FV86+itk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796049455;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=TDy8Tc7Iea+fEMov5PKxcIRAqUaHvg+tY+kOpYhBUi4=;
+	b=FV86+itkckiGLN4u47dDsgj13gNr+qZHBibo3j60QVCZtEhH1Cttd+Ubtru8lvOTuIOrcY
+	JjCPkOUiIWldpJxpddY078FzXzk6C+gQv2O2fPqqwCMmsqFUvinljzD5T8s41OfmmqUANq
+	erDJLQXFNOdWL/phfl1FWZCNpgn3egs=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-628-eiWXXMONNo2KiyXxJZxdjg-1; Mon, 30 Nov 2026 14:37:32 +0000
+X-MC-Unique: eiWXXMONNo2KiyXxJZxdjg-1
+X-Mimecast-MFC-AGG-ID: eiWXXMONNo2KiyXxJZxdjg_1796049451
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so6348827f8f.1
+        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 06:37:31 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049319; x=1796654119;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
-        b=gsy04+/ySVbHQ9my9QKBWFgn2dLAvKmHw1EirgcUOoNIQ4BczNrtC7uFIb48vVwo84
-         3N8G3niNj9Kd3JhQO6F4tHgRZOC5fqKlSlhBZ2xyK0nbbXGcAoymWTM2njexiLlM1QwM
-         HfcuB8ipqEBQcrQcSBdGmagoFBUmUmnfv6WT8xhQrpWoTYqqUsLXqdtEH6Vx6stnUzzY
-         3kz/R5dFq4LgP65N2JbHKEe4OYIsnKp8TnRWUXHOjTefLLWthoDBThxO+Px9kDvqhH6L
-         WPwKfDlMgXbpHE9sLJD56DyGYhdGMKWyYZ4Hvs8h+SsrZ2eebFEXmlAoKkiRgb4yMyD7
-         DJkg==
-X-Forwarded-Encrypted: i=1; AL+hErH6z6UquALx3iGBe0iVV3uznVRhDvMpeMz+Uwrc+SqYVkUfYJTnyfE7DwEFVi+Pe1aFY5dYn/0ZikYWDv9+mg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/yEkSvH+r6GF4QW0LHerFIbURQ4Zpk0rLKrEBhrdy0G8aSZpdQ
-	eqIdnLXThLjctN79gm6wQiA9/BjOIE8Ql8grYWzXfb7bmLPZh5VJjBdtiE9XrRIj917TWOdl2bF
-	Q32q7JZjVLWzG/a+0tAMx/BFM+uIeMQJ1KTNh03Yxzw==
-X-Gm-Gg: AZFdTZfq8DA2WeQSJXKCD7AS05pCBkO2qGoUzdGTWLjartQrMDxDEBngj2DQ5EVfKug
-	LW/eNbM65Jj0RfoQ0IXMoBKFKNsQo6ANwI8nsNNJu10kFSEmsWEbrdHWsVmBc2xlI7+NUS21von
-	imTMg9FML2jBJhfeSobiobtD9+beC7M1TJUvxmJaUb9cIwfUrWeWXJNKRL5D1GFxV2s+04DREU6
-	bnXFsMoMvY3aw3NF8P0CZgG8h7YeJf9VxJvIUNCGycLCeOAe0/PYNOSp+Ae6qkJmE5enxiTCDd4
-	iDL7i6IfDMiQ5G5jfdaya5XutSpHOUsltOTEwFwua0HpuSqhpM2xTdhbXapt4kOXB5Cs2Ozq5q3
-	44vVK2U5NANSBLNaQuaBZZy0pCp8ytfvxlKhFnU5Wgczvkgm52AhOjIdJrolt30C+VBvVaIYFhS
-	9Hhlg2O6GxgVfqz70=
-X-Received: by 2002:a05:690e:b87:b0:677:c6f6:8cac with SMTP id
- 956f58d0204a3-67df40cf6e5mr13197791d50.0.1796049319416; Mon, 30 Nov 2026
- 06:35:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796049451; x=1796654251;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TDy8Tc7Iea+fEMov5PKxcIRAqUaHvg+tY+kOpYhBUi4=;
+        b=ZJHYWFopR14ZGRYxEU5pot1zMLzUzvJBzxr6unyMaMksig04TL2IH8yFHlXX0oZ6Y7
+         PnRrN+ih078Km7y7Mc94lzxJiXqnfOFjcpx7qeP47UrKcCIYOIhpTGBaG7olp4rEdPM4
+         ggIjMMNJWqztmEXxXiZbp3+mLIYp1JAJEjj8pnyD3cr06wOWMHiiqqelhAdO3QSIdCzA
+         ZBgZBJbpSieA36d1NkzdNipgcHo5yjw9qcZRGWgxD8Wf9d8OBsDFH3vV1XF+8H0DxiIz
+         4XDn+68cKWIJynnu1oDOd5ge6XvOgAeckyswJWy1s5TNFEWmzpkrIoYLhgmf7cvR0GxI
+         DNew==
+X-Forwarded-Encrypted: i=1; AL+hErELilt2cOz7BT68RB/JZH1JjQN6UwswDVdNdlaUM5s9rlCJjx92tvC+OGrhGc7X4dk8XGgHH1ocz+mhLY9X2w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8+bwi26xye2HGWjjntitHFrgyeZAiAaBzcTPCW/iWvLQLMIvqk
+	7DpZmPHm5q8+TsW1xZ4NRfaYugSK7a4NizAqfIFCPPMKbHFXQ55xg3cxtyKF8mHA1XSNCZpqBqR
+	dIUx86Q/+1cx7p9260OLiPOyR4sVg8rv5TKPphNIoh2rlxM2l0j2nL8OpDQPOz1RbX4QC
+X-Gm-Gg: AZFdTZcz8QTJt0vCOmaK+mwG+5+HIoaPoSt1zaL5uLK1ehOji0mBqH2Dz7r7+3qXlgk
+	rqS1w+WXbKxxpv/Nr4a3cAqh96YckxUkORHyIKtrNSIKE0MbJ1EXpvBWCi68S2gOTNd3VEK1Yh5
+	k+Wxy7Ip8IkNpXbL/n7RzRKBgInHwq+qki8BNdk/xqvGqF9TysRnI8jlq0wQaDtdQClMytzhbbN
+	Wv4wg/HZcE6M5NCmZYs1eEuBmaeZQZ4DtKm8mbHVTijGNxRKcbh1+Zqhm5hcoijCS/vbTCBNVFj
+	KVo/fRMwpoKPeQkUS4/XKQcwADSwkbaEhBxmq/+HnVbGBJUz85edvUP8FPxeA1PildAqFOgugWa
+	nMeoj2CUrnrWPqyGjeBo377jjL4IFiTqKWn6ouPK2E1EdpaA3iLWQiJWPZvJfQz2WoDPoY2jvqe
+	bxYRre9wpnhehpBQLRqZQy4AThG/EyEd62CYM15y/J
+X-Received: by 2002:a5d:64c8:0:b0:493:c0a:507d with SMTP id ffacd0b85a97d-4abaab633c7mr72289191f8f.1.1796049450948;
+        Mon, 30 Nov 2026 06:37:30 -0800 (PST)
+X-Received: by 2002:a5d:64c8:0:b0:493:c0a:507d with SMTP id ffacd0b85a97d-4abaab633c7mr72289148f8f.1.1796049450540;
+        Mon, 30 Nov 2026 06:37:30 -0800 (PST)
+Received: from mszeredi-thinkpadt14gen6.redhat.corp (193-226-214-34.pool.digikabel.hu. [193.226.214.34])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm62452044f8f.36.2026.11.30.06.37.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:37:29 -0800 (PST)
+From: Miklos Szeredi <mszeredi@redhat.com>
+To: fuse-devel@lists.linux.dev,
+	virtualization@lists.linux.dev
+Cc: Li Wang <liwang@kylinos.cn>,
+	German Maglione <gmaglione@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>
+Subject: [PATCH v2 1/4] virtiofs: fix DAX range leak on unmount
+Date: Mon, 30 Nov 2026 15:37:17 +0100
+Message-ID: <20261130143728.326871-1-mszeredi@redhat.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -101,38 +103,66 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126144719.232329-1-mszeredi@redhat.com> <20261126144719.232329-4-mszeredi@redhat.com>
- <6a3d5a9d-9b38-4f6f-be4d-43515c72f8ac@kylinos.cn>
-In-Reply-To: <6a3d5a9d-9b38-4f6f-be4d-43515c72f8ac@kylinos.cn>
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Mon, 30 Nov 2026 15:35:08 +0100
-X-Gm-Features: Aa3M54oXmvncvQB8g96Y6uNw21AZe_fnc8ODQtvtsbxtppB8bn1x0XQSpQpE1l4
-Message-ID: <CAJfpegu8XnV8DjLqzEKDk=cOew-AG-6XLPJMfgZX51Yv4qp8gA@mail.gmail.com>
-Subject: Re: [PATCH 4/5] virtiofs: abort the connection if the server fails to
- unmap a DAX range
-To: Li Wang <liwang@kylinos.cn>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
-	virtualization@lists.linux.dev, German Maglione <gmaglione@redhat.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: rl3c5RBOq0J-_Sn0u1Zk0EreHF0wxa-H9soLVHzM8kI_1796049451
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-On Sat, 28 Nov 2026 at 04:57, Li Wang <liwang@kylinos.cn> wrote:
+generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
+so at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()
+for every remaining inode.  The DAX ranges owned by those inodes stay on
+fc->vdax->busy_ranges instead of being returned to the free pool, and
+fuse_vdax_conn_free() only frees free_ranges before kfree()ing the
+connection, so the busy fuse_dax_mapping objects are leaked.  Nothing
+warns about it: fuse_free_inode() kfree()s fi->vdax without checking
+that the interval tree is empty.
 
-> Therefore, even if FUSE_REMOVEMAPPING is skipped or fails and a subsequent FUSE_SETUPMAPPING
-> is issued for the same DAX window, the guest page tables of the old inode no longer
-> point to it. When mapping that same DAX window to another inode via FUSE_SETUPMAPPING,
-> the legacy implementation (the C version of virtiofsd and the out-of-tree DAX patches in QEMU)
-> directly mmaps the new inode over the same virtual address range backing the DAX window,
-> and guest virtiofs only inserts the DAX window into the new inode's interval tree after
-> FUSE_SETUPMAPPING succeeds. Thus, stale data from the old file will not leak into the new file.
-> As for the latest Rust virtiofsd implementation, it simply returns -ENOSYS for any
-> FUSE_SETUPMAPPING / FUSE_REMOVEMAPPING requests from guest virtiofs.
->
-> Given this, I feel FUSE_REMOVEMAPPING can just be best-effort, without needing to abort
-> the connection.
+Call fuse_vdax_inode_cleanup() regardless of SB_ACTIVE.  That is what
+virtio_fs_conn_destroy() has always assumed ("Soon evict_inodes() will
+be called which will free all memory ranges belonging to all inodes").
+Unlike the FORGET in the same block, which is pointless once DESTROY has
+been sent, the DAX cleanup is the only thing there that owns memory.
 
-Good point, dropped.
+On a full unmount virtio_fs_conn_destroy() has already run by the time
+evict_inodes() is called, so the FUSE_REMOVEMAPPING requests sent by
+fuse_vdax_inode_cleanup() fail with -ENOTCONN, which
+inode_reclaim_dmap_range() ignores.  On a submount unmount the
+connection is still alive and those requests are both valid and needed.
 
-Thanks for the review.
+Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+Cc: <stable@vger.kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3b38f8c0-5e4a-4c21-87a6-4f96cc3cf147
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+---
+ fs/fuse/inode.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Miklos
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 20fbc99f3590..344fcb55a64b 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -150,11 +150,16 @@ static void fuse_evict_inode(struct inode *inode)
+ 
+ 	truncate_inode_pages_final(&inode->i_data);
+ 	clear_inode(inode);
++	/*
++	 * Must be done unconditionally: the DAX ranges owned by this inode
++	 * are freed nowhere else, so skipping this on an inactive
++	 * superblock would leak them.
++	 */
++	if (FUSE_IS_VDAX(inode))
++		fuse_vdax_inode_cleanup(inode);
+ 	if (inode->i_sb->s_flags & SB_ACTIVE) {
+ 		struct fuse_conn *fc = get_fuse_conn(inode);
+ 
+-		if (FUSE_IS_VDAX(inode))
+-			fuse_vdax_inode_cleanup(inode);
+ 		if (fi->nlookup) {
+ 			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
+ 					       fi->nlookup);
+-- 
+2.56.1
+
