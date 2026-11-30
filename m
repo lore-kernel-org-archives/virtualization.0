@@ -1,112 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046945;
-	b=jbyKxMmndi2/sqFEhF5KQ0/aKDakvC4DAO3+v1TzLCSn18SqBwy//obfEpr/koFqUrwF
-	 YgP9Ejs08H08vjEjtOYe+g4/VafXVS48dPbeXW05wKoJ1Kfmu5GysPECWkG2IBMNj+Rcy
-	 fqcWeuWs3YZNdlQhT7hD7kkNWYW3ymoY/xCV0u3WmFLu3WI+ybCKnhOy6DQrv4KYzvfcn
-	 SS9A3FxbPCJ37YECUDssJ0/adQPur0GAlqLMVf05ykR7u7s+qwwp5HgaZP8h+6G+jqhlE
-	 E8/p4d67OAtyVMvmYwOZoRmsVRJet4i+f3rSVZHFjBEB0l1DQTR61UcMZIObwKLOzPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046945;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=U+0N4AW6eY6uZbNs7eqJ35NcIlwBYdNYzpdRliIZW7noRjBLYiAojGqP6ao62tkztxl8
-	 Ypa4eX86+rvvHSwOqdaKpDHMOe6/7ecJSQzLRCqAkb6ylbokc+qMq2hFyqLiadwXoPhrA
-	 3VI37L5hTqY+QLeo6ugKphkXINK8bPk8cJD6c++TAyLhbGUi57LgJKrWAooFGgo/kYXTb
-	 C2Rhex9C4oio4ilkTsg0UELb9L3oKZvzLk21lQfAcUaD5u02gw5tU4SRwQkFYZq0eSgGo
-	 1d9pLhuJOPHYB3Abvp8HUR/v72ynmy+3TbUQ/UpAemmB9OIM8YNuPKGBshjRBVaHRtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796049322;
+	b=P7znMb86Ji9JQOWrgz9s6oTMxj7FZRIbx7sAP9cHpSi2zzfbepiD84lJSjA0cat1Ba8j
+	 2Uy+JWv2V1dhzdh503CWETxbivSXHuz+tzWxEckwOa6l8wFj3rOCg7IEfO6OSIx5QRO5p
+	 B+CPHfdnRFFZhcusV0g54L2fgNFq/+E2N3AOQyEMCGYtqzilDA8sL8OfcyfubLrW1yLUR
+	 CBjwQAclepy28OLaXv5ZTnQ2OuRzXKiC0ZpitCz/dEOtng2yZ5zaIreFf5tlwRxE4ttir
+	 x9E0dJOQ/oarg089i7t8EuYewmIqDyDDpKUcg259UuR+LKneUA1kRfzzvg7AJfGtsMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049322;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
+	b=G6VmNQd4oh7DeExsWZllWW/ZuVxy1hOvU45Wi1CnLze0U3gdmZd584xGOasfY9N8zR9U
+	 j6h00VfTLMo/ng6dCqCvOFxXQ1XtiXXKDkVkphNdo3ZoYd7aJ2vfedKjLm1XBqG760FMj
+	 O0vJA/pPQ+drCZrXEgP9TH+SxAWGzgnDIaqOnwRRK2B///M1ztoeEWDnA/FQ94QYLuVQY
+	 2vF7HwepTJFCcEoIBSc/21yhktP61do3th9eVzZB38JHqcom3dsvEWm30qkW0pehbWljz
+	 KETb6kRQSFQvZZ1Bztk7dzfDeDaIZhpRM+CPtZEvuPJ0KIImn5wDEHiBdW8/z4F/+JA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=n8zENAQU;
+	arc=fail smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEF7606A320;
-	Mon, 30 Nov 2026 13:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFEF7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD88E606A31C
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 14:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD88E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j6Phc9ld;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=hKlKhec4;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ns65GQRc;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=u4v691iw
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D036C22856;
-	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046943; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=j6Phc9ldfy1hHNOO3qZXkSA0XPf/KqOUvKnDcCptPNOH4m4e826WAHJofVfMPr5EtGH4ez
-	ooCC0zljzzxjoiSUl81ocJGiCoqrXNvXK+EKzr5k8VmXbsm1pM27/84UbFSq/xiBUFQUPe
-	OPg8vJ9ZMxNh8O3YkXubfvzi3NrWNP8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046943;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=hKlKhec4udbNVrC5aryc4a6FxbULQ5aR5/rnDH1sSZk5TMeYqgdv9nosRUqfC/KyDktz9P
-	gCGyqxMw8kfZcwCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796046941; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=ns65GQRcLFyWuX8qrEzSauh5wkBOcFu1/kJyihLPLcSQYgXG9AdcmxVbzhDIhEXu8meJzP
-	G7WYw1qTAnwC3g4rjoBJMoxFs2aiBrpIs2pVAsSOGAILjCLeOpHkOLCHdCw387U8hoEdw9
-	8+l52C2nYTTdIVlCRRbZGxIYujRhrqc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796046941;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fODRESsbZGee00Fnn6L9iXTxJbVxXKT+PM136+LX5Cw=;
-	b=u4v691iwICChY2u6UAKv1tPXle8Ant4gFDhxoTFzOVyX+S2SsFsXoWF7mj2zMWEXnkTvLj
-	Zd0yu62md2RjWaAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 64FA513408;
-	Mon, 30 Nov 2026 13:55:41 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id d09UD12ADWvRbgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:55:41 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 67D345138C; Mon, 30 Nov 2026 14:55:40 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:55:40 +0100
-From: Jan Kara <jack@suse.cz>
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 3/5] vfs: allow fallocate() on character devices
- implementing ->fallocate()
-Message-ID: <n46owf63uad6fg6bk5c7c4vgshp53lef4axpffr2u25zzq34rw@ktwndrysdldi>
-References: <20261130012354.1894611-1-souravpanda@google.com>
- <20261130012354.1894611-4-souravpanda@google.com>
+	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=n8zENAQU
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b315dd057bso63552367b3.1
+        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 06:35:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796049319; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nX4kAp8EHqKa8eBUe8MTQnyk8eSZVcbDDk2kKjWWyugMyj+3gLkbYcGWRKUirAQaKD
+         4OEv7h78GJ8kaG3ldmUSnI9QKYbTT8gtknJk9K0bYKtWDV0qpEZC0fH0KXG76o091iR4
+         x50GF+97odrfC0ItB5IBqsROUKNb8/awN98lC04ER8Oes7VBlifhMk0kzilbZMf47J12
+         OK+CvppqbPW2dHpm85Ob8v0YIH361H12w1I21BwHFzU6c0mwUppIoAB/G/HqiXe0QhF8
+         eZ3vrfmJvQ30LoCl+u5ifcBuXXPHwHk/xJTXDi6tUZgnT1VDBe4KvmEDsBJgYXX7rSnI
+         jmWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
+        fh=HB3IME9hkCJJD+7S8PoZzyb1l30c2QoQOWhhFbYT5bY=;
+        b=KE3SAmVx/qtNaLVlpwcHu5FALcGt0/4ZWHqAuHNn6FkcoXy9GTQ0pa4P+S6yxlVQaU
+         RJd6v1Tm753CHIfVZWKxhqC6jKr6dprCvE6+STaFeHq7tnmVtUHUWmFMY0iG20SMo/zF
+         Er57HzG+Kc4Oe3ObYxuv+jSoAXasGeUM/BJkY2f/GvA5ennL7Xiw3dKUrwlE+6PJXV1V
+         xC5GweO823LskgrNf7wdWyOlBWGiwLZ+eXcQeBcakABElsyvCGU9EXP5MmzMiEMlggNv
+         7xOGqtTEbXVv2++VjA0qINcGjdXKqZsZkRQcFF9ZGAg9zu+JJ0nihTzeNcs8XdDRmFuz
+         Mxnw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=szeredi.hu; s=google; t=1796049319; x=1796654119; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
+        b=n8zENAQU4fD9bYBllOUVixOMZ+EIsnaTuSqcj/6kkmkxq5DTp16PBUnFP5SIq5659y
+         GhLJHq5Js7rZxgR7HoxKAgci8xGAOHj1QnC1rmyMRiYHp2P6k32m5epEFFCga9YWZUOi
+         11MYNfY1RpeFEHO4qT2+FgYvmqOu7v0m1Hc3k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796049319; x=1796654119;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4xCkI1kQuRgP9cmRwv4xSn9RtZ1jY1llNc0mIUAQxdk=;
+        b=gsy04+/ySVbHQ9my9QKBWFgn2dLAvKmHw1EirgcUOoNIQ4BczNrtC7uFIb48vVwo84
+         3N8G3niNj9Kd3JhQO6F4tHgRZOC5fqKlSlhBZ2xyK0nbbXGcAoymWTM2njexiLlM1QwM
+         HfcuB8ipqEBQcrQcSBdGmagoFBUmUmnfv6WT8xhQrpWoTYqqUsLXqdtEH6Vx6stnUzzY
+         3kz/R5dFq4LgP65N2JbHKEe4OYIsnKp8TnRWUXHOjTefLLWthoDBThxO+Px9kDvqhH6L
+         WPwKfDlMgXbpHE9sLJD56DyGYhdGMKWyYZ4Hvs8h+SsrZ2eebFEXmlAoKkiRgb4yMyD7
+         DJkg==
+X-Forwarded-Encrypted: i=1; AL+hErH6z6UquALx3iGBe0iVV3uznVRhDvMpeMz+Uwrc+SqYVkUfYJTnyfE7DwEFVi+Pe1aFY5dYn/0ZikYWDv9+mg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/yEkSvH+r6GF4QW0LHerFIbURQ4Zpk0rLKrEBhrdy0G8aSZpdQ
+	eqIdnLXThLjctN79gm6wQiA9/BjOIE8Ql8grYWzXfb7bmLPZh5VJjBdtiE9XrRIj917TWOdl2bF
+	Q32q7JZjVLWzG/a+0tAMx/BFM+uIeMQJ1KTNh03Yxzw==
+X-Gm-Gg: AZFdTZfq8DA2WeQSJXKCD7AS05pCBkO2qGoUzdGTWLjartQrMDxDEBngj2DQ5EVfKug
+	LW/eNbM65Jj0RfoQ0IXMoBKFKNsQo6ANwI8nsNNJu10kFSEmsWEbrdHWsVmBc2xlI7+NUS21von
+	imTMg9FML2jBJhfeSobiobtD9+beC7M1TJUvxmJaUb9cIwfUrWeWXJNKRL5D1GFxV2s+04DREU6
+	bnXFsMoMvY3aw3NF8P0CZgG8h7YeJf9VxJvIUNCGycLCeOAe0/PYNOSp+Ae6qkJmE5enxiTCDd4
+	iDL7i6IfDMiQ5G5jfdaya5XutSpHOUsltOTEwFwua0HpuSqhpM2xTdhbXapt4kOXB5Cs2Ozq5q3
+	44vVK2U5NANSBLNaQuaBZZy0pCp8ytfvxlKhFnU5Wgczvkgm52AhOjIdJrolt30C+VBvVaIYFhS
+	9Hhlg2O6GxgVfqz70=
+X-Received: by 2002:a05:690e:b87:b0:677:c6f6:8cac with SMTP id
+ 956f58d0204a3-67df40cf6e5mr13197791d50.0.1796049319416; Mon, 30 Nov 2026
+ 06:35:19 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -116,85 +101,38 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130012354.1894611-4-souravpanda@google.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[23];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[kernel.org,intel.com,gmail.com,redhat.com,zeniv.linux.org.uk,suse.cz,linux.alibaba.com,lists.linux.dev,vger.kernel.org,kvack.org];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.30
+References: <20261126144719.232329-1-mszeredi@redhat.com> <20261126144719.232329-4-mszeredi@redhat.com>
+ <6a3d5a9d-9b38-4f6f-be4d-43515c72f8ac@kylinos.cn>
+In-Reply-To: <6a3d5a9d-9b38-4f6f-be4d-43515c72f8ac@kylinos.cn>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Mon, 30 Nov 2026 15:35:08 +0100
+X-Gm-Features: Aa3M54oXmvncvQB8g96Y6uNw21AZe_fnc8ODQtvtsbxtppB8bn1x0XQSpQpE1l4
+Message-ID: <CAJfpegu8XnV8DjLqzEKDk=cOew-AG-6XLPJMfgZX51Yv4qp8gA@mail.gmail.com>
+Subject: Re: [PATCH 4/5] virtiofs: abort the connection if the server fails to
+ unmap a DAX range
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
+	virtualization@lists.linux.dev, German Maglione <gmaglione@redhat.com>, 
+	Stefan Hajnoczi <stefanha@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon 30-11-26 01:23:52, Sourav Panda wrote:
-> vfs_fallocate() returns -ENODEV for anything that is not a regular file
-> or a block device, before it looks at f_op->fallocate.  Let a character
-> device through when its driver implements ->fallocate().  All other
-> character devices keep returning -ENODEV, and since no character device
-> in the tree implements ->fallocate() today, nothing changes for existing
-> drivers.
-> 
-> The first user is device-dax, in a later patch, where punching a hole
-> releases device memory.  An ioctl could do that too, but
-> madvise(MADV_REMOVE) is implemented by calling vfs_fallocate() with
-> FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE on the mapped file.  Going
-> through ->fallocate() lets an allocator release part of a device-dax
-> mapping with the madvise() call it already uses for shmem.
-> 
-> The permission and sanity checks in vfs_fallocate() are unchanged and
-> still run before the driver is called.
-> 
-> Signed-off-by: Sourav Panda <souravpanda@google.com>
-> ---
->  fs/open.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/open.c b/fs/open.c
-> index bb484b07390ac..0f31caf9e7597 100644
-> --- a/fs/open.c
-> +++ b/fs/open.c
-> @@ -321,7 +321,13 @@ int vfs_fallocate(struct file *file, int mode, loff_t offset, loff_t len)
->  	if (S_ISDIR(inode->i_mode))
->  		return -EISDIR;
->  
-> -	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> +	/*
-> +	 * Character devices that implement ->fallocate() (device-dax uses it
-> +	 * for discard, see drivers/dax/device.c) are allowed through; all other
-> +	 * character devices keep -ENODEV.
-> +	 */
-> +	if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> +	    !(S_ISCHR(inode->i_mode) && file->f_op->fallocate))
+On Sat, 28 Nov 2026 at 04:57, Li Wang <liwang@kylinos.cn> wrote:
 
-I think you can just add S_ISCHR() check here. If ->fallocate isn't set,
-we'll return EOPNOTSUPP a few conditions below. Yes, the error would change
-from ENODEV to EOPNOTSUPP but I don't think that really matters and if
-we're going to support fallocate() for char devices, then better keep it
-consistent with e.g. block devices.
+> Therefore, even if FUSE_REMOVEMAPPING is skipped or fails and a subsequent FUSE_SETUPMAPPING
+> is issued for the same DAX window, the guest page tables of the old inode no longer
+> point to it. When mapping that same DAX window to another inode via FUSE_SETUPMAPPING,
+> the legacy implementation (the C version of virtiofsd and the out-of-tree DAX patches in QEMU)
+> directly mmaps the new inode over the same virtual address range backing the DAX window,
+> and guest virtiofs only inserts the DAX window into the new inode's interval tree after
+> FUSE_SETUPMAPPING succeeds. Thus, stale data from the old file will not leak into the new file.
+> As for the latest Rust virtiofsd implementation, it simply returns -ENOSYS for any
+> FUSE_SETUPMAPPING / FUSE_REMOVEMAPPING requests from guest virtiofs.
+>
+> Given this, I feel FUSE_REMOVEMAPPING can just be best-effort, without needing to abort
+> the connection.
 
-								Honza
+Good point, dropped.
 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Thanks for the review.
+
+Miklos
