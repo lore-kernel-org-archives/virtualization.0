@@ -1,84 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054976;
-	b=nBZHnxRiKJQzTvthRbjLcP1moJxtR9Dy9Yiqf4CEwgVV6N1kAMR5ViaqaT20A5fPMyJe
-	 UU1spLGboYJ0wj1cBIEynDWHj+/1zx+d3N9/yyovdsABgRekitfxoHy/2N7FQ5N0ZBpK3
-	 +04meinXNExXcJDGDgSY3oF0Y0E8oNV3EvDylHUKwSbSzzenUU4PkGcLVDLT06uGZ5Bdr
-	 ROSblO9yVxl+MW+vPqRA0y0wnccV8RSpj7JqOhRkWUCKglCCQZB7kUsJaAbMjCdyyX7St
-	 Nb6SWR0OeS35m2iYaaXmWo88bEcbBlMdRnFcgTtyS1CSOT+9kKOTi8MrmcyOu5sXjtA==
+	t=1796055725;
+	b=cj4rzUldvNfcuGdjZFVeFoew1ELTrlAAZSuBMO/q2kCA4PqyB6xENcVM3ozwNYS7U7EL
+	 ZERO6evvbnEH20HBXvD9bTDcTmZmjK44TS7B1u3wixsKW1e7Y2TRzyRM7e+8W71PhWnfM
+	 DlddUV+co19rE1B/WZBugJOMkBjy36qlxzS+PxmjIx9010+MR0QShnhCO+0yekJ0HFoLK
+	 Etsl3pBW9Lc383Q1U5z4VycDUl6BoYiMAPex+PvT8YRwVSJGtnOCDjQvXzlRnM2pXSZ/d
+	 RiP+Y5tiliKUUQA1Q/tJ87qqbR88qsJnLWublfVU/LxLkYCMLsM9c5CLJ8P6ClhqKEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055725;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
 	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version;
-	bh=UmFbkQVAZY5MX1puxVlZGyhJXmSVcgYM3/QPNFqehpM=;
-	b=WSIbdiIQgrsM/4wQAX6oaf+T6fSqRdnGGX88Q/jpRqS6Onx6pieGKCGGWIyr05H+gp3+
-	 oiyb/TuWq7nqTioQvgbZGEZQbm21NNQ+85qOH4lR5kPQ9aEhIeuTCJ16LhcJ5m19e8H0n
-	 GNzcNuIeOWgPVEpfX3pQTKrqec30ClYW1pJWi5luFdvdIp3iW0m1NISjynaAbIEDPAcF9
-	 FPwSW1uWsnIgfdsd90z//eagt2pd/7Qzpwh+GTQI28b/zQ907XnO9n7/WpPfHbsrbQsw+
-	 qtvNxg12Sb3VaYS41Aq+O6z3m7BSBeOxpSwqIqqp0jfFJdS9fqkRg1Rp/RyLRzucMSA==
+	bh=x3yQhg+68gnVXAJ39y26xNJ4eZhoK8YFOqEs4dcEa2o=;
+	b=QrQOD0vnUiufZ4OhaD3Jexzs6XEJM7vNAkfr509KgbvVdCqRpyEZQFxLDCT0nY0ghAeX
+	 GF1ixMW9VuYrb6RQWX2yZp+T1sNlrDj5C4QmL2ZZc6wFzmysPtVjrKh6OBVYLlrUvX3KK
+	 ph09mC5P8fHEG44R9KkCLd+CEoPzWQqI8vyJJ9t9iq7H1PDIseGxtaAixlynByPzt3PCK
+	 D4xqXD255xF1fzOl2s8ddnlP9TB0Sn0voLj19jEXkfcrXA9hgP9IgnXFqH/TvwVLwx0Dm
+	 BaUViIrJP8XAIF3Aos4YdXrk53cUXnwo3t//MA4e1miorZ/W0niwRiDzdDmW0LeTKSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrqGw4FQ;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WRPj1lQn;
 	arc=none smtp.remote-ip=67.231.153.30
 Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F52606A31C
-	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 16:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F52606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB40F606A320
+	for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 16:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB40F606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrqGw4FQ
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1W264005080;
-	Mon, 30 Nov 2026 08:09:16 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WRPj1lQn
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG1RT64130594;
+	Mon, 30 Nov 2026 08:21:51 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=UmFbkQVAZY5
-	MX1puxVlZGyhJXmSVcgYM3/QPNFqehpM=; b=hrqGw4FQoR0YRhsAqbygxy479z2
-	noJQDhD6EQkXlS4VnDopNHlPIh3LOVFa+PEpNp8XPBmnr0PdhmvTK8NrGnMlZ/5n
-	QFdo3WvRksTqp2cgrI1YMW/D+LxVyf+zdwUvMtk3DhJs0fCbREgHyKej20YqnYz5
-	JWav0+tuak9Bw4GgYZsxj96SWrsWzvSqbhgWfySiY/h8/j3miEUY0HmWDej0yIMM
-	/1uh7xRR9fnBHnRyDsJDD1B4ULrRNOdgDI5FKeKKBRc0RaY/Qfk2qxeATU7m3wz2
-	wHpOE2ChJU93urIHFatQ3VxJUVgCon4GEDtom7+igphBfUOv7o/nR1zrLZA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8gfnxsxh-2
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=x3yQhg+68gnVXAJ39y26xNJ4eZhoK8YFOqEs4
+	dcEa2o=; b=WRPj1lQnw7X4u8CS3AhNaK63A0K2gOhqlK8vXwZ2FRQp/I95WTat1
+	FqyRGZkqUU+f9uGMKaix78eBc41bCwvQ4Arz3JfLqmLnX8SowBPlRT5hUgKSbLC1
+	fGkskYovDyvUTPc5wMDNKkXS6NfMCIwK8wXekKiVutNfVJ4rgSbQdRrxy0QTQbLO
+	HA22Kqv5imFnNs8VNGdPilYHfvzN7NeVBXtrwspNSipERzsmuNbmcpGYNEBauRnr
+	ITLlYXF3POySkMdhayxEvUa9ZMG778iY3yrOEfVMgyQhNhw/8sDBEUfGNaQBMoF1
+	V5dE20aDo3nlAYxdhtNtt1HpPsMvTqEwg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j8hdnps08-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 30 Nov 2026 08:09:15 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+	Mon, 30 Nov 2026 08:21:51 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Mon, 30 Nov
- 2026 16:09:15 +0000
-Date: Mon, 30 Nov 2026 08:09:14 -0800
+ 2026 16:21:50 +0000
+Date: Mon, 30 Nov 2026 08:21:49 -0800
 From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Paolo Abeni <pabeni@redhat.com>
-CC: Michal Luczaj <mhal@rbox.co>, Stefano Garzarella <sgarzare@redhat.com>,
+To: Stefano Garzarella <sgarzare@redhat.com>
+CC: Paolo Abeni <pabeni@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>,
         "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Simon Horman <horms@kernel.org>,
-        George
- Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry
- Torokhov <dtor@vmware.com>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Kyle Zeng
-	<kylebot@openai.com>
-Subject: Re: [PATCH net v2] vsock: only undo SS_CONNECTING when connect()
- fails
-Message-ID: <aw2fqoqy1E3yvFAI@devvm29614.prn0.facebook.com>
-References: <20261117-vsock-connect-close-v2-1-db5388323770@meta.com>
- <ed28d36a-682e-4db5-abf4-1339734e7c57@rbox.co>
- <awTJ8EOl52W0ph1K@devvm29614.prn0.facebook.com>
- <ebb9c249-85bf-4737-841f-ab6ddcaab5a9@redhat.com>
- <awXz6yo12ZOQPE8E@devvm29614.prn0.facebook.com>
- <05ca76ec-3a6d-4ab4-ad88-86f95a793369@redhat.com>
+        Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Simon Horman
+	<horms@kernel.org>, <kvm@vger.kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] vsock: only deliver taps to namespaces that can
+ reach the device
+Message-ID: <aw2inSmHEoVac0nx@devvm29614.prn0.facebook.com>
+References: <20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com>
+ <awQJo8WE5Gn4nYHp@sgarzare-redhat>
+ <12a2b44d-3d24-4b77-9dd5-24361d5fe910@redhat.com>
+ <awQ5xzF8P0NJiCsv@sgarzare-redhat>
+ <awRnZ9S+3B996VqJ@devvm29614.prn0.facebook.com>
+ <awVNJ4gXA7ZxvZcb@sgarzare-redhat>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -88,210 +91,99 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset="utf-8"
 Content-Disposition: inline
-In-Reply-To: <05ca76ec-3a6d-4ab4-ad88-86f95a793369@redhat.com>
-X-Proofpoint-GUID: jIqxN9EbbUkAdQIahxrJFfiJM-z3OW5F
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NCBTYWx0ZWRfXwsmy3z4la4fy
- Px9emNYxEr6kkr+JG8LJCtlTaQNah6F6ojBYA8NmmgsOrVazeSMAAN26lVZlARtz3Xag95RxclC
- UdauHTHK10569kRyTSzJt67ZVCoXjjJYmPqLABQLo/uHJnLjawYhPjlNu1ZhzO8QsBl3X6mUlnG
- 43cLlf4PM+4Vm6wOyvbJy8PXhTQaWvHQWtDvwOAJ4qgol1LFsOfDoGmmSuLCE03PUDZd1VRh8j1
- 2rJriB5FthDmi8Valp+asxjDYeUZB6IDSnHXz79nzXhPmUtix4Lk5XcSjhyPgAucB/IwTG8thOy
- FTDMVif5p+AM5MdTqhDBgBQYuUxYDOQfMeL6J+GRWk7Vvre0VIk/Z7dvvvKIp5Yty0xRARTCJlU
- MocQQoWltqceKl7gJBM5r1DUwFr0K1kijGka7MtDvh0h3ecM63SyAl43Gks0mQDAj+lmNXE4/Jj
- vNtdJ5ONHzUfEnuJU/w==
-X-Authority-Analysis: v=2.4 cv=MsPHeGae c=1 sm=1 tr=0 ts=6b0d9fab cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=vr3Pj5-kkdiXXtAFwsYA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-ORIG-GUID: jIqxN9EbbUkAdQIahxrJFfiJM-z3OW5F
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NCBTYWx0ZWRfX6jisqxNVdd5N
- JymFrfw3OMIji0BYWBTsDuQNdShGz2tcXMlFAkomUfbU4YZaVDQeUY6T3dwZ+bvyjT73wFWSPfv
- C6hdQOHuW3eg0f4co1yTO5mvLYucG9Q=
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <awVNJ4gXA7ZxvZcb@sgarzare-redhat>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX96AZzt2Ryrtt
+ UJV2QTaHrWrJYR4APyvvm+6a0opoPA3Xaj/avHZV/UWFfMndkFnjfS88J/8X3bn8Z6hugPrFjyD
+ wCg7nAPB3KHF+xkSPUUulAWJhR6Mqro=
+X-Proofpoint-ORIG-GUID: vo6qV3yvIhYrcIvy7bEWZfJ5AznVInV8
+X-Proofpoint-GUID: vo6qV3yvIhYrcIvy7bEWZfJ5AznVInV8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX7LiZHp7H8MGz
+ QlHMp+kCdJOjlAOvoNSraQPjuqNCamORLpmuvFo7nvroN8R8NUL9RLxfY/empGqPJ8zZLGGKzK6
+ H16osjTojMEas1cADXl5LKuvLmoYAykodZrl6katgIda1SLE3MAEbfZfVGifVGbYd7icephR29/
+ VpOzC042U/qFpuVToLLuQZ1L73y7YdGCScsxcb0Na9K/dUbrQXN3CDq5BmJ72+gHlB7iYtD3b2v
+ 7t1FHmBX1vq6ztRU1WlacVo48UY7/WfoeNROjLMsqJxeonCXsheOmVzKjL+fQcObMJlIg7RJDEd
+ riQQYZgziBimnOryubyDdzqqpfKusOcTf0D+1G+UJtefcDmydakOyOTYZWXScbPXKwIor6AynaG
+ QtZDvBNjh6aGXJLXvPFTitqCWqiqElNJ59ux03VUgs1+0j+UXFLItNh78etU5hpV8z6ghM6/tom
+ SeJDoTMDujCCtBvYnHg==
+X-Authority-Analysis: v=2.4 cv=PoQG/AM3 c=1 sm=1 tr=0 ts=6b0da29f cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=20KFwNOVAAAA:8
+ a=Jax_4MWVcr7jocre7u4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 
-On Wed, Nov 25, 2026 at 10:54:10AM +0100, Paolo Abeni wrote:
-> On 11/24/26 21:30, Bobby Eshleman wrote:
-> > On Tue, Nov 24, 2026 at 03:39:17PM +0100, Paolo Abeni wrote:
-> > > On 11/24/26 00:19, Bobby Eshleman wrote:
-> > > > On Sat, Nov 21, 2026 at 07:32:15PM +0100, Michal Luczaj wrote:
-> > > > > On 11/18/26 02:34, Bobby Eshleman wrote:
-> > > > > > vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
-> > > > > > can complete the handshake, setting sock->state to SS_CONNECTED, and then
-> > > > > > reset the connection, e.g. in vhost_vsock_reset_orphans(),
-> > > > > > virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
-> > > > > > connect() gets the lock back, it finds sk_err set and moves the socket
-> > > > > > back to SS_UNCONNECTED. Userspace can then connect() the socket again,
-> > > > > > and a connect() to a CID on another transport makes
-> > > > > > vsock_assign_transport() release the transport the socket was connected
-> > > > > > on.
-> > > > > > 
-> > > > > > Only move the socket back to SS_UNCONNECTED if it is still
-> > > > > > SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
-> > > > > > another connect() fails with -EISCONN.
-> > > > > > 
-> > > > > > Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
-> > > > > > Otherwise a second thread blocked in connect() on the same socket can
-> > > > > > time out after the first one failed and called listen(), and overwrite
-> > > > > > TCP_LISTEN.
-> > > > > 
-> > > > > Ohh, this took me a while.
-> > > > > 
-> > > > > > +/* Avoid breaking the socket when another thread has changed its state while
-> > > > > > + * we were asleep.
-> > > > > > + */
-> > > > > > +static void vsock_connect_close(struct socket *sock)
-> > > > > > +{
-> > > > > > +	struct sock *sk = sock->sk;
-> > > > > > +
-> > > > > > +	if (sk->sk_state == TCP_SYN_SENT)
-> > > > > > +		sk->sk_state = TCP_CLOSE;
-> > > > > > +	if (sock->state == SS_CONNECTING)
-> > > > > > +		sock->state = SS_UNCONNECTED;
-> > > > > > +}
-> > > > > 
-> > > > > I was wondering why not
-> > > > > 
-> > > > > 	if (sk->sk_state == TCP_SYN_SENT) {
-> > > > > 		sk->sk_state = TCP_CLOSE;
-> > > > > 		sock->state = SS_UNCONNECTED;
-> > > > > 	}
-> > > > > 
-> > > > > and I think the only reasons we can't say "SYN_SENT iff CONNECTING" is
-> > > > > because shutdown() can flip SYN_SENT/CONNECTING to SYN_SENT/DISCONNECTING.
-> > > > > On connect's failure, the blocking path kinda-ignores such shutdown() and
-> > > > > resets the socket to UNCONNECTED anyway, while the non-blocking (i.e.
-> > > > > vsock_connect_timeout()) also consults sk_shutdown != SHUTDOWN_MASK.
-> > > > > 
-> > > > > So how about being consistent:
-> > > > > 
-> > > > > static void vsock_connect_close(struct socket *sock)
-> > > > > {
-> > > > > 	struct sock *sk = sock->sk;
-> > > > > 
-> > > > > 	// we follow vsock_connect_timeout():
-> > > > > 	// TCP_SYN_SENT implies SS_{DIS,}CONNECTING;
-> > > > > 	// and we do check sk_shutdown
-> > > > > 	//
-> > > > > 	// or am I missing something?
-> > > > > 
-> > > > > 	if (sk->sk_state == TCP_SYN_SENT &&
-> > > > > 	    sk->sk_shutdown != SHUTDOWN_MASK) {
-> > > > > 		sk->sk_state = TCP_CLOSE;
-> > > > > 		sock->state = SS_UNCONNECTED;
-> > > > > 	}
-> > > > > }
-> > > > > 
-> > > > > What do you think?
-> > > > 
-> > > > I think we could say TCP_SYN_SENT implies SS_{DIS,}CONNECTING, but
-> > > > probably not the reverse... without a peer on the other end our connect
-> > > > request gets an RST reply, switching to TCP_CLOSE but leaving untouched
-> > > > SS_CONNECTING. Using only TCP_SYN_SENT then skips resetting
-> > > > SS_CONNECTING to SS_UNCONNECTED, and future connect() retries hit
-> > > > -EALREADY forever.
-> > > > 
-> > > > It seems to work for vsock_connect_timeout() because that function only
-> > > > needs to test if the attempt to connect is still pending (if yes, then
-> > > > close everything up), but vsock_connect_close() needs to know more
-> > > > precisely if the socket still holds the state that this current connect
-> > > > attempt changed... so it separately checks "Did we set TCP_SYN_SENT? if
-> > > > so, set to TCP_CLOSE.  Did we set SS_CONNECTING?  If so, set to
-> > > > SS_UNCONNECTED."
-> > > > 
-> > > > I think it might even make more sense to consolidate in the other
-> > > > direction and make vsock_connect_timeout() a caller of the new
-> > > > vsock_connect_close(), since it appears there is a similar edge case
-> > > > there...
-> > > > 
-> > > > connect(), O_NONBLOCK
-> > > >     transport->connect()  /* OP_REQUEST */
-> > > >     mod_delayed_work(connect_work)
-> > > > 
-> > > > shutdown(SHUT_RDWR)
-> > > >     sock->state = SS_DISCONNECTING
-> > > >     sk_shutdown = SHUTDOWN_MASK
-> > > > 
-> > > > vsock_connect_timeout()
-> > > >     skips the socket because of SHUTDOWN_MASK
-> > > >     /* still TCP_SYN_SENT / SS_DISCONNECTING */
-> > > > 
-> > > > late OP_RESPONSE, virtio_transport_recv_connecting()
-> > > >     sk_state = TCP_ESTABLISHED
-> > > >     sock->state = SS_CONNECTED
-> > > >     vsock_insert_connected()
-> > > > 
-> > > > So the attempt never times out, and a late OP_RESPONSE connects a
-> > > > socket the user already shut down, overwriting SS_DISCONNECTING with
-> > > > SS_CONNECTED. I think that's a separate bug for a separate patch,
-> > > > though.
-> > > > 
-> > > > Or am I off track / missing something?
-> > > I have slightly different question: is the 'multiple threads
-> > > connecting/disconnecting the same socket concurrently' a
-> > > relevant scenario? Otherwise if final state is self-consistent
-> > > (i.e. _NOT_ TCP_SYN_SENT + SS_DISCONNECTING) I think there is
-> > > nothing to fix here.
+On Tue, Nov 24, 2026 at 09:43:46AM +0100, Stefano Garzarella wrote:
+> On Mon, Nov 23, 2026 at 08:18:47AM -0800, Bobby Eshleman wrote:
+> > On Mon, Nov 23, 2026 at 02:17:54PM +0100, Stefano Garzarella wrote:
+> > > On Mon, Nov 23, 2026 at 12:58:38PM +0100, Paolo Abeni wrote:
+> > > > On 11/23/26 10:43, Stefano Garzarella wrote:
+> > > > > On Mon, Nov 16, 2026 at 03:46:49PM -0800, Bobby Eshleman wrote:
+> > > > > > vsock_deliver_tap() clones every packet to every vsockmon device on the
+> > > > > > system. Creating one needs only CAP_NET_ADMIN in the owning user
+> > > > > > namespace, so an unprivileged user can capture the traffic of local mode
+> > > > > > namespaces.
+> > > > > >
+> > > > > > Pass the packet's netns to vsock_deliver_tap() and only deliver to
+> > > > > > devices that pass vsock_net_check_mode(), the same rule socket lookups
+> > > > > > use. vhost passes the vhost_vsock netns, loopback the sending socket's
+> > > > > > netns, and virtio-vsock NULL (global mode).
+> > > > >
+> > > > > For local namespaces I think we are fine, but what about global?
+> > > > >
+> > > > > Is it okay that a namespace with global can capture all the packets of other global namespaces?
+> > > > >
+> > > > > Asking because at this point the CAP_NET_ADMIN is useless, since an user on a global namespace, without CAP_NET_ADMIN, can just create a namespace to have CAP_NET_ADMIN and access all the traffic. Should we fix also that?
+> > > > My take is that the above question is quite orthogonal to the current patch
+> > > > and may impact old applications relying on the legacy behavior.
 > > > 
-> > > /P
+> > > True, but I'm not sure that behavior was correct since the beginning.
+> > > E.g., what is the point of having CAP_NET_ADMIN requirement if an
+> > > unprivileged user can just crate a new namespace and get it?
+> > > 
+> > > Anyway, it's eventually pre-existing netns support in vsock, so it should be
+> > > fixed with a followup.
+> > > 
+> > > 
+> > > Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+> > > 
+> > > Thanks,
+> > > Stefano
+> > > 
 > > 
-> > To your point, the only user-facing issue I can see with
-> > vsock_connect_timeout() would be seen in pretty rare cases.... Since it
-> > skips the socket when sk_shutdown == SHUTDOWN_MASK, if the peer never
-> > responds with RST the connect attempt never times out, the socket sits
-> > in TCP_SYN_SENT + SS_DISCONNECTING (connect() returning -EINVAL) until
-> > close(). But I'm pretty sure this could only happen on the vhost side if
-> > the guest was unresponsive/crashed or on the virtio side if maybe
-> > vhost's RST dropped during VM migration when vhost's send queue is
-> > purged. IMHO this should probably be fixed, but I don't think its worth
-> > turning the code upside down for.
-> > 
-> > Looking at this connect()/shutdown() sequence again today... with
-> > O_NONBLOCK, there is some inconsistent behavior that although is not
-> > caused by vsock_connect_timeout(), I'd like to mention here since its
-> > come up. It exists even for a single thread making both calls. Playing
-> > w/ vsock_loopback and bpftrace, it does end up with SS_DISCONNECTING +
-> > TCP_SYN_SENT, but I think the most unexpected thing from the user's
-> > perspective is that it temporarily flips to SS_CONNECTED even after
-> > shutdown() and a number of syscalls present the socket as connected:
-> > 
-> >    repro    connect()     -> -EINPROGRESS  SS_CONNECTING     TCP_SYN_SENT
-> >    repro    shutdown()    -> 0             SS_DISCONNECTING  TCP_SYN_SENT
-> >    repro    getpeername() -> -ENOTCONN     SS_DISCONNECTING  TCP_SYN_SENT
-> >    repro    connect()     -> -EINVAL       SS_DISCONNECTING  TCP_SYN_SENT
-> >    repro    recv()        -> -ENOTCONN     SS_DISCONNECTING  TCP_SYN_SENT
-> >    repro    SO_ERROR      =  0
-> >    repro    poll()        -> IN|HUP|RDHUP  SS_DISCONNECTING  TCP_SYN_SENT
-> >    kworker  recv_pkt(OP_RESPONSE)          SS_CONNECTED      TCP_ESTABLISHED
-> >    ^ the switch to connected is here
-> > 
-> >    repro    getpeername() -> 0             SS_CONNECTED      TCP_ESTABLISHED
-> >    repro    connect()     -> -EISCONN      SS_CONNECTED      TCP_ESTABLISHED
-> >    repro    recv()        -> 0             SS_CONNECTED      TCP_ESTABLISHED
-> >    repro    SO_ERROR      =  0
-> >    ^ the socket starts partially acting like it's connected/established
-> > 
-> >    repro    poll()        -> IN|HUP|RDHUP  SS_CONNECTED      TCP_ESTABLISHED
-> >    kworker  recv_pkt(OP_RST)               SS_CONNECTED      TCP_CLOSING
-> >    ^ eventually RST shows up and shuts things down
-> > 
-> > TCP handles this better... shutdown() on SYN_SENT socket aborts the
-> > connect attempt w/ tcp_disconnect() resulting in TCP_CLOSE,
-> > SS_UNCONNECTED, sk_err = ECONNRESET, and the late SYN-ACK doesn't push
-> > it into established, and users see POLLERR/SO_ERROR.
-> > 
-> > I think the TCP approach also fixes that edge case with
-> > vsock_connect_timeout(), since the user would at least see the errors.
-> Ok, it looks worth addressing. But possibly for net-next? since 'broken from
-> the beginning', not critical and possibly some functional change implied.
+> > Its a fair point and I agree we should take it up in a follow up. My
+> > current instinct is that CAP_NET_ADMIN probably shouldn't be enforced
+> > for some (all?) of these global-mode paths.
 > 
-> /P
+> Why not?
+
+What I mean to say is we should probably only be doing those checks if
+it was required prior to all of the netns work to have cap net admin. I
+don't think we we were intending to change the permissions model for
+global namespaces... though without checking I'm not 100% confident yet
+which permissions a user would need to a) setup a vsock tap or b) read
+from it. I'll have to give it a deeper look.
+
 > 
+> I should take a closer look at what’s going on with the NICs, what
+> permissions does someone intercepting traffic need to have?
+> 
+> Ideally, even though the addressing is global, maybe we should set it up so
+> that within a namespace, you can only observe traffic generated by that
+> namespace or its children.
+> 
+> But honestly, I don’t know how complicated that is. In fact, if you want
+> isolation, you have to enable “local,” and at that point, with this patch,
+> we’re all set.
+> 
+> Thanks,
+> Stefano
 
-Yep, totally makes sense.
+Let's consider it. Worth giving this all a second look.
 
-Thanks,
+Best,
 Bobby
