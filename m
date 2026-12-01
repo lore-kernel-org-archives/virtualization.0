@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796131401;
-	b=b3YXRVi3SbaZrUB4QYm6KVz97wC7twY0XCuEqdjZS7YxRGSVzA9WpnrNWlZbz6rl810W
-	 gMBzo52tLFodt9uEypj0e0NVXSJCrpAqH66ekv5ml3VoSFhECIFe9G5VCmv2wtdRpJZn+
-	 9MX5v/zS2/SZfkGSOe9eONU5dZuMJ09GIjI+h9alcevq2vbzIy35f4pjvVC6OQeutSsMk
-	 Us2pp1QADFQi9Evn/3ekmijmEfjHgwhVhAKA0prNlMU9K2hT5ZzsS3L8EGgesSjHZ36hy
-	 PwoUze1J0uzaK7oiQaSMtVt1q24QI1xp8abHWO77UTKiPILVR0Vgtc0p7YnqqLUh6dw==
+	t=1796132012;
+	b=4ICl1b6R6xIPngU4lNz2psu69EqevI/jDfJass4F7k1nvBejkecXyfEFGdsgGkOlj6I/
+	 6hLqgMAIozjiQyAsGXNltxPvt64Rqo79frCicajgza7PnrJjmOBYdDYf9xtONZddXf07y
+	 hz9DY+gQAmTTsCylDeQedQQodIJyEurqX4ZoWBXqoM3KsDXEDuwOVc4kWd2HXJGReZKmv
+	 VToLo51p5QNjNdJg5EhqtdVCAZnESt63vGoNITkUKu3sP7jY6nmVa+JPAoyRE/EJCSetO
+	 aEBicg+WSDpKtYeYOqhlhGdkg4DKkMkpzuM5Se/ipA1mPFC2xyzzTyhuorMRdMztEcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796131401;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CVDos0ZjfTmaMEpxsbRPXCcwFebcONr7kSp4HqowBF0=;
-	b=2Bhg5ZDZ2KDupNttCFpf8Jl13XFf7J4EdVogGUX+QuOAKLzG0G6esZ5Vv110Pf/8Koj5
-	 WFRPwZ7aHjtdjR7LxP2FgVV5FyU4IEm1WrNCimIo3dfTBbvBo1s5JeO5uYpe6Q3Di7oD0
-	 znCI4482w+Pjp0XvST5wTwAcCpsVNXd64CRcE42t4xvC/QGFvJVAdB6fQLlgf0Rqx83Kc
-	 NoPix3Fso95Y/0VWxuU3GPI6yjrlJhaepUPpTmacp44VxyBwP0WcpjWQpWWIb+2lyi3X3
-	 rJzknGi3MnRQXkPNa+KY6+dYSPdnAS3tQTMXIVi+/KP3SS+nGRvUD2acbeDB5ob19Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132012;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VYgQnyW91SAIqn6GEY7XwGQQvO37u4DsgBAXlDgxiik=;
+	b=1nB2DTGIl+bpcxXxWh2ccaobYuC+RZn2MJVk4a/YIwp14p1HeQ5D9qVrb/AHqejRviGf
+	 fO0pyLtXQjsNIo5K4evOd8chSDyzCKrJ7zEtZ8hwMLfeX5yI5UAmccI49iQs4jHeNFpNO
+	 VP6Na1DJAjxZLbV4oDb2DNnX9ePlHg0gN7vFWWuFjlgAW5s8ttUglae9ZluNqSXOA+BUH
+	 5qqFI31Yjh53gA/pf/lwY497abrymMpxYrEIGctaUDlkN9A0hSYl9YkvhZ3J/eUHJr3+1
+	 AzwqXV9ri/gYdMyZftIcXPMe7cKrXONwVaQaF++4BHHnL34ABAENg52sz5CpiEAPZLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkywrqNt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DE6606A32A;
-	Tue,  1 Dec 2026 13:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DE6606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 5d05312eed8a11f19a56ed5b684f684d-20261201
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:2c1d70fb-273b-4551-a56e-d75fb323172f,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:3d8eaedbc986299ebfe154b5761ff657,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|50|99,
-	EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 5d05312eed8a11f19a56ed5b684f684d-20261201
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 395825907; Tue, 01 Dec 2026 21:23:14 +0800
-Message-ID: <0fc9dab0-862e-45f4-a455-f1fa2bc82a35@kylinos.cn>
-Date: Tue, 1 Dec 2026 21:23:12 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEA4606A327;
+	Tue,  1 Dec 2026 13:33:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkywrqNt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9001F0089A;
+	Tue,  1 Dec 2026 13:33:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796132011;
+	bh=VYgQnyW91SAIqn6GEY7XwGQQvO37u4DsgBAXlDgxiik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FkywrqNtBJw1dkezaWAJTCQ2m1iHrqrdbm6X6ozwapyO7ApGvcwXOZjvo1aB7SaN7
+	 csZppYzI68SpQxK4h5Y67YnYnROxP6mIG3c0g2La0Kf1+mFyk2dJcXVGmj/E+xCFPy
+	 nHbarG6YuOFvY+Wy5tox3sr3v2m+M7MIj3dOgvbEb9IS6BOJua8znpejB6rbakEu0a
+	 e/Gp3q0dADLAsRyJxQ51TniFN55w9rXusFsIcDzOuxBMr/Oygv1Ob9dJ2vTd9wmqTx
+	 FWwKIhAJo4FVFylBgHXIE5LR5We9UGR4nuef18VhPyGyejaDJsk5Qc60qMXxQeAZN3
+	 ak4ZOv4eHRJmA==
+Date: Tue, 1 Dec 2026 13:33:27 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: chenglong ma <longpareto@gmail.com>
+Cc: "Michael S . Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio Perez <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Xie Yongji <xieyongji@bytedance.com>, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] vduse: don't set VM_IO on the domain file mapping
+Message-ID: <aw7MYSW65vDbUyhM@gremlin>
+References: <20261126062915.209-1-longpareto@gmail.com>
+ <20261130095135.862-1-longpareto@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,69 +59,90 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/5] virtiofs: fix forget leak on submount unmount
-To: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev,
- virtualization@lists.linux.dev
-Cc: German Maglione <gmaglione@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-References: <20261201105855.430993-1-mszeredi@redhat.com>
- <20261201105855.430993-5-mszeredi@redhat.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261201105855.430993-5-mszeredi@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130095135.862-1-longpareto@gmail.com>
 
-Hi Miklos,
+On Mon, Nov 30, 2026 at 05:51:35PM +0800, chenglong ma wrote:
+> Commit bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page
+> fault path") set VM_IO on the domain mapping to keep vhost-vdpa from
+> importing it. Since 99fd6bf43d5d, the MM rejects VM_IO on mm-managed
+> mappings. As a result, mmap() of the domain file warns and returns
+> -EINVAL, breaking VDUSE userspace.
+>
+> Drop VM_IO so that userspace can mmap the domain file again. This also
+> makes shared mappings of VDUSE domain files eligible for import through
+> vhost-vdpa. The existing file pointer comparison rejects the target
+> domain's own file but allows a file belonging to another VDUSE domain.
+> Each imported entry holds a file reference, so accepting another
+> domain's file would allow the two domains to hold references to each
+> other.
+>
+> All VDUSE domain files use vduse_domain_fops. Check the file operations
+> at import time and reject any such file before taking a reference.
 
-On 01/12/2026 18:58, Miklos Szeredi wrote:
-> generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
-> so fuse_evict_inode() skipped both the FUSE_FORGET for fi->nlookup and
-> fuse_cleanup_submount_lookup() for every remaining inode.
-> 
-> For a full unmount that is mostly fine: FUSE_DESTROY has already told the
-> server to drop everything.  But a submount unmount takes the same path
-> with the connection still alive: fuse_mount_remove() returns false, so
-> fuse_conn_destroy() is not called and no FUSE_DESTROY is sent.  The
-> server then keeps the lookup count of every inode of the submount for the
-> lifetime of the connection, which can be arbitrarily long if the parent
-> mount stays around and submounts come and go.
-> 
-> fuse_submount_lookup is worse, because it is freed nowhere else: the
-> object and its embedded forget are leaked on any unmount, including a
-> full one, for every inode that has one.
-> 
-> Queue both regardless of SB_ACTIVE.  On a full unmount, and on an aborted
-> connection, fuse_conn_destroy() has disconnected the input queue before
-> inodes are evicted, so both fuse_dev_queue_forget() and
-> virtio_fs_send_forget() just free the link; fc->chan stays valid until
-> fuse_free_conn(), well after evict_inodes().
-> 
-> A failed mount is different: sb->s_root is NULL, so fuse_sb_destroy()
-> never calls fuse_conn_destroy() and the input queue stays connected.
-> Anything queued on it would be leaked, as the forget list is drained
-> only by fuse_chan_abort().  Nothing is queued there, though: the only
-> inode such a mount evicts is the root, which has no submount lookup and,
-> since commit d34e012c92a4 ("fuse: don't take a lookup count on the root
-> inode"), no lookup count either.  That commit is a prerequisite for this
-> one.
-> 
-> Fixes: c4d361f66ac9 ("fuse: share lookup state between submount and its parent")
-> Cc: <stable@vger.kernel.org> # 8ebc672894c3: fuse: don't take a lookup count on the root inode
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Now it seems like you're doing 2 fixes in 1? Why are you doing that? That's
+not how patches work, you don't just shove everything into one patch?
+
+Can you please just send these separately and reinstate my R-b on the VM_IO
+fix?
+
+Thanks.
+
+>
+> Fixes: bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page fault path")
+> Cc: stable@vger.kernel.org
+> Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Closes: https://lore.kernel.org/r/awWOpS3HR_2FTN3I@gremlin
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: chenglong ma <longpareto@gmail.com>
 > ---
->  fs/fuse/inode.c | 34 +++++++++++++++++++++++-----------
->  1 file changed, 23 insertions(+), 11 deletions(-)
-> 
-It looks like this patch touches generic FUSE submount logic rather than 
-virtiofs-specific code. Since virtiofs enables auto_submounts=true by default, 
-it benefits here, and in principle any FUSE server advertising submounts could benefit 
-as well. Perhaps we could change the commit title prefix to fuse.
+> Please consider this for the 7.4 cycle. The mmap() regression prevents
+> VDUSE userspace from accessing the domain mapping.
+>
+> Changes in v3:
+> - Reject imports backed by any VDUSE domain file, as pointed out by
+>   Sashiko during review of v2.
+> - Drop Lorenzo's Reviewed-by because the import check changed.
+> - v2: https://lore.kernel.org/r/20261126062915.209-1-longpareto@gmail.com
+>
+> Changes in v2:
+> - Move the hotfix request below the cut, add stable and Lorenzo's
+>   Reviewed-by, and update the sign-off name.
+> - v1: https://lore.kernel.org/r/20261125152800.485-1-longpareto@gmail.com
+>
+> Tested in QEMU on v7.4-rc2. The domain file could be mapped and a
+> coherent vring page faulted in. Imports of both the target domain's
+> file and a different domain's file were rejected, with no entry at the
+> requested IOVA. An ordinary memfd mapping imported and shared data.
+>
+>  drivers/vdpa/vdpa_user/iova_domain.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+> index 28a977248a0d..8acd0672fd30 100644
+> --- a/drivers/vdpa/vdpa_user/iova_domain.c
+> +++ b/drivers/vdpa/vdpa_user/iova_domain.c
+> @@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+>  	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+>  	     map = vhost_iotlb_itree_next(map, start, last)) {
+>  		map_file = (struct vdpa_map_file *)map->opaque;
+> -		if (!map_file || map_file->file == domain->file) {
+> +		if (!map_file || map_file->file->f_op == domain->file->f_op) {
+>  			ret = -EINVAL;
+>  			goto err;
+>  		}
+> @@ -588,7 +588,7 @@ static int vduse_domain_mmap(struct file *file, struct vm_area_struct *vma)
+>  {
+>  	struct vduse_iova_domain *domain = file->private_data;
+>
+> -	vm_flags_set(vma, VM_IO | VM_DONTDUMP | VM_DONTEXPAND);
+> +	vm_flags_set(vma, VM_DONTDUMP | VM_DONTEXPAND);
+>  	vma->vm_private_data = domain;
+>  	vma->vm_ops = &vduse_domain_mmap_ops;
+>
+>
+> base-commit: 44293796526f4343639f87b2acc53811c78b5d54
 
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-
-Thanks,
-Li Wang
-
+--
+Cheers, Lorenzo
