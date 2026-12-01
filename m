@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115160;
-	b=zwwHmhsx1juLP5L99/2DF3KdQ8jZoApALCpgrtNAFRXYyZ4jIypbDCoNyfyf668T+iZN
-	 oS2LCFYfB2Ito2S0kNSHuxZHDHo8acE7tuDYadBpmQnruQiV5cRuFNPF991k3KmLWRRyk
-	 kj43qrswwKZKv7yowilDfSClCDf7aEzi1BhAroO1ZbuXFie6/ABA8MveqwoNSTbqzBPta
-	 sDqKL8aMPht2cYTyuONPUQ5kN8cY9PGBgBQgGdkDZqxSHVX1neixESdslp/LUMTMT09QW
-	 NXqWk+MeLXQV+kZkQag/59UyV5+1cQ1MczqQ1pR/oye+zY3cChVm7tzAKyoAprFikrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115160;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=94vH5ph7NKAohjI8NVxUXju5SlHjVQqglRbBq4PzSMY=;
-	b=2OtLn0z68mTwXGAoyVg+FR7WYmaES0U3TJDbQ6pQL82785xhfbL70F8KTAYz1g7sUh5i
-	 qr2deH1iPq7tsocctSHyMf9tmW3AO2fya+9dn74rwLgob0FohXgnx3gr9R6NeB3QX0gmL
-	 mImq6YBK7M5XCIM5ttl36dZABKxwCfshXSg3U064csONwuHRQs+MI5FCLmrZNKWpNRSP5
-	 QCVQeEq2JFdrDmDvcEql1bLGdAz+PSljMullUnJdGrKauv5POGZPnhklKeOsVowHoKDoM
-	 YylvokPO2kXvVqqsR/A0FB1ntJIXxBi57NuVySjJO2z3xjB4Fa1MKtx4ZdjRGY79Feg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOPCPJ2I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796115843;
+	b=wbm0qFMkIUDxU6RrNs9ltnxRxJR2wk7OTEeNjdhLV/Ex96ZGGbbc/CUQ71KDrOjIoAhy
+	 xRRzYdcuq45topAqzopTWSCo9ChVkMXutyTxgQ2X7NXgOUkVeFTpOoy/oFL68r9Re9dFZ
+	 rrCwSjQQMttOI5KZ/SFulerMWyNTY0kKF88zpnuITAsseQ5mMkJS2UpJPPEywH4ex2aDB
+	 ujTUH+91+kmzbhu2kjjWKXOmLeSZDBvz20md6VCgptSHrbVEnXngKXjbmlhoucEyi3MgJ
+	 DJzpd0CmuJZy/ITKosDm/H+aJ944XZArc+KU09hj2oEx60sWdzKvCNfkn4TLS5+VEyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115843;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+	b=tugYEmQtEZt665AF5GOwgXIfUjVcyUaGBOgJf7cY/nY3onnYFRR5v++q99vkzNnRx+OA
+	 Rf02CrRsG+inziUfj0sa6jfSygwJv2FoZPqofo4MYaRrCYp9hKVS7FHoNDGZVQBGtjcVI
+	 9ZQ+bYf081/Z6dd4VgBid2k0DMy0bq+yNvoTXDSyLTZEuf9zICBXlq8X5A34U/hpGEMdo
+	 EVPlsY63qpPkT3ENzNojeaD1BJB6pB73SkibzaoYju6lp66f7Lt33V7zrp1sDIp6sexSn
+	 uh+FYkyvPEHhXPhVpw0cU+oME1HCE2TMYGGfLLdTMQCdluLW/FHqlDCe4x5hzR6tUbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=szeredi.hu;
+	spf=pass smtp.mailfrom=szeredi.hu;
+	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=OC3eCBoJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953AE606A329;
-	Tue,  1 Dec 2026 08:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9C3606A32D
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 09:04:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B9C3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GOPCPJ2I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D1F1F00899;
-	Tue,  1 Dec 2026 08:52:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115160;
-	bh=94vH5ph7NKAohjI8NVxUXju5SlHjVQqglRbBq4PzSMY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GOPCPJ2IEejnH90UBNlXOcqrFwSLvI/y48K3mTroxQ142vF3dXdDLmhgnooBkdFId
-	 canxG2xzV5Rkoe5Rgvh92bN4qI7OqEUQc/3zYBs5h/j2q8qUk3nFOExQ9AhbXEjHFH
-	 J4qWtPDHvV5YKkIjfXb4LDQzuTMuBPhd0DiW05uiLnUTcmweuzC9DnOd7bVB7/hQIm
-	 7gxtl2PtMZmscqucyVo70XyR7/Fc4vG6E4Z1UAXHq04YxxN8w6BWhQ4g7pFK5f5Teh
-	 AYg0JL6qI0vpjG+Nh4hjUD/tOZLI9Q2xW4rBeqQRjqF6Q/1Pk42pFiBRXmI/d8FZyw
-	 ng0qVfNiFKfyQ==
-Message-ID: <sashiko-outbox-242892@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
- CID
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bilal Hashim" <AeeSec@126.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <179602872770.13688.17108715679213800277@126.com>
-References: <179602872770.13688.17108715679213800277@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 08:52:39 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=OC3eCBoJ
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-9496473b511so1364370585a.0
+        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 01:04:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796115841; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iGmtOPiAKZk2EhMpSkc2jLNt+zBdA30hu5uGz7CrfikL/lfwgFxviweJCiGNGoyibf
+         nCYe94myvAScIVjBeVgBOkW6ZVm1nEWZCPzirJ0gfNIp4FPQG56FoyH61KfevqFwDMnW
+         t+K9mWB0ig1sDG0QWmzAYh94RSAWAUNnKeJpc/tmhkFSp0wIFqem1wTT3uhPqKVHeoqW
+         cwzA3/ceIwQubQ3XtjrgxrflulZMbl/KtQ4vqIy+MNIHFOIBKX9ZyGl3SuTIUx8v2PU+
+         wISLEe3iC2lcZxuXcCyK91EOqV4p8XaBp39WQHrt0aeHmKjo9relWZ59rUPWW62q6Xku
+         hIZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+        fh=abAeeEqphI+MHBDCbOdqFrRXQLZewajREj5OINK1MBQ=;
+        b=giMJSqiceMGcHUw9/z5sMPB8p+DGTfW3j0d4RxnzWfxgMRqSebsG/2Y5h/WS5lUFC7
+         rhp4WaYxD2Zb1eUsMZK2scsnyloIyi73fi3LIdJ0iutdRsaEm2ixsGM8MxY9y3vGvOy2
+         G2lgB9Zy25f6wZHMvD+VsHYJ6l57Ao0vjXpOStWyztkUOBHSc5R9wdLb3f3QDih/+luy
+         GYX48k9xVbs4B6qsyOXHeSL4MNWl+NXrzztvqmur+o9HRBkYWI8PxzL+E5rV2GbQZyAn
+         sJnG5XsWwp+Abnh7y/6Ewued0//twHMLw4wfwDfLaXU2Bdx9rROLvHRJ1dd4PMJ3v7pV
+         NdWw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=szeredi.hu; s=google; t=1796115841; x=1796720641; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+        b=OC3eCBoJuGySFRdc59pKIuGs9y4N8XhsGFzIUXZ63HkZMK/SHBGPYZwbcz/7rJ5N3W
+         lUXoR1ZdI77lzhTxZclR1k+JjuMlbKTC01UVHVLkQHqy2L1zaiOSvaJi7gANCZxaYHz9
+         NKguaAy93haxhgK6kgHRiVPh7AaIHcy37zEUs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796115841; x=1796720641;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cNvH5w+zTiAeDzco4C8hwCeFMBddDy8DHCsVV5nzHPc=;
+        b=NRBf9d99fUGe7DGJM221MChxfWLSC5Y1uL8LaTnV5LGCX+SCCxxJOG5SQM686bfRQ3
+         45Z6t+05ZH5HOTvzaL/ry1EDOEXsKFAYEpTTOERX/X+nM1EdOkfy5ti4FbtwLcdu6+Ja
+         0JZ++Ome4PqJiMb6jkTc3VWFf42Vf2vh13IAPriUsBSuWoK7LVJNdUUGtDmuVNUinoWd
+         Rcts3j25O5GCwGPvPHV+FS0osbRE4NE4U9KnX7itOkFIpe6Tyc8R8wRQlMFqkcHL9ICI
+         vBYy6JZImQdAS4BO6lAKKlvlcVZZO+C1CBN0lCrn72Idw+ijGf5yj1RoAuRVYgKFNJHY
+         ZLoA==
+X-Forwarded-Encrypted: i=1; AL+hErEnCoiIXu8caClBr9r4kY0mW6+NXnJeGzVLNoRlzIEWBnCUboqQLoZ9cSCu6l3zL0ieRW19sbzQtFzGSeIIzg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+51gX/4u/8BI+S6P8RodSFejrecyZ+5Bcq8B4BxlVJ6+FSLrMK
+	e/NJZRnam/TagCxGtpOMswkNQI1Ix1QOrcbpHCvnAMTGiIwyqMRMU74AUW4mZmA77axmgCUQ/hf
+	K8AdApbih2FR4RTlwJf1k1oZk55o2GkEn2YnLPhfrag==
+X-Gm-Gg: AZFdTZdrCxTy9PeBKg3gcMV9SiNRswPudLPXbNz6WHa+X4T9RWQFqpMU9mbuopQku5e
+	/6ciXN9foyp21Hgaia1RKlMM2QrYf8GkgHcFvFwfKA2pUbACnk2loVsbAUzOi9ju6btLW4TicMu
+	J1lBQS8lKRX7XoLa8Mld46KR/C0HUVr2n03PcdBGJaoqzU7zcgay2XuQumLn67SEDKeS20Mhci/
+	B0ER3IRvaAsA3Mg5cTSm6PJhFflN47A0gNQshGExKkcoigVP9RZEgwGP1YHlBHmOLyPXR6kGos3
+	/3VmxhIDhpWi5g3dl8A75HIoUalpO6qwBl3C+muNHOk0PxFa9zjdPbvxlTMYkVALK2/KT4I+eIi
+	V/SEnDbbwmU7uPlW0advJo0VHEAUdqveUUVSEShZhTs6jnpXh3OxoK+Wjn5FIdvcqjRFoLQ==
+X-Received: by 2002:a05:620a:2585:b0:949:7058:dbcb with SMTP id
+ af79cd13be357-949b35723b2mr6701275785a.14.1796115841057; Tue, 01 Dec 2026
+ 01:04:01 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,61 +99,29 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+References: <20261130143728.326871-1-mszeredi@redhat.com> <20261130143728.326871-2-mszeredi@redhat.com>
+ <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
+In-Reply-To: <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
+From: Miklos Szeredi <miklos@szeredi.hu>
+Date: Tue, 1 Dec 2026 10:03:49 +0100
+X-Gm-Features: Aa3M54qnq-1J-XSvFlo85kAd2aPNCzPo6wArZmEfDWyikovswE0sJujbVr4f2vA
+Message-ID: <CAJfpegtRBD4wejoUbF_6xeV6dK5ENoYg=xDV8xDbiYnf3hprtg@mail.gmail.com>
+Subject: Re: [PATCH v2 2/4] virtiofs: don't abort DAX removemapping on
+ allocation failure
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev, 
+	virtualization@lists.linux.dev, German Maglione <gmaglione@redhat.com>, 
+	Stefan Hajnoczi <stefanha@redhat.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vhost/vsock: Fixes trailer cites initial driver commit instead
-  of 834e772c8db0
---
+On Tue, 1 Dec 2026 at 09:11, Li Wang <liwang@kylinos.cn> wrote:
 
-commit 77ca38e1302ecde9680d0e62c90492c21e199dba
-Author: Bilal Hashim <AeeSec@126.com>
+> With the current virtiofs implementation, these ranges are reusable even before
+> the server has dropped the mappings, and failing here wouldn't permanently
+> take them out of use. Perhaps we could update this comment to reflect the
+> current behavior.
 
-> vhost/vsock: wait for RCU grace period before rehashing CID
->
-> In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
-> assigned, hash_del_rcu(&vsock->hash) is immediately followed by
-> hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
-> waiting for an RCU grace period.
->
-> Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
-> its next pointer while concurrent RCU readers in vhost_vsock_get()
-> (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
-> vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
-> This can cause RCU readers to:
-> - jump to another hash bucket or terminate early, missing unrelated active
->   vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
->   to reset healthy connections or vhost_transport_send_pkt() to return
->   -ENODEV); or
-> - loop indefinitely inside an RCU read-side critical section (RCU stall /
->   soft lockup) when two instances in the same bucket are repeatedly
->   rehashed via VHOST_VSOCK_SET_GUEST_CID.
->
-> Fix this by returning early when the CID is unchanged, calling
-> synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
-> and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
-> to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
->
-> Found by manual code inspection.
->
-> Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+ Fixed up comment.  Thanks for the review.
 
-[Severity: Low]
-In 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko"), vhost_vsock instances
-were kept on a spinlock-protected list (vhost_vsock_list), and
-vhost_vsock_set_cid() only updated vsock->guest_cid under vhost_vsock_lock
-without unlinking or relinking any node.  The RCU hashtable
-vhost_vsock_hash and the hash_del_rcu()/hash_add_rcu() rehash sequence in
-vhost_vsock_set_cid() were introduced later by 834e772c8db0 ("vhost/vsock:
-fix use-after-free in network stack callers").
-
-Should the Fixes tag be updated to:
-
-  Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack ca=
-llers")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179602872770.13688.=
-17108715679213800277@126.com?part=3D1
+Miklos
