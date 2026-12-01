@@ -1,97 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136067;
-	b=H/YnfqzGK1uLqZ+6WqQxpMOQDp5b/7WvZVYHOgyMt1M3S6XMx1gKPYFg1/Qqi3aOSLS8
-	 t864K2c6vT+bmken81jVTYEx35ehNX3gWkInM8WNVnuXAv3w4mUXdLc4eBSflinuDDiBx
-	 ETrO3ohPOAbJKBJj6ui7tnXUeXgCM+IAZPuU8QIsUhiBODMkhbQkYs7rsx4SkC0hKbf3m
-	 vo0A/uTq8aIlsSCVMqruHKz0gvQea9YIWdeIKQlozcNYF2zQZgcW6eKEKxGviMkrwOKTA
-	 S1lFGHFWGlqkRMsR3zTOV7DI+fT+ObCKI9qyRQKAVosWhhGe0cGDZYFx41Ms3HHPQpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136067;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6AgWP71GVC0FO01dNAYBt2jbY+7VRwHtvThbYXACT3s=;
-	b=HCS9LfAyngzIrgMFzN3lXHO57hFTvVWf44hZxbR2xX3ShkQvolnAynv9nAWNci2CGfoJ
-	 igDsBKX/0SIDojmDYrchYNfjNUoLIOYPRv5xHTqrwbw+2mxwZLfwaIDqN9qPg4/Dg9SxL
-	 f4O2wb6DXNnI8Acps7zBWU7OaEmsVxQb7ii78SUqgE/CxalujjUeIf2cuvXnOU5YD8NGm
-	 jTgTXhoeSVsDl/oY1HW9zf2gDF+/Gq3DXknCr5w6CfKqd2D++nB/ZdIDtIkrQsCT7w+70
-	 gg3HhYdpK4BwTfi9Yh/P+L2BvQqxfcgI8kbSoDx/zOpieJ23awGzbb6K4GItDYEGMag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M3m2G8Ij;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.4
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012004.outbound.protection.outlook.com [40.107.200.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796136678;
+	b=1NUQCvCukVnR25CIJ4hlqY+P8eNcgF7Ou/T0oSJOc5WdgmlQDDwwvsIxvjDIbqZOENol
+	 tPJNl8ifa+9OaykJlOfrUENMSkbq6cF1UMaeMv+Ia00Rxz95lStSsRdvfRnYFOKC68S7i
+	 QkAKscWoIqwx2fhZkjmUolBT5SdHkwjpC+LazFOQopr2dZvr3hKfj9k7UcS5u/2OCBuV3
+	 5jHztEZM5TRHhZ9MgMrmVs+xC0VszCTZ+oZBBZACbJrxgvnxCJPC1GzZYN9hSNtmNJ3Fz
+	 FK6TU1VBNoimB2uhXZOhtuTY8CiaG88GajeQnwLJs6idtC7qCgGLDQwcUcAG/7KfM7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136678;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=3CkRdn7pqmIUov4glZxvgilZLocm0oTDbNUGWK3g4t0=;
+	b=rpC1Co041B4Qg+QozRKC1tRw0f5BIAXB9G2rXBKWFbP4T17IcFCuWwDLcJSYgZc0qASw
+	 IU0DtpZSQWlLGekpGAGrRBASqTGIvRT8qFecYQGCUMsqWDT8O8U5Y0TnUqQazuzLQ5ALL
+	 329FXC0mD/qUv0xnPSqLCNZNUb/H0gB2Q5egTI4+xr+ei/lC/4/8N2ooouC3vm23D0Nmr
+	 wHgEOdW77gG3dLfIUfenVh2ICS5n4jC3UM4XcTSZuFrrB8GDDU9NmAbQ2DqkTaYep2oG9
+	 sePyEv4UcWJsNHZa70p/lUISRnpUm5kfJ1LxBlLUJ12sXgdUP2XS9IwmG7Dh2h/vgvQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gJ1S25OD;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03100606A322
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 14:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03100606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A841606A327
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 14:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A841606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M3m2G8Ij
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CXini+ShdFzZWRVBdclthEqmXmXJvVb9XayGTcQu7XbXpaq5TWr3jahmsLgr9TgTYg/6vhKOscx+W/fgFS6MRDJqvK1asaKHUZi6lN6G+AQPlIpIs8fo+i6FGDJvXnmbWwu5A41oTyYS1coh1LQwNj3uECISv/KXqygALVMiNx6nmsJwkRodihkly8Mq54ya7Sdmk4P5L+XYyzXy2zCabzSG6GCvzq4Hs4/SJ5anzj5BvqIk5/I7e/mXdDBASsvkelvoDiWrpA6ixZptfbny/mGzHCzjG1YH+WEgvUEn97WikqNqiauawQB4SnU10Bui3yL13TWzRtkxVHmbnzy/oA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6AgWP71GVC0FO01dNAYBt2jbY+7VRwHtvThbYXACT3s=;
- b=G0tITFjzF+KrBCzZiopoEY9ARKCYwvZ8lh2H/COpUV0AW1xqvalxG+FEIBPIw8kpBrQ7teL6CMD0xNk+JtKSAeA58G22GiU63Ljd3t/M0yd3ZSSfAzu771rLsXDLywrqS3xUr3rblK6Jd+s80CHK8Bekxnl48JobTEBn0JqUXjU93UtJpWeo3BhYONglGVAQQjSV14rCDcbg7WNzF+AwkoIOkuVTb/PGlCUhtLFo5VjTm6/XPiH2VqdJBwOlXS6/1E6XCIaDK+rop27mL+zxfR5zsIuq4p9vy7OTlf/CnPoPDTir1iai3/LLj9XKwO3ZBXubCcnjRMch/Ey8hS0Qhg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6AgWP71GVC0FO01dNAYBt2jbY+7VRwHtvThbYXACT3s=;
- b=M3m2G8IjTFRgsB/ZPzszTqvJ2+tGwKb6NmALCiFGOz6dCBDEcFKgc6LcP/HGDeUYcHY3HheGwsC1Z5J862M6JRGtwC4QznVZ349uIkxq63amqTATDb91Ry2KQbWpkiwV8zJQRWbEt9Il3pAySZuOmswn7t8ISeU268GSQkQfIGNCqBwCmD9GzEaFl6Kx2/hyX8NmqnjJXITIBHUNdJX/IATiUAM2DZMyYh/z8DNz10hzNiXgJ5AObVSueae7KgUoM+K3c2/m9smpm9fe5QL9bzlY0UlzO4wV4j+cejVRdfU11E3bQdNWEySXWPcuOvYR/I2/VjHjY9WbGxaT1ybCEQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
- by CY3PR12MB9704.namprd12.prod.outlook.com (2603:10b6:930:102::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 14:40:56 +0000
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 14:40:56 +0000
-Message-ID: <cf2bf097-363d-40a3-b29a-1bab252258da@nvidia.com>
-Date: Tue, 1 Dec 2026 16:40:51 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [net-next,v23,07/14] virtio_net: Create a FF group for ethtool
- steering
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
- pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
- yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- edumazet@google.com, danielj@nvidia.com
-References: <20260831161109.2999926-8-shshitrit@nvidia.com>
- <178835474446.3394541.12292421422984466705@kernel.org>
-Content-Language: en-US
-From: Shahar Shitrit <shshitrit@nvidia.com>
-In-Reply-To: <178835474446.3394541.12292421422984466705@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TLZP290CA0007.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:9::7)
- To BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gJ1S25OD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796136676;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3CkRdn7pqmIUov4glZxvgilZLocm0oTDbNUGWK3g4t0=;
+	b=gJ1S25OD1a+b7nrudWBv0dEnj7q4pMsd0Avf+FADtFlMJvnG4LvDnBCNcD5XkxQqaqto+T
+	yR8xClVvQuXCipiXoaaLFaOvfNmM6O9ygVoNfk3Y5dOPuuMQHgTPW9N9hs7xJ/5wwfUz6i
+	WyTzBZ/ZkuIr/cMoqHfei9jt9gfyPUo=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-490-aomkQEmPO0SkKSC2sxZqBA-1; Tue, 1 Dec 2026 14:51:14 +0000
+X-MC-Unique: aomkQEmPO0SkKSC2sxZqBA-1
+X-Mimecast-MFC-AGG-ID: aomkQEmPO0SkKSC2sxZqBA_1796136673
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb818d8dcfso59849595e9.3
+        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 06:51:13 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796136673; x=1796741473;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3CkRdn7pqmIUov4glZxvgilZLocm0oTDbNUGWK3g4t0=;
+        b=ZwWcpnXUzK9G6zjGHyf/u3GF9bJtScL19oZHLgwUPWMb9XtKghJiqLhl2OpbwTigZE
+         5nCjOzg13fpJXnCCq1ARNsnPPtSJSVhSFjLKc+TZvnpLIaAEMSHUrvhENt9x6bzSqIgd
+         HlCW0ztwc4nR1Jq34iNrjfsBjyyR2NstOnqh8QJhq4Ykf3S65RK5NfTDAl/BtpceNTgR
+         ONrAGGvoGqRm0xRoCj9usDNMenbTElc31ilB4L+Abzz8wI23RPsic5lBwu8BcxEdoxnZ
+         9gav8+LhK5Xw1HYI25FGQ+uKJnhJbe0qfdJekLHCav/yPTrPuK3P8U2Bf5KPRUS9wE9u
+         5wpg==
+X-Forwarded-Encrypted: i=1; AL+hErF+yMsKSXYAG7eZ4XQejV6as2BPJZJt4lKN/Q9/PEGNpt4udwO1DshOdBRnkuxQcX/kBxMSVvZqQLufZ4txXw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/2/URmPloxYG1aMVGXhhOZWQzGPPTPcbsuQ8sJutpqlV8tiehV
+	RXd+8rvN5XosZFd5uKL8stKvFWHi6YwTV8tlkxvETd7WWb5reIoJLtGqCeOaDYcI+LAu7mq3RvS
+	lNkRoCIip269lIdn75kk+7lQ+KXAeodqUUAUdlhZSxjFRT0SA6p+rtZ7tbDMdHri6r7IZIAYF2u
+	wy
+X-Gm-Gg: AZFdTZenPA/ucII9EBQu+pUVzJadNHXriA2GTXYZjjyEmgXBWPx+uTVBpAHoXPtpwN9
+	+Sfrn4sJmtKnF8JLla1erhSO1IhZgl2KuT67vXmXpRZ+GBI47+K42vtskQfSdawgZvbk9SdYJH4
+	bal/SpRPc+Z4lPvgaikCtKcdhNzMJ7Ic7hbjRty6wGVJFRdLAxYkKJtZ2Q+e7NzyCROILQyX6mT
+	BaZTFO9AybM+zbDnzLrnI+WNSHIcJdwvjj4StDsS9qRL7I+gX6g/KBeWm8WfFKLw9MpylzzFgpc
+	KDUFCh1r39XUSzWX1In8fRAzcHSdc1aX8Iuwm/CnER6JNfZEQUTEO5UPY+QABJWn+McngnkcRdt
+	Jms19zDnfS94g8SFrBiOsrE6BE66vmHJIFAPrLUNoAIBZHWfUJTR5FHr7Y+3KinOuyuuZeZVyOH
+	UePgTpUKmtROi0yQ==
+X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bba5f20897mr379859915e9.26.1796136672791;
+        Tue, 01 Dec 2026 06:51:12 -0800 (PST)
+X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bba5f20897mr379859245e9.26.1796136672267;
+        Tue, 01 Dec 2026 06:51:12 -0800 (PST)
+Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853ca452sm969084525e9.15.2026.12.01.06.51.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:51:10 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:51:00 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Nguyen Dinh Phi <phind.uet@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Asias He <asias@redhat.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] vhost/vsock: annotate lockless accesses to
+ guest_cid
+Message-ID: <aw7deeip4wXbZ14Z@sgarzare-redhat>
+References: <20261129050514.1278990-1-phind.uet@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -101,194 +108,105 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|CY3PR12MB9704:EE_
-X-MS-Office365-Filtering-Correlation-Id: f2121900-19de-4c7f-709c-08df4fb91bc9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|3023799007|56012099006|261028144727099003|261021135927099003|261021121427099003|10067099003|261022105027099003|261026140227099003|261102123227099003|261026121527099003|261022113327099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	P+en0fVcU4t1ScTDT6+HzCxbGOl+YYpdilYRKOWnS4lrqzwYqqf83jUAKPERFiExaBWVDVRjmqHyuQbtBWgw2WqzujzuxDb3UvaA32cEXl7OVUrX2ZJ5l+2RSUGw1cw7B2pW5BYoXTz/Y7men4Gog5eW4xjmKiIPyX8IAXREZu1BoX8yXYYaaV/d7avtW8xRzuZ1LXk6WkyH6VYqKdS483OKNWnUiAekBZ+XJhoqRZDPLDf4psNNRXaWFW+FoWDje9GA2aHG4nIi16tLoQBh2kLrhBnLcqj/EKjTbBcaEN0LQVrH30eej37OS5KgqMSIYqFxo8/saDOCKU1q6HrF/8045btFqrUYS5XcYV3mOMjuk3DeTF4EMJbKNlUXKOzPtE3Jr05h40zNL0Oaz6gAAQwTaru7s5uZ5qlUpTwOWYYSpLZ3+lSIFjRAF6wRO1LDKhnBDIPKYCA97t8pcbx5NvcItoklkZorSRkLH4VE5hTS/N8wzu9T5Z/rYGo8nu2Sy4Su0Jpr0HZA9xkZxF+QdSq928ueAMtFgX5Klud8win9QQA8sjlIvjmJAveVYGCoJeHJksn0Kq9n05jYLVykOWvSvDF6FVg9NuXrK7rBtIhgNwEF1XIIb/vgPES/NV6g18kE5/YIEhOevG+Ck1i/u2S7ulXlu4pFIO4aW5tW600=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261028144727099003)(261021135927099003)(261021121427099003)(10067099003)(261022105027099003)(261026140227099003)(261102123227099003)(261026121527099003)(261022113327099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZCs3OGEvTkFLTXpIdUVYTEMrZzNLbUl4YmM1WURMdE1KQmd6ZEd2QndHSVZZ?=
- =?utf-8?B?dUMwc1lBQmt4cTA0M1VndFdpVGYrdDB5dXRiM0E3T1JweTc3c0dWRElFMWpw?=
- =?utf-8?B?aUdyZEhvL3VWZmNZVFlBVThZcGY2b3dUR0tmM0l3eWc1dWFSd1dDVm1BekE4?=
- =?utf-8?B?K3JWZXJTS3VRVUcveWpYS0VKYTM1MllQank4aVczSldCaU5kaU5ISU5NRWpJ?=
- =?utf-8?B?N0ptOWFvcFhzL3BQVHRnNXBFQkk5NEV4alM5aFozMWxLWFozZWpLTnBUeUFR?=
- =?utf-8?B?aVpkZGVyVWtJUzNjSFFiZ0diSFo2TGkreFVXV2pOblIwMUozT0dGMFpSc0dS?=
- =?utf-8?B?bG4zQzRpUi95MlExS3ByUnJ2Rk56bnZqeVJzTjVGVzBqTlA0VzBGNHFMREp4?=
- =?utf-8?B?QzJHeEpCWTFMbUgwMEw2MmVSU0IwbGtyOGczaEhpR2tLYkd3V3pKZ1ZFT0NB?=
- =?utf-8?B?bG5KbmxNQkQvb0VXRTk4UzdoTDcyMnM1NnR6MFZEN3puN2kyekcwblJOTERM?=
- =?utf-8?B?ZTFJVlMrSDFheG1zcEYwbDkzZGhpT0FpdWdRWHU1OFQvSk96VStlemViQW45?=
- =?utf-8?B?N25hY1V5NnJmQk1CZ0pHdFI1ak1DZlhBV1QyN1dKc3JLRGd2Wk9mc2VmQ1d5?=
- =?utf-8?B?TzQzWi91NmlnTkVJQ1Mycit2aVgwVExTWldRa3FXZVcxN3NiUjZycXFXVFAx?=
- =?utf-8?B?YVp3NGRzdEw5YUZOdmNwMjd6QkNPUm1uOGFSS29mSTZsb1FURW0wSkIvN1V3?=
- =?utf-8?B?K0tobXAxYVhvWGlTaUFqTWdWVlJteWFLb0I0RzNBZDZPajUyOG0zbWFkUlRT?=
- =?utf-8?B?RlhDM25jYVowWko5Q0dZbXJ3OFU1T3ZrbjdzdmxRNmF4RzQ0Q3VyV2twWUJI?=
- =?utf-8?B?bE1QSlZrZWNvMnhHajU0TngzMk5sTzMxMWlTb09CNGo2Wlo0ZDc0T2U5eGE2?=
- =?utf-8?B?WUtQUjh6N001SVFjYU1DeG1zcXRTNHo2TTZlVjlhcWlRWmVWUjZsZjVsTEhB?=
- =?utf-8?B?SHhwQmdsS3BDN0hyWGhFcWlud1NyM00wN2dxRDAxTUZXWEpjRG11SWZ1VkJP?=
- =?utf-8?B?WGxyS2tlMjdTNDR2WlBta05NMCtzdmVkelNQVXoxT0NucEg3L2pmTC9OSHlZ?=
- =?utf-8?B?YzVxdW1DSE00cW5sb1FucWtDbmxRQ0IyME1XeklYcFRiaVhjd3JiS1k1RUJV?=
- =?utf-8?B?ejRrTDhXL3RtZ3pzV0E5ZGZSNHkxMEVEQ1V5L2ppb1dMSXRHNkVQbkI5c2FM?=
- =?utf-8?B?RVhIdHA1bEdRd2xPZk81djl0K2JHeXBjZEpZRERtUkNDY1pDS0RhVVl0T1Fr?=
- =?utf-8?B?RHBLaUk2dWIvckxwRzdCWHRaUlVoWEkxUElMUm5QZHhhanV6d2VHcHlqTFhy?=
- =?utf-8?B?R0NuRjM4SXhwaHhVRzVBd1pTdUhwbXlKN1llMFYxY0FrNFg2MHZuVEZQOHk0?=
- =?utf-8?B?ay9HMnE2bGh1QWN5Q3ROdmh5Sm0zV2l6VlVvcC8rVE1aOWRpRExKMWQ2RnRN?=
- =?utf-8?B?NGliRHZXVUhzSExaMGxWbE44UkVTZWIxbVAwZ2daTjNlQlhHUXROUnVMMWx5?=
- =?utf-8?B?YWMzKzB2K3psY0JkdlNRQW5FQ1doc0RFNktlUlpHd1pSU1o3Y0c4MllPVnNC?=
- =?utf-8?B?VWVxUW1ZR2R4QlFKS2FkcUNXc2c4SlUwMVBXam53L1BzRnIvWVh5RzRXTEpB?=
- =?utf-8?B?alRDZTA2OVVjcXVxS3kzNGFhUkNSMEFPRzlCbVhRZ3oxSGNQMHVuNWZ6K1Z4?=
- =?utf-8?B?cU9XMDFiOVhrbFNrUHY1RUc2VDJjN3B1WmVWM1E0MlpyeERVOUpzUmhrWEhp?=
- =?utf-8?B?Nm5jL3ZUanNVejE4OTdONGY3SHVsRm8wMTFkejZ2Y0RQNkxmVzZuWVV1ajBN?=
- =?utf-8?B?eWRKWVFEUEVvY0FIRnRjMGszRnU1NGFJT1NkRW9jc1E3dWZVMTVkV1h4YUE0?=
- =?utf-8?B?SWt2UWVLSUtrR1JtMnlDUk1IN0h0bnZmMHZOSEJGaWt5blFxZlNhc2xMYitE?=
- =?utf-8?B?LzAySTlmS3FaZEw1WHpjN21vTFhKRklObE9YN25tRWJGUUE1WGd3SXk5SkNF?=
- =?utf-8?B?bG0wWXI4cnp4VElrMXFpcGpiZWZMYUVmaGo3UWh5bHJVemM4SGdmRkxaeTlV?=
- =?utf-8?B?NXVIaG5YMHhLTC95L05oSlBLWGZWSFdTMGhVNGk2bUdSSzdkbXU0WWhCS2lu?=
- =?utf-8?B?KzY1clNYd201UXR0RzQyU1JPOFZNN2VBUWlBdktlajkvYXBXRWl0eWFqU0dh?=
- =?utf-8?B?WFAzcnNCa2pEWU8xTjU1RUpnaUtKNDlBSzcxcDh2Y0NaTGZueDhoRDhESGJk?=
- =?utf-8?B?cm9sK1RhRFp6UmVaU0pKbUhqVVF0eFc2NUVIdzFId2xqUXplN2YrZz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f2121900-19de-4c7f-709c-08df4fb91bc9
-X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:40:56.6199
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: vpI/TK3fpArbePFyQ9wL94HufHw7jwLjwaLS3Ad0AWvY0Xx9Jz4CEocuWfGidjp7GRrSbieqikDrWq9pGlNZrg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9704
+In-Reply-To: <20261129050514.1278990-1-phind.uet@gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: JlYNcrb6ru-OB0M9HRCR6UUBp6FiuQQIHvxcm8wF2cQ_1796136673
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
 
+On Sun, Nov 29, 2026 at 01:05:12PM +0800, Nguyen Dinh Phi wrote:
+>vhost_vsock.guest_cid is written by vhost_vsock_set_cid() under
+>vhost_vsock_mutex, but it is also read without that mutex in
+>vhost_vsock_handle_tx_kick(), and vhost_vsock_get().
+>
+>KCSAN will report data-race if we issue VHOST_VSOCK_SET_GUEST_CID
+>ioctl while the device has TX traffic. For example:
+>
+>  write to 0xffff88810f1596ac of 4 bytes by task 7914 on cpu 1:
+>   vhost_vsock_dev_ioctl+0x25f/0x720
+>   __x64_sys_ioctl+0xc2/0x110
+>   x64_sys_call+0x299/0x20a0
+>   do_syscall_64+0xc9/0x510
+>   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+>
+>  read to 0xffff88810f1596ac of 4 bytes by task 7910 on cpu 3:
+>   vhost_vsock_handle_tx_kick+0x41b/0x740
+>   vhost_run_work_list+0x97/0xc0
+>   vhost_task_fn+0x98/0x1f0
+>   ret_from_fork+0x2e2/0x3c0
+>   ret_from_fork_asm+0x1a/0x30
+>
+>  value changed: 0x0000004d -> 0x00000032
+>
+>This is a concurrent data race under the Linux kernel memory model, as
+>guest_cid can change while lockless readers access it. It does not cause
+>incorrect behavior, though: each reader loads the CID once and works
+>safely with either the old or the new value, making the outcome
+>equivalent to the read occurring just before or just after the ioctl.
 
+So should this be sent to net-next if it's not fixing an issue, but just 
+as cleanup?
 
-On 02/09/2026 16:12, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider:
-> 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> 
-> - [Medium] virtnet_ff_cleanup() (drivers/net/virtio_net.c:5945-5962)
->   issues the new…
-> 
-> --
-> 
-> virtio_net: Create a FF group for ethtool steering
-> 
-> This adds a single flow filter group object, created during
-> virtnet_ff_init() with a hard-coded object ID, and destroyed in
-> virtnet_ff_cleanup().  A new uapi struct and object type define the
-> group payload.
-> 
->> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
->> index 4f78b881e493b..294cfd70662d3 100644
->> --- a/drivers/net/virtio_net.c
->> +++ b/drivers/net/virtio_net.c
-> 
-> [ ... ]
-> 
->> @@ -5897,6 +5907,19 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
->>  	if (err)
->>  		goto err_ff_action;
->>  
->> +	ethtool_group.group_priority = cpu_to_le16(VIRTNET_FF_ETHTOOL_GROUP_PRIORITY);
->> +
->> +	/* Use priority for the object ID. */
->> +	err = virtio_admin_obj_create(vdev,
->> +				      VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
->> +				      VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
->> +				      VIRTIO_ADMIN_GROUP_TYPE_SELF,
->> +				      0,
->> +				      &ethtool_group,
->> +				      sizeof(ethtool_group));
->> +	if (err)
->> +		goto err_ff_action;
->> +
->>  	ff->vdev = vdev;
->>  	ff->ff_supported = true;
->>  
->> @@ -5921,9 +5944,18 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
->>  
->>  static void virtnet_ff_cleanup(struct virtnet_ff *ff)
->>  {
->> +	int err;
->> +
->>  	if (!ff->ff_supported)
->>  		return;
->>  
->> +	err = virtio_admin_obj_destroy(ff->vdev,
->> +				       VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
->> +				       VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
->> +				       VIRTIO_ADMIN_GROUP_TYPE_SELF,
->> +				       0);
->> +	WARN_ON_ONCE(err);
->> +
->>  	kfree(ff->ff_actions);
->>  	kfree(ff->ff_mask);
->>  	kfree(ff->ff_caps);
-> 
-> [Severity: Medium]
-> 
-> Is WARN_ON_ONCE() the right reporting mechanism for this error, given that
-> err here is not a kernel invariant?  Looking at virtio_admin_obj_destroy()
-> in drivers/virtio/virtio_admin_commands.c, err comes from either an
-> allocation failure or the device-supplied admin command status:
-> 
-> 	data = kzalloc_obj(*data);
-> 	if (!data)
-> 		return -ENOMEM;
-> 	...
-> 	err = vdev->config->admin_cmd_exec(vdev, &cmd);
-> 	kfree(data);
-> 
-> 	return err;
-> 
-> virtnet_ff_cleanup() runs from virtnet_remove(), from the virtnet_probe()
-> error path, and from virtnet_freeze_down() on suspend.  An already reset or
-> NEEDS_RESET device, a surprise removal, or a misbehaving backend would then
-> produce a warning splat on an ordinary teardown path, and a guest panic when
-> panic_on_warn is set.  Would a rate-limited netdev_warn() or dev_warn()
-> convey the same information here?
-> 
-> The second part of the question is what happens to the device-side object
-> when the destroy does fail.  The error is discarded and the driver then
-> unconditionally does:
-> 
-> 	kfree(ff->ff_actions);
-> 	kfree(ff->ff_mask);
-> 	kfree(ff->ff_caps);
-> 	ff->ff_supported = false;
-> 
-> so no record of the group object is kept, while the device may still hold
-> it.  Since virtnet_ff_init() always re-creates the same hard-coded ID:
-> 
-> 	err = virtio_admin_obj_create(vdev,
-> 				      VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
-> 				      VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
-> 				      ...);
-> 	if (err)
-> 		goto err_ff_action;
-> 
-> can a group object left behind by a failed destroy make the next create of
-> that same ID fail, and thereby turn an ignorable teardown error into a
-> probe or resume failure on re-bind?  There is no retry, no alternate ID, and
-> no state retained that would allow either.
-> 
-> Note that this depends on whether a device reset already releases admin
-> resource objects, which is not something that can be determined from the
-> tree.  Would it be worth documenting that expectation alongside the destroy
-> call?
-> 
-> This code is unchanged at the end of the series.
+Anyway, I'm not asking that for now, let's wait for net maintainers.
 
-WARN_ON_ONCE() was requested by MST during review. A failed destroy
-means the driver and device disagree about the object's state, which is
-what we want to flag. A reset follows teardown, which discards
-device-side state, so a leftover object shouldn't affect the next probe.
-> 
+The changes are okay:
 
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+
+>
+>Annotate the store with WRITE_ONCE() and the two lockless loads with
+>READ_ONCE(). This also guards against compiler re-fetching or tearing
+>if the surrounding code is refactored in the future.
+>
+>Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
+>Signed-off-by: Nguyen Dinh Phi <phind.uet@gmail.com>
+>---
+>Changes in v2:
+>- Document that READ_ONCE()/WRITE_ONCE() are preferred over data_race()
+>  to guard against problems if the code is refactored.
+>- Add a comment at the store in vhost_vsock_set_cid().
+>v1: https://lore.kernel.org/netdev/20261117164916.2332953-1-phind.uet@gmail.com/
+>
+> drivers/vhost/vsock.c | 10 +++++++---
+> 1 file changed, 7 insertions(+), 3 deletions(-)
+>
+>diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+>index 3de1f1920717..03a3b833640d 100644
+>--- a/drivers/vhost/vsock.c
+>+++ b/drivers/vhost/vsock.c
+>@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_get(u32 guest_cid, struct net *net)
+>
+> 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
+> 				   lockdep_is_held(&vhost_vsock_mutex)) {
+>-		u32 other_cid = vsock->guest_cid;
+>+		u32 other_cid = READ_ONCE(vsock->guest_cid);
+>
+> 		/* Skip instances that have no CID yet */
+> 		if (other_cid == 0)
+>@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(struct vhost_work *work)
+> 		hdr = virtio_vsock_hdr(skb);
+>
+> 		/* Only accept correctly addressed packets */
+>-		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
+>+		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
+> 		    le64_to_cpu(hdr->dst_cid) ==
+> 		    vhost_transport_get_local_cid())
+> 			virtio_transport_recv_pkt(&vhost_transport, skb,
+>@@ -859,7 +859,11 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+> 	if (vsock->guest_cid)
+> 		hash_del_rcu(&vsock->hash);
+>
+>-	vsock->guest_cid = guest_cid;
+>+	/* Read locklessly by vhost_vsock_get() and the TX kick handler, keep
+>+	 * both sides marked so a reader can't tear or re-fetch it if the code
+>+	 * is refactored.
+>+	 */
+>+	WRITE_ONCE(vsock->guest_cid, guest_cid);
+> 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+> 	mutex_unlock(&vhost_vsock_mutex);
+>
+>-- 
+>2.53.0
+>
+>
