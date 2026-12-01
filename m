@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124181;
-	b=NLhplPJ9aFG00AFJQubi4OaXsKJoKCA/szVkbYlEMjs8Gtay1aIMXeRbQFgtSEbekOid
-	 SQpMg7jMNm7Qb+7QNrOGhJ0BQN6D1bqVtYX2sSls14xfnwmwvLDkXlmYO82nfkB7uLKzP
-	 n+T5+gr4eCUb6s0d4THWEgSl6PYh4DdJGFYyBlhqXbhPTWNYjuu0tEYt1NPrmhWkQwUMQ
-	 m5w5KRqDEZeA4f2Wk2eBkT5GNxwV/5hyiGyniFekN88k43ota+dpTGpAiGma2HxQ3r7pM
-	 rkAFJdpPpy//b5V/D/BItyODZY3K6oak+T7ScMVSzChYmc12V5vTz5SIw139tdf3smA==
+	t=1796128732;
+	b=vWpUf6NIIqICBjTLgRjM8dNPxwHd8qpL5lFkJdLmldN88t0e7xdYtrIl1Cj6HW4vufip
+	 07NW58jETRKu9QrUjAiwEVehBKpbDPditFpqHHDS0ikIIzOi9/1Hb8F4sy731QVVoZNgg
+	 xRGwjXTnvYykFCnD6pH8qlxop3eRCpB2rKK0cwsZd24YIeZaaVdVgsDqdPgVQ+p4OMcC5
+	 L3LnMerA23Xm0jLe3CUhrlNqZFoGcCWCfnsQwCRS3LPXPFEnES0U2iIBraWjES1WKz4PY
+	 jH/AN/MGMvihiE6EKdozhnIojIJcuEVmUj6JkG5ym7B69QaSMQIXT6nwepR6j+WkvCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124181;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9rF/M4qItVDrGqE+4BRL188TswBdtRUFbgxqDCMP89A=;
-	b=ytYHPk9RngGlCmNNP0UUVYQPMOjN7qa5xmsUBPSjGOboocQYgdQqRQ0796fpcO7H7Lve
-	 87jlYgc20bqpg5uMjV70gwxXUueqgbEsongfPR0+oHDSZdzjHCQ+rtapSZphsiTofwoCA
-	 S7myfdNzoSCJwmkS1Ujax33FKdt4thOPq9e3UFD2omhGrT2J1stFnSWB0REUd0zIbOgx3
-	 ytSG+Qpwmf7NHLIZ9OKkulaHyaoKCOFIDMIhsORuY7/NpH8rlXvJoYGq+P/g+rmYL5Szs
-	 3RgOWVbq86e+vTaK3miw85+Ii19uYbvY8rrA5B7HBxrrdmI3N83cq9g7c8W2996e95w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128732;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
+	b=G5FI+382ZcmETgnCHjM0p3qX6lfqmIYOa2v5U6ni6EY2YdZdZsRlJyLFrF/ZhlDAYhNw
+	 7owDdCBOX6wRx0BTY3GsaIt91bTeBOfL0MDwkofPKDdKZXMoMyQXgd0DyBbOnSkbNHtzb
+	 VkvSHmTH2wXJAPDwJvuut/G97mLTZ6zwJjDK864VoEBPKxSSTlQKf9ROcC8GAJybtNcPe
+	 ZzBl8YSQWaScQPj0eYUktljd1905/eNTmb22nbtkoSoSm97+vmAB1J1eUpDBZ9tUu1DDE
+	 XIuMJaNU/x3PWH1OP9q5ufXJajKZyQdR5DwVLYrQOBHGDy3Hae+o7TCS32aHP8dgk0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeEyWMph;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iWqfErVG;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2928606A33C;
-	Tue,  1 Dec 2026 11:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E6F606A69E
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 12:38:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E6F606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeEyWMph
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57A901F000C1;
-	Tue,  1 Dec 2026 11:23:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124181;
-	bh=9rF/M4qItVDrGqE+4BRL188TswBdtRUFbgxqDCMP89A=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HeEyWMphHtON86cYvs8ieffsH4jc2qpczUBy0y0hHMXy3zeJDZU77xbVJedVx+Sxf
-	 x4SrJqIlXkYPA6Xvt9Nio7mjy4HKI5IRvBs2IVCbdM3DnirloRPvr8RB8pw1mPBAD8
-	 duwpDhWqHKtyeHXZCHz2SGUHBeSuo0sBK/+KKyaYmZBhXpNj+iXvrr3niMoKcitGWp
-	 170nCWVTN8PHuCf7BLpxAcOz+jtL+4xMs4rofjMyHmE79u0AImhI872xVML0pmGKUk
-	 drwiX4N7GTlkcUeEUkVsigGAhLhRi3YFB54Y7L1R00KnCs0EbnmTxz1Sj74Pq+Kt7L
-	 ameYGpvukGq5w==
-From: Mark Brown <broonie@kernel.org>
-To: Francesco Valla <francesco@valla.it>
-Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261129-spi-virtio-modebits-fix-v1-1-0a406aff25f7@valla.it>
-References: <20261129-spi-virtio-modebits-fix-v1-1-0a406aff25f7@valla.it>
-Subject: Re: [PATCH] spi: virtio: fix mode bits propagation from device to
- driver
-Message-Id: <179606644141.253439.10145787475513244437.b4-ty@b4>
-Date: Mon, 30 Nov 2026 19:20:41 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iWqfErVG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796128730;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
+	b=iWqfErVG06JL8TfTDYr766quPOtJJHPAefySB5UCPXnlhFOt9j3L6Jv2s09h4Wb2j/isdX
+	/8Em9F5ObAboL0vbehyxI+Yp+K6+3WbWrQx0Ovup4oU2/CovjFA7arK4kJpT1O9dCyQnNT
+	onWx5LzE2I6mHI95+MVigvAEd0rZBEY=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-677-sJWy9PqHMxqyYi9p4UqVgg-1; Tue, 1 Dec 2026 12:38:47 +0000
+X-MC-Unique: sJWy9PqHMxqyYi9p4UqVgg-1
+X-Mimecast-MFC-AGG-ID: sJWy9PqHMxqyYi9p4UqVgg_1796128726
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb64c99bb8so102437345e9.1
+        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 04:38:46 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796128726; x=1796733526;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ka5U5Y5GS+mdXKRUnmCSL2sv4jXwi2ypAtkTvx4QAlY=;
+        b=MBSc5tmmSNX1oMlcG4w7R4D/vERiN1TRN2aSaV7XICcMc5HvwjB0XlSw1vkSIm94T7
+         abxvr4iY5PmzzQHXDmLAftvx9RQ+me25d1XMhVKk7n7KYtQnbxFBc28JuezquN5OY9eu
+         +EHuIA+VRZpfMl8Iqs45HE7pc2qIaHtLGGbU9a1ZIzjn6l+CieCu+Xxvh8sfFTWkw4Dp
+         CBVXzovhnrBtgvXyPB6s0jIL3RuCdLBzumf6LSI/iVyw7cr8dMnR4PSpbohruYJIqkgF
+         BGSt5nAnJl4eR+0tD811FpLCBKmmzPUWyoxiwZXvlrpZkO3mb0Aafl16JbgVs6/GjKEQ
+         Q5yA==
+X-Forwarded-Encrypted: i=1; AL+hErHr/BES6484QDTutzvZUKfvZyMxOcpzMm9+QdQvZaPa6J0XEy0y84AvzoNk9PJqijTpZUJIMbjSDZOFJd53Gg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/6c/85dKkwiqMeJ9+yCiyRqsaSd5ms4Z3Arp0T8MWVxh/MBhs+
+	IzYdOXB67YTOFSTuvNPgKnRUSLbc/DJcchKNvanHxBh8xuoK8xs52DgG6BzNEv5BmhY9BvPM+qj
+	aCiCfynqNCipg6byslRVLNVj4Dm4wOG10Y2LgJGjOpkWLGfQ8r6CrQbeJYWEf0oNUUYnU
+X-Gm-Gg: AZFdTZd4nipal+XiuTryXa1POjqPABaz85Q2FboZr+QVyAHkU/NXTXbcQmIb0IXZi7y
+	bKhyUuKmSTAtbZh629st/frhPCSm4sfLCL+LAe6QVvvOPgqPf2coBMPzQv/cLr01YQRsMHzBjuK
+	UYXvVQjO48KVGvkl/GP2HGSCeRa+hhPIEarjrf410q1837qR0gdrJ+/d/wQZViblA2AYc+p12Et
+	vQcdHwhpsnE5zITydStFZl8E7KaLORKd7GAPub96B2nXg83qcffQ7g7yAY/cvT1T1MexUpbClLZ
+	nsQXb8f88YGioVwUJYRKBJFDJbTeRUT7gamquLlm/pogJcRDWtk2IwgwUeqjkDGXf4DdNK/2aiK
+	DzOKmvKq0unVPi75kHsm2KeJkvAWZoyIlyLelKPqgkg==
+X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id 5b1f17b1804b1-4bb887fe8f1mr712682655e9.10.1796128725701;
+        Tue, 01 Dec 2026 04:38:45 -0800 (PST)
+X-Received: by 2002:a05:600c:530e:b0:4b2:2ec5:8a2b with SMTP id 5b1f17b1804b1-4bb887fe8f1mr712681795e9.10.1796128725098;
+        Tue, 01 Dec 2026 04:38:45 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884911e3sm1245966345e9.6.2026.12.01.04.38.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:38:44 -0800 (PST)
+Date: Tue, 1 Dec 2026 07:38:41 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev,
+	netdev@vger.kernel.org, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
+ co-maintainer
+Message-ID: <20261201073815-mutt-send-email-mst@kernel.org>
+References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -59,46 +110,58 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1137; i=broonie@kernel.org;
- h=from:subject:message-id; bh=9TpBNAEc/kEhkMlyA7IV45LYYQuoLp6HJH2C7NM1S4A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL51gm93bB4jtNqmysPlN73KZWZJ0jIz7c74rDDyE/P/
- yjfyRS9jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkXjrDP7sdFrv9nx2ts33Z
- +HsL95KG2podAf/CtP5o7bFUjHt1eRYjw8SuFQ9kDmorbv/B1PB/Y/7Rr/9r6jKzDP5tEH3aeHO
- 2JQcA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: vIOEGAl5sON8IAqBY_k22a7RCbiJdcNQdVTx2WNtq-s_1796128726
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Sun, 29 Nov 2026 21:32:16 +0100, Francesco Valla wrote:
-> spi: virtio: fix mode bits propagation from device to driver
+On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
+> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
+> VHOST VSOCK DRIVER to further help with patch review and ongoing
+> maintenance.
+> 
+> For context, discussed offlist with Stefano and Stefan beforehand.
+> 
+> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 
-Applied to
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.4
+Acked-by: Michael S. Tsirkin <mst@redhat.com>
 
-Thanks!
+Thanks Bobby for volunteering to help with this effort!
 
-[1/1] spi: virtio: fix mode bits propagation from device to driver
-      https://git.kernel.org/broonie/spi/c/4a55c15e6024
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+> ---
+>  MAINTAINERS | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 9336fa93ce38..5d7e26b383e2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -29628,7 +29628,7 @@ F:	virt/lib/
+>  VIRTIO AND VHOST VSOCK DRIVER
+>  M:	Stefan Hajnoczi <stefanha@redhat.com>
+>  M:	Stefano Garzarella <sgarzare@redhat.com>
+> -R:	Bobby Eshleman <bobbyeshleman@meta.com>
+> +M:	Bobby Eshleman <bobbyeshleman@meta.com>
+>  L:	kvm@vger.kernel.org
+>  L:	virtualization@lists.linux.dev
+>  L:	netdev@vger.kernel.org
+> @@ -29945,7 +29945,7 @@ F:	drivers/media/test-drivers/vivid/*
+>  
+>  VM SOCKETS (AF_VSOCK)
+>  M:	Stefano Garzarella <sgarzare@redhat.com>
+> -R:	Bobby Eshleman <bobbyeshleman@meta.com>
+> +M:	Bobby Eshleman <bobbyeshleman@meta.com>
+>  L:	virtualization@lists.linux.dev
+>  L:	netdev@vger.kernel.org
+>  S:	Maintained
+> 
+> ---
+> base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
+> change-id: 20261130-maintainers-9e211de44e69
+> 
+> Best regards,
+> -- 
+> Bobby Eshleman <bobbyeshleman@meta.com>
