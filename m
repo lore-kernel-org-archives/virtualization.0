@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154953;
-	b=xDrnibu/j0SdlP+CXH6joUp5Hv8FnwKznhNeoIiyC6zoLiaD75VE64+fN84NGj1E7jFy
-	 sJXLqe/zwfhk2fAO0uH5vYggQoi6KsJEPXJ+Ts/OW5oV8U53NEgbHEanQTUr7mFQ5XLiB
-	 wUVBBT6y2vvojjE4+1R0o4KhpcirLMtalPMowV8JnR+XqbbajgvhccqhzGrzUOgtXb2AM
-	 t8w7ke6t80Mi28mk4QG8Hqugx8NkBLkH0l35mtgvXax0ABedrBr2EtZn/DqPEVNwM4RSp
-	 OQYtMntr0bP1c+Jedm8i1TESl6zTbrj6AfSLR50w/fKPSr6MWHbYVxKmp8mwhh6IBJw==
+	t=1796155119;
+	b=GKQH+4oJIaUMJuxHUso9ThJkMfyjWP+JV5twVYrOliOb0kXz5kZQlxARQii0NUFB48Ru
+	 pbT1r5nKZXTGrvSb9yh1zzw/WyfHIOMaZ7n6/qE4pCv+JWTm3t2i9S2GiUKcWN6eqWw5r
+	 vMzLwRwLVqS0kHDs4LswkYpu1NbgWTW8oeUbNO3ngt602yNl9HmdIq33rrbnplTC8hguJ
+	 fMi28GsUIvCAdqYTtht3vboNGldRks7PraZZt7hVHKVSp0Q1W/mZzFfSiCuRgHIAwFvZE
+	 ArXc9WKI4Z90ncDTNU+R8141DX013jHKYKpjiHBQTqHqp4KE7eum8qKm8ra43SJ9dQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155119;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=YIEFDrHOMSINFYHNdrKVnvy2WvTwrqNdsI3rx7q0AZY=;
-	b=OmkfPJyBBCtaXbmXKbJAMOYuCdeUjw0jXd5ztOWWZnAzaREUKW9RGkls4g7vFYIG+FA8
-	 2LlkxF/mPvALE0tAy08GxPopGcCUk7HvzgdJgLEOLF5uvrR2/OSJJH6vg+0kcaMtXQjJl
-	 MxYzT3U6P+BJIMmb6mom3KLbJqlhos8MRu+oY5YtpkjFAxHYAZBB86h95LPPkIT28itid
-	 nukM01uZUjjuod7/+Rj70M+qD7TodtDMCEX451knGReuiIoFvL3UbruHik4YAAaS9VkWy
-	 TXc9NhVDaYPG4gF3GZ+5lG83EgkX8OrMw7HGiDqhxY2CxNqiFGPxGblVB16BAPWqehg==
+	bh=Ft/Wn47wiCOYSuHMilNOKJ8b7wt+TeLxl1zsCX1Op84=;
+	b=xJ/eIC9n74KQWASNUeWOCIJyXZsBXSXtLeMJrn95kENAVL0LGij5iKOcFxtFRlQR/ADV
+	 fRnbbLV8kY/7dZO6wxYpdNB8rgSFHPc6tZQcjfwk+vG2s9MdDgigIY9ZITRcfnekwoxj1
+	 7fzdOXQNQt1WPTroZwZBT3Bhl8FmcpILggiJrrxKun/Do1TjALOulnuiG47JnKgyoGQ2v
+	 Yihvtooh+H9cu5w80lCgivy1Pt9HiXH+wAUsJZQhKCLU+69+G9yRNCWifC50z0OUS26MQ
+	 XRwKo7kLWWnU3tL/MP1p4YK8GTecgqCBx8wbNP0PpVHw3h05QqoPkOGOJ3Ebxk66u4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijIZet67;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YESjuBfA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE55606A31A
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 19:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2D0606A31A
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 19:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ijIZet67
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D8E1F000C1;
-	Tue,  1 Dec 2026 19:55:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YESjuBfA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0C71F000C1;
+	Tue,  1 Dec 2026 19:58:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154952;
-	bh=YIEFDrHOMSINFYHNdrKVnvy2WvTwrqNdsI3rx7q0AZY=;
+	s=k20260515; t=1796155119;
+	bh=Ft/Wn47wiCOYSuHMilNOKJ8b7wt+TeLxl1zsCX1Op84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ijIZet67CAU1Miahb44pah0UkNIi2hLnZ3EaZeIiGeZ4VSBH0TbKLwvVKA0E2MTCM
-	 oTmoh/prIS7Cvft1P1CPKSEMUHrm+KCXIcPepVRGLBqYgWPhFB01iuK9BT/hAPFIA3
-	 ZMiVn78HCDqMcYjOLau2e6x7xDWIhUeseJ8B6SPmDiL/k0IRhN1VRQZC4CYZ3Alu6Y
-	 e0sEpT4p2Iiz3Ci5VD8AceKGnw8yWzUb5DY5QRBYnQ5Slpspetf2WMFJDucb4aaz6d
-	 c+G9kOPnHGo0IYNKiEqECOx5xqnaXRn+mOJBTzceGdTecPT0XHNHRzaqUkpaNPeZwj
-	 QNhrE2agmgHLw==
-Message-ID: <sashiko-outbox-244135@kernel.org>
+	b=YESjuBfAtDf5/274x3LLmoKDL4yLnKbYklv48k4VEHWgNCjdStDj6zRbE0PP4vE60
+	 pyVFNvyWHKDHL0y/EyBMk2LJ0RTznjhGY993zkMAeFp+ZIYOGRtLIQmoSpZ68f7egg
+	 j/COzvlYbNO4xYzv5BlWhH2BPKw6t5/rIGlSFV2P6QkRifYWyb3LYaKkiNxNLY02uX
+	 ujxV6QOUHI0/p/byLiHIZylmU5I3NKidz/fWy1T3Koyd5dOK9LRVojSjZminw/p/+k
+	 9SQhzdmZOtfxScj1OyMETIFF01b7dmQx6H9rY4uKrQdbD/CvIlK5becCGPJrETUARC
+	 6PEhEDSo5f9bQ==
+Message-ID: <sashiko-outbox-244138@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 3/6] media: virtio: Add extended controls support
+Subject: Re: [PATCH v13 6/6] media: virtio: clear the size of legacy
+ controls built on the stack
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Brian Daniels" <briandaniels@google.com>
 Cc: virtualization@lists.linux.dev, media-ci@linuxtv.org, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261201192957.790894-4-briandaniels@google.com>
+In-Reply-To: <20261201192957.790894-7-briandaniels@google.com>
 References: <20261201192957.790894-1-briandaniels@google.com>
- <20261201192957.790894-4-briandaniels@google.com>
+ <20261201192957.790894-7-briandaniels@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 19:55:51 +0000
+Date: Tue, 01 Dec 2026 19:58:38 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,135 +62,194 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] media: virtio: extra argument to vb2_destroy_framevec() breaks
-  build
-- [High] media: virtio: framevecs leak in
+- [High] media: virtio: leak of framevecs array in
   scatterlist_builder_free_framevecs()
-- [High] media: virtio: direct scatterlist DMA mapping of stack payloads
-- [Medium] media: virtio: framevec and pinned page leak on error returns
-- [Medium] media: virtio: premature count check and OOB read on compat
-  copy
-- [Medium] media: virtio: SG index passed as descriptor index in
-  ext_ctrls
-- [Low] media: virtio: gfp_mask=3D0 in __scatterlist_builder_add_userptr()
-- [Low] media: virtio: wrong function names in framevecs kernel-doc
-- [Low] media: virtio: __scatterlist_builder_add_userptr() converts
-  -EFAULT to -EINVAL
+- [High] media: virtio: DMA from kernel stack in
+  scatterlist_builder_add_data()
+- [Medium] media: virtio: framevec leak on early error returns in ext
+  controls ioctl
+- [Medium] media: virtio: out-of-bounds read in compat ioctl from
+  unvalidated ctrls->count
 --
 
-commit 4fae9864ea083a1ad259331dd3d9844ea7409d06
-Author: Alexandre Courbot <gnurou@gmail.com>
+commit 6b7a4cc45d72b8a4c84b891deb82533c8d6fb1dd
+Author: Nick Rogers <nick@getfieldwork.ai>
 
-media: virtio: Add extended controls support
+media: virtio: clear the size of legacy controls built on the stack
 
-This commit adds support for VIDIOC_G_EXT_CTRLS, VIDIOC_S_EXT_CTRLS, and
-VIDIOC_TRY_EXT_CTRLS by forwarding extended control arrays and pinned
-userspace payload scatterlists to the virtio-media host device.
+This commit zeroes the size field of stack-allocated v4l2_ext_control
+entries passed from the V4L2 core for VIDIOC_G_CTRL and VIDIOC_S_CTRL
+before forwarding them as extended control ioctls.
 
-[Severity: Low]
-In drivers/media/virtio/scatterlist_builder.c, inside
-__scatterlist_builder_add_userptr() (lines 243-245 and 272-278), why does
-the error path convert -EFAULT from vb2_create_framevec() into -EINVAL?
-The function's kernel-doc states that it returns -EFAULT when @userptr is
-not a valid user address, and standard V4L2 extended control handling in
-v4l2-ctrls-api.c (ptr_to_user() and user_to_new()) returns -EFAULT for
-invalid control payload pointers.
+Link: https://lore.kernel.org/all/20260923160936.33445-1-nick@getfieldwork.=
+ai/
 
-[Severity: Low]
-In drivers/media/virtio/scatterlist_builder.c, inside
-__scatterlist_builder_add_userptr() (line 289), should the gfp_mask
-argument to sg_alloc_table_from_pages() be GFP_KERNEL instead of 0?  This
-runs in sleepable ioctl process context right after vb2_create_framevec(),
-and passing 0 disables reclaim under memory pressure.
-
-[Severity: High]
-In drivers/media/virtio/scatterlist_builder.c, inside
-__scatterlist_builder_add_userptr() (line 323) and
-scatterlist_builder_free_framevecs() (line 444), does passing a second
-boolean argument to vb2_destroy_framevec() break the build?
-vb2_destroy_framevec() in include/media/videobuf2-memops.h (line 39) only
-takes a single struct frame_vector * parameter.  In addition, because
-vb2_destroy_framevec() does not mark pages dirty and user control buffers
-are pinned with write =3D true, scatterlist_builder_free_framevecs() needs
-to mark the pages in frame_vector_pages(vec) dirty with
-set_page_dirty_lock() before unpinning them.
-
-[Severity: High]
-In drivers/media/virtio/scatterlist_builder.c, inside
-scatterlist_builder_add_ext_ctrls() (lines 368-388) and
-scatterlist_builder_add_data() (lines 67-118), can passing ctrls and
-ctrls->controls to scatterlist_builder_add_data() map stack memory
-directly for DMA when always_use_shadow_buffer is false?
-video_usercopy() places struct v4l2_ext_controls in its stack-allocated
-sbuf[], and v4l_g_ctrl() and v4l_s_ctrl() allocate both struct
-v4l2_ext_controls and struct v4l2_ext_control on the kernel stack.
-Because stack addresses satisfy virt_addr_valid() (or is_vmalloc_addr()
-with CONFIG_VMAP_STACK), scatterlist_builder_add_data() maps them directly
-into builder->descs via sg_set_page() instead of bouncing them through
-builder->shadow_buffer, violating the DMA API rules against stack DMA.
+> diff --git a/drivers/media/virtio/virtio_media_ioctls.c b/drivers/media/v=
+irtio/virtio_media_ioctls.c
+> index 99a6ef4f26e05..c1d5c9b166406 100644
+> --- a/drivers/media/virtio/virtio_media_ioctls.c
+> +++ b/drivers/media/virtio/virtio_media_ioctls.c
+[ ... ]
+> @@ -593,11 +594,31 @@ static int virtio_media_querycap(struct file *file,=
+ void *fh,
+>   * Extended control ioctls are handled mostly identically.
+>   */
+> =20
+> +/*
+> + * VIDIOC_G_CTRL and VIDIOC_S_CTRL reach a driver without a control hand=
+ler
+> + * as one extended control the V4L2 core builds on its own stack, with i=
+ts
+> + * size left uninitialized. They carry a 32-bit value and never a payloa=
+d,
+> + * so a size there is stack garbage, which would be sent as a user point=
+er
+> + * to copy and fail the ioctl. An array from userspace is never on the
+> + * stack: the core copies it into an allocation.
+> + */
+> +static void virtio_media_legacy_ctrl(struct v4l2_ext_controls *ctrls)
+> +{
+> +	u32 i;
+> +
+> +	if (!ctrls->count || !object_is_on_stack(ctrls->controls))
+> +		return;
+> +	for (i =3D 0; i < ctrls->count; i++)
+> +		ctrls->controls[i].size =3D 0;
+> +}
 
 [Severity: High]
-In drivers/media/virtio/scatterlist_builder.c, inside
-scatterlist_builder_free_framevecs() (lines 439-451), does the condition
-guarding kfree(builder->framevecs) leak the array when
-builder->cur_framevec is 0?  scatterlist_builder_allocate_framevecs()
-(line 418) allocates builder->framevecs whenever builder->num_framevecs >
-0, while builder->cur_framevec starts at 0.  If an error occurs before the
-first framevec is pinned (for example, when the first control with
-ctrl->size > 0 has an invalid user pointer), kfree(builder->framevecs) is
-skipped and builder->framevecs is reset to NULL.
+Does allowing stack-allocated ctrls and ctrls->controls through to
+virtio_media_send_ext_controls_ioctl() cause DMA directly to and from the
+kernel stack?
 
-[Severity: Low]
-In drivers/media/virtio/scatterlist_builder.h, in the kernel-doc for
-struct scatterlist_builder (lines 28-31), the comment states that
-@framevecs is allocated in scatterlist_builder_add_ext_ctrls_userptrs()
-and freed in scatterlist_builder_retrieve_ext_ctrls(), whereas it is
-actually allocated in scatterlist_builder_allocate_framevecs() and freed
-in scatterlist_builder_free_framevecs().
+virtio_media_send_ext_controls_ioctl() passes ctrls and ctrls->controls to
+scatterlist_builder_add_ext_ctrls() -> scatterlist_builder_add_data() and
+reuses those descriptors for the device-writable response:
+
+drivers/media/virtio/scatterlist_builder.c:scatterlist_builder_add_data() {
+    ...
+	if (!always_use_shadow_buffer && virt_addr_valid(data) &&
+	    virt_addr_valid(data + len)) {
+		...
+	} else if (!always_use_shadow_buffer && is_vmalloc_addr(data)) {
+    ...
+}
+
+When always_use_shadow_buffer is false, stack addresses match
+virt_addr_valid() (with CONFIG_VMAP_STACK=3Dn) or is_vmalloc_addr() (with
+CONFIG_VMAP_STACK=3Dy) instead of falling through to builder->shadow_buffer.
+Mapping stack pages into virtqueue scatterlists triggers check_for_stack()
+errors under CONFIG_DMA_API_DEBUG and risks stack corruption on
+non-coherent architectures.  Checking !object_is_on_stack(data) in
+scatterlist_builder_add_data() would force stack buffers through the
+shadow buffer.
+
+>  static int virtio_media_g_ext_ctrls(struct file *file, void *fh,
+>  				    struct v4l2_ext_controls *ctrls)
+>  {
+>  	struct v4l2_fh *vfh =3D file_to_v4l2_fh(file);
+> =20
+> +	virtio_media_legacy_ctrl(ctrls);
+> +
+>  	return virtio_media_send_ext_controls_ioctl(vfh, VIDIOC_G_EXT_CTRLS,
+>  						    ctrls);
+>  }
+
+[Severity: High]
+Can virtio_media_send_ext_controls_ioctl() leak builder.framevecs when an
+error occurs before the first userptr frame_vector is created?
+
+scatterlist_builder_allocate_framevecs() allocates builder->framevecs
+while builder->cur_framevec is 0, and builder->cur_framevec is only
+incremented in __scatterlist_builder_add_userptr() after
+vb2_create_framevec() and scatterlist setup succeed.  If an earlier step
+or the first vb2_create_framevec() call fails (for example, -EFAULT on an
+invalid user pointer), cleanup jumps to free_framevecs:
+
+drivers/media/virtio/scatterlist_builder.c:scatterlist_builder_free_frameve=
+cs() {
+	if (builder->cur_framevec && builder->framevecs) {
+		struct frame_vector *vec;
+
+		while (builder->cur_framevec--) {
+			vec =3D builder->framevecs[builder->cur_framevec];
+			vb2_destroy_framevec(vec, true);
+		}
+
+		kfree(builder->framevecs);
+	}
+
+	builder->framevecs =3D NULL;
+}
+
+Because kfree(builder->framevecs) is gated on builder->cur_framevec, the
+framevecs array is leaked whenever cur_framevec is still 0.
+
+> @@ -607,6 +628,8 @@ static int virtio_media_s_ext_ctrls(struct file *file=
+, void *fh,
+>  {
+>  	struct v4l2_fh *vfh =3D file_to_v4l2_fh(file);
+> =20
+> +	virtio_media_legacy_ctrl(ctrls);
+> +
+>  	return virtio_media_send_ext_controls_ioctl(vfh, VIDIOC_S_EXT_CTRLS,
+>  						    ctrls);
+>  }
 
 [Severity: Medium]
-In drivers/media/virtio/virtio_media_ioctls.c, inside
-virtio_media_send_ext_controls_ioctl() (lines 281 and 295-299), does the
-response descriptor loop pass a builder.sgs[] index to
-scatterlist_builder_add_descriptor(), which expects a builder.descs[]
-index?  When a vmalloc-backed payload (such as ctrls on a
-CONFIG_VMAP_STACK stack) spans two non-contiguous physical pages,
-scatterlist_builder_add_data() consumes multiple builder.descs[] entries
-for a single builder.sgs[] entry.  Iterating i from 1 to end_ctrls_sg
-(which is builder.cur_sg) and calling
-scatterlist_builder_add_descriptor(&builder, i) then adds the second page
-of ctrls to builder.sgs[] a second time and omits ctrls->controls from the
-response chain.
+Do the post-command error checks in virtio_media_send_ext_controls_ioctl()
+leak builder.framevecs and pinned user pages?
+
+drivers/media/virtio/virtio_media_ioctls.c:virtio_media_send_ext_controls_i=
+octl() {
+    ...
+	if (ctrls->count > num_ctrls)
+		return -ENOSPC;
+	if (ret < 0) {
+		...
+		goto free_framevecs;
+	}
+
+	resp_len -=3D sizeof(struct virtio_media_resp_ioctl);
+
+	/* Make sure that the reply's length covers our v4l2_ext_controls */
+	if (resp_len < sizeof(*ctrls))
+		return -EINVAL;
+    ...
+}
+
+Returning -ENOSPC or -EINVAL directly bypasses free_framevecs, leaving any
+frame_vector instances pinned by scatterlist_builder_add_ext_ctrls_userptrs=
+()
+and the builder.framevecs array unreleased.
+
+> @@ -616,6 +639,8 @@ static int virtio_media_try_ext_ctrls(struct file *fi=
+le, void *fh,
+>  {
+>  	struct v4l2_fh *vfh =3D file_to_v4l2_fh(file);
+> =20
+> +	virtio_media_legacy_ctrl(ctrls);
+> +
+>  	return virtio_media_send_ext_controls_ioctl(vfh, VIDIOC_TRY_EXT_CTRLS,
+>  						    ctrls);
+>  }
 
 [Severity: Medium]
-In drivers/media/virtio/virtio_media_ioctls.c, inside
-virtio_media_send_ext_controls_ioctl() (lines 308-314 and 340-341), and
-drivers/media/virtio/scatterlist_builder.c, inside
-scatterlist_builder_retrieve_ext_ctrls() (lines 509-520), can the host
-bypass the ctrls->count validation or trigger an out-of-bounds read in
-compat mode?  First, ctrls->count is checked against num_ctrls before
-scatterlist_builder_retrieve_ext_ctrls() copies the shadow buffer back
-into ctrls, so if ctrls was bounced through session->shadow_buf,
-scatterlist_builder_retrieve_ext_ctrls() overwrites ctrls->count with the
-unvalidated value from the device.  Second, when ctrls->count > num_ctrls
-is detected at line 313, ctrls->count is not clamped back to num_ctrls
-before returning -ENOSPC; because VIDIOC_G_EXT_CTRLS, VIDIOC_S_EXT_CTRLS,
-and VIDIOC_TRY_EXT_CTRLS have INFO_FL_ALWAYS_COPY set,
-v4l2_compat_put_array_args() iterates up to ctrls->count even on error and
-reads past the end of array_buf (which was allocated for num_ctrls
-elements).
+Can a device response with ctrls->count > num_ctrls trigger an
+out-of-bounds read of array_buf during 32-bit compat ioctl copy-back?
 
-[Severity: Medium]
-In drivers/media/virtio/virtio_media_ioctls.c, inside
-virtio_media_send_ext_controls_ioctl() (lines 313-314 and 337-338), do the
-early returns on ctrls->count > num_ctrls (-ENOSPC) and resp_len <
-sizeof(*ctrls) (-EINVAL) leak builder.framevecs and leave userspace pages
-permanently pinned?  Both paths return directly instead of jumping to
-free_framevecs (line 343) to call
-scatterlist_builder_free_framevecs(&builder).
+In virtio_media_send_ext_controls_ioctl(), the ctrls->count > num_ctrls
+check returns -ENOSPC without restoring ctrls->count to num_ctrls, and
+when the shadow buffer is used, scatterlist_builder_retrieve_ext_ctrls()
+copies ctrls from the shadow buffer after that check has already run.
+Because VIDIOC_G_EXT_CTRLS, VIDIOC_S_EXT_CTRLS, and VIDIOC_TRY_EXT_CTRLS
+have INFO_FL_ALWAYS_COPY set, video_usercopy() still invokes
+v4l2_compat_put_array_args() on error, which loops up to ctrls->count and
+reads past the end of the num_ctrls-sized kernel buffer when copying back
+to userspace.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201192957.7908=
-94-1-briandaniels@google.com?part=3D3
+94-1-briandaniels@google.com?part=3D6
