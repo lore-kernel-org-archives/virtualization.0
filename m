@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088254;
-	b=vhlWmHA7C6qIxR9NLKPs9LyjB5TcgVwt3ef/y9zqkNVRH3VNHc1cs3jDI7ax2LNqn8ws
-	 xUh+6djkjsHzGKSvbd0hDFuIZgxVVTrV5NsFU8dxv55qn4o3XrVVs6eB0Gicgw3RtrCFL
-	 1omPLR2Zt5igjQXcDC355ssd4uNO4OOoCAEBV4NUhdmjK5zRdSWXLPTsaV0TQ4psENban
-	 kLNQ2NsOX5lYrf8/KuA8dbiolMuYWQ915L/WmMt682C7mCaSV97dhFyagrYmCuqP2YQOX
-	 ud21M/stxMMq8RgibU1lGCYeu7dJP5NDcijcfTUQ/Ijkpi2AbUexpbNwOelHfyDkGqg==
+	t=1796091349;
+	b=NPcJU1gbCeaMCadQdksLfLrxqV/kHr/9ys7UKj5PA0EQ5j8xUE4RvqJbptJpGESvY1TR
+	 gbVxGKHaJlMyfcugfOrrCZ1kyudo1+Iw/RWgu8Xf9e2v23YYlRHoRwiHj6WB5YQVlP3yp
+	 WSlO7l+NZ3f4KdMCo1VA0i2+lVuMRNP0E9MdHoAv5Z1iK6+87vhb6bC3eZecqu2CmHo90
+	 Unw2Dj+xTCYtrIQE01gtFL/bJK+J7shQ/EOKfNb/O9M3RAa0dKkJ6iTfcAqHwEhv49qOE
+	 MmTxOK0OwaG10HxSUbqfiHxBQ0whdzRry0w1n74t6n/n+xy8/1nT7ozrSXsimgc9RxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088254;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WyGii/QjK5c4VfCGsxZKMUXhxrOo5NpzZ1v4z/OFFIY=;
-	b=jDNlX9916F4FG4MagEptxO6EOWYsgRwscGgCWgCy6tVmBtMVlRsOITm34GtFUR0y9tGa
-	 3GALE5nesqNoKKKgx5rf2QieAzLiUGKc4CnPb1K/JUJV3Oapr9WWEdBjTbgM/26SIW3UO
-	 8fKB1om/OPgDjo+yMSZMXm6lWPGR8zcXEoRpew6WDVc93ru1tQIb7HbvG7yHuApvqEkSm
-	 MR/z5eWdvUJYPGvsljmcDqFHM/ToRSlKsJlqi/Sj0rgcdU10U7kx2WBjmPyJaF82o6UJc
-	 /0zAreNZoWtTO7nC4h0TeTxhPZJTOcv8fvZlIykNSJCwFETbwjKiWVTEPopPhKkuMdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796091349;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sSqN9omRvq3C/Pu4tzNw1nN+ww2B0UjZS83Vv9CwTbQ=;
+	b=tDFKTv8KbYr7i4qO836+JNIslm55HF1QABi6e0TjolkC98VNXc59T9IiHjINyt5hVvOY
+	 QjyHEKldHcAZonPfgb0Lotvy+pkYaA4KERv+IKBdLEokgdLnmdSnI+if/V/P4QZ8wq7jz
+	 xOPtrmP956kmJ2NyUvA1yfgrGTwHxgwhXqVq/+KpoxIWmIJwfM2MnADPNJ9rbD1ZJvKde
+	 dOzD+8sU5WQh1D6RUEKFJ9pWWWxefkbzoVTD67OQGp2XWPK/co+iOHOFmCFrLNBuBd+ik
+	 I2GxyGfVUIs3X2RvBJUdnnJ8kHTLBGdf1AAfrQHzOSfimerpvZkaxXlP91dFZt0yR9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQk4KBd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D6A606A32F
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 01:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37BB2606A320
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 02:15:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37BB2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQk4KBd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44B301F00898;
-	Tue,  1 Dec 2026 01:24:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796088254;
-	bh=WyGii/QjK5c4VfCGsxZKMUXhxrOo5NpzZ1v4z/OFFIY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nSQk4KBdmRUK0/ufP8etQTdIP0FIZQenewi4L17yYM9/wup2OnTJZT6fqwXHR2pow
-	 L5el4BmkAPyGWP1lpPhGXIKYm+leIsN8ea4EidNH2x+xeXMrNmIjRu0qK0M44bo1E6
-	 lkM4CbNthpMYoX8EXau15LfKG3QRp3UGqgH8qtqnmPJurFo1iXx6flky/Aewu9ZrCh
-	 AvF+ZA4AYHBq8E09AHaB6rszwfvgX5fOGzLXmZVZehebLFzy4rK6flhDkoQkfE2e6M
-	 FqwKP6z9OPSorhr5/87Pul0V45MZC+W9O8h1AAMQ3R5MZ2uaZwj+IhTLjFCrMISlhP
-	 0dXWnQvjrvFbg==
-Message-ID: <sashiko-outbox-242331@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 0/5] virtio-pmem & device-dax: host-backed range
- discard via fallocate() / MADV_REMOVE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sourav Panda" <souravpanda@google.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261130012354.1894611-1-souravpanda@google.com>
-References: <20261130012354.1894611-1-souravpanda@google.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 01:24:13 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=QY+8Xx5R;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rS22kk9a
+DKIM-Signature: a=rsa-sha256; b=QY+8Xx5RiocnTY2NwdZcaPAMfsh396QLhquEk30kEkMRqEoGmzJqnSauwYNpqSETgJrEpYF1/EP7VrOIGvc8Ef3+VPxqfhn1NltS7xp6tj2uIxx9Vq1WybCxVcJIxhSWl4Ph0WfqrJwc8I0e5kMabte3R/fASP6OIkUfODJ8OT0EqpJwg8QGPKpM3lpK0e8nX1DIu97KQzN+6QnwHEIX4BipEH3qSydwet8u1C5k2UNEIzHqonpk/ooe0i7eAQIHFT9077HXolRUwhDblLPjPaNqWLEdkmT9d/A12nDoguEcJdGVPDg9tijX7htb6a3chNAsxTi0sumcbsOI9sEOxg==; s=purelymail3; d=atomlin.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=rS22kk9aTe1iVkUar/RLGDsMmYy7mOQjI41LHoNhPClW+KKeOibwnxBRrl5T6Bo8Px8+zox2BCZucBCUNEXR081bxNRHRnYEKRP1nGNCjsyaVILwtu4TpCqwE/AbQfNoBlsgKikhNdUi5+PNxV26t/tFkD4tCMuoQJ6N3RrHCimuDpO27egWjkBlR91ZYsoZWvMgyp39iXNJp93elMt43o63XZ4moBUsoPN1vUZRS3gShDC92zUrIVvc+Ce3ccqoRpU0Oxbve2PA8cuTUAHsXeiipssAnUcJKS+fkAEU114zKAobD/BlqnlOvbGlaGI7LqRnRbYa+DN8pZUXUL0Cgw==; s=purelymail3; d=purelymail.com; v=1; bh=w83YM2pPeiGuQcKCQpQDlsfSF95Z6QxqgDnqWxXMrlY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: virtualization@lists.linux.dev
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1021576464;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 01 Dec 2026 02:14:42 +0000 (UTC)
+Date: Mon, 30 Nov 2026 21:14:41 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de, 
+	gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu
+Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com, 
+	ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
+	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
+	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
+	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v18 6/9] virtio-fs: honour isolcpus=managed_irq in queue
+ mapping
+Message-ID: <b2hkyu4rpiu5fbfj5tszdgoe47ftctf3r7ofw3tfue7ryzs2bw@zcethwiccnih>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
+ <20261130230343.377682-1-atomlin@atomlin.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,15 +69,45 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261130230343.377682-1-atomlin@atomlin.com>
 
-Sashiko has finished reviewing this 5-patch series:
+On Mon, Nov 30, 2026 at 06:03:37PM -0500, Aaron Tomlin wrote:
+> Since commit df28040c7f24 ("virtio_fs: store actual queue index in
+> mq_map"), fs->mq_map is zero-initialised to 0 (VQ_HIPRIO, the
+> forget-only virtqueue) while virtio_fs_map_queues() populates entries
+> only for CPUs in get_vq_affinity(). When isolcpus=managed_irq restricts
+> managed interrupt affinity to housekeeping CPUs, isolated CPUs remain at
+> VQ_HIPRIO; requests submitted from them are treated as forget objects by
+> virtio_fs_hiprio_done_work() and freed via kfree() without calling
+> fuse_request_end(), corrupting slab state and hanging the caller.
+> 
+> Cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ housekeeping CPU
+> count when enabled (or num_possible_cpus() otherwise), use
+> group_mask_cpus_evenly() in the software fallback path, and spread any
+> unmapped possible CPUs across active request queues so every possible
+> CPU maps to a valid VQ_REQUEST queue.
+> 
+> Acked-by: Frederic Weisbecker <frederic@kernel.org>
+> Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+> ---
+>  fs/fuse/virtio_fs.c | 99 ++++++++++++++++++++++++++++++++++-----------
+>  1 file changed, 76 insertions(+), 23 deletions(-)
 
-- Patches 1-4: no issues found.
-- Patch 5 ("selftests/dax: add devdax_discard tests"): 1 potential issue
-  (1 Medium)
+Hi German, Vivek, Stefan, Miklos,
 
-A detailed review has been sent as a separate reply to patch 5.
+Sashiko AI [1] suggested that the "Fixes:" tag should be applied for commit
+df28040c7f24 ("virtio_fs: store actual queue index in mq_map").
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130012354.1894=
-611-1-souravpanda@google.com
+If you feel the above and stable backport are appropriate, could these tags
+be folded in when applying or would you prefer that I send a v19 with them
+included?
+
+[1]: https://lore.kernel.org/all/sashiko-outbox-242218@kernel.org/
+
+Kind regards,
+-- 
+Aaron Tomlin
