@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113964;
-	b=Zyst2dvu0cNNSZ1j8yWxpTWe4ASXKpHgiU7NTrM4fIvrd6McSb1TaEsA4XP2i6cm+ZKX
-	 P3KqkjrBWEnSolN4SDoGrViZdFxnwTxLtORux9+4IHj+DkypgCuETf54VdAJGdN2N6zMz
-	 dw4EMrGe6KqJ6fefIu6LGb8f6v2R8kKx0qfYI2aFMcOTWjdBjjEw6rAANd283xes3+CQG
-	 uNlAIdipWWZnARloypVMHb6FR6fQijn8Q8OJL2O+DN9eav42MSKjbyEaTfAOXpcZP1e4v
-	 C8ZJzyfP5KSHD9NOvNH3bXGm0wBIofPTxdI6lYUaZRRmRHi1Q8PxF49/i09vTDGU1kQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113964;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
-	b=t0wUNjNyveEuOegR8KrCy35/P/TAg3k+ktsMFKMqp9Nj6G4gU0t5VR5cfy8eNjdO7WJP
-	 W+FSCV2XmO1xkFW1GSnhxBHI6M1rovfxjEicr46oHSP40hE4eC6b02j5Ct7RhD4NHkbsy
-	 GdcxTnsOOh/ngjevDZqHGCPevjWki5ytvJDEvC+99HEh54WH8Ky1wHQjUM3zelQ2n0W7O
-	 I7cJr7JmTw4QWX9cFRgFUmI7ppFDZ99TuFQzlUxu0GehNVVrt1Wm5mTcg9KHNOmJMFEjp
-	 C+P8/bjAePY+9TNFLFUdAKDLngUHcRBsTBd8UXhpKpDbtTE8QGxix5WWnfI2y9sKm7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B375E606A31A;
-	Tue,  1 Dec 2026 08:32:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796113964;
-	b=sgXhLM7JAi7WesSvzYM78Sv50U7FwByi135bT50oVYAGKysA1/GrmLyq3bSgey3RHz/b
-	 cM1ghJkvzBYqOWrFndCeBL6SS+s8WRnS8gCWa+IpnpyXAzhCLr6Ttvw1pwtiir+wSrhQc
-	 7Gukz9mMBt4e5FfYWTBQdOucGApRP0pCvGuVLjJd7MHkeibCYMIQhu2IXgSSJG9xcy2zQ
-	 5ncUV7PAv10+Z1DGhz2OSiBwTTiOswn0pseShHYWupg+Tg8GSuqM01+TMbJyTcILQYQ4R
-	 fL5H8QPgXmV9PTEmelkp9qBgJE9mPC/byvYD9jDkpnY9v9QK15CqLGVRbv6sAeu2aHA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796113964;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
-	b=vSdDNav+hgCWKyURo9sflEv6u9jHD0/oS0VVc4ZucRJdhrepOhqc6DNhuQBMnXKQNUcL
-	 a0jxojMZh+L3ZKXzG1jjawrKahnsoO0Tpe7vUp3iYhPGE0SlpEYrvTK0ldbpe6qoaJZl0
-	 F8jO2+gUDbtHfXjXCp+qaocpbAxFV1f97JSEgqZHudvFZ0NUzV2w0D1LS/JZAjkGrXL62
-	 XBsDyvc08Ni41y+TwqnPiU67wDZYr3bYiAzJODBKuYBdEZj2tdFSat10X3eM1SRZFIfQL
-	 i17gzmqu7gi+9IV73M76R1zPFlpdfOwJ4vR0Ghz109ztyb4QpuloBvr1s8of9xpdd+Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796114054;
+	b=403F2tnbD11S1OZDmD8ymDZ0ZaTo44XiJrNOeJIWkP2zRFavpFKFJUVuJ9bKwUuM+WNl
+	 aGGTKQofpWjTe8Gycbhzf1IfiBu/CgJu3Q+oFV2l4ph5S5h2DCmQDE6UrKOscwjFNHCkH
+	 ULvq8Ka8Jo/+WgupRiIzvsi9OrteVc7YoonyeZpb6SB5aZNdI/GwhtY4fmGHIbd3SS9T/
+	 09kZNzngG36G9/YVoP0bwQBsvV0d+Owv1ZCr/igMRXKB0FCYnexdnqbLyLDYhP9dKbX+i
+	 KUVVvWpPvsnuuTqu2OsgamHOmQxOcPP90Pdq3TXLSJRQ4PnFV0gE1T1VXpo7C1ynbEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114054;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type;
+	bh=TWRUKh1UCZhwjnNdkhNHFWk1/BKT5DU6M6/gJrLcGBo=;
+	b=3F2ib+N6QMRcWcTMjEnC2OisfHdWc71Rl7k54zBd+osvvBfqRyvsh58rayezJ/u+07O2
+	 WHIOiqAdysZFVa9h5wb6cBNc4S/Ns84S5HZt09NDuXf+9SdkMIVrzXN7ZGb5VxUqgZ57e
+	 +CSJdNyjQI4GKMLFYdmD7XQ0dNQEohttWf1ZxKO+QDzYiPIbs39Hl59sjePO5kZ8gZWcv
+	 ro90aR/BwgrzEAUdRKnjdo3IolrwPnIUwbQB3sn+0AvRooaZ2NSohc3K3WQ1V22kMXzfh
+	 OBqI0cACmDIvVuc+skyXt/tie5zOQ0nFssszul8AQ7XXa0aWKw9Hp/0rQfqbzNspBcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Smj4GOem;
+	arc=none smtp.remote-ip=79.135.106.30
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3964C1F00893;
-	Tue,  1 Dec 2026 08:32:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113964;
-	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CdUjq1lmGLSEkceVIsPK4mcMvoTlU6mzYX85UcediW9nGRqjHSuVu9sg2DayYT96A
-	 N+okn6D7dxr8EWgMB4x/KM+skZh3kTHzzpZ38tiW9WmmJbulBl8ivHTfpaILlWOR4z
-	 7au9/ebGN6ddyqmMJ0mg5oJHr4FI72szWOMQmSvVi9zIVLrWYHcxEBeGH+RvGI94IF
-	 oWuwprZALkVJfkJ5AxUqylf+19VtAH1UNLa/+EZ/VuS+dNoWIJm4Mze5HVz5QN847f
-	 JW7Y7TOKkGJIScZEJx5IrRsfbQ1XNTUhGMqVml7kjeypIhF8hGAJy9CDgUhSXNNsKK
-	 JUF0tswDjFfnQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A9B7E4EC57;
-	Tue,  1 Dec 2026 08:32:40 +0000 (UTC)
-From: Jerome Mohm via B4 Relay <devnull+jrmmhm.kernel.eldare.de@kernel.org>
-Date: Tue, 01 Dec 2026 09:32:33 +0100
-Subject: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
- read
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BADCB606A325
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 08:34:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BADCB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=Smj4GOem
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796114049; x=1796373249;
+	bh=TWRUKh1UCZhwjnNdkhNHFWk1/BKT5DU6M6/gJrLcGBo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=Smj4GOemXNjWYNRAocHNazY8DN19wmD4GCidLQr295xXaXclem9pWt8ufK6lXFy4s
+	 9T0lCDZXvFpSDikG4Btm49ZPDOAZ0zkwkS27M2gDgeUCsjTsbNHQGO/XGAfm93E2no
+	 eH5KisqjVr9wP0bdtrMx8z/4bo1i+wtiULfYae/unVmKHsxJs3qgLXkeb9gvFHdGxt
+	 dQ9vEuog8QwjEXsVcLM3SA7P1mCHBAzykuCcEU2IL+lXDc5UZ2DZJuDpf1mPlUBvpO
+	 88uebR+hRuu/Ve2t6P4RThnpfSO8bwU2qOVGa/JjXpXkV9VGbbqwn95m1+d4YzJ+ZQ
+	 Ho9KMHj6hhyVw==
+Date: Tue, 01 Dec 2026 08:34:06 +0000
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+From: fadouse <fadouse@pm.me>
+Cc: Eugenio Perez Martin <eperezma@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org
+Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
+Message-ID: <nbsVzbHSZpidgv7GBCVhvK9gDsTEjKwwdeWY1ilRfxNK9mISRTwkJ-dOd8uricnJRTpHV1I4mbQzCbDbAD2vTsRHSlyzxjAqjyyjp4kvNE4=@pm.me>
+In-Reply-To: <OS3PR01MB10251C57E853D892F935CB854E7412@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <uD642sRa0jdIPD2nCoKzjJDfS2fpCefT340JqjRvOUyFkoXpwNAAabmjwSltui9-PD1DNwFJrw0xrsZqbYKJ5x3fraz9Wv46l3OrkBVA3vc=@pm.me> <OS3PR01MB10251C57E853D892F935CB854E7412@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Feedback-ID: 173252840:user:proton
+X-Pm-Message-ID: 0525acb0a933c3fc45058408f10aae072b257061
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -83,106 +64,75 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIAp2IK/MvZgbeaikEmjIoj/b
- t0e7+DuAOMsbNBWB2TexOSrBehRQf/pdGCUVBhc7Ty5mnBa54CiQ2YztCmisSZ0XfCJqEnBRyj
- tnPkt++/7BOUFXn9paxy5X+4jnOcFraP4gX4AAAA=
-X-Change-ID: 20261201-kup7-ingress-skb-send-2a76d115d76b
-To: Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- "Michael S. Tsirkin" <mst@redhat.com>, Alexei Starovoitov <ast@kernel.org>
-Cc: Michal Luczaj <mhal@rbox.co>, linux-kernel@vger.kernel.org, 
- virtualization@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- Jerome Mohm <jrmmhm.kernel@eldare.de>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113960; l=3154;
- i=jrmmhm.kernel@eldare.de; s=20260928; h=from:subject:message-id;
- bh=l/C6wOTK3kAY5rP7XR2Bqf/RMz5IeQOwhkMDLELMwv4=;
- b=CVTQ9tZGKDiDd8YN+DmyOJIbE+iLHt+qBtlJGl2pQXjc3aOdPDazvN90DwI3cSOcAy5lbcDkO
- 8zJWAe0Z2G5CgcS6xu7XU7Aur0sKLF6X5vr2ZaaxVlGok4T82oIQMMp
-X-Developer-Key: i=jrmmhm.kernel@eldare.de; a=ed25519;
- pk=xRCxNXbnNottaHpmvPDAOC9NuMJxqKo24abkehKRVlo=
-X-Endpoint-Received: by B4 Relay for jrmmhm.kernel@eldare.de/20260928 with
- auth_id=1075
-X-Original-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
-Reply-To: jrmmhm.kernel@eldare.de
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e"; charset=utf-8
 
-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e
+Content-Type: multipart/mixed;boundary=---------------------455c6da90236c2fd4ac60acaf9c7b980
 
-A blocking recv() on a vsock socket in a sockmap can keep sleeping
-after its data has become readable, until its timeout or a signal.
+-----------------------455c6da90236c2fd4ac60acaf9c7b980
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
 
-vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-__vsock_recvmsg(), which waits for transport data and never looks at
-ingress_msg, where a verdict program puts the data. This happens when
-the socket is the target of an egress redirect and its peer does not
-read: the socket's own data queues behind the redirected skbs.
+Fair point =E2=80=94 capping get_rx_bufs() addresses the RX source of
+headcount > vq->num, though the two loops in vhost_add_used_n_in_order()
+still shouldn't wrap the same index differently (e244725e86be already
+masked the publishing loop for TX, where vhost_tx_batch() can still pass
+nheads[0] up to VHOST_NET_BATCH on a 32-entry ring and only avoids the
+logging-loop OOB because count =3D=3D 1).
 
-Do not count ingress_skb (tcp_bpf does not either), so the reader
-stays in vsock_msg_wait_data() until the backlog has moved the data to
-ingress_msg. Before the prerequisite named in the stable tag that wait
-held the socket lock, so this must not be backported without it.
+On the cap behavior, with quota =3D min(UIO_MAXIOV, vq->num) that's right
+for small rings (vq->num <=3D UIO_MAXIOV) assuming single-segment chains:
+hitting d =3D=3D vq->num before reaching quota still rewinds and waits as
+before (and multi-segment chains hitting seg >=3D UIO_MAXIOV still bail
+out with -ENOBUFS), whereas reaching quota with datalen > 0 takes the
+UIO_MAXIOV + 1 overrun path and drops the packet (which also does a
+1-byte MSG_TRUNC recvmsg into the first rewound buffer, vq->iov[0]).
 
-One behaviour change, read in the code and not run: a stream read of
-at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
-high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
-waits for data, as it already does when ingress_skb is empty.
+Because of that behavior change on full-ring overruns, keeping the
+one-line mask separate for stable (zero change for conforming guests)
+seems safer. I'll send a cleaned-up v2 for the mask patch shortly, and
+I'm happy to look at bounding get_rx_bufs() as a separate follow-up.
 
-Found by the netdev Sashiko review of an earlier patch to this file.
-A way to trigger it, an egress redirect to a socket whose peer does
-not read, was found with the help of Anthropic's Claude. Reproduced on
-an unmodified kernel in a VM over vsock loopback, with stream and
-seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
-with its data queued. With the fix it gets the data. The vsock
-vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
-and sockmap_redir tests pass but do not reach this case. I did not run
-this case over the virtio transport and did not test a tree without
-that prerequisite.
+Thanks,
+YanXin
+-----------------------455c6da90236c2fd4ac60acaf9c7b980
+Content-Type: application/pgp-keys; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
 
-Fixes: 634f1a7110b4 ("vsock: support sockmap")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
-Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
-Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
----
-The review named an ingress redirect as the way into ingress_skb. For
-vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
-SK_DROP on attempted redirects of unsupported af_vsock"); hence the
-egress redirect above.
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYVV1T01SWUpLd1lCQkFI
+YVJ3OEJBUWRBdG5ZbFN6SFRMSEEySXp1TkUxQXk4SnJLVUN4NmhQKy8KdGM0TERYQ25yZXpOSFda
+aFpHOTFjMlZBY0cwdWJXVWdQR1poWkc5MWMyVkFjRzB1YldVK3dzQVJCQk1XCkNnQ0RCWUpwUzQ0
+eEF3c0pCd2tRdVoxZ3QrWG0yWFJGRkFBQUFBQUFIQUFnYzJGc2RFQnViM1JoZEdsdgpibk11YjNC
+bGJuQm5jR3B6TG05eVp6bTBCcDNlRVhSV2tuSWdDbFd3dmR4Wm1vMVhuVmI2RmthalhUVk0KMUIv
+akF4VUtDQVFXQUFJQkFoa0JBcHNEQWg0QkZpRUVtVWhhbzNaL0FuQkk0TEJZdVoxZ3QrWG0yWFFB
+CkFMcTJBUUQ3OEs2cGVkU1gzbGROeXFkM09IMXVNak8zdjdMWU1oTytsN2NuU0xXckVBRCtPQ1Nx
+MTFTZQphS29ic1ZHckxlalRNc21Nc1BCOGpueGZpZDNoQ04rcGV3VE9PQVJwUzQ0eEVnb3JCZ0VF
+QVpkVkFRVUIKQVFkQXdYZHpWSXFFSC94OEhaalIvUE90MkFpRmJFbTZZcVhYMmoydjJpS0RzUU1E
+QVFnSHdyNEVHQllLCkFIQUZnbWxMampFSkVMbWRZTGZsNXRsMFJSUUFBQUFBQUJ3QUlITmhiSFJB
+Ym05MFlYUnBiMjV6TG05dwpaVzV3WjNCcWN5NXZjbWRkS05RWURGV2NFVmQzeE9IZVFwNnN5bjc5
+TkZwTnFrSHoraXpwSUxCblVnS2IKREJZaEJKbElXcU4yZndKd1NPQ3dXTG1kWUxmbDV0bDBBQUR6
+UWdEL2NJSjA4OUprbm9nVHM2dnZRWitKCjNMUklEYUk5K1FtK1Q1cU9tTms0eVhFQkFMUElsSkNT
+OGFoNWRCWVphOUwrSHFqYkRtZVNnRG81OHVTeAoraVd3KzZVTAo9TXVzVAotLS0tLUVORCBQR1Ag
+UFVCTElDIEtFWSBCTE9DSy0tLS0tCg==
+-----------------------455c6da90236c2fd4ac60acaf9c7b980--
 
-Also run: with skbs in ingress_skb the read still ends on timeout,
-signal, shutdown and socket error. The test programs are available
-on request.
----
- net/vmw_vsock/vsock_bpf.c | 1 -
- 1 file changed, 1 deletion(-)
+--------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
-index 41307759da99..c1bc4ed04680 100644
---- a/net/vmw_vsock/vsock_bpf.c
-+++ b/net/vmw_vsock/vsock_bpf.c
-@@ -14,7 +14,6 @@
- 
- #define vsock_sk_has_data(__sk, __psock)				\
- 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
--			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
- 			!list_empty(&(__psock)->ingress_msg);		\
- 		})
- 
+-----BEGIN PGP SIGNATURE-----
 
----
-base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
-change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
+wrsEARYKAG0FgmsOhmIJELmdYLfl5tl0RRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmdRhE73aOmmdbO5fBJiB5LMrnwqHDQhZPoQQuIX
+XT65HxYhBJlIWqN2fwJwSOCwWLmdYLfl5tl0AAC3LQEA2mEeA4m8DHDXpSpz
+7ZFHzZGsOziyE7bg05gP/WM3WqABANHLK6npNXnGQ6n2JJnWkVwkKXwYDtN3
+P3udSN4Qy0cN
+=fE9A
+-----END PGP SIGNATURE-----
 
-Best regards,
---  
-Jerome Mohm <jrmmhm.kernel@eldare.de>
 
+--------b590496bb456ef5a583bef311eec800cbaabaf951b452cf931a0674198a2c82e--
 
