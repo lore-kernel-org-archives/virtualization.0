@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116655;
-	b=lUZMB5Wt10KlCpTVkr7iimLMe2wXPkEhsptXFdxr9EBMJZZSTpTODPRhaN3js22eleP9
-	 1d8qT//2/VFbRMrTx88guhAos6nijMzZFGDU3HS6/ljMAc3FeZpUiU6RJP5C11T4DAh4S
-	 GjVKT+SM1Dp3aJ3R7ayGQtnWTurPXBIpylGklHn8a0y+nD8CzS5DzODj8b/enjAL9XSec
-	 J2tHsPduu8ZZRJaSWdNIu+fWSg5pEemMOCiJDX8AAmY1OS9zNe1oj/hA5WH2BduGAiifW
-	 7jhaRtE+ayY7CGjy+/+pcyerOVvkH2PxGRtFOKAldkhbFqF/OqXji9oH+zKOdKEIK4w==
+	t=1796116657;
+	b=VephFQQtx5F3Uv8UH7ZEA3jCPdiDFkhKsZovlgXnRSsMIhyYM9ghoyJp5Z8k+N7QHd55
+	 ov6By/rfrtYbWAazpfTpj/RtRxwXRCrnlaMCaKFXGWL32On6Xcjwg6tTTcSTuJpRd4G0z
+	 RkXsT5ZiQMHoip1IXPwNsnTAZBWJdAX6ifizK7Mvmxk5L/Om7nZI3R8MkeF935my4i0F/
+	 3BhX/yuSYy9ddSh3DIah2oj64pV4EcboCcHX5RjdJAGqbGCgujqz/35NIqe4f6Av8ARBj
+	 dJgRE52aSSW4ElJlfmglT0xoZpWJaqA85X1BD5Hpy0Gwhx/JTiQo5q4ASUjI5mhhA+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116657;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RA5cRfvLgjxyN8MOK5tPDXfq4Uk3r/GIQo4k9uPncH8=;
-	b=gPyO3TTsT1F34GOwmw51Jd2Q1oDZvv36hgeKovXngUCfpoo0oowOgVdNWiVc4gmtBbpO
-	 dLchodQ2+/ckMZQRrDxmQyJFzdEcNzUmaCuorTK05a9FtZYyE+P82sGSnPrt3CZ1XYD2k
-	 y8MyLn2fsxNBXZy6GuxkMWhthQsIJuPZXLegnKAsl0e2mw+uz8dHdsIVXEP8lu9t7Qhql
-	 +tOcH5Z/Bi43k2zcrzkPNxVKiCpntjy3v4sXjz5rZSh8t4ZDb74Y0cK0ONO2dM/yTVwXM
-	 fLczZk8dmIzmSgdPY/Lb1Px1nAGLMDzwNHYbsoToZwfL9zsfZXuovfFHyXcLijMpsXA==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3dq6Di7f9wSqov9zKmdrmsEPvO8fHacO/kcB02kKudY=;
+	b=Feb6n2n9SCcMQWehXNiZHVzilhagGSjnRrTbQjLVnTuEuWgIVUnpGxIR/RUN2mlnnl/Z
+	 I4LserkPcNFR3NxB9Akjpezd9RTZLElUYDc27/+Z0YZyUQbGwRUDMVmKpfgIASApXmjKP
+	 Ni1NGIcYOidhF+hXQRA7TZg/zCO0JBRyjlGchXt508jjfI1bRULIsB/DzlpNWvGhJBTMR
+	 rPkv3U9kJEnTfkrld95baJLjBsoavNImy/NdHly2SRNG7XYkv5eeQKngv1ZcGW1ppGEH6
+	 mP41TqcYxRYmDAKiuSc2HRT6tMn7DeXcZaKIk/+fMbL88Yid8O5NXpW6oijefdylLLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="U4/TUEpU";
-	arc=none smtp.remote-ip=115.124.28.5
-Received: from out28-5.mail.aliyun.com (out28-5.mail.aliyun.com [115.124.28.5])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=jePE57Cu;
+	arc=none smtp.remote-ip=115.124.28.193
+Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7010606A327
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 09:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7010606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB785606A69D
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 09:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB785606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=U4/TUEpU
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=jePE57Cu
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796116646; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RA5cRfvLgjxyN8MOK5tPDXfq4Uk3r/GIQo4k9uPncH8=;
-	b=U4/TUEpUqlf8TtHTzJxnUAjB3nmg8Wqt5/8STNT067LlL6AFU1HsIGTommasScL3Rrk27J2fratTkB/7EEzC1BonVk4JbNSuNkj2ZLDXfDPjgNxNeVG1MRKP/B6Ow7F3Vaik/d/FoUgOMPL8e7uw2kJTUbM7GaVS8PxQ3cS5ak0=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04534032|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00746372-0.000417409-0.992119;FP=3725831658881942771|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kE3zImN_1796116645;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3zImN_1796116645 cluster:ay29)
+	t=1796116647; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=3dq6Di7f9wSqov9zKmdrmsEPvO8fHacO/kcB02kKudY=;
+	b=jePE57Cue3sSq6NKsZqXJwQMGNFGg/3TDDLD3tZYiCWujN+qnTfw31r0+QgsbWRg84uFBP7eA/gCUSwuRV2/xjhgWfWH8aNmYtGhahkk+0BW7H6NXfxYw8hd+Mls/tTorUa8mujMgU5IZ0nz+BcbuR5q8DvC+wmQCa1a0+72kzo=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04478823|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.042023-0.000565291-0.957412;FP=12357548265074853235|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3zIlV_1796116644;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3zIlV_1796116644 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:17:26 +0800
+          Tue, 01 Dec 2026 17:17:25 +0800
 From: Fang Xieyan <fangxy@xiaopeng.com>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	jasowangio@gmail.com,
 	eperezma@redhat.com
-Cc: stable@vger.kernel.org,
+Cc: xiongweimin <xiongweimin@kylinos.cn>,
 	fan.jiaming@hotmail.com,
-	xiongweimin@kylinos.cn,
 	xieyongji@bytedance.com,
 	virtualization@lists.linux.dev,
 	kvm@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] vhost-vdpa: use vma_lookup() in vhost_vdpa_va_map()
-Date: Tue,  1 Dec 2026 17:17:22 +0800
-Message-ID: <20261201091722.46805-3-fangxy@xiaopeng.com>
+Subject: [PATCH v3 1/2] vhost-vdpa: reject zero-size unmap
+Date: Tue,  1 Dec 2026 17:17:21 +0800
+Message-ID: <20261201091722.46805-2-fangxy@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261201091722.46805-1-fangxy@xiaopeng.com>
 References: <20261201091722.46805-1-fangxy@xiaopeng.com>
@@ -69,95 +68,92 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-find_vma() returns the first VMA whose vm_end is past the address and
-says nothing about vm_start.  When uaddr lies in an unmapped gap,
-vhost_vdpa_va_map() uses that VMA anyway: uaddr - vma->vm_start
-wraps in u64 arithmetic, so map_file->offset becomes a file offset
-that belongs to no VMA, and map_size counts the gap towards it.
+From: xiongweimin <xiongweimin@kylinos.cn>
 
-Measured on v7.4-rc5: a request whose uaddr lies in a gap below a
-file-backed VMA reaches the parent as dma_map with
-offset=0xfffffffffffff000, and vhost_vdpa_map() has already added the
-range to the IOTLB at that point, so the address space ends up
-mapping bytes that no VMA backs.
+Reject unmap requests with size == 0 to prevent iova + size - 1
+from underflowing to U64_MAX, which would incorrectly unmap the
+entire IOTLB range.
 
-Use vma_lookup(), which returns a VMA only when it holds the address:
-unmapped bytes then fail the request with -EINVAL, as they do on the
-physical address path, where pin_user_pages() cannot pin what no VMA
-covers.  When the first lookup fails, map_iova is still iova, so the
-rollback calls vhost_vdpa_unmap() with size 0: that is what the
-previous patch of this series closes.
+This fix also covers the error rollback path in vhost_vdpa_va_map:
+when the first VMA lookup fails, map_iova equals iova, resulting
+in a zero-size unmap that would otherwise clear the whole IOTLB.
 
-Fixes: d8945ec41120 ("vdpa: Support transferring virtual addressing during DMA mapping")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20261126072414.97199-1-fangxy@xiaopeng.com/
-Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
+Link: https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: xiongweimin <xiongweimin@kylinos.cn>
+[Fang Xieyan: acbf36deb53d ("vdpa: invalidate DMA mappings before
+ releasing memory") made vhost_vdpa_unmap() return an int and
+ moved the set_map branch below the range calculation, so the
+ guard returns 0 now and sits after the declarations.  Added the
+ Fixes tag.  No other change.]
 Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 ---
 Base: v7.4-rc5.
 
-Changes since v2:
-- use vma_lookup() instead of skipping the gap, following Jiaming
-  Fan: skipping leaves a request with a hole in the middle partly
-  mapped, and userspace has no way to tell that from a request that
-  was mapped in full.
-- drop the check for a gap covering the whole request, since
-  vma_lookup() cannot return a VMA starting above uaddr.
-- the zero-size rollback is no longer left to another thread: it is
-  patch 1 of this series and it has to come first.
+Resend of Weimin Xiong's 2026-07-16 patch with his authorship and
+Eugenio's Acked-by kept, so that patch 2 has something to build on.
+The v3 numbers the series; the change itself is posted for the first
+time since July.  acbf36deb53d ("vdpa: invalidate DMA mappings before
+releasing memory", v7.4-rc2) made vhost_vdpa_unmap() return int, so
+the July hunk no longer applies, and dropped into v7.4-rc5 unchanged
+it does not compile:
 
-Boundary analysis:
- - vma_lookup() returns a VMA only for vm_start <= uaddr < vm_end,
-   so uaddr - vm_start stays in [0, vm_end - vm_start) and cannot
-   wrap, and map_size = min(size, vm_end - uaddr) is between 1 and
-   size: the loop still advances on every iteration.
- - a VMA that begins exactly at uaddr is returned, so a request
-   spanning two adjacent VMAs is still mapped as two segments, each
-   with the file offset of its own VMA.
- - the lookup runs under the mmap_read_lock that the function
-   already takes.
- - for a request that lies inside one VMA nothing changes at all.
- - behaviour change: a request whose remaining bytes fall in a gap
-   now fails as a whole with -EINVAL instead of succeeding with the
-   gap left out.  Measured on v7.4-rc5 with patch 1 applied: a one
-   page UPDATE with uaddr 0x1000 below a shared file-backed VMA was
-   mapped at file offset 0xfffffffffffff000, and a three page UPDATE
-   spanning VMA-gap-VMA was mapped in two segments, the second one at
-   that offset; both now return -EINVAL, and the segment mapped
-   before the gap is rolled back with its real size.
+  drivers/vhost/vdpa.c:1122:3: error: 'return' with no value, in
+  function returning non-void [-Werror=return-type]
+
+Still open on v7.4-rc5: the userspace entry point is covered,
+vhost_vdpa_process_iotlb_msg() rejects a zero-size INVALIDATE at
+vdpa.c:1385, but the error rollback of vhost_vdpa_va_map() reaches
+the sink at vdpa.c:1183 and passes size 0 whenever the first lookup
+fails, which is also what a VDUSE-shaped set_map-only parent sees.
+
+No Cc stable: ca50ec377c2e9 ("vhost: Allow null msg.size on
+VHOST_IOTLB_INVALIDATE", v6.6, Cc stable # v5.17+) restored the null
+size as the supported way to invalidate a whole range, and until
+acbf36deb53d the INVALIDATE case hands msg->size to
+vhost_vdpa_unmap() unchecked, so the wrap to U64_MAX is what
+qemu/smmuv3/vhost relies on there.  A guard at the sink would take
+that away from v6.6 and the trees ca50ec377c2e9 reached, where the
+check belongs at the rollback call site instead.  From v7.4-rc2 on no
+caller has a use for size 0 here: the INVALIDATE case rejects it
+before the call and vhost_vdpa_remove_as() asks for the whole range.
 
 Testing:
- - QEMU/KVM, the same four vhost_vdpa.ko states as in patch 1: the
-   underflowed file offset (offset=0xfffffffffffff000) shows up in
-   the parent's dma_map calls twice without this patch and not at all
-   with it.
- - a request that spans two adjacent VMAs is still mapped as two
-   segments, each with the offset of its own VMA, unchanged in all
-   four states.
- - patch 1 has to precede this one: with this patch alone, the
-   request that fails on a gap takes every mapping of the address
-   space with it, which is what patch 1 prevents.
- - the defect is silent: the states without this patch show it with
-   no WARNING, BUG or Oops, and the fix adds none.
+ - QEMU/KVM on v7.4-rc5: one kernel image, two probe vdpa devices,
+   four vhost_vdpa.ko states built from the shipped .patch files
+   (pristine, this patch, patch 2, this patch + patch 2).
+ - A one page UPDATE with iova 0 whose first VMA lookup fails is
+   rejected with -EINVAL and, without this patch, removes every
+   mapping of the address space: two mappings the request does not
+   name are gone (re-adding them succeeds), the parent gets two
+   dma_unmap calls for them, and the set_map-only parent is
+   reprogrammed with an empty IOTLB (set_map, nmaps 0).  With this
+   patch the same request only fails.
+ - An INVALIDATE with a real size still unmaps what it names.
+ - The wipe is silent: the states without this patch lose those
+   mappings with no WARNING, BUG or Oops, and the fix adds none.
 
- drivers/vhost/vdpa.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/vhost/vdpa.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index 6cddd50..ac67e7e 100644
+index c912ac4..6cddd50 100644
 --- a/drivers/vhost/vdpa.c
 +++ b/drivers/vhost/vdpa.c
-@@ -1152,7 +1152,7 @@ static int vhost_vdpa_va_map(struct vhost_vdpa *v,
- 	mmap_read_lock(dev->mm);
+@@ -1113,6 +1113,9 @@ static int vhost_vdpa_unmap(struct vhost_vdpa *v,
+ 	u64 last = iova + size - 1;
+ 	int ret;
  
- 	while (size) {
--		vma = find_vma(dev->mm, uaddr);
-+		vma = vma_lookup(dev->mm, uaddr);
- 		if (!vma) {
- 			ret = -EINVAL;
- 			break;
++	if (!size)
++		return 0;
++
+ 	if (ops->set_map && !ops->dma_map) {
+ 		vhost_iotlb_init(&new_iotlb, iotlb->limit, iotlb->flags);
+ 		list_for_each_entry(map, &iotlb->list, link) {
 -- 
 2.50.1
 
