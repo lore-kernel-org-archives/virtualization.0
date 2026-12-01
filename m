@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142019;
-	b=eIOcOOpa/9aC6CZ8I9BryPwm0FIxVeF90EchUKr7nibnWZta0SMOiIf+LdFpMZ9EpOt7
-	 prxo0lcQRKB54m7xc3m5V4gB/E2Xyb3FaAWBu22lKNgr0yUaWhNW8ue/GwJftWmZVoPYC
-	 pHp91KvqNuF4xCuNwxcElikdh+KZTt3IWT4A09q8XVk2g4tIT6SK8dIJrUFJw5gHoFHDL
-	 9M+X07P/C3GRowpIfTGvT6AfugDymtx95WmvWoP3rFwn1PSRaCsHLidx0oHq2WoXiiuLR
-	 cqLAE8Q4sL+scdi8Fj8VgdVqFLjZcj11+PIn/39dIjrGtcEQ21gImMGfbq4lLgF/KsQ==
+	t=1796143021;
+	b=K4BwE5C9GeIg6CCKfsJSTVz7sp/9lzu8igElOt8APa8CoOnMuQ6d7x8yM0X2tispxFeA
+	 E3/lmsI9hHjNSWZTVf2bOjkdBXs6xY+nKptZI9xIY4oTKYHWKUuUlZA7Q4lbsd4bcUuXU
+	 WEq/cSfZ+AGSaiSklhOUKBgoy9yYqNT065jFAhCKiqcsuhk0/Q2zBNJ9kXaALG/ZfQFKp
+	 N9YhDxAII/X19XqDhWi7929sJhoVaqiIJgMACXU/1OLXVX/IgXYeDYCaI037tLNF19dyr
+	 ZjNS1KEhuJoKaBn6JLJ85uSLDxWCNjBvtGsbS7LvbSLh0rAcRFCJcKuXqz1pc9i2mvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142019;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=;
-	b=ICSp6GqqVsHDe/oBmxA7iVYFdkId2N47kCGF6Wu0IF/iSz9e0llKCLO+Rd5YLs08f/wq
-	 LmiKeqV82IdRifWOcAAwMJOB2rkZ/vFOtlO3dtec+dET0z+8bz1Pn+aaMrdkqIhMsMTFg
-	 av6ksT0sfpObbe2Z9+iiG1NFFr0u7Kly67EgfCRh1n/iD8lRdal+5gSOxLMEOPMvan6Yw
-	 nml2Mglf0ZEUcs6HcZL50jq8+dRYvORasfmPOvcntQC7PfhhcImLQjzdfHNiREokzN1K/
-	 EClm9rBLzrFU8vq+DlS0nqu5NtI+U9OxUODyETggOjEVYLmYb2uCL5CA2Q5IPeaLm4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143021;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=cau1KxFjKwBX3ZPZyGlby8Ul5gt8N7S1NhI7iwQwUaI=;
+	b=MaycxFIOE2/Jx3zvluGZBWHPF/b8a+ImlGW7d7w1nKIcEj+6P2pLJMT02nbM34YsT+wr
+	 xJ21y/qUHv03nlvvl9pxm97F3arf1j84kcq5o9F4oJewS8iOE0ydfPgwWTkNNsanjNkde
+	 Ml2wkllebr8OJQIUMm0VNfuGuzjfikmzfHz3D8MR12vRGiL4yFKYleaS91RPTIcUILkQr
+	 P9T+dI90UYeukILbNwYr07NrfIFqpYGB6oGf+khOySMTqir493V9nsF7F13NH4bDdJPlv
+	 iaTRFT5/oFkykd13w4UySeXDhE74qJ1HAQeI6W65TXC4rtkNxSnbZUSVDml1ahSYDig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FmwfYf64;
+	arc=none smtp.remote-ip=117.135.210.6
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272F9606A6B7;
-	Tue,  1 Dec 2026 16:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 272F9606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C36606A32A
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 16:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6C36606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=wjDs2XKX
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYQaN-00DLib-El; Tue, 01 Dec 2026 17:20:07 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=aI21O0qn1CjEujQ27HeScSoQkRXWSSOXQJlFVhKZBWY=; b=wjDs2XKXcUit3dOCGccp1945Rr
-	Qwu2L59r+PmZ9GGqAHYbjfabQ94zajQMj3Blnpxn5QtEEayZZWd2IA8OcJUIJl4YAczGO3o1S1/G4
-	EPv8z6fYE6nkTodXDn1rlmWzZTq5mFAU27DX8NoGZxCOQW2dmMVB2CmsPuI3fo0bZiBa0Tbbmrpua
-	qShEGfc5D+wCRAcKvOhduqBef7UGd6GIQRlMW4lt3vOpqlWe+BvG/avVGgnUfpKkWxjBQdfwQHbXy
-	Ij33ZkxzDMoS7W93PQ29ZktfMdSIs3+IRfTcHb6wYjRpDdTZvWVNL8z/hKiztE6oopBSZMxvaMAp/
-	GUAmVU4w==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYQa0-00069G-L5; Tue, 01 Dec 2026 17:19:44 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xYQZo-00DPam-SA;
-	Tue, 01 Dec 2026 17:19:33 +0100
-Message-ID: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
-Date: Tue, 1 Dec 2026 17:19:31 +0100
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=FmwfYf64
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=cau1KxFjKwBX3ZPZyGlby8Ul5gt8N7S1NhI7iwQwUaI=;
+	b=FmwfYf64acJpJ1/UTsicnNBqF/zJV4fdfzPwHs1l7bzK6QsCDqLnEymq+zI88h
+	+PSzIWOS9zgqfWLXaV6cbaV3fSMCMN+gIjp0y7einAXcQuDvIoVlXm4wuOnX5UcI
+	f3XSa6mavXvfWbX8LJnmdk+0LQwxIj/NQExHO5xE7RdeU=
+From: Bilal Hashim <AeeSec@126.com>
+To: Stefano Garzarella <sgarzare@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>, Eugenio Perez <eperezma@redhat.com>
+Cc: phind.uet@gmail.com, kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH v2] vhost/vsock: wait for RCU grace period before rehashing CID
+In-Reply-To: <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+References: <179602872770.13688.17108715679213800277@126.com>
+ <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+Date: Wed, 02 Dec 2026 00:36:28 +0800
+Message-ID: <179614298864.2872.3567081270371906851@126.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,115 +63,70 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD33xyP9w5rr4S7EA--.28207S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cr18tFyfuF1rXr1fJFyrJFb_yoW5Jry8pr
+	y5K348Jw4UAF1F93WfJa13AF1UC3WrZry7Wr97W3Z2yr48Kr1jvrZFg3WF9FnFyFZrWFyr
+	tFsrKF15C34jyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Up6wZUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBnwCEH2sO96C4dwAA35
 
-On 12/1/26 02:06, Bobby Eshleman wrote:
-> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> + * device does (see virtio_vsock_reset_sock()).
-> + */
-> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> +{
-> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> +		return;
-> +
-> +	sk->sk_state = TCP_CLOSE;
-> +	sk->sk_err = ECONNRESET;
-> +	sk_error_report(sk);
-> +}
+In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+waiting for an RCU grace period.
 
-...
+Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+its next pointer while concurrent RCU readers in vhost_vsock_get()
+(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+This can cause RCU readers to:
+- jump to another hash bucket or terminate early, missing unrelated active
+  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+  to reset healthy connections or vhost_transport_send_pkt() to return
+  -ENODEV); or
+- loop indefinitely inside an RCU read-side critical section (RCU stall /
+  soft lockup) when two instances in the same bucket are repeatedly
+  rehashed via VHOST_VSOCK_SET_GUEST_CID.
 
-> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> + * the device's CID.
-> + */
-> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> +				struct genl_info *info)
-> +{
-> +	struct netlink_ext_ack *extack = info->extack;
-> +	netns_tracker old_tracker;
-> +	struct net *old;
-> +	int ret;
-> +
-> +	mutex_lock(&vsock_register_mutex);
-> +
-> +	ret = -ENODEV;
-> +	if (!transport_g2h) {
-> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EOPNOTSUPP;
-> +	if (!vsock_net_assignable(transport_g2h)) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded guest-to-host transport does not support namespace assignment");
-> +		goto unlock;
-> +	}
-> +
-> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded host-to-guest transport cannot check the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EADDRINUSE;
-> +	if (transport_h2g &&
-> +	    transport_h2g->has_remote_cid(net,
-> +					  transport_g2h->get_local_cid())) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "a guest in the target namespace already uses the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	ret = genlmsg_reply(msg, info);
-> +	msg = NULL;
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	old = vsock_g2h_net_swap(net, &old_tracker);
-> +
-> +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> +	 * connecting sockets.
-> +	 */
-> +	vsock_for_each_connected_socket(transport_g2h,
-> +					vsock_g2h_reset_unreachable_sk);
-> +
+Fix this by returning early when the CID is unchanged and calling
+synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+and re-inserting into vhost_vsock_hash.
 
-Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
-hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
-fix all those lockless transport resets. With this version, instead, we're
-introducing more lockless socket state writes.
+Found by manual code inspection.
 
-thanks,
-Michal
+Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bilal Hashim <AeeSec@126.com>
+---
+Changes in v2:
+- Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
+  already addressed separately by Nguyen's patch (thanks to Stefano
+  Garzarella for pointing this out).
+- Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
+  network stack callers"), which introduced vhost_vsock_hash.
+---
+ drivers/vhost/vsock.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 88a3103..622b9cc 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+ 		return -EADDRINUSE;
+ 	}
+ 
+-	if (vsock->guest_cid)
++	if (vsock->guest_cid == guest_cid) {
++		mutex_unlock(&vhost_vsock_mutex);
++		return 0;
++	}
++
++	if (vsock->guest_cid) {
+ 		hash_del_rcu(&vsock->hash);
++		synchronize_rcu();
++	}
+ 
+ 	vsock->guest_cid = guest_cid;
+ 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+
