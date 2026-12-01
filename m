@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122745;
-	b=K9WVWBpVDAQ0XOxCCG2CWEfSZz+B9vDfGEmapQ2i1F4X1bSaGDWPctxcv2oo/c8Nkt/D
-	 BWNHewfab2eKCjpWUJdWNrZXBiv80e/OSHA7Or/tUTUC9VMH/pYbjgyB+ZFrPAK0MHHwR
-	 ngqALEHpWRF+1YpW191vMj+VDEJtIyeOFsDubKNeClnPd9fnvZrHHszK7ch9adc9zZSSw
-	 VwVO371lVmOtWhrjHx09+zDkIbPb2krpOgTACu0hDURy4TqEb0w1oXzLbm3kI77hv1VFU
-	 lLm6xBmMEZyru92tNbO42VtiAddZTljmHJSRFZ//A7X2m0aRUvnjQE4H2n2z0ByImAw==
+	t=1796123119;
+	b=YjcYmujsEjUxp1fvK+VyPC9ewtcFBeTdgEU7Qu6JoV6Zp7hVvaeQ2XMymkQulSPoKxJp
+	 jV74BZ/+Xq4e4QuvaySGWe2mDEJ8nTLUcSVovouk/NJ7D/MLoXWa5MaGQW9SNZSdxtFMx
+	 H7skvKTv2Cv8lJh5e7xPgjOFHmqWNqT2RwECXh5YmbbOp64ufeuy0lK07OoTAHtOMYMYF
+	 Jss8Bo18KtHLppvjLE+IyAwhMAk8dbq3Himy+lqbxESluU+dJrIyfIfcuMHxS7OKbvh4b
+	 1lHowG7848rSW6yP79rjKcws5k/MUIb7dq6+yLfGVFBF7iiz5cZVdEXg/naeVXFC5Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122745;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=6ag7nKqzDkoTxE4TaiWJ6NRLy3Btgz9NadTtmxO/9Qg=;
-	b=FmEkg1gIbafvnmJ7nA2VGZo6Nvf/M/4nrKmuAXp8o5xBwdXPcOHRxKyE1qO5774LXKUe
-	 +HJVef6lDLJuaxCuSuJQNYqGovmOxZ0Q2MaZ4bfQ4xhtxLSPFoC53KxoenfLymM+/siC0
-	 OUE3Obj3p09+RRTMQYgZFNQS3HXG6wglsTsd+KsibknFaUzS3juGdjay+G1Dr9DA8fcte
-	 dxz+EG+73vxum3EKcUQAJ0h/hDJDi+e9QwESOnN847rwdBVo29yUZ9eMUe3KebuBmZpds
-	 PxJZSF7pckXue5P33kAGzQNc91cy31BkPnEhjsdSxSE9Uy9wBpz30vKAmeWtjQBDtpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123119;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=lKe745uknYbrYwc1CRFfNKChuDoHevW36YtY4wUZa18=;
+	b=aX4OJwooZdjVb2oQC2+IJ5rbm2jU8f3oTtJqB+InENahD3toiPxWs4EOVr7Unjk3L1h+
+	 U+ghEDCE3lsDF8c9wpZB0YZDIwiNsCcs9xI8umaW/w8NSpSHc1GTDynZw7jswBYvP1lgr
+	 D+xno1Sic+cK7vW35adBPtsL12HZWrQiRS6we7Za5Ahoj06qeNtbM2tQ0zYFtNgAXiVZt
+	 3x1mWJfFJyIVb1Pu0njiK4unyP7qlopPXrr7sQOjakqvrcK/25507BcE9k6FfQfpFoYcm
+	 pvwQQ14GRMuAdp79tRnpmBEzlkeHoTAkfUuiyOTKj9/Qx2FhNLG6PDz06LyI4RFJMfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WuqGgOBD;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ze2/Pa1c";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3387606A327
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 10:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3387606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06820606A31A
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 11:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WuqGgOBD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796122745;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6ag7nKqzDkoTxE4TaiWJ6NRLy3Btgz9NadTtmxO/9Qg=;
-	b=WuqGgOBDa5UbvyQJqp7WEV6PY94JzkFnMS/yZ3sR4p5OyuvOonbTlkoWK+pBWUuC5j5YsY
-	mFoARVd7D3YSF3GAlte3eUeE6qU/fBjtvSOykcxzknpfK6KWrC1nxQZWVJex0H7dn+ylwP
-	PCtlbacglDtSp4NOU+Nxxnv/xnmtdg4=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-638-J513djZyN3yx4EhS63VK2w-1; Tue, 1 Dec 2026 10:59:02 +0000
-X-MC-Unique: J513djZyN3yx4EhS63VK2w-1
-X-Mimecast-MFC-AGG-ID: J513djZyN3yx4EhS63VK2w_1796122741
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4c42d1a8d38so1355567f8f.3
-        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 02:59:02 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122741; x=1796727541;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6ag7nKqzDkoTxE4TaiWJ6NRLy3Btgz9NadTtmxO/9Qg=;
-        b=p/hl/UOC80peiUHPEL8+PxMJ2klckdUeRArDU1NoEN99Ysb3kXskTMCmHNT+hURnmH
-         n/HGf6KATvdCl47TjGJ9fw7LYazWSYdQl8V2ImKzijSKO/d4Tb1ARMHc++8BEo1nRJ6k
-         krkLkMrs7JR5j93QxPxda1GT3BZBb3lNhK/I9LIb+oVo6t49IdLFd+fe8UTmGXOqpWgD
-         LziWzSjBfeZS3b283DeS+dZvM0rzynK3J7zRO9BWFHKRNTMYrssIe5+ktJNR+RvuFeu0
-         NsY8hlXOEaUXEdDxEAdhtldXeH/uPU97vmwjgDxGXXL4Zq4zq97b24Ke2z2h6pGXj8TX
-         Eo5w==
-X-Forwarded-Encrypted: i=1; AL+hErFGIxgieX3DKXQr6OI+FpBRIqTz3N43suQYIkAHImV0Rbkr97MeQU7EBKE1iJ+ITCUHHCmP/tIPiND9YyLkuQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+YqxUGIMHIGVU80+jyuRyHJ2poJYdd50Wkl06EQ0wYSCWSWy2j
-	sv6lWQ2sfDJGfOOQz896ahwhwpdObKqvhfcN33q3TnHTnFVhnGREwayqfs5/qEJT9s+76t8J4fQ
-	bLx6TWvvUBMhCe/p6OWAfUb3yJsiFf0RCEOVnweBp9bhwohLbEqUU4lu9mocYTf4SACOp
-X-Gm-Gg: AZFdTZdZ9WOkI0YM+zgg+IIISjeMKfrWhkv9ipBiQeWJXeiQ0YSU48iDVI7Y6UwnNwG
-	wlFmOrdz70u2C5WJ1XsMqwxUQPOOHqK0LKywn+NDnS5DU5/5wSM1Fud7mNCV/sFfItafCiXJ8nB
-	re+3BVXCzP8gVLEtcDYMokbnxnVNzeynpbitHk/dHtQanr6P3HKWGtWB2WJNi2wMr75gdGeU7GW
-	lx+VoWR2djFzwWdcrd12ECa31XtpJfChsGuy5rX4lNCQaWxX2lIcSC8pw/Hng876gMhYyYyMJAs
-	DIrfPzayCQbOFLkcs4KJW8t6z5jcH3dhMPeT6Hsrr2aKqGKMdEcH/6JQQqhdBAAEUvSqXmb4y7N
-	R8EnGsu6s0kL6sq3pisT4TFnaBEOtJEVepUDUvcIUygNWBk5htvwQeaCfe/wNOOpjgJWaXgsnTD
-	YeXCKM54F33Ajx3yaB1bLV8hImlII1Yviw6kH44lEO
-X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr69229455f8f.2.1796122741079;
-        Tue, 01 Dec 2026 02:59:01 -0800 (PST)
-X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr69229413f8f.2.1796122740678;
-        Tue, 01 Dec 2026 02:59:00 -0800 (PST)
-Received: from mszeredi-thinkpadt14gen6.redhat.corp (193-226-214-34.pool.digikabel.hu. [193.226.214.34])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm72464829f8f.20.2026.12.01.02.58.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:59:00 -0800 (PST)
-From: Miklos Szeredi <mszeredi@redhat.com>
-To: fuse-devel@lists.linux.dev,
-	virtualization@lists.linux.dev
-Cc: Li Wang <liwang@kylinos.cn>,
-	German Maglione <gmaglione@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>
-Subject: [PATCH v3 5/5] virtiofs: fix forget leak on submount unmount
-Date: Tue,  1 Dec 2026 11:58:53 +0100
-Message-ID: <20261201105855.430993-5-mszeredi@redhat.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201105855.430993-1-mszeredi@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze2/Pa1c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D5F71F0089B;
+	Tue,  1 Dec 2026 11:05:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796123118;
+	bh=lKe745uknYbrYwc1CRFfNKChuDoHevW36YtY4wUZa18=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ze2/Pa1c3QvUXg99nQXlTJ5w94fThiaY7O/ptgqv6AeNzXERtiVFWYoYkHDw/ErFz
+	 GQGwz9bKdMKO77AKrVN//FwVGBTarBV5o8tgMnrcZeS7G+E1XJPgMNo0tum2HqYyq/
+	 t5hf07CnSc1P2xAYGR3V+WTIOsQ3pfoDJpA6RRSGN7XXhmr+5JhqH8xxf2/VeNpDIR
+	 KYkuH10F6arOxXcfb3m3Db+NZxZvwg+a6eZUSLAo2Pk2+GENhQFUMvgxgvcHgioISZ
+	 Neqte3k0umAGuOH87Kh9HTNwDbcmjD73jSufmBqQycSCoj8NvRU/GUZ91fwMqKLEw+
+	 DRd8kVh7tOROg==
+Message-ID: <sashiko-outbox-243123@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/5] virtiofs: retry request submission from the
+ worker on -ENOMEM
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Miklos Szeredi" <mszeredi@redhat.com>, virtualization@lists.linux.dev
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261201105855.430993-3-mszeredi@redhat.com>
 References: <20261201105855.430993-1-mszeredi@redhat.com>
+ <20261201105855.430993-3-mszeredi@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 11:05:18 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,106 +60,62 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 56IUYxHkA2mluGfgSoi378sA08DDn_PG0Tp-pNLxkAc_1796122741
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
 
-generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
-so fuse_evict_inode() skipped both the FUSE_FORGET for fi->nlookup and
-fuse_cleanup_submount_lookup() for every remaining inode.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] virtiofs: inaccurate Fixes trailer in commit message
+--
 
-For a full unmount that is mostly fine: FUSE_DESTROY has already told the
-server to drop everything.  But a submount unmount takes the same path
-with the connection still alive: fuse_mount_remove() returns false, so
-fuse_conn_destroy() is not called and no FUSE_DESTROY is sent.  The
-server then keeps the lookup count of every inode of the submount for the
-lifetime of the connection, which can be arbitrarily long if the parent
-mount stays around and submounts come and go.
+commit 339631fd56eaa181fdd0c0ebe1ee0c1ec631f226
+Author: Miklos Szeredi <mszeredi@redhat.com>
 
-fuse_submount_lookup is worse, because it is freed nowhere else: the
-object and its embedded forget are leaked on any unmount, including a
-full one, for every inode that has one.
+> virtiofs: retry request submission from the worker on -ENOMEM
+>=20
+> virtio_fs_send_req() enqueues with GFP_ATOMIC, because it may be called
+> with fc->chan->bg_lock held.  The sg arrays and, via
+> copy_args_to_argbuf(), the bounce buffer are allocated with those flags,
+> so under memory pressure a request can be failed with -ENOMEM even
+> though nothing is wrong with it.  The buffer is as large as the request
+> arguments, so this is not limited to tiny allocations:
+> FUSE_REMOVEMAPPING, for example, can ask for just over 4 KiB, an order-1
+> allocation out of the atomic reserves with no reclaim.
+>=20
+> A virtqueue that is merely full is already handled gracefully: -ENOSPC
+> puts the request on fsvq->queued_reqs and virtio_fs_request_dispatch_work=
+()
+> retries it with GFP_KERNEL under memalloc_nofs_save().  A failed atomic
+> allocation is just as transient, so treat it the same way instead of
+> ending the request.  Unlike -ENOSPC there is no completion to kick the
+> worker afterwards, so schedule it here.
+>=20
+> virtqueue_add_sgs() can also report -ENOMEM, but only for a DMA mapping
+> failure, which the retry will not fix (failure to allocate the indirect
+> descriptor table falls back to direct descriptors and does not return
+> -ENOMEM).  Such a request is retried once and then ended with -ENOMEM by
+> the worker, so the two cases are not worth telling apart.
+>=20
+> virtio_fs_enqueue_req() queues on -ENOSPC only after checking
+> fsvq->connected under fsvq->lock; do the same here and fail the request
+> with -ENOTCONN if the queue is gone.  req->argbuf has already been freed
+> and cleared on the error path, so the retry reallocates it.
+>=20
+> Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+> Reviewed-by: Li Wang <liwang@kylinos.cn>
+> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
-Queue both regardless of SB_ACTIVE.  On a full unmount, and on an aborted
-connection, fuse_conn_destroy() has disconnected the input queue before
-inodes are evicted, so both fuse_dev_queue_forget() and
-virtio_fs_send_forget() just free the link; fc->chan stays valid until
-fuse_free_conn(), well after evict_inodes().
+[Severity: Low]
+In commit a62a8ef9d97d ("virtio-fs: add virtiofs filesystem"), initial
+submission already retried on -ENOMEM alongside -ENOSPC, and commit
+a9bfd9dd3417 ("virtiofs: Retry request submission from worker context")
+preserved that when moving retries to fsvq->queued_reqs and
+fsvq->dispatch_work.  It was commit 2106e1f444d9 ("virtio-fs: let -ENOMEM
+bubble up or burst gently") that dropped -ENOMEM from the retry check and
+caused GFP_ATOMIC allocation failures to end the request immediately.
 
-A failed mount is different: sb->s_root is NULL, so fuse_sb_destroy()
-never calls fuse_conn_destroy() and the input queue stays connected.
-Anything queued on it would be leaked, as the forget list is drained
-only by fuse_chan_abort().  Nothing is queued there, though: the only
-inode such a mount evicts is the root, which has no submount lookup and,
-since commit d34e012c92a4 ("fuse: don't take a lookup count on the root
-inode"), no lookup count either.  That commit is a prerequisite for this
-one.
+Should the Fixes tag be:
 
-Fixes: c4d361f66ac9 ("fuse: share lookup state between submount and its parent")
-Cc: <stable@vger.kernel.org> # 8ebc672894c3: fuse: don't take a lookup count on the root inode
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
----
- fs/fuse/inode.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+  Fixes: 2106e1f444d9 ("virtio-fs: let -ENOMEM bubble up or burst gently")
 
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 7849cbbdcab6..a69d6a7701ac 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -141,6 +141,7 @@ static void fuse_cleanup_submount_lookup(struct fuse_conn *fc,
- static void fuse_evict_inode(struct inode *inode)
- {
- 	struct fuse_inode *fi = get_fuse_inode(inode);
-+	struct fuse_conn *fc = get_fuse_conn(inode);
- 
- 	/* Will write inode on close/munmap and in all other dirtiers */
- 	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
-@@ -157,19 +158,30 @@ static void fuse_evict_inode(struct inode *inode)
- 	 */
- 	if (FUSE_IS_VDAX(inode))
- 		fuse_vdax_inode_cleanup(inode);
--	if (inode->i_sb->s_flags & SB_ACTIVE) {
--		struct fuse_conn *fc = get_fuse_conn(inode);
-+	/*
-+	 * Must be done unconditionally as well: on a submount unmount the
-+	 * connection stays alive and no FUSE_DESTROY is sent, so without
-+	 * this the server keeps the lookup counts of every inode in the
-+	 * submount for the lifetime of the connection.  The
-+	 * fuse_submount_lookup object is freed nowhere else, so skipping it
-+	 * leaks that too.  On a full unmount or an aborted connection the
-+	 * input queue is already disconnected, so fuse_chan_queue_forget()
-+	 * just frees the forget.  A failed mount does not disconnect the
-+	 * queue, but the only inode it evicts is the root, which carries
-+	 * neither a lookup count nor a submount lookup.
-+	 */
-+	if (fi->nlookup) {
-+		fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
-+				       fi->nlookup);
-+		fi->forget = NULL;
-+	}
- 
--		if (fi->nlookup) {
--			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
--					       fi->nlookup);
--			fi->forget = NULL;
--		}
-+	if (fi->submount_lookup) {
-+		fuse_cleanup_submount_lookup(fc, fi->submount_lookup);
-+		fi->submount_lookup = NULL;
-+	}
- 
--		if (fi->submount_lookup) {
--			fuse_cleanup_submount_lookup(fc, fi->submount_lookup);
--			fi->submount_lookup = NULL;
--		}
-+	if (inode->i_sb->s_flags & SB_ACTIVE) {
- 		/*
- 		 * Evict of non-deleted inode may race with outstanding
- 		 * LOOKUP/READDIRPLUS requests and result in inconsistency when
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201105855.4309=
+93-1-mszeredi@redhat.com?part=3D3
