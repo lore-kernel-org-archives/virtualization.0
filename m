@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796159186;
-	b=LbqqBKVqdA8HECFwbRizGb3WYNT5i+aXIC61Ws5o+KjnAOxll2Qn/O4j+KfA21F5M9zp
-	 kdZuVwJ7XhdQj4oiSsTAv4Qj2Alb1S7upeRp2a1xyDjVPXihFLAJ0vdgXLuWxG9wCdaBM
-	 PqNEigt7s4HrU/xMEG8JT3UeSKsXVc2udAhKd2FEBZyqAGZu2L9e/rt0ie0JV54HXSvK7
-	 OuKomLq3gZLo/YQfiA7kCL+vB3ntESk5b5BXJklE3a3qWtpoCcvek/8rJ8nraxnUwAnbC
-	 uCt0/3fHyMCR6JNAwRUm/FJptFbEbBxhcltKuAguH7VJY3PHElCXuYmt4pSh4z6y+3A==
+	t=1796163451;
+	b=F2WXbR3lMdX+q1vNbsxWa4x8bd57vr8L6OOQiyCK0EnoBC97QJjzbhT5RSd0OdjnrBFp
+	 cG99cQ47/ur6+6VIa1FB1vXaDR8GdnETXDo+cAI1dfRzQID8r/TpzQFlVd02GmiKv9CAH
+	 nBXsMbEC0UCtTQu8dZfuzF9Ghvva/ZPjC3qOz3lIwyUPO5oMk1MaSat5QPsbExYh39dX8
+	 y+xjPVRCdaT8OlCweFCvdvHbBMuXs/GS3DROTjuCrWpS9Md8pfyoRDcpU0U4uVVQfFRiY
+	 4aDQttnJ7/JX84lr9d0QVKsC0Sdm9O8kH5ik7BilcUckQRpQdCrVPJc/dh9v6cAZIeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159186;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=XWt7YIV33luiUMx25XePIlFpu7NbQ4SVr22t2kzX8rQ=;
-	b=3X2QAlO8XcsEGNHa227zJsgF7lH6h3bPzmeO/hjxIH5MJKCvGwSP75Dmhad6Bw6CLgWD
-	 ATqKQin/2PELJ7uX7QOKzF5sr0pmxsa1Vv2I9X3Sv1sh+9dqcNdDQ1B1EUGwJ4tn8w9nn
-	 d9Tr2Qflxxg6gFRmFb1A7bOuapexRHQK3zFjj+MtPYMpKqQ9lGoot3RovlHI+oVDlZmIU
-	 8Of09zTnUzAlBbiFFjWTw4k2I2oh3n2XGARM8OrlpM0Qczomc5grQVv3dTn6zoQ2ToQQO
-	 hRFQfAWqRi++e9PAaWhT38WfQhtvJ7R8PdIttY1sxz6qp4Uic77CVus0+evMRrPDJzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163451;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=uPrBFYOsAyZXiYICReBEI3B0ymijnwliXL2HWE8W/iQ=;
+	b=HuwnbUg9+kKXoJYclPcer1Ez3pm42+lF8g045alaS0SOJr5sQ3T812eV9J8EwootbYte
+	 GiIUq1dPleDsz8FkndYQ6/izjIXSaJrNLHNCCMRThai2iGXnk02swQsCtiBUT+8rwJpF7
+	 KUOtbzdLCsmijrJF6HpIrqWppq2NtuRFMu8ZrrzEyduAyUxbJlth4BjHwlgP2DeKIaFJ9
+	 /ARkccS0Ymcfp4SKJDfh5QJG2ztdXW+yY3yi0P9mN35dJUO+BartdrI+3bymkDHLfva27
+	 317XWPOaoZyQy6HFlRnfeZXnCPxm2z659V1I30EzP/HaYvkVS7swAw89bZRzaJy4Xaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FiYXbY6L;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVfOJbIs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C6F9606A31A
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 21:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C6F9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6263606A31A;
+	Tue,  1 Dec 2026 22:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FiYXbY6L
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
-	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B1J0VnF1580431;
-	Tue, 1 Dec 2026 13:05:57 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=XWt7YIV33lu
-	iUMx25XePIlFpu7NbQ4SVr22t2kzX8rQ=; b=FiYXbY6LU8uJG2KMTlePOsslw8Q
-	pwFwBACVWR1xoHsZJgdmiF8TFxvsgVYT5nouP8D1VX78r64uRpzqtkFw2XanmcH7
-	H7GIHQbT3Qx3Lzt+QBjE0LL9DIFF9HBjNcaaCcQrlfKST7Hotq9bUlVqrnN3fqsH
-	oo4Vy+KytB3AeD2omK3pcULo0t0HMuMoO2p1VYfxPWVQ7ZAEqHIomNrsjKIAjVAn
-	AH+8Yn7SlaM1baVHtmKUGXXtVtE3WiBLJ5yXW4bFNzJLUxP405qIMUq4bXdxPri0
-	oEqyP6ywInQOgr+4jZQ5UMwuEvESRQCcYjkoY44CR0vYFunGm4fT3sFy3/Q==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by m0001303.ppops.net (PPS) with ESMTPS id 4j9s4uwp1m-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 01 Dec 2026 13:05:57 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Tue, 1 Dec
- 2026 21:05:56 +0000
-Date: Tue, 1 Dec 2026 13:05:55 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        Eugenio
- =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-Message-ID: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UVfOJbIs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F49C1F000C1;
+	Tue,  1 Dec 2026 22:17:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796163451;
+	bh=uPrBFYOsAyZXiYICReBEI3B0ymijnwliXL2HWE8W/iQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UVfOJbIsH5lZ10jva3ipQW1ZxavVHlDrDLKN+h59DLGZCKNEjOIiQC801JzsqLKZs
+	 2034dIVUTXlBmqcPQMDEclvu9h2A/MtqdaClwRpxVom2lUId28kloVK4vq2bm5rvsy
+	 9N8LyzMjLnQESbueBW4w+Qt7AZRCsnf5/GVc//exg45bsFS92ClrYMUMs85Rjje9In
+	 GqWfe/2wlDAGa6bRNKOaD4hAUNl9YpXn4qs2Sue+DAw8yGPbzDSqDngtqsJS9QG9Ub
+	 h+dcb8QBM7VYciNdGvmg5mAIx36smE1ikyhMVPsh7WlMMHqEa1fAZjtRZasWRbPbmK
+	 AuDex4J3urqWA==
+Subject:
+ Re: [PATCH net v3] vsock: only undo SS_CONNECTING when connect() fails
+From: netdev-bot+sashiko@kernel.org
+To: bobbyeshleman@meta.com
+Cc: sgarzare@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, georgezhang@vmware.com,
+ acking@vmware.com, dtor@vmware.com, willemb@google.com,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kylebot@openai.com, mhal@rbox.co
+Date: Tue, 01 Dec 2026 22:17:30 +0000
+Message-ID: <179616345017.3146.10416611062732420707@kernel.org>
+In-Reply-To: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
+References: <20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -104,129 +65,212 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
-X-Proofpoint-ORIG-GUID: 9hx1omB7yETg2D6eHBwC9bzymyjCudxC
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA4NCBTYWx0ZWRfX7yN86C1K3jtI
- lk7hWPJoPvfoTTvld6u7dspsPK2RJ2unOsA62KYrQ6nMeOrrpnpHSpOnvQ5jk0SLgD/U6+LP+1R
- 4vlwN2pizrN5X2ss6X9yUW4wsVRO5pKATRRRDLZwtUjhJi8i7E497/d3SlnuukkgoGAsVEb4Cem
- GFfANzbKiDsracPNGLwJ41+KJjPnzc9HU9TEpZjjBzIelmZpLPE2Phl5Dr2F7PoPzbQXB2NW1Ap
- QrfvaHwhgbsbT4/QCwZ9BJVA/XRAkzB5R1cPG83H+JaZ/7GoA+IxIpQnZomuV3EaGWy7Pyp5aY/
- LDnrSz2vBPGftDWZImXI8uEvttPYUeqvRRSv8I9IF0V+ED/YlMy8LfJqELQZJ1uq9Qgh86LaDPH
- oCEEvN3IoPppilVtU8UEYul4mUcScBHqdTdOqilKp275wJTCtR4p9sYuCYF6oNF1hlLVKeiZBxl
- lq6r0eXGZxS2kOERAjA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA4NCBTYWx0ZWRfXyhcZw4AjvPhP
- IluvJ1bP1WdFB9ANvRBZJ9CjGVdvNO5te5KN8GLCKlZSvLpmp+UnKx4W7c+d8KWTLwxqDlZRHzw
- iJCSpj9Xhso+29YBqWsCJ0Jb5lk06zw=
-X-Authority-Analysis: v=2.4 cv=c+w+0h9l c=1 sm=1 tr=0 ts=6b0f36b5 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=xJ5ZKgryoKWtXFi_b2kA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: 9hx1omB7yETg2D6eHBwC9bzymyjCudxC
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_04,2026-12-01_01,2025-10-01_01
 
-On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
-> On 12/1/26 02:06, Bobby Eshleman wrote:
-> > +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> > + * device does (see virtio_vsock_reset_sock()).
-> > + */
-> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> > +{
-> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> > +		return;
-> > +
-> > +	sk->sk_state = TCP_CLOSE;
-> > +	sk->sk_err = ECONNRESET;
-> > +	sk_error_report(sk);
-> > +}
-> 
-> ...
-> 
-> > +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> > + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> > + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> > + * the device's CID.
-> > + */
-> > +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> > +				struct genl_info *info)
-> > +{
-> > +	struct netlink_ext_ack *extack = info->extack;
-> > +	netns_tracker old_tracker;
-> > +	struct net *old;
-> > +	int ret;
-> > +
-> > +	mutex_lock(&vsock_register_mutex);
-> > +
-> > +	ret = -ENODEV;
-> > +	if (!transport_g2h) {
-> > +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EOPNOTSUPP;
-> > +	if (!vsock_net_assignable(transport_g2h)) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded guest-to-host transport does not support namespace assignment");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "the loaded host-to-guest transport cannot check the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = -EADDRINUSE;
-> > +	if (transport_h2g &&
-> > +	    transport_h2g->has_remote_cid(net,
-> > +					  transport_g2h->get_local_cid())) {
-> > +		NL_SET_ERR_MSG(extack,
-> > +			       "a guest in the target namespace already uses the device's CID");
-> > +		goto unlock;
-> > +	}
-> > +
-> > +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> > +	if (ret)
-> > +		goto unlock;
-> > +
-> > +	ret = genlmsg_reply(msg, info);
-> > +	msg = NULL;
-> > +	if (ret)
-> > +		goto unlock;
-> > +
-> > +	old = vsock_g2h_net_swap(net, &old_tracker);
-> > +
-> > +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> > +	 * connecting sockets.
-> > +	 */
-> > +	vsock_for_each_connected_socket(transport_g2h,
-> > +					vsock_g2h_reset_unreachable_sk);
-> > +
-> 
-> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
-> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
-> fix all those lockless transport resets. With this version, instead, we're
-> introducing more lockless socket state writes.
-> 
-> thanks,
-> Michal
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-I definitely agree with that goal. But since the lockless resets are a
-broader vsock issue (virtio_vsock_reset_sock(),
-vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
-to treat them as pre-existing for this series and fix socket state
-handling across vsock in follow-up patches.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Long term I agree with using lock_sock(), but in this series AFAICT it
-mostly just prevents an inconsistent state that doesn't affect the user
-much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
-ECONNRESET). I'm just not sure I see a big enough win to justify the
-extra complexity of iterator functions, the extra mutex, etc...
-(additional ~75 lines of code) for this series in particular.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Best,
-Bobby
+- [Medium] vsock_connect_close() cannot tell which connect() attempt set
+  TCP_SYN_SENT/SS_CONNECTING, so the new comment's claim ("Undo only the…
+- [Low] The commit message does not describe the worst consequence of the
+  bug it fixes.
+- [Low] The patch makes the blocking and non-blocking connect() failure
+  paths treat SS_DISCONNECTING differently.
+
+--
+
+vsock: only undo SS_CONNECTING when connect() fails
+
+This patch adds vsock_connect_close(), which rolls back sk_state only
+if it is still TCP_SYN_SENT and sock->state only if it is still
+SS_CONNECTING. The blocking connect() error paths now use it. A socket
+that got connected and was then reset by the transport therefore stays
+SS_CONNECTED, and a late waiter can no longer overwrite TCP_LISTEN.
+
+Link: https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
+
+> vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
+> can complete the handshake, setting sock->state to SS_CONNECTED, and then
+> reset the connection, e.g. in vhost_vsock_reset_orphans(),
+> virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
+> connect() gets the lock back, it finds sk_err set and moves the socket
+> back to SS_UNCONNECTED. Userspace can then connect() the socket again,
+> and a connect() to a CID on another transport makes
+> vsock_assign_transport() release the transport the socket was connected
+> on.
+
+[Severity: Low]
+Could the commit message also describe the same-transport reconnect
+case? Before this patch it seems to be the worse outcome.
+
+When the transport does not change, vsock_assign_transport() returns
+early. release() is not called and the socket is not removed from
+vsock_connected_table:
+
+net/vmw_vsock/af_vsock.c:vsock_assign_transport() {
+    ...
+	if (vsk->transport && vsk->transport == new_transport) {
+		ret = 0;
+		goto err;
+	}
+    ...
+}
+
+virtio_vsock_reset_sock() also leaves the socket in the table and does
+not set SOCK_DONE. The RESPONSE to the new REQUEST then reaches
+virtio_transport_recv_connecting(), which inserts it again without a
+check:
+
+	sk->sk_state = TCP_ESTABLISHED;
+	sk->sk_socket->state = SS_CONNECTED;
+	vsock_insert_connected(vsk);
+
+__vsock_insert_connected() then runs this on an entry that is already
+linked, possibly in a different bucket if remote_addr changed:
+
+	sock_hold(&vsk->sk);
+	list_add(&vsk->connected_table, list);
+
+That gives list corruption in vsock_connected_table and an extra socket
+reference. The new code comment says the socket "is still in
+vsock_connected_table", but the changelog only mentions the
+transport-release case.
+
+The code change does block this path, since connect() now returns
+-EISCONN. Would it help stable and security triage to mention the list
+corruption and refcount imbalance here?
+
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> index 1d7d53542724f..782bcb2eb956c 100644
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -1704,6 +1704,21 @@ static void vsock_connect_timeout(struct work_struct *work)
+>  	sock_put(sk);
+>  }
+>  
+> +/* Undo only the state this connect() attempt set. While we slept, the
+> + * transport may have connected and then reset the socket (it is still in
+> + * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
+> + * another thread may have turned it into a listener.
+> + */
+> +static void vsock_connect_close(struct socket *sock)
+> +{
+> +	struct sock *sk = sock->sk;
+> +
+> +	if (sk->sk_state == TCP_SYN_SENT)
+> +		sk->sk_state = TCP_CLOSE;
+> +	if (sock->state == SS_CONNECTING)
+> +		sock->state = SS_UNCONNECTED;
+
+[Severity: Low]
+Is it intended that a socket shut down during a blocking connect() now
+stays in SS_DISCONNECTING?
+
+vsock_shutdown() moves any socket that is not SS_UNCONNECTED to
+SS_DISCONNECTING, including one in SS_CONNECTING. It leaves sk_state at
+TCP_SYN_SENT:
+
+net/vmw_vsock/af_vsock.c:vsock_shutdown() {
+    ...
+	} else {
+		sock->state = SS_DISCONNECTING;
+		err = 0;
+	}
+    ...
+}
+
+Suppose a blocking connect() then times out, gets a signal or sees
+sk_err. vsock_connect_close() sets TCP_CLOSE but leaves SS_DISCONNECTING.
+Later connect() calls hit case SS_DISCONNECTING and return -EINVAL, and
+vsock_listen() returns -EINVAL because sock->state != SS_UNCONNECTED.
+Before this patch the socket went back to SS_UNCONNECTED.
+
+The non-blocking path was not converted. vsock_connect_timeout() still
+resets the state unconditionally:
+
+	if (sk->sk_state == TCP_SYN_SENT &&
+	    (sk->sk_shutdown != SHUTDOWN_MASK)) {
+		sk->sk_state = TCP_CLOSE;
+		sk->sk_socket->state = SS_UNCONNECTED;
+
+After shutdown(SHUT_RD) or shutdown(SHUT_WR), that path still moves
+SS_DISCONNECTING to SS_UNCONNECTED, so the socket can be connected
+again.
+
+So the same sequence of events now leaves a different end state
+depending on O_NONBLOCK. Should vsock_connect_timeout() follow the same
+rule, and should the commit message mention the change?
+
+> +}
+> +
+>  static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+>  			 int addr_len, int flags)
+>  {
+> @@ -1862,8 +1877,7 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+>  			 * sk_state == TCP_SYN_SENT, which hereby we break.
+>  			 * In such case VIRTIO_VSOCK_OP_RST will follow.
+>  			 */
+> -			sk->sk_state = TCP_CLOSE;
+> -			sock->state = SS_UNCONNECTED;
+> +			vsock_connect_close(sock);
+>  
+>  			/* Try to cancel VIRTIO_VSOCK_OP_REQUEST skb sent out by
+>  			 * transport->connect().
+
+[Severity: Medium]
+Can a stale waiter still roll back a newer connect() attempt here? The
+new comment says "Undo only the state this connect() attempt set". The
+checks only compare state values, though, and a newer attempt sets
+exactly the same values.
+
+A second blocking caller enters through the SS_CONNECTING branch
+(-EALREADY) without setting any state, but it still runs this rollback
+on timeout or signal:
+
+Thread A                              Thread B
+connect()
+  SS_CONNECTING, sleeps
+                                      connect()
+                                        -EALREADY path, sleeps
+first attempt fails (RST)
+  sock_error() consumes sk_err
+  vsock_connect_close()
+    -> SS_UNCONNECTED
+  returns
+                                      wakes, sk_err == 0, sleeps again
+connect() again
+  sk_state = TCP_SYN_SENT
+  transport->connect()
+  sock->state = SS_CONNECTING
+                                      old timeout expires or signal
+                                      vsock_connect_close()
+                                        -> TCP_CLOSE, SS_UNCONNECTED
+                                      vsock_transport_cancel_pkt()
+                                        -> purges A's REQUEST
+
+Thread A then waits with TCP_CLOSE and sk_err == 0 until its own
+timeout, and gets a spurious -ETIMEDOUT. A RESPONSE already in flight
+gets an RST, because virtio_transport_recv_pkt() falls into its default
+case. A third connect() can be aborted the same way by thread A's late
+timeout.
+
+This does not seem able to recreate the connected-table or
+transport-release problem, because SS_CONNECTED is left alone. The v2
+change still only closes the TCP_LISTEN variant of the stale-waiter
+race.
+
+Would a per-attempt generation counter checked in vsock_connect_close()
+work here? Another option is to skip the rollback for waiters that came
+in through the SS_CONNECTING/-EALREADY path.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-vsock-connect-close-v3-1-7a9abc4e3474%40meta.com
