@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.33
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796137043;
-	b=xm852jmGRvOfSrkodRcBgnvNd/dPTtH3iK4DvB7O5CTUfm/i4mAa+xU3g+lWO1UY5Rzr
-	 WEyxs5Qv+OyNAugVObO2Ljn74/qKlrZpA7Va7gjY5+R3qpzPaEqUWC/HmPT8eYW4iJIT/
-	 DtRebGhzlyRllt7z0L6RKtQobsUt+5WhYB6Cq3++REbrxbE6G5MVLeVHnbyHeHaWrlVDD
-	 yOtBfW9Hdgao+vcESP/tbOz/9KE5k59xlAZU3n16GbHV5ynYAgsxmqXlJ4/vT1xVDXRW3
-	 h49SWkHwTjcFC9MTh1fmaRdatBCCqAlXsJp+ItcC/xvGaGY/y66a7beEHONGKOVMHGA==
+	t=1796137081;
+	b=Fj8OCMp10BLpZnclzwxfLSxxnC7D265Hxu7+sgIIOrGGe1GHcK2zc/NGd9Lv9nSMfgTQ
+	 D/6FFPhJ0gCo1E2pCw2hd38h8iYpYyHDVQCPnNccrdLlvaV3kKNmp89GbnqkqGV40q266
+	 hOLlI1y6g6uip7FNYLOkfeehwWHzj7lUqDR5MZJFF92EKX7z7pZtqMEGjkYQyTA2IBGxR
+	 1YgcpF6ZluwJxdvDwlWQuBaW+T5/oaH/+G5+bR92ctKC2mpcV+Q4Nk9inTqIPCvepEi9a
+	 eJymZa+eGS43Q8YasxqDMtVVL2O1DZsjxofQazU8dLc/aou4XiLkpjdPSoRay8wTxWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137081;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,70 +24,70 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TS+G0NP7DJwe0V/HJJN/0aiSiQYB0rEIlYzll9eeSHo=;
-	b=XNJ9vcQXTUoFhZthY2X6v5W6OpVkuPJQSBK/k4GOtRrCqf6MKKtNioQXEFIfL6iwDZW9
-	 iBMFPmBZiCi8BIWvKaWUljaNU8RPPWxYcMqIYhK5bsT0wMRRXg61CykoGypeeYRYD1J23
-	 MWN+90vjSTepWNPSpOMt9513qtUjUSAXxjZTo6M4gLzKtYGon04eXFP2dNP0muMc6ehbk
-	 UJwBSb6FafYj/s1P2kisu/6jLnN0+U8GOZPXYGd237zYbq26kDly2evCOF965kdscs/41
-	 pyNtxkzOVfDyUpKoZGc47fLXVrU4rUYuEMVTB69XqxZUOs+nss3qQG1wBdUzqwIjcnA==
+	bh=kD6di2m90mDZ5Cxm3F5+8+3aMLZ1lEpdLQ1CU/N/2T4=;
+	b=nZLlX2DBp2SAAgBnghTdKTyFbpmxOmt47RocNPfhTtYFZ5+Zjj371H560DYi6z3L/fwZ
+	 4FW4lX5V9lM3ukR8I+B32Q1gSykkNMChEMnFm1rJbC4i7jedHz1cmYWrshFq3TmVTQZOH
+	 l4gp6THthyj8C+/ZsqWcF5LLKvKF6ZH23nvvATpdZzxB/208lInRUZuxe38ZtGlFOA735
+	 fEic+K7Gkg40lZmAxqVOdSSN9EgOfOp7F1uMX6alGD0LF4j6pKsMoOSNJ7kCRPV+8qFSX
+	 DXUNJF3ELfRzqvc/dRvixnMAkrB84l3/+/aBt0JW3ARYjKjFS45aNLzmiyMnOzXsWHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IoCqPoiw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.44
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010044.outbound.protection.outlook.com [52.101.85.44])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TDGXdjgd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.33
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013033.outbound.protection.outlook.com [40.107.201.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021A9606A320
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 14:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 021A9606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA2A606A333
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 14:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA2A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IoCqPoiw
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TDGXdjgd
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KtYoRBhETrlfmpM6lOAAkST6Rg33cWMNt82/0zCEKEax6eHBV5uyIuOOuLna145E3gmTEx2t7OEZ+Ll21Q9IwBEBAFV+o2SNrGybGHqei1EpcpAa/ZDPq/Nfetbvez+fI15IoJ0fvn7lsOVD+NnWQFCnIqugjn38qfdMcPwHT3UuHpb7Q59w2korbQ39I9BurKcNvdPvvZv7Yz/eCr0BQHDA62wgXzfj86FXheodNYjDaehFMSIRwFUrnBheld7kx2EQ/f74OffdJSx13TiQzkQaQK9sTfFFDjkX4GnDLQTg949mkBvo6QaZAscI+OLxukZ8UxHcVupoHOY/5hj00Q==
+ b=wayt4dUCBHflzzpMb8BwdW8EOJkaTKmL7pe2VQGmnHX7TSwV9hOTRR/MIue40rl3hdUGF0M/do4Xxm+AD/n1xL92UP+XLfNKo1OpiF9PUv5QUvo2oDkDG/qLXcvXm7cytVset6/h2hIxlu5uyA+mlqqqlngnbzK7A6hXwUi96ZDzgrakGKpMPidpew60hfkW2IjNGEQ8mpucPyfM8tmTF78TycoKWl607FR7Ec78JI6+Iqk8iMteYlvK3XNDE5jUlxP7xPSrUTGYXFwA5IgBmplbIKKDAnkAhPY3JVYGxocOPRgeIQREZIsScGfKaa2GkMPIp1FG2pW/TNnztMtosQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TS+G0NP7DJwe0V/HJJN/0aiSiQYB0rEIlYzll9eeSHo=;
- b=LIXLFregAX9zA2cCoez2DTTDJ7MswgAU/PvHNcyemPKev6lOmXah9ch1xq7w/NyfCMjU35LCgw0+q2DAcpuqwMVDeAX6PvLd6QO7dkaAEl6yE5BHfQq7UHxp3sgJgXEZ8DNeQsQ0nguRufpk/ruzzh3zfTyAnl8L9PMAFCDboukHryOxT26godwsnE74dRJeY074oLHcNaesi44GK6rhPBW5l6RbjjPcJ6I1nCFDo5tct8jQXpexoRIiXTq1Amz16UFGU3z7tTdO5kjLEfnSNA35F5DE9Y32jobk33lF9RVa6OJKJFsPUZV63G13zk6Y4t4T5J+w99wJdVU4e3BYIA==
+ bh=kD6di2m90mDZ5Cxm3F5+8+3aMLZ1lEpdLQ1CU/N/2T4=;
+ b=WylRXWPaP9Ae8U7S//nZv5DMJEdcSG1FULqSlsD5BEizrFx5TcQvMP00Rqx8YWLkyt4GL9vVGfsRm6lkbQ1jfqf/qM6QrU36cG7bDp0xFcDXEF0blvk9i9ls/MBbhB2vNYHBlG8CJqkp5jOq2aIlT5ntrj+4YpxP14gtWMplVdD+L4HoFZiGwoFh0RESuJ1D37MOjKsClBcWFXgM+ooF26V00saFfY8lMDPvnfL0XZnQJmwKQho4j5MEPU/laLz4CMWx3sKiv9M22fyKeA1Rt9aRoxg0VSsPKjOEAbXd512B4DBDbibzxRr+7ikXJWwhj9X9/sUAjyCtb3xRD67UMQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TS+G0NP7DJwe0V/HJJN/0aiSiQYB0rEIlYzll9eeSHo=;
- b=IoCqPoiwzplq5M2opZQ7Nc7FRQeuVIK3FXML/MU/+UaBQEUrmLoBvDZ3RhmmR7KZLW2TA5YVpT/HG8rEGWVkj50JWa1Z0htTIQ0t7m5PWJbJ/32iBztd5zsRrTFo2sfRsjB+v++2YhuMNtR8JL4l5u845lw0KCs6Vg14ZWjgPzzd94V/0OPHS+nF3QaaUCCc/yRbeCwjZSd5a2tzgEICPDsvKmE6Iyd7zZks5a+dUHLjTKd7CA7eMCP77EVq0Z3VyG8P046NyhhXfX4B3Jr94sSQVxqDwRAWOXDN+iuE6zHLX32/G4waMvr7YKPbXQuPTaGU6DzJU/GEhQR2WIpF1w==
+ bh=kD6di2m90mDZ5Cxm3F5+8+3aMLZ1lEpdLQ1CU/N/2T4=;
+ b=TDGXdjgdD6Eh4lC85K8ZkIfMVkzFcdd/UO7v+L+ZQ/D+mIbX0dm2g9NM+cIyyqwNScsE2EvHzXX8jbQeGMrobshJQ3zdZDZRJTs5S2/Y5+Uow3u3LPDFYqoqF0UrfmRLIesjQuJ7GeOEPPlGfSds5jfJXKgSlnpTmNw9tt54gDYqlxCLm/KaYxNbxW5lncg8U0Xolo75nPrNzQKVngZVOkQ7ZVO9SvqzESLMsYT/X5CdD/3HkxYtTrFjjaF89vtYNzc+l+O7qBNcm8Iz9jb7BPAYuVPNJqVwErV3UGgHb9cApVG8chisBmkttlGzOKZPHHT4iO/hWrK6DqQqcA/lbw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
  by DS0PR12MB7948.namprd12.prod.outlook.com (2603:10b6:8:152::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 14:57:09 +0000
+ 2026 14:57:53 +0000
 Received: from BL0PR12MB5505.namprd12.prod.outlook.com
  ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
  ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 14:57:09 +0000
-Message-ID: <cee6177f-853c-4ee5-b7b7-bf4119877bd6@nvidia.com>
-Date: Tue, 1 Dec 2026 16:57:04 +0200
+ 14:57:53 +0000
+Message-ID: <763cea34-230c-4f29-aa21-214113dc2fae@nvidia.com>
+Date: Tue, 1 Dec 2026 16:57:48 +0200
 User-Agent: Mozilla Thunderbird
-Subject: Re: [net-next,v23,11/14] virtio_net: Implement IPv4 ethtool flow
- rules
+Subject: Re: [net-next,v23,12/14] virtio_net: Add support for IPv6 ethtool
+ steering
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
  pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
  yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
  jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
  edumazet@google.com, danielj@nvidia.com
-References: <20260831161109.2999926-12-shshitrit@nvidia.com>
- <178835474877.3394541.3251614086995049997@kernel.org>
+References: <20260831161109.2999926-13-shshitrit@nvidia.com>
+ <178835475012.3394541.15260297346389800429@kernel.org>
 Content-Language: en-US
 From: Shahar Shitrit <shshitrit@nvidia.com>
-In-Reply-To: <178835474877.3394541.3251614086995049997@kernel.org>
+In-Reply-To: <178835475012.3394541.15260297346389800429@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-ClientProxiedBy: TL2P290CA0018.ISRP290.PROD.OUTLOOK.COM
@@ -104,66 +104,66 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|DS0PR12MB7948:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f597de1-1e03-4bd4-080e-08df4fbb5f5e
+X-MS-Office365-Filtering-Correlation-Id: 0ce2435d-c8a8-4289-6c39-08df4fbb7a08
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|11063799006|4143699003|18002099003|6133799003|261009223027099003|3023799007|22082099003|56012099006|10067099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003;
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|5023799004|11063799006|4143699003|18002099003|6133799003|261009223027099003|22082099003|56012099006|10067099003|261102123227099003|261028144727099003|261026130827099003|261026121527099003|261026140227099003|261026135527099003|261021135927099003|261022115727099003|261021130227099003|261021123027099003|261021121427099003|261021133027099003|261022113327099003|261022105027099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	BvxKUCkGWL8VRlnWVWcIEl68pOiqCUUN4ACAvfyoaYE1M/RDisYR74Agm9lqGbtZZ8iPiApks2XVE0w7dwr6WPqXp0Tjtpbi3hpq34C4XVmtslfmGFTs2kQ9ciPOOzlJj40SMzra7WyiKmvWDu6cs8BCC8eYm+pZlIyG9lcWX6TzOS0afBQoyCWWjL2UxE4yhYL4wYhOZgJZdBv50v1TkBrWmMN3xA9OISAAGdf26BmUerR83V3dtQCvBYB0vXVrsDGBuD5iH6qI9lHLn8M2IZ0HvP6Vn7PUNnPRRIJu5+Dw0nwhHte/yoU+X3KVtFPu1yT21t3OW2ioUgD7a50CY58Cj1Uya5mFvsKB+lPHwew3s6alJ3fE32f5VdXYz73+FKlTI/lczyrE4CrrHDZ9xypgQ0iLkdw4IP+TzhvCP2yv5kiFLwwAkglHMfPBn1kJUcdCwOmjtWRa1XAUGqqpRNRCcusuEOwKnJysFkQ+prFEmu8c0AokW6gTxSkLs6vhAJfNSlzGlxNTWo3zfOmgNkd0gSn2SK674Yt4tNWA7KyIF9khhnQjx5pkLJk2weN/0a3rvvFbsBe2qiwD25HtXIwX/1QymjJl0TT+PfIimMWfOtvKjigLTcuwpzJIBmKlsuQnBB3g2Vb+YLh3Pu6PXThz4vstUsmisMStexm6hAg=
+	yQ6U7AyJaY/+rNuSJzXFnb4EUeDxB9G2Rq2ioBYEuGWSwLeferPI/wBkao9II3RbXdjk32Ls2Ru97Mt7pCGe1aYwadpXbL2Msmn6IePbo3T43vApqUAmlxnyuSR0ZafG1RUEh0vwhFSAjA5TdLIfIporymDCAbGeuH+4OvXfKZZ0Q7inYbeJe5lDirbBMG2hlIigxujGotTd1n/XT5dy7vA4Z2Xoq5laSblQ6VB+1Zq+FrJQw4GeFn5AWjLLMWWeai/JJZDsvzBqElDH++KD+SJWEeEjXr20ZMbRoon+S2LVqDvcqPoaFhQRbzArYTIRpTcGV1LIMyAho6jBtIMrkF09ZDqNH6aOpYuRnOTBU61iRS0lu7Rue3Ksi1yhQ6R71zfBXjhRYY6f9oMaax9Sl8g4RLCFOLptbEsmjI9HmrPEGOS+Q/sjD8fL/fhB5KETcH8Wzdd6PREWhYa4EbABwzgtme8xRcGI6kMcD1XJJ9HDaEgVldykOP0lmHeEdmFpUvND3adfbtYEIeW1n0DodvqZvdX5b24yU6mhOgGNKbUVmatyuddlyigQNCtHRphSBjH3raPf7GT5/WZfxTImJZjESugODcJMxgcnocECFGi6NGplickuSwIV6R1TG5d76xJWLViHTPj+Fy51ofPMZXEYiVefA7XFHaWjRs4lx9E=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(11063799006)(4143699003)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(5023799004)(11063799006)(4143699003)(18002099003)(6133799003)(261009223027099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026130827099003)(261026121527099003)(261026140227099003)(261026135527099003)(261021135927099003)(261022115727099003)(261021130227099003)(261021123027099003)(261021121427099003)(261021133027099003)(261022113327099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NE1ieVFRalhkVXRRZVoydlA2VEdCOXFsMEtoUHlEMVFvWHprNjZ5OHZjU0cw?=
- =?utf-8?B?aml4M24xdTk4STFyaXlYVE5TajRWTU1yN3JOM2FMZjJNVFhtT1IxZzkwU0ky?=
- =?utf-8?B?RmVPaEcxQVorMi9vMWF5eGVqNjhKQ25ZdDNlR2Zhc1E1TlQyaU5GRnVZSHpq?=
- =?utf-8?B?QVlTVVNWZ0V2U3lDNE1QbEFsTnhycXdkeUYvNzBQZXNFUFQ1L3RtWlJZWGVn?=
- =?utf-8?B?dmxjMmFxSzJHaEdQS1dDbWtTMEkrdVIwNTVDMmxvN1pXemZGTjhKNjdYK2po?=
- =?utf-8?B?TndBTHFnTHhyNW5nOEREUlRQVTlPekpvc0c3bHVtWFhsWCs3VTBDb2V6eWVW?=
- =?utf-8?B?QVp4c3NLRDNHSUpPbjN0STBBeExFSmswdU9DZ2g1SkVBUTRUQmZ0ZGhTeVVt?=
- =?utf-8?B?WlBlbXB5NTJhY2RrSDFvZ3dXQTRiOFBFZE9VS2NmdmxMWXRSYlY1VXQrT1JK?=
- =?utf-8?B?SE90SS8wUGlxVHEvRnBzazhyQ3VPaGEzQld6UGxhcUN3SUREZ0Z0RXArWEc3?=
- =?utf-8?B?UXhSYzNjM3RIVDVaclVBU3V6UzJpUTZNaXo2Tk11YUNnRzcyWXZicnRJQTk5?=
- =?utf-8?B?SmVObWJidVFCOStMemJTTzZWOEZZTVo4b1FsbXpFMmFPOUdINVl4aEVEVGxT?=
- =?utf-8?B?WGhUOHlCM0xQQk8rMTJ6NlBGcHFwL3ZnRURzMDJvRlpVTnVVSldOUjdaWU01?=
- =?utf-8?B?YmJvb1E4WkQ5eXVNZGRRT2l2MDRXMU1sS1M1YnQ3VFVCZHZiQlJZOXIwUUlw?=
- =?utf-8?B?ekFmSmI3TFJjS3dUbXNZVWNuZ2lJUnRJTGE4QkVtYjYrMTYrZG5weC9LM3N2?=
- =?utf-8?B?TUw4emhyemxGL25uTFN3TzRWa2gwOUg5TlpQcUd6R3NydWtsRVhidXBITFFV?=
- =?utf-8?B?Yk5MZkNqRUtPWXJOM1EvT0wrd2lJZGZKQ09vRDl2OFNZNDM5YjdBVi8rT1Zu?=
- =?utf-8?B?MHViV0hFZkZ4b2hoUnhmTVJVVGJxTHp2bE5BSzBOWThNNWhsWHRIcExiR1lk?=
- =?utf-8?B?TjlGR29GMWFFcVFUejlLcHRQWDQxaldCd0NJRkFGb1JPdTAzZzF2cTYxeXh5?=
- =?utf-8?B?OXZlNDRhU0FyTW04Wnc3WEJYNElGOTJ5eURXVUJCUHFUc09DNVJrRktRWW1n?=
- =?utf-8?B?V2dzVThMWUdFNm5KNzd4RVpuVVh4akdGNXJScWFRYnhjeUZacnBkY3IrZ0hr?=
- =?utf-8?B?ZGQ4RWI2WEZFRFU3dEE5MEgzdFpBeXZqYk5nQ1VzNmQ2Qk9OZis5K3FGS2tS?=
- =?utf-8?B?WTZZWmxuL1BzUWdPWmpaN29TSlJWT0dyZE5DQzUrWm9nTUE1ZnNHdzQ0UnFO?=
- =?utf-8?B?TGN2ZDNMem50dUw0TXRkN2J1eVAxMzFUTlcvbE9qYUVuYVc1ck9lajdwUUJP?=
- =?utf-8?B?OUJWOE5yWWREWDZrcnljcXBDVFpsUldWeFFUeWNVVkFJQW4ycmRPaGh5TlF6?=
- =?utf-8?B?cWxNSGJRUjVudmthUWFMTFlNUnRTTFVLUk0yZFlIaXpwRmVRaUhLd0IzSEpu?=
- =?utf-8?B?RkI4d2sxcEdmTnVHSmt4SVFhektveVVLNndrZm5MQXlpTGRhOXdvdWw4RmJx?=
- =?utf-8?B?M1lUZHZQSjZYNnIvM0IzMDVjWjFHOUpxaTdXRFZjZkw5UTdnWjdhcVJLbTQv?=
- =?utf-8?B?dER5eko1OVV2TDA5cnMyOWsvWDZUWmJ3TXJuVDhINlNaYWdaMjhRYngzNHhw?=
- =?utf-8?B?K3BRMGFzbDNXM1V0S21iOEkvKzVXSE9sZkJLVG0yREdXeVh4L2p1WmtCWTdC?=
- =?utf-8?B?UmJBQXV6c2d4cDNVaGxDbUthR1NMNjdvZGozRnpmNUNXNC9TV3BueDZkUURC?=
- =?utf-8?B?dTJKQUtxY1c0ajJjMkUzcG1jd0lNVWFKVDJRZ3RYV1Y3M1dYWkh2ZGUvZXhO?=
- =?utf-8?B?UExGT2t0TWhqZVBPelFrNDErSGE5V2FSY2g3YTdqU3U2WUUwZ2V3K01UaThU?=
- =?utf-8?B?Rno1VTNqSXFMb2o2QWNpbURVQW5uRWh1SGFhenFQbnVDRFZJVE5qaG5BQno4?=
- =?utf-8?B?YTRVUUgrK2R4bzRNRHc0a2VlZS9tVkpFb3FhQ1hlT2RMdXRHd2VHSDM4U20x?=
- =?utf-8?B?blEzbURvN3l3UC8rL1NlazFaYkNHSURVZjFONHZ5UTVWMi9JeTBvRU9WUC84?=
- =?utf-8?B?bjNXMElNVHNxNnVmUWM0UVFFcEFKWm1HRWJWcGxVemd5S1hIeWg2aTN2QnNO?=
- =?utf-8?B?RU9JRDhFOUFJdWFkT1hJWDllRnlsVy9vaHdzb1FvS29TcnYyVDladHd5aExv?=
- =?utf-8?B?SzhCeHBkNU1sSHF0RHlobC9WTmJrODVxOWdRdVk2Ym1GaVU2YXVCREp4TXFV?=
- =?utf-8?B?bjl1RXhaNTkzdEc4bU9PYW9NaE0xOUVPTDFqOG9jMks4b3ZMZ2gzQT09?=
+	=?utf-8?B?d2dYQnVSMDZEU0lUK0xUa2dsWkFUaHBuQ2xiYm1rK3c4N28vRVMxdmRPQ0JM?=
+ =?utf-8?B?ajFQU3BBVnZBMk02YWlySzZrWHJMMkQ4VXNraC9mV0RaVEJxQ2srTElUNmh6?=
+ =?utf-8?B?cHZNZnFJNWRxVUtoQTQ3bnVXcHhZMklxTTBhT0hUenhaeW1UTEIxekxKQnho?=
+ =?utf-8?B?dnNZbUdlSVI2ZU9zNDE2S29Hck9yWWtFSXBPdnNwbFY5eTVCa1pYcithY1E2?=
+ =?utf-8?B?TUJhUmlsSFZMUlVUWTlHVTFJUm16WFQ2RjdwdzNCOUkrZVJuQTdzUm11U0tY?=
+ =?utf-8?B?Z2ptT0tYSXlzeXdVbzNFT3V5UkZOclhYeFpJcXpKaFFXc0kvK0pIRjJVbVgr?=
+ =?utf-8?B?aUxWbktTdEJoUi9PZUhNeWpLR3pLZ0pXWm9acmJoTWtROEUrNlZZbS9vYXox?=
+ =?utf-8?B?VS8rTlY5aVhWaDFYdDNqK0VyNWRtNVpuRzdrVzEzdXNMUFhxazF4VURMSy84?=
+ =?utf-8?B?NHFVK1hrNGgvSGI5RUZ4dHVjbmJBTmZSVmNOR0QweWZIVDhkSFNRakpleEFz?=
+ =?utf-8?B?Ti9ZbjRqczduLzNrRUFMdWE5T2N3YU9BSzlxZk9QY0ZmQlJhMFU0MWtPWFg4?=
+ =?utf-8?B?U3hldlhib29KRllsSjdiWWNvZ0RVM05vUGIydy8zaXJsZTR3YUttWWRaRjBP?=
+ =?utf-8?B?RzFWRFpqb0N3R0RNN2N3bHlBbXBWKzdKVDd4OCs3ekVDeXpLQzB3aGRDTTV3?=
+ =?utf-8?B?QlE5MVA0aStnZHFXK0YySnZuci9yb0lqL1R1NWJjYUt2UkdLc2RweEZGYWR3?=
+ =?utf-8?B?eVFHN2VzbUwwcUhOV0czUW9ySFpEQkxDbVppajBoaXl5ck5LMkRMNHVuVmVC?=
+ =?utf-8?B?N3B6VFJaUjZaTm9sNjRCdDAvOFB0RjB2SzgzTDd5QmdiTGVTV1greGVpdFJr?=
+ =?utf-8?B?eGd0V1BUMXU1OUROd1RpQ2hZUHdoWlQ1RU9pd3JGYTNvZEE5aXluSWpyaHp4?=
+ =?utf-8?B?WUxwSmxzUE8xYm5RaVNIbmFpMXNaanhGZnp5Y2FvZUNvOWJMU3RRNk5vcStv?=
+ =?utf-8?B?b1dYTlUzeWtOUE9zRGxub2pDOTRsbUtPWnZJVWlJc0Q4Umw4M1ZSS0FodnRI?=
+ =?utf-8?B?VFJhSi84aURQeFRhaU0zN3k3YXQ1ak5PTEM4ZWltQVUyL1dxRkpQd0plN3NO?=
+ =?utf-8?B?SDB0bVVZdVc5NDlZcVNKai9kdUZQRmp4Vkc4cmZlVC9udkp0QzYzTFBLbXlK?=
+ =?utf-8?B?TlNkY0JtUzk1TUJOM1BDcW95OXRMT1k2d1M1aVNhemdRWSsvbWo0TWVwZXpF?=
+ =?utf-8?B?MUlSUjBVd0FYMG8wRXkvbEZpRCtDZHBGRlJCbXlEaHRmUmgzdWhQVGs5ek9w?=
+ =?utf-8?B?UDd6NGJNNHY4bjNpZUtxTDVJNWQzRzlscjhiblEwZFZ4c0dQWXpuQlc3a2Fh?=
+ =?utf-8?B?cTJrWlJMQVViN1hpYmMxeDBVbk5Da2pyekZFMVlmSHN6Mk5WUFl4NDlQa3Jz?=
+ =?utf-8?B?c29RRTNyRDNSbnVGbUIxdUdBSVI1SEVWREpWb2FLUGZYOWI5WnBHVkNUdTJo?=
+ =?utf-8?B?U3R3bVIzcUkyRXdwVU5oVHZEeE5BdS9TcEpBMHV1eEhSREpuZUdVS0o3T0Q3?=
+ =?utf-8?B?SXNIOFpSaE05a2hlaGdUNitBbGgrTkp0VkRxTE1yek1TU1ZPVndWYzR6Wm11?=
+ =?utf-8?B?NjB5K0hGZURjQ01PWFdHNjYzdmRwaVdFM0l1elZNMkRZdnZ3K3gvRnJHc1o0?=
+ =?utf-8?B?RjJIR3h0c0dVUlcvZm9vbUluaG5NNWxvSmxJSmdGa2g5eERDR2NiTVNwZ3hW?=
+ =?utf-8?B?Y2RMeDJsRXk4NVpUNFdYNDg5ZmpkK0FnOEJWRCtNRXRWU1ZpVGxJSkZPTjRq?=
+ =?utf-8?B?VW9IeE4ybjdjZFQ0RHZnQ0d6QVJmQkY5ODh2Q0NTTi9OT1NOSG8raVRCZ3Ax?=
+ =?utf-8?B?RHdGNWwxeXdtbkJTWHlsdHRxMGg5Uk40QndIdVBSRkRLck5HcmFKMjZ3UnBH?=
+ =?utf-8?B?emhkWU0rbWsrMTcrRk1SSWIyQnBMSUJBTllaSm1vN253NTlUWDlHWkY1T0xo?=
+ =?utf-8?B?ZHd4bFIyeWFCODlWenRYNloxQVVYYVdOYmNNcDNxSGJlMG1JbFZGZHFhTFZx?=
+ =?utf-8?B?Y3RqVVpTMGFqbVpmN2FDYVBZNnV2dCtBbDJNc2Y4NG5IcDU5dUpzV1FuNjFH?=
+ =?utf-8?B?MnRtNkI4dGFmMUpSRkJlQVJpS0lRNXdxWkxSb0I5a2o0NkozK01mRGpLQmpz?=
+ =?utf-8?B?TFc3RjlsczlvRzE5QXorVGRVbXFaNVlaRnk4TTJqMEtuZ1hKd3k4c1plRGRl?=
+ =?utf-8?B?aWROU05rcHkxRjZzL3I4VU0vd1U3K0RacE0vV1Z5RzVvMlNyODBFTm1oaXhj?=
+ =?utf-8?B?K09TYS9lUFdsbG43Q3h3SnI2bG01QnpsbnZPUEkrZ1laa2V0ZDhxQT09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f597de1-1e03-4bd4-080e-08df4fbb5f5e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0ce2435d-c8a8-4289-6c39-08df4fbb7a08
 X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:57:08.9028
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:57:53.7190
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lND1UKjRcMdObifILpHp4fpuA1wrozgN4JgNpUYAfBXvBSwEQPnBBmUDc39CoerbXDlRE9gJD+FQwpqzsQ/t3Q==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7iBp1MMzX0sEmu6EZhRn0L69049QhMrGVKrQ98oCv0K1CYszl4fcBewVjkdp4Sf9TNAdD6vcPF8nfuHPYTO4ZA==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7948
 
 
@@ -174,171 +174,210 @@ On 02/09/2026 16:12, netdev-bot+sashiko@kernel.org wrote:
 > 
 > Critical: 0 · High: 0 · Medium: 1 · Low: 1
 > 
-> - [Medium] IP_USER_FLOW support silently ignores the ethtool `proto`
->   match field.
-> - [Low] While adding the `int num_hdrs` parameter, the patch also de-
->   indents the two pre-existing continuation lines of…
+> - [Medium] The new IPv6 code overlays `struct ipv6hdr` (alignment 4, from
+>   the embedded struct in6_addr / __be32 s6_addr32[]) on byte-packed…
+> - [Low] Commit message claims "Implement support for IPV6_USER_FLOW type
+>   rules" but the implementation only supports src-ip/dst-ip matching:…
 > 
 > --
 > 
-> virtio_net: Implement IPv4 ethtool flow rules
+> virtio_net: Add support for IPv6 ethtool steering
 > 
-> This adds support for ethtool IP_USER_FLOW rules to the virtio_net flow
-> filter code, building an extra IPv4 selector after the ethernet selector
-> and matching on source/destination address and tos. The ethernet selector
-> is forced to match ethertype IPv4 whenever an IPv4 header follows.
+> This adds IPV6_USER_FLOW support to the virtio_net ethtool flow filter
+> code: a new validate_ip6_mask() for the IPv6 selector mask, a new
+> parse_ip6() to build the key/mask pair, and IPv6 handling in
+> setup_ip_key_mask(), supported_flow_type() and calculate_flow_sizes().
 > 
-> (No Link: tags in the commit header.)
+> Two questions below, one about alignment of the new IPv6 accesses and one
+> about the scope described in the changelog.
 > 
 >> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
->> index 6c07eab047afe..c33bbdda75590 100644
+>> index c33bbdda75590..bfe8f0bc2581a 100644
 >> --- a/drivers/net/virtio_net.c
 >> +++ b/drivers/net/virtio_net.c
-> 
-> [ ... ]
-> 
->> @@ -5809,6 +5810,39 @@ static bool validate_eth_mask(const struct virtnet_ff *ff,
+>> @@ -5843,6 +5843,40 @@ static bool validate_ip4_mask(const struct virtnet_ff *ff,
 >>  	return true;
 >>  }
 >>  
->> +static bool validate_ip4_mask(const struct virtnet_ff *ff,
+>> +static bool validate_ip6_mask(const struct virtnet_ff *ff,
 >> +			      const struct virtio_net_ff_selector *sel,
 >> +			      const struct virtio_net_ff_selector *sel_cap)
 >> +{
-> 
-> [ ... ]
-> 
->> +	if (mask->protocol &&
->> +	    !check_mask_vs_cap(&mask->protocol, &cap->protocol,
->> +			       sizeof(u8), partial_mask))
+>> +	bool partial_mask = !!(sel_cap->flags & VIRTIO_NET_FF_MASK_F_PARTIAL_MASK);
+>> +	struct in6_addr tmp;
+>> +	struct ipv6hdr *cap, *mask;
+>> +
+>> +	cap = (struct ipv6hdr *)&sel_cap->mask;
+>> +	mask = (struct ipv6hdr *)&sel->mask;
+>> +
+>> +	/* mask->saddr/daddr may be unaligned; copy to aligned tmp for
+>> +	 * ipv6_addr_any().
+>> +	 */
+>> +	memcpy(&tmp, &mask->saddr, sizeof(tmp));
+>> +	if (!ipv6_addr_any(&tmp) &&
+>> +	    !check_mask_vs_cap(&mask->saddr, &cap->saddr,
+>> +			       sizeof(cap->saddr), partial_mask))
 >> +		return false;
 >> +
+>> +	memcpy(&tmp, &mask->daddr, sizeof(tmp));
+>> +	if (!ipv6_addr_any(&tmp) &&
+>> +	    !check_mask_vs_cap(&mask->daddr, &cap->daddr,
+>> +			       sizeof(cap->daddr), partial_mask))
+>> +		return false;
+>> +
+>> +	if (mask->nexthdr &&
+>> +	    !check_mask_vs_cap(&mask->nexthdr, &cap->nexthdr,
+>> +			       sizeof(cap->nexthdr), partial_mask))
+>> +		return false;
+>> +
+>> +	return true;
+>> +}
+>> +
 > 
 > [ ... ]
 > 
->> @@ -5820,11 +5854,41 @@ static bool validate_mask(const struct virtnet_ff *ff,
-> 
-> [ ... ]
-> 
->> +static void parse_ip4(struct iphdr *mask, struct iphdr *key,
+>> @@ -5884,11 +5921,33 @@ static void parse_ip4(struct iphdr *mask, struct iphdr *key,
+>>  	}
+>>  }
+>>  
+>> +static void parse_ip6(struct ipv6hdr *mask, struct ipv6hdr *key,
 >> +		      const struct ethtool_rx_flow_spec *fs)
 >> +{
->> +	const struct ethtool_usrip4_spec *l3_mask = &fs->m_u.usr_ip4_spec;
->> +	const struct ethtool_usrip4_spec *l3_val  = &fs->h_u.usr_ip4_spec;
+>> +	const struct ethtool_usrip6_spec *l3_mask = &fs->m_u.usr_ip6_spec;
+>> +	const struct ethtool_usrip6_spec *l3_val  = &fs->h_u.usr_ip6_spec;
 >> +
->> +	if (l3_mask->ip4src) {
->> +		put_unaligned(l3_mask->ip4src, &mask->saddr);
->> +		put_unaligned(l3_val->ip4src, &key->saddr);
+>> +	if (!ipv6_addr_any((struct in6_addr *)l3_mask->ip6src)) {
+>> +		memcpy(&mask->saddr, l3_mask->ip6src, sizeof(mask->saddr));
+>> +		memcpy(&key->saddr, l3_val->ip6src, sizeof(key->saddr));
 >> +	}
 >> +
->> +	if (l3_mask->ip4dst) {
->> +		put_unaligned(l3_mask->ip4dst, &mask->daddr);
->> +		put_unaligned(l3_val->ip4dst, &key->daddr);
->> +	}
->> +
->> +	if (l3_mask->tos) {
->> +		mask->tos = l3_mask->tos;
->> +		key->tos = l3_val->tos;
+>> +	if (!ipv6_addr_any((struct in6_addr *)l3_mask->ip6dst)) {
+>> +		memcpy(&mask->daddr, l3_mask->ip6dst, sizeof(mask->daddr));
+>> +		memcpy(&key->daddr, l3_val->ip6dst, sizeof(key->daddr));
 >> +	}
 >> +}
 > 
+> [Severity: Medium]
+> Are the destinations of these copies guaranteed to be 4-byte aligned?
+> 
+> struct in6_addr contains __be32 s6_addr32[4], so struct ipv6hdr has
+> 4-byte alignment, but the buffers these pointers overlay are byte packed
+> in the virtio flow filter layout:
+> 
+>   build_and_insert() -> setup_ip_key_mask(next_selector(selector),
+>                                           key + sizeof(struct ethhdr), fs)
+> 
+> For the classifier mask, the first selector is an 8-byte
+> struct virtio_net_ff_selector header plus a 14-byte struct ethhdr mask,
+> so the second selector starts at obj+30 and its mask[] at obj+38, which
+> makes &v6_m->saddr land at obj+46, i.e. 2 mod 4. The key buffer is the
+> same: it is offset by sizeof(struct ethhdr), so &v6_k->saddr is
+> base+22, again 2 mod 4.
+> 
+> The IPv4 sibling in the same file goes through the unaligned helpers for
+> exactly these members:
+> 
+> drivers/net/virtio_net.c:parse_ip4() {
+> 	if (l3_mask->ip4src) {
+> 		put_unaligned(l3_mask->ip4src, &mask->saddr);
+> 		put_unaligned(l3_val->ip4src, &key->saddr);
+> 	}
+> 	...
+> }
+> 
+> and validate_ip4_mask() uses get_unaligned(&mask->saddr) for the read
+> side. Since the pointer expressions here are typed struct in6_addr *,
+> can the compiler expand these 16-byte copies into word or multi-word
+> accesses (for example LDRD/STRD or LDM/STM on 32-bit ARM) on an address
+> that is 2 mod 4, and fault on strict-alignment architectures?
+> 
+> The comment in validate_ip6_mask() already notes "mask->saddr/daddr may
+> be unaligned", but the aligned tmp only fixes the destination of that one
+> copy; the source (&mask->saddr) and the copies in parse_ip6() are still
+> misaligned accesses through a 4-byte-aligned pointer type. Would using
+> the unaligned accessors, or plain u8 pointers, for these fields keep the
+> IPv6 path consistent with the IPv4 one?
+
+Will fix so parse_ip6() uses put_unaligned() for the saddr/daddr stores,
+and validate_ip6_mask() reads them with get_unaligned() into an aligned
+temporary.
+
+> 
 > [ ... ]
 > 
->> @@ -6016,8 +6091,9 @@ static void calculate_flow_sizes(struct ethtool_rx_flow_spec *fs,
->>  }
+>> @@ -6114,20 +6179,38 @@ static int setup_ip_key_mask(struct virtio_net_ff_selector *selector,
+>>  			     u8 *key,
+>>  			     const struct ethtool_rx_flow_spec *fs)
+>>  {
+>> +	struct ipv6hdr *v6_m = (struct ipv6hdr *)&selector->mask;
+>>  	struct iphdr *v4_m = (struct iphdr *)&selector->mask;
+>> +	struct ipv6hdr *v6_k = (struct ipv6hdr *)key;
+>>  	struct iphdr *v4_k = (struct iphdr *)key;
 >>  
->>  static void setup_eth_hdr_key_mask(struct virtio_net_ff_selector *selector,
->> -				   u8 *key,
->> -				   const struct ethtool_rx_flow_spec *fs)
->> +				  u8 *key,
->> +				  const struct ethtool_rx_flow_spec *fs,
->> +				  int num_hdrs)
+>> -	selector->type = VIRTIO_NET_FF_MASK_TYPE_IPV4;
+>> -	selector->length = sizeof(struct iphdr);
+>> +	if (has_ipv6(fs->flow_type)) {
+>> +		selector->type = VIRTIO_NET_FF_MASK_TYPE_IPV6;
+>> +		selector->length = sizeof(struct ipv6hdr);
+>> +
+>> +		/* exclude tclass, it's not exposed directly in struct ipv6hdr */
+>> +		if (fs->h_u.usr_ip6_spec.l4_4_bytes ||
+>> +		    fs->m_u.usr_ip6_spec.l4_4_bytes ||
+>> +		    fs->h_u.usr_ip6_spec.tclass ||
+>> +		    fs->m_u.usr_ip6_spec.tclass ||
+>> +		    fs->h_u.usr_ip6_spec.l4_proto ||
+>> +		    fs->m_u.usr_ip6_spec.l4_proto)
+>> +			return -EINVAL;
+>>  
+>> -	if (fs->h_u.usr_ip4_spec.l4_4_bytes ||
+>> -	    fs->h_u.usr_ip4_spec.ip_ver != ETH_RX_NFC_IP4 ||
+>> -	    fs->m_u.usr_ip4_spec.l4_4_bytes ||
+>> -	    fs->m_u.usr_ip4_spec.ip_ver ||
+>> -	    fs->m_u.usr_ip4_spec.proto)
+>> -		return -EINVAL;
+>> +		parse_ip6(v6_m, v6_k, fs);
 > 
 > [Severity: Low]
-> This isn't a bug, but the two pre-existing continuation lines lost one
-> space of indentation here while the new num_hdrs parameter was added.
-> "static void setup_eth_hdr_key_mask(" puts the open parenthesis one column
-> further right, so the continuation lines no longer line up with it and
-> checkpatch reports "Alignment should match open parenthesis". Was the
-> re-indent intentional? Only the "int num_hdrs" line seems to need
-> touching. The same alignment persists through the end of the series.
+> This isn't a bug, but should the changelog say which ip6 match fields are
+> actually implemented?
 > 
->>  {
->>  	struct ethhdr *eth_m = (struct ethhdr *)&selector->mask;
->>  	struct ethhdr *eth_k = (struct ethhdr *)key;
->> @@ -6025,8 +6101,35 @@ static void setup_eth_hdr_key_mask(struct virtio_net_ff_selector *selector,
+> The commit message says:
 > 
-> [ ... ]
+>     Implement support for IPV6_USER_FLOW type rules.
 > 
->> +static int setup_ip_key_mask(struct virtio_net_ff_selector *selector,
->> +			     u8 *key,
->> +			     const struct ethtool_rx_flow_spec *fs)
->> +{
->> +	struct iphdr *v4_m = (struct iphdr *)&selector->mask;
->> +	struct iphdr *v4_k = (struct iphdr *)key;
->> +
->> +	selector->type = VIRTIO_NET_FF_MASK_TYPE_IPV4;
->> +	selector->length = sizeof(struct iphdr);
->> +
->> +	if (fs->h_u.usr_ip4_spec.l4_4_bytes ||
->> +	    fs->h_u.usr_ip4_spec.ip_ver != ETH_RX_NFC_IP4 ||
->> +	    fs->m_u.usr_ip4_spec.l4_4_bytes ||
->> +	    fs->m_u.usr_ip4_spec.ip_ver ||
->> +	    fs->m_u.usr_ip4_spec.proto)
->> +		return -EINVAL;
->> +
->> +	parse_ip4(v4_m, v4_k, fs);
->> +
->> +	return 0;
->>  }
+> but setup_ip_key_mask() rejects any non-zero tclass, l4_proto or
+> l4_4_bytes, in the value as well as in the mask, and parse_ip6() only
+> ever fills in saddr/daddr. So of the struct ethtool_usrip6_spec fields
+> only the addresses work, while supported_flow_type() advertises
+> IPV6_USER_FLOW as a whole:
 > 
-> [Severity: Medium]
-> What happens to h_u.usr_ip4_spec.proto here? Every other unsupported
-> IPv4 field is rejected, but a non-zero h_u.usr_ip4_spec.proto is neither
-> rejected nor programmed.
+> 	case IPV6_USER_FLOW:
+> 		return true;
 > 
-> include/uapi/linux/ethtool.h documents the field for struct
-> ethtool_usrip4_spec as:
+> A request such as:
 > 
->  * @proto: Transport protocol number; mask must be 0
+>     ethtool -U ens9 flow-type ip6 src-ip fe80::2 tclass 8 action 3
 > 
-> So a conforming userspace passes the protocol in h_u with a zero mask in
-> m_u, which is exactly the combination that passes all five checks above.
-> parse_ip4() then only copies ip4src, ip4dst and tos, leaving
-> key->protocol and mask->protocol zero in the zeroed key/classifier
-> buffers.
+> fails with "Invalid argument" and there is nothing in the log describing
+> the limitation.
 > 
-> Does this mean
+> There is also an asymmetry with the IPv4 support added in the previous
+> patch: parse_ip4() does translate the IPv4 tos field:
 > 
->   ethtool -U ethX flow-type ip4 src-ip 192.168.51.101 l4proto 6 action -1
+> 	if (l3_mask->tos) {
+> 		mask->tos = l3_mask->tos;
+> 		key->tos = l3_val->tos;
+> 	}
 > 
-> installs a rule that matches ethertype IPv4 plus src-ip only, and
-> therefore drops every protocol from that address rather than just TCP,
-> without returning an error? Would it be better to either program
-> iphdr->protocol from h_u.usr_ip4_spec.proto, or return -EINVAL when it is
-> non-zero?
+> while the IPv6 path refuses the equivalent tclass, even though
+> struct ipv6hdr carries the traffic class in the priority/flow_lbl bits.
+> Could the changelog mention that only src-ip/dst-ip matching is
+> supported for ip6 flows, and why tclass parity with the IPv4 path is not
+> provided?
 > 
-> There also seems to be a disagreement between the two new functions: the
-> protocol check in validate_ip4_mask()
-> 
-> 	if (mask->protocol &&
-> 	    !check_mask_vs_cap(&mask->protocol, &cap->protocol,
-> 			       sizeof(u8), partial_mask))
-> 		return false;
-> 
-> looks unreachable for IP_USER_FLOW, since a non-zero
-> m_u.usr_ip4_spec.proto always returns -EINVAL in setup_ip_key_mask()
-> first and parse_ip4() never sets mask->protocol. Is that intended?
-> 
-> Checking the rest of the series, at 04f0a1ab the behaviour looks
-> unchanged: setup_ip_key_mask() still returns -EINVAL for
-> m_u.usr_ip4_spec.proto with num_hdrs == 2, parse_ip4() still never writes
-> iphdr->protocol, and the protocol key is only filled in for
-> TCP_V4_FLOW/UDP_V4_FLOW.
-
-Will fix by rejecting a non-zero h_u.usr_ip4_spec.proto for ip4 rules
-with -EINVAL, since the protocol was silently ignored and the rule
-matched all protocols; use tcp4/udp4 for protocol matching.
+>> +	} else {
+>> +		selector->type = VIRTIO_NET_FF_MASK_TYPE_IPV4;
+>> +		selector->length = sizeof(struct iphdr);
 > 
 > [ ... ]
 > 
