@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129523;
-	b=k4/llQ7Z9rMhuUDGcmBJJs94kOzIgPOm+sFQyJtC75zZvZtXHPzEbG8MLCTrhqB/zT7Z
-	 ++CXwZbyRJcudoUzG09FYgjcG9ukJkxmVs+C506lxtsn6drRRMDcMVMSou7/YmUtwEWyq
-	 5fekfbXzMtsS/V6zw2zIAq0n4u9cHwzUj2mObvjFxzmwuITnR0jYG6JpxZiMmdVUpKUXf
-	 gjv1JeE/YlwZqgJcdWZSO019VMyczB7B3KlGe8TFlPfjRw1qBkOhUXXfPnoZzNS1cj7dR
-	 BrDBcvEa8Jfx4TXi2M5Y0gjed8sxJP6ylgurvqXWAUkbnrXorg12EJi4IkaLWwJXd6g==
+	t=1796131350;
+	b=Z+oM2TRafR9l6KRQCyJUKegee55/kJRsXajQ3A5MEvmR3vq4eZDRQ8DBFXGS7G2Cw6W3
+	 uVdCsNnuk8LqBefLhPIR7XYXMc9rOaNP6aI+W1JWGLeVU3Btm7mrh4S0gV0tmxSUY6zeQ
+	 dfIahXKPrIRiE6BKGDAN0O9aS77u433kBST/KRcnOvH1vBQ7AiXUrIqjxMSF00T30Zkq2
+	 AYx4YrCGAIJuIMG5kbBKWKNIGKNSFSNGqsHRNVO/V/C79pTwT41fz/TBg6CQeu6qXNZwb
+	 8tuxRoMSZcqktEJK5FXu1QIfkTB+LAJnfoEj3HcWSOWWAgqM6IyQ3EDInaEMpJgy5nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129523;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Disposition;
-	bh=vQor1PQhA37TZI4Q0D7JZBhP1eATeAIyKYG/6jgpGRc=;
-	b=XxCsxXOy/7Gv9lp0rjJXJcoNjf10eWVS1EdtqHvZBnumP80ZoDNXC8xtt3w02TMzeDnR
-	 45HKOz9mnxP+lMO0wJsmoQ5v5KAWvNn7BAfKy3ITMyCwpvHlfk8J6B3n76WCYJqVBh/Um
-	 8jwfmOjzMq1aySCnVUA2WIvHUzf5L+tvlHJ/2nayTXkJ1KLFjgMOf2bdhnZL/7wFqIUQu
-	 A7jSH+JIHRvffBOKoGfS03t/pstaXD/YhScCHWJUZMzK07UKveVtWqJ0D6jrJVjE/zzdO
-	 juQN2MrZpFjh2sVWmPBKT4/wfZ09uyD6mFJezUVu0XkmSwDhzC5b+kkmNF2SVKLe6iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131350;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pqwR7i9Yfyv1WRzlhqdyg+X4QYyY4NZxWVWndH/OYxU=;
+	b=XhuMzWu/NW58R1xxHExHdWprIZKYCGBteycQ4lNHjJE+124NB1bz9n6QFj2ZF8ZsUIo6
+	 ISvlNctnjNOUGx9F5yQjGrne5+JzN7u1EsgDQeB54wQE1UYIZuigt1mkhYH5oefAoPKsH
+	 vxrjo0OM4R+qLJWV9v1QIhOpO9u/yHTKYOAFQDGYJXXqzXpfyzWSysqFG2UVP5G/YcVqE
+	 2A3uNuETMUwNZv2kKVrmSfqcyXcuLGqSNOsbFXfTPFfuRimkMIpRqN8Hak8Pjs+q4ALBy
+	 lNy/GfWh/qkdsvcPbWhxd3SFW/iD/IC1pBfDVzb4twAX3uacQXIT0yZtAB13RpYkVTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YUm7VL6W;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3GTuqHh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC7F606A33C
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 12:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC7F606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 40CAF606A31A;
+	Tue,  1 Dec 2026 13:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YUm7VL6W
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796129522;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vQor1PQhA37TZI4Q0D7JZBhP1eATeAIyKYG/6jgpGRc=;
-	b=YUm7VL6W3fyS3TiE2q9IMVIpYwYimJ5lFfitQ4p5bGzBYZ+N67ZkS2eK322dCuKbnHIX3K
-	PZ4iuafxcnmLxL+6ChdyPhqq37PW9tqXLWzpYke30otq78V8pTPkJOVRT5StCR2691UbNi
-	uc3fqFYkxKQpHsl7fw4ZlQulpASClPA=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-272-bSafmIiPMj-q-UuNGLfwbw-1; Tue,
- 1 Dec 2026 12:51:57 +0000
-X-MC-Unique: bSafmIiPMj-q-UuNGLfwbw-1
-X-Mimecast-MFC-AGG-ID: bSafmIiPMj-q-UuNGLfwbw_1796129515
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DB6941953941;
-	Tue,  1 Dec 2026 12:51:54 +0000 (UTC)
-Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DFBBB1955F75;
-	Tue,  1 Dec 2026 12:51:53 +0000 (UTC)
-Date: Tue, 1 Dec 2026 07:51:52 -0500
-From: Stefan Hajnoczi <stefanha@redhat.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
-Message-ID: <20261201125152.GA1044438@shajnocz.csb>
-References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3GTuqHh
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3F6241F00898;
+	Tue,  1 Dec 2026 13:22:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796131349;
+	bh=pqwR7i9Yfyv1WRzlhqdyg+X4QYyY4NZxWVWndH/OYxU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=V3GTuqHh0QjtrXeGIK7oKkJU12DVa9TxzTHcLoj7EyKYBAXPpMhXjf1dpwZyqefnO
+	 aSInG5prWxn8Qp3oeoUk1jgHSPOFdCRz3LYFQCf4LWfl33QKHuBpYSZuzRK4kt3h8C
+	 fkfjx4+yJ4nvWuRQFoGmHf154vzqbZf4co4m8R93gttuFLKSuIsdVBwPERbuUV240o
+	 41gADrQRQWAbeQXVMcwodU3cTkaabw6SA3AKTGb8D1968gsx/Mp9ONReWSKsG8pwbY
+	 czPbe2QReO99g0jDg+IirHMUvcIXFoUG+3E9oZYV6MZf+mJq54aYSX6LGi4ySb7uHH
+	 SPOqtIvAOlRjg==
+Date: Tue, 1 Dec 2026 14:22:27 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Peng Fan <peng.fan@oss.nxp.com>
+Cc: Peng Fan <peng.fan@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, virtualization@lists.linux.dev, 
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] gpio: virtio: simplify with cleanup API
+Message-ID: <abc7fzi2auz3sa6axxzicbwfg2bozv6gthrcide5q2uyksgsko@dlato3bnbcer>
+References: <20261201-gpio-virtio-v1-1-3038754e9b26@nxp.com>
+ <2u5zrmjkks3dgwwlz5vxmxbetaxkansyeczmlouzlbt7uz7yi4@dcixhowciea6>
+ <aw6snPBIHXC-wmGU@nxa18884-linux-1.ap.freescale.net>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,26 +59,38 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: 93fBAlexIHbAfq3Cjx2AIU3byubUN90bD9R5pCtb3sU_1796129515
-X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <aw6snPBIHXC-wmGU@nxa18884-linux-1.ap.freescale.net>
 
-On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
-> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-> VHOST VSOCK DRIVER to further help with patch review and ongoing
-> maintenance.
+On Tue, Dec 01, 2026 at 07:16:44PM +0800, Peng Fan wrote:
+> Hi Bartosz,
+> On Tue, Dec 01, 2026 at 10:52:35AM +0100, Bartosz Golaszewski wrote:
+> >On Tue, Dec 01, 2026 at 01:21:46PM +0800, Peng Fan wrote:
+> >> From: Peng Fan <peng.fan@nxp.com>
+> >> 
+> >> Use the scope-based cleanup API to replace the manual lock/unlock pairs
+> >> and the goto-based error paths:
+> >> 
+> >Hi!
+> >
+> >Doesn't apply on top of my gpio/for-current branch.
 > 
-> For context, discussed offlist with Stefano and Stefan beforehand.
+> This patch is based on linux-next/master, seems some patches
+> are in linux-next/master, but not in your for-current branch:
 > 
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> ---
->  MAINTAINERS | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+> 0fa38ba784896f2fc gpio: Unify style of various *_device_id arrays
+> 7c01eb6861833cfb9 gpio: virtio: Use a named initializer for virtio_device_id array
+> d5d4132419a41d711 gpio: virtio: convert to immutable irq_chip
+> 
+> This patch is not bug fix. I see your gpio/for-current branch only
+> has bug fixes, or I may miss-understand.
+> 
+> Should I repost this patch based on gpio/for-current branch?
+>
 
-Thanks for stepping up!
+Ah, no sorry, I don't know why I though this was a bug-fix.
 
-Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Nevermind my comment.
 
+Bart
