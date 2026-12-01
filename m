@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147410;
-	b=V5b45inaJXsU7y01UsaV4GnCDTsXdvNtWOf+AK9yPbkl3Cr7Tst/PvqLhRQLNwvR1pNU
-	 yJJK1A+SjsLG8uvStQ7T+IisHddqHCzu6arNIg68W73MJU5CAh3TQJqJXnrnQ2pPv2Qqu
-	 fgfxcnmN3FY54lhD8jk1WkAcxj8kfVE3/sbSRSHatvsGr/azVjUC0wFnFPtWLy3KOvGoc
-	 kGZmLOwZxSDCoAMOYR19cYcp7W8Y6Y1+TqkWpb99oizpvhAfwRVn4PTJn+SWxRCqHpgdK
-	 iTjOAxpMVhMVFGd1K+9mXr4cL5nzhPHg0A6zmA/lGAjFmJJx6Y5akEoobwf2x+ySk9g==
+	t=1796147548;
+	b=zULiGHVHkZFxCLeHwKHyWILNG+E8a7NrRsIwJ7f7A7mzujiE2o+Rly/Kt/l06yBe6tfH
+	 JOzwgYvArwsNZ83WXElFJ2P49+SL9o1puG0swlh2eqnQrqF+FWngiE1PDru60jffOlt1D
+	 gILd6Fu+8QMhWzADje0+qthTWFBf36IQZ3lCBkU3+qz5aW43x9J2CTSMrwC53/ATaksfC
+	 iVjjzxfsHvDthwQze/V3s+TDVS9sxtwx+c9yuhSlRDbpOlcnDH1zatCumW79J+n6UkkH6
+	 5G56CCeFyipegLWOJb6dEBoQkAVfrLtFe/h9U5AETn7qV2WOa8+0RilOaHn3KIla2jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147548;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VSYPkp62x6phopJQvKrw7LU9Z407l726oq+PjHxEMF0=;
-	b=s6EkeZ03fgJdEiPgRr/xfglGWjeX36/NHpEYNR+s9nGV0xUObe62kF+1w54jaxxOfmXf
-	 IVRkzIZ5NlZJlJx3QMDY4Dv8Bcmf19pBoATdyMFZpj9sY77AH7bJ3tFxZ5QFZtx2ycLz6
-	 JI16Jm1YxyrBODWyGkfUVBGdqcpxMTEKNHKbip8pfabqBkkyL5TDrGQj8xAbdCxFh9qY0
-	 7XhaQ8bleNSW7eXjldXHFQHm0iPOVqetIekUx/GI7DPhCpK38Vru14zb3zb35sXZEJ+XV
-	 Nt7CYfKwvwGuOCvGW4UQ2wN17uuHWEWrKf2IyD5bjf+5pS+/hMEePwHU0MF1E13iH/A==
+	bh=uzP/IunBe4lq6PPsktx3BcTfzEEPXpt8nqZNLVwWDPw=;
+	b=l9ciFXG0m46ItQGne3ZnR4MezR18oCJtGGYtqrR+Ujoq2hMs7XcVdfCkfQxE6R2bTbca
+	 4zMKLN5enes0ANl/ksBWZdYAQSLKu0Np5eb2RPe34d8qg6qt14J1mxCPRYiTjuHWHcCx9
+	 bPdPhmZHnO9/g8u992X9/7U2CVUEvuBE40M4oupjYqUmnnvRVKMYqWRsA+RkpbTqXOOGH
+	 D8AexgQYExsJtqPLTvjZyKGoUb6hBa4rqwG6S9zPxXu8w68yrx63xqJsn6NmMsxRd1BDX
+	 +YI1BoXFom+ETDlmyv24w2E1KPqqSQABdMpnCTEMWabtrd1pJS3ZmoPMm6/HvPDeKOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPPvef8w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7FlgH6w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F80606A320;
-	Tue,  1 Dec 2026 17:50:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE75C606A31A;
+	Tue,  1 Dec 2026 17:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPPvef8w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032471F000C1;
-	Tue,  1 Dec 2026 17:50:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7FlgH6w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 671D81F000C1;
+	Tue,  1 Dec 2026 17:52:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147410;
-	bh=VSYPkp62x6phopJQvKrw7LU9Z407l726oq+PjHxEMF0=;
+	s=k20260515; t=1796147548;
+	bh=uzP/IunBe4lq6PPsktx3BcTfzEEPXpt8nqZNLVwWDPw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XPPvef8wLBrsVmPGviWIcuihqWvYcIe3YPvr9BVuAu6EKnwXvSoP35jOfObe3kRnT
-	 vGUkTo+sYs1Ld2G2DyvtMUGgmhOMKbDS4AmBR/Z3l8GxbiQLfT8IME1B9jYHSCfFfy
-	 yvpZS17rRHUgZgkApe8IaoOeqCcQqAz/xRRYvgK3xWg4fZrzMyzotxTlPmGkOXpKZQ
-	 EtPJ1JmQCb3xp7j8KokXdwuwtD+Q9z8arsPHeHE2wuLkN2sGCJMvfvx7OiRmXIvtTH
-	 pzNnuO1bGR/k0Sfe3zmQzJKmCo8qnl64+DonVa/VqYKMY//eYin4OwhjO/7M6ENVnC
-	 LDlgYRPcnYKlw==
-Message-ID: <sashiko-outbox-243906@kernel.org>
+	b=j7FlgH6waN5VupBDX3CNttN+kUBqI1y2Vxjvg46/rYDJX+1dsJcMiSYuC4BRjCCwi
+	 D79PwDhwJK1HO366CiwFwxJCjIdXuq+4U8/eRhdR1th8c5Ey8U8FD3YMzvbax49Cbr
+	 WB0PvqWmpmIPUwVoIUzzacUcvAdn5Rh5ThikaHlkvSQJnY47yUOfLzDpQxjWDka6rr
+	 YTq0Y2biclreiy1USMRluPJdUF6fd+eaWIP4ufucALmFl7FfOsOaz2CrUVACLK267m
+	 jEOEl6oQzA1+rnGceI0XUuzA/qTtQJn4SGC74Z0/OVUeXRysm6xNSXdxa1DgEN/v42
+	 kGVzgGwpp4daw==
+Message-ID: <sashiko-outbox-243909@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 7/7] virtio-usb: support a guest UDC name prefix
- from the bind event
+Subject: Re: [RFC PATCH v2 2/7] virtio-usb: add protocol header and skeleton
+ dual-role driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Igor Skalkin" <igor.skalkin@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-usb@vger.kernel.org, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <6a4a46f93c39f4e6de4d81d62e41521b478772a9.1796144390.git.igor.skalkin@oss.qualcomm.com>
+In-Reply-To: <50920b37d1ea7344ca50350c2bf795beec0c927c.1796144390.git.igor.skalkin@oss.qualcomm.com>
 References: <20260924160907.145405-1-igor.skalkin@oss.qualcomm.com>
  <cover.1796144390.git.igor.skalkin@oss.qualcomm.com>
- <6a4a46f93c39f4e6de4d81d62e41521b478772a9.1796144390.git.igor.skalkin@oss.qualcomm.com>
+ <50920b37d1ea7344ca50350c2bf795beec0c927c.1796144390.git.igor.skalkin@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 17:50:09 +0000
+Date: Tue, 01 Dec 2026 17:52:27 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -63,114 +63,143 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] virtio-usb: missing pdev cleanup on BIND error in
-  virtio_usb_dc_event_process()
-- [Low] virtio-usb: implicit trailing padding in struct
-  virtio_usb_dev_bind_event
+- [Medium] virtio-usb: missing validation of vusb->nports in
+  virtio_usb_probe()
+- [Medium] virtio-usb: missing error check after virtio_find_vqs() in
+  virtio_usb_find_vqs()
+- [Low] virtio-usb: inaccurate kernel-doc comments in controller.c and
+  controller.h
 --
 
-commit 5fb457b7d6127d17ec3ed9354d4bbad3d36e472a
-Author: Igor Skalkin <igor.skalkin@oss.qualcomm.com>
+commit 06d3f56e0e8338e08d4921c33eb3c4f7d9b9afec
+Author: Aiswarya Cyriac <aiswarya.cyriac@oss.qualcomm.com>
 
-virtio-usb: support a guest UDC name prefix from the bind event
+virtio-usb: add protocol header and skeleton dual-role driver
 
-This commit allows the host backend to specify a custom UDC name prefix
-in the bind event to name the port's UDC parent platform device and
-gadget.
+This commit adds the UAPI protocol header and the initial skeleton for the
+dual-role virtio-usb controller driver, including probe/remove plumbing
+and per-port state allocation.
 
-> diff --git a/drivers/usb/virtio_usb/device.c b/drivers/usb/virtio_usb/dev=
-ice.c
-> index 0d44cb1dce6e4..d6fc1cc19713b 100644
-> --- a/drivers/usb/virtio_usb/device.c
-> +++ b/drivers/usb/virtio_usb/device.c
+> diff --git a/drivers/usb/virtio_usb/controller.c b/drivers/usb/virtio_usb=
+/controller.c
+> new file mode 100644
+> index 0000000000000..4fcf3d7a6107f
+> --- /dev/null
+> +++ b/drivers/usb/virtio_usb/controller.c
+> @@ -0,0 +1,155 @@
 [ ... ]
-> @@ -1594,7 +1610,8 @@ static void virtio_usb_dc_event_process(struct virt=
-io_usb_event *event)
->  			break;
->  		}
->  		if (!vudc->pdev) {
-> -			rc =3D virtio_usb_dc_parent_create(vudc);
-> +			rc =3D virtio_usb_dc_parent_create(
-> +				vudc, bind_evt->udc_name_prefix);
->  			if (rc) {
->  				dev_err(&vusb->vdev->dev,
->  					"Failed to create UDC parent device\n");
-> @@ -1603,8 +1620,18 @@ static void virtio_usb_dc_event_process(struct vir=
-tio_usb_event *event)
->  				break;
->  			}
->  		}
-> -		vudc->gadget.name =3D
-> -			kasprintf(GFP_KERNEL, "%s_%d", GADGET_NAME, port_id);
-> +		udc_prefix_len =3D
-> +			strnlen((const char *)bind_evt->udc_name_prefix,
-> +				VIRTIO_USB_UDC_NAME_PREFIX_MAX);
-> +		if (udc_prefix_len) {
-> +			vudc->gadget.name =3D kasprintf(
-> +				GFP_KERNEL, "%.*s_p%d", (int)udc_prefix_len,
-> +				(const char *)bind_evt->udc_name_prefix,
-> +				port_id);
-> +		} else {
-> +			vudc->gadget.name =3D kasprintf(GFP_KERNEL, "%s_%d",
-> +						      GADGET_NAME, port_id);
-> +		}
->  		if (!vudc->gadget.name) {
->  			rc =3D -ENOMEM;
->  			kfree(vudc->veps);
-> @@ -1627,7 +1654,6 @@ static void virtio_usb_dc_event_process(struct virt=
-io_usb_event *event)
->  			break;
->  		}
-> =20
-> -		//vudc->gadget.dev.init_name =3D gadget_name;
->  		vudc->gadget.dev.parent =3D &vudc->pdev->dev;
->  		rc =3D usb_add_gadget_udc(&vudc->pdev->dev, &vudc->gadget);
->  		if (rc) {
+> +/**
+> + * virtio_usb_find_vqs() - Enumerate and initialize all virtqueues.
+> + * @vusb: VirtIO usb device.
+> + *
+> + * Context: Any context.
+> + * Return: 0 on success, -errno on failure.
+> + */
+> +static int virtio_usb_find_vqs(struct virtio_usb *vusb)
+> +{
+> +	unsigned int nvqs =3D vusb->nvqs, i;
+> +	struct virtqueue **vqs =3D NULL;
+> +	int rc =3D -ENOMEM;
+> +
+> +	vqs =3D kcalloc(nvqs, sizeof(void *), GFP_KERNEL);
+> +	if (!vqs)
+> +		return -ENOMEM;
+> +
+> +	struct virtqueue_info *vqs_info =3D
+> +		kcalloc(nvqs, sizeof(*vqs_info), GFP_KERNEL);
+> +	if (!vqs_info) {
+> +		rc =3D -ENOMEM;
+> +		goto on_exit;
+> +	}
+> +	for (i =3D 0; i < nvqs; i++) {
+> +		vqs_info[i].name =3D vusb->vqueues[i].name;
+> +		vqs_info[i].callback =3D vusb->vqueues[i].callback;
+> +	}
+> +	rc =3D virtio_find_vqs(vusb->vdev, nvqs, vqs, vqs_info, NULL);
+> +
+> +	kfree(vqs_info);
+> +
+> +	for (i =3D 0; i < nvqs; i++) {
+> +		vusb->vqueues[i].vqueue =3D vqs[i];
+> +		spin_lock_init(&vusb->vqueues[i].lock);
+> +	}
+> +on_exit:
+> +	kfree(vqs);
+> +	return rc;
+> +}
 
 [Severity: Medium]
-Does a failure in kasprintf() or usb_add_gadget_udc() leave vudc->pdev
-registered with the failed bind event's udc_name_prefix?
+Should virtio_usb_find_vqs() check rc and jump to on_exit before copying
+vqs[] into vusb->vqueues[]?
 
-Neither error path unregisters vudc->pdev or clears it to NULL.  Because
-virtio_usb_dc_parent_create() is only called when vudc->pdev is NULL, a
-later VIRTIO_USB_EVT_DEV_BIND event will skip creating the parent device
-and reuse the stale vudc->pdev name (which usb_add_gadget() also uses as
-the UDC class device name in /sys/class/udc/) while formatting
-vudc->gadget.name with the new prefix.
+When virtio_find_vqs() fails partway through setting up virtqueues, the
+transport leaves an ERR_PTR in the failed vqs[k] slot and frees earlier
+queues via del_vqs() without clearing vqs[0..k-1].  Once later patches in
+the series set nvqs > 0 and unwind probe failures through
+virtio_usb_remove() -> vusb->vqueues[i].stop(), stop() tests
+if (vq->vqueue) and passes these dangling or ERR_PTR pointers to
+virtqueue_disable_cb().
 
-> diff --git a/include/uapi/linux/virtio_usb.h b/include/uapi/linux/virtio_=
-usb.h
-> index 238052b4f0a98..d3199cbd7d100 100644
-> --- a/include/uapi/linux/virtio_usb.h
-> +++ b/include/uapi/linux/virtio_usb.h
-> @@ -193,6 +193,8 @@ struct virtio_usb_dev_ep_info {
->  #define VIRTIO_USB_EVT_DEV_RESUME 5
->  #define VIRTIO_USB_EVT_DEV_UNBIND 6
-> =20
-> +#define VIRTIO_USB_UDC_NAME_PREFIX_MAX 64
+[ ... ]
+
+> +static int virtio_usb_probe(struct virtio_device *vdev)
+> +{
+> +	struct virtio_usb *vusb;
+> +	unsigned int nvqs =3D 0;
+> +	int rc =3D 0;
 > +
->  struct virtio_usb_dev_event {
->  	__le32 code; /* VIRTIO_USB_EVT_DEV_XXX */
->  	__le16 port; /* Device ID */
-> @@ -204,7 +206,7 @@ struct virtio_usb_dev_bind_event {
->  	__le32 code; /* VIRTIO_USB_EVT_DEV_BIND */
->  	__le16 port; /* Device ID */
->  	__u8 max_speed; /* enum usb_device_speed */
-> -	__u8 padding[9];
-> +	__u8 udc_name_prefix[VIRTIO_USB_UDC_NAME_PREFIX_MAX];
->  };
+> +	vusb =3D devm_kzalloc(&vdev->dev, sizeof(*vusb), GFP_KERNEL);
+> +	if (!vusb)
+> +		return -ENOMEM;
+> +
+> +	vusb->vdev =3D vdev;
+> +	vdev->priv =3D vusb;
+> +
+> +	virtio_cread_le(vdev, struct virtio_usb_config, ports, &vusb->nports);
+> +
+> +	vusb->vports =3D devm_kcalloc(&vdev->dev, vusb->nports,
+> +				    sizeof(*vusb->vports), GFP_KERNEL);
+> +	if (!vusb->vports)
+> +		return -ENOMEM;
+
+[Severity: Medium]
+Should virtio_usb_probe() validate vusb->nports before passing it to
+devm_kcalloc()?
+
+If the device reports 0 ports, devm_kcalloc() returns ZERO_SIZE_PTR, which
+passes the !vusb->vports check and leaves a non-dereferenceable pointer in
+vusb->vports.  Conversely, because struct virtio_usb_config.ports is 32
+bits while struct virtio_usb_dev_cmd_hdr and struct virtio_usb_request use
+__le16 for port, a bogus large value from the device can exceed the 16-bit
+wire field or trigger a page allocator warning when the allocation size
+exceeds KMALLOC_MAX_SIZE.
+
+> diff --git a/drivers/usb/virtio_usb/controller.h b/drivers/usb/virtio_usb=
+/controller.h
+> new file mode 100644
+> index 0000000000000..5a47c9ca52add
+> --- /dev/null
+> +++ b/drivers/usb/virtio_usb/controller.h
+> @@ -0,0 +1,84 @@
+[ ... ]
+> +/**
+> + * struct virtio_usb_queue - Virtqueue wrapper structure.
+> + * @name: Name of the virtqueue.
+> + * @callback: Used to synchronize access to a virtqueue.
+> + * @vqueue: Underlying virtqueue.
+> + * @lock: Used to synchronize access to a virtqueue.
+> + * @process: queue process callback function
+> + * @stop: queue stop callback function
+> + */
 
 [Severity: Low]
-Does struct virtio_usb_dev_bind_event have 1 byte of implicit trailing
-compiler padding?
-
-The declared fields sum to 71 bytes inside a 4-byte-aligned UAPI struct,
-so sizeof(struct virtio_usb_dev_bind_event) is 72 bytes while
-virtio_usb_dc_event_padding_ok() assumes VIRTIO_USB_EVT_DEV_BIND has no
-padding bytes to validate.
+This isn't a bug, but @callback has the description from @lock copy-pasted
+over it, and the kernel-doc header for virtio_usb_find_vqs() in
+controller.c says "Context: Any context." even though it allocates with
+GFP_KERNEL and calls virtio_find_vqs().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796144390.gi=
-t.igor.skalkin@oss.qualcomm.com?part=3D7
+t.igor.skalkin@oss.qualcomm.com?part=3D2
