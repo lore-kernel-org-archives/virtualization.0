@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118087;
-	b=P7v6EKggYGruDTvOucFeOMO+EhxfdbIlfi27BAdmbfnDNOw2vM1pzKDG9lysvfqK6XH7
-	 qSIbf55JiEgapJebLanhvpNnYY+A+hpiBsjLfYue6T0Qedg3ZXHORJeuSuajdmf86Uueo
-	 qdJylZ5kGqJTL5AecKBb73sHE8bZW88DzTXozKFnyyNuteFXSi6IuBCvfgNg1px6WiSjZ
-	 3/gYGmkTx2nQ10TP877Lk+i9V9G0f3P4X8peuZekhx1QDAY1sQyFWyAr1DBQfg5QlgUU4
-	 VbgX92qHe58zfshp7PeUMQBAcPuHnCFB7kWY0MzpxamuKBOal9wdRTyn6fI8szp0PRQ==
+	t=1796118664;
+	b=ZKaKtyNly6HFEPxc6buAecNYV/OMgd4Lm4+lgxy/zwZ3/atq7ttaSQyF+d7uGlbc59n9
+	 ku11s3kpMIFhRNeYxMNgXKSOCrVETU617TKtSfRHRmEucj/hV53T4I0hLqV+3GNdar3Yf
+	 vUGF7Wk7AdLYIIxlONGFFfVPEgOnASw/Ik8KD8XA5zptcD5Ebt2CT50KB+zJ5YKlVQee4
+	 2i37aIpQ8Xg5o+B3rr4N/IXGRH3xNblVZtRTo4M6pdxiOGcYvUryI5RgtNHTBpPzmYBGs
+	 agk2HuzJJLmuBg6rFyDIVAykwE09PkKZhPqYZ+E5YI3FkbCrwtt0aDLauFqAx29hgaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118087;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
-	b=QUzJEdQr75rEZHch5i8Z5bbXU4pv/qK8Ok8mPbkxUbgIMyxI08PRpA9n18MZHwriCRY+
-	 wCLQs25fGvtH/HL/nCc4kedxBLT3evQE2G4szU/YiF6bZTRVbp4fUDRhUpPNkNrToDZNi
-	 H7ue5NQ8RnO7REcXiCVZmT3WdpiGFa6fkSi/hwcKL8ZocsW1uLg7w1f6mo3o9HTgo5Tka
-	 0+OsiG+6bl194FKGObLEdwe7tLGdAhdQmmt/k8CAMfmQfxInquKcn+n6RtT/fJHzGDi68
-	 ZI3EVqxUuzWQgIlw9v+rvqf4eJZLTy9boE0tWdJfa6XdcXh1KFgqBU7xeVkjhRsNKDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118664;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=h5kBrYMJNxR9HvTxTsm/YJWwZUI98+cwiNUcrQhqcjk=;
+	b=LC7QAs25WKKyOA/eEulWOZqZGsF4VpgJ4wM5t+iVn4raN2zCvwR7qTXRtnnPpLxVaBcX
+	 /8wR8TYJE7mSGi/g40k7I9ipnkbuttYy81nfSZ9dciaAWeSUOe21GQ1u6Oi9qTY3D3HXo
+	 a3+late3569RFTleco8lg8sXBtKkaD245x7a8W+gcSS2bvSIHjgC23KNNu1Ko2kIodXZJ
+	 2GnK9dX2gN4cuLYxvZ/2wQccnE4yGizHEYdIj4dJPjAf3u0O8wFaFNbAM78BoSsveCsyz
+	 n/PMVCyrsm8TAWsg7Mhe3+x7UNAqyHwAEuo4y9an6gnFlmOfavHHyhH0kF01ucuIeFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy;
-	arc=none smtp.remote-ip=115.124.28.170
-Received: from out28-170.mail.aliyun.com (out28-170.mail.aliyun.com [115.124.28.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG4q0O9+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD74606A32C
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 09:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD74606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CE24A606A338;
+	Tue,  1 Dec 2026 09:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PG6JiJjy
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796118076; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DolwJWVI8wlx0Xq+mTE8OVEySguuB5plRVunM6HSgXE=;
-	b=PG6JiJjyHBwIVUASVTD3daLZsCbNLK9qZiDhP8LO1C5MfuGQJye//bCB6evIjEnN2NnWLxLkkyHjOGQpD2x3KOfQjRxqCa6I4M0rUu4Fpda+QZC90Yoz9cRdefeHBuch+815yCe2kvzEsOkMwp5mYy98/BfhWOf4ejp7yRmEXik=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09639896|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.065667-0.00351377-0.930819;FP=7617729374879889147|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kE3YeJS_1796118074;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kE3YeJS_1796118074 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:41:15 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	"Jason Wang" <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Xie Yongji" <xieyongji@bytedance.com>,
-	xiongweimin <xiongweimin@kylinos.cn>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] vhost-vdpa: skip unmapped gap in vhost_vdpa_va_map()
-Date: Tue,  1 Dec 2026 17:41:14 +0800
-Message-ID: <20261201094114.70256-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <20261126072414.97199-1-fangxy@xiaopeng.com> <OS3PR01MB102513620123817B5CC67D58CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com> <OS3PR01MB1025190F5285E8D5EC0BCF66CE7402@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SG4q0O9+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AB5211F00893;
+	Tue,  1 Dec 2026 09:51:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796118664;
+	bh=h5kBrYMJNxR9HvTxTsm/YJWwZUI98+cwiNUcrQhqcjk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SG4q0O9+k+KeHxfmBZh2wyYJHeOR4kjAWqisXm1o39uVzbvSH3uPAYbdFU8Apme/4
+	 y3Dh7iM2Alor7+JSqAiOgp6fsUIIpWEB6fLs29MUxwZGws5RkIwJrXBm1rjR7QWBjV
+	 wFp05fYIP7UjFJE6C2WMTeWG6S8qWvD+iTpp7Oe7TZzNS1GNDsZfvuCE1M+qmu9oHy
+	 VuibphU95Aj9oRapNJsJlgSDbpGJaqqMWEQ+/Wzgq0QbfuThSzOoJVYmhDmO9jXW19
+	 9T6wnfKWV7QGvXiyVa/cZUFxUEMGSomoMKP2tgB8n6ZaHNRlvWQ4p9E3KhI2KFIcAj
+	 g6K4hoz4Sw2/w==
+Date: Tue, 1 Dec 2026 10:50:56 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Viresh Kumar <viresh.kumar@linaro.org>
+Cc: Peng Fan <peng.fan@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, virtualization@lists.linux.dev, 
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] gpio: virtio: simplify with cleanup API
+Message-ID: <riyteksicitaadtm2a7y6t6vttb3bn4hntybc5pnvv4p7lw2fi@6duz2m7xhjgp>
+References: <20261201-gpio-virtio-v1-1-3038754e9b26@nxp.com>
+ <aw59ALssPmsvA4Wq@vireshk-B250M-D3H>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -68,37 +58,39 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw59ALssPmsvA4Wq@vireshk-B250M-D3H>
 
-Hi Jiaming,
+On Tue, Dec 01, 2026 at 01:23:36PM +0530, Viresh Kumar wrote:
+> On 01-12-26, 13:21, Peng Fan wrote:
+> > From: Peng Fan <peng.fan@nxp.com>
+> > 
+> > Use the scope-based cleanup API to replace the manual lock/unlock pairs
+> > and the goto-based error paths:
+> > 
+> >  - _virtio_gpio_req(): guard(mutex) holds the per-line lock over the
+> >    whole function and scoped_guard(mutex) covers the virtqueue add/kick
+> >    section, so the error paths can return directly instead of jumping
+> >    to an unlock label.
+> >  - virtio_gpio_irq_enable()/virtio_gpio_irq_disable(): scoped_guard()
+> >    around the disabled/masked/queue_pending updates.
+> >  - virtio_gpio_irq_mask()/virtio_gpio_irq_unmask() and ignore_irq():
+> >    guard(raw_spinlock) with direct returns, dropping the 'ignore'
+> >    variable and the unlock label.
+> >  - virtio_gpio_irq_bus_sync_unlock(): scoped_guard() with the
+> >    raw_spinlock_irqsave class.
+> > 
+> > No functional changes.
+> > 
+> > Signed-off-by: Peng Fan <peng.fan@nxp.com>
+> > ---
+> 
+> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+>
 
-> Weimin already sent the rollback fix in July [1]. I've asked him for a
-> rebased v2, vma_lookup() can go on top of that.
+Hi Viresh, please try to drop unneeded context from your replies,
+there's really no need to quite the entire patch.
 
-Done, in that order: patch 1 is Weimin's July change rebased onto
-v7.4-rc5 with his authorship and Eugenio's Acked-by kept, patch 2 is
-your line, with Suggested-by on it.  The gap-skipping is gone.
-
-> vma_lookup() just makes it easier to hit.
-
-Right, and that is what puts patch 1 in front: with patch 2 alone, the
-request that fails on a gap takes every mapping of the address space
-with it.  The four-state numbers are in the notes of patch 1.
-
-> Are you planning a v3? If not I'm happy to pick it up and keep you
-> credited.
-
-Posted just before this reply, as its own thread so that the cover
-carries the defect:
-
-https://lore.kernel.org/all/20261201091722.46805-1-fangxy@xiaopeng.com/
-
-Nothing to pick up, thanks - Weimin has the choice to resend patch 1
-himself, which I offered him in the cover.  Patch 1 deliberately
-carries no Cc stable, for the reason in its notes; patch 2 does.
-
-Thanks again for the pointer and the repro.
-
-Fang Xieyan
-
-[1] https://lore.kernel.org/all/20260716030238.124368-1-xiongwm2026@163.com/
+Thanks,
+Bartosz
