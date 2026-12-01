@@ -1,105 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144333;
-	b=YW6KMl3Fgy3YR93Ylj7k7LUgi8wOQQ1stAjhhacTF/LAguCrXE7UsY2N2+f4EXtowaqI
-	 4SpPcjwKgrum3Mhe3zE1AzfMvti77RVLMwspYmoCBhI3/mIH8rir4QyDMF7HO6/RDM298
-	 WG35t7XQipueoBkTVWbPipLrlQ/1Xdt5SS9eiVUu+mDv9OLrxfo2ujmFBIlem7kwF9M0q
-	 m0J76yDpUwrWuEEFzBUDZ3R2VZM10w7H9sxsRck/Vvf4WpElu3RouI7Eubyvt/Kz/ZQL0
-	 28gL9q7BY4t7HYkodE0h+Tzg07TjM5VeAsLhc+MUSiGyTt7x3YggzK9eE3u4Zkt+Q2Q==
+	t=1796144609;
+	b=b1BQu1CEi7Nk/aC8olaNc96Ow9v3LvtQbA8G7MYE1XPXaU+egkpeiXvzhYaF4XkgLjkD
+	 POufMfYsPAw44QHtum/kclhWuPEp9pST9PcP8mJIe42AnG4daVk+u7SfcBsBipGcW7fvm
+	 hxbyNadgHEmzBhTGECqg7zS5pKDEHYJNBP9e721LzBOEVOzoWuR5rCHM0FtYIeMfDCr/S
+	 IpuUTzVA1w9Ccy8fizhfkLrBrv1WEAjC4RXVr5z3ATq0Cm3Pb8wyQJgjp/NNg/VuMtRbT
+	 oOTTl5+RrCex0Wnw3oqSFQtkfgdPba8qnsraPaolDbkudq6ANC3sCv3gZBffB3aYwAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144333;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
-	b=tEXP6MnFSPntZuMk0CBCXgPI2VD23hziv6p0jf1Kgo79IdePoiDxG14Bz3ABvkz8ru3m
-	 zt2YMgrygnQqlzKZF8wiavQm3vpREw/1ZRSrZwIxHsVN/n8JD0CZywwyhRvQgZ5XKIjU+
-	 R8wlR38oXex9dcLEjVx8VymU7ga9FJ9xZFngWA2QXA+lq/IDdRkbjoxgXzZhb3XnjYlkR
-	 stcMld8ttzPLdQ/FCMDdhjGYrDfR5UNdAG0ZWFD7xWcWWeVPKTsLww1mGmyqznb9hQ1hk
-	 NNcHUf8+GrO3+3BXXPopdlmhUFi1JIgRm8t8NLsAxc5uJ2aOK2Fqzw9aFzD4n4SlleQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144609;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=QR5jdpH2xCuBXQ279x4bjdFwwBbmmUpMklmvKEFRXMI=;
+	b=k7rSe0L5oKbMKmNaeDlnbiv/cfKDanUI8ohjduF50m2RVgqncv0nmACxe5Huan/XTqQw
+	 yiXfyqHq1rdmNhvHXtBt31R5O7KADnaVENx4MLJC3RGAhzhveDKSUk3HcaOMkTDoSJqQD
+	 bLWLNlss0rIBQIFxX6fnfujgR51HRrTz+X0GJPTTqrmRSBGqWokcmBBZs8PywXvUtnp5K
+	 D8ukwJ0vcbbtpsXDas9Gz+zHkcr0aV18NwdnlVR5jOW8wC5SvzOiCCFc8JJCT+JAQ4ZnP
+	 wl8Pv1FyxC2Bb21/xTlYOUWBb7J91uR5NVyq5Oy7k4X471ZL5Po/X3JaoK7rB0/cO3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LX+zmji8;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2onsw6r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBB6606A325
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 16:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DBB6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F865606A322
+	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 17:03:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LX+zmji8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796144331;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
-	b=LX+zmji8P01m3p10nPent72ch1TR671IkkWZZuV/bp27RFRgGOwYNQWlHz2WDspirAA9N8
-	I8trCBQAsi6T0OcmMVMaXyU1U79XVbquGvZKc3BGvfrF+ryhdp/M0z9/e0AY5NHAfLCnQP
-	3/s9eXYNsvqdNhuZnMDupCjbqwg6h78=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-385-KepVmUWJMd6rZHjZ8hsKZA-1; Tue, 1 Dec 2026 16:58:47 +0000
-X-MC-Unique: KepVmUWJMd6rZHjZ8hsKZA-1
-X-Mimecast-MFC-AGG-ID: KepVmUWJMd6rZHjZ8hsKZA_1796144326
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb9379a835so67274105e9.3
-        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 08:58:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144326; x=1796749126;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4+0eNwziAEFrpY1C06WPxtp+rK/4xdBpSDPXugSrDbM=;
-        b=yiHi4KmYW8ie2fpeC0DTQrKW4sNZ0em1Dpd6DYCcSmo1AIIMhUlw0dkCxgbb7xhpUw
-         1TD6fH3LfDQ4X4eZ3xc7cKDuLrQT9rNIQFV1dhtiMglrNONIA46kat0f5vBTtq4ICnR3
-         FcEDjfFBBOxNRIXkYu0dzh1i3R8eSlvHst5XNEjxBihEmEgIKTQg1kGF75ZAL3KOi7RL
-         Nvs+yIFzsoar8mXsPc6IsKHsmlY/sy2mMxzQeTlcH7oehyEvTPiI6OhmE8avWgCLzrpq
-         FaXf2nDC9iuN4IUNZXXs8pb3kavmSOixaT2YqZ6ISiLpNW7eTTgRwDaZnGGim6iymaAf
-         sALg==
-X-Forwarded-Encrypted: i=1; AL+hErEYKBAMhv+31aRs1795wWokRBios0PrgYVXjQiJ9i6bdm36y3S4Ilk7JC/UCOVDoWSaCPKyta+/AKJPjFZOHg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/tvMOmj1oZYsxUPAdXhV3Zlnnn+XFANMwoKx1SsL5fBecw6+dQ
-	x55EXt7L1UHK1voBY9r/BrJ9UQa3+Y9KVvqT1U0lXXnwW735z3+Oz20oeoHYJXTXFexcsbRG20u
-	Pbu2RjH3ARQUxIWYpgVjzlLlqfIKGCMrIi20MY1P9Z9DblhYSPriophmgB2Dj1B7nRKCM
-X-Gm-Gg: AZFdTZckT126Tn1YBCDAvzxVcJf9cI0TcpWyMIK0EFrnGm7EoPIShJ5E/hyqCLDve45
-	/CaLpGL+SybwxFc6GFGpssnPxXC5eUbQvwO7G28d3scatDK5DEn69PdDapHkcslmyj6kECVleDB
-	kND3yZH79/HdKDmHbLZ7SltTDY56DCROyac0uLzbU4SBc65v20vPG06+Tk04/bk8zD4k59ZgnV9
-	zKezevZBRSIQuXwKmXIBVDlNjHn0ETXugIvLAzU3en18LIHBLuMxTkC6nLQz/XWP3Fx9bLtN9iE
-	VOxnGLjjfEGOqN+IUE3CGMOuKWW6SR+XuB/0L2EURsfgFcAGPDOcWqRKLlqCfm+NwltTCPBPBOJ
-	zESVcW0fPr6EvZyvKeoBzEI1HOTYzhKbtjo6MbcRuxw==
-X-Received: by 2002:a05:600c:1548:b0:4a3:5aea:21e5 with SMTP id 5b1f17b1804b1-4bb887fe7e0mr771655135e9.9.1796144326239;
-        Tue, 01 Dec 2026 08:58:46 -0800 (PST)
-X-Received: by 2002:a05:600c:1548:b0:4a3:5aea:21e5 with SMTP id 5b1f17b1804b1-4bb887fe7e0mr771654405e9.9.1796144325622;
-        Tue, 01 Dec 2026 08:58:45 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1384986405e9.13.2026.12.01.08.58.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:58:44 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:58:42 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Bilal Hashim <AeeSec@126.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com,
-	kvm@vger.kernel.org, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
- rehashing CID
-Message-ID: <20261201115614-mutt-send-email-mst@kernel.org>
-References: <179602872770.13688.17108715679213800277@126.com>
- <aw7fDHS1lUMOlvb2@sgarzare-redhat>
- <179614298864.2872.3567081270371906851@126.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2onsw6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 011B71F000C1;
+	Tue,  1 Dec 2026 17:03:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796144609;
+	bh=QR5jdpH2xCuBXQ279x4bjdFwwBbmmUpMklmvKEFRXMI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Q2onsw6rW7ptvalKhTW+oswUNZFZ38JYv2IzwW46kT08gt6j4jYBgXHgj4JHhZRpK
+	 0iUbJiH33YtdogUHDfZjCy+FhYk1vTop8WMkx/VeOASFWvgV+T5pUm8zoWyIVg0aEe
+	 pBozfcQrqNvesQidSvYMkY6l35SYH83+8vIeqXunl+7JRxnMFdQXfJA+I0iyZbpdqP
+	 Aeontu3lfH52HRm/mkhCKOkqqwUpCdCeHY+6G6dSu3nSYdf7RqGCdMvFuaz6xc/KG0
+	 ijOnTtpJ2y1B6IRLxGaEdvD1ADqtZxsUQEmFa9LpoFo4jFaJeBLh74deQ4WV6dQE8s
+	 aAdBcNb0k6t9Q==
+Message-ID: <sashiko-outbox-243781@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dma-buf: improve robustness of
+ dma_fence_unwrap_for_each
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?Q2hyaXN0aWFuIEvDtm5pZw==?= <ckoenig.leichtzumerken@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261201165600.9415-1-christian.koenig@amd.com>
+References: <20261201165600.9415-1-christian.koenig@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 17:03:28 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -108,78 +60,91 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-In-Reply-To: <179614298864.2872.3567081270371906851@126.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: lSGftzv-cE7B5gOtJZX-ZrtpaAMjfJUAiu8Cq0gI67w_1796144326
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
-> In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
-> assigned, hash_del_rcu(&vsock->hash) is immediately followed by
-> hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
-> waiting for an RCU grace period.
-> 
-> Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
-> its next pointer while concurrent RCU readers in vhost_vsock_get()
-> (called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
-> vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
-> This can cause RCU readers to:
-> - jump to another hash bucket or terminate early, missing unrelated active
->   vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
->   to reset healthy connections or vhost_transport_send_pkt() to return
->   -ENODEV); or
-> - loop indefinitely inside an RCU read-side critical section (RCU stall /
->   soft lockup) when two instances in the same bucket are repeatedly
->   rehashed via VHOST_VSOCK_SET_GUEST_CID.
-> 
-> Fix this by returning early when the CID is unchanged and calling
-> synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
-> and re-inserting into vhost_vsock_hash.
-> 
-> Found by manual code inspection.
-> 
-> Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] dma-buf: build failure in xe_sync_entry_add_deps() after unwrap
+  macro change
+--
 
-Some process comments:
-- pls include net/net-next [PATCH ...] to indicate the tree this is
-  against
-- send new versions as a new thread not as reply to the old one
+commit aec8a67605f7a8aa3f0d24386ca64c094e746176
+Author: Christian K=C3=B6nig <ckoenig.leichtzumerken@gmail.com>
 
+dma-buf: improve robustness of dma_fence_unwrap_for_each
 
-> ---
-> Changes in v2:
-> - Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
->   already addressed separately by Nguyen's patch (thanks to Stefano
->   Garzarella for pointing this out).
-> - Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
->   network stack callers"), which introduced vhost_vsock_hash.
-> ---
->  drivers/vhost/vsock.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a3103..622b9cc 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
->  		return -EADDRINUSE;
->  	}
->  
-> -	if (vsock->guest_cid)
-> +	if (vsock->guest_cid == guest_cid) {
-> +		mutex_unlock(&vhost_vsock_mutex);
-> +		return 0;
-> +	}
+This commit adds a cleanup function for struct dma_fence_unwrap, embeds
+the cursor inside dma_fence_unwrap_for_each() with __cleanup(), and
+updates callers to pass two arguments instead of three.
+
+> diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-u=
+nwrap.h
+> index 7bfacdf79de21..1829e2a655b95 100644
+> --- a/include/linux/dma-fence-unwrap.h
+> +++ b/include/linux/dma-fence-unwrap.h
+> @@ -32,27 +32,33 @@ struct dma_fence_unwrap {
+>  	unsigned int index;
+>  };
+> =20
+> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
+> -					 struct dma_fence_unwrap *cursor);
+> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
+> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
+> +					       struct dma_fence **fence);
+> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+> +			   struct dma_fence **fence);
+> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor);
 > +
-> +	if (vsock->guest_cid) {
->  		hash_del_rcu(&vsock->hash);
-> +		synchronize_rcu();
-> +	}
->  
->  	vsock->guest_cid = guest_cid;
->  	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+> +/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
+> +#define __dma_fence_unwrap_for_each(fence, cursor, head)	\
+> +	for (struct dma_fence_unwrap cursor			\
+> +	     __cleanup(dma_fence_unwrap_cleanup)		\
+> +	     =3D dma_fence_unwrap_first(head, &(fence)); fence;	\
+> +	     dma_fence_unwrap_next(&cursor, &(fence)))
+> =20
+>  /**
+>   * dma_fence_unwrap_for_each - iterate over all fences in containers
+>   * @fence: current fence
+> - * @cursor: current position inside the containers
+>   * @head: starting point for the iterator
+>   *
+>   * Unwrap dma_fence_chain and dma_fence_array containers and deep dive i=
+nto all
+>   * potential fences in them. If @head is just a normal fence only that o=
+ne is
+>   * returned.
+>   */
+> -#define dma_fence_unwrap_for_each(fence, cursor, head)			\
+> -	for (fence =3D dma_fence_unwrap_first(head, cursor); fence;	\
+> -	     fence =3D dma_fence_unwrap_next(cursor))
+> +#define dma_fence_unwrap_for_each(fence, head) \
+> +	__dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
+
+[Severity: High]
+Does changing dma_fence_unwrap_for_each() to take two arguments break the
+build in xe_sync_entry_add_deps() when CONFIG_DRM_XE is enabled?
+
+drivers/gpu/drm/xe/xe_sync.c:xe_sync_entry_add_deps() {
+	struct dma_fence_unwrap iter;
+    ...
+	dma_fence_unwrap_for_each(fence, &iter, sync->fence) {
+		/*
+		 * There is no dma_fence_unwrap_stop() helper to drop the
+		 * reference the iterator holds, so keep iterating without
+		 * doing anything once an error has occurred.
+		 */
+		if (err || dma_fence_is_signaled(fence))
+			continue;
+
+		err =3D drm_sched_job_add_dependency(&job->drm,
+						   dma_fence_get(fence));
+	}
+    ...
+}
+
+xe_sync_entry_add_deps() still passes three arguments to
+dma_fence_unwrap_for_each() and retains the manual error-continuation
+workaround.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201165600.9415=
+-1-christian.koenig@amd.com?part=3D1
