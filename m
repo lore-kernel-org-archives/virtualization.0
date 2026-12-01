@@ -1,93 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111621;
-	b=x4+ztotaMN6dEdBV6tPaGvj2IdM/JGy1K5fhjbK815zu1TynPLHFULlK/rHXDO3RRMuh
-	 n9n+jKXBIC3GJUrxCvSqXXKKPM0b0y2chAN4VMr76Uu9lRnE8fvrdwZy0MOx7SNjlmwjS
-	 RlCARWme8vwLfoN765JgHTTAPaMdPrvwvhSKPzB5U9kqua+BNyTns4NQ4izwVGvBwdPCd
-	 OWhRdxF+7LZ+5RrSgv9HTHxtB3v0hGSeLoZcLi3uB9YBC+t3/BL9RlfEJz4jXmNWtjCbF
-	 AhWGjX+K9qasJw0A3ZPp1KdK4Uk+xFliQHPYoyxk8puuRxm7f1OEOsfEuPLMrBRFa/w==
+	t=1796112689;
+	b=MxOApfr63z1eZRGKTvGEl8wKi4Ku5rmlVsAWk4QAVP1S2xgDAf9C0wqoUkNE8TDiKHMt
+	 5EGtXWouHoRhxJusd7mdHrkFEefzFd24g61TCW9CIG30hgLNSR5dU7vQwhiClLCbFeF5s
+	 NcIjH1lOwpW5Si52IY7WFJFuaPdi7XdzTt9vnKamyznYf4guZjH3Qoyw+HpW0NO8lpBgz
+	 KzXdJdi0AhouAiejdanPGAZJTOeUL1a+oU/D+WsqP/Z4BPfZ+9QPd3/9Mq2xljkKJD96C
+	 fOlDOufent3CgL6Nqy3bMXD0vA4MwVe26oBv2PSi/fwJt6DGxX79jhMPwVTNYXkcEdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111621;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=uc8HImRkVLmdrB8KqmH5ZapE0y14/KgfjpyRrrFQaG4=;
-	b=LUwoQyUcMXcWOvVqZMVgHWKGbu+Gg9gnVx2JzoXKyo4Khnd0juWdCesCWqB7r9oZqK3M
-	 5qasRPpTOKOWF79cCIhL3FvOjnb0FjG79VlUG4fh/bf5Ogh2quZwK2DNe0cghmcNW39vm
-	 69E7v2YHcnLTk+UDVALzNs/I/9HapNwwJT+EMYH2LZ3FRQPzYfNkIGywLlwNNy1YXHPWw
-	 walbsF0qlz3OszTxSfxnUJLXdbLiAT71EoFnD099dnHc8XtxHO+xqRF2n9QO81HYu5rMo
-	 EDc4B7bvrEzoQUXYicBpau2RcQq+t+3pMwxWHW0PE1R1i10VWXaugtKGSeKqjGILg7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112689;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bVP3Dqysb6uLKOFJtBtHi1Irre+DOvzR9y8d4rAjdnM=;
+	b=3YXiTKs5z2ngaskVV7w8zy45akScNySwW2JOEshQbnvQS0eVUlnPqWUXT0kF4bnBQH48
+	 RlYgk7T/kAJhxYt9gHKBJ7NOBN2ifZl1H9CnNZl0qo2RU2iKvSKeFmuVBVnS23dJCPt1u
+	 k0y5F+fC+ZtZ+rQ9nfZQRPahApMiaK/XWBj02Cy0VjVNfov0rDfNSqVAmVAWo+ofBPsPd
+	 sdRr5t+ht7D42XnRC7e9z0P46bK9UeObrry4tbssAW4KmSC32zA7e/SLGdsliUfxUj1Cq
+	 zgq8tUUtNh6bEQ5I72Ez5Eu+VTtEO0JfPtgVPkJ9LEiJGu+XvyWBfNc3iWYA61deE5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fG0UXlw0;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B792606A32C
-	for <virtualization@lists.linux.dev>; Tue,  1 Dec 2026 07:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B792606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fG0UXlw0
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15dd124bbe7so19413356c88.1
-        for <virtualization@lists.linux.dev>; Mon, 30 Nov 2026 23:53:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796111620; x=1796716420; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uc8HImRkVLmdrB8KqmH5ZapE0y14/KgfjpyRrrFQaG4=;
-        b=fG0UXlw0645/0LZiWVPiiFeAn7hoBvV8dzU894pFkzD+lnAIoiCzhpWEpcqlu7SvvE
-         btBrAJT8jZofUUT3Nmi+PsLc2gSnwoMdtCxgyIUsDfwPOiIdBOwY5HoqQZAkeQHFanWU
-         Bcfe63I7Udc9D9zOOUocg/4vruNvEHeM1b380VF/RLUuuUCZhzbbCLISMHvLZOKvoDXA
-         cUzZ5xRu69SJSgEm6dtxenwMNuxYOrqB+y5endwxEV4cu4vyF4GyQkdXVMl+ndd6rn0p
-         r5B3KSpIYJbr5YfM0zSeDWJbAidBuQR17/6/DhmMJF91jmjF9XoaXOZ26B+HuuiVzqb8
-         N+mA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796111620; x=1796716420;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uc8HImRkVLmdrB8KqmH5ZapE0y14/KgfjpyRrrFQaG4=;
-        b=uJb5HdEWk8e0+PNusJYma5aUBs2Ml9MN/lP98iGfKdoQrH+wqNgqYtZZhf3cMsDSNr
-         umw1oKTNP4cuxY5yJg3pWe02x/Nw4VynCu05mYmRUlU+eCE+RxQdiB9K6xK051MAtf2X
-         2Yh9U/H3P047QRHGt9Q85w7sk3tdOea30q/gQUIC2Mwv26Q1QR/4QEDE5qJihIgPyjSm
-         6Qpm7v6ka5VFRI0qJ5V/BoLU8JaNmtyQ5aNCmxEJKaGVZiggp2vd5u+EpxzfJejoYjDv
-         I9/iraTRt5vliOAbq8ySy5j7Ih2+K+R2QV0kx0gy8/kVlTDVNE8f/ezKIYSqd+lZtXp/
-         8X1w==
-X-Forwarded-Encrypted: i=1; AL+hErE2ne43jG8op4LdiHwdNW/AyaBKfc4KbvZBP2V2WQy/mHgW4HTBkIxoeTm+ZLHC/xyRos7cnkfEIjdIJHN1oA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+2y7GRhSSx0li8UUEmt4UyQNM8CenFm/0LIXeVsXrz9CdUssfA
-	I5YfIFFB8tq8MYHJq1iU3tFTwb641p+WV69qvWKJ47EP4ujSms9bONj8Zh0lgH/n/Nw=
-X-Gm-Gg: AZFdTZc+0Vs5+bW+npGHaAAxV6IVOfjyhT2o77swJMQ7aTAaOn0uQ9TzYMjJqW1Tdk9
-	i501I/vlQE64xLEr8ct7zQ+eSUxYXGweBX3pVotWe9OmvLYJmOrwLscRK6ic1PKBJg+d8byx+eF
-	s1KUBMn5FgzCFwUFIjgw3wyD9BZ9AFG7VlnojB2AhaExrEm8RVfV7akxbsuwzZb3595WtIcZGpi
-	ymr90ZhfTbJ/23OFmv8ozcJ21PKnlmp/5oWDr7gghXkEUlBrxlCPRLpVi2HI79ruN48HSvuH8sC
-	QIcZgPXGPcCUhrqpxBzaQ1UWlxEXDRREVwEEc7hn5nwUHUg6i13Bb39KXrqU0CtJE+jspYKuj7d
-	McZgfgL7eULhUhv2zYDZUne25Oo6iEI7kBeXPgg+18poaw4mm80QlfAjKmmQLkuOfCqQSL1jIDG
-	T7+FgxMcwFG2kWsfVCWn1JjpmQVoLV2vKlq0mYb6PO3W0K8yXRriqEaXSUE+mRqSMQ/Bv2EETn1
-	/vXMvIiZkD2u4uF8tLubuWPJ0EGHpS64smOLSBSmoSsfDhk+QLcCG4gXB+k9EefJtBWOxSlfxUY
-	6LqxVmrNvFtpJ5Yt063Jv2NAKDWN
-X-Received: by 2002:a05:7022:5f08:b0:144:c112:5f24 with SMTP id a92af1059eb24-1b5568f9e24mr36192756c88.25.1796111619700;
-        Mon, 30 Nov 2026 23:53:39 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm83612907c88.8.2026.11.30.23.53.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 23:53:38 -0800 (PST)
-Date: Tue, 1 Dec 2026 13:23:36 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Viresh Kumar <vireshk@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	virtualization@lists.linux.dev, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] gpio: virtio: simplify with cleanup API
-Message-ID: <aw59ALssPmsvA4Wq@vireshk-B250M-D3H>
-References: <20261201-gpio-virtio-v1-1-3038754e9b26@nxp.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555B7606A327;
+	Tue,  1 Dec 2026 08:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555B7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: cab33a9eed5e11f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:35ec6d3a-080a-43d3-98f5-4fbe68028ae2,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:c7e4a32641bed213d1ddb7d8b6c9973c,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
+	|99,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: cab33a9eed5e11f19a56ed5b684f684d-20261201
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 652966874; Tue, 01 Dec 2026 16:11:20 +0800
+Message-ID: <19f7d367-4ca8-4c4d-a36d-0e365059ba39@kylinos.cn>
+Date: Tue, 1 Dec 2026 16:11:17 +0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -97,231 +62,94 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-gpio-virtio-v1-1-3038754e9b26@nxp.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] virtiofs: don't abort DAX removemapping on
+ allocation failure
+To: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev,
+ virtualization@lists.linux.dev
+Cc: German Maglione <gmaglione@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+References: <20261130143728.326871-1-mszeredi@redhat.com>
+ <20261130143728.326871-2-mszeredi@redhat.com>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <20261130143728.326871-2-mszeredi@redhat.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 01-12-26, 13:21, Peng Fan wrote:
-> From: Peng Fan <peng.fan@nxp.com>
+Hi Miklos,
+
+On 30/11/2026 22:37, Miklos Szeredi wrote:
+> dmap_removemapping_list() allocates an array of fuse_removemapping_one
+> entries to batch the FUSE_REMOVEMAPPING request, and returns -ENOMEM if
+> that fails.
 > 
-> Use the scope-based cleanup API to replace the manual lock/unlock pairs
-> and the goto-based error paths:
+> The batch array is only a convenience: dmap_removemapping_one() already
+> sends a single entry entirely from the stack.  Move it above
+> dmap_removemapping_list() and use it to remove the ranges one at a time
+> when the array cannot be allocated.  That is slower, but it cannot fail
+> for lack of memory, and it only happens under memory pressure.
 > 
->  - _virtio_gpio_req(): guard(mutex) holds the per-line lock over the
->    whole function and scoped_guard(mutex) covers the virtqueue add/kick
->    section, so the error paths can return directly instead of jumping
->    to an unlock label.
->  - virtio_gpio_irq_enable()/virtio_gpio_irq_disable(): scoped_guard()
->    around the disabled/masked/queue_pending updates.
->  - virtio_gpio_irq_mask()/virtio_gpio_irq_unmask() and ignore_irq():
->    guard(raw_spinlock) with direct returns, dropping the 'ignore'
->    variable and the unlock label.
->  - virtio_gpio_irq_bus_sync_unlock(): scoped_guard() with the
->    raw_spinlock_irqsave class.
+> While at it, initialize ret, which was left uninitialized if the list
+> passed in was empty.  The current caller checks for that beforehand, so
+> this is not a bug today.
 > 
-> No functional changes.
-> 
-> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+> Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 > ---
->  drivers/gpio/gpio-virtio.c | 84 +++++++++++++++++++---------------------------
->  1 file changed, 34 insertions(+), 50 deletions(-)
+>  fs/fuse/dax.c | 49 +++++++++++++++++++++++++++++++------------------
+>  1 file changed, 31 insertions(+), 18 deletions(-)
 > 
-> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
-> index 1bd532caffae..ff4b694db9da 100644
-> --- a/drivers/gpio/gpio-virtio.c
-> +++ b/drivers/gpio/gpio-virtio.c
-> @@ -9,6 +9,7 @@
->   * Viresh Kumar <viresh.kumar@linaro.org>
->   */
->  
-> +#include <linux/cleanup.h>
->  #include <linux/completion.h>
->  #include <linux/dma-mapping.h>
->  #include <linux/err.h>
-> @@ -79,7 +80,7 @@ static int _virtio_gpio_req(struct virtio_gpio *vgpio, u16 type, u16 gpio,
->  	 * Linux always accesses a GPIO line sequentially, so this locking shall
->  	 * always go through without any delays.
->  	 */
-> -	mutex_lock(&line->lock);
-> +	guard(mutex)(&line->lock);
->  
->  	req->type = cpu_to_le16(type);
->  	req->gpio = cpu_to_le16(gpio);
-> @@ -97,37 +98,31 @@ static int _virtio_gpio_req(struct virtio_gpio *vgpio, u16 type, u16 gpio,
->  	 * Virtqueue callers need to ensure they don't call its APIs with other
->  	 * virtqueue operations at the same time.
->  	 */
-> -	mutex_lock(&vgpio->lock);
-> -	ret = virtqueue_add_sgs(vgpio->request_vq, sgs, 1, 1, line, GFP_KERNEL);
-> -	if (ret) {
-> -		dev_err(dev, "failed to add request to vq\n");
-> -		mutex_unlock(&vgpio->lock);
-> -		goto out;
-> +	scoped_guard(mutex, &vgpio->lock) {
-> +		ret = virtqueue_add_sgs(vgpio->request_vq, sgs, 1, 1, line, GFP_KERNEL);
-> +		if (ret) {
-> +			dev_err(dev, "failed to add request to vq\n");
-> +			return ret;
-> +		}
-> +		virtqueue_kick(vgpio->request_vq);
->  	}
->  
-> -	virtqueue_kick(vgpio->request_vq);
-> -	mutex_unlock(&vgpio->lock);
-> -
->  	wait_for_completion(&line->completion);
->  
->  	if (unlikely(res->status != VIRTIO_GPIO_STATUS_OK)) {
->  		dev_err(dev, "GPIO request failed: %d\n", gpio);
-> -		ret = -EINVAL;
-> -		goto out;
-> +		return -EINVAL;
->  	}
->  
->  	if (unlikely(line->rxlen != rxlen)) {
->  		dev_err(dev, "GPIO operation returned incorrect len (%u : %u)\n",
->  			rxlen, line->rxlen);
-> -		ret = -EINVAL;
-> -		goto out;
-> +		return -EINVAL;
->  	}
->  
->  	if (rxvalue)
->  		*rxvalue = res->value;
->  
-> -out:
-> -	mutex_unlock(&line->lock);
->  	return ret;
+> diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
+> index e20a5ae6fecc..c5bbb5d91026 100644
+> --- a/fs/fuse/dax.c
+> +++ b/fs/fuse/dax.c
+> @@ -248,18 +248,46 @@ static int fuse_send_removemapping(struct inode *inode,
+>  	return fuse_simple_request(fm, &args);
 >  }
 >  
-> @@ -246,11 +241,11 @@ static void virtio_gpio_irq_enable(struct irq_data *d)
->  
->  	gpiochip_enable_irq(gc, d->hwirq);
->  
-> -	raw_spin_lock(&vgpio->eventq_lock);
-> -	irq_line->disabled = false;
-> -	irq_line->masked = false;
-> -	irq_line->queue_pending = true;
-> -	raw_spin_unlock(&vgpio->eventq_lock);
-> +	scoped_guard(raw_spinlock, &vgpio->eventq_lock) {
-> +		irq_line->disabled = false;
-> +		irq_line->masked = false;
-> +		irq_line->queue_pending = true;
-> +	}
->  
->  	irq_line->update_pending = true;
->  }
-> @@ -261,11 +256,11 @@ static void virtio_gpio_irq_disable(struct irq_data *d)
->  	struct virtio_gpio *vgpio = gpiochip_get_data(gc);
->  	struct vgpio_irq_line *irq_line = &vgpio->irq_lines[d->hwirq];
->  
-> -	raw_spin_lock(&vgpio->eventq_lock);
-> -	irq_line->disabled = true;
-> -	irq_line->masked = true;
-> -	irq_line->queue_pending = false;
-> -	raw_spin_unlock(&vgpio->eventq_lock);
-> +	scoped_guard(raw_spinlock, &vgpio->eventq_lock) {
-> +		irq_line->disabled = true;
-> +		irq_line->masked = true;
-> +		irq_line->queue_pending = false;
-> +	}
->  
->  	irq_line->update_pending = true;
->  
-> @@ -278,9 +273,8 @@ static void virtio_gpio_irq_mask(struct irq_data *d)
->  	struct virtio_gpio *vgpio = gpiochip_get_data(gc);
->  	struct vgpio_irq_line *irq_line = &vgpio->irq_lines[d->hwirq];
->  
-> -	raw_spin_lock(&vgpio->eventq_lock);
-> +	guard(raw_spinlock)(&vgpio->eventq_lock);
->  	irq_line->masked = true;
-> -	raw_spin_unlock(&vgpio->eventq_lock);
->  }
->  
->  static void virtio_gpio_irq_unmask(struct irq_data *d)
-> @@ -289,12 +283,11 @@ static void virtio_gpio_irq_unmask(struct irq_data *d)
->  	struct virtio_gpio *vgpio = gpiochip_get_data(gc);
->  	struct vgpio_irq_line *irq_line = &vgpio->irq_lines[d->hwirq];
->  
-> -	raw_spin_lock(&vgpio->eventq_lock);
-> +	guard(raw_spinlock)(&vgpio->eventq_lock);
->  	irq_line->masked = false;
->  
->  	/* Queue the buffer unconditionally on unmask */
->  	virtio_gpio_irq_prepare(vgpio, d->hwirq);
-> -	raw_spin_unlock(&vgpio->eventq_lock);
->  }
->  
->  static int virtio_gpio_irq_set_type(struct irq_data *d, unsigned int type)
-> @@ -344,7 +337,6 @@ static void virtio_gpio_irq_bus_sync_unlock(struct irq_data *d)
->  	struct virtio_gpio *vgpio = gpiochip_get_data(gc);
->  	struct vgpio_irq_line *irq_line = &vgpio->irq_lines[d->hwirq];
->  	u8 type = irq_line->disabled ? VIRTIO_GPIO_IRQ_TYPE_NONE : irq_line->type;
-> -	unsigned long flags;
->  
->  	if (irq_line->update_pending) {
->  		irq_line->update_pending = false;
-> @@ -352,12 +344,12 @@ static void virtio_gpio_irq_bus_sync_unlock(struct irq_data *d)
->  				NULL);
->  
->  		/* Queue the buffer only after interrupt is enabled */
-> -		raw_spin_lock_irqsave(&vgpio->eventq_lock, flags);
-> -		if (irq_line->queue_pending) {
-> -			irq_line->queue_pending = false;
-> -			virtio_gpio_irq_prepare(vgpio, d->hwirq);
-> +		scoped_guard(raw_spinlock_irqsave, &vgpio->eventq_lock) {
-> +			if (irq_line->queue_pending) {
-> +				irq_line->queue_pending = false;
-> +				virtio_gpio_irq_prepare(vgpio, d->hwirq);
-> +			}
->  		}
-> -		raw_spin_unlock_irqrestore(&vgpio->eventq_lock, flags);
->  	}
->  
->  	mutex_unlock(&vgpio->irq_lock);
-> @@ -366,16 +358,12 @@ static void virtio_gpio_irq_bus_sync_unlock(struct irq_data *d)
->  static bool ignore_irq(struct virtio_gpio *vgpio, int gpio,
->  		       struct vgpio_irq_line *irq_line)
+> +static int dmap_removemapping_one(struct inode *inode,
+> +				  struct fuse_dax_mapping *dmap)
+> +{
+> +	struct fuse_removemapping_one forget_one;
+> +	struct fuse_removemapping_in inarg;
+> +
+> +	memset(&inarg, 0, sizeof(inarg));
+> +	inarg.count = 1;
+> +	memset(&forget_one, 0, sizeof(forget_one));
+> +	forget_one.moffset = dmap->window_offset;
+> +	forget_one.len = dmap->length;
+> +
+> +	return fuse_send_removemapping(inode, &inarg, &forget_one);
+> +}
+> +
+>  static int dmap_removemapping_list(struct inode *inode, unsigned int num,
+>  				   struct list_head *to_remove)
 >  {
-> -	bool ignore = false;
-> -
-> -	raw_spin_lock(&vgpio->eventq_lock);
-> +	guard(raw_spinlock)(&vgpio->eventq_lock);
->  	irq_line->queued = false;
+>  	struct fuse_removemapping_one *remove_one, *ptr;
+>  	struct fuse_removemapping_in inarg;
+>  	struct fuse_dax_mapping *dmap;
+> -	int ret, i = 0, nr_alloc;
+> +	int ret = 0, i = 0, nr_alloc;
 >  
->  	/* Interrupt is disabled currently */
-> -	if (irq_line->masked || irq_line->disabled) {
-> -		ignore = true;
-> -		goto unlock;
-> -	}
-> +	if (irq_line->masked || irq_line->disabled)
-> +		return true;
->  
->  	/*
->  	 * Buffer is returned as the interrupt was disabled earlier, but is
-> @@ -383,17 +371,13 @@ static bool ignore_irq(struct virtio_gpio *vgpio, int gpio,
->  	 */
->  	if (irq_line->ires.status == VIRTIO_GPIO_IRQ_STATUS_INVALID) {
->  		virtio_gpio_irq_prepare(vgpio, gpio);
-> -		ignore = true;
-> -		goto unlock;
-> +		return true;
->  	}
->  
->  	if (WARN_ON(irq_line->ires.status != VIRTIO_GPIO_IRQ_STATUS_VALID))
-> -		ignore = true;
-> -
-> -unlock:
-> -	raw_spin_unlock(&vgpio->eventq_lock);
-> +		return true;
->  
-> -	return ignore;
-> +	return false;
->  }
->  
->  static void virtio_gpio_event_vq(struct virtqueue *vq)
+>  	nr_alloc = min_t(unsigned int, num, FUSE_REMOVEMAPPING_MAX_ENTRY);
+>  	remove_one = kmalloc_objs(*remove_one, nr_alloc, GFP_NOFS);
+> -	if (!remove_one)
+> -		return -ENOMEM;
+> +	if (!remove_one) {
+> +		/*
+> +		 * The ranges are not reusable until the server has dropped
+> +		 * the mappings, and the request is never retried, so failing
+> +		 * here would take them out of use for good.  Fall back to
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+With the current virtiofs implementation, these ranges are reusable even before 
+the server has dropped the mappings, and failing here wouldn't permanently 
+take them out of use. Perhaps we could update this comment to reflect the 
+current behavior.
 
--- 
-viresh
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+
+Thanks,
+Li Wang
+
+
