@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238442;
-	b=wnr4criOVQgXIB/lH3ChhUch1XBe1Icj1vtNhBtVWLsmbKrNPZQ/9ZRal1fo2nl001kA
-	 MSNnSBqgg9ZbGXI+dzGGelrFOzk7qD56hVzF4DeUbpJUGbjmhqFEv2DzPZ+PCye7Y7VmV
-	 R8xyBKbbwVtWZrb/FdAeCMkHmWy8FiLI2Rvrb8LMYiWKxb+ybEfJDglYB/L3ixIMW2fKh
-	 rzi0A9ozA7DLfiZxgqHWivC6em8o0bIErvwby0iH6jcYRm8QR2kYV6Ae6QOtFnDxWY7eZ
-	 omxoK3juFhCur6/DbqRKb1qzvI6N+ZnV+HYZIojkWPo7Q3WsoCE2HJ1GMfdQLrKSB9g==
+	t=1796239674;
+	b=AlIuTHWeR067n7s2XizmlSpswCQy5UJ3j3tU7nFRUUkP5AkEkmhXsWVBEPwUvsT1AckD
+	 i98PQWmoMEHEGnMXQLXVpJH1vMZWS249WnMGstSx+RP1nsHeWoEIdr7uf2n1g9LmZSFCk
+	 Ptz8/ijELFzXO+AemovaLYOT/D9yXcqWPqHn/pKikKYBMHHJFYwTtay0E4fcHGXirg8t8
+	 fx7HIW4kRyMsTPpvjHweijJpaPtnUA16rvXYwTf6sb/TuX6tgQikYL23B3CX6i2+Bo3g6
+	 OOjih0lJVsTfgQekBizpwzChMzhoBNpjdt+t7jDVT3Ug3ic+t2xfhioy0icF5OdGkiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238442;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gZRqbPUyS18oW8+0ObklEzk1BMsfMF4Riv7odNKgQNc=;
-	b=KztQU30k6isEdXTqSNB676xe1bghRiwEr5NNzJCFrpQzIbMBhw03BGp1Qzd1zO/8wHNt
-	 JtReyUYr7zoBfuE5vLVgvm8sjIbAuDCY22l+7K4Px0hcZocdbcUCJ0LLbYvzaqs1H9HTD
-	 n8hyHMMLxjGsNi1D6GxHXrknSd3DJUFiSR9iYe6sgJuknMRJ8PfM3Sq2Qpl86lrrAiMRT
-	 j8BEsziVFbstJJ3a/CAOZCDwL7gpt7l1tthNwOkxDjJt1+3itu+JUYYDYK4IHcHzJ1gU0
-	 d5tm+REJ2yu7wspY8+dkTnRy7CCp9rS7rZRfupor4Jqnt/pa6Yr7pulJ2eXio3ntZvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239674;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=;
+	b=d/oP3mNtUSkfQ/Fd82CRRMGAf5UEHkA6zjitP6fnRvVVz2EIiVWYTNDc3kQk3Ju2pLRb
+	 wYa/iE8cx2aGZmgyUcZeVXAqPMk8iV3txTVm0PeluCj9TNeX8XBtF9ZEvLsvZAgUpstgb
+	 +yTHxWPVcgKwd0iapXnM13j2B45juG4ozIhebYFCr0dw7eyI0ZfUIGocCzEScXTMglisr
+	 InsA/e5EEQzDxXNhcMD2vimt7UOZkgtJgRRzrLVyDmaX/r1WkzXUbfeuZT8WNCsA3dxJp
+	 J6wdTQi1zdGf+nrSE3mi0Oz0SJxFamD3G8H/i/t1xRtAGGTD+wgEKZMg5bKLXnLPwXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrBS5mpP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F705606A33C;
-	Wed,  2 Dec 2026 19:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8440606A322;
+	Wed,  2 Dec 2026 19:27:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8440606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrBS5mpP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673CB1F0089B;
-	Wed,  2 Dec 2026 19:07:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238442;
-	bh=gZRqbPUyS18oW8+0ObklEzk1BMsfMF4Riv7odNKgQNc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KrBS5mpPhUTr1GhRDB6j1oQT+3DEbtnOZurPSSkYzowDflwJ8ZCan1DkLnXJi4X8r
-	 2U436Vm+ZG/yQVnMCL9DuRRSLsErI7ds7/LrC1f/L76HfH6oZW1gKkVyKNtzn6216F
-	 bD7r1SgNAs56cuz/Z6gKHaQ1NWiiuR8s9FOj82pIC3QexBRcOvW1BdUkBy4vNxB1A7
-	 6HSLdD44q1MP622tUp3raaApLpT0i9fj6jqvq3FDI4E6gfg0SDRA/BnlI5OOEHl+8x
-	 FUPW7lqugBwp8PWSjLGznA1Le5jTqv/lNTWQnMBtRYOB/FjfW+ZxFY29tqQoK5MB7P
-	 1jt5DEpPhDYmg==
-Subject: Re: [PATCH net-next v8 7/7] selftests/vsock: test the netns assign
- privilege checks
-From: netdev-bot+sashiko@kernel.org
-To: bobbyeshleman@meta.com
-Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, stefanha@redhat.com, mst@redhat.com,
- jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- shuah@kernel.org, rdunlap@infradead.org, donald.hunter@gmail.com,
- edumazet@kernel.org, georgezhang@vmware.com, acking@vmware.com,
- dtor@vmware.com, willemb@google.com, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
- bobbyeshleman@gmail.com
-Date: Wed, 02 Dec 2026 19:07:19 +0000
-Message-ID: <179623843993.3146.5538433056705278892@kernel.org>
-In-Reply-To: <20261130-vsock-guest-ns-v8-7-5fff852d325b@meta.com>
-References: <20261130-vsock-guest-ns-v8-7-5fff852d325b@meta.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpz1-00HQh5-CB; Wed, 02 Dec 2026 20:27:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=; b=IHui9OrE9FLwZZIuShS+NUdwn+
+	XrAnpf5JMENx1okHgR+sylqLlYifJQajtcTGy3F2LkC9mCS83IZw9KN5GJpuAIiIHSoxpMjc4k0eW
+	qRs1p73hM7cvhnMhic7XgIk27St/lruaDyrlkrPiafjdxpJnRSawrx5aPZ4LmoF6fsyzyq/4OvuCC
+	0zF3qAfmYThFytNXdNjXoMaDSmNdqUO/Bo++hZfnxpr26fFGKkP6DSQy4YnZGCtOGKCWWea9Ha2YC
+	XHW8ypWj9dfEckHZnu7AJEB9H0jMVT3q4Aw96n4kHvyXUoYvGwfyomTBla95RzO0u6cRTHFOwIm71
+	jkxLtZdQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpy4-0008Uv-CD; Wed, 02 Dec 2026 20:26:56 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xYpxr-00Gtsl-LR;
+	Wed, 02 Dec 2026 20:26:03 +0100
+Message-ID: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+Date: Wed, 2 Dec 2026 20:26:01 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -71,119 +66,62 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On 12/1/26 22:05, Bobby Eshleman wrote:
+> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+>> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+>> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+>> fix all those lockless transport resets. With this version, instead, we're
+>> introducing more lockless socket state writes.
+>>
+>> thanks,
+>> Michal
+> 
+> I definitely agree with that goal. But since the lockless resets are a
+> broader vsock issue (virtio_vsock_reset_sock(),
+> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+> to treat them as pre-existing for this series and fix socket state
+> handling across vsock in follow-up patches.
+> 
+> Long term I agree with using lock_sock(), but in this series AFAICT it
+> mostly just prevents an inconsistent state that doesn't affect the user
+> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+> ECONNRESET). I'm just not sure I see a big enough win to justify the
+> extra complexity of iterator functions, the extra mutex, etc...
+> (additional ~75 lines of code) for this series in particular.
 
-Low priority / nit picks for your consideration:
+Ah, ok. I get your point. Let me know if you'll be following up on this
+locklessness or I should give it a try. I just hope my questions were not
+taken as an attempt to put more work on you.
 
-- [Low] In check_assign_g2h_eperm()
-  (tools/testing/selftests/vsock/vmtest.sh), if the assign unexpectedly…
-- [Low] check_assign_g2h_eperm() counts a run as PASS if the substring
-  "Operation not permitted" appears anywhere in the combined stdout and…
-
---
-
-selftests/vsock: test the netns assign privilege checks
-
-This patch adds two vsock selftests. Both check that
-VSOCK_CMD_DEV_NETNS_SET is refused in two cases: when CAP_NET_ADMIN has
-been dropped from the bounding set, and when the caller holds
-CAP_NET_ADMIN only in an unprivileged user namespace. It also enables
-CONFIG_USER_NS in the selftest config and makes setpriv a dependency of
-these two tests.
-
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index c771d0cb9268a..248a4c6900f1e 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-
-[ ... ]
-
-> @@ -1951,6 +1970,44 @@ test_ns_guest_assign_g2h_netns_pins_ns_ok() {
->  	return "${KSFT_PASS}"
->  }
->  
-> +check_assign_g2h_eperm() {
-> +	local wrapper=$1
-> +	local out
-> +
-> +	if out=$(vm_ssh "init_ns" -- "${wrapper}" python3 /root/ynl/cli.py \
-> +		--no-schema --spec /root/ynl/vsock.yaml \
-> +		--do dev-netns-set 2>&1); then
-> +		log_host "assign unexpectedly succeeded under '${wrapper}'"
-> +		return "${KSFT_FAIL}"
-
-[Severity: Low]
-If the assign unexpectedly succeeds, should this path call vm_reset_g2h()
-before returning?
-
-The request has neither a netns-fd nor a netns-pid attribute. In that
-case vsock_nl_dev_netns_set_doit() uses the caller's netns:
-
-net/vmw_vsock/af_vsock.c:vsock_nl_dev_netns_set_doit() {
-    ...
-	else
-		net = get_net(genl_info_net(info));
-    ...
-}
-
-Under the "unshare -n ..." and "... unshare -Urn" wrappers, the caller's
-netns is a temporary one. If the privilege check ever regresses, the
-guest's g2h device would move into a namespace that goes away when the
-wrapper exits. test_ns_guest_assign_g2h_netns_pins_ns_ok shows that the
-device keeps such a namespace alive until it is reassigned.
-
-Both new tests are in USE_SHARED_VM. Any later shared-VM test that
-expects the device to be in init_net would then fail for an unrelated
-reason.
-
-The other ns_guest_assign_* tests call vm_reset_g2h on their failure
-paths. Could this helper do the same?
-
-> +	fi
-> +
-> +	if [[ "${out}" != *"Operation not permitted"* ]]; then
-> +		log_host "no EPERM under '${wrapper}': [${out}]"
-> +		return "${KSFT_FAIL}"
-> +	fi
-
-[Severity: Low]
-Can this match give a false pass? The output is the merged stdout and
-stderr of the whole wrapper chain. If unshare or setpriv fails with
-EPERM, it prints something like:
-
-    unshare: unshare failed: Operation not permitted
-
-That text passes the substring check, even though cli.py never ran and
-no VSOCK_CMD_DEV_NETNS_SET request reached the kernel.
-
-test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails guards against this
-by running the wrapper with "true" first:
-
-	if ! vm_ssh "init_ns" -- "${unpriv} unshare -Urn true"; then
-
-test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails has no such probe.
-If "unshare -n" or "setpriv --bounding-set=-net_admin" fails in the guest
-(for example because of an LSM or seccomp policy), the test would
-report a pass for the CAP_NET_ADMIN check.
-
-When the kernel rejects the request, cli.py prints the NlError string,
-which starts with "Netlink error: " (see NlError.__str__() in
-tools/net/ynl/pyynl/lib/ynl.py). Would matching on that prefix, or adding
-the same "true" probe, tie the check to the kernel's GENL_ADMIN_PERM
-rejection?
-
-> +
-> +	return "${KSFT_PASS}"
-> +}
-> +
-> +test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails() {
-> +	check_assign_g2h_eperm "unshare -n setpriv --bounding-set=-net_admin"
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-vsock-guest-ns-v8-0-5fff852d325b%40meta.com
+Thanks,
+Michal
