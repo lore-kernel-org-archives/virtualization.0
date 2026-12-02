@@ -1,106 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200201;
-	b=v4HNxIBPWZwdzDhiQZgbpdEEzZ9SOoX1un0qLYnk+sC9G/YZyBAK/H9oaXrrdNgmcKFU
-	 QTfcfUqqGYkeJ4xnPcLoLHYcvXLQ/f0aDLzB08Gaqhh2wXRDjduyUH2VWMZfhPSfQww+j
-	 /LAs2kLf9uBR0F7H51P5NVjJTIkuqZuuT+Ctwg7Km8npYwqcm5feSKeURGRM1gadITUSx
-	 jOC8Dxaw5mk1EZxPmVufXyJ0n/QtfV9iD+QN5vCaO0pr0goO1v11YbQ1grgaTFjW6oy82
-	 Xmt1vddKhCMxPhq4S7iHRHDqe9ot6dP5+5OT99k0GsfniU5pJG21dBj3lrHV7UyAHkg==
+	t=1796200393;
+	b=m6CXRUqgzHlWFobo1Vz2BXKg+3tHuiWAmWCVl1lycpO1uXZU6TJCxRkSLwToiAMDtvyh
+	 QvvYq+JO/TVFYkC8yIHPteBbT5gF2RuEQyN+jPtEXQmWbDCi58z+PD1QgS56UkixD2aq2
+	 GA/9yL/gboRfc3cb7b154RCyxza682jFJDS1iRQB9vxpBou77uBxU213OLQCmkzRmzWbB
+	 19CvoZT5ih1WufT+vTJCa1fdGOB/zYtGTvTcqg9YfWVME818/YrKvDLsdzlS/fSUMaFhq
+	 On8xoYqJD1x/m0TuXHx1Yl/TZedQTrkXzuMChC+OPgcwT+RnKTzZfVNtt7skG4S9Y7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200393;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-	b=vlB4I5iYhuA8K8QlHC8wrz9jwunmpyyp23XtH3oxV0R7WS66Gc3Ez4AARaUrjbKBksBp
-	 JhcNEjxQJgEbruIQNGkVVk2vy+ioHNOMSquBRBokplOAyRfItFjZFtCZcIyjXvGQTRgPU
-	 TDnYM/CqsqAE0HJCJTKAD7YJXtpYBgQ5PcJBZ4E+Dn4whAxwEFH7Tjr2xrqiCcERBMl+S
-	 BPKG6L+dmUmqeMb9qB3Pre0YrtJDxi6j3EFKAVZ9+d/TUWYtnegx1EzNq1kgABZ8N8Kmv
-	 M1NUM5gYg+6P4l38pqCuuvWB622o2RiedtYIPJWCUZuSCAVwlF2+GgxUzRJzJPBdPbg==
+	 X-Mimecast-Originator:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
+	b=B0axVtXdwmK00INqicSU2cC2OV+6NzFh2djxU3RijA30Nta7cqmd7U3z9ahRCjeFzbOB
+	 ZpTCHYLd8+eS6TY/o/j5ijFlwTEXfcZOIZxn/gNez3M4MIMTQYWQFCZAEds7qtkK7fHWW
+	 ZUW0nhvTDQObBEHeA5ZFyBpHkbEOijPHmEpZKnTJ3dPdnHofcHgCo8/BCzjkxJj8YO0rx
+	 pO+6qctBsIVuYXAoI98yqsFxAolKFWjKRdA8g9B8yKOriO90Lcdm19ePtA4JGLVZF+Mfq
+	 gbqcUyxBcj5ohcsi0unQpVhjAQz9Ffs7MXSZW+QicS5tyZ+uhYKH4Oc8HRG5Xf9kXmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gjRWgi25;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D2Roz2KU;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C457606A31A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 08:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C457606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA988606A323
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 08:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA988606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gjRWgi25
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D2Roz2KU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796200199;
+	s=mimecast20190719; t=1796200392;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-	b=gjRWgi25aRNygoVl3Vz02ujDELhuKIDeWf+WSWCdBUpC5q+jdtiQop+9Av/TWIG1drIgWQ
-	gdiU0kCMQ06os8OpTLy+CX4uyRMcRoOQx/iVMyXSZsFF73IEBKajkOpp2xcsIWg3duoLPp
-	ESreJ/9ACLlsuwzsDCfnzi2GbpYFZ+U=
+	bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
+	b=D2Roz2KUhpBzyJlel+wEYEBee/0NvUSSqPi0KMOQWrhZnHbT1qWnKyxUpZCdFTm8YGqQy0
+	CicAVLKS6oezesrGPXiilMX1nUzS1fgQssRqgyC4idDaL5t6Kinv1wwhZOB9qsIbFay9Qu
+	aGFskN2qsEcwRVKPia1qsd6FS1BdbIg=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-126-_ILFd5ZEPn2YbDndKUANGQ-1; Wed, 2 Dec 2026 08:29:57 +0000
-X-MC-Unique: _ILFd5ZEPn2YbDndKUANGQ-1
-X-Mimecast-MFC-AGG-ID: _ILFd5ZEPn2YbDndKUANGQ_1796200196
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4915ba023d4so8309755f8f.0
-        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 00:29:57 -0800 (PST)
+ us-mta-611-5RWdnTQ8NQ-Palz8OeK-OA-1; Wed, 2 Dec 2026 08:33:10 +0000
+X-MC-Unique: 5RWdnTQ8NQ-Palz8OeK-OA-1
+X-Mimecast-MFC-AGG-ID: 5RWdnTQ8NQ-Palz8OeK-OA_1796200389
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso60647685e9.2
+        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 00:33:10 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200196; x=1796804996;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QhuXJIrWtyUIj/dE7ROcBphxlTMyzsA1Nds3aj7B87Y=;
-        b=FRKHiaEoub4NRu/RzAMQyVJtrOD+ikUV9rAfYOZxufNteXmNMu7+XQVHAqPjWlvyKf
-         2dlj+DqRwkRjWczsiyEralKbPy5h1MXOo2IDcSPa3POjj7bjEiIdAFmAzjUMTibUOAl+
-         v1GbsFf8n9ZmHec06kk6QJ9Tl5mUCfcGcr2IcMU3kNVNDRQhnOFwXkvC5Aic171BmMQw
-         THZxElO4FmdtwhRDgL+UG8xkE0HlJAmjmbyt3ExR7F6xr1WkLioVK9Ou2a6q1Zbu5RLt
-         1M6rw0rYfzLy4Wy6jFzgNyHMGR+BS0ibnBsG4gGtyTIZUcbuTfpPbkujIdx31leMnORr
-         4yAQ==
-X-Forwarded-Encrypted: i=1; AL+hErFymAN2FMlHzRXaEZQ+19nHczbYcvEQHpEhAz8P2FQfI+hp7Moyc208AnhTM+v4lYbGjRgzG2kZbit6jZRxgg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/+QaO1aMaWizyaW0nS7pzUIpkl+VPOWsEuJV+qx2AIrkvjJ7nf
-	wGKV/m3zo782C9PQoS7tqNZ9TA1SqgXJ800nAe9FKcOT2/ffVkWXas0kXy5AhsW3ArFDOhU0gjy
-	8cY5fk7csA2j/owaDRksCVSoqnaYeffhCboopzqaOMHTx29sLKu8mEPMl92/a90G7FYyB
-X-Gm-Gg: AZFdTZfdfc+DVNmb/+AlSTsVMFJlqZRwII017i0p6S0VIp9F/2HGi/20YJMi2wHYgP+
-	yySBe2ZU/ktvmFHWXSLC0kKn89mHk3EHAN4RsU5mkQ4lDGuOAe2MfM26gASWm586jBRa1fVNynr
-	KSIyb1/EMzpPNn8npNQBqPn4C9vG5I3cA4Hr89JpUmjMUj3No+fyXUW67wGhBsPo6BkCjkHamji
-	IVkBRR90IICjlPI2alNs2NwnFjaxO2OQYyHqm76fSIJKNEsx5zn9yEFa5A6GBy35DtjutafHUcs
-	3hEYyoscViZRAjWBN0JRIXjEVxueXrWoeC6WEaxvZ6hnThX0Sj8Al+4AIXaRRpBmCPf5qI7vxwC
-	qARKJWpexXRKuJtE6UC8w86EStUU6AqYDdeqWE15Sad0Fr5VVGzBMTaV8XqYfJPCGJekVSmgiqo
-	Tyy7mDzR1/0jlU1Q==
-X-Received: by 2002:a05:6000:2dc5:b0:4a8:1b63:2165 with SMTP id ffacd0b85a97d-4abaab631b4mr81146139f8f.8.1796200196401;
-        Wed, 02 Dec 2026 00:29:56 -0800 (PST)
-X-Received: by 2002:a05:6000:2dc5:b0:4a8:1b63:2165 with SMTP id ffacd0b85a97d-4abaab631b4mr81146087f8f.8.1796200195922;
-        Wed, 02 Dec 2026 00:29:55 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f281sm72700696f8f.22.2026.12.02.00.29.52
+        d=1e100.net; s=20260707; t=1796200389; x=1796805189;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
+        b=ij2LQziBsyu2UVsD5CfA2NhcTcIDbn90nLMh4IADXg/oPo/RJ3YYk/EoArNvEjGUIl
+         aO3sE/DiDVbWjDg5qny9eEOAHdbwsLKvYDz9UUZJX6yWMGkxqhwip2/P3Z4wQjWGtT4b
+         YVQw1Nf0+XJy9TnUe4mxkFFRHY7iZlamVR1qIEm6Q0ulw8AuMW8zZJXm/LUqKASIsPZ0
+         Mg1STa3XyUn9CfcxPh7BTqOoBSBbqH4GPkkDbjxwIyKFmaOHq6yIyUNNBb/EZ/6xGkFr
+         Tknk++4vH4UPIgkJHpssSigu83SNHd4XsC3uRrN6GbU6/kQVViFLRnY8lB7S0m1Yf12y
+         Ud3g==
+X-Forwarded-Encrypted: i=1; AL+hErEuVWxFrd3NKd8TX2x95Yt4v32dGMtKWOtQxJsiMtbOeglW2T8JKeYc7U+2qnCYgj5mYm+5AQZH2fbbODPe4A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9bnbL/smNktKWfA70Qu+EJDvtLwzh457okMc2nNn8OJ3CP85aX
+	woO9dVE3KEMxduD2I6ERLweaohVQYyb6vGEWPY680qjZ6JIKYsSK/j2UAPg9LTIZOw9pDeBq/l/
+	JiacHt4mF4Y2irLUu6LGPV2fWmqbw40yktB3kAwUaIJlq25Cehzjt4sWBPUsKuWIz8Cjl
+X-Gm-Gg: AZFdTZd/ZGb5RURwG3A2Xh2IkXRlyW9SOSgHmYLisFnQt04kNIxM8Fck3I/ueCEcpCB
+	Qcs9+RW/hDZEdJxK0aXPQMR3pV54r45T5dac+DXbR8H+cC2KDF2K73nV9yC7I+1wHrzcDnv/X4w
+	LukwRVHNYh6IrEhzcumuJodB+fQ+zwr/2bGlwQNewMgGv1h79Yla0NciITlnl32qWHPrqEEhHWh
+	IAwFOQLNX7cujchGnDa13S1sLKbxEcZtX5ZN5ZIIGtw6SdbIOe86IAYYwVvSUIw4YEsPow4NFW8
+	r2Ilk3e5V96EG6RqAD+p6uKQb+QO1+gvWM4ZEaO9sARGdjJ2ScYW+SR7yn/cQ0YC731Cdn7thKh
+	yZfzm6u+WW3Y6HiYqx2HclLMFyUUA3CXScY77xDkIcA==
+X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr361722605e9.32.1796200389085;
+        Wed, 02 Dec 2026 00:33:09 -0800 (PST)
+X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr361722045e9.32.1796200388554;
+        Wed, 02 Dec 2026 00:33:08 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1069819475e9.10.2026.12.02.00.33.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:29:54 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:29:48 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Hu Xinyao <huxinyao@kylinsec.com.cn>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio Perez <eperezma@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] vsock/virtio: Fix sock leak on close_timeout race
- with peer close
-Message-ID: <aw_Th2YmVo7pmZsU@sgarzare-redhat>
-References: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
- <aw7-Nh5fEE51GYNy@sgarzare-redhat>
- <4F56BD84AD04C29B+1796182154.53519-reply-vsock-huxinyao@kylinsec.com.cn>
+        Wed, 02 Dec 2026 00:33:07 -0800 (PST)
+Date: Wed, 2 Dec 2026 03:33:05 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Eugenio Perez Martin <eperezma@redhat.com>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Seohyeon Maeng <bioloidgp@gmail.com>, minki@morningstarsec.dev,
+	YanXin Li <fadouse@pm.me>, Jason Wang <jasowangio@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org
+Subject: Re: [PATCH] vhost: reject used ring batches larger than the ring
+Message-ID: <20261202033151-mutt-send-email-mst@kernel.org>
+References: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+ <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -110,88 +109,91 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <4F56BD84AD04C29B+1796182154.53519-reply-vsock-huxinyao@kylinsec.com.cn>
+In-Reply-To: <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: udydBGa8W9jG8FJvblmKxsPwwVGUsoCymFO4qUHauqo_1796200196
+X-Mimecast-MFC-PROC-ID: 5rxv2EwwFrqQpctPn3boXmvVOViWptV55d-EYkMTJ1o_1796200389
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:29:14PM +0900, Hu Xinyao wrote:
->On Tue, Dec 01, 2026 at 06:05:30PM +0100, Stefano Garzarella wrote:
->> >diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
->> >index 1e762a4..9dade6e 100644
->> >--- a/net/vmw_vsock/virtio_transport_common.c
->> >+++ b/net/vmw_vsock/virtio_transport_common.c
->> >@@ -1411,10 +1411,10 @@ static void virtio_transport_close_timeout(struct work_struct *work)
->> > 		(void)virtio_transport_reset(vsk, NULL);
->> >
->> > 		virtio_transport_do_close(vsk, false);
->> >+	} else {
->> >+		virtio_transport_cancel_close_work(vsk, false);
->> > 	}
->> >
->> >-	vsk->close_work_scheduled = false;
->>
->> Why we are removing this?
->
->Hi Stefano,
->
->With the else branch added, both branches now call
->virtio_transport_cancel_close_work(vsk, false) (the !SOCK_DONE branch
->via virtio_transport_do_close(vsk, false), and the SOCK_DONE branch
->directly).
+On Wed, Dec 02, 2026 at 09:15:43AM +0100, Eugenio Perez Martin wrote:
+> On Tue, Dec 1, 2026 at 11:19 PM Michael S. Tsirkin <mst@redhat.com> wrote:
+> >
+> > A compliant driver never has more than vq->num buffers in flight at
+> > once, so a batch accumulated before used->idx advances never exceeds
+> > vq->num.
+> >
+> > Reject used count > vq->num in
+> > vhost_add_used_n()/vhost_add_used_n_in_order().
+> >
+> > Cc: stable@vger.kernel.org
+> > Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+> > Reported-by: minki@morningstarsec.dev
+> > Reported-by: YanXin Li <fadouse@pm.me>
+> > Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
+> > Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+> > Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+> > Cc: Jason Wang <jasowangio@gmail.com>
+> > Cc: Eugenio Pérez <eperezma@redhat.com>
+> > Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+> > ---
+> >  drivers/vhost/vhost.c | 12 ++++++++++++
+> >  1 file changed, 12 insertions(+)
+> >
+> > diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+> > index d1831f4e09981..a00151932e4e5 100644
+> > --- a/drivers/vhost/vhost.c
+> > +++ b/drivers/vhost/vhost.c
+> > @@ -3181,6 +3181,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
+> >  {
+> >         vring_used_elem_t __user *used;
+> >         u16 old, new = vq->last_used_idx;
+> > +       unsigned int total = 0;
+> >         int start, i;
+> >
+> >         if (!nheads)
+> > @@ -3189,6 +3190,12 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
+> >         start = vq->last_used_idx & (vq->num - 1);
+> >
+> >         for (i = 0; i < count; i++) {
+> > +               total += nheads[i];
+> > +               if (unlikely(total > vq->num)) {
+> > +                       vq_err(vq, "Added %u > %u used heads\n",
+> > +                              total, vq->num);
+> > +                       return -EINVAL;
+> > +               }
+> 
+> Putting the check here returns -EINVAL, but some buffers have
+> effectively been sent if the for loop ran any iterations. But the
+> caller cannot know how many buffers have been sent. Perhaps the check
+> should occur before the for loop, ensuring an all-or-nothing
+> operation?
 
-Okay, I see now.
+That's an extra loop, and the driver is out of spec. Not worth the perf
+cost I'd say?
 
->
->In virtio_transport_cancel_close_work(vsk, false), !cancel_timeout is
->unconditionally true, so whenever vsk->close_work_scheduled is set it
->already clears vsk->close_work_scheduled = false (along with calling
->virtio_transport_remove_sock(vsk) and sock_put(sk)), and if it was
->already false it remains false. Previously, the trailing assignment only
->had an effect when SOCK_DONE was already set and do_close() was skipped,
->clearing the flag without releasing the socket reference or removing the
->socket.
->
->Sorry for not spelling that out in the commit message (since
->virtio_transport_cancel_close_work() is outside the diff context).
->Alternatively, we could avoid the else branch and just replace
->"vsk->close_work_scheduled = false;" with an unconditional
->"virtio_transport_cancel_close_work(vsk, false);" after the if
->(!sock_flag(sk, SOCK_DONE)) block, which is a no-op if do_close()
->already ran. Happy to send a v2 whichever way you prefer.
+> The caller is already broken if it performs this operation so this is
+> a little nitpick, but recovery is easier that way.
 
-Just mention this in the commit message. Without too many words, 
-including only the necessary information. The commit message is already 
-hard enough to understand...
+Recovery is mostly reset anyway.
 
-This is just how I'd have wrote it (just a suggestion, feel free to 
-write as you prefer):
-
-   virtio_transport_close() takes a socket reference and schedules
-   vsk->close_work, which runs virtio_transport_close_timeout(). If the
-   peer resets the connection after the work started running but before
-   it takes the socket lock, nobody drops that reference:
-   
-     CPU0 (close_work)                 CPU1 (rx: OP_RST)
-     close_timeout()
-                                       lock_sock()
-       lock_sock() /* waits */         do_close(vsk, true)
-				        SOCK_DONE = 1
-				        cancel_delayed_work() == false
-				        /* ref not dropped */
-				      release_sock()
-       SOCK_DONE set, skip do_close()
-       close_work_scheduled = false /* ref leaked */
-   
-   Fix it by letting virtio_transport_close_timeout() complete the cleanup
-   when SOCK_DONE is already set. The explicit "close_work_scheduled =
-   false" is no longer needed, since virtio_transport_cancel_close_work()
-   clears it in both branches.
-
-   ...
-
-
-Thanks,
-Stefano
+> 
+> >                 if (vhost_put_used(vq, &heads[i], start, 1)) {
+> >                         vq_err(vq, "Failed to write used");
+> >                         return -EFAULT;
+> > @@ -3245,6 +3252,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
+> >         bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
+> >         int r;
+> >
+> > +       if (unlikely(count > vq->num)) {
+> > +               vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
+> > +               return -EINVAL;
+> > +       }
+> > +
+> >         if (!in_order || !nheads)
+> >                 r = vhost_add_used_n_ooo(vq, heads, count);
+> >         else
+> > --
+> > MST
+> >
