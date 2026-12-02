@@ -1,106 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206655;
-	b=w4/7A1g56ol1r6gi5cH5DgqM6GKnfgAREpH7kq3e+qqJvxVqhovpoUmwRAbAYXNpIXch
-	 xWW9xatMcxLc5uXoyGmPwqiPRACTNTYGYERLYXLufTbFPM3Smenb3kSx8W0Qtu9kt37xv
-	 eJ0GDR2L3jIPUR+WR1hbIJgm6Jf6khcd7j4R/cdTPT0OYdVF5xzS3d7q7/vb64swgXitU
-	 3UjPzERtCXbw+mSVIUDeLn0Od1NEzQ0oaxp2yVk3qyuvb9yMzmpCEPnYICRaAjaS57bFa
-	 zm9oyrOTK2KQU7aT+Zp7aX4cNEguOGxstHxeFqQ1SR8HaUtpM7PoqvBKLUnYK37Vw+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206655;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=y12o3PVgx7PEH/9DehCsHdEXiBaAYnyhZxOzEszjBS4=;
-	b=M004bhoxkaeLwid2ui7+ah66P4LTij1s7mw0cF/jbEfP1ZVGDfw01s9U2aFp+x8OQP6J
-	 hl2Fuk4YxVq3yexsq0HhMYjiF7EIgZj5JvkR9FFWL2TnIppKcpC3Dbx45ep5+Rk7mRRcG
-	 Qa22UZ4mLyk57lmWBlLcpDc0jrZI1XUwPGicWIZcuLjgcTlqwHkhTFAioUb1rEilB2Cr1
-	 vORRAXN/NjtV6NB+iNQCpFP97UR8SZ3tNuQ8SCxQWsn8d758Ml3yiqsbAJd8hqwkxSf88
-	 K3XbxwLhJ8nAdDr8oKJPDCy65HK/w51FAJNi+OWOWgAu8Qiqg24vJSlLACIk6VWrUSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=frxvvehR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.45
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012045.outbound.protection.outlook.com [40.93.195.45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2D5606A330
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 10:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2D5606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796207291;
+	b=jel8KEv9nRzQYpAJjDETJA4t5Fy0QR7aXEW3c3qgj81xBpVRCLb+atQ5bDwWVjtGufwf
+	 33ZLJXK/fX1XY+KqzW6MpaGlWc8yVWKcLLW73hRqSyqTK5ZazrbtxsIPqbe8PIcTkTwzZ
+	 n6VC/GS35XzJYuBHbdAlboRSS+CevWuzDfEweBWvcZlI1qYZ2+dvBu9r+vA4ncsqPCwwW
+	 gusH9ej2gc/GMYNgPwQjjhMEcs8MlM0qaa2gqlLs9K80dQw5U7qQ7kE68hfs04DZsxbx/
+	 Hej7E3kmay7OAnqxTowFJwZjhSkpCXnPpEKRn8Vf8psvQmEK4Fbgiu4la69XWlcoZ5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207291;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tAXBbEUBG+DGl5h6UgA/k0yEnFvEpuwCjVWpH/tSfQg=;
+	b=UFO6qiEo+sTwr3AD3IO1jfeGcbtOfSRRAIgCbuBDFyOP08mo/m3hfumaTqptvRBjm4gR
+	 AhSW7K0X5VUlbW/cU9fSYKOZ0cArZoeeiRwPHyRDhAh3wNlwe5Ip4zWWbsiNIt/J7Htgi
+	 dRRFzHE2HRA/gBOi5d2NFoZBDdc6etpE6/11QELVETAlB+PjJWOf6F70ZHSZIl9hEvcXu
+	 Zwdvs7hGC48p5mPeGq1yDagnO9loS8pIc8VLQJOpVCAVilNPlvQq0uz10FeRtPngSFKZs
+	 S2r+2fUW5lLtn2SJsvMX3J8ABo6S22F0i/LALSYO0aSreBFj4/FLRahOzqOl8rTsrVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA4B8606A31A
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 10:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=frxvvehR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SLCpAk4gUj+kam+xgmpbs9pVCSiNxuwsNcJrz+r4/qYqYmmin5cWsbp1tIvRZNS0tYtSPbD47dV4pACUWZ9ZPtVYRaHqlvKKuWTPLkgDm3aHTj1VGcj4ScrdnJXk18QnV6Fc3CWoMJCPx2y2ld8QDn2ZXl5wJ11i+eIKAoyZT84tX9ayQ+J/NZY4TbPf/y3CrIlCLZtKYu0MIjZTNr3fTdgHUCphaVI+Ruw1Juy9uAobZGAOFfW47f45vMKg/qwkeKS3VVRBkm14Q5vRCe7qWVd/hEIKVXF0SSgm1oYbA/oruXy/qnfOCWONM7zv0pxPfAQy3QKlKlDO1a49bfg0lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y12o3PVgx7PEH/9DehCsHdEXiBaAYnyhZxOzEszjBS4=;
- b=bxYL/SzsE0Xvao2iz1NExJpMll2xqWBZMnVK+x1DHn7r9VwbiFuOyYi6mSMqln98wsbXVqVNPZMA5zXICHTC7Ene8urABX0KOSOzq2JvEkQ/VB/LuXhDEkf3Vu0yGS2m8ooGUjas5F8eUVFPwr9H3PZEq/XYKZkZBD2zjAhy5O+Q9v7CeMA2FXqNpZcZ3VWsV3cKx/5FtNOQXVWUwk8nqtq1ll0t7NTsSV3F3HEzvHRsMSxCev+ExTV9baJk8TWZRMDctAQjpeDT04t8cAtVEkDXhlYNA7OIE0vk0ZmP26x4On0GQgrGvSHUk9gKqm/v5uIbZsATcoQtELPktgCUYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=collabora.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y12o3PVgx7PEH/9DehCsHdEXiBaAYnyhZxOzEszjBS4=;
- b=frxvvehRj/0cN0OGyLYJdzOPIggH70JCCDX4PAcvcAcOOrLG1JYSGsgCEq8tVPXtjiwTP4JHJlbCvtrLuj74yhLU89i9s5w0qCPQbycJCzUEbU72RsngKTZLTyTVORoS9auMbqQo59KDEK0yFbXgGa9hWtgkp7aqn8WrTTi996I=
-Received: from DS7PR07CA0008.namprd07.prod.outlook.com (2603:10b6:5:3af::21)
- by CY8PR12MB8363.namprd12.prod.outlook.com (2603:10b6:930:7a::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:17:26 +0000
-Received: from CY5PEPF00000E76.namprd02.prod.outlook.com
- (2603:10b6:5:3af:cafe::39) by DS7PR07CA0008.outlook.office365.com
- (2603:10b6:5:3af::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 10:17:25 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY5PEPF00000E76.mail.protection.outlook.com (10.167.247.38) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 10:17:25 +0000
-Received: from honglei-remote.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 04:17:22 -0600
-From: Honglei Huang <honghuan@amd.com>
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>, Akihiko Odaki
-	<odaki@rsg.ci.i.u-tokyo.ac.jp>, David Airlie <airlied@redhat.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>
-CC: Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
-	<olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
-	<dri-devel@lists.freedesktop.org>, <virtualization@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Honglei Huang <honghuan@amd.com>
-Subject: [PATCH v11 4/4] drm/virtio: wire blob ioctl creation to userptr objects
-Date: Wed, 2 Dec 2026 18:16:58 +0800
-Message-ID: <20261202101658.1209083-5-honghuan@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202101658.1209083-1-honghuan@amd.com>
-References: <20261202101658.1209083-1-honghuan@amd.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=OmMqHldAX5dIoDzpgnB2QJy4r8nEVWlTlfetA2IJAKm6m8tM6TUQifV54p7s08GMDard8+7RgZwDC
+	 MgdAImK/qi8cNmuYvqMGWaOk2K5ZzGZ/itkoVBe5JNKp4LcVkWLmWY0k4PTcK9/XOWW8gjbclMkh+p
+	 dd/WMx49j93ZQp2s=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b0ff2b6983-5d300;
+	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
+X-RM-TRANSID:2ee66b0ff2b6983-5d300
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0ff2a10f2-42dcd;
+	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
+X-RM-TRANSID:2ee86b0ff2a10f2-42dcd
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Quentin Monnet <qmo@kernel.org>,
+	Martin Karsten <mkarsten@uwaterloo.ca>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: update RX queue kobjects during device unregistration
+Date: Wed,  2 Dec 2026 02:27:44 -0800
+Message-ID: <20261202102744.31020-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -111,211 +87,93 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E76:EE_|CY8PR12MB8363:EE_
-X-MS-Office365-Filtering-Correlation-Id: 813f560a-e821-436e-d77c-08df505d7643
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|23010399003|22082099003|18002099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261021121427099003|261021123027099003|261022105027099003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|11063799006|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	+1rj8AWTFOkLcXEP9clRMHJl9KPckSo4J30ZRfwI/pICyw6hkCUrEZbjMnqX2odqc5037pZ/KSCro6QQWD4OLHyyGqJxCSrwhh63Yky0UuW0TA2WKnLftcYtWF6Wy3Bd6PkOqw55NSMD8Hn/8O4mSPm+aZM9ymedjW8lnPAvetR2ziQLvb55Tm16DwMaMvnXPNLyZXGx7PcXRix3W4L6b6XedSfYlGv0pD9NHqvyaNpMnqHS2uSUwy+RB0FtPQd1n3k1hh6NiQrCSpYy8K1b6nK4QuOTHn6KlKXHjbZBCv7KbcYzL7Q/H/r/uYAyeukBbrTYtE7FrA7xehLS+N+0mIydVG4HZa4+aSKVrVq0KyhBO1UgSOTXy37x9bU9mpItbn+80B3ctHPZm1IGsW3fk3TwV626vqwlyqQ6iynUrLAFTkwVed97I6vaLPjW+7S96eIQo04PJoOQkM8lS5dFkV6mH0ylwUdRayyBCJHPs2LkZAIaTi0n9E+AzJItAioZ7WLGBaerjZDqTeiKMjLcZgA9ChpEl+OrkfmUt0yz3mp+zys50xmH257ljsbf56rPaPD+d69fo03U+Iknqw2XIfmAIrNvhyemaMtnUSLqyLSFHRD7tXUzOR4VhKu2JVxmySXUMNXWOoIL2cJna7eN/7CTSNCe3+a8bi0cX7pli40IUMr3dVmgoVLt4Ypq4N8jmCu78QH2dHs4BnxBkfVaoA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(23010399003)(22082099003)(18002099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	pcMa9BPolvPvIDj/copzYCPT8TDB0SSozLY1FHnbg++MKPnl45i4cdp/8iZ90jPV7c64oyM0+VxTg4/rkTKvFJpE44jbCGnUKPEwMXwSrXvKcdf0kDip2c12zZYxoI6LkUtIK7nPK/lEhWFbjiifDah+Duybh7bAM40k5UsPZYG9MScA9okwTYyiN8aMBtQUytrmrCSEtc0unzSrTVg5OYv+YbABUJXJ1z3wryaFOAV8OaWGgbpKbPSXYbz6gj423m7xfcocPudhCcqzN+3jaWgEhRqTHVWXJv7k23cW5Qqe9+kyv8sW7R9kMbubt3BsOp99sFW5MJoqpJpq2W9fBGegC9s3YFaA5o0Y713Yy9G3N95CZmM0BYtNCUziNGr79EUfducsrrTvpQckl2+iDLkd1OHPa0zV+9n5b6zQibSMV943xqPdgaygdCqlDOQI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:17:25.5339
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 813f560a-e821-436e-d77c-08df505d7643
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E76.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8363
 
-Integrate userptr into the blob resource creation ioctl.
+When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
+calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
+(such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
+only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
+while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
+then leaks the extra RX queue kobjects and their netdev references,
+hanging unregister with "waiting for eth0 to become free. Usage count
+= 2".
 
-- A non-zero userptr selects virtio_gpu_userptr_create()
-- Reject userptr unless blob_mem is VIRTGPU_BLOB_MEM_GUEST, and reject
-  it together with VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE
-- Reject VIRTGPU_BLOB_FLAG_USE_READONLY unless the device
-  advertised VIRTIO_GPU_F_BLOB_READONLY
-- Round blob sizes up to the larger of the host and guest page sizes
-  instead of rejecting sizes not aligned to blob_alignment, and require
-  the userptr address to be aligned to blob_alignment
-- Advertise VIRTGPU_PARAM_USERPTR and VIRTGPU_PARAM_BLOB_READONLY
-- Add VIRTIO_GPU_F_BLOB_READONLY to the driver's features[] array
+Update RX queue kobjects under NETREG_UNREGISTERING too, matching
+netif_set_real_num_tx_queues() from
+commit 5c56580b74e5 ("net: Adjust TX queue kobjects if number of queues
+changes during unregister").
 
-Signed-off-by: Honglei Huang <honghuan@amd.com>
+Like netdev_queue_update_kobjects(), warn in
+net_rx_queue_update_kobjects() if new_num > old_num during
+NETREG_UNREGISTERING. Also return -EINVAL there: once
+remove_queue_kobjects() has released dev->queues_kset and set
+real_num_rx_queues to 0, any later call would add kobjects to the
+released kset and take netdev references that are never dropped.
+No in-tree caller is known to grow RX queues during unregister.
+
+Found and verified by unbinding virtio_net with XDP attached in an
+x86_64 KVM guest (KASAN + NET_DEV_REFCNT_TRACKER).
+
+Fixes: bd0b2e7fe611 ("net: xdp: make the stack take care of the tear down")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- drivers/gpu/drm/virtio/virtgpu_debugfs.c |  1 +
- drivers/gpu/drm/virtio/virtgpu_drv.c     |  1 +
- drivers/gpu/drm/virtio/virtgpu_ioctl.c   | 52 ++++++++++++++++++++----
- drivers/gpu/drm/virtio/virtgpu_kms.c     |  8 +++-
- 4 files changed, 52 insertions(+), 10 deletions(-)
+v2:
+  - warn and return -EINVAL in net_rx_queue_update_kobjects() if
+    new_num > old_num during NETREG_UNREGISTERING (Sashiko review)
+  - add missing BPF/XDP maintainers to Cc (cc_maintainers)
+v1: https://lore.kernel.org/netdev/20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com/
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_debugfs.c b/drivers/gpu/drm/virtio/virtgpu_debugfs.c
-index 3a68a16b58a..b8b9b405844 100644
---- a/drivers/gpu/drm/virtio/virtgpu_debugfs.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_debugfs.c
-@@ -55,6 +55,7 @@ static int virtio_gpu_features(struct seq_file *m, void *data)
- 			    vgdev->has_resource_assign_uuid);
- 
- 	virtio_gpu_add_bool(m, "blob resources", vgdev->has_resource_blob);
-+	virtio_gpu_add_bool(m, "blob readonly", vgdev->has_blob_readonly);
- 	virtio_gpu_add_bool(m, "context init", vgdev->has_context_init);
- 	virtio_gpu_add_int(m, "cap sets", vgdev->num_capsets);
- 	virtio_gpu_add_int(m, "scanouts", vgdev->num_scanouts);
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff..a97ef7a595a 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -182,6 +182,7 @@ static unsigned int features[] = {
- 	VIRTIO_GPU_F_RESOURCE_BLOB,
- 	VIRTIO_GPU_F_CONTEXT_INIT,
- 	VIRTIO_GPU_F_BLOB_ALIGNMENT,
-+	VIRTIO_GPU_F_BLOB_READONLY,
- };
- 
- #ifdef CONFIG_PM_SLEEP
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b35..454d0e9a7d5 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -36,7 +36,10 @@
- 
- #define VIRTGPU_BLOB_FLAG_USE_MASK (VIRTGPU_BLOB_FLAG_USE_MAPPABLE | \
- 				    VIRTGPU_BLOB_FLAG_USE_SHAREABLE | \
--				    VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE)
-+				    VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE | \
-+				    VIRTGPU_BLOB_FLAG_USE_READONLY)
-+
-+#define VIRTGPU_BLOB_HINT_MASK DRM_VIRTGPU_BLOB_FLAG_HINT_DEFER_MAPPING
- 
- /* Must be called with &virtio_gpu_fpriv.struct_mutex held. */
- static void virtio_gpu_create_context_locked(struct virtio_gpu_device *vgdev,
-@@ -122,6 +125,12 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
- 			return -ENOENT;
- 		value = vgdev->blob_alignment;
- 		break;
-+	case VIRTGPU_PARAM_USERPTR:
-+		value = 1;
-+		break;
-+	case VIRTGPU_PARAM_BLOB_READONLY:
-+		value = vgdev->has_blob_readonly ? 1 : 0;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -496,11 +505,29 @@ static int verify_blob(struct virtio_gpu_device *vgdev,
- 	if (rc_blob->blob_flags & ~VIRTGPU_BLOB_FLAG_USE_MASK)
+The root cause was analyzed with the help of an AI coding assistant.
+
+Testing on x86_64 KVM (net e1055cbfd6eb, KASAN + NET_DEV_REFCNT_TRACKER;
+net/core/dev.c and net-sysfs.c are unchanged up to ef3e21c61baa):
+- before: unbinding virtio_net with XDP hangs ("Usage count = 2");
+- v2: unbind with XDP, without XDP, and with an AF_XDP socket on the XDP
+  queue all succeed with no KASAN, WARN or ref_tracker reports;
+- W=1 net/core/{dev,net-sysfs}.o clean on x86_64 and arm64;
+- not tested: the new grow-during-unregister guard itself (no in-tree
+  caller reaches it), other drivers, CONFIG_SYSFS=n.
+
+ net/core/dev.c       | 3 ++-
+ net/core/net-sysfs.c | 8 ++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/net/core/dev.c b/net/core/dev.c
+index cd0796a1dbfdf..09047ae78da76 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3341,7 +3341,8 @@ int netif_set_real_num_rx_queues(struct net_device *dev, unsigned int rxq)
+ 	if (rxq < 1 || rxq > dev->num_rx_queues)
  		return -EINVAL;
  
-+	if (rc_blob->blob_hints & ~VIRTGPU_BLOB_HINT_MASK)
-+		return -EINVAL;
-+
- 	if (rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE) {
- 		if (!vgdev->has_resource_assign_uuid)
- 			return -EINVAL;
- 	}
+-	if (dev->reg_state == NETREG_REGISTERED) {
++	if (dev->reg_state == NETREG_REGISTERED ||
++	    dev->reg_state == NETREG_UNREGISTERING) {
+ 		netdev_assert_locked_ops_compat(dev);
  
-+	if (rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_USE_READONLY) {
-+		if (!vgdev->has_blob_readonly)
-+			return -EINVAL;
-+	}
-+
-+	/*
-+	 * Userptr objects cannot be exported, so a cross-device UUID is
-+	 * useless for them and would pin the pages until the UUID command
-+	 * completes, even if handle creation fails before any queue kick.
+ 		rc = net_rx_queue_update_kobjects(dev, dev->real_num_rx_queues,
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5c0402389c6d1..69e9966069b1f 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1328,6 +1328,14 @@ net_rx_queue_update_kobjects(struct net_device *dev, int old_num, int new_num)
+ 	int i;
+ 	int error = 0;
+ 
++	/* Rx queue kobjects are allowed to be updated when a device is being
++	 * unregistered, but solely to remove queues. Any path adding queues
++	 * should be fixed.
 +	 */
-+	if (rc_blob->userptr &&
-+	    (rc_blob->blob_mem != VIRTGPU_BLOB_MEM_GUEST ||
-+	     (rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE)))
++	if (WARN(dev->reg_state == NETREG_UNREGISTERING && new_num > old_num,
++		 "New queues can't be registered after device unregistration."))
 +		return -EINVAL;
 +
- 	switch (rc_blob->blob_mem) {
- 	case VIRTGPU_BLOB_MEM_GUEST:
- 		*guest_blob = true;
-@@ -538,10 +565,16 @@ static int verify_blob(struct virtio_gpu_device *vgdev,
- 	params->blob = true;
- 	params->blob_flags = rc_blob->blob_flags;
- 	params->blob_hints = rc_blob->blob_hints;
-+	params->userptr = rc_blob->userptr;
- 
--	if (vgdev->has_blob_alignment &&
--	    !IS_ALIGNED(params->size, vgdev->blob_alignment))
--		return -EINVAL;
-+	if (vgdev->has_blob_alignment) {
-+		params->size = ALIGN(params->size,
-+				     max_t(uint32_t, vgdev->blob_alignment,
-+					   PAGE_SIZE));
-+
-+		if (!IS_ALIGNED(params->userptr, vgdev->blob_alignment))
-+			return -EINVAL;
-+	}
- 
- 	return 0;
- }
-@@ -561,9 +594,10 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
- 
--	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
--			&guest_blob, &host3d_blob))
--		return -EINVAL;
-+	ret = verify_blob(vgdev, vfpriv, &params, rc_blob,
-+			  &guest_blob, &host3d_blob);
-+	if (ret)
-+		return ret;
- 
- 	if (vgdev->has_virgl_3d)
- 		virtio_gpu_create_context(dev, file);
-@@ -581,7 +615,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 				      vfpriv->ctx_id, NULL, NULL);
- 	}
- 
--	if (guest_blob)
-+	if (guest_blob && params.userptr)
-+		ret = virtio_gpu_userptr_create(vgdev, file, &params, &bo);
-+	else if (guest_blob)
- 		ret = virtio_gpu_object_create(vgdev, &params, &bo, NULL);
- 	else if (!guest_blob && host3d_blob)
- 		ret = virtio_gpu_vram_create(vgdev, &params, &bo);
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a2..06c2bded49a 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -249,15 +249,19 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- 		vgdev->blob_alignment = blob_alignment;
- 	}
- 
-+	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_BLOB_READONLY))
-+		vgdev->has_blob_readonly = true;
-+
- 	DRM_INFO("features: %cvirgl %cedid %cresource_blob %chost_visible",
- 		 vgdev->has_virgl_3d    ? '+' : '-',
- 		 vgdev->has_edid        ? '+' : '-',
- 		 vgdev->has_resource_blob ? '+' : '-',
- 		 vgdev->has_host_visible ? '+' : '-');
- 
--	DRM_INFO("features: %ccontext_init %cblob_alignment\n",
-+	DRM_INFO("features: %ccontext_init %cblob_alignment %cblob_readonly\n",
- 		 vgdev->has_context_init ? '+' : '-',
--		 vgdev->has_blob_alignment ? '+' : '-');
-+		 vgdev->has_blob_alignment ? '+' : '-',
-+		 vgdev->has_blob_readonly ? '+' : '-');
- 
- 	ret = virtio_gpu_find_vqs(vgdev);
- 	if (ret) {
+ #ifndef CONFIG_RPS
+ 	if (!dev->sysfs_rx_queue_group)
+ 		return 0;
+
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
 -- 
-2.34.1
+2.43.0
+
+
 
