@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173685;
-	b=jpMrD7AydaSuDV9tYdcqFHS+LqNy+QIXBSHYt1Cz0wkw/U36dUklELBpblne9GA6b493
-	 Qizz77752jzzXV6sQCG5GvXD/TfGyqtExEfjxs/j3ot9/9R/txVq2wvaoTzbp0B1dVnuE
-	 5f9eSvO0bs/0TXUNIUMGUpdASBJ7GsS/lfE71c82yLMXkyAf50ZaULJJhRy298PAjFgx2
-	 t3IsVvI3G2FyVFsDa88+wzQ8x24N4PE5rSfh9lxMDq8maM7mih5oqdnVhnjd05prHDlew
-	 8TrNeHzXourU3YnZHtVQBAGiRyXIkERZJZh4XpUcE0NXDYj1MK6K2ANjmsratSrgYbA==
+	t=1796173688;
+	b=wdci6MbtXcAwThZBZ09Y0t1NIJkHUNMzPtErzCdh0POixaVEez57afZ7D2gvcbMhWJxl
+	 1SZbbuO0bPoz41IJFtefc3m8sgxznwgFtYwZcW30EHUGSXwq8nuo63LSUEoNJSs3+U87I
+	 WPlueW67f19mEP+fJ+XPZveJe9C8rsJ8xaDnh0cgdFqC4GvZOSSgI/EmFBlHWJVql/5dd
+	 iYARMnzV2b+G80jvzDaOYx2ojD0GznCWji/t5i+Blfak8NIZmPfiqpybUBW0aoF6n+Le0
+	 fWbHKiC2LIPf7ogT/afp2mvwhyu4tbKwwErqGENljhgbIGg/ZHqtg77g1xGY9A9tBlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173685;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=8j34Flly6CKaf15aPk93GwITaoioLMNIJUojgnYM5Gk=;
-	b=vtCdeI+tRL9MF8dYZx6e1KGf5SNN2KDocXuYSNCcBl7+t79RyO1ZaaMal6xCWEmnINSu
-	 aSGoPCMd2I0JM1+VwYhp1WZ1qDzdVOb75dD6XIVBIpoYJhZ2jxYqIPjW1fE1xh7ESFVIB
-	 8VK9HqenVRPqC2oQtDm03SK1D0OS3zdBiZdiZ6rx75t4i2Ky+mDdUdYaIKODI354TE69r
-	 x2j05vE/WAN4jotQ2h9X8ooQd9nBjJ/tzco538TLBFTT9nl/P/ZpTytRyGMj7RiBIqF0P
-	 c8grG1/Ih7IcrIRo63APd2tXWxTIvXickVzgN7MdC7GE7p5eqIRL8loNOlUfsA1BSmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173688;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=P0kQ/efCzzq6E7tbAg3WWaB+I/B1Xh8byB28KBnEqDE=;
+	b=DeJx0Zf9x5JQV0Nq7fPmQnc5s1mlPVM+O+1FYXsfQXOsas4H46apGooDT3h8cCouGSHZ
+	 cWrJGrKmhxdhu02lyponOuSzm9HaMhx5fPwzZyhOP25qG7fXijJ8D6wSCOyDzCzVPt92u
+	 xA9VJ9vtYd+FnQg+ptYZ2Vfh7Ta7zNsd3cPo1dZ7o4xsppt+ClguDbdgf2uN5yX1cOImw
+	 LnkI8u91A0fsb4ePpzARfiy1IlwpHwQ87VIgdVDRr5dz+IVYqHp7GHdAbPmigv1H+l+QN
+	 jyR4deWQHQO9u5XIa9QK7wwRQ7P6iDVASPMbMWYal9l8d3sYHiCz3yjB1Wf1zfmnrKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FGRDYbUL;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kNEWNm2T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB4F606A31A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 01:08:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB4F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F353E606A325;
+	Wed,  2 Dec 2026 01:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=FGRDYbUL
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NUjaN2294448;
-	Tue, 1 Dec 2026 17:08:01 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=8j34Flly6CK
-	af15aPk93GwITaoioLMNIJUojgnYM5Gk=; b=FGRDYbULcVGuMvLag1H7c+2OHkE
-	k+OmrTuTeZMaiNC9P4zqFcABmp4+aiRQfGnVpk3X2nakZbBDYAW12MPaTshaPHR8
-	APpaPo4rIEFo2Lmyr3W94Hcw8nKBz3JDlf2gDf/q3sy23io2vP2cnu/T403jG3VY
-	xKcWcsJ3ersUKA/4NM46fONVW8EHUo/JkVsCwwyU4IkVKX9hLizCaXwwRWMalWBY
-	1oR/fVRf8pUjmE0mlN5L2wCHPAmfXneGSfFlSyxWX58MbcVL8aJf/BaW1EE8bUa+
-	Z3DOG6SpEvS4Y1Pfc6xvT/3Rt8PbkOcw/3UF/akfGjENMblzoiZ+fXJAM8A==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9qxfq57c-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 01 Dec 2026 17:08:01 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
- 2026 01:08:00 +0000
-Date: Tue, 1 Dec 2026 17:08:00 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>,
-        Simon Horman
-	<horms@kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <kvm@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
-Message-ID: <aw9vcA4WfPKay5Cm@devvm29614.prn0.facebook.com>
-References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
- <20261201073815-mutt-send-email-mst@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kNEWNm2T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E221F00923;
+	Wed,  2 Dec 2026 01:08:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796173687;
+	bh=P0kQ/efCzzq6E7tbAg3WWaB+I/B1Xh8byB28KBnEqDE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kNEWNm2TyvYjNIrPLhUF0HQ8meVVQ9WN5Kccd53fP/pIMDGs3rxa9d4MJEAPl9Y+I
+	 xXKWfzjMxW5Z2MTzu3dPY4laH25MOxadf7bLdjpJ2mmbQMrX5QHH8EmaQ0sPYUGvxm
+	 BOfIYDzIeO4rysalDwyuq9BesT4foQgaKqHBZea0ZCyfwFR6UCzDySOERbx/VxyVfH
+	 0n7tBHXxicQAmnURMTpUFyCTlKCpIpjPcp66Bxn9cKlODqlOjbU01hmFHOjanUsAp6
+	 lAT/pujPfCTBsiXcZPLd2fFFdAWL2kOROtkW1AFQCTbYo28eKjoqLm1BaI9j8Yd08s
+	 J5zOGar3OFF3A==
+Message-ID: <sashiko-outbox-244569@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bobby Eshleman" <bobbyeshleman@meta.com>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 01:08:07 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,49 +61,134 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201073815-mutt-send-email-mst@kernel.org>
-X-Authority-Analysis: v=2.4 cv=M/HYuCws c=1 sm=1 tr=0 ts=6b0f6f71 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8
- a=20KFwNOVAAAA:8 a=6NUxBcJ-_MTqTKn_K7YA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNCBTYWx0ZWRfXyY/kYSXNXetT
- WU7CAr/aQ8603yKRVdgm05+KbMC9wa8QhC52rQftdskiAS5qjj7HTy4vSIl/Tyy93v1tL/f5YXY
- R7aKM91kBWoymdbP9GDPdpISWF47Qa8=
-X-Proofpoint-GUID: Zf_BS3VB_0PBuxPDf-AwtieDGzEpGWUt
-X-Proofpoint-ORIG-GUID: Zf_BS3VB_0PBuxPDf-AwtieDGzEpGWUt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNCBTYWx0ZWRfX6UgVAoej1tq0
- wIVWSfyDFkoxRlRuV6Sh3kFXI4BYe4iRARy/IR/y8u0o6lsgGvoLgcQAHzpa9HQ+AGCifUXa//m
- R0ff/RxdFUvuofhbA5fxUQIA6rU7T8EzR1MaRlrSMXF/dcEzJIDqO1AFJSxo17hP1Kg6V7Ex1+w
- ESTl0sX31+Dtbles2VfLKn+C9gGEhtQCwaNIpiJSuv6iGQkdKie3vJN/ZSQmDsa2E66K9WdOaf0
- Fr35z1o+klQJt9q2isJAR7P3+Yu04UA/5aelFYmWM1hnrLHNn22z7fqvsQp9Ux5rC8OMIdHO6Rz
- ZI6bE0qnu5F3di6ZpCaoUN8dMtpsUPYkEXJTjFlFLAb2Rakpc5IvA/c2QEbu65VfwiHjK0vsF6t
- Cm7Z+oCIpBYYHm5xeEBDqCcAWE+cPsuGY+jBAuTlDsp982ma3VPaN5mehY5Vb1LTJ2KwqC7PUAy
- nXZKxF7BW885M1T54hw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
 
-On Tue, Dec 01, 2026 at 07:38:41AM -0500, Michael S. Tsirkin wrote:
-> On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
-> > Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-> > VHOST VSOCK DRIVER to further help with patch review and ongoing
-> > maintenance.
-> > 
-> > For context, discussed offlist with Stefano and Stefan beforehand.
-> > 
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> 
-> 
-> Acked-by: Michael S. Tsirkin <mst@redhat.com>
-> 
-> Thanks Bobby for volunteering to help with this effort!
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] vsock: race between vsock_maybe_set_connected() and netns reset
+  corrupts connect()
+- [Medium] vsock/virtio: swept sockets can still send packets after
+  device reassign
+--
 
-Thanks Michael, I'm looking forward to further collab!
+commit 8a88d97e551b287b3bd8b7283a009a1e7f59f9be
+Author: Bobby Eshleman <bobbyeshleman@meta.com>
 
-Best,
-Bobby
+vsock/virtio: support guest device network namespace
+
+This commit allows assigning the guest virtio-vsock device to a network
+namespace, updating socket reachability checks and handshake insertion in
+virtio_transport.
+
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
+io_transport_common.c
+> index 027fe41c676aa..c8049dd80cbcd 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -295,6 +295,9 @@ static struct sk_buff *virtio_transport_alloc_skb(str=
+uct virtio_vsock_pkt_info *
+>   * since a socket assigned to a transport is required.
+>   *
+>   * Do not use on listener sockets!
+> + *
+> + * This checks that the socket can reach the g2h device, so device-only =
+replies
+> + * such as virtio_transport_reset_no_sock() must keep not using this pat=
+h.
+>   */
+>  static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+>  					  struct virtio_vsock_pkt_info *info)
+> @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsoc=
+k_sock *vsk,
+>  	if (unlikely(!t_ops))
+>  		return -EFAULT;
+> =20
+> +	if (!vsock_g2h_reachable_sk(vsk))
+> +		return -ENETUNREACH;
+
+[Severity: Medium]
+Can a socket that was swept by VSOCK_CMD_DEV_NETNS_SET still send packets
+if the device is later reassigned back to a reachable namespace?
+
+vsock_g2h_reset_unreachable_sk() resets unreachable sockets to TCP_CLOSE
+while leaving sock->state as SS_CONNECTED.  vsock_g2h_reachable_sk() only
+checks whether sock_net(sk) can currently reach vsock_g2h_net, not whether
+the socket itself was already closed by an earlier sweep.  If the device
+moves back to a reachable namespace (such as init_net) before the socket
+fd is closed, paths that do not check sk->sk_state, such as
+vsock_shutdown() or virtio_transport_notify_set_rcvlowat(), pass this
+check and transmit VIRTIO_VSOCK_OP_SHUTDOWN or
+VIRTIO_VSOCK_OP_CREDIT_UPDATE from a dead TCP_CLOSE socket.
+
+> @@ -1468,8 +1474,8 @@ void virtio_transport_release(struct vsock_sock *vs=
+k)
+>  EXPORT_SYMBOL_GPL(virtio_transport_release);
+> =20
+>  static int
+> -virtio_transport_recv_connecting(struct sock *sk,
+> -				 struct sk_buff *skb)
+> +virtio_transport_recv_connecting(struct sock *sk, struct sk_buff *skb,
+> +				 struct virtio_transport *t)
+>  {
+>  	struct virtio_vsock_hdr *hdr =3D virtio_vsock_hdr(skb);
+>  	struct vsock_sock *vsk =3D vsock_sk(sk);
+> @@ -1478,9 +1484,18 @@ virtio_transport_recv_connecting(struct sock *sk,
+> =20
+>  	switch (le16_to_cpu(hdr->op)) {
+>  	case VIRTIO_VSOCK_OP_RESPONSE:
+> -		sk->sk_state =3D TCP_ESTABLISHED;
+> +		if (!vsock_maybe_set_connected(vsk)) {
+> +			/* The net arg is required but unused: only g2h can fail
+> +			 * vsock_maybe_set_connected(), and g2h
+> +			 * virtio_transport_reset_no_sock() ignores the net arg.
+> +			 */
+> +			virtio_transport_reset_no_sock(t, skb, sock_net(sk));
+> +			skerr =3D ECONNRESET;
+> +			err =3D -ENETUNREACH;
+> +			goto close;
+> +		}
+> +
+>  		sk->sk_socket->state =3D SS_CONNECTED;
+> -		vsock_insert_connected(vsk);
+>  		sk->sk_state_change(sk);
+>  		break;
+
+[Severity: High]
+Can a namespace assign sweep right after vsock_maybe_set_connected() leave
+vsk in vsock_connected_table while vsock_connect() resets sock->state to
+SS_UNCONNECTED?
+
+CPU0 (client connect)             CPU1 (rx_work / netns assign)
+vsock_connect()
+  sk->sk_state =3D TCP_SYN_SENT
+  sock->state =3D SS_CONNECTING
+  release_sock(sk)
+  schedule_timeout()
+                                  virtio_transport_recv_connecting()
+                                    vsock_maybe_set_connected(vsk)
+                                      sk->sk_state =3D TCP_ESTABLISHED
+                                      __vsock_insert_connected(list, vsk)
+                                    sock->state =3D SS_CONNECTED
+                                  ...
+                                  vsock_g2h_net_assign()
+                                    vsock_g2h_reset_unreachable_sk(sk)
+                                      sk->sk_state =3D TCP_CLOSE
+                                      sk->sk_err =3D ECONNRESET
+  lock_sock(sk)
+  if (sk->sk_state =3D=3D TCP_ESTABLISHED ||
+      sk->sk_state =3D=3D TCP_CLOSING) // false
+  ...
+  err =3D sock_error(sk) // -ECONNRESET
+  sock->state =3D SS_UNCONNECTED  <-- vsk still in vsock_connected_table
+
+Because vsock_g2h_reset_unreachable_sk() runs under vsock_table_lock
+without lock_sock(sk) and sets sk->sk_state to TCP_CLOSE rather than
+TCP_CLOSING, vsock_connect() does not recognize that the socket was
+already established and inserted into vsock_connected_table.  Resetting
+sock->state to SS_UNCONNECTED allows a second connect() on the same fd to
+call __vsock_insert_connected() again on the already-linked
+vsk->connected_table node, corrupting vsock_connected_table and leaking a
+socket reference.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-vsock-gues=
+t-ns-v8-0-5fff852d325b@meta.com?part=3D5
