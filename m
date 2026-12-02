@@ -1,105 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200393;
-	b=m6CXRUqgzHlWFobo1Vz2BXKg+3tHuiWAmWCVl1lycpO1uXZU6TJCxRkSLwToiAMDtvyh
-	 QvvYq+JO/TVFYkC8yIHPteBbT5gF2RuEQyN+jPtEXQmWbDCi58z+PD1QgS56UkixD2aq2
-	 GA/9yL/gboRfc3cb7b154RCyxza682jFJDS1iRQB9vxpBou77uBxU213OLQCmkzRmzWbB
-	 19CvoZT5ih1WufT+vTJCa1fdGOB/zYtGTvTcqg9YfWVME818/YrKvDLsdzlS/fSUMaFhq
-	 On8xoYqJD1x/m0TuXHx1Yl/TZedQTrkXzuMChC+OPgcwT+RnKTzZfVNtt7skG4S9Y7g==
+	t=1796200636;
+	b=UjM/JinS9icxmfEDShYAEhdEOoQg8I7ge1M9K+87SzLOzJdWoHZlx1/skMY74wx2G3pm
+	 yQysJtP1HkRsjY5fVDPVasn1MpIf6adOfwG23EmXWSwJcmCBtSe8q7BMMpCVlScApo4Cm
+	 MfRqo/eP8DPdKawLj/PFuLYeiiQHLa/ZLRd9O/8JBAOG3pjrS5DqDmeP1LMnCEb4moO52
+	 bXueW0JCXRnj0XfhyRKUzamaIAmYsWSBQEbY9n2fodPpCMktdIgbywioCOb78jnKannRa
+	 MemPuFrU6IwT68J3L9KkwzTrhqCCYeEA1xTX+rDTnk7T0OxpBzazaLSb665riE6+JmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200393;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-	b=B0axVtXdwmK00INqicSU2cC2OV+6NzFh2djxU3RijA30Nta7cqmd7U3z9ahRCjeFzbOB
-	 ZpTCHYLd8+eS6TY/o/j5ijFlwTEXfcZOIZxn/gNez3M4MIMTQYWQFCZAEds7qtkK7fHWW
-	 ZUW0nhvTDQObBEHeA5ZFyBpHkbEOijPHmEpZKnTJ3dPdnHofcHgCo8/BCzjkxJj8YO0rx
-	 pO+6qctBsIVuYXAoI98yqsFxAolKFWjKRdA8g9B8yKOriO90Lcdm19ePtA4JGLVZF+Mfq
-	 gbqcUyxBcj5ohcsi0unQpVhjAQz9Ffs7MXSZW+QicS5tyZ+uhYKH4Oc8HRG5Xf9kXmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200636;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=y6ewwwk4cb/JUZbHxLNwMyOgmjBC+ZSMYM1KqVu7b5M=;
+	b=pwjJoqsNFID/i07Zvqme6MK2cGcphXarg/2+KeY/b1XxQr0WLZ0rizEBPBkUgsB/p2ik
+	 bYjB4e88EAkp8khz+3867mwD25gs3qu+X8wJ0BoWXTIB0BQ9rFhEo/0oEW4XnB+1KiWab
+	 4ibdLvVCddpDdpw/AHIGGyTtSTsKxDeLVJkniEfzs6U6XeTPfBAzgLGo82XLoK5W5Qq4C
+	 m+ABTRTrjRvBaSH9No0/KZNOnVIYWI1YODzJLmW3HLYsbVuFbn7R+nQUVWFofLJY3gzic
+	 9QMpWHa7tmMrd0DCN33Wy+cyCAp7rREbWpfcjlr0jp9n49rwprMNXw3NqbWKFlbsdPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D2Roz2KU;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CbMrLDCi;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA988606A323
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 08:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA988606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 714AC606A327
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 08:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 714AC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=D2Roz2KU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796200392;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-	b=D2Roz2KUhpBzyJlel+wEYEBee/0NvUSSqPi0KMOQWrhZnHbT1qWnKyxUpZCdFTm8YGqQy0
-	CicAVLKS6oezesrGPXiilMX1nUzS1fgQssRqgyC4idDaL5t6Kinv1wwhZOB9qsIbFay9Qu
-	aGFskN2qsEcwRVKPia1qsd6FS1BdbIg=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-611-5RWdnTQ8NQ-Palz8OeK-OA-1; Wed, 2 Dec 2026 08:33:10 +0000
-X-MC-Unique: 5RWdnTQ8NQ-Palz8OeK-OA-1
-X-Mimecast-MFC-AGG-ID: 5RWdnTQ8NQ-Palz8OeK-OA_1796200389
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204ac318aso60647685e9.2
-        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 00:33:10 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200389; x=1796805189;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/0AmPpbcyGn/O2z/7ud5OogBo2+s0BPVMn1lhg1sEbA=;
-        b=ij2LQziBsyu2UVsD5CfA2NhcTcIDbn90nLMh4IADXg/oPo/RJ3YYk/EoArNvEjGUIl
-         aO3sE/DiDVbWjDg5qny9eEOAHdbwsLKvYDz9UUZJX6yWMGkxqhwip2/P3Z4wQjWGtT4b
-         YVQw1Nf0+XJy9TnUe4mxkFFRHY7iZlamVR1qIEm6Q0ulw8AuMW8zZJXm/LUqKASIsPZ0
-         Mg1STa3XyUn9CfcxPh7BTqOoBSBbqH4GPkkDbjxwIyKFmaOHq6yIyUNNBb/EZ/6xGkFr
-         Tknk++4vH4UPIgkJHpssSigu83SNHd4XsC3uRrN6GbU6/kQVViFLRnY8lB7S0m1Yf12y
-         Ud3g==
-X-Forwarded-Encrypted: i=1; AL+hErEuVWxFrd3NKd8TX2x95Yt4v32dGMtKWOtQxJsiMtbOeglW2T8JKeYc7U+2qnCYgj5mYm+5AQZH2fbbODPe4A==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9bnbL/smNktKWfA70Qu+EJDvtLwzh457okMc2nNn8OJ3CP85aX
-	woO9dVE3KEMxduD2I6ERLweaohVQYyb6vGEWPY680qjZ6JIKYsSK/j2UAPg9LTIZOw9pDeBq/l/
-	JiacHt4mF4Y2irLUu6LGPV2fWmqbw40yktB3kAwUaIJlq25Cehzjt4sWBPUsKuWIz8Cjl
-X-Gm-Gg: AZFdTZd/ZGb5RURwG3A2Xh2IkXRlyW9SOSgHmYLisFnQt04kNIxM8Fck3I/ueCEcpCB
-	Qcs9+RW/hDZEdJxK0aXPQMR3pV54r45T5dac+DXbR8H+cC2KDF2K73nV9yC7I+1wHrzcDnv/X4w
-	LukwRVHNYh6IrEhzcumuJodB+fQ+zwr/2bGlwQNewMgGv1h79Yla0NciITlnl32qWHPrqEEhHWh
-	IAwFOQLNX7cujchGnDa13S1sLKbxEcZtX5ZN5ZIIGtw6SdbIOe86IAYYwVvSUIw4YEsPow4NFW8
-	r2Ilk3e5V96EG6RqAD+p6uKQb+QO1+gvWM4ZEaO9sARGdjJ2ScYW+SR7yn/cQ0YC731Cdn7thKh
-	yZfzm6u+WW3Y6HiYqx2HclLMFyUUA3CXScY77xDkIcA==
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr361722605e9.32.1796200389085;
-        Wed, 02 Dec 2026 00:33:09 -0800 (PST)
-X-Received: by 2002:a05:600c:a117:b0:4bb:a5e1:7497 with SMTP id 5b1f17b1804b1-4bba5e18d83mr361722045e9.32.1796200388554;
-        Wed, 02 Dec 2026 00:33:08 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1069819475e9.10.2026.12.02.00.33.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:33:07 -0800 (PST)
-Date: Wed, 2 Dec 2026 03:33:05 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Eugenio Perez Martin <eperezma@redhat.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Seohyeon Maeng <bioloidgp@gmail.com>, minki@morningstarsec.dev,
-	YanXin Li <fadouse@pm.me>, Jason Wang <jasowangio@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org
-Subject: Re: [PATCH] vhost: reject used ring batches larger than the ring
-Message-ID: <20261202033151-mutt-send-email-mst@kernel.org>
-References: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
- <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=CbMrLDCi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796200633;
+	bh=bvB3iStdbhdGBw+fnPU3Qq5Gxx3Dl3N5pwsSJnHjCgc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=CbMrLDCi3QM6YFbOJr/zmgPC3CWHNrCz6xdnbmdIBM4py/bELLMX9KYCfgh+0MYAs
+	 5HcYiNC7+s508gEWoq8EiwaomQhKu3mTmiaEYhPWSrjQYiWFhnyvShgK6dBHye3s2O
+	 Ga2M8fK2JGzPn0My+wMHRE8Wi0xVYlHc95qtC7rXADkdCCZqDu1xJlN2HR8urlHH5G
+	 kMuRI8vyKKh0KkpOuGBbjA82xl/xL1BPf4jEI/YsxMoXYndcrjTcvSxwOm2NqHgK/W
+	 m9qb6b0fMy1AGXSm+tZPkMnWxSpsq7ImwWNka/5K6Ks18xW54ol9BF0vd47DINLlhv
+	 XC7MSaJvW9jcw==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id BC18B17E03F1;
+	Wed, 02 Dec 2026 09:37:12 +0100 (CET)
+Date: Wed, 2 Dec 2026 09:37:07 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: "Christian =?UTF-8?B?S8O2bmln?=" <ckoenig.leichtzumerken@gmail.com>
+Cc: christian.koenig@amd.com, tursulin@ursulin.net, phasta@mailbox.org,
+ dakr@kernel.org, erhan.bilgili@gmail.com, sumit.semwal@linaro.org,
+ alessio.belle@imgtec.com, luigi.santivetti@imgtec.com,
+ thierry.reding@kernel.org, mperttunen@nvidia.com, kraxel@redhat.com,
+ gurchetansingh@chromium.org, dri-devel@lists.freedesktop.org,
+ imagination@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ virtualization@lists.linux.dev
+Subject: Re: [PATCH] dma-buf: improve robustness of
+ dma_fence_unwrap_for_each
+Message-ID: <20261202093707.6967cdc3@fedora1.home>
+In-Reply-To: <20261201165600.9415-1-christian.koenig@amd.com>
+References: <20261201165600.9415-1-christian.koenig@amd.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -109,91 +76,66 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <CAJaqyWd2ZaZAie1-=-CFc0_L2LTehKvgV=cMA3cq9KiJ9qxxsQ@mail.gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 5rxv2EwwFrqQpctPn3boXmvVOViWptV55d-EYkMTJ1o_1796200389
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 09:15:43AM +0100, Eugenio Perez Martin wrote:
-> On Tue, Dec 1, 2026 at 11:19 PM Michael S. Tsirkin <mst@redhat.com> wrote:
-> >
-> > A compliant driver never has more than vq->num buffers in flight at
-> > once, so a batch accumulated before used->idx advances never exceeds
-> > vq->num.
-> >
-> > Reject used count > vq->num in
-> > vhost_add_used_n()/vhost_add_used_n_in_order().
-> >
-> > Cc: stable@vger.kernel.org
-> > Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
-> > Reported-by: minki@morningstarsec.dev
-> > Reported-by: YanXin Li <fadouse@pm.me>
-> > Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
-> > Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
-> > Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
-> > Cc: Jason Wang <jasowangio@gmail.com>
-> > Cc: Eugenio Pérez <eperezma@redhat.com>
-> > Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-> > ---
-> >  drivers/vhost/vhost.c | 12 ++++++++++++
-> >  1 file changed, 12 insertions(+)
-> >
-> > diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-> > index d1831f4e09981..a00151932e4e5 100644
-> > --- a/drivers/vhost/vhost.c
-> > +++ b/drivers/vhost/vhost.c
-> > @@ -3181,6 +3181,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
-> >  {
-> >         vring_used_elem_t __user *used;
-> >         u16 old, new = vq->last_used_idx;
-> > +       unsigned int total = 0;
-> >         int start, i;
-> >
-> >         if (!nheads)
-> > @@ -3189,6 +3190,12 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
-> >         start = vq->last_used_idx & (vq->num - 1);
-> >
-> >         for (i = 0; i < count; i++) {
-> > +               total += nheads[i];
-> > +               if (unlikely(total > vq->num)) {
-> > +                       vq_err(vq, "Added %u > %u used heads\n",
-> > +                              total, vq->num);
-> > +                       return -EINVAL;
-> > +               }
-> 
-> Putting the check here returns -EINVAL, but some buffers have
-> effectively been sent if the for loop ran any iterations. But the
-> caller cannot know how many buffers have been sent. Perhaps the check
-> should occur before the for loop, ensuring an all-or-nothing
-> operation?
+On Tue,  1 Dec 2026 17:55:59 +0100
+"Christian K=C3=B6nig" <ckoenig.leichtzumerken@gmail.com> wrote:
 
-That's an extra loop, and the driver is out of spec. Not worth the perf
-cost I'd say?
+> The macro dma_fence_unwrap_for_each() is used to deep dive into fences in
+> chain and array containers.
+>=20
+> To guarantee correct functionality it does this by keeping a reference to
+> chain elements in the iterator structure. But so far there was no well
+> defined cleanup procedure for the iterator when breaking out of the loop
+> early.
+>=20
+> Some code implemented dropping the reference manually, but Erhan now found
+> another issue in an error path in amdgpu.
+>=20
+> Fix this for good, provide a proper cleanup function which is
+> automatically used with a guard and remove the workarounds spread around
+> in the calling code.
+>=20
+> Signed-off-by: Christian K=C3=B6nig <christian.koenig@amd.com>
 
-> The caller is already broken if it performs this operation so this is
-> a little nitpick, but recovery is easier that way.
+Thanks for pushing that through, I've rebased my panthor changes on top
+and will post a new version shortly.
 
-Recovery is mostly reset anyway.
+> Reported-by: Erhan Bilgili <erhan.bilgili@gmail.com>
+> ---
+>  drivers/dma-buf/dma-buf.c                     |  5 +-
+>  drivers/dma-buf/dma-fence-unwrap.c            | 58 ++++++++++++-------
+>  drivers/dma-buf/st-dma-fence-unwrap.c         | 27 +++------
+>  drivers/dma-buf/sync_file.c                   |  5 +-
+>  .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   |  6 +-
+>  drivers/gpu/drm/imagination/pvr_sync.c        | 14 ++---
+>  drivers/gpu/drm/tegra/submit.c                |  6 +-
+>  drivers/gpu/drm/virtio/virtgpu_submit.c       |  7 +--
+>  include/linux/dma-fence-unwrap.h              | 35 ++++++-----
 
-> 
-> >                 if (vhost_put_used(vq, &heads[i], start, 1)) {
-> >                         vq_err(vq, "Failed to write used");
-> >                         return -EFAULT;
-> > @@ -3245,6 +3252,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
-> >         bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
-> >         int r;
-> >
-> > +       if (unlikely(count > vq->num)) {
-> > +               vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
-> > +               return -EINVAL;
-> > +       }
-> > +
-> >         if (!in_order || !nheads)
-> >                 r = vhost_add_used_n_ooo(vq, heads, count);
-> >         else
-> > --
-> > MST
-> >
+The core changes are
+
+Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
+
+just one comment below.
+
+
+> +/**
+> + * dma_fence_unwrap_cleanup - cleanup the cursor should we exit early
+> + * @cursor: current position inside the containers
+> + *
+> + * Drop the fence reference inside the cursor should we exit the unwrap =
+loop
+> + * early.
+> + */
+> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor)
+> +{
+> +	dma_fence_put(cursor->chain);
+> +}
+> +EXPORT_SYMBOL_GPL(dma_fence_unwrap_cleanup);
+
+This feels like a good candidate for a static inline declaration in
+dma-fence-unwrap.h. This way, the compiler can see through it and
+inline things. I guess LTO could to that too, but I tend to think it's
+slightly better when this sort of inlining is done at compile time.
