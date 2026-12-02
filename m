@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202111;
-	b=msZ9n7idJrdtySWAaDeMU9xflMcjlvYObxMYUOnbEX19GZ0f2BheqkDZyJcBp4RnMj4+
-	 Omwnsbg2SkCNEcPEhGNw7iC96U0nu0IAZYk2Xz6OC82AAWaHsWwNwyOzb/hS3BGzN4zAi
-	 1FGTEPg2tt/E0mNmhaNy59Eurj2zjAtl2cvItQoCB6zy7vkNb1IiTTxrfKkVQv9FKlcJI
-	 9NjMZn02ELwkMLLNCB1HfN/PrDYQHeuhSlWtsTV/uP0NJ76Wyb1OX5pMLsjbb3hO3nARG
-	 rztgzC6x3HIWHLw8gb7mFiN7Z7EVt36S1DW0YHHkZkDhjTWZEukELxNG1Rz5zCxPguQ==
+	t=1796202406;
+	b=4ZKYDQHUBaFLsGA3FmDKNVqjEZCgEM8rA5PicoGaNodhFuJeIWRGmX02AWKzOoXA7tG4
+	 KftmzFabrtm07vuQatply3WzV2u229wDvktsp8vtZ+H93mS/8z7MgGieHsh2o0o5k5Tye
+	 J64jPui1CSQpu7aM42lltJOBptzzjEg1C9d+xBdvAemZr/qcmx3go0rPq5v9027FwCJzH
+	 /c1TxE2QU53L6R0Vo0yDWaF+RTk2zJ4TTBaQuzhJuYR2zNXzhgEsXzAITiqv46F+O1eYJ
+	 7AtMR0QpXwHwzeCOaphju6wRhepepfq0mXXV7MN24jGq5IJcthqiiUi57p+cVtc0P1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Oox3sCsK2cxU52+4ytaIYkucWgxAZlHG2J4Sx1Dxhvw=;
-	b=dG23oBup/qIvS9sXm7TXrvA3x/HJzohMawMXhmny1uLY5t8uERvRunI4d/jPrXEDNZQb
-	 yD4FbXJY0ORCF80n2rAoQz2Sd7u+HTnpsixu4ajeYai9U8QhGWreaZzWQBGeaAiUoSs57
-	 3xMwyATL9glqtn94kurjbSGryNPoVkZCUNTAGJDcjhtZcClzWw01S/hsXFfH1fMa4avy4
-	 oF2X54YfIrc4LWUVg73S41KfqAwVg2mav98UZ8Lzw7TtkLssdElHO3MmJFtXbsSMsRPhp
-	 +GaXGrGqTyrqYxSWDoc0i+ApOSfTo92U9pkisl0fzPWUnXuu4NHH1DdAXiCYFyx8Dew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202406;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+	b=5lZ5F6O4xY8Jv62+Fj4KEBMlkybMecu3O1dtkplvZ66DmsgTP+0wrNQaoZPZY0tRV9B/
+	 aCmNQT2mb7UTS6qMoZlzQ8ZAopTweASAG3RoJCQBjBWQaZ84jzZd1BLudO+gB7099TqQG
+	 I/ynXFrvi0VKxG9BEJ5stWegnq2xU9Nde5nnFBxK41VoV24RbSyqVg/RDwUI428TYFyeE
+	 z8i/iJ3i6K3ERXBAY14pWZIlhqNzWuu3Z8KSU0dXLRFWD6xhe0TRJrn7pRo0pyl9BbN/e
+	 ZNz6iPv0xFrBLmkE5/MVxMqwOB3wWQMKx7KO0Hx5ofZxm3/UYcCgog39bhI+9QW5Pqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ursulin.net;
-	spf=pass smtp.mailfrom=ursulin.net;
-	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=oEOx7GPJ;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U1k2UWPS;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEB0606A31A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 09:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AEB0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C546606A31A
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 09:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C546606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=oEOx7GPJ
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso15196867a12.2
-        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 01:01:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ursulin.net; s=google; t=1796202109; x=1796806909; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Oox3sCsK2cxU52+4ytaIYkucWgxAZlHG2J4Sx1Dxhvw=;
-        b=oEOx7GPJsGLjpX189jPgGnbYRl6HyMhAq1hcWCgtD1ViIzrKk+rAsrirgZt4W6PvXY
-         VURP4AvPc8Kkcx/za+GCKXJCgL0ZBebomwYQmGChxF8fQQlTJXoUl7dajecYxAvVkPzF
-         rz6IdkFRZk0ELDSGVFXiMWlc8zQDR+aVrSbPAqHSoHw75pqgzwwBC7+C4vs4qio4zCe3
-         GpIqbo+oxRmjdwNxri26AH5mhRSgDgdpVsAQDMhUFBxkLgPjw/TD5ooVzmO/clRvPc8C
-         C+1DJ4aq8ym71ueIJV55dB5+/IK9C5e30IsM2iagdQoFUEoALFziAjyuiOWSYj4rcCaW
-         OL5w==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=U1k2UWPS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796202404;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+	b=U1k2UWPSSVZseJVtBql6wk25SSBOcPy2EarMl7VlfUaV/akisb2FND/9A3zfhzPGbGSrcT
+	SuCpL2WmNSud1gw0d9ujMuG+7sJl8uKBykwnMzikEXzjg261oV73PmapVzPWe686bF6D8+
+	xq/CcYt1jw/QOwf0NUkR7/BpL7PrIbw=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-399-OQvAHREgPr6oiTIc4hTh-w-1; Wed, 2 Dec 2026 09:06:42 +0000
+X-MC-Unique: OQvAHREgPr6oiTIc4hTh-w-1
+X-Mimecast-MFC-AGG-ID: OQvAHREgPr6oiTIc4hTh-w_1796202401
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-49d70f45b22so8132922f8f.2
+        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 01:06:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202109; x=1796806909;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Oox3sCsK2cxU52+4ytaIYkucWgxAZlHG2J4Sx1Dxhvw=;
-        b=rqKo/C4HIe2w5pOXOjGsI1WA9a739Y9PzFqGHTPe5SUr64l2yeAznPMrYvXnDbKtYX
-         bv0rYFHTJM2uoMwzbIS2j/R2UoniYewTCdMg9cjZd4wyU8SzsbWfJeJ3ai0ij+yiBEwe
-         +i1Dk63eGKIRdoDeLwhp4qwcCQqfekLvzXMevxcsTZ6oN1IZWp+2ZCnwUwztDz6/+Gjc
-         eYQAvDvlhJwfxjlaW0F9hq9/zcR59uDl0kv+934DNPGgH1NkjMLEAa1pB91Qvkl2C5fw
-         BpJAglGJ2M3B7VqQQQDoovmFrdEpVmRWznpNo2FSpY/PJP0N0wOq8hDeLkFxJXwnfzvX
-         HzCQ==
-X-Forwarded-Encrypted: i=1; AL+hErF26JXa7vsUkcczr3pWrfm8Cy8gVS/gsKY1t5jYsfiNemRRh+oDHfdMjGvN765iUjsA9gJYi30bqQ2pzARaVA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9NKpt7v8OnAGN/BtCkc9ijY/MkKDFG+6bh8PzDENbDAKFa0b3e
-	96rtk1oYFZOwUPjv1xh3ibf7lnvXoZ9b7vnLDPPoXrkbum5y0Lr2gwJwvGNCqwZCzNw=
-X-Gm-Gg: AZFdTZeg9uMAFx9+zphIC6Z9Q9dfKPHj6EvNXmARhWQdklusm+j5fvNeYSo0Zph06Nh
-	YI89f7BWlPJi7ZpPiZ4olKFLKHaCd5/eCwsJPGnGm3GcnB6k3Rb+uX8r2alTkpsbUPlV+XcD7My
-	d6aEbbr/WVLAaQVPHUW974KryX8sT0s17M9sZx3SGXBnN5OFeqjPwWm5ikeSB3ryks9g9U00ba1
-	aJMfrxyTGs83D/uQfl7pgKbgPIv20uM659CISv/vHenKd3bn48AFCuzHI40wMoO1LEKw1yH1Iul
-	G3Y5ya5GrYro8JGPKtzkydEKJgCG7RVHSlNmAN9RymW+C8CYqAPCuTHNyCQXiE0FF6O3AtA2Wl1
-	mDcy72dogIJo+KNV+7Pytx1wkA2qs2rjOCjM9lOzTy4iNLMHz+i2IpvCEf/s4RhAlr+0nuSG6l4
-	l1p81c1derAu9zk9hYWkeKmveGKRVRe1gDEGf+4bgxIHZ1BL0fvm8XWMsHgqb4MZzNaY4yV5Z8w
-	XljWPoYGkoSwybzMvNJRxKRGgkWkZszdbiGVimxocwUMiv8izOE7orzYPceWqzCz66Los8ATytj
-	sOqRMKqJgs852uqLyZjyZVUzyqgFQk80oS7KJ9LDqVWo
-X-Received: by 2002:a05:6402:1941:b0:6ba:7be9:ad85 with SMTP id 4fb4d7f45d1cf-6ba7be9aff6mr25020266a12.29.1796202104828;
-        Wed, 02 Dec 2026 01:01:44 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bbf778adacsm2990323a12.19.2026.12.02.01.01.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:01:44 -0800 (PST)
-Message-ID: <2c88704a-6b72-466e-8d82-a25c43219aed@ursulin.net>
-Date: Wed, 2 Dec 2026 09:01:43 +0000
+        d=1e100.net; s=20260707; t=1796202401; x=1796807201;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=58+0OR09zcy3kXqZHHhq3ZZaT6fRes2GGWeXUfu+EJ4=;
+        b=aciWMrVA3CiMW+mtS/T/DYtf8dr9AtfjuFpt1PoYELP9bYldYDyYfrRZBlnz15+FJU
+         DnBUv8Qwuo814kSduiI+DdWljE6gMJUDZNB9A25VvLQQjfsH3dYjW+6Qm96DFYyEF9sN
+         gjEUZwlF+m0ByXyZGKU6utV4UeTpl1VqPLWzhznsHDD1AwEAzIzK6wIPIDfGrOq++iwl
+         l6JC4G8i7i7wwefYYJnK5CCqD2cEJGsz6tVeLaliCy7pz8BhzDkYvML/e57wAABS2UVr
+         oUNZWhSltWJPHtBPE9PNNY/eWLFMm3mFTEuaz6L2bfiyAE9yOD/1Ff9xzRC//h9JoJic
+         czCA==
+X-Forwarded-Encrypted: i=1; AL+hErGfrAJrr2JuSGqhRzT3wgp7m6hygR/5HYwV6hpk4wjNp4p8Qukwx/++WNNu6U7DTSUPkx8BoT/yXVLulR6BOg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+xGOIrVT64iYu5A9V8WPbXR6TnbIEVZT2E/R2e887xuAhTcwSD
+	+Fr9rpUlgxeYbtvQ3Z3Ic/QYzCXoD/GLRUDe2bVfBdHXYWXxZPe1dSdj5Z8omDjuEQBCq7xqjh3
+	EYpQNSBXh9cEhUI6Du/PT5HDPhmR7M5Bujl4AmSJM0zEojHlSBdAXH6080WwYj/KxzWUb
+X-Gm-Gg: AZFdTZcjqjYChtJyNqhZWFJ7XlrtD5aFdmSdF9c32diMCNIfTVQ5pTsDeLAcO5V8yA2
+	sZMdU5j+HJRPyz32FlEXt8V0HyXH9wxLKHJH0Ul7o5lGMa9g7lUT/e/wPxxEi0QgsKqY8qONRAC
+	AdzGPkbd8uMyxNwK3/26z7fG+t+9TkbDlpbWt9HAx95K4x2Xam+oDvzBf7jE1eWcRNtomyoiPhz
+	7utVIVeJTkKDSHGBB1O38eTGfEj5yQZVrsDkoRstv8A2yl1FoT04EUercMO1O1sPaZWnuyrwRYL
+	ce6rZjWQU9n8T0WGXJ84bfz4CS2Zlu4vceF07qqkAxR7AkFdAoOT+GqWQq1fLKzH6Tg8kDnXmNB
+	s/hTqnhjAPp+tcg/RrznDnSLfBBXpY8tbQAqDx+pKL45kdOADx/H9Kua7OG0shaSGmm1ejD7aUU
+	foMVH4MkFE72Cibg==
+X-Received: by 2002:a05:6000:402b:b0:4a4:f86e:d97 with SMTP id ffacd0b85a97d-4abaa976a91mr73060550f8f.1.1796202400934;
+        Wed, 02 Dec 2026 01:06:40 -0800 (PST)
+X-Received: by 2002:a05:6000:402b:b0:4a4:f86e:d97 with SMTP id ffacd0b85a97d-4abaa976a91mr73060509f8f.1.1796202400337;
+        Wed, 02 Dec 2026 01:06:40 -0800 (PST)
+Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm78356058f8f.31.2026.12.02.01.06.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:06:39 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:06:33 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Bilal Hashim <AeeSec@126.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	Eugenio Perez <eperezma@redhat.com>, phind.uet@gmail.com, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] vhost/vsock: wait for RCU grace period before
+ rehashing CID
+Message-ID: <aw_ahizdIqG-a7dt@sgarzare-redhat>
+References: <179602872770.13688.17108715679213800277@126.com>
+ <aw7fDHS1lUMOlvb2@sgarzare-redhat>
+ <179614298864.2872.3567081270371906851@126.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -92,608 +108,102 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dma-buf: improve robustness of dma_fence_unwrap_for_each
-To: christian.koenig@amd.com, boris.brezillon@collabora.com,
- phasta@mailbox.org, dakr@kernel.org, erhan.bilgili@gmail.com,
- sumit.semwal@linaro.org, alessio.belle@imgtec.com,
- luigi.santivetti@imgtec.com, thierry.reding@kernel.org,
- mperttunen@nvidia.com, kraxel@redhat.com, gurchetansingh@chromium.org
-Cc: dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, virtualization@lists.linux.dev
-References: <20261201165600.9415-1-christian.koenig@amd.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <20261201165600.9415-1-christian.koenig@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <179614298864.2872.3567081270371906851@126.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 1mruQRaX8N6dEDC6Mj4P1iIX2x6Zr3e0uP_I1F1WV0s_1796202401
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
 
+On Wed, Dec 02, 2026 at 12:36:28AM +0800, Bilal Hashim wrote:
+>In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
+>assigned, hash_del_rcu(&vsock->hash) is immediately followed by
+>hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
+>waiting for an RCU grace period.
+>
+>Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
+>its next pointer while concurrent RCU readers in vhost_vsock_get()
+>(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
+>vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
+>This can cause RCU readers to:
+>- jump to another hash bucket or terminate early, missing unrelated active
+>  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
+>  to reset healthy connections or vhost_transport_send_pkt() to return
+>  -ENODEV); or
+>- loop indefinitely inside an RCU read-side critical section (RCU stall /
+>  soft lockup) when two instances in the same bucket are repeatedly
+>  rehashed via VHOST_VSOCK_SET_GUEST_CID.
+>
+>Fix this by returning early when the CID is unchanged and calling
 
+Is this another optimization to be fixed in another patch?
 
-On 01/12/2026 16:55, Christian König wrote:
-> The macro dma_fence_unwrap_for_each() is used to deep dive into fences in
-> chain and array containers.
-> 
-> To guarantee correct functionality it does this by keeping a reference to
-> chain elements in the iterator structure. But so far there was no well
-> defined cleanup procedure for the iterator when breaking out of the loop
-> early.
-> 
-> Some code implemented dropping the reference manually, but Erhan now found
-> another issue in an error path in amdgpu.
-> 
-> Fix this for good, provide a proper cleanup function which is
-> automatically used with a guard and remove the workarounds spread around
-> in the calling code.
-> 
-> Signed-off-by: Christian König <christian.koenig@amd.com>
-> Reported-by: Erhan Bilgili <erhan.bilgili@gmail.com>
-> ---
->   drivers/dma-buf/dma-buf.c                     |  5 +-
->   drivers/dma-buf/dma-fence-unwrap.c            | 58 ++++++++++++-------
->   drivers/dma-buf/st-dma-fence-unwrap.c         | 27 +++------
->   drivers/dma-buf/sync_file.c                   |  5 +-
->   .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   |  6 +-
->   drivers/gpu/drm/imagination/pvr_sync.c        | 14 ++---
->   drivers/gpu/drm/tegra/submit.c                |  6 +-
->   drivers/gpu/drm/virtio/virtgpu_submit.c       |  7 +--
->   include/linux/dma-fence-unwrap.h              | 35 ++++++-----
->   9 files changed, 79 insertions(+), 84 deletions(-)
-> 
-> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
-> index 5c6957f8839a8..098d22d1a628d 100644
-> --- a/drivers/dma-buf/dma-buf.c
-> +++ b/drivers/dma-buf/dma-buf.c
-> @@ -494,7 +494,6 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
->   	struct dma_buf_import_sync_file arg;
->   	struct dma_fence *fence, *f;
->   	enum dma_resv_usage usage;
-> -	struct dma_fence_unwrap iter;
->   	unsigned int num_fences;
->   	int ret = 0;
->   
-> @@ -515,7 +514,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
->   						   DMA_RESV_USAGE_READ;
->   
->   	num_fences = 0;
-> -	dma_fence_unwrap_for_each(f, &iter, fence)
-> +	dma_fence_unwrap_for_each(f, fence)
->   		++num_fences;
->   
->   	if (num_fences > 0) {
-> @@ -523,7 +522,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
->   
->   		ret = dma_resv_reserve_fences(dmabuf->resv, num_fences);
->   		if (!ret) {
-> -			dma_fence_unwrap_for_each(f, &iter, fence)
-> +			dma_fence_unwrap_for_each(f, fence)
->   				dma_resv_add_fence(dmabuf->resv, f, usage);
->   		}
->   
-> diff --git a/drivers/dma-buf/dma-fence-unwrap.c b/drivers/dma-buf/dma-fence-unwrap.c
-> index 120fe0c2a75af..18a65e89d59eb 100644
-> --- a/drivers/dma-buf/dma-fence-unwrap.c
-> +++ b/drivers/dma-buf/dma-fence-unwrap.c
-> @@ -15,51 +15,66 @@
->   #include <linux/sort.h>
->   
->   /* Internal helper to start new array iteration, don't use directly */
-> -static struct dma_fence *
-> -__dma_fence_unwrap_array(struct dma_fence_unwrap *cursor)
-> +static void __dma_fence_unwrap_array(struct dma_fence_unwrap *cursor,
-> +				     struct dma_fence **fence)
->   {
->   	cursor->array = dma_fence_chain_contained(cursor->chain);
->   	cursor->index = 0;
-> -	return dma_fence_array_first(cursor->array);
-> +	*fence = dma_fence_array_first(cursor->array);
->   }
->   
->   /**
->    * dma_fence_unwrap_first - return the first fence from fence containers
->    * @head: the entrypoint into the containers
-> - * @cursor: current position inside the containers
-> + * @fence: pointer to the resulting fence
->    *
->    * Unwraps potential dma_fence_chain/dma_fence_array containers and return the
-> - * first fence.
-> + * initialized cursor structure.
->    */
-> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
-> -					 struct dma_fence_unwrap *cursor)
-> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
-> +					       struct dma_fence **fence)
->   {
-> -	cursor->chain = dma_fence_get(head);
-> -	return __dma_fence_unwrap_array(cursor);
-> +	struct dma_fence_unwrap tmp;
-> +
-> +	tmp.chain = dma_fence_get(head);
-> +	__dma_fence_unwrap_array(&tmp, fence);
-> +	return tmp;
->   }
->   EXPORT_SYMBOL_GPL(dma_fence_unwrap_first);
->   
->   /**
->    * dma_fence_unwrap_next - return the next fence from a fence containers
->    * @cursor: current position inside the containers
-> + * @fence: pointer to the resulting fence
->    *
-> - * Continue unwrapping the dma_fence_chain/dma_fence_array containers and return
-> - * the next fence from them.
-> + * Continue unwrapping the dma_fence_chain/dma_fence_array containers and update
-> + * the pointer to the resulting fence.
->    */
-> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor)
-> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
-> +			   struct dma_fence **fence)
->   {
-> -	struct dma_fence *tmp;
-> -
->   	++cursor->index;
-> -	tmp = dma_fence_array_next(cursor->array, cursor->index);
-> -	if (tmp)
-> -		return tmp;
-> +	*fence = dma_fence_array_next(cursor->array, cursor->index);
-> +	if (*fence)
-> +		return;
->   
->   	cursor->chain = dma_fence_chain_walk(cursor->chain);
-> -	return __dma_fence_unwrap_array(cursor);
-> +	__dma_fence_unwrap_array(cursor, fence);
+I mean why this 2 changes should be in a single patch?
 
-Did something require changing the prototype to return via argument 
-pointer? I can't spot it straight away and if really did not, isn't it 
-nicer to keep returning as return value?
+Also, this maybe can be combined when we check `other`, I mean something 
+like this:
 
->   }
->   EXPORT_SYMBOL_GPL(dma_fence_unwrap_next);
->   
-> +/**
-> + * dma_fence_unwrap_cleanup - cleanup the cursor should we exit early
-> + * @cursor: current position inside the containers
-> + *
-> + * Drop the fence reference inside the cursor should we exit the unwrap loop
-> + * early.
-> + */
-> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor)
-> +{
-> +	dma_fence_put(cursor->chain);
-> +}
-> +EXPORT_SYMBOL_GPL(dma_fence_unwrap_cleanup);
->   
->   static int fence_cmp(const void *_a, const void *_b)
->   {
-> @@ -119,8 +134,7 @@ EXPORT_SYMBOL_GPL(dma_fence_dedup_array);
->   
->   /* Implementation for the dma_fence_merge() marco, don't use directly */
->   struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
-> -					   struct dma_fence **fences,
-> -					   struct dma_fence_unwrap *iter)
-> +					   struct dma_fence **fences)
->   {
->   	struct dma_fence *tmp, *unsignaled = NULL, **array;
->   	struct dma_fence_array *result;
-> @@ -130,7 +144,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
->   	count = 0;
->   	timestamp = ns_to_ktime(0);
->   	for (i = 0; i < num_fences; ++i) {
-> -		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
-> +		dma_fence_unwrap_for_each(tmp, fences[i]) {
->   			if (!dma_fence_is_signaled(tmp)) {
->   				dma_fence_put(unsignaled);
->   				unsignaled = dma_fence_get(tmp);
-> @@ -164,7 +178,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
->   
->   	count = 0;
->   	for (i = 0; i < num_fences; ++i) {
-> -		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
-> +		dma_fence_unwrap_for_each(tmp, fences[i]) {
->   			if (!dma_fence_is_signaled(tmp)) {
->   				array[count++] = dma_fence_get(tmp);
->   			} else {
-> diff --git a/drivers/dma-buf/st-dma-fence-unwrap.c b/drivers/dma-buf/st-dma-fence-unwrap.c
-> index c5353b36f0e4a..e754133afbdf7 100644
-> --- a/drivers/dma-buf/st-dma-fence-unwrap.c
-> +++ b/drivers/dma-buf/st-dma-fence-unwrap.c
-> @@ -117,7 +117,6 @@ static void test_sanitycheck(struct kunit *test)
->   static void test_unwrap_array(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *array;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -136,7 +135,7 @@ static void test_unwrap_array(struct kunit *test)
->   	array = mock_array(2, f1, f2);
->   	KUNIT_ASSERT_NOT_NULL(test, array);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, array) {
-> +	dma_fence_unwrap_for_each(fence, array) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   		} else if (fence == f2) {
-> @@ -155,7 +154,6 @@ static void test_unwrap_array(struct kunit *test)
->   static void test_unwrap_chain(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *chain;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -174,7 +172,7 @@ static void test_unwrap_chain(struct kunit *test)
->   	chain = mock_chain(f1, f2);
->   	KUNIT_ASSERT_NOT_NULL(test, chain);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, chain) {
-> +	dma_fence_unwrap_for_each(fence, chain) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   		} else if (fence == f2) {
-> @@ -193,7 +191,6 @@ static void test_unwrap_chain(struct kunit *test)
->   static void test_unwrap_chain_array(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *array, *chain;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -215,7 +212,7 @@ static void test_unwrap_chain_array(struct kunit *test)
->   	chain = mock_chain(NULL, array);
->   	KUNIT_ASSERT_NOT_NULL(test, chain);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, chain) {
-> +	dma_fence_unwrap_for_each(fence, chain) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   		} else if (fence == f2) {
-> @@ -234,7 +231,6 @@ static void test_unwrap_chain_array(struct kunit *test)
->   static void test_unwrap_merge(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -255,7 +251,7 @@ static void test_unwrap_merge(struct kunit *test)
->   		goto error_put_f2;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f3) {
-> +	dma_fence_unwrap_for_each(fence, f3) {
->   		if (fence == f1) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> @@ -280,7 +276,6 @@ static void test_unwrap_merge(struct kunit *test)
->   static void test_unwrap_merge_duplicate(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -293,7 +288,7 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
->   		goto error_put_f1;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f2) {
-> +	dma_fence_unwrap_for_each(fence, f2) {
->   		if (fence == f1) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> @@ -313,7 +308,6 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
->   static void test_unwrap_merge_seqno(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3, *f4;
-> -	struct dma_fence_unwrap iter;
->   	u64 ctx[2];
->   
->   	ctx[0] = dma_fence_context_alloc(1);
-> @@ -346,7 +340,7 @@ static void test_unwrap_merge_seqno(struct kunit *test)
->   		goto error_put_f3;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f4) {
-> +	dma_fence_unwrap_for_each(fence, f4) {
->   		if (fence == f3 && f2) {
->   			dma_fence_put(f3);
->   			f3 = NULL;
-> @@ -382,7 +376,6 @@ static void test_dedup_empty(struct kunit *test)
->   static void test_unwrap_merge_order(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *a1, *a2, *c1, *c2;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -419,7 +412,7 @@ static void test_unwrap_merge_order(struct kunit *test)
->   	 */
->   	a2 = dma_fence_unwrap_merge(a1, c2);
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, a2) {
-> +	dma_fence_unwrap_for_each(fence, a2) {
->   		if (fence == f1) {
->   			f1 = NULL;
->   			if (!f2)
-> @@ -446,7 +439,6 @@ static void test_unwrap_merge_order(struct kunit *test)
->   static void test_unwrap_merge_complex(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5;
-> -	struct dma_fence_unwrap iter;
->   
->   	f1 = mock_fence();
->   	KUNIT_ASSERT_NOT_NULL(test, f1);
-> @@ -481,7 +473,7 @@ static void test_unwrap_merge_complex(struct kunit *test)
->   		goto error_put_f4;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f5) {
-> +	dma_fence_unwrap_for_each(fence, f5) {
->   		if (fence == f1) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> @@ -510,7 +502,6 @@ static void test_unwrap_merge_complex(struct kunit *test)
->   static void test_unwrap_merge_complex_seqno(struct kunit *test)
->   {
->   	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5, *f6, *f7;
-> -	struct dma_fence_unwrap iter;
->   	u64 ctx[2];
->   
->   	ctx[0] = dma_fence_context_alloc(1);
-> @@ -563,7 +554,7 @@ static void test_unwrap_merge_complex_seqno(struct kunit *test)
->   		goto error_put_f6;
->   	}
->   
-> -	dma_fence_unwrap_for_each(fence, &iter, f7) {
-> +	dma_fence_unwrap_for_each(fence, f7) {
->   		if (fence == f1 && f4) {
->   			dma_fence_put(f1);
->   			f1 = NULL;
-> diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
-> index 2166bbdf7e4a4..51e4edb1f44e4 100644
-> --- a/drivers/dma-buf/sync_file.c
-> +++ b/drivers/dma-buf/sync_file.c
-> @@ -296,7 +296,6 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
->   				       unsigned long arg)
->   {
->   	struct sync_fence_info *fence_info = NULL;
-> -	struct dma_fence_unwrap iter;
->   	struct sync_file_info info;
->   	unsigned int num_fences;
->   	struct dma_fence *fence;
-> @@ -310,7 +309,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
->   		return -EINVAL;
->   
->   	num_fences = 0;
-> -	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
-> +	dma_fence_unwrap_for_each(fence, sync_file->fence)
->   		++num_fences;
->   
->   	/*
-> @@ -335,7 +334,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
->   		return -ENOMEM;
->   
->   	num_fences = 0;
-> -	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence) {
-> +	dma_fence_unwrap_for_each(fence, sync_file->fence) {
->   		int status;
->   
->   		status = sync_fill_fence_info(fence, &fence_info[num_fences++]);
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> index b7cebe392108f..e125d0580dae7 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> @@ -643,7 +643,6 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
->   			       struct drm_gem_object **gobj_read)
->   {
->   	int num_read_bo_handles, num_write_bo_handles;
-> -	struct dma_fence_unwrap iter;
->   	struct dma_fence *fence, *f;
->   	unsigned int num_fences = 0;
->   	struct drm_exec exec;
-> @@ -663,7 +662,7 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
->   		if (r)
->   			return r;
->   
-> -		dma_fence_unwrap_for_each(f, &iter, fence)
-> +		dma_fence_unwrap_for_each(f, fence)
->   			num_fences++;
->   
->   		dma_fence_put(fence);
-> @@ -758,7 +757,6 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
->   	int num_read_bo_handles, num_write_bo_handles;
->   	struct amdgpu_usermode_queue *waitq;
->   	struct dma_fence **fences, *fence, *f;
-> -	struct dma_fence_unwrap iter;
->   	int num_points, num_syncobj;
->   	unsigned int num_fences = 0;
->   	struct drm_exec exec;
-> @@ -784,7 +782,7 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
->   		if (r)
->   			goto free_fences;
->   
-> -		dma_fence_unwrap_for_each(f, &iter, fence) {
-> +		dma_fence_unwrap_for_each(f, fence) {
->   			r = amdgpu_userq_wait_add_fence(wait_info, fences,
->   							&num_fences, f);
->   			if (r) {
-> diff --git a/drivers/gpu/drm/imagination/pvr_sync.c b/drivers/gpu/drm/imagination/pvr_sync.c
-> index 936f840a52218..ef631008c8095 100644
-> --- a/drivers/gpu/drm/imagination/pvr_sync.c
-> +++ b/drivers/gpu/drm/imagination/pvr_sync.c
-> @@ -205,12 +205,11 @@ pvr_sync_signal_array_push_fences(struct xarray *array)
->   static int
->   pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
->   {
-> -	struct dma_fence_unwrap iter;
->   	u32 native_fence_count = 0;
->   	struct dma_fence *uf;
->   	int err = 0;
->   
-> -	dma_fence_unwrap_for_each(uf, &iter, f) {
-> +	dma_fence_unwrap_for_each(uf, f) {
->   		if (pvr_queue_fence_is_native(uf))
->   			native_fence_count++;
->   	}
-> @@ -219,14 +218,7 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
->   	if (!native_fence_count)
->   		return drm_sched_job_add_dependency(job, f);
->   
-> -	dma_fence_unwrap_for_each(uf, &iter, f) {
-> -		/* There's no dma_fence_unwrap_stop() helper cleaning up the refs
-> -		 * owned by dma_fence_unwrap(), so let's just iterate over all
-> -		 * entries without doing anything when something failed.
-> -		 */
-> -		if (err)
-> -			continue;
-> -
-> +	dma_fence_unwrap_for_each(uf, f) {
->   		if (pvr_queue_fence_is_native(uf)) {
->   			struct drm_sched_fence *s_fence = to_drm_sched_fence(uf);
->   
-> @@ -238,6 +230,8 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
->   		} else {
->   			err = drm_sched_job_add_dependency(job, dma_fence_get(uf));
->   		}
-> +		if (err)
-> +			break;
->   	}
->   
->   	dma_fence_put(f);
-> diff --git a/drivers/gpu/drm/tegra/submit.c b/drivers/gpu/drm/tegra/submit.c
-> index 5db37856db123..3d4db12a8c13f 100644
-> --- a/drivers/gpu/drm/tegra/submit.c
-> +++ b/drivers/gpu/drm/tegra/submit.c
-> @@ -353,14 +353,13 @@ static int submit_get_syncpt(struct tegra_drm_context *context, struct host1x_jo
->   static int submit_handle_in_fence(struct tegra_drm_context *context, struct host1x *host1x,
->   				  struct dma_fence *fence, u32 *num_waits)
->   {
-> -	struct dma_fence_unwrap iter;
->   	struct host1x *fence_host1x;
->   	struct dma_fence *f;
->   	int err = 0;
->   
->   	*num_waits = 0;
->   
-> -	dma_fence_unwrap_for_each(f, &iter, fence) {
-> +	dma_fence_unwrap_for_each(f, fence) {
->   		long wait_err;
->   
->   		if (err)
+	mutex_lock(&vhost_vsock_mutex);
+	other = vhost_vsock_get(guest_cid, vsock->net);
+	if (other) {
+                 int ret = other == vsock ? 0 : -EADDRINUSE;
 
-This one is if (err) continue which could be the same "keep iterating to 
-avoid reference leaks" workaround as in pvr_sync_add_dep_to_job.
+                 mutex_unlock(&vhost_vsock_mutex);
+                 return ret;
+         }
 
-> @@ -394,10 +393,9 @@ static int submit_handle_in_fence(struct tegra_drm_context *context, struct host
->   
->   static void submit_job_add_prefence(struct host1x_job *job, struct dma_fence *fence, u32 class)
->   {
-> -	struct dma_fence_unwrap iter;
->   	struct dma_fence *f;
->   
-> -	dma_fence_unwrap_for_each(f, &iter, fence) {
-> +	dma_fence_unwrap_for_each(f, fence) {
->   		u32 id, threshold;
->   
->   		if (dma_fence_is_signaled(f))
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-> index 6580ece658704..9771eff9b08ec 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-> @@ -59,16 +59,13 @@ static int virtio_gpu_do_fence_wait(struct virtio_gpu_submit *submit,
->   static int virtio_gpu_dma_fence_wait(struct virtio_gpu_submit *submit,
->   				     struct dma_fence *fence)
->   {
-> -	struct dma_fence_unwrap itr;
->   	struct dma_fence *f;
->   	int err;
->   
-> -	dma_fence_unwrap_for_each(f, &itr, fence) {
-> +	dma_fence_unwrap_for_each(f, fence) {
->   		err = virtio_gpu_do_fence_wait(submit, f);
-> -		if (err) {
-> -			dma_fence_put(itr.chain);
-> +		if (err)
->   			return err;
-> -		}
->   	}
->   
->   	return 0;
-> diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-unwrap.h
-> index 7bfacdf79de21..1829e2a655b95 100644
-> --- a/include/linux/dma-fence-unwrap.h
-> +++ b/include/linux/dma-fence-unwrap.h
-> @@ -32,27 +32,33 @@ struct dma_fence_unwrap {
->   	unsigned int index;
->   };
->   
-> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
-> -					 struct dma_fence_unwrap *cursor);
-> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
-> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
-> +					       struct dma_fence **fence);
-> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
-> +			   struct dma_fence **fence);
-> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor);
-> +
-> +/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
-> +#define __dma_fence_unwrap_for_each(fence, cursor, head)	\
-> +	for (struct dma_fence_unwrap cursor			\
-> +	     __cleanup(dma_fence_unwrap_cleanup)		\
-> +	     = dma_fence_unwrap_first(head, &(fence)); fence;	\
-> +	     dma_fence_unwrap_next(&cursor, &(fence)))
->   
->   /**
->    * dma_fence_unwrap_for_each - iterate over all fences in containers
->    * @fence: current fence
-> - * @cursor: current position inside the containers
->    * @head: starting point for the iterator
->    *
->    * Unwrap dma_fence_chain and dma_fence_array containers and deep dive into all
->    * potential fences in them. If @head is just a normal fence only that one is
->    * returned.
->    */
+But again, this should go in another patch IMHO.
 
-So far kerneldoc had no mention of the problem with the reference. 
-Assuming some people have learnt about it by now, and may skip that the 
-problem is now gone, it should be worth documenting that the cleanup is 
-automatic.
+>synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
+>and re-inserting into vhost_vsock_hash.
+>
+>Found by manual code inspection.
 
-> -#define dma_fence_unwrap_for_each(fence, cursor, head)			\
-> -	for (fence = dma_fence_unwrap_first(head, cursor); fence;	\
-> -	     fence = dma_fence_unwrap_next(cursor))
-> +#define dma_fence_unwrap_for_each(fence, head) \
-> +	__dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
->   
->   struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
-> -					   struct dma_fence **fences,
-> -					   struct dma_fence_unwrap *cursors);
-> +					   struct dma_fence **fences);
->   
->   size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
->   
-> @@ -68,12 +74,11 @@ size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
->    * Returns NULL on memory allocation failure, a dma_fence object representing
->    * all the given fences otherwise.
->    */
-> -#define dma_fence_unwrap_merge(...)					\
-> -	({								\
-> -		struct dma_fence *__f[] = { __VA_ARGS__ };		\
-> -		struct dma_fence_unwrap __c[ARRAY_SIZE(__f)];		\
-> -									\
-> -		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);	\
-> +#define dma_fence_unwrap_merge(...)				\
-> +	({							\
-> +		struct dma_fence *__f[] = { __VA_ARGS__ };	\
-> +								\
-> +		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f);	\
->   	})
->   
->   #endif
+Since you just ignored me on v1:
 
-Looks mostly okay to me. Just those few small questions to address.
+mmm, really, it seems related to 
+https://lore.kernel.org/all/sashiko-outbox-222286@kernel.org/
+no?
 
-Regards,
+>
+>Fixes: 834e772c8db0 ("vhost/vsock: fix use-after-free in network stack callers")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: Bilal Hashim <AeeSec@126.com>
+>---
+>Changes in v2:
+>- Drop READ_ONCE()/WRITE_ONCE() changes on vsock->guest_cid, which are
+>  already addressed separately by Nguyen's patch (thanks to Stefano
+>  Garzarella for pointing this out).
+>- Update Fixes: tag to 834e772c8db0 ("vhost/vsock: fix use-after-free in
+>  network stack callers"), which introduced vhost_vsock_hash.
+>---
+> drivers/vhost/vsock.c | 9 ++++++++-
+> 1 file changed, 8 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+>index 88a3103..622b9cc 100644
+>--- a/drivers/vhost/vsock.c
+>+++ b/drivers/vhost/vsock.c
+>@@ -856,8 +856,15 @@ static int vhost_vsock_set_cid(struct vhost_vsock *vsock, u64 guest_cid)
+> 		return -EADDRINUSE;
+> 	}
+>
+>-	if (vsock->guest_cid)
+>+	if (vsock->guest_cid == guest_cid) {
+>+		mutex_unlock(&vhost_vsock_mutex);
+>+		return 0;
+>+	}
+>+
+>+	if (vsock->guest_cid) {
+> 		hash_del_rcu(&vsock->hash);
+>+		synchronize_rcu();
 
-Tvrtko
+We have vhost_vsock_mutex held here, is this okay?
 
+Stefano
+
+>+	}
+>
+> 	vsock->guest_cid = guest_cid;
+> 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
+>
