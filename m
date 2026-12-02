@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207291;
-	b=jel8KEv9nRzQYpAJjDETJA4t5Fy0QR7aXEW3c3qgj81xBpVRCLb+atQ5bDwWVjtGufwf
-	 33ZLJXK/fX1XY+KqzW6MpaGlWc8yVWKcLLW73hRqSyqTK5ZazrbtxsIPqbe8PIcTkTwzZ
-	 n6VC/GS35XzJYuBHbdAlboRSS+CevWuzDfEweBWvcZlI1qYZ2+dvBu9r+vA4ncsqPCwwW
-	 gusH9ej2gc/GMYNgPwQjjhMEcs8MlM0qaa2gqlLs9K80dQw5U7qQ7kE68hfs04DZsxbx/
-	 Hej7E3kmay7OAnqxTowFJwZjhSkpCXnPpEKRn8Vf8psvQmEK4Fbgiu4la69XWlcoZ5w==
+	t=1796207358;
+	b=l595TNmpnzpGw4Sm3PTgRG8yUchCDHpNtDjMlAkhi6sSIyEgVdYS5jHv+PuC76rbmpyp
+	 eZqrpCjrqgA+z3HdKAaqJ6tg3Cp71JzAfosuk+3C3ULjCA5j9TppSiSNXRzQiQ7nb+mAI
+	 DVOJUJOBYCJcBYVbYVlJLBG3yaHjta7eM1MrLjWZCWYZKrIdFfXiY/XvT3gXPY8Tcc/XZ
+	 5vlUl0ssRVWtYgRA3kIKKhlqu5z8p3sd+pjzZZFL7Jfr6s0pTpkfWEEQ2LHyBrpcnQz9M
+	 W22Ix2WZOUMAaaTZKskJsbU6T3olOJOWsseQptcM3avFLpkXofv2gMleKNwkETYxUVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207291;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tAXBbEUBG+DGl5h6UgA/k0yEnFvEpuwCjVWpH/tSfQg=;
-	b=UFO6qiEo+sTwr3AD3IO1jfeGcbtOfSRRAIgCbuBDFyOP08mo/m3hfumaTqptvRBjm4gR
-	 AhSW7K0X5VUlbW/cU9fSYKOZ0cArZoeeiRwPHyRDhAh3wNlwe5Ip4zWWbsiNIt/J7Htgi
-	 dRRFzHE2HRA/gBOi5d2NFoZBDdc6etpE6/11QELVETAlB+PjJWOf6F70ZHSZIl9hEvcXu
-	 Zwdvs7hGC48p5mPeGq1yDagnO9loS8pIc8VLQJOpVCAVilNPlvQq0uz10FeRtPngSFKZs
-	 S2r+2fUW5lLtn2SJsvMX3J8ABo6S22F0i/LALSYO0aSreBFj4/FLRahOzqOl8rTsrVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207358;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=JevainWcomTflpYCQvsYgk1Hc7fP+74AVU3CqCod9+s=;
+	b=Uu+oCwrHlw2yuYYmeRtMMo7I6fJEh2dEWcc1tROZeTBuaqbn1jy0kR5Zjif1NDAeSoP4
+	 GUrd1LIC0ar1h1YhDbdFNPOqFDrBK4IoTZSoGc58+PlkPjpbbIFldaxHL0as3Un6M+x+7
+	 xy94Au9l6IL5r1cXd1zFmMwwzmYW1itTkKz3rgZk2Inq83mGC+YPYk9SpybtabtNCBjwj
+	 7fbgYr1NWHrYu3EghpaoCs6GJli4kr94prFj5uAu+qk60tAsHmepLZ3Z9M/qczXhIgAH5
+	 TuUZeaZn4OPj4yIXmGhxIGN3doRcLWXfO2lGJQ51T/cGEIfPVZDdoEHdjzTyv9dsHlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA4B8606A31A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 10:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4B8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCQVTcZi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4377F606A32D
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 10:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=OmMqHldAX5dIoDzpgnB2QJy4r8nEVWlTlfetA2IJAKm6m8tM6TUQifV54p7s08GMDard8+7RgZwDC
-	 MgdAImK/qi8cNmuYvqMGWaOk2K5ZzGZ/itkoVBe5JNKp4LcVkWLmWY0k4PTcK9/XOWW8gjbclMkh+p
-	 dd/WMx49j93ZQp2s=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b0ff2b6983-5d300;
-	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
-X-RM-TRANSID:2ee66b0ff2b6983-5d300
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0ff2a10f2-42dcd;
-	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
-X-RM-TRANSID:2ee86b0ff2a10f2-42dcd
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Quentin Monnet <qmo@kernel.org>,
-	Martin Karsten <mkarsten@uwaterloo.ca>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] net: update RX queue kobjects during device unregistration
-Date: Wed,  2 Dec 2026 02:27:44 -0800
-Message-ID: <20261202102744.31020-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCQVTcZi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B787A1F0089C;
+	Wed,  2 Dec 2026 10:29:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207357;
+	bh=JevainWcomTflpYCQvsYgk1Hc7fP+74AVU3CqCod9+s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lCQVTcZiqMlJPOjGwlEqIXrQivfKQ85UP7d5XFZZKvWhjSpSSDQsNS8C/kSVzPISz
+	 ma3T9XcjvHKtWFxPqQv+9HsUuthH5vgQqAAivv08FD4Bms51XIInlCZ3V1DLhVtdgK
+	 VAyenUWfbv9gMQqd1x5UZdi4QpbelFpL0DjDeRsOpK+/Tja2e4iopyP7dD81s7PYDz
+	 yU4mcjnYTMDkIp2uySopbB3ZruUiWCj4wDd7QZhXJIDm4TNAr5MyGNHoQEXMKzPzMQ
+	 dJfqmw/izNtyO/0PvwEaQZ8un9C/By6C30o2Ii2mdQCmU6OmvQzXBUwuEv2YaCY8me
+	 S9LsPXu8PLiQg==
+Message-ID: <sashiko-outbox-245463@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v11 3/4] drm/virtio: implement userptr resource support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Honglei Huang" <honghuan@amd.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261202101658.1209083-4-honghuan@amd.com>
+References: <20261202101658.1209083-1-honghuan@amd.com>
+ <20261202101658.1209083-4-honghuan@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 10:29:17 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -85,95 +60,99 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
-calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
-(such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
-only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
-while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
-then leaks the extra RX queue kobjects and their netdev references,
-hanging unregister with "waiting for eth0 to become free. Usage count
-= 2".
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/virtio: duplicated virtio_gpu_userptr_free() and dead
+  userptr struct fields
+--
 
-Update RX queue kobjects under NETREG_UNREGISTERING too, matching
-netif_set_real_num_tx_queues() from
-commit 5c56580b74e5 ("net: Adjust TX queue kobjects if number of queues
-changes during unregister").
+commit b8bdb9c42be0c294b8ab707b39984b6a80ab6db5
+Author: Honglei Huang <honghuan@amd.com>
 
-Like netdev_queue_update_kobjects(), warn in
-net_rx_queue_update_kobjects() if new_num > old_num during
-NETREG_UNREGISTERING. Also return -EINVAL there: once
-remove_queue_kobjects() has released dev->queues_kset and set
-real_num_rx_queues to 0, any later call would add kobjects to the
-released kset and take netdev references that are never dropped.
-No in-tree caller is known to grow RX queues during unregister.
+drm/virtio: implement userptr resource support
 
-Found and verified by unbinding virtio_net with XDP attached in an
-x86_64 KVM guest (KASAN + NET_DEV_REFCNT_TRACKER).
+This commit introduces virtio_gpu_object_userptr to pin userspace memory
+pages and create blob resources backed by them, including hibernation
+restore support.
 
-Fixes: bd0b2e7fe611 ("net: xdp: make the stack take care of the tear down")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
-v2:
-  - warn and return -EINVAL in net_rx_queue_update_kobjects() if
-    new_num > old_num during NETREG_UNREGISTERING (Sashiko review)
-  - add missing BPF/XDP maintainers to Cc (cc_maintainers)
-v1: https://lore.kernel.org/netdev/20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com/
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h b/drivers/gpu/drm/virti=
+o/virtgpu_drv.h
+> index f3bbbe4468bf1..635122c68a29c 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_drv.h
+> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
+[ ... ]
+> @@ -140,12 +141,42 @@ struct virtio_gpu_object_vram {
+>  	struct drm_mm_node vram_node;
+>  };
+> =20
+> +struct virtio_gpu_object_userptr;
+> +
+> +struct virtio_gpu_object_userptr_ops {
+> +	int (*get_pages)(struct virtio_gpu_object_userptr *userptr);
+> +	void (*put_pages)(struct virtio_gpu_object_userptr *userptr);
+> +};
+> +
+> +struct virtio_gpu_object_userptr {
+> +	struct virtio_gpu_object base;
+> +	const struct virtio_gpu_object_userptr_ops *ops;
+> +	/* Protects @pages, @sgt and @dma_mapped. */
+> +	struct mutex lock;
+> +
+> +	uint64_t start;
+> +	uint32_t npages;
+> +	uint32_t bo_handle;
+> +	uint32_t flags;
+> +
+> +	struct virtio_gpu_device *vgdev;
+> +	struct drm_file *file;
+> +	struct page **pages;
+> +	struct sg_table *sgt;
+> +	bool dma_mapped;
+> +	enum dma_data_direction dma_dir;
+> +	struct mm_struct *mm;
+> +};
+[ ... ]
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_userptr.c b/drivers/gpu/drm/v=
+irtio/virtgpu_userptr.c
+> new file mode 100644
+> index 0000000000000..eddf29bad0094
+> --- /dev/null
+> +++ b/drivers/gpu/drm/virtio/virtgpu_userptr.c
+> @@ -0,0 +1,352 @@
+[ ... ]
+> +static void virtio_gpu_userptr_free(struct drm_gem_object *obj)
+> +{
+> +	struct virtio_gpu_object *bo =3D gem_to_virtio_gpu_obj(obj);
+> +	struct virtio_gpu_device *vgdev =3D obj->dev->dev_private;
+> +
+> +	/*
+> +	 * Pages stay pinned until RESOURCE_UNREF finishes. Its callback
+> +	 * calls virtio_gpu_cleanup_object to drop them.
+> +	 */
+> +	if (bo->created) {
+> +		virtio_gpu_remove_from_restore_list(bo);
+> +		virtio_gpu_cmd_unref_resource(vgdev, bo, false);
+> +		virtio_gpu_notify(vgdev);
+> +		return;
+> +	}
+> +
+> +	virtio_gpu_cleanup_object(bo);
+> +}
 
-The root cause was analyzed with the help of an AI coding assistant.
+[Severity: Low]
+This isn't a bug, but virtio_gpu_userptr_free() is identical to
+virtio_gpu_free_object() in drivers/gpu/drm/virtio/virtgpu_object.c, which
+could be exported and reused instead.
 
-Testing on x86_64 KVM (net e1055cbfd6eb, KASAN + NET_DEV_REFCNT_TRACKER;
-net/core/dev.c and net-sysfs.c are unchanged up to ef3e21c61baa):
-- before: unbinding virtio_net with XDP hangs ("Usage count = 2");
-- v2: unbind with XDP, without XDP, and with an AF_XDP socket on the XDP
-  queue all succeed with no KASAN, WARN or ref_tracker reports;
-- W=1 net/core/{dev,net-sysfs}.o clean on x86_64 and arm64;
-- not tested: the new grow-during-unregister guard itself (no in-tree
-  caller reaches it), other drivers, CONFIG_SYSFS=n.
+Also, in struct virtio_gpu_object_userptr, bo_handle is never used, file is
+assigned in virtio_gpu_userptr_init() (storing an unreferenced drm_file
+pointer on an object that can outlive the file descriptor across
+asynchronous RESOURCE_UNREF completion) and never read, and
+virtio_gpu_object_userptr_ops has only a single implementation so
+virtio_gpu_userptr_get_pages() and virtio_gpu_userptr_put_pages() can be
+called directly.
 
- net/core/dev.c       | 3 ++-
- net/core/net-sysfs.c | 8 ++++++++
- 2 files changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index cd0796a1dbfdf..09047ae78da76 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -3341,7 +3341,8 @@ int netif_set_real_num_rx_queues(struct net_device *dev, unsigned int rxq)
- 	if (rxq < 1 || rxq > dev->num_rx_queues)
- 		return -EINVAL;
- 
--	if (dev->reg_state == NETREG_REGISTERED) {
-+	if (dev->reg_state == NETREG_REGISTERED ||
-+	    dev->reg_state == NETREG_UNREGISTERING) {
- 		netdev_assert_locked_ops_compat(dev);
- 
- 		rc = net_rx_queue_update_kobjects(dev, dev->real_num_rx_queues,
-diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
-index 5c0402389c6d1..69e9966069b1f 100644
---- a/net/core/net-sysfs.c
-+++ b/net/core/net-sysfs.c
-@@ -1328,6 +1328,14 @@ net_rx_queue_update_kobjects(struct net_device *dev, int old_num, int new_num)
- 	int i;
- 	int error = 0;
- 
-+	/* Rx queue kobjects are allowed to be updated when a device is being
-+	 * unregistered, but solely to remove queues. Any path adding queues
-+	 * should be fixed.
-+	 */
-+	if (WARN(dev->reg_state == NETREG_UNREGISTERING && new_num > old_num,
-+		 "New queues can't be registered after device unregistration."))
-+		return -EINVAL;
-+
- #ifndef CONFIG_RPS
- 	if (!dev->sysfs_rx_queue_group)
- 		return 0;
-
-base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
--- 
-2.43.0
-
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202101658.1209=
+083-1-honghuan@amd.com?part=3D3
