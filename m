@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204568;
-	b=NNKBHGFE3mI0oEWDIcweTUXdu1LjUjz/a2zhR1JGfQtn7HjAd1nBXPgEaTUqjOSNZen1
-	 +1Msv+GYNJkBX4jVQDN+JlUPdxP4t/+WzMVEiFzv8Mc0f2SvgakDnRNWWFS5RKv3UMi9D
-	 0Y1og9kwwGGYW//KpmKlsBi6kseG8SNdDxXglv+XKEVvzFoxQe4HlkGaglrvkAYJ49+zJ
-	 XsaPKAGZHXhrNKfdrqNb9FKiriam+2Vcqxli0s/xNMTlLyWqgxdS3QWPAWvgzaztMn+Cr
-	 zuzF5mq6ZrhP+hWQVzBXPwU/+U7Xy7sd7RtYHltTu0T6OwZg4hl+xdzrzibpWkircKw==
+	t=1796204691;
+	b=mDQbrUAHofNjYAw77UqLLwQoCW6p1eqnKBJTKxwV7GPymNb2FHa3gaYsKNkdkv32d9md
+	 QT23iHUNDjaVbl6SrxxdaDpqtCsfv3kVEDURrw/oOtjLfJzwIrcD7cALnEqI+tNB8kiDE
+	 /QAzLUo0gnAgBFII6zHgJKqrg2+83W5ofw3RveZMbOmuulvdbmBJg7DIjUBqVkQsDQiZw
+	 5T3urMxIj+9c9VDElvHaTDiawg8/F3rRDobPsYX0i898Qsu7XkUNXUWfIcVIPyhFLNHsU
+	 d1LvVVZhlnIXGraLrjyTuzpifPIUMxpoysrjTcySPApFcT6lxyHXgK1Jo6//dYNvThw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204691;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XXTgJBWRslkSVH3Dx8EKprSNEilSB9g7KXKSC36JpKI=;
-	b=iQt4L+49ej+Guz51pIdkBWzS0DP2DvEeAUeexhGLwDuvwYo/KLf3MbwvFE+hFDUyRwLn
-	 kC17/qJifpCles+DfWHrMyj7HvTTWwGjyrfs34QElrongOSxJWv+SizNMNCSaw2s40oNa
-	 I+Zh4vut5ah4L8zoJ6I/JFLTEtxW4JZN8Tww/c/9wwhpdib82ktu7VvAXIhfmkQvcFomk
-	 mZCnF2apx7eubytGf2ZvpX48znykWLyBnm7Y0+USpNv5GrS9WbWyz2Bv1N9oNBNTNR89a
-	 nlE8O4WK3FNBLYetuLwL1CVD4qIoQvYVHIx/gCzi2a2ammQzua1xTPfdG85SEsX+inw==
+	bh=uqaftALkP0iJVoXXaZmCYKtn77S2qL6YN9i8EXDfj/Q=;
+	b=Xq43DLjKC+xZG9i58QehWBeHIJLUliQhY0U3KDkxRSy7u58cBF0/D7Qunqtwny2AsBPT
+	 2jZd+FuylLAhhCSy0zl5Aru0cbd1Cggb3TVj2acUVZdoQVWSUkp4op1Zda1iZCAYSiotY
+	 h18iQwOO0cA4GzgME2DX+x/ijMrCT5JgtHr6lmHiXEn6Ucxi9w8J+Zt82SIvN02syiP3Z
+	 wTtCxWyFdv2WXVkAHUGGr55c2Cy3vdj1ON0nzGEDFXOUdffXh56lj+9Q23Eb+BVbIEdxe
+	 lDgupf4GEFpH2WVlnBcdunUZwBPYbdNbAQjWNNvGQaphqAdLlZMMNhJMTZ3nGIM+lZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+YVdEZR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieQf5Nd1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826EE606A31A;
-	Wed,  2 Dec 2026 09:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08169606A329;
+	Wed,  2 Dec 2026 09:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+YVdEZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63CF11F000C1;
-	Wed,  2 Dec 2026 09:42:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieQf5Nd1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6D41F000C1;
+	Wed,  2 Dec 2026 09:44:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204567;
-	bh=XXTgJBWRslkSVH3Dx8EKprSNEilSB9g7KXKSC36JpKI=;
+	s=k20260515; t=1796204690;
+	bh=uqaftALkP0iJVoXXaZmCYKtn77S2qL6YN9i8EXDfj/Q=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=T+YVdEZRUCYqq0dq3AuJUbj9PfGkcIqnsFAQeYx7tqQKHE330ITbX3IVhJNRTZeze
-	 sNKLT3j+KjlYW/1/K5AWWMskCFTBDbpEXQYIMn4NZBXkQCEZx2OeLlDSy+6/TiD6zV
-	 FNHTuuv3NutIzt5fQ/INyoga86cg9A4G7zWe+k/Vli7gNOyi05ZoEfwlji5O5liK90
-	 XcMwe6TogH+7DnE2k0L9p0LTTmocYg/2D0kRXw1rSHsBwRs6nm9Fd4aYaRg+O8nnSA
-	 1+YVn7JJYeDqNj2m+3GPJv6CEtTwWpAgPpd4orFy1BEfkgAHHfbGOCT5SpPD3S7jub
-	 zGIe3+tsnRETQ==
-Message-ID: <sashiko-outbox-245340@kernel.org>
+	b=ieQf5Nd1IskYCm60nVJaIHBluLT66l7uxTqEWuhCoFbMOagU5Up7In4noSeAH3gKL
+	 WIOzqVRA+MUZrpiSSQobi1fLrPV7S9MBgU9WBy160VNXIXbO+CfKh9iuUHLREwkre4
+	 YHMUsho7w1TeJf3rzkiVc1OZqu//ovswo6WjeoiMUkwbrvPnq/b731VHbDYBicIJ6x
+	 Izo8w3HlCkWeEBplSH8P4E8krNrzOic27k2j0vvIzbydd8N9j7CQpADBr6GCBMB3B6
+	 4n9rD5uoWdE0jQnZRR9MQcnOdE61mNodiou/BbUjr9NatrCuyia7GxYlQqysuvnm7I
+	 rJYSKs3Bw3bpA==
+Message-ID: <sashiko-outbox-245348@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/5] vfio/pci: Refuse ioeventfds and dma-buf exports
- over excluded ranges
+Subject: Re: [PATCH 1/5] vfio/pci: Move the excluded windows out of
+ vfio_pci_core_do_io_rw()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: mhonap@nvidia.com
 Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, dri-devel@lists.freedesktop.org, linux-cxl@vger.kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261202093250.1683744-6-mhonap@nvidia.com>
+In-Reply-To: <20261202093250.1683744-2-mhonap@nvidia.com>
 References: <20261202093250.1683744-1-mhonap@nvidia.com>
- <20261202093250.1683744-6-mhonap@nvidia.com>
+ <20261202093250.1683744-2-mhonap@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 09:42:47 +0000
+Date: Wed, 02 Dec 2026 09:44:49 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,52 +65,82 @@ Precedence: list
 Thank you for your contribution! Sashiko AI review found no new issues
 in this patch, but noticed 1 related pre-existing issue it does not
 introduce:
-- [Critical] vfio/pci: missing alignment check in vfio_pci_ioeventfd()
-  [1]
+- [High] vfio/nvgrace-gpu: vfio_pci_core_do_io_rw() byte count treated
+  as error [1]
 --
 
-commit a0e0e83a63bca771356893cca68d9c824c8b8bc6
+commit 483fcda0dfc229fdf013b0a4d4193d8e61dc59ac
 Author: Manish Honap <mhonap@nvidia.com>
 
-vfio/pci: Refuse ioeventfds and dma-buf exports over excluded ranges
+vfio/pci: Move the excluded windows out of vfio_pci_core_do_io_rw()
 
-This commit rejects ioeventfds that overlap write-excluded BAR ranges and
-dma-buf exports that overlap mmap-excluded BAR ranges.
+This commit moves the excluded range handling out of
+vfio_pci_core_do_io_rw() into a new vfio_pci_excluded_range_rw() helper
+in vfio_pci_bar_rw() and removes the window arguments from
+vfio_pci_core_do_io_rw() and its callers.
 
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci=
-_rdwr.c
-> index 04aed725325c4..e620798f90078 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -475,10 +475,8 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *=
-vdev, loff_t offset,
->  	if (pos + count > pci_resource_len(pdev, bar))
->  		return -EINVAL;
+> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgra=
+ce-gpu/main.c
+> index 5ddec340b73ba..432f6b9c2842b 100644
+> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
+> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
+> @@ -787,7 +787,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_=
+device *nvdev,
+>  		ret =3D vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+>  					     nvdev->resmem.ioaddr,
+>  					     buf, offset, mem_count,
+> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
+> +					     false, VFIO_PCI_IO_WIDTH_8);
+>  	}
 > =20
-> -	/* Disallow ioeventfds working around MSI-X table writes */
-> -	if (bar =3D=3D vdev->msix_bar &&
-> -	    !(pos + count <=3D vdev->msix_offset ||
-> -	      pos >=3D vdev->msix_offset + vdev->msix_size))
-> +	if (vfio_pci_bar_range_excluded(vdev, bar, pos, count,
-> +					VFIO_PCI_EXCLUDE_WRITE))
->  		return -EINVAL;
+>  	return ret;
+> @@ -925,7 +925,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core=
+_device *nvdev,
+>  		ret =3D vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+>  					     nvdev->resmem.ioaddr,
+>  					     (char __user *)buf, pos, mem_count,
+> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
+> +					     true, VFIO_PCI_IO_WIDTH_8);
+>  	}
 > =20
->  	io =3D vfio_pci_core_get_iomap(vdev, bar);
+>  	return ret;
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but should
-vfio_pci_ioeventfd() reject an offset where pos is not naturally aligned
-to count [1]?
+[Severity: High]
+This problem wasn't introduced by this patch, but do
+nvgrace_gpu_map_and_read() and nvgrace_gpu_map_and_write() cause their
+callers to treat a successful vfio_pci_core_do_io_rw() transfer as an
+error [1]?
 
-Without an alignment check (such as !IS_ALIGNED(pos, count)), userspace
-can register an ioeventfd at an unaligned BAR offset.  When the eventfd
-fires, vfio_pci_ioeventfd_do_write() passes the unaligned io + pos address
-to vfio_pci_core_iowriteN(), which triggers an unhandled alignment fault
-on device memory on architectures with strict MMIO alignment such as
-arm64.
+vfio_pci_core_do_io_rw() returns the positive byte count transferred on
+success (or a negative errno on failure), whereas the USEMEM_REGION_INDEX
+branch returns 0 on success.  Both nvgrace_gpu_read_mem() and
+nvgrace_gpu_write_mem() check "if (ret) return ret;", so any non-zero
+transfer on RESMEM_REGION_INDEX returns early without advancing *ppos,
+truncates the ssize_t byte count through int ret, and on reads straddling
+memregion->memlength skips filling the unmapped tail [mem_count, count)
+with 0xff and returns mem_count instead of count:
 
-[1] https://sashiko.dev/#/bug/linux-37b4aa33-2a11-48a3-939f-b70ba1577441
+drivers/vfio/pci/nvgrace-gpu/main.c:nvgrace_gpu_read_mem() {
+	...
+	scoped_guard(rwsem_read, &vdev->memory_lock) {
+		...
+		ret =3D nvgrace_gpu_map_and_read(nvdev, buf, mem_count, ppos);
+		if (ret)
+			return ret;
+	}
+
+	for (i =3D mem_count; i < count; i++) {
+		ret =3D put_user(val, (unsigned char __user *)(buf + i));
+		if (ret)
+			return ret;
+	}
+
+	*ppos +=3D count;
+	return count;
+}
+
+[1] https://sashiko.dev/#/bug/linux-1d672947-b9c7-46b6-896d-b4214a0879d3
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202093250.1683=
-744-1-mhonap@nvidia.com?part=3D5
+744-1-mhonap@nvidia.com?part=3D1
