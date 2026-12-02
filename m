@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183461;
-	b=joUhPw5pkMzKWYNclADWryrzHrMOV9Yr/pB/KpQEGU4Yh8avM4ReJgsweYNK5FGU+JKO
-	 JqP81m77JjkGZxdnzQdGyuCX2fvQQrBq2249dB9Co5Kjdbppc9kZJX9xrUCMNdfzBCYpq
-	 kifIsHlolkd7pg8Al9tYmzfvVgrY9lSqEA+BE8E7+5hTBO7eZoBDpU7pFuFgurgJm57AI
-	 B5Xgre1r6t2G4na/PYfjMLbkAyuJvyP5yOx2c0GAqSkAGhVMo9PRNJ6MUhe6tCTyz6jbV
-	 vtfz+BCl1tqbPxoD+1jXYG7/ztubT77u0K6lZG9C6OctSkXR7K0uIqAcMEZAI+zlDRA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183461;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ROqxQ2tcG5z0kC7s5BxJdkUI8rTIpw6YQyGtr7sCCFg=;
-	b=FmpJAWsuT0PoIhOaQS7MMZjOAmQ/YOWf+bytT5JzKR4W0xstrAOqjFawWNDLS++Wf06o
-	 x9N2IQbjz6oT54yVIUV/SmuvwQ1JVCdi7eYZiMz2mot845Tkn1UOqVmHG5HO/m3PTm61y
-	 KSoHt1b5NPBjPvPD4JAq1u1mPdPlV4/QPrKiA24URw9TYIC0F5uKOr5hGBPbJyWRLq4sE
-	 EGnoy/Ojr8iWHTajZBwCj1FY0YGrqQsQamLKprZg4jBlwXmUW8NGzKcSBcFqefeoU1qNF
-	 Qzn8c6TQTFs3SJdb5Hau2lkvxYg+2ME0QmoPyOsNX6N3ikAVKasIEqNuMWBrPIb9xmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796183611;
+	b=Rs3ZO3dZKXNyfIeg3kcaGNLQuKLBEO9pfzdrQUDCutprTNlLmn9yZu+SQVSs5e4IPb42
+	 fT4QUJIZL2f+3J8VLDyluLiwD3vRO2+mjPbW8ytthh8gJHQHZ2PG12VkybhVpZrOz+5nm
+	 22MWIzVTsK/wfHLr9T6n5g/Fo27jpW/roe4d/bCr1xmXDKiqEA5IjmGiotjWgmZhI7lqN
+	 3M83x5LwVwnru18jiHWdQFQ1EmQvy0qoAaAftovQ+g4KnxFXCk80HegXHYmsFwBa5BBQU
+	 DxaQ/DuVava+TNdWtAkbekNfrX/0yswTRni3hw7T0mUzIBoVdD16CKw408u0LHTheQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183611;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+	b=JEbNeSFth0u7DqHJxU82j/PlRt89d7Fo6sTzH0PvSuQSu9CHgD/qfNcbhqezzkwKwPi7
+	 jJ0EDnLk2jdnSEUqVwqXNnZaENKIyr6NChdpl1jsHGDWOAc8KhzinQrbLGh0CMFN2bUWc
+	 Grt+h/B1UqKmcd58xgo2P4uNrCn3xs+ctFh0TcVVhFFr44CKc8On7F0hxklefOEzFv+Dy
+	 9T1VqCwNqsxExpJwHxz7f3vKqXvVhV1ScqCYOJlhOOg0GTCLV7y1Pra19OCxsJn3x5JVo
+	 gJCg4zSXa4Tzx/1Mem0Amw0wjnXmS6ptvVk6TeaW1/+7vc+vUY/p4sk8eGjIa4lG3ZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=WsjHyEAd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DBF606A32E;
-	Wed,  2 Dec 2026 03:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44DBF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 934f8cf6ee0311f19a56ed5b684f684d-20261202
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:f5147117-8b8a-4e7b-a7f5-4e7f0824ece4,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:0a0710b604c05a538589bed1cf6aa768,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|50|99,
-	EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 934f8cf6ee0311f19a56ed5b684f684d-20261202
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1329825053; Wed, 02 Dec 2026 11:50:54 +0800
-Message-ID: <a3cc57e2-5129-4d5f-8422-9fe39b4ff96d@kylinos.cn>
-Date: Wed, 2 Dec 2026 11:50:51 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC07606A323
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 03:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC07606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=WsjHyEAd
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ccca948203aso8671534a12.3
+        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 19:53:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796183610; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YW7iXtz2SrPWgg1sZNOTYd8fJX1xO4oqLaDHfoOsNl7bloRDDarx4w0INOUY/TuAJx
+         oKkeyWeHl1mw34YUzECI9JpS1hBhRSVL+bEpZEgN2YTQmlZO+b//Oyjv3AHZ5awPYgxg
+         cWlfEqI152obQ0QEKCFyngWpj8g/piOtxrTR/cFOYftnNC2y6OIxPXqhB6RlIPVsNpjR
+         MovtT4qYGqgh5Z0osC0bMVcDjQ6fBUw2m3Bf4syq+e5PnDAzVPsCkWuEbCTp87E1QiVe
+         +EuZtbHNzu4r2CBxq+xbplS3cVTBOTGnu8L7CoNftrwFjOe3u3jlRFiw5J53NeQwnZc3
+         Cnbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+        fh=XKdMT5sUGMAe97cwMfUKWnT/++QIz5jCvc23FkO9yo8=;
+        b=prhJXRsxn5sDp6aWG1p1qIHvKkOmrvL3J5rQvXrSwflQgBIAk2lJxcccvaXM63b/l0
+         QFue6bMfHF1/fTe0mj6PwSLYA6HVhlxd6YRrg0n3m5m+TB7IAN32Kal8bVbbtvLYtL50
+         hd3i+o1xPbQ2iPxE8SEY7KKQC63zZJOKmOGHXA9SO6usnkGw40jvSqTzSH4PQNLyKmxd
+         /WcVnwQeS+jsYBhIVHu218vD6GdFLn7ODt6jmo+XglgHak2nNzvFfTz03lglfMSERBeO
+         JKTYJB27m1pobQquKETWzxVFsu6oWlJxJh6xf2Ag368VcbSDTcVU4n3ZH/JhWlYNRi61
+         QVmQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796183610; x=1796788410; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+        b=WsjHyEAdpYY2K23PhXuOjPhJxR2a0R1hNJdUCfBnKdCQbXB82Cd4d8FdLCSLKwIMQR
+         tZQWXaRDu0DwJfQwCezaB8q7D0n3w9gabZ3jFP+jCOYThXgkVTx2olWx/7qjHbsIZ2tE
+         fvX59TuaD8CIxDEH7mOTF1wnLhf4l2SkYt2sV+7KrkhrBXTSL3BGknLh79b2RNO6uIQU
+         iKFqMcGI0lViN7komX2VpwUttRsotLFD3A9X68lGE58VZ+zEvMt+prdef1Fmb7jE1Q5X
+         Py4g6jqSX4IzAvJbErHu+m3nhtktR3GNEjPzF8NiWouot8kAY/MjUvTt8n/VuTijQMwB
+         SNKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796183610; x=1796788410;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8rCuEEE7XGyIIDMuQopaApox1N7Je/PpPPB5eNeNHVM=;
+        b=E9iTdoxMHIZ7nLeuwCPIwJBxfoRBNPNtJBK6UwqIurQJvYvWmzRQ6A73Phsyvdl92O
+         kF+O8q8YkTWoiqOeDZvGToiGXA3yomtLn5ipf9RwmJ/j5qoJyonMb535gkWUvfFriiJT
+         k3ObUKJUvb9mShL7XHwMzxhFjipzDmADkdPvWRfTtw8nKoOlRuUU6g/fWuYq+k4tXfuI
+         ofjmeDcriFfowhTDjcbg6LfQ5aUx5M2qaL98ZBdSuWaAN53QmhEXh6j2RAS9IeTco27K
+         lp7bWcD7t8R/sJJWDNZWdkP9dcl2k9AtMoRXR2A1gY7nFvRV3I+6QfvMoVvayIehOKxs
+         da/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFyCIOVFla0WUwMgY/EdXkW86w0rKQz3InfHgs/hJIP8M/4dMMTHITnQv92SUM8hI98ZJ+UKC+Ken5A3/sN7A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8mc+r7gC6KW8SCCBWQNLbG+J0oMpDfR1KILzk6s0exPkWAdqtv
+	G6YgJnE6gBi3fbqvCXAF08hTfHh5sUpXInyMoqGvyN1joTYNiiFyjCJ3yx6zKve9Wwb5QTimfLd
+	xyf2zuk6PtFBrCzSDeIhGEp4DXasYTtHMUDqYD8bh
+X-Gm-Gg: AZFdTZe0QSNBIcqQnxXIt2BRmO2OrPAa0J8dssRSnjLpK3N2sHM57tANTUwJRSprO77
+	BOKdWqfW7SvClIl0wgwKcH13Q3XG/dWf6lcW0ddkZNtzo/R8aD3CiRh6s/q/tg3aAbY68FJiAWF
+	C3VwQP7klRoR41TwbpxLahvHxRnYZdSbYsVe6aoQem1tuTx4hMDiMY8HKPgMaNlWnLqzt34mZ1G
+	8uHKBP6278iaw2cvel0td+nEZU/mm/lyLshnnjuyKYDSd+8Ufb0JdA2RztasNh06hpIQpGNuyiZ
+	AzRs6PdxbTtWbrFsMfmdWp0rRf8BQPXMHBgU2wEx73Pa1IWt6A9++YrRiBkMQEc/sZ6GtpX2bhX
+	cZMpgRveq5r0zQgjrc4TWPMR/EguyPTZgahoL9XXyPOi1lGR6KOAZO0S4oGerESbhMrN1
+X-Received: by 2002:a17:90b:1644:b0:3b0:ae41:2711 with SMTP id
+ 98e67ed59e1d1-3b41c911824mr38227005a91.24.1796183609731; Tue, 01 Dec 2026
+ 19:53:29 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,80 +104,66 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] fuse: don't take a lookup count on the root inode
-To: Miklos Szeredi <mszeredi@redhat.com>, fuse-devel@lists.linux.dev,
- virtualization@lists.linux.dev
-Cc: German Maglione <gmaglione@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-References: <20261201105855.430993-1-mszeredi@redhat.com>
- <20261201105855.430993-4-mszeredi@redhat.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261201105855.430993-4-mszeredi@redhat.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org> <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Tue, 1 Dec 2026 22:53:18 -0500
+X-Gm-Features: Aa3M54qXNLa11mW5-PL34ooS1lFeTy3AYUCTJ0H2BEELNWwT3VEgSOopmIOJVkY
+Message-ID: <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Juergen Gross <jgross@suse.com>, 
+	Stefano Stabellini <sstabellini@kernel.org>, 
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen <jarkko@kernel.org>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
+	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
+	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Miklos,
-
-On 01/12/2026 18:58, Miklos Szeredi wrote:
-> The root inode is not obtained through a lookup, so the server holds no
-> lookup count for FUSE_ROOT_ID and must never be sent a FUSE_FORGET for
-> it.  fuse_iget() increments nlookup for every inode it instantiates,
-> though, leaving the root with a lookup count of one that does not
-> correspond to anything on the server side.
-> 
-> This is harmless today: the root inode is pinned by sb->s_root for the
-> lifetime of the mount, and the only eviction happens from
-> generic_shutdown_super(), which clears SB_ACTIVE before calling
-> evict_inodes(), so fuse_evict_inode() never acts on the count.  That
-> makes the invariant depend on eviction ordering rather than on anything
-> explicit, which is a trap for future changes to that logic.
-> 
-> Drop the bogus reference where it is taken, the same way
-> fuse_fill_super_submount() already does for the duplicate root of a
-> submount.
-> 
-> No functional change.
-> 
-> Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+On Tue, Nov 24, 2026 at 9:04=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
+rg> wrote:
+>
+> Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> policy and status files.
+>
+> The policy file only sets VMA flags and operations. The status file remap=
+s
+> a single page, so use the PFN remap mmap action to do so.
+>
+> Acked-by: Paul Moore <paul@paul-moore.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
->  fs/fuse/inode.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-> index 344fcb55a64b..7849cbbdcab6 100644
-> --- a/fs/fuse/inode.c
-> +++ b/fs/fuse/inode.c
-> @@ -1085,12 +1085,23 @@ dev_t fuse_conn_get_id(struct fuse_conn *fc)
->  static struct inode *fuse_get_root_inode(struct super_block *sb, unsigned int mode)
->  {
->  	struct fuse_attr attr;
-> +	struct inode *inode;
-> +
->  	memset(&attr, 0, sizeof(attr));
->  
->  	attr.mode = mode;
->  	attr.ino = FUSE_ROOT_ID;
->  	attr.nlink = 1;
-> -	return fuse_iget(sb, FUSE_ROOT_ID, 0, &attr, 0, 0, 0);
-> +	inode = fuse_iget(sb, FUSE_ROOT_ID, 0, &attr, 0, 0, 0);
-> +	/*
-> +	 * The root is not looked up, so the server holds no lookup count for
-> +	 * it and must never be sent a FUSE_FORGET for FUSE_ROOT_ID.
-> +	 * fuse_iget() incremented nlookup, though, so undo it here.
-> +	 */
-> +	if (inode)
-> +		get_fuse_inode(inode)->nlookup--;
+>  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+>  1 file changed, 11 insertions(+), 13 deletions(-)
 
-Just a thought: fuse_iget()'s semantics are simply to look up or allocate 
-the client-side inode by nodeid, which does not necessarily map 1:1 to a server 
-lookup (for example, fuse_get_root_inode() and fuse_fill_super_submount() are 
-local operations and do not issue a server lookup). It might be worth considering 
-adding a bool nlookup parameter to fuse_iget() to control whether nlookup is incremented, 
-avoiding the somewhat awkward nlookup-- dance in callers.
+Similar to the vma_flags_t patch, I didn't see this get picked up so I
+just merged it into the selinux/dev branch.  If you are merging this
+via another route let me know so I can drop it.
 
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-
-Thanks,
-Li Wang
+--=20
+paul-moore.com
