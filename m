@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238440;
-	b=0qBbOxwgN2HP/rwOGhkfPt/hfB0OzWe80gdPhz1Htglio3I3OoPWUGxPAaNRqqxpSp67
-	 odFITM+rB48eNLp5p++uU0r3ft7/V6BLQ59/qejTU70n2xtoYZca3Sc2pJAA4cCZxJZfc
-	 DMZNbSy/mR6vh2TcZrSlP0jgh6tCkVBWlCnOib5Td0R67sItA4pqvbbx8t13KuogP5IId
-	 BrmtN/yF77XRf6rKw03g5p/HttHYX4oC6u54mePy81Z+yYSspiEnilk42BsDCmlpvyEcn
-	 /v4IGnTu77VEaW8O7zHGDNFBRT+eAVFVD2ot/qtjbFnBi3WwYxtZQNYQiqjpTfMJtrg==
+	t=1796238442;
+	b=wnr4criOVQgXIB/lH3ChhUch1XBe1Icj1vtNhBtVWLsmbKrNPZQ/9ZRal1fo2nl001kA
+	 MSNnSBqgg9ZbGXI+dzGGelrFOzk7qD56hVzF4DeUbpJUGbjmhqFEv2DzPZ+PCye7Y7VmV
+	 R8xyBKbbwVtWZrb/FdAeCMkHmWy8FiLI2Rvrb8LMYiWKxb+ybEfJDglYB/L3ixIMW2fKh
+	 rzi0A9ozA7DLfiZxgqHWivC6em8o0bIErvwby0iH6jcYRm8QR2kYV6Ae6QOtFnDxWY7eZ
+	 omxoK3juFhCur6/DbqRKb1qzvI6N+ZnV+HYZIojkWPo7Q3WsoCE2HJ1GMfdQLrKSB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238442;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PaREL6DgbE68fR26XwLlPsGLbfZT1vkhDfP1V2sa770=;
-	b=rQ5YqVpJsW1PryYalfM0B12QlaJq05LVVV0ubFo6kKzEnoYzZGiUaam7PG3XrbpIwywj
-	 JNY5/bvwKExbIQcd6NBoRGCqr8ReGara55PzjoUrck81ibi/OaCeSe5zaPvlaNmpz8Knp
-	 JiPxluT25k9zUr6tW9DxUomgGUeDFco8yB0PCL+qEjuaiEcyo3w/s/khoLvS7tTo+2Grm
-	 vDglaF8kIi4hiApQRCBpuJd6MQ4n041htm+iDEXpZcxxyY4QGNvPmw5+yps28o6fJIyoF
-	 qzb3LbKxKf19Ay6oYHEv8CVR8l2ERz8Svo5JxHkU4BSEiBLHlQocKpSsCI7dQjoeWOg==
+	bh=gZRqbPUyS18oW8+0ObklEzk1BMsfMF4Riv7odNKgQNc=;
+	b=KztQU30k6isEdXTqSNB676xe1bghRiwEr5NNzJCFrpQzIbMBhw03BGp1Qzd1zO/8wHNt
+	 JtReyUYr7zoBfuE5vLVgvm8sjIbAuDCY22l+7K4Px0hcZocdbcUCJ0LLbYvzaqs1H9HTD
+	 n8hyHMMLxjGsNi1D6GxHXrknSd3DJUFiSR9iYe6sgJuknMRJ8PfM3Sq2Qpl86lrrAiMRT
+	 j8BEsziVFbstJJ3a/CAOZCDwL7gpt7l1tthNwOkxDjJt1+3itu+JUYYDYK4IHcHzJ1gU0
+	 d5tm+REJ2yu7wspY8+dkTnRy7CCp9rS7rZRfupor4Jqnt/pa6Yr7pulJ2eXio3ntZvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsoLEtd5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrBS5mpP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16060606A32C;
-	Wed,  2 Dec 2026 19:07:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F705606A33C;
+	Wed,  2 Dec 2026 19:07:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bsoLEtd5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06A5E1F00893;
-	Wed,  2 Dec 2026 19:07:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KrBS5mpP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 673CB1F0089B;
+	Wed,  2 Dec 2026 19:07:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238439;
-	bh=PaREL6DgbE68fR26XwLlPsGLbfZT1vkhDfP1V2sa770=;
+	s=k20260515; t=1796238442;
+	bh=gZRqbPUyS18oW8+0ObklEzk1BMsfMF4Riv7odNKgQNc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bsoLEtd5h6yJBDwoDjgjvJJBIHapbYuRFzKy42r6/A/2fsBnGUA5Ctx511Ffb31+0
-	 w362UTn4lzT060lJgy9PzdnMBsswbUCJ501IgV1a+54LwZLydtumO4J+61sVLY9E/N
-	 uXkJb/ZU1dluGhsV15Yx4Ms//35AeqN1zdOf3vbhVkv75DO5tvi+2bGoBbVH6ly2ep
-	 6W0wIYZ4fxzFWr/dpIUYCQOZiF3LjEkWVepEGLU6abd3qIrB4OpSL5/NClaa3fHasB
-	 lFdcd0hPmUAVMcMCIHfcCsfXCYGyLPbIAPdrZQAVZuHiAb1t4F+ZxjnAyvM2pL7sAE
-	 qWGrz3FuoQWuA==
-Subject: Re: [PATCH net-next v8 6/7] selftests/vsock: test the guest vsock
- device network namespace
+	b=KrBS5mpPhUTr1GhRDB6j1oQT+3DEbtnOZurPSSkYzowDflwJ8ZCan1DkLnXJi4X8r
+	 2U436Vm+ZG/yQVnMCL9DuRRSLsErI7ds7/LrC1f/L76HfH6oZW1gKkVyKNtzn6216F
+	 bD7r1SgNAs56cuz/Z6gKHaQ1NWiiuR8s9FOj82pIC3QexBRcOvW1BdUkBy4vNxB1A7
+	 6HSLdD44q1MP622tUp3raaApLpT0i9fj6jqvq3FDI4E6gfg0SDRA/BnlI5OOEHl+8x
+	 FUPW7lqugBwp8PWSjLGznA1Le5jTqv/lNTWQnMBtRYOB/FjfW+ZxFY29tqQoK5MB7P
+	 1jt5DEpPhDYmg==
+Subject: Re: [PATCH net-next v8 7/7] selftests/vsock: test the netns assign
+ privilege checks
 From: netdev-bot+sashiko@kernel.org
 To: bobbyeshleman@meta.com
 Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
@@ -55,10 +55,10 @@ Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
  linux-doc@vger.kernel.org, kvm@vger.kernel.org,
  linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
  bobbyeshleman@gmail.com
-Date: Wed, 02 Dec 2026 19:07:17 +0000
-Message-ID: <179623843754.3146.16114719734929000830@kernel.org>
-In-Reply-To: <20261130-vsock-guest-ns-v8-6-5fff852d325b@meta.com>
-References: <20261130-vsock-guest-ns-v8-6-5fff852d325b@meta.com>
+Date: Wed, 02 Dec 2026 19:07:19 +0000
+Message-ID: <179623843993.3146.5538433056705278892@kernel.org>
+In-Reply-To: <20261130-vsock-guest-ns-v8-7-5fff852d325b@meta.com>
+References: <20261130-vsock-guest-ns-v8-7-5fff852d325b@meta.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,133 +78,110 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In tools/testing/selftests/vsock/vmtest.sh,
-  test_ns_guest_assign_g2h_netns_pins_ns_ok is described in TEST_DESCS…
-- [Low] This patch rewrote the --skip=29 comment in
-  test_ns_same_local_host_connect_to_local_vm_ok (vmtest.sh ~1352-1357),…
+- [Low] In check_assign_g2h_eperm()
+  (tools/testing/selftests/vsock/vmtest.sh), if the assign unexpectedly…
+- [Low] check_assign_g2h_eperm() counts a run as PASS if the substring
+  "Operation not permitted" appears anywhere in the combined stdout and…
 
 --
 
-selftests/vsock: test the guest vsock device network namespace
+selftests/vsock: test the netns assign privilege checks
 
-This adds vmtest.sh tests for assigning the guest vsock device to a
-network namespace, including namespace destruction and moving the device
-between namespaces. The tests drive the device through ynl's cli.py, and
-only these tests are skipped when python3, PyYAML or unshare is missing.
+This patch adds two vsock selftests. Both check that
+VSOCK_CMD_DEV_NETNS_SET is refused in two cases: when CAP_NET_ADMIN has
+been dropped from the bounding set, and when the caller holds
+CAP_NET_ADMIN only in an unprivileged user namespace. It also enables
+CONFIG_USER_NS in the selftest config and makes setpriv a dependency of
+these two tests.
 
 > diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index 310dfc2a39ad5..c771d0cb9268a 100755
+> index c771d0cb9268a..248a4c6900f1e 100755
 > --- a/tools/testing/selftests/vsock/vmtest.sh
 > +++ b/tools/testing/selftests/vsock/vmtest.sh
 
 [ ... ]
 
-> @@ -1168,11 +1350,11 @@ test_ns_same_local_host_connect_to_local_vm_ok() {
->  	vm_vsock_test "${ns}" "server" 2 "${TEST_GUEST_PORT}"
+> @@ -1951,6 +1970,44 @@ test_ns_guest_assign_g2h_netns_pins_ns_ok() {
+>  	return "${KSFT_PASS}"
+>  }
 >  
->  	# Skip test 29 (transport release use-after-free): This test attempts
-> -	# binding both G2H and H2G CIDs. Because virtio-vsock (G2H) doesn't
-> -	# support local namespaces the test will fail when
-> -	# transport_g2h->stream_allow() returns false. This edge case only
-> -	# happens for vsock_test in client mode on the host in a local
-> -	# namespace. This is a false positive.
-> +	# binding both G2H and H2G CIDs. The virtio-vsock (G2H) device stays
-> +	# assigned to init_net, which a local namespace cannot reach, so the
-> +	# test will fail when transport_g2h->stream_allow() returns false. This
-> +	# edge case only happens for vsock_test in client mode on the host in a
-> +	# local namespace. This is a false positive.
->  	host_vsock_test "${ns}" "127.0.0.1" "${VSOCK_CID}" "${TEST_HOST_PORT}" --skip=29
+> +check_assign_g2h_eperm() {
+> +	local wrapper=$1
+> +	local out
+> +
+> +	if out=$(vm_ssh "init_ns" -- "${wrapper}" python3 /root/ynl/cli.py \
+> +		--no-schema --spec /root/ynl/vsock.yaml \
+> +		--do dev-netns-set 2>&1); then
+> +		log_host "assign unexpectedly succeeded under '${wrapper}'"
+> +		return "${KSFT_FAIL}"
 
 [Severity: Low]
-Is stream_allow() still the check that makes test 29 fail here?
+If the assign unexpectedly succeeds, should this path call vm_reset_g2h()
+before returning?
 
-In this series, virtio-vsock sets .netns_assign_allow = true. In
-vsock_connect(), vsock_assign_transport() runs first. It rejects the
-unreachable G2H device before the stream_allow() check is reached:
+The request has neither a netns-fd nor a netns-pid attribute. In that
+case vsock_nl_dev_netns_set_doit() uses the caller's netns:
 
-net/vmw_vsock/af_vsock.c:vsock_assign_transport() {
+net/vmw_vsock/af_vsock.c:vsock_nl_dev_netns_set_doit() {
     ...
-	if (vsock_g2h_unreachable(new_transport, sock_net(sk))) {
-		ret = -ENETUNREACH;
-		goto err;
-	}
+	else
+		net = get_net(genl_info_net(info));
     ...
 }
 
-test_stream_transport_uaf() in tools/testing/vsock/vsock_test.c only
-accepts EADDRNOTAVAIL, or ENODEV for CID_HOST. The ENETUNREACH from
-vsock_assign_transport() is what makes test 29 fail:
+Under the "unshare -n ..." and "... unshare -Urn" wrappers, the caller's
+netns is a temporary one. If the privilege check ever regresses, the
+guest's g2h device would move into a namespace that goes away when the
+wrapper exits. test_ns_guest_assign_g2h_netns_pins_ns_ok shows that the
+device keeps such a namespace alive until it is reassigned.
 
-	if (errno != EADDRNOTAVAIL) {
-		perror("Unexpected connect() errno");
-		exit(EXIT_FAILURE);
-	}
+Both new tests are in USE_SHARED_VM. Any later shared-VM test that
+expects the device to be in init_net would then fail for an unrelated
+reason.
 
-The v7 notes say this comment was fixed, but it still points at
-transport_g2h->stream_allow(). Could it name the vsock_g2h_unreachable()
-check in vsock_assign_transport() instead?
+The other ns_guest_assign_* tests call vm_reset_g2h on their failure
+paths. Could this helper do the same?
 
-[ ... ]
-
-> +test_ns_guest_assign_g2h_netns_pins_ns_ok() {
-
-[ ... ]
-
-> +	vm_ns_stop "init_ns" "${nspid}"
-> +	sleep "${WAIT_PERIOD}"
-> +
-> +	outfile=$(mktemp)
-> +	guest_send_to_host "init_ns" "" "${port}" "${outfile}"
-> +	result=$(cat "${outfile}")
-> +	if [[ "${result}" == TEST ]]; then
-> +		log_host "device returned to the init ns instead of pinning it"
-> +		rm -f "${outfile}"
-> +		vm_reset_g2h
-> +		return "${KSFT_FAIL}"
 > +	fi
 > +
-> +	# Assigning it back is what releases the deleted namespace.
-> +	vm_reset_g2h
-> +
-> +	guest_send_to_host "init_ns" "" "$(( port + 1 ))" "${outfile}"
-> +	result=$(cat "${outfile}")
-> +	rm -f "${outfile}"
-> +
-> +	if [[ "${result}" != TEST ]]; then
-> +		log_host "device did not come back on reassign: [${result}]"
+> +	if [[ "${out}" != *"Operation not permitted"* ]]; then
+> +		log_host "no EPERM under '${wrapper}': [${out}]"
 > +		return "${KSFT_FAIL}"
 > +	fi
 
 [Severity: Low]
-Does this test check what its description says?
+Can this match give a false pass? The output is the merged stdout and
+stderr of the whole wrapper chain. If unshare or setpriv fails with
+EPERM, it prints something like:
 
-The TEST_DESCS entry is "Check the assignment keeps the ns alive when
-deleted, and that reassigning releases it". The comment above
-vm_reset_g2h() also says the reassign is what releases the deleted
-namespace.
+    unshare: unshare failed: Operation not permitted
 
-The test checks only two things:
+That text passes the substring check, even though cli.py never ran and
+no VSOCK_CMD_DEV_NETNS_SET request reached the kernel.
 
-  - a send from the guest's init ns fails after the holder exits
-  - a send from init ns works again after vm_reset_g2h()
+test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails guards against this
+by running the wrapper with "true" first:
 
-Nothing here checks that the namespace stays alive, or that it is
-released (put_net / cleanup_net) after the reassign. A netns reference
-leaked on reassign would still pass.
+	if ! vm_ssh "init_ns" -- "${unpriv} unshare -Urn true"; then
 
-vm_ns_stop() only waits for the holder process to exit, and netns
-teardown runs asynchronously on netns_wq. Only the fixed
-sleep "${WAIT_PERIOD}" stands between the two before the first assertion.
+test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails has no such probe.
+If "unshare -n" or "setpriv --bounding-set=-net_admin" fails in the guest
+(for example because of an LSM or seccomp policy), the test would
+report a pass for the CAP_NET_ADMIN check.
 
-Suppose a broken implementation moved the device back to init_net from a
-pernet exit hook, and that cleanup ran after the first
-guest_send_to_host(). The first check would not fire, vm_reset_g2h()
-would then reassign explicitly, and the test would still pass.
+When the kernel rejects the request, cli.py prints the NlError string,
+which starts with "Netlink error: " (see NlError.__str__() in
+tools/net/ynl/pyynl/lib/ynl.py). Would matching on that prefix, or adding
+the same "true" probe, tie the check to the kernel's GENL_ADMIN_PERM
+rejection?
 
-Could the description and the in-body comment be narrowed to what is
-actually checked? Or could the test check the namespace lifetime
-directly? The same applies to "including ns destruction" in the commit
-message.
+> +
+> +	return "${KSFT_PASS}"
+> +}
+> +
+> +test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails() {
+> +	check_assign_g2h_eperm "unshare -n setpriv --bounding-set=-net_admin"
+> +}
 
 [ ... ]
 
