@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213292;
-	b=knVwoprlZAjiuvz5VzUvOL0tLyjbdRrsAbWq+JT7uuyny4jmkgEVK/W6j55kZUiaVh4U
-	 I1bf8nJZBYK91kbXNnPJ790YrSYEANW5LvcFjjlE8mg28tNHjYce8Zugfs4kknQI6CKsi
-	 5DEGVLkOzhFsWq/qApfr3758UDlxeZA4PirvQsvfE8b831Gs8kkb0A1ZtCC9XklzIlyvm
-	 XWs2gdC0cZlAxhEGrCA4urhvP/UPpPqtsAqrV1DrHBNxzejaRk99wV1JChmb+a2wLfcs6
-	 MCCtw4JiSLsCJenKMAt3OZpHhhDhNCqG+z+9cQpbBEWZWJnK8cjB5IXPE2l6gn+k62w==
+	t=1796213349;
+	b=jbvj1+KtQV2K2P4uWPc4YEdYP6SWLVhCQfkMdjF4fIlTrmtSfXTyO4qpBfb5rxcmCiVX
+	 ZwZjfo9CHAqIR6cTUS1N0EHCtTe4yovVM2Ry3TGPErNZZiHwK2YC73TwOXd7eBbvFFNLL
+	 2PM+rZ1zdy5aRMGYC204QKRpYiHLc9Z9b1fN/tAF2vNqb7zjqvpUSGgWgLJI+c8Qr4uin
+	 CeBDczjhZrn0zaJfInp7+FOZx0VIePbiriMKEpJueQZYhpgb9n29lfKKYykf31fd3MCsq
+	 iOFb408o84knE3DRY3owA0Z1BvdrpQ2gWj1nRJ7wWd/V6ASOuCyhobv3zrIXspRxgjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213349;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=5bTJQ6rqDjdxoI9gTTNEDKzawlDuhB4szABP/MMCKqzrGjZIZpS7yAaqDj7nDgeXFc5K
-	 bvK1VQ9qmobwjxlLm6JKP5mqewk25MRczv0TURtMTfw231/pTrOJvmVaPcRNzNUjiB2cN
-	 XwvMTo/ar18NgwSUvFvJmhxf1MyTpDETqOKutkeVEH9UXtD2KTUwL+s+0GUyFIgSqdz2t
-	 DsmRwvJKgkny1a7GI0kYjIvkfcZ2jH881Md7ltXYNSeYy5gaXHy3U6sUAPxfavyn6Yc2r
-	 ZwUnXbRPDvCBMLttyreTO6x2kfo8gHf5dsgWyQwYgKFMm5rDBtAlMqMeU8JBG8gx6ww==
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
+	b=U4adKa7XTQTiOXfHZzlG070GyUl2C0cS02KMLvUM4YmuQoEqtXWESJ1tyPQv+iytLDCw
+	 TcR5kEs5WdG0ail/Y2jfr6QdiMl+fbjzGSPlZkRNTWIs981yvAzf2YQagAnP+lNE+5vkn
+	 kej6nRd09QplG171NXVb6zjLLqY1AwhMIbgm0PClo0Ot/6AsbNpkslOOoTmCdvDrIpPVc
+	 8glVSTd77+7j7Myj1q4g7Vzn/xcsR2s4qa/WvJrSY73Z3I+YRIE2Cc+CQ/akjKzqBMmXb
+	 9IaKwzHxldfnP8L/ek+NDmNm2VU5OXNgm1rgTsUIQEzjXGrRqG53bgMugF/bhELNVtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A755A606A33A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 12:08:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A755A606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CDA606A31A
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 12:09:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CDA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id BF2B32227E;
-	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 49F821F7A5;
+	Wed,  2 Dec 2026 12:09:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796213347; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
-	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
-	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
+	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
+	b=1PcintDaHqBqHWKSympOCk1VaYkrzn1+4eIJipmu2a/J1oIUaCMbOhtl3ynC2NCLCspQhA
+	XbQUoF7EIEEt57r21m2yeVjHbHJ/mEmEFLCoz1j31RE1iAj9/UgpN9yJXYxQSTYBduhKMh
+	zfXnKC+yiDSQBUAu4ZrjcP/gLjJKnOo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213289;
+	s=susede2_ed25519; t=1796213347;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
-	fUXFhymt5yy44ZAQ==
-Authentication-Results: smtp-out1.suse.de;
+	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
+	b=jYhAwpM2X7U9+eMncmrQLNV97bJFmIUuHylVkqj1T2MFjNuyCNkULBNjIVNN7ekK5ReGc8
+	uJc4gT/XbiX/ybCQ==
+Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796213347; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
-	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
-	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
+	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
+	b=1PcintDaHqBqHWKSympOCk1VaYkrzn1+4eIJipmu2a/J1oIUaCMbOhtl3ynC2NCLCspQhA
+	XbQUoF7EIEEt57r21m2yeVjHbHJ/mEmEFLCoz1j31RE1iAj9/UgpN9yJXYxQSTYBduhKMh
+	zfXnKC+yiDSQBUAu4ZrjcP/gLjJKnOo=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213289;
+	s=susede2_ed25519; t=1796213347;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
-	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
-	fUXFhymt5yy44ZAQ==
+	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
+	b=jYhAwpM2X7U9+eMncmrQLNV97bJFmIUuHylVkqj1T2MFjNuyCNkULBNjIVNN7ekK5ReGc8
+	uJc4gT/XbiX/ybCQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E80D1348F;
-	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CE6341348F;
+	Wed,  2 Dec 2026 12:09:06 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id pC5HCSkKEGuSUAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:08:09 +0000
-Date: Wed, 02 Dec 2026 13:08:08 +0100
-Message-ID: <871p7zyjfb.wl-tiwai@suse.de>
+	id q99XK2IKEGt7UQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:09:06 +0000
+Date: Wed, 02 Dec 2026 13:09:06 +0100
+Message-ID: <87zeunx4t9.wl-tiwai@suse.de>
 From: Takashi Iwai <tiwai@suse.de>
 To: mynameisjune111@gmail.com
 Cc: linux-sound@vger.kernel.org,
@@ -107,10 +107,10 @@ Cc: linux-sound@vger.kernel.org,
 	rdunlap@infradead.org,
 	linux-doc@vger.kernel.org,
 	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
-In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
+Subject: Re: [PATCH v33 05/18] ALSA: pcm: serialize linked buffer actions
+In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com>
 References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
-	<20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
+	<20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -122,8 +122,6 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
 X-Spamd-Result: default: False [-12.30 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -131,65 +129,51 @@ X-Spamd-Result: default: False [-12.30 / 50.00];
 	NEURAL_HAM_LONG(-1.00)[-1.000];
 	NEURAL_HAM_SHORT(-0.20)[-1.000];
 	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com];
 	MIME_TRACE(0.00)[0:+];
 	ARC_NA(0.00)[];
 	RCPT_COUNT_TWELVE(0.00)[14];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
 	FROM_HAS_DN(0.00)[];
 	TO_DN_SOME(0.00)[];
 	FROM_EQ_ENVFROM(0.00)[];
 	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
 	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
 X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Fri, 13 Nov 2026 10:21:28 +0100,
+On Fri, 13 Nov 2026 10:21:29 +0100,
 Joonho Lee via B4 Relay wrote:
 > 
 > From: Joonho Lee <mynameisjune111@gmail.com>
 > 
-> A linked prepare can finish one member before another member's driver
-> prepare or reset fails. Drivers that admit transfers after their own
-> prepare callback can then accept an ACK while the group action is still
-> incomplete.
+> Concurrent non-atomic actions on different members of a linked PCM group
+> currently lock their own buffer first, then the other members. That
+> acquisition order can differ between callers. Sibling buffer mutexes
+> also do not close their buffer-access admission counters.
 > 
-> Add an optional prepare_complete callback. After all sleeping prepare
-> and reset actions have succeeded, take the group and member PCM locks,
-> publish every PREPARED state, and notify opted-in drivers before
-> releasing those locks. Keep the buffer locks and access gates held
-> throughout the operation. A concurrent DROP observes the group before or
-> after this commit point.
+> Close buffer access for every member before taking any buffer mutex, and
+> acquire those mutexes in the stable linked-list order while group
+> membership is protected. Release every access gate on success and on
+> failure, including when a member already has an active buffer access.
+> The group action then uses the buffers already held by its caller.
 > 
-> On a driver error, notify only the attempted prefix, including the
-> failing member. On any revoked prepare, opted-in members in the affected
-> prefix or group return to SETUP. Preserve DISCONNECTED members and keep
-> SUSPENDED members suspended, but set both saved suspended-state fields
-> to SETUP so a later prepare can recover. Leave unreached members
-> untouched after a driver error. Preflight failures have no completion
-> callback. A successful driver action canceled by a terminal state
-> returns -ESTRPIPE or -EBADFD, respectively. A driver error keeps its
-> original return value. DISCONNECTED takes precedence when a linked group
-> contains both terminal states.
+> The PCM stream and group locks are not held across sleeping driver
+> prepare callbacks. Single-stream non-atomic actions keep their existing
+> buffer-access locking path.
 > 
-> Do not generate a stop-timer event while closing prepare admission.
-> Ordinary legacy drivers keep their existing successful preparation and
-> pointer rebasing. The new callback runs with the group and member locks
-> held and must neither sleep nor acquire another PCM stream lock.
-> 
+> Fixes: 3c3201f8c7bb ("ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls")
+> Fixes: bc55cfd5718c ("ALSA: pcm: Fix potential AB/BA lock with buffer_mutex and mmap_lock")
 > Assisted-by: LLM
 > Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
-Hmm, this can't be applied any longer, and I doubt whether we really
-need such a complex mechanism.  
-
-If an application opens two streams and manipulate manually without
-linking, the same problem can be seen, no?
-
-I'd really like to avoid adding more complexity there.
+The linked stream actions have been changed recently.
+So please revisit.
 
 
 thanks,
