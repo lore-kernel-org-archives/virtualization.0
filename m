@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.21
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796223915;
-	b=cLKR/CiEV2y94MgCMHsLDa9UNvdDvWhClC7zK9HKrzh6qtF8byhRoVyk2jSjw9gC7rWi
-	 6X2dbjafi4kNnu80o08VA6sbwEozeTjeSv6lfXSWrUtnBvCnPagUedb0PMYbCcSpE1oSv
-	 kdSf+kosa/D9lzINh3KQ7E2VNbzrEmwCj81Z88SjxcrJnCNkmTPjqRAScSSa2CrNU8Uz2
-	 2ivKtcCIWddFhYs/Kex5kbrPB731kak4NtzNyifWx/ZH6bXMPGi+ri+LNfQ1FQfQR524U
-	 27dskju0lqFniH4FX4vQleO21ZL4pk5h5uefVJK42Ft34igasxgDL8sEiRRtSI/PALg==
+	t=1796223922;
+	b=VmdnbvgR/T8oFH7Z+UIVHeV4BvzsW51c1tr66vwYj9+MRz7s3tpLW3f1JiN6fUXLEe23
+	 V5pE0WStusaQlS4a9mtoUW6p++s/4n7RpiD+jEqFM8vMW8h5paLPO8wpZAzQXxZ6h2efY
+	 6YbggETcUBJ5CV5YqzRWDk6cvV2ODinbBBqdHhUlgIiLVssf7sgb/PyhH09gMn7gQ3Yp7
+	 HwFyI/5JU9TSUOBEz9UEurPvKa4+R7tvscoYo1nweEieM4OwkbNh/UB5mwmpCobxGqLIA
+	 7l9wpp0rIxZwbx0WoROU3AlOdkrH/s70BbAzhKQpl/CmWKoFkMK8MhZhs58nqXd4t4w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223922;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=B+Y3ZQqGHuAKz5Oh/RzIw+333pTcbCKyJafQQC3+jX0=;
-	b=S8qgsU8qzgq342xlRFTA+MN3iFgzSBRRugPcWYSYzcU2wb+3qmVqGV+b0GODBkxWz/7+
-	 Vjk+pHFhwmTXxoY2wlSq7vQJOQ5MT455a7Bsoq1wS4JsgWWb907ysqCCMsKWOP9B0ZFH4
-	 lCgwVooW5i+oMNK0fWveA83DAEClJaMYjdmjgnGv9A4oNx1CBK3kkC73YaLCjB7yHRIGr
-	 jRBP2ClLkGgYhyTDJ/7h8zndXaWHpLhAzVeNmjJ6qXHTgleuNQHzU5M6+AxhSlU4apwni
-	 MkJ5m9SRYwpJOGiuQ7MPqM8aZ2Iy5dJB5zhVZ2tRZ8chHLy3Jnwfa7XtZvrK7XhieMA==
+	bh=FuOQSncCduS8uamiBLXeg66IRVsPdIHJ0usVbbQ2VIg=;
+	b=NtCKH1VAg0Hxrj6nmA92h9Xd6yWHhOEQhpUO7J8M5F8xsrC50j/m9b0vB1k2E3SRe6h7
+	 WZ8orb6zcQsHSqGmneHJbYKWcatSGPAvDhoi9uwARCeWk4+qJXLY3aDERd7OFYnCs6XF4
+	 uFSyF1E6Rdhnrp7ZvskcCqkFNifc+eDCzNAFSkLjEK9vL+wS2wBupYHr9PN5E2Nmaldl5
+	 HmixK5JFXxyV++iCES4f+i0/P4tXUI+f4ulCgpGOLUwpo+B/e8fKHA3IEfAi1kxE61w/7
+	 3zU3rD4UWMXRh50RyvvkAnb6YjekhWxS9kW5+Q8DWAJSzByLL35JP+oAZ0IVwphjw+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="L/aPiFmk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.21
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010021.outbound.protection.outlook.com [52.101.56.21])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c6hrkKTX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.13
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013013.outbound.protection.outlook.com [40.93.196.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2621B606A32D
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 15:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2621B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55ED3606A32F
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 15:05:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55ED3606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L/aPiFmk
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=c6hrkKTX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KdtFw4EmoloFtuEm3sLxGh2UbWCQjEr0Pwu8C5XEjQD2fl3SAjy9kIJRgkmbVE7ITWK5vKFMl5ETfsypRrM+uf6MeZcBpfJXLCXCWhwcOCIpsJI1yyjbwh8YAqFz3BDgEXB/nUxlGCN4KXllHR5Fd+zYzUnx9tFPOlNddAeOhWxQmNPQ/1xGW6NWbwDodZ+3FUw8ZbFUR2F1/SVq8WiiS7DI8NZRBxBr5WTMhveHDeZENf6C9/qfhdbA8mAtEXR1dpl9gYrv0aIPGyeHRHf9x+Dra3gzat+djYze/AOxjvxgOePN5BlUATjGSBEK2QHUuVpyQcO7X0q9J8mvXvawuA==
+ b=LuU2tepMI4YHO9w3eUYgMY0SMkuBQfvuRq0z2aOSnXpUqhjIcpxdf+g3ciUKtb3AeKugN+RN/mdMQMHiXGW9em78bPJs8k0Kf5hi9VmthgPYyThrdWfjEBbCzLvnhbnYrqBVVqEtutne8+BIY383xyK+akf4SiOwIsgJ4fAHCxFgqYN0m2hT1VDGniMZ58iUesjRDzlERbhjkt3dyeLThP/qjtFejLhrTGUV86pdn+MgbL99Q4WIK0yEHD7qNIqqHQOWxmWp233k6AxtyMutI0TDl098xJt/+Q5E/SVAg0UTrHIGjNRuuYEKeaHoyEHImktr5w4yueXozknyrxUV7A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=B+Y3ZQqGHuAKz5Oh/RzIw+333pTcbCKyJafQQC3+jX0=;
- b=MUB2xePUifjHbCQBj2kZGQUKtMGRSckZD3vAvay7sQNP43qGmoWcMaqd0BrBdvBuKmJXkMG5ADBN8QUMJC8/bdD26Ssj92h7hcYM81fcDON4MepFNdVZouCIGL2yKXXaxzNQbbc99Rp1dSrmUyOE4wIaMHQc4NKjEYuvsJq4Y52lO05WB6E3fIH35LDlIrn7gMd7+dK3M7FfxbhClzGIomNmbwysQYPlYEgbXCfBeYFfso3AMBaxCBkX0waQ3d66gxPcNcSy+n7R2A9fGsQs0oqgtlWqLB4NvnvuS3eXiGekftAh941hDCwRM7PuMJ1CES0z8LpPGU2jBDxwqw/jmQ==
+ bh=FuOQSncCduS8uamiBLXeg66IRVsPdIHJ0usVbbQ2VIg=;
+ b=jByPVqYmxSw6IIzKH3BUSvqV4T/6GIZf+4wfe9nxCmRb7zbfYvO7jWyGszA2J52lzZIZ2yCJYF5IkhBLxJ+8WOtK0oTKkJPw66DmX1NxecCJJ6K0X77kYMf8k54uiJE+qhauhXGC1XQ6ZvlHtlSeqhybfApVi3SMETpomY/VZi07qeZywcZx8Xkq3AqdsmCMw4QpEv0sgLHnb2fyRIfhW9HblXxMohSROaoHFDV3y2lk0yp2/5iCCgmpxqYlV8KWAVf4eWYwjHzFyRrha12IDq5cRt5pOTDQOX6fG2FgxkEINCaEkwTklqW2db6rwovOB9ZXAMX9dG94nVp280d5PQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=B+Y3ZQqGHuAKz5Oh/RzIw+333pTcbCKyJafQQC3+jX0=;
- b=L/aPiFmkJkCpyRejUmEorx0I2oLp8bWy3lj8IclsBPFUbQ3/hst9GomGdayhryw88tiv9S1rz7Qk/3c1X5+Dpy9xTL8b9+Q5gxPj87Z1NRrPrUAItRXLGn1WVcy+yH5tMmduqY9cfX5huWYsEtqCrWmzY8dkSE+O5AfLzX97dWgrC1INxijGlD8eWC8QgQX+PIYcPpa59xQycATq6ktF89Xb38/b+f36wA7nu9ICPe88+lHT9nRlAfy/YXs3/JWgEv1G2FifIyViqrWWwHeD8r02Su94l3VeXFTPGciP+1r2lZJK8R1IiZ6X25zMk3yuk14DB95GZUrlegO+tavV1w==
+ bh=FuOQSncCduS8uamiBLXeg66IRVsPdIHJ0usVbbQ2VIg=;
+ b=c6hrkKTXuBBLFO+Y45tVWFqzy1QDYTxhyeX4TJWJsPGb5cD6j/OuPKCsqhGMsfC7n4EfyOAYr7PqBg7IGbHAY1gfdZf/rC7ATV8U16R+9TFLL1g34QGelAI6TnENkysNl6m1pF5yskFAOtb8M+6za49xDvl6LDBUGQQBO3Mcn1wRgbRaHLtkVEkpHQ73+CpMtyEDAOnsuNJNQjQh+9pbbEtBOpXMCOQ081RjfQoTBZtV8ayXQ9u0lYAziT7k5T7O5aQhUPQg7M1VH1E5bzsPk0UwwzqzYxn7Is8aqH0GfRMo7K0VLvhfDIG0Z8NNLRyoW/v0VZfChT/I8nL8iIQH/A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
  by MN2PR12MB4143.namprd12.prod.outlook.com (2603:10b6:208:1d0::24) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:05:11 +0000
+ 2026 15:05:14 +0000
 Received: from BL0PR12MB5505.namprd12.prod.outlook.com
  ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
  ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 15:05:11 +0000
+ 15:05:14 +0000
 From: Shahar Shitrit <shshitrit@nvidia.com>
 To: netdev@vger.kernel.org,
 	mst@redhat.com,
@@ -89,9 +89,9 @@ Cc: virtualization@lists.linux.dev,
 	andrew+netdev@lunn.ch,
 	edumazet@google.com,
 	danielj@nvidia.com
-Subject: [PATCH net-next v24 04/14] virtio: Expose generic device capability operations
-Date: Wed,  2 Dec 2026 17:04:52 +0200
-Message-ID: <20261202150502.3350030-5-shshitrit@nvidia.com>
+Subject: [PATCH net-next v24 05/14] virtio: Expose object create and destroy API
+Date: Wed,  2 Dec 2026 17:04:53 +0200
+Message-ID: <20261202150502.3350030-6-shshitrit@nvidia.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261202150502.3350030-1-shshitrit@nvidia.com>
 References: <20261202150502.3350030-1-shshitrit@nvidia.com>
@@ -111,141 +111,134 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|MN2PR12MB4143:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9a3279d4-e0ee-4772-c416-08df5085a962
+X-MS-Office365-Filtering-Correlation-Id: 745edf4a-304a-45dc-64fa-08df5085ab28
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
 	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261022105027099003|261022075727099003|261021133027099003|261022115727099003|261021121427099003|261021123027099003|261021130227099003|261021135927099003|261026140227099003|261026135527099003|261022113327099003|261026121527099003|261026130827099003|261028144727099003|261102130727099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	IzMh8cr2piZCFtq9P6n/5bJZl/QR1mD4baaNKY/9RNNRE1ZV56CRuoyUuvWKl1q74/PThtfXzHT8FX/4mgXZ1qEIBYvZvQ1cgMFyTJL9MxwM015QqbdXvtfVqN8DfXswoTAG9iMlGVCLtBV8sX2xZ0ZEkQjInm8qs9Nn5Cx7HYywfdQ5Z4nHwTtfcc0c4VD+CgZz2aYq18zzClEm2ejbHcJatuvUd20yF/IqwcbuczgJdpThu4Du9ZD57+6Gj/O1UNBFB8389issLoNJ4PS+jh1EYQCHSzU4N3kAnZp98/TjxqQXQkLZ2pUGxUrztSKEe2UgSvg90euP+kM4SncJ6+7oVVhyhJAk8bF9sbxCLqDhzwuperYwesEQj/dF2/kTX+nIXI4LHDl1VlxtzH4DwggCfJBGhlC/FfJtdROTDkPZCc2WMhC+F6m+9uIffm0DC5PM6aImWn0ArW3oUej5UakCCqE/Y985GKKMrm+tCfzz3oKXvHrXEQhW4ZI5rgjohUb7f+n50xdQHkspsjqOPnYNZ8zrohujJ6Q95Gnu1Eoj/Lh6cQp/FqQwK5qx5ZnpQOTtoC+o6017DBIdzDudmMJ7mKupAhtucyjph3eI4AOrwzDXb9zQ/bDy1OfG0jsyjYqsLKMsyRKRmpUolgA0btgP/jqZ/v2nVy967t6EFIY=
+	GMRechzhTeu8oXhwARyECB+WiVrGD7CYpSdKrd06e8j2KD+zKsj7SN4q1SuhSFNPpLBepwcrKYFYR9RLoEF3Tjj/kNdGavyg9bsTelne/8rxye6MNkx1itxAIZaVIlhht5RHGUGtq9NzD2WpZGe5LBatIJZmLuH85uydrUbSDCMOP2LX13jcJAm1kOauHJr6u8hauSctHtOtZAIkVdF+wam6Epm0Dg6+/SSk+je7Ie3jOcYIAXF+vuSLzhAyY4Tg9+IqNOgXwCv5eJ5/8TfswgOnQACWa38LlATeZ8VTgcsShs9C/69kYjn0y4/fNp2UPa+nkVXuwdiyY8zgeHCwnAV47VooqKXvHneJAS5X3tcNGPs5hUAvecR5LJrg9IByO9SFFrUOLrqX6qoJGFNnM3a9nBpA8PS+7qtYwvjZ0GCTYXsvSv5gvBorSXrRMg4qA0JaVTfR8OJfTcX2BI+xIPelhvIDeEuErCG2snL4ooIk8FYRtE6ZbsuGyxipODYOGyQq1VOWSTWzsS682ArhgH4YH87Pi1MvEgHGaoTw6fEcPBYK9pjr5c+OeBnTFO2uzBVuP8OHwz8ABbPhXgImrFAY8oKjbZ4kSuUvSTMJNK5dLDwkiHqHIZQ4sqqrZvemhfdW29TiAegiYiFHG9QD5CgemKPGrP/28E5yb2fjBJ0=
 X-Forefront-Antispam-Report:
 	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261021133027099003)(261022115727099003)(261021121427099003)(261021123027099003)(261021130227099003)(261021135927099003)(261026140227099003)(261026135527099003)(261022113327099003)(261026121527099003)(261026130827099003)(261028144727099003)(261102130727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?S1XdN76UCHVpHbEn4gtm1m+p/nQAffy7OsLys+Z5vPVrX30Yvfo158JVZ97W?=
- =?us-ascii?Q?YIgn6hgKKJEXYwVKKkURiw4A/ZvbOoNlx8iSyl5Eu1vh7VIpLNKqvhFbTu8/?=
- =?us-ascii?Q?Np3a67QcvdG60ypIMORUnEAnpGp5Iw5fcCae4SXCzG3GoduSbPLxCuXibCnz?=
- =?us-ascii?Q?y2B6PAqnUswLfcyWI1aye7L10IZj3QgAZycBFyYyUrvQ+izL0HKmDDhZV04q?=
- =?us-ascii?Q?dvGK6pbElOSN0WrLtn8tZ6bHII7bGSj6/zmrTwjDFi473O5rWYrEX4w2ONGC?=
- =?us-ascii?Q?UqiC8I1fgpPCPNBTzt8cuL6mtJANrbjBZCwWGxh6Hu5Em9NG45Fog7PEtTCA?=
- =?us-ascii?Q?7gopDQMwK/vCDEfSF3r2yL4du7HEaSKr96/yPojcU7dpVZJuZkmkZL/qQLdh?=
- =?us-ascii?Q?/gvzK+PCJVosd/1owsqkpT5QFH32twOelFhJXgddpezmIRrcKcyG/93wIoSh?=
- =?us-ascii?Q?v9t/bfCKzJsKJULnBE7ETCsxP5nhJ461zWpoMCLnug/LW7wRJqBvCeXkGwhs?=
- =?us-ascii?Q?FTbMKdyXetkmAoMfg3Y39R5Pw7YBAnRX8ghVfsvC+B3DIaTiJ127iWjxZ2SH?=
- =?us-ascii?Q?8H7yeoinAKerQht8bRgTAexcbTWrcG6OsaBemM9rlTeV2+TlTOvjBCN0Tswp?=
- =?us-ascii?Q?BEfXKGcqGwLU/t/Qm1lxrxEteba08EL5x9aF1rdMHicq4SyLieZgM+KnsLFX?=
- =?us-ascii?Q?fnGoCqlHNDLB7SVS8buCXtPcAbvowfyfMdYBqcE5JELDZDNHOoWVy6jIatLK?=
- =?us-ascii?Q?opRBKmVhpgNLHilq10Xsb7ag62/w4Mwg2YWJeggYuLGiuLRsTNIDBXieT9ZS?=
- =?us-ascii?Q?p6CeGeiQgGcUvQerCxae0nTCOcCOVZZMT0CH/ZNZ9WA7UwENhA3DPm41Vez1?=
- =?us-ascii?Q?T3MGThzizT88ZcU+pSII+s0sQ0L4lckG0/zQBcRkCs2MLiJaziXvLfcx1uzx?=
- =?us-ascii?Q?fuEbGeDQ8B7lx3am1dXuShAp6tFBl9AgZQt+Xm131c0H2u5P7UR3FWMz3TLB?=
- =?us-ascii?Q?sD4TwIR6rmlHmnt61DkFGpzE0egtaQf3z1D1LXKwwiyitg3UsplPlwUugXH5?=
- =?us-ascii?Q?Kxlg+WnOBr2y3KS980ZFyOEeDn1q6pwnH/7oLXOkaVMblUsrkamPZj39ObRv?=
- =?us-ascii?Q?5TwZ7x5BxRFaxNASWSeerfcyvu7q9lUgboCnxd1FfjbKTzqt34iMzOJeuAom?=
- =?us-ascii?Q?bGMQHXYOJ3AExXVjil/9GEGh3OpSUN+fxRIxRRE8IydBHJ7Mb0CL67xXdkMW?=
- =?us-ascii?Q?xDYIw6LZ+2CAdtzxNEGfZpGHuHdv3Hl2S+SlgccGHKxRkCu1hnrrPdRPtp6D?=
- =?us-ascii?Q?4camD4qg5JYhXqhEUc20mLang5i4YQXL3cNcIlW80jJVR4Lw9ZsH1u/DjkHr?=
- =?us-ascii?Q?COQw2ikDmbYEgXMYkeNk8DVtlwP9bwhQ6NF/ZYTO2OFqjnKlgefRHeAXHMfT?=
- =?us-ascii?Q?8Htwgq3BOneYvKRljRwfaSLkgNLb+LMF2XTWO0qoh+L6RFgTnqkjcKNicmKg?=
- =?us-ascii?Q?5F+5jis14pZa9VBqZ76OqMotOrBVYUHhRA8cPdTfEacNbSDQ7dJBEVkfwadH?=
- =?us-ascii?Q?ETSbtB90zTf1BOannf/Tguy4vC4e9ZdZuTbPGHmDHmrdJuw3/b75m3EoTvr0?=
- =?us-ascii?Q?+hc7vfAOlddXpiVOcIckvGkw5BSWmbmALACUtZWp6z7HVzkoy6rxamg7aHm9?=
- =?us-ascii?Q?vPcZU6JTzwZb+DAOxm0bOQ6eBR2sskIe3B1C+03uTT3ojDvCC0WYwh2PdLMt?=
- =?us-ascii?Q?8Y9XSregvA=3D=3D?=
+	=?us-ascii?Q?M5171IOAAfFd78VjCf5QRbgoMEVl7P0KZimbH6h6nCJavZK5on9IsaCf3nah?=
+ =?us-ascii?Q?M3m6P0IxeJktgCZIF6YzVhLYy8Rgk1F//oSOr6/5a+zY80wI6NFkJBEq4CAT?=
+ =?us-ascii?Q?69PAt1MIqjzq+gFptK+kHs2ZF40+0hy9cvMn4wNb+u5o3qInAWI5c+DlAkAa?=
+ =?us-ascii?Q?A3VH7sKEeLo+iFCcXQ1uynRdRIXuvOUJ0NC+Og0sAjxlBVU9JYMa1N9CBNdi?=
+ =?us-ascii?Q?A/INqSBz47wWEYXA4ynrfsYz/0rKreJoAONO5NjMzL5kDoEqgBWjxaiB8M/o?=
+ =?us-ascii?Q?WN/z1aAu3lPXMs9gPDtuntsOB0t+MP0GgTr6pvM3boB5mQtqfsiufKViqZJ2?=
+ =?us-ascii?Q?wwSq7Qif6F6IrQuhugH15+cnTRAkjInde1Oee5Itd6//Y961mHCXiR47aY+R?=
+ =?us-ascii?Q?RQGdkrMe/kXN97hUKTWj/MxptySg2Zdaz5dCc/5Tb7c3baMwTsAXLrKnQYT4?=
+ =?us-ascii?Q?Axn5iwRN5c/4IYfmXccCNwfxxHvutXUnPXlHeMmSt2lz8Zj9rvIHwSwhVmaD?=
+ =?us-ascii?Q?nPmc+swnLodtxOjoTIdvlFxhVDQIL6PwhbgKHd+NY0hi/qtzYS0zmV2+22n8?=
+ =?us-ascii?Q?goo1jz+lyCDi09Fld/96m0lTyLOo+BjYgPkwZJaHbXyujE8VnPhjobLmTIri?=
+ =?us-ascii?Q?kdPiSO6E7NXayi1k5Kf6T/Yh/az9Ma1fOOiVOmMzrwCd2dgPvbUgVZd8bm1H?=
+ =?us-ascii?Q?fOaxpKatSuuJVCsyFv7vbVeUy8SoCzMvXr+fJ/RbxliIqnU12J6wfDxPA9oe?=
+ =?us-ascii?Q?1Rckqc3p7Trv/W7+p4XVgLQWyCBAVbC125Ea06vFmzq1Mvn7tLoDviBoJIpn?=
+ =?us-ascii?Q?F8LBJzVh3BpqH7K7YL/UzBaYa0mVFdspz6NKk6+gWy+wHx5eh++yHgI+Un+M?=
+ =?us-ascii?Q?IKY/JGhqbl0d18oaV2+1eb2IWu1QVmkhsr7pTpNXC5+3rOXDJV7LDbuII5z8?=
+ =?us-ascii?Q?NUatvM9QxidiaBA43qj4zdcVXM/toH/n8ifiVn9O93n4EIYW5cp/Xn0Q8ZU6?=
+ =?us-ascii?Q?e/Up3HDH5iMh84E28ScF5OHLlXoc2X1OufZP5D8JG6V7trQZJXX8syHXVrx+?=
+ =?us-ascii?Q?+EsqzXJTgTDkfn3P4KeJv2UK4aOnpBQDKue/5NQ6WwhOIdDdOYpp+sgb8aPU?=
+ =?us-ascii?Q?XlcMB8IKCfMMGPoeRjFhvY7rTnP9PjmIAwCxT71ZWbExo0XSGkQ5O+kpqI6I?=
+ =?us-ascii?Q?SbjvGSmVl/cLBe+uwwEPZiXtrs/rx+iifesf36jy5Uxe2nauAauD/kWS8f07?=
+ =?us-ascii?Q?zvexHDe+Fy0i1+2o5OGVmB6BoOtDHkmUSz1ov00VadfDH9cWj7GRwNou0Uz3?=
+ =?us-ascii?Q?VUyZVOcAADlydrzwZpPACW9dUT1nAqMt7SfnZy9U7p4z2x/VMiAq0AHuHXox?=
+ =?us-ascii?Q?Z9NSfC4KpMLlsaONso2OsEaNA/CTFGoGWOU33y81B+gahybd4Zj7d6Aj6mw/?=
+ =?us-ascii?Q?ShPI0iY2oKYDVkpxh+/hCwWNHn2ingKYWtP5VPfl1y+jvv+ydXQwYwXsRdYE?=
+ =?us-ascii?Q?ftecqeB6f90VXEOLTijLcCxBS7GEJ9c07jtUov6pqBeT+x/Ebh0v9Nf9+8Uf?=
+ =?us-ascii?Q?tgykuiuQsIlbiYuafoxY0Qtx7vNGgQgY+eNvmzDWMaBP86Gc1D1dfJ0rUIKt?=
+ =?us-ascii?Q?6qgH7+2i0C5UwVeTAEA031UhyXuDWj43vtcmW0tadpplNpEuq4FmLt4rrYBW?=
+ =?us-ascii?Q?LP0hKVr5S9mkulLmQrqQz9GUEIBtatA9u5AGfbM+RX40BhCPWwur3+WQcljM?=
+ =?us-ascii?Q?IOQFdrXGLg=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9a3279d4-e0ee-4772-c416-08df5085a962
+X-MS-Exchange-CrossTenant-Network-Message-Id: 745edf4a-304a-45dc-64fa-08df5085ab28
 X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:05:11.4935
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:05:14.3305
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: u/EWV/sCY5f7POfrAND+VOMJboOJtC4soEYKYxcFX77ZmNaal2q1IjsYGVhPNpPPauWaMzO7lXYel2NUQiWR4w==
+X-MS-Exchange-CrossTenant-UserPrincipalName: sqv0OfjsQPMNB/1jBqemyJ3NxjatoDEa5zGtZQo0jgnZ38kUD/t1Yu/40xmlxbhjJra5jHp4mQBvRhSbbdZeJQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4143
 
 From: Daniel Jurgens <danielj@nvidia.com>
 
-Currently querying and setting capabilities is restricted to a single
-capability and contained within the virtio PCI driver. However, each
-device type has generic and device specific capabilities, that may be
-queried and set. In subsequent patches virtio_net will query and set
-flow filter capabilities.
-
-This changes the size of virtio_admin_cmd_query_cap_id_result. It's safe
-to do because this data is written by DMA, so a newer controller can't
-overrun the size on an older kernel. Since the API does not report how
-much of the result was written, callers must zero-initialize the
-structure before use. Any portion not written by the device then remains
-zero and indicates that those capabilities are not supported.
+Object create and destroy were implemented specifically for dev parts
+device objects. Create general purpose APIs for use by upper layer
+drivers.
 
 Signed-off-by: Daniel Jurgens <danielj@nvidia.com>
 Reviewed-by: Parav Pandit <parav@nvidia.com>
 Reviewed-by: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
 Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
 ---
- drivers/virtio/Makefile                |   2 +-
- drivers/virtio/virtio_admin_commands.c | 100 +++++++++++++++++++++++++
- include/linux/virtio_admin.h           |  89 ++++++++++++++++++++++
- include/uapi/linux/virtio_pci.h        |   6 +-
- 4 files changed, 194 insertions(+), 3 deletions(-)
- create mode 100644 drivers/virtio/virtio_admin_commands.c
- create mode 100644 include/linux/virtio_admin.h
+ drivers/virtio/virtio_admin_commands.c | 77 ++++++++++++++++++++++++++
+ include/linux/virtio_admin.h           | 44 +++++++++++++++
+ 2 files changed, 121 insertions(+)
 
-diff --git a/drivers/virtio/Makefile b/drivers/virtio/Makefile
-index eefcfe90d6b8b..2b4a204dde331 100644
---- a/drivers/virtio/Makefile
-+++ b/drivers/virtio/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
--obj-$(CONFIG_VIRTIO) += virtio.o virtio_ring.o
-+obj-$(CONFIG_VIRTIO) += virtio.o virtio_ring.o virtio_admin_commands.o
- obj-$(CONFIG_VIRTIO_ANCHOR) += virtio_anchor.o
- obj-$(CONFIG_VIRTIO_PCI_LIB) += virtio_pci_modern_dev.o
- obj-$(CONFIG_VIRTIO_PCI_LIB_LEGACY) += virtio_pci_legacy_dev.o
 diff --git a/drivers/virtio/virtio_admin_commands.c b/drivers/virtio/virtio_admin_commands.c
-new file mode 100644
-index 0000000000000..d4bf8c48e1d91
---- /dev/null
+index d4bf8c48e1d91..c53c26de91975 100644
+--- a/drivers/virtio/virtio_admin_commands.c
 +++ b/drivers/virtio/virtio_admin_commands.c
-@@ -0,0 +1,100 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/module.h>
-+#include <linux/types.h>
-+#include <linux/slab.h>
-+#include <linux/virtio.h>
-+#include <linux/virtio_config.h>
-+#include <linux/virtio_admin.h>
-+#include <linux/overflow.h>
-+#include <uapi/linux/virtio_pci.h>
-+
-+int virtio_admin_cap_id_list_query(struct virtio_device *vdev,
-+				   struct virtio_admin_cmd_query_cap_id_result *data)
+@@ -96,5 +96,82 @@ int virtio_admin_cap_set(struct virtio_device *vdev,
+ }
+ EXPORT_SYMBOL_GPL(virtio_admin_cap_set);
+ 
++int virtio_admin_obj_create(struct virtio_device *vdev,
++			    u16 obj_type,
++			    u32 obj_id,
++			    u16 group_type,
++			    u64 group_member_id,
++			    const void *obj_specific_data,
++			    size_t obj_specific_data_size)
 +{
++	size_t data_size = sizeof(struct virtio_admin_cmd_resource_obj_create_data);
++	struct virtio_admin_cmd_resource_obj_create_data *obj_create_data;
 +	struct virtio_admin_cmd cmd = {};
-+	struct scatterlist result_sg;
++	struct scatterlist data_sg;
++	void *data;
++	int err;
 +
 +	if (!vdev->config->admin_cmd_exec)
 +		return -EOPNOTSUPP;
 +
-+	sg_init_one(&result_sg, data, sizeof(*data));
-+	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_CAP_ID_LIST_QUERY);
-+	cmd.group_type = cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
-+	cmd.result_sg = &result_sg;
++	if (check_add_overflow(data_size, obj_specific_data_size, &data_size))
++		return -EOVERFLOW;
 +
-+	return vdev->config->admin_cmd_exec(vdev, &cmd);
++	data = kzalloc(data_size, GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	obj_create_data = data;
++	obj_create_data->hdr.type = cpu_to_le16(obj_type);
++	obj_create_data->hdr.id = cpu_to_le32(obj_id);
++	memcpy(obj_create_data->resource_obj_specific_data, obj_specific_data,
++	       obj_specific_data_size);
++	sg_init_one(&data_sg, data, data_size);
++
++	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_RESOURCE_OBJ_CREATE);
++	cmd.group_type = cpu_to_le16(group_type);
++	cmd.group_member_id = cpu_to_le64(group_member_id);
++	cmd.data_sg = &data_sg;
++
++	err = vdev->config->admin_cmd_exec(vdev, &cmd);
++	kfree(data);
++
++	return err;
 +}
-+EXPORT_SYMBOL_GPL(virtio_admin_cap_id_list_query);
++EXPORT_SYMBOL_GPL(virtio_admin_obj_create);
 +
-+int virtio_admin_cap_get(struct virtio_device *vdev,
-+			 u16 id,
-+			 void *caps,
-+			 size_t cap_size)
++int virtio_admin_obj_destroy(struct virtio_device *vdev,
++			     u16 obj_type,
++			     u32 obj_id,
++			     u16 group_type,
++			     u64 group_member_id)
 +{
-+	struct virtio_admin_cmd_cap_get_data *data;
++	struct virtio_admin_cmd_resource_obj_cmd_hdr *data;
 +	struct virtio_admin_cmd cmd = {};
-+	struct scatterlist result_sg;
 +	struct scatterlist data_sg;
 +	int err;
 +
@@ -256,178 +249,76 @@ index 0000000000000..d4bf8c48e1d91
 +	if (!data)
 +		return -ENOMEM;
 +
-+	data->id = cpu_to_le16(id);
++	data->type = cpu_to_le16(obj_type);
++	data->id = cpu_to_le32(obj_id);
 +	sg_init_one(&data_sg, data, sizeof(*data));
-+	sg_init_one(&result_sg, caps, cap_size);
-+	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_DEVICE_CAP_GET);
-+	cmd.group_type = cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
++	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_RESOURCE_OBJ_DESTROY);
++	cmd.group_type = cpu_to_le16(group_type);
++	cmd.group_member_id = cpu_to_le64(group_member_id);
 +	cmd.data_sg = &data_sg;
-+	cmd.result_sg = &result_sg;
 +
 +	err = vdev->config->admin_cmd_exec(vdev, &cmd);
 +	kfree(data);
 +
 +	return err;
 +}
-+EXPORT_SYMBOL_GPL(virtio_admin_cap_get);
++EXPORT_SYMBOL_GPL(virtio_admin_obj_destroy);
 +
-+int virtio_admin_cap_set(struct virtio_device *vdev,
-+			 u16 id,
-+			 const void *caps,
-+			 size_t cap_size)
-+{
-+	struct virtio_admin_cmd_cap_set_data *data;
-+	struct virtio_admin_cmd cmd = {};
-+	struct scatterlist data_sg;
-+	size_t data_size;
-+	int err;
-+
-+	if (!vdev->config->admin_cmd_exec)
-+		return -EOPNOTSUPP;
-+
-+	if (check_add_overflow(sizeof(*data), cap_size, &data_size))
-+		return -EOVERFLOW;
-+
-+	data = kzalloc(data_size, GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->id = cpu_to_le16(id);
-+	memcpy(data->cap_specific_data, caps, cap_size);
-+	sg_init_one(&data_sg, data, data_size);
-+	cmd.opcode = cpu_to_le16(VIRTIO_ADMIN_CMD_DRIVER_CAP_SET);
-+	cmd.group_type = cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
-+	cmd.data_sg = &data_sg;
-+	cmd.result_sg = NULL;
-+
-+	err = vdev->config->admin_cmd_exec(vdev, &cmd);
-+	kfree(data);
-+
-+	return err;
-+}
-+EXPORT_SYMBOL_GPL(virtio_admin_cap_set);
-+
-+MODULE_DESCRIPTION("Virtio admin command helpers");
-+MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("Virtio admin command helpers");
+ MODULE_LICENSE("GPL");
 diff --git a/include/linux/virtio_admin.h b/include/linux/virtio_admin.h
-new file mode 100644
-index 0000000000000..43ea2dbd48b7e
---- /dev/null
+index 43ea2dbd48b7e..087987ebaa0cc 100644
+--- a/include/linux/virtio_admin.h
 +++ b/include/linux/virtio_admin.h
-@@ -0,0 +1,89 @@
-+/* SPDX-License-Identifier: GPL-2.0-only
-+ *
-+ * Header file for virtio admin operations
-+ */
-+
-+#ifndef _LINUX_VIRTIO_ADMIN_H
-+#define _LINUX_VIRTIO_ADMIN_H
-+
-+#include <linux/bug.h>
-+#include <linux/types.h>
-+#include <linux/byteorder/generic.h>
-+#include <uapi/linux/virtio_pci.h>
-+
-+struct virtio_device;
-+
+@@ -86,4 +86,48 @@ int virtio_admin_cap_set(struct virtio_device *vdev,
+ 			 const void *caps,
+ 			 size_t cap_size);
+ 
 +/**
-+ * virtio_cap_in_list - Check if a capability is supported in the capability list
-+ * @cap_list: Pointer to capability list structure containing supported_caps array
-+ * @cap: Capability ID to check
++ * virtio_admin_obj_create - Create an object on a virtio device
++ * @vdev: the virtio device
++ * @obj_type: type of object to create
++ * @obj_id: ID for the new object
++ * @group_type: administrative group type for the operation
++ * @group_member_id: member identifier within the administrative group
++ * @obj_specific_data: object-specific data for creation
++ * @obj_specific_data_size: size of the object-specific data in bytes
 + *
-+ * The cap_list contains a supported_caps array of little-endian 64-bit integers
-+ * where each bit represents a capability. Bit 0 of the first element represents
-+ * capability ID 0, bit 1 represents capability ID 1, and so on.
-+ *
-+ * Return: true if capability is supported, false otherwise
-+ */
-+static inline bool virtio_cap_in_list(
-+	const struct virtio_admin_cmd_query_cap_id_result *cap_list, u16 cap)
-+{
-+	BUILD_BUG_ON(cap > VIRTIO_ADMIN_MAX_CAP);
-+	return !!(1 & (le64_to_cpu(cap_list->supported_caps[cap / 64]) >>
-+		       (cap % 64)));
-+}
-+
-+/**
-+ * virtio_admin_cap_id_list_query - Query the list of available capability IDs
-+ * @vdev: The virtio device to query
-+ * @data: Pointer to result structure (must be zero-initialized and heap allocated)
-+ *
-+ * This function queries the virtio device for the list of available capability
-+ * IDs that can be used with virtio_admin_cap_get() and virtio_admin_cap_set().
-+ * The result is stored in the provided data structure.
++ * Creates a new object on the virtio device with the specified type and ID.
++ * The object may require object-specific data for proper initialization.
 + *
 + * Return: 0 on success, -EOPNOTSUPP if the device doesn't support admin
-+ * operations or capability queries, or a negative error code on other failures.
++ * operations or object creation, or a negative error code on other failures.
 + */
-+int virtio_admin_cap_id_list_query(struct virtio_device *vdev,
-+				   struct virtio_admin_cmd_query_cap_id_result *data);
++int virtio_admin_obj_create(struct virtio_device *vdev,
++			    u16 obj_type,
++			    u32 obj_id,
++			    u16 group_type,
++			    u64 group_member_id,
++			    const void *obj_specific_data,
++			    size_t obj_specific_data_size);
 +
 +/**
-+ * virtio_admin_cap_get - Get capability data for a specific capability ID
-+ * @vdev: The virtio device
-+ * @id: Capability ID to retrieve
-+ * @caps: Pointer to capability data structure (must be zero-initialized and heap allocated)
-+ * @cap_size: Size of the capability data structure
++ * virtio_admin_obj_destroy - Destroy an object on a virtio device
++ * @vdev: the virtio device
++ * @obj_type: type of object to destroy
++ * @obj_id: ID of the object to destroy
++ * @group_type: administrative group type for the operation
++ * @group_member_id: member identifier within the administrative group
 + *
-+ * This function retrieves a specific capability from the virtio device.
-+ * The capability data is stored in the provided buffer. The caller must
-+ * ensure the buffer is large enough to hold the capability data.
-+ *
-+ * Return: 0 on success, -EOPNOTSUPP if the device doesn't support admin
-+ * operations or capability retrieval, or a negative error code on other failures.
-+ */
-+int virtio_admin_cap_get(struct virtio_device *vdev,
-+			 u16 id,
-+			 void *caps,
-+			 size_t cap_size);
-+
-+/**
-+ * virtio_admin_cap_set - Set capability data for a specific capability ID
-+ * @vdev: The virtio device
-+ * @id: Capability ID to set
-+ * @caps: Pointer to capability data structure (must be heap allocated)
-+ * @cap_size: Size of the capability data structure
-+ *
-+ * This function sets a specific capability on the virtio device.
-+ * The capability data is read from the provided buffer and applied
-+ * to the device. The device may validate the capability data before
-+ * applying it.
++ * Destroys an existing object on the virtio device with the specified type
++ * and ID.
 + *
 + * Return: 0 on success, -EOPNOTSUPP if the device doesn't support admin
-+ * operations or capability setting, or a negative error code on other failures.
++ * operations, or a negative error code on other failures.
 + */
-+int virtio_admin_cap_set(struct virtio_device *vdev,
-+			 u16 id,
-+			 const void *caps,
-+			 size_t cap_size);
++int virtio_admin_obj_destroy(struct virtio_device *vdev,
++			     u16 obj_type,
++			     u32 obj_id,
++			     u16 group_type,
++			     u64 group_member_id);
 +
-+#endif /* _LINUX_VIRTIO_ADMIN_H */
-diff --git a/include/uapi/linux/virtio_pci.h b/include/uapi/linux/virtio_pci.h
-index e732e3456e275..96d097d3757e4 100644
---- a/include/uapi/linux/virtio_pci.h
-+++ b/include/uapi/linux/virtio_pci.h
-@@ -315,15 +315,17 @@ struct virtio_admin_cmd_notify_info_result {
- 
- #define VIRTIO_DEV_PARTS_CAP 0x0000
- 
-+#define VIRTIO_ADMIN_MAX_CAP 0x0fff
-+
- struct virtio_dev_parts_cap {
- 	__u8 get_parts_resource_objects_limit;
- 	__u8 set_parts_resource_objects_limit;
- };
- 
--#define MAX_CAP_ID __KERNEL_DIV_ROUND_UP(VIRTIO_DEV_PARTS_CAP + 1, 64)
-+#define VIRTIO_ADMIN_CAP_ID_ARRAY_SIZE __KERNEL_DIV_ROUND_UP(VIRTIO_ADMIN_MAX_CAP + 1, 64)
- 
- struct virtio_admin_cmd_query_cap_id_result {
--	__le64 supported_caps[MAX_CAP_ID];
-+	__le64 supported_caps[VIRTIO_ADMIN_CAP_ID_ARRAY_SIZE];
- };
- 
- struct virtio_admin_cmd_cap_get_data {
+ #endif /* _LINUX_VIRTIO_ADMIN_H */
 -- 
 2.49.0
 
