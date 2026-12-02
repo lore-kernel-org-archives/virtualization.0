@@ -1,117 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213349;
-	b=jbvj1+KtQV2K2P4uWPc4YEdYP6SWLVhCQfkMdjF4fIlTrmtSfXTyO4qpBfb5rxcmCiVX
-	 ZwZjfo9CHAqIR6cTUS1N0EHCtTe4yovVM2Ry3TGPErNZZiHwK2YC73TwOXd7eBbvFFNLL
-	 2PM+rZ1zdy5aRMGYC204QKRpYiHLc9Z9b1fN/tAF2vNqb7zjqvpUSGgWgLJI+c8Qr4uin
-	 CeBDczjhZrn0zaJfInp7+FOZx0VIePbiriMKEpJueQZYhpgb9n29lfKKYykf31fd3MCsq
-	 iOFb408o84knE3DRY3owA0Z1BvdrpQ2gWj1nRJ7wWd/V6ASOuCyhobv3zrIXspRxgjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213349;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=U4adKa7XTQTiOXfHZzlG070GyUl2C0cS02KMLvUM4YmuQoEqtXWESJ1tyPQv+iytLDCw
-	 TcR5kEs5WdG0ail/Y2jfr6QdiMl+fbjzGSPlZkRNTWIs981yvAzf2YQagAnP+lNE+5vkn
-	 kej6nRd09QplG171NXVb6zjLLqY1AwhMIbgm0PClo0Ot/6AsbNpkslOOoTmCdvDrIpPVc
-	 8glVSTd77+7j7Myj1q4g7Vzn/xcsR2s4qa/WvJrSY73Z3I+YRIE2Cc+CQ/akjKzqBMmXb
-	 9IaKwzHxldfnP8L/ek+NDmNm2VU5OXNgm1rgTsUIQEzjXGrRqG53bgMugF/bhELNVtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796215405;
+	b=oavjXBYk507xmU5unzCslUB5s6HN4EtWaxHP6jJYtcOv4PvYd450nowKTh1h11+PyPGq
+	 1JeuFNgCxhsqLm9/eG/ldoJVh0eUJ5djVV8wxz68qGygI48CId/6b9IWyIZx+2x/7mmCm
+	 CftMigRtSpZ/Q6rrQYYxBrSqML2lBTTcQT5r6hYPYSzG57jT0BCGq7kMwEGI79vhoSkRz
+	 f6eDzkkp+VBeJVramc5PgU3d3rmYfDTXcLqAXjNoTIy0L7qdPRa4CWCz1b9Uo8zNhYn4F
+	 k+FW0ql7Nmqqj80HzEIbeiTwS0LWdM7dCwG3B1J7EYUWiqO6dNpq8oMbwjf/cqG1A1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215405;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jow94Hb1yBqew1NKa43LbJEgxJg0WQ3XRijQXUci1LM=;
+	b=aDh+TFQWTWWLRcwUtfF0o7TQLl+DBQFDh+HeliSxH8lPBJGl9axA++Y5F2ic53gWfWKo
+	 stM0dEmL3mFeut7UoUwqCpVx58ziNNDE9ebHTaqaxtqki0MSvHxkVRlBtTot0kbYgx9s2
+	 hBypFG97+2Zn/RBoYrXzN52oMbu3qazOJ4F24HPVONAT0cGDQ5uu2pRKU4W6+SClcZYzA
+	 XLNGZlSfKW9rR/nnzh1aSSeAAwbVbSV67XAwHzbKZm9UoHfbWvLz7kbZSnrvz4UPWqPem
+	 FvTEApXOewrNPoMYWtXUvQR2zi+frovXprWMRoALQmiH7bZBlTHGpGQ+5xWwbniuSyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eDzfrRnt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.60
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010060.outbound.protection.outlook.com [52.101.61.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14CDA606A31A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 12:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14CDA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F909606A31A
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 12:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F909606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=1PcintDa;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jYhAwpM2
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 49F821F7A5;
-	Wed,  2 Dec 2026 12:09:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213347; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=1PcintDaHqBqHWKSympOCk1VaYkrzn1+4eIJipmu2a/J1oIUaCMbOhtl3ynC2NCLCspQhA
-	XbQUoF7EIEEt57r21m2yeVjHbHJ/mEmEFLCoz1j31RE1iAj9/UgpN9yJXYxQSTYBduhKMh
-	zfXnKC+yiDSQBUAu4ZrjcP/gLjJKnOo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213347;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=jYhAwpM2X7U9+eMncmrQLNV97bJFmIUuHylVkqj1T2MFjNuyCNkULBNjIVNN7ekK5ReGc8
-	uJc4gT/XbiX/ybCQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796213347; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=1PcintDaHqBqHWKSympOCk1VaYkrzn1+4eIJipmu2a/J1oIUaCMbOhtl3ynC2NCLCspQhA
-	XbQUoF7EIEEt57r21m2yeVjHbHJ/mEmEFLCoz1j31RE1iAj9/UgpN9yJXYxQSTYBduhKMh
-	zfXnKC+yiDSQBUAu4ZrjcP/gLjJKnOo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796213347;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bHLclBBV8bn7oDpPcv7IEygr9tDukLYt2TeXQmkK6g0=;
-	b=jYhAwpM2X7U9+eMncmrQLNV97bJFmIUuHylVkqj1T2MFjNuyCNkULBNjIVNN7ekK5ReGc8
-	uJc4gT/XbiX/ybCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CE6341348F;
-	Wed,  2 Dec 2026 12:09:06 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q99XK2IKEGt7UQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:09:06 +0000
-Date: Wed, 02 Dec 2026 13:09:06 +0100
-Message-ID: <87zeunx4t9.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: mynameisjune111@gmail.com
-Cc: linux-sound@vger.kernel.org,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v33 05/18] ALSA: pcm: serialize linked buffer actions
-In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com>
-References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
-	<20261113-fix-virtio-snd-recovery-final-v33-5-13a934ad5ece@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eDzfrRnt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dIpDg3V60Ncl04voDbFVVPydfG+VInIGwKrCVYlzZZMetRoai9cQfAv2VM0MbRJOMqYO4AB33zYUUKG4jC9ZVfD9swFz4RZe/J52mDJmc21ovXEr+NW9+cMWDb5ZJy0/BeSTEfOUsW/a9pFjTRUiGHQ2qgQqnSgygaVUXeNLVOYXBFB2PdJp1Ez/ILXFvSY7kKORH0mG7Nn8BZOS8JJD/KHP1BVAHnmyhJgEFDr0cqCAjR4m/EN9bT+cNvR9RcgBSW3+DvOsaX2itWHVwSsXKHaaHjUQK7+wUSdYd/ejmkxet8OQaXuHqUaDJjNc9iHeBkuwDVLCgQunmnrlgrt2wQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jow94Hb1yBqew1NKa43LbJEgxJg0WQ3XRijQXUci1LM=;
+ b=Pne2Qj6LXZYLKbGDEGVb53GUyTm/hNW4kITtcUujOF1GKsyQcnqK7pxowKBsKadn+O4GnmTrQ9PeS9D7pMWUL2pSze9sNSByaNKL9IS3n5s4mUIOp/A/ZWql4RmneBuB3oM5/M7Ja0DNIUw1f5ciyQ00ZoW9ft4ACo3Tn+gYD4WbwLgATqpRmFJeAv3m1jSC5J2FZ1DAoPJlGFwGwplAkmdE8mxUuX2h+uUT5LWZLFWJiPX1EKNyJn9ok5C7IE9TJU1xvquMPWEJbtKg1I++ab6kNmlhVUJpxfLvfI9fPpUKy6wBfypDgFqCPoC6/SQuZ91XWC0s3NSe2YdDqcYQeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jow94Hb1yBqew1NKa43LbJEgxJg0WQ3XRijQXUci1LM=;
+ b=eDzfrRntQu2eJbB+8W8d/g8Avs07pigPWYYeGAFHL1T8kGVG/BzMoLlhdMJmvh6vZ1R5DdwZ6oDivCVXDdb5lbp6NmnDd4nWvEKjpxV5SERPw5JGZM5xm3WSQSVOsJ7AefCbq+hnT0ZkNf0Fa+t7JbPxzZ+ZUzfFeqU3PU1llKk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SA1PR12MB999108.namprd12.prod.outlook.com (2603:10b6:806:4a2::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:43:21 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 12:43:21 +0000
+Message-ID: <92c98226-d4d4-427b-9380-46256305ac5e@amd.com>
+Date: Wed, 2 Dec 2026 13:43:15 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dma-buf: improve robustness of dma_fence_unwrap_for_each
+To: Tvrtko Ursulin <tursulin@ursulin.net>, boris.brezillon@collabora.com,
+ phasta@mailbox.org, dakr@kernel.org, erhan.bilgili@gmail.com,
+ sumit.semwal@linaro.org, alessio.belle@imgtec.com,
+ luigi.santivetti@imgtec.com, thierry.reding@kernel.org,
+ mperttunen@nvidia.com, kraxel@redhat.com, gurchetansingh@chromium.org
+Cc: dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
+ linux-tegra@vger.kernel.org, virtualization@lists.linux.dev
+References: <20261201165600.9415-1-christian.koenig@amd.com>
+ <2c88704a-6b72-466e-8d82-a25c43219aed@ursulin.net>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <2c88704a-6b72-466e-8d82-a25c43219aed@ursulin.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR2P281CA0034.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:14::21) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -120,62 +100,192 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SA1PR12MB999108:EE_
+X-MS-Office365-Filtering-Correlation-Id: f1ab6b64-74ad-4556-6f90-08df5071d89e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|18002099003|22082099003|921020|10067099003|56012099006|261028144727099003|261022075727099003|261021135927099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261102123227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	ikDlLFaEkg9hbcchfqunE2SqitEfgi8JyWABda1+j77v1j2PxKvvHqbg6GbQF4PrQECFi0g6AfjKTZal2DX33MmuriFRh4UfQPgIXbXs0ZmB4UQFakrV9ow4qL2mfGJxBk4psQm/mtF9UyYFYnD521RxoWhNE68z/552svGbiPN1IcLqpn1cGr9SNEIWbi+eToGORXiy59etMRr2YPeHP7GZUA+NOvC/XxUx3nUN3Pql9fjHg+uOULQqKj6WRJiO518xHiMQA/aV/y7UBo1Gh9ttM9Z4z/+ocGtoth+3uaW2cSWrObw3vumsFoQfpEFYwLhbaQ7ZaHFY0y9ZbVqbgLxFJZwybeVJfxMdelCt+1OvVbGrHoVDlpHlxVov8hOk6Z+VaQ9kNlvdBBWqW63QeGfsvXmw0jYctbf1rWy6XcsJTvcVujykLDFJqE192WYYrwGNhOuHYP3tGFvY0x761rUnI+JvHz97WvAH9Mvr+mZMB3i7638RznY5N1T97f+K8UV0OSpwBaoT6UNSKNi96UwjuDl4sl6U/XR2yWKsdc2Dbh7tqWYOzjPmhagR3O5JhQYORh0TevPzv/WeHEiIfE7LLvtHfwiJheTxtOpizXKgFGAEtfJHrzWof7a9QWH4jQPznKr30T0eytQ+Vv/tMdZjJWZ2i13tLwphKO+0bPX83RT525HeqNLC4uZ0laod+uvMjmNCNwXlsn/oxFHfHg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261021135927099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R0ppdGJGTDVBeVFNS2hRcTNseE0zc0Zzd2c1K0NMS1U1RkJETG0zSXRjVFVk?=
+ =?utf-8?B?SEdLQ0NOU0VHdmVFenBpUWVncCtLYkoxb0lCNmN4aU9Jd0dOOGRudGk1Tjd2?=
+ =?utf-8?B?Vk81Tm9Nd2ZLd1lpc0xhU3dZS3FmSHhpeWV4dFlQMG5OQWlxMmZmekFpSmhm?=
+ =?utf-8?B?c0tJempJSDR5eHkxVVFXNjl2MGtQWEFrdDRRT1AxMG9MVmRVbE9mTjdodTl1?=
+ =?utf-8?B?M0hDU09LellvSnlzUG43SFVMUjBKSk9YUWI4UDZmR2ZEcTc5MldjTmtaQ0x3?=
+ =?utf-8?B?SnB1Q2tFdXJZZEI2M0svam43WmY5aFRLUldLTjRJNUVCNlJ4LzJjb3g4THJ3?=
+ =?utf-8?B?V3Z5T2VYSU5QVTV4NEJuT2pCTmdkMi92THdqNFcwTVBXTTdTV2U2Q0hWSld6?=
+ =?utf-8?B?YW9ZWnl5eEZUUll4TzNGMDVTTTQxeG1rdWtsVEJsQThOMHBPY0RJNEFrTjRK?=
+ =?utf-8?B?Z2JwWWZsdWJlRTl6bVVVeFgwU1BRelhQalNlV25XbkhvMGl2UFd4R2huUWtm?=
+ =?utf-8?B?czRmNVR0L05VTU1GUTcyWGtwL3psVVRjRmtqelg1aVhQSEIxd3RuR3kveGor?=
+ =?utf-8?B?VzdYNjRyL0lzVWJPQWN5NmVJSnpYRm03ZzMyYUFKTjl4SWpqOFZWVHBuK28v?=
+ =?utf-8?B?UnJyQmUvV0hZZUVvWU9nNDE5WDJWcXV2RldMbEJlelppTnAwM1RiV25jUHQy?=
+ =?utf-8?B?by84WTZJUyt0alAwUUVXWjQ1aE1SY0s0YlBNZSthNWJKNXNWUGc3R2V6dnFa?=
+ =?utf-8?B?dURDUDRDOGs4NmpYN3k3M0lGZzBrNGcrL2JTSDNNV0RlbklqUFZVeklMaUNS?=
+ =?utf-8?B?dFdHVlNkb1U5K2hScVNCWTBTNUlJNHhiMTJTRWFLQ1pNR0lLSTBJZlR5UU5D?=
+ =?utf-8?B?Y2EwZEo2ck9MWUFkMmZsYlVoQ3hpdXB2YkFvY1R3ekxRTzZ1cVpzUnloQWVF?=
+ =?utf-8?B?WkVGQzBRSFJ5S1pmSytVcHc1LytpeTFLZElWY0kxWk82V05wYmE4emI2ay83?=
+ =?utf-8?B?RVFKZXUrMzRvcFdLQk1Lb1h5cjFWOHA3eUFHc0NrQTRDL2MrVDQ2Y1d1Rm90?=
+ =?utf-8?B?S290UEtvTGJqbUVwOTRiODFOdXY2RDRvR0tJZlFHaVZUSkp2dFVGa0VWWmk4?=
+ =?utf-8?B?Mk56ODZNWlY3Y28xWGFpSG1aMjRjZnNBZHhEdXpUSzVxM2kzUGZVQU9yQjRv?=
+ =?utf-8?B?Y3c2eGNaUHVXUURtdkZKL2hRa1RnY0V4S2d0M3dYUFJJaXVSWWYvMW9TR0lT?=
+ =?utf-8?B?NU5XdlhNak44RjhxY0ZLSzNLdmJXV1VBRVltNzd5eExUTEV5M3lrVkZLZHVW?=
+ =?utf-8?B?MVNacFVwUmkzcXZJTVo4Si9NdURmTkJPcy9NYmYvOENsRTRUbHNlQ3RwVHdk?=
+ =?utf-8?B?bHhiTFpjdSt4VUxtR2VVUTBQdWgySXp1NnJmYXhUOEllNEZ1b1ROOWNuU2tM?=
+ =?utf-8?B?VTZvb3dPeXFzL1VkZmNvNmNaaVRKOVc2eVc0bE5QR0lIcWdLOU9tL0NJTkhM?=
+ =?utf-8?B?ZWp3bGRqdzEvbVlmSWZkWmhLeTFsZnhVV010YUJOY2d6Zk5CRnBtUnFydGtu?=
+ =?utf-8?B?Y29qbm1PRnQxaldCcHcvWFZwWFBSeE5IaVhWVlVnQ1dreUNxdjVjUXppV2I0?=
+ =?utf-8?B?RXdJY0E4UlUyWUtINXdLQnZwR1h5cnhQMG1CSGVCM3N0akJPY0ZIaytvcjJO?=
+ =?utf-8?B?T3VnWUJyRkJjU1RqWjFDamdhY2Q1bUNXbjdCRXlDMUoyWEpyaXhVM1huWGhv?=
+ =?utf-8?B?amJVWkdlTnRNS1Q3aGdiclhrYW9XSkg2VXliY2k2SDNsdmVjVThtZ3lNWEZ0?=
+ =?utf-8?B?NTh1SCt5aW1Lb1d3THBGUTNURmZpLzU0UWtYV3YxMUVlMllFdDRKVko5K2lt?=
+ =?utf-8?B?WUx6UEh4b2VpZjZPdENyczlibDVKU0EzVE9FR0syWTRqeVduVmd3eGlpMEVu?=
+ =?utf-8?B?TW96SDlKd3BvUHZWV2oxZmVCVDkybDZEWTZML281TGRHNlkzWllsQUl1Q2gr?=
+ =?utf-8?B?bU5nSUU5eGNISUR6RzcrTUJneXpxWm5QSUxoekFPQ016SndSMkVVbEVIT3Mz?=
+ =?utf-8?B?RkM2ejVIVkhOUGtmTnBhZ1ZxSTUwNVlaZisrS0JGbnp0bTNGMzdMMUhZc01Y?=
+ =?utf-8?B?MS8zQWNoR2d2NFJESVp2eEo0SmptOFh2MUhQRU9leDFNZEw4c1JCTHZ0NDFo?=
+ =?utf-8?B?WkV0VVFUZzc2S2FrU2x1K2hMQWZnajlBZmpCUHJYZjN5S2VLaUVKZ3FhWVRZ?=
+ =?utf-8?B?ak84djVkOXp6OHMvdkVRdmkwWkljaWV1N3lxZ0tPMnpZR3ZMbk9pNU1kcndH?=
+ =?utf-8?Q?KEMMdTDuxdnX/rVWE8?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f1ab6b64-74ad-4556-6f90-08df5071d89e
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:43:20.9186
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Fgu2uCXpI5WpSR2ZHNLfyopSOHVl40IpJG58rpT4UmmiknTNg+N5u6HQBtF59Hl7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999108
 
-On Fri, 13 Nov 2026 10:21:29 +0100,
-Joonho Lee via B4 Relay wrote:
+On 12/2/26 10:01, Tvrtko Ursulin wrote:
+> On 01/12/2026 16:55, Christian König wrote:
+...
+>> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor)
+>> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+>> +               struct dma_fence **fence)
+>>   {
+>> -    struct dma_fence *tmp;
+>> -
+>>       ++cursor->index;
+>> -    tmp = dma_fence_array_next(cursor->array, cursor->index);
+>> -    if (tmp)
+>> -        return tmp;
+>> +    *fence = dma_fence_array_next(cursor->array, cursor->index);
+>> +    if (*fence)
+>> +        return;
+>>         cursor->chain = dma_fence_chain_walk(cursor->chain);
+>> -    return __dma_fence_unwrap_array(cursor);
+>> +    __dma_fence_unwrap_array(cursor, fence);
 > 
-> From: Joonho Lee <mynameisjune111@gmail.com>
-> 
-> Concurrent non-atomic actions on different members of a linked PCM group
-> currently lock their own buffer first, then the other members. That
-> acquisition order can differ between callers. Sibling buffer mutexes
-> also do not close their buffer-access admission counters.
-> 
-> Close buffer access for every member before taking any buffer mutex, and
-> acquire those mutexes in the stable linked-list order while group
-> membership is protected. Release every access gate on success and on
-> failure, including when a member already has an active buffer access.
-> The group action then uses the buffers already held by its caller.
-> 
-> The PCM stream and group locks are not held across sleeping driver
-> prepare callbacks. Single-stream non-atomic actions keep their existing
-> buffer-access locking path.
-> 
-> Fixes: 3c3201f8c7bb ("ALSA: pcm: Fix races among concurrent prepare and hw_params/hw_free calls")
-> Fixes: bc55cfd5718c ("ALSA: pcm: Fix potential AB/BA lock with buffer_mutex and mmap_lock")
-> Assisted-by: LLM
-> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+> Did something require changing the prototype to return via argument pointer? I can't spot it straight away and if really did not, isn't it nicer to keep returning as return value?
 
-The linked stream actions have been changed recently.
-So please revisit.
+In dma_fence_unwrap_next() function it is not a must have, but it is to get the dma_fence_unwrap_first() function right. So I changed all uses for consistency.
 
+>> diff --git a/drivers/gpu/drm/tegra/submit.c b/drivers/gpu/drm/tegra/submit.c
+>> index 5db37856db123..3d4db12a8c13f 100644
+>> --- a/drivers/gpu/drm/tegra/submit.c
+>> +++ b/drivers/gpu/drm/tegra/submit.c
+>> @@ -353,14 +353,13 @@ static int submit_get_syncpt(struct tegra_drm_context *context, struct host1x_jo
+>>   static int submit_handle_in_fence(struct tegra_drm_context *context, struct host1x *host1x,
+>>                     struct dma_fence *fence, u32 *num_waits)
+>>   {
+>> -    struct dma_fence_unwrap iter;
+>>       struct host1x *fence_host1x;
+>>       struct dma_fence *f;
+>>       int err = 0;
+>>         *num_waits = 0;
+>>   -    dma_fence_unwrap_for_each(f, &iter, fence) {
+>> +    dma_fence_unwrap_for_each(f, fence) {
+>>           long wait_err;
+>>             if (err)
+> 
+> This one is if (err) continue which could be the same "keep iterating to avoid reference leaks" workaround as in pvr_sync_add_dep_to_job.
 
-thanks,
+Good point, that can trivially be cleaned up as well.
 
-Takashi
+>> diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-unwrap.h
+>> index 7bfacdf79de21..1829e2a655b95 100644
+>> --- a/include/linux/dma-fence-unwrap.h
+>> +++ b/include/linux/dma-fence-unwrap.h
+>> @@ -32,27 +32,33 @@ struct dma_fence_unwrap {
+>>       unsigned int index;
+>>   };
+>>   -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
+>> -                     struct dma_fence_unwrap *cursor);
+>> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
+>> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
+>> +                           struct dma_fence **fence);
+>> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+>> +               struct dma_fence **fence);
+>> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor);
+>> +
+>> +/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
+>> +#define __dma_fence_unwrap_for_each(fence, cursor, head)    \
+>> +    for (struct dma_fence_unwrap cursor            \
+>> +         __cleanup(dma_fence_unwrap_cleanup)        \
+>> +         = dma_fence_unwrap_first(head, &(fence)); fence;    \
+>> +         dma_fence_unwrap_next(&cursor, &(fence)))
+>>     /**
+>>    * dma_fence_unwrap_for_each - iterate over all fences in containers
+>>    * @fence: current fence
+>> - * @cursor: current position inside the containers
+>>    * @head: starting point for the iterator
+>>    *
+>>    * Unwrap dma_fence_chain and dma_fence_array containers and deep dive into all
+>>    * potential fences in them. If @head is just a normal fence only that one is
+>>    * returned.
+>>    */
+> 
+> So far kerneldoc had no mention of the problem with the reference. Assuming some people have learnt about it by now, and may skip that the problem is now gone, it should be worth documenting that the cleanup is automatic.
+
+I will add a sentence about holding a reference which is cleaned up automatically.
+
+>> -#define dma_fence_unwrap_for_each(fence, cursor, head)            \
+>> -    for (fence = dma_fence_unwrap_first(head, cursor); fence;    \
+>> -         fence = dma_fence_unwrap_next(cursor))
+>> +#define dma_fence_unwrap_for_each(fence, head) \
+>> +    __dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
+>>     struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
+>> -                       struct dma_fence **fences,
+>> -                       struct dma_fence_unwrap *cursors);
+>> +                       struct dma_fence **fences);
+>>     size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
+>>   @@ -68,12 +74,11 @@ size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
+>>    * Returns NULL on memory allocation failure, a dma_fence object representing
+>>    * all the given fences otherwise.
+>>    */
+>> -#define dma_fence_unwrap_merge(...)                    \
+>> -    ({                                \
+>> -        struct dma_fence *__f[] = { __VA_ARGS__ };        \
+>> -        struct dma_fence_unwrap __c[ARRAY_SIZE(__f)];        \
+>> -                                    \
+>> -        __dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);    \
+>> +#define dma_fence_unwrap_merge(...)                \
+>> +    ({                            \
+>> +        struct dma_fence *__f[] = { __VA_ARGS__ };    \
+>> +                                \
+>> +        __dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f);    \
+>>       })
+>>     #endif
+> 
+> Looks mostly okay to me. Just those few small questions to address.
+
+Thanks, going to fix those up.
+
+Regards,
+Christian.
+
+> 
+> Regards,
+> 
+> Tvrtko
+> 
+
