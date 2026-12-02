@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238435;
-	b=emXs2JRaBv4Yz0f+Ktib7dGe6msBnpjBuTrj4dJIrXYWAtM7NsrNFe9RwqvEUvTmRHbL
-	 dV9aJOSDb4bo4QwMxCRPcoHn3Wzjsi+Aj2ATyM+Fv2owQ9AUzzizStJpqRSbmARp24Exo
-	 y6ozKLSxMHkcc8BzVRj6fq0+iNUW62nA8bh3T1UL/YaAj4ncAFnGycWE8fSQACFXC8/eI
-	 1jxRBm/CqVS7PO/xWiC/OAGW7gVzL1gdL2g06Qr/z9MNC+Mfo/ZR1AwD3fVRg+vIW0PpG
-	 xt1tHEDn30Gdz2uoBDi3UvHVjup1HZTm4gba2iYZE2qmQedj0UvGnKdsUS29m8KvSng==
+	t=1796238437;
+	b=aG0Xz+ppLNSeUVOdaVs+40/lTQnR1qGcVSFSmbA59eHIDBWSZ3NgskzlTBxtBpKYtAlf
+	 PSC+daFNNiTDuwTHdb/DG8O+ed/ZCj060+cbGqTxUEr3DQ46aWvA5O4WmZ7rKyj22bjdk
+	 ioTHU0LGULXMcWqlb+UT6YL5fIEXWZ2gQM0IDbl03ZXJwdeL5nrb5aVb7gGsCPgL/jiiX
+	 g5rK7J0i1jLXXUd09qLtaCaDjaXvQSORuhao455M0zG09IbNg+HBFurv/NFH2JlFyvpqG
+	 e8QYqSEmmebqB3lxmYOgIACx+2ia86pyDMAUEFDJL+I/OZSOAIRk7m0N6JbRAYNG9BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238437;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ksti2wlaHDXUZeh6mkBgrhfa1QndRCmzFT27FUwNJ8Q=;
-	b=0fs+f+NyRvBa4EaHibMQS7PpQG7buy+LL3dWToQ4DQwCTszt8kHpatH+a8apOsNgIykY
-	 PwQ6y0GYqbM6O6bCoMvqYMUTK6JMFa6YYncE1s6g2vgqVvOjFNNvoV675KoWn4ezcl45L
-	 CU27axxjOoYAYRLSnq3ywejE6m8XzP7MR8iUdeUopHBMO9WzFmRLdnak/lLkm/UthqoBj
-	 2m9jzFu6/kLSWppDZahafbxn1yX/SbDfmVz4R/PScmK/iTfetyKUzkJWcXmPWz2GixcXy
-	 V5qC/NXdIX91nYWHb9mMsWoaFTGLCWJXm0v8uKX3aBDF2p1RA6jYXqjHMCPoSXydwJQ==
+	bh=4+aA/5A0xYUP96IAIV0TSPAGNOhoL99ItS9jBTMOOh0=;
+	b=0s8U46KerKvVO8NAEvzGfTNH2NDkmi5CihQ3gSPNuTJkffVkCee7zh/ZnWfScqZuPSlw
+	 WuF9eOg2fvjlvLVm5omWyT73ixIOs8upSGEXxmR9N/1qZMBdaopZi49sM2FjIA3P86hyb
+	 nweG//aflffJAm1D9rkna6AT4ilvdLthRJneY7vojyUH3cXHUp/TK9Ba1oJen1LmB9OZk
+	 EARgNquTJehSviu9QsloaMkDxvyONZp3waUeGhgiqhs19w3K3KxXWq5a/cGaSaIbXD85T
+	 UV9igvbPdPcFRpj525uaLn/vrnEdCNB9vNWwANcjk+MqYtdX663WR1WcVbpxkUtMUBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F85n06t3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PFh1n2C/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B0B606A322;
-	Wed,  2 Dec 2026 19:07:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56B0606A32D;
+	Wed,  2 Dec 2026 19:07:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F85n06t3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 890F61F00893;
-	Wed,  2 Dec 2026 19:07:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFh1n2C/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFAFC1F000C1;
+	Wed,  2 Dec 2026 19:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238435;
-	bh=Ksti2wlaHDXUZeh6mkBgrhfa1QndRCmzFT27FUwNJ8Q=;
+	s=k20260515; t=1796238437;
+	bh=4+aA/5A0xYUP96IAIV0TSPAGNOhoL99ItS9jBTMOOh0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F85n06t36nVvOY7caqK6ff6t73fovnxoASoVdnSudqFCgY5Plr3oWJ3DsyTp5E6jy
-	 PRuiPYoaoiF5xxBKEEHG2Ppi4gwTYMpsK5mlAFqko8FzEMMPdqFhl5acRL7Tv1nVo9
-	 01taD5Yq7zbICs5WKBswfEIRgkog6BySTy5aGjO/1XjcLkez+H38BBytHbVOWyx+Kv
-	 L9PNdL8sIsmFfrNOcmFhvb0WEaqBXcbUnIxww9lxnGVafftW31CBmd7O5Q6mwuiHdd
-	 kKWk2jAYd1SGZ5jO39IunaJ9Gv3rYLYfXPbBGVgCMwzRElID0gwRznwgUfgvTXkYg3
-	 7HxA+Shef0Ayw==
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
+	b=PFh1n2C/+91IqO1pPRfwKZLKXlKWMTehGzY1qaj6M4cEwrdZNvKJisfeUeMN0MgOb
+	 /KFj2T9hiTwIO1vxqKIkXp1CB5KWXFrTJHhcuvK5dOgg3Tsm5P6qcbKw/CBXlejhhQ
+	 /irmw+s6IzEfZmByN+wK84WDAdFNTVVqPOzGk5gokK8KGdaEMFKii3OhnrqQZ/MHJv
+	 CFxWnshkgiQCRU2ytJPpIfoPYspUEyQu3YKb9R9GOvih+yRaIjCURr33qiwaTRG7Vz
+	 s7us7Dwh/Ezxe7+QM0TMW5llZfWvsBGzepZ2UA0FlBUD30LTo/X9Si6ki0KuoKvmL2
+	 WLvNn/m8ZxJEA==
+Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
+ network namespace
 From: netdev-bot+sashiko@kernel.org
 To: bobbyeshleman@meta.com
 Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
@@ -55,11 +55,11 @@ Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
  linux-doc@vger.kernel.org, kvm@vger.kernel.org,
  linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
  bobbyeshleman@gmail.com
-Date: Wed, 02 Dec 2026 19:07:13 +0000
-Message-ID: <179623843306.3146.12501387936973395451@kernel.org>
-In-Reply-To: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-References: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
-X-sashiko-severity: Medium
+Date: Wed, 02 Dec 2026 19:07:15 +0000
+Message-ID: <179623843543.3146.15809986398511576502@kernel.org>
+In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+References: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
@@ -72,10 +72,10 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 1 · Medium: 3 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -83,466 +83,334 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] vsock: unsafe lockless TCP_CLOSE reset in
-  vsock_g2h_reset_unreachable_sk()
-- [Medium] vsock: vsock_g2h_reset_unreachable_sk() TCP_CLOSE races with
-  vsock_connect()
-- [Low] In the main use case, the VSOCK_CMD_DEV_NETNS_SET reply does not
-  say where the device went.
-- [Low] Documentation/admin-guide/sysctl/net.rst says that assigning the
-  device to another namespace "is the only way to undo an assignment".
+- [High] vsock: race between vsock_maybe_set_connected() and netns reset
+  corrupts connect()
+- [Medium] Documentation/admin-guide/sysctl/net.rst says: "A connection
+  still being set up when the device moves is refused with a reset once…
+- [Medium] Packets that a socket put on vsock->send_pkt_queue before a
+  VSOCK_CMD_DEV_NETNS_SET are still sent to the host after the device…
+- [Medium] With .netns_assign_allow = true, VSOCK_CMD_DEV_NETNS_SET can
+  move a live virtio-vsock device.
+- [Low] The patch changes which namespaces' vsockmon taps see virtio-
+  vsock traffic, and the commit message does not say so.
+- [Low] The reachability check added to virtio_transport_send_pkt_info()
+  runs once, before the skb allocation/transmit loop, and nothing…
 
 --
 
-vsock: add a netlink command to assign the g2h device to a netns
+vsock/virtio: support guest device network namespace
 
-This commit adds a vsock generic netlink family. VSOCK_CMD_DEV_NETNS_SET
-moves the guest's G2H vsock device into a network namespace, and
-VSOCK_CMD_DEV_NETNS_GET reads the assignment back as an nsid relative to
-the caller. Connected sockets that can no longer reach the device after
-a move are reset with ECONNRESET, and assignments that would cause a CID
-collision are refused.
+This patch makes the virtio-vsock device assignable to a network namespace
+by setting .netns_assign_allow. Stream and seqpacket sockets from any netns
+that can reach the device are now allowed to use it. The rx worker re-reads
+the assigned namespace per packet, the listen and connecting receive paths
+go through vsock_maybe_set_connected(), and
+virtio_transport_send_pkt_info() refuses to send when the socket's netns
+cannot reach the device.
 
-Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-
-> diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-> index fe43e85959583..0d219d80e6741 100644
-> --- a/Documentation/admin-guide/sysctl/net.rst
-> +++ b/Documentation/admin-guide/sysctl/net.rst
-> @@ -529,6 +529,46 @@ their hosts. The behavior of VSOCK sockets in a network namespace is determined
-
-[ ... ]
-
-> +An assignment keeps the namespace alive, the same way an open socket does, so
-> +deleting that namespace does not move the device. Assigning the device to
-> +another namespace, such as init_net, is the only way to undo an assignment, and
-> +releases the reference the assignment held on the previous namespace.
+> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> index 1ddb6839a8fbe..ba90815362120 100644
+> --- a/net/vmw_vsock/virtio_transport.c
+> +++ b/net/vmw_vsock/virtio_transport.c
+> @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	virtio_transport_deliver_tap_pkt(skb, NULL);
+> +	rcu_read_lock();
+> +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
+> +	rcu_read_unlock();
+>  	return 0;
+>  }
 
 [Severity: Low]
-Is "the only way to undo an assignment" accurate? vsock_core_unregister()
-also moves the device back to init_net when the g2h transport
-unregisters, for example when rmmod of the virtio transport runs
-virtio_vsock_exit():
+This changes which vsockmon devices see virtio-vsock traffic. Before this
+patch, both this TX tap and the RX tap in virtio_transport_rx_work() passed
+net == NULL. vsock_net_mode() treats NULL as global, so every global-mode
+vsockmon device, including the one in init_net, saw all guest vsock
+traffic.
 
-net/vmw_vsock/af_vsock.c:vsock_core_unregister() {
+Now the assigned netns is passed, and __vsock_deliver_tap() filters on it:
+
+net/vmw_vsock/af_vsock_tap.c:__vsock_deliver_tap() {
     ...
-	if (transport_g2h == t) {
-		transport_g2h = NULL;
-		old = vsock_g2h_net_swap(&init_net, &old_tracker);
-	}
+	list_for_each_entry_rcu(tmp, &vsock_tap_all, list) {
+		if (!vsock_net_check_mode(dev_net(tmp->dev), net))
+			continue;
     ...
 }
 
-When the transport registers again, the device is in init_net, so every
-global mode namespace can reach it again. Userspace is not told about
-this, because the family has no multicast group.
+Once the device is assigned to a local namespace, taps in init_net and in
+other global namespaces stop seeing guest vsock traffic. Only taps in the
+assigned namespace see it.
 
-The comment in af_vsock.c covers this path ("on another assignment or when
-the transport unregisters"), but the admin guide does not. Could the admin
-guide also mention the unregister path? This text is unchanged at the end
-of the series.
+This looks intentional, given the v7 review feedback. However, the only
+mention of it is the changelog line "Tap with the assigned netns", and that
+line is dropped when the patch is applied.
+
+Could the commit message describe the new tap behaviour?
+
+[Severity: Medium]
+Can this tap packets into a namespace other than the one whose socket
+produced them?
+
+virtio_transport_send_pkt_info() checks reachability only when it builds
+the skb. If the skb can't go out straight away, it waits on
+vsock->send_pkt_queue. It is sent later through
+virtio_transport_send_pkt_work()->virtio_transport_send_skb(), which reads
+the device's netns at that point.
+
+The sweep run by vsock_g2h_net_assign() only changes socket state. It
+doesn't purge skbs that are already queued:
+
+net/vmw_vsock/af_vsock.c:vsock_g2h_reset_unreachable_sk() {
+	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+		return;
+
+	sk->sk_state = TCP_CLOSE;
+	sk->sk_err = ECONNRESET;
+	sk_error_report(sk);
+}
+
+Suppose a socket in global namespace A has payload queued, and the device
+is then assigned to local namespace L. send_pkt_work still sends A's skbs
+to the host after the move, and taps them with net == L, so only L's
+vsockmon devices see A's payload. The reverse happens when the device moves
+back from L to a global namespace.
+
+The host controls how fast the TX virtqueue drains, so this window can be
+long.
+
+Socket-originated skbs already carry their owner in skb->sk, because
+virtio_transport_alloc_skb() calls skb_set_owner_w(). Would tapping with
+sock_net(skb->sk) avoid this? Purging the queued skbs of the sockets the
+sweep resets would be another option.
 
 [ ... ]
 
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 649bdf48d03bd..a20446f2c6fbb 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
+>  		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
+>  
+>  		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
+> +		.netns_assign_allow       = true,
+>  
+>  		.notify_poll_in           = virtio_transport_notify_poll_in,
+>  		.notify_poll_out          = virtio_transport_notify_poll_out,
+
+[Severity: Medium]
+With this set, VSOCK_CMD_DEV_NETNS_SET can move a live device.
+vsock_g2h_reset_unreachable_sk() then marks connected guest sockets
+TCP_CLOSE with ECONNRESET. Is the host ever told that those connections
+are gone?
+
+The sweep queues nothing to the device. After the sweep, the new check in
+virtio_transport_send_pkt_info() returns -ENETUNREACH for OP_SHUTDOWN from
+shutdown(), for credit updates, and for virtio_transport_reset(vsk, ...).
+
+virtio_transport_close() also returns early, because sk_state is already
+TCP_CLOSE:
+
+	if (!(sk->sk_state == TCP_ESTABLISHED ||
+	      sk->sk_state == TCP_CLOSING))
+		return true;
+
+The comments and the admin guide compare this to removing the device
+("Nothing is sent to the peer"). On a real removal or a
+VIRTIO_VSOCK_EVENT_TRANSPORT_RESET, the host side is torn down as well.
+Here the device stays live.
+
+A host peer only learns of the reset if it sends something. That reaches
+virtio_transport_reset_no_sock() after the lookup fails in the new
+namespace. An idle host peer, or one waiting on the guest, stays
+established indefinitely.
+
+There is also a 4-tuple problem. The bound table lookup is namespace
+filtered, so a socket in the new namespace can bind the same local port and
+connect to the same host (cid, port). Its OP_REQUEST then reaches a host
+that still holds an established connection for that 4-tuple, and the
+host's recv_connected() drops it in its default case.
+
+Should the sweep send an OP_RST to the device for each socket it resets?
 
 [ ... ]
 
-> +static int vsock_nl_dev_netns_fill(struct sk_buff *msg, struct genl_info *info,
-> +				   struct net *g2h)
-> +{
-> +	struct net *net = genl_info_net(info);
-> +	bool equal;
-> +	void *hdr;
-> +	s32 id;
+> @@ -680,12 +688,16 @@ static void virtio_transport_rx_work(struct work_struct *work)
+>  			if (payload_len)
+>  				virtio_vsock_skb_put(skb, payload_len);
+>  
+> -			virtio_transport_deliver_tap_pkt(skb, NULL);
+> -
+> -			/* Force virtio-transport into global mode since it
+> -			 * does not yet support local-mode namespacing.
+> +			/* Only grab a reference if the net changes underneath
+> +			 * us.
+>  			 */
+> -			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
+> +			if (unlikely(!vsock_g2h_net_eq(net))) {
+> +				put_net_track(net, &ns_tracker);
+> +				net = vsock_g2h_net_get(&ns_tracker);
+> +			}
 > +
-> +	lockdep_assert_held(&vsock_register_mutex);
+> +			virtio_transport_deliver_tap_pkt(skb, net);
+> +			virtio_transport_recv_pkt(t, skb, net);
+>  		}
+>  	} while (!virtqueue_enable_cb(vq));
+
+[Severity: Medium]
+Documentation/admin-guide/sysctl/net.rst says:
+
+  "A connection still being set up when the device moves is refused with
+  a reset once the peer answers it."
+
+Does that hold in the common case?
+
+A virtio socket in TCP_SYN_SENT is only in the bound table. The
+vsock_g2h_net_assign() sweep walks only the connected table, so it never
+touches that socket.
+
+After the swap, this per-packet re-read means the host's OP_RESPONSE is
+looked up with the new namespace B. vsock_find_connected_socket_net() and
+__vsock_find_bound_socket_net() both filter with
+vsock_net_check_mode(sock_net(sk), net). If old namespace A cannot reach B,
+the socket in A is not found:
+
+virtio_transport_rx_work()
+  virtio_transport_recv_pkt(t, skb, B)
+    vsock_find_connected_socket_net()    -> NULL
+    vsock_find_bound_socket_net()        -> NULL
+    virtio_transport_reset_no_sock()
+
+virtio_transport_recv_connecting() never runs. The local socket stays in
+TCP_SYN_SENT with sk_err == 0 until connect_timeout expires, and then
+connect() fails with ETIMEDOUT. connect_timeout is user settable and can be
+very large.
+
+The new abort path in virtio_transport_recv_connecting() only gives
+ECONNRESET when the swap lands between this net check and
+vsock_maybe_set_connected(). The same event can therefore return two
+different errnos.
+
+Should the sweep also reset SYN_SENT sockets in unreachable namespaces?
+Otherwise, should the documentation describe the timeout behaviour?
+
+[ ... ]
+
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 027fe41c676aa..c8049dd80cbcd 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+
+[ ... ]
+
+> @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+>  	if (unlikely(!t_ops))
+>  		return -EFAULT;
+>  
+> +	if (!vsock_g2h_reachable_sk(vsk))
+> +		return -ENETUNREACH;
 > +
-> +	equal = net_eq(net, g2h);
-> +	if (!equal) {
-> +		if (vsock_net_assignable(transport_g2h) &&
-> +		    !vsock_net_check_mode(net, g2h))
-> +			id = NETNSA_NSID_NOT_ASSIGNED;
-> +		else
-> +			id = peernet2id_alloc(net, g2h, GFP_KERNEL);
-> +	}
+>  	src_cid = t_ops->transport.get_local_cid();
+>  	src_port = vsk->local_addr.svm_port;
+>  	if (!info->remote_cid) {
 
 [Severity: Low]
-Does this give a useful VSOCK_CMD_DEV_NETNS_SET reply when the target is
-a local mode namespace?
+Is this check enough to stop a socket that an assign has reset from
+sending?
 
-vsock_g2h_net_assign() builds the SET reply with the target namespace
-passed as g2h. Here, net is genl_info_net(info), the caller's namespace.
-vsock_net_check_mode() returns false whenever the two namespaces differ
-and either one is in local mode.
+It runs once, before the allocation and transmit loop, and nothing
+serializes it against vsock_g2h_net_assign(). The swap runs under
+vsock_register_mutex and the sweep under vsock_table_lock. Neither waits
+for a sender that holds lock_sock().
 
-Consider an admin in init_net, or in any global namespace, who moves the
-device into a local mode namespace with netns-fd or netns-pid:
+A sendmsg that passed this check just before the swap keeps calling
+t_ops->send_pkt() for every skb in the do/while loop, up to the peer
+credit. This continues after the sweep has set TCP_CLOSE and ECONNRESET on
+the socket, and after the netlink assign has returned success to
+userspace.
 
-vsock_nl_dev_netns_set_doit()
-  vsock_g2h_net_assign()
-    vsock_nl_dev_netns_fill(msg, info, net)
-      net_eq(init_net, target)                  -> false
-      vsock_net_assignable(transport_g2h)       -> true
-      vsock_net_check_mode(init_net, target)    -> false
-      id = NETNSA_NSID_NOT_ASSIGNED
+That narrows, but doesn't fully deliver, what the commit message promises:
 
-vsock_net_assignable() returns true for virtio once the later commit
-"vsock/virtio: support guest device network namespace" sets
-.netns_assign_allow = true.
+  "A socket reset by an assign can still try to send, e.g. a credit
+  update from setsockopt(SO_RCVLOWAT) or a shutdown. To stop that,
+  virtio_transport_send_pkt_info() now returns -ENETUNREACH ..."
 
-The admin always gets NETNSA_NSID_NOT_ASSIGNED back in this case. That
-is the main isolation use case for the feature. SET is GENL_ADMIN_PERM,
-and the caller picked the target itself, so hiding the target from this
-caller does not seem to protect anything.
-
-The commit message says:
-
-    VSOCK_CMD_DEV_NETNS_SET
-    replies the same way for the namespace the device was moved to.
-
-That reads as if the reply identifies the new namespace, but it does not
-in this case.
-
-The same rule also means a GET from init_net can never report which
-local namespace holds the device.
-
-This reply format becomes uAPI once released. Could the SET reply skip
-the mode check, so that it identifies the namespace the device was moved
-to? The code is unchanged at the end of the series.
-
-> +
-> +	hdr = genlmsg_iput(msg, info);
-> +	if (!hdr)
-> +		return -EMSGSIZE;
+These packets are also tapped into the new namespace by
+virtio_transport_send_skb(), as noted above.
 
 [ ... ]
 
-> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	ret = genlmsg_reply(msg, info);
-
-[ ... ]
-
-> @@ -742,8 +837,236 @@ bool vsock_find_cid(unsigned int cid)
+> @@ -1478,9 +1484,18 @@ virtio_transport_recv_connecting(struct sock *sk,
 >  
->  	return false;
->  }
-> +EXPORT_SYMBOL_GPL(__vsock_find_cid);
+>  	switch (le16_to_cpu(hdr->op)) {
+>  	case VIRTIO_VSOCK_OP_RESPONSE:
+> -		sk->sk_state = TCP_ESTABLISHED;
+> +		if (!vsock_maybe_set_connected(vsk)) {
+> +			/* The net arg is required but unused: only g2h can fail
+> +			 * vsock_maybe_set_connected(), and g2h
+> +			 * virtio_transport_reset_no_sock() ignores the net arg.
+> +			 */
+> +			virtio_transport_reset_no_sock(t, skb, sock_net(sk));
+> +			skerr = ECONNRESET;
+> +			err = -ENETUNREACH;
+> +			goto close;
+> +		}
 > +
-> +bool vsock_find_cid(struct net *net, unsigned int cid)
-> +{
-> +	bool found;
-> +
-> +	mutex_lock(&vsock_register_mutex);
-> +	found = __vsock_find_cid(net, cid);
-> +	mutex_unlock(&vsock_register_mutex);
-> +
-> +	return found;
-> +}
->  EXPORT_SYMBOL_GPL(vsock_find_cid);
->  
-> +/* Return the namespace the g2h device is assigned to, with a reference held.
-> + *
-> + * The assignment itself holds a reference, so the namespace cannot be going
-> + * away here and this never fails.
-> + */
-> +struct net *vsock_g2h_net_get(netns_tracker *tracker)
-> +{
-> +	struct net *net;
-> +
-> +	rcu_read_lock();
-> +	net = rcu_dereference(vsock_g2h_net);
-> +	get_net_track(net, tracker, GFP_ATOMIC);
-> +	rcu_read_unlock();
-> +
-> +	return net;
-> +}
-> +EXPORT_SYMBOL_GPL(vsock_g2h_net_get);
-> +
-> +/* True if @net is still the namespace the device is assigned to. Cheap enough
-> + * to call per packet on the RX path.
-> + */
-> +bool vsock_g2h_net_eq(const struct net *net)
-> +{
-> +	return rcu_access_pointer(vsock_g2h_net) == net;
-> +}
-> +EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
-> +
-> +bool vsock_g2h_net_reachable(struct net *net)
-> +{
-> +	bool reachable;
-> +
-> +	rcu_read_lock();
-> +	reachable = vsock_net_check_mode(net, rcu_dereference(vsock_g2h_net));
-> +	rcu_read_unlock();
-> +
-> +	return reachable;
-> +}
-> +EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
-> +
-> +static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
-> +{
-> +	if (!vsock_net_assignable(vsk->transport))
-> +		return true;
-> +
-> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
-> +}
-> +
-> +/* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
-> + * has moved to a namespace @vsk cannot reach. Returns false without doing
-> + * either in that case.
-> + *
-> + * The reset sweep walks the same table under the same lock, so an assign
-> + * cannot land between the check and the insert: either the sweep finds @vsk
-> + * and resets it, or @vsk is never added.
-> + */
-> +bool vsock_maybe_set_connected(struct vsock_sock *vsk)
-> +{
-> +	struct list_head *list;
-> +	bool reachable;
-> +
-> +	list = vsock_connected_sockets(&vsk->remote_addr, &vsk->local_addr);
-> +
-> +	spin_lock_bh(&vsock_table_lock);
-> +	reachable = vsock_g2h_reachable_sk(vsk);
-> +	if (reachable) {
-> +		sk_vsock(vsk)->sk_state = TCP_ESTABLISHED;
-> +		__vsock_insert_connected(list, vsk);
-> +	}
-> +	spin_unlock_bh(&vsock_table_lock);
-> +
-> +	return reachable;
-> +}
-> +EXPORT_SYMBOL_GPL(vsock_maybe_set_connected);
-> +
-> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
-> + * device does (see virtio_vsock_reset_sock()).
-> + */
-> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
-> +{
-> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
-> +		return;
-> +
-> +	sk->sk_state = TCP_CLOSE;
-> +	sk->sk_err = ECONNRESET;
-> +	sk_error_report(sk);
-> +}
-> +
-> +/* Point the g2h device at @net, taking the reference that keeps @net alive,
-> + * and return the namespace it leaves behind.
-> + */
-> +static struct net *vsock_g2h_net_swap(struct net *net, netns_tracker *old)
-> +{
-> +	lockdep_assert_held(&vsock_register_mutex);
-> +
-> +	*old = vsock_g2h_net_tracker;
-> +	get_net_track(net, &vsock_g2h_net_tracker, GFP_KERNEL);
-> +
-> +	return rcu_replace_pointer(vsock_g2h_net, net,
-> +				   lockdep_is_held(&vsock_register_mutex));
-> +}
-> +
-> +/* Drop the namespace the device just left, once the readers that may still
-> + * see it in vsock_g2h_net_get() are gone. Runs without the mutex held.
-> + */
-> +static void vsock_g2h_net_release(struct net *old, netns_tracker *tracker)
-> +{
-> +	synchronize_rcu();
-> +	put_net_track(old, tracker);
-> +}
-> +
-> +static int vsock_nl_dev_netns_fill(struct sk_buff *msg, struct genl_info *info,
-> +				   struct net *g2h)
-> +{
-> +	struct net *net = genl_info_net(info);
-> +	bool equal;
-> +	void *hdr;
-> +	s32 id;
-> +
-> +	lockdep_assert_held(&vsock_register_mutex);
-> +
-> +	equal = net_eq(net, g2h);
-> +	if (!equal) {
-> +		if (vsock_net_assignable(transport_g2h) &&
-> +		    !vsock_net_check_mode(net, g2h))
-> +			id = NETNSA_NSID_NOT_ASSIGNED;
-> +		else
-> +			id = peernet2id_alloc(net, g2h, GFP_KERNEL);
-> +	}
-> +
-> +	hdr = genlmsg_iput(msg, info);
-> +	if (!hdr)
-> +		return -EMSGSIZE;
-> +
-> +	if (!equal && nla_put_s32(msg, VSOCK_A_NETNS_ID, id)) {
-> +		genlmsg_cancel(msg, hdr);
-> +		return -EMSGSIZE;
-> +	}
-> +
-> +	genlmsg_end(msg, hdr);
-> +
-> +	return 0;
-> +}
-> +
-> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
-> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
-> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
-> + * the device's CID.
-> + */
-> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
-> +				struct genl_info *info)
-> +{
-> +	struct netlink_ext_ack *extack = info->extack;
-> +	netns_tracker old_tracker;
-> +	struct net *old;
-> +	int ret;
-> +
-> +	mutex_lock(&vsock_register_mutex);
-> +
-> +	ret = -ENODEV;
-> +	if (!transport_g2h) {
-> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EOPNOTSUPP;
-> +	if (!vsock_net_assignable(transport_g2h)) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded guest-to-host transport does not support namespace assignment");
-> +		goto unlock;
-> +	}
-> +
-> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "the loaded host-to-guest transport cannot check the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = -EADDRINUSE;
-> +	if (transport_h2g &&
-> +	    transport_h2g->has_remote_cid(net,
-> +					  transport_g2h->get_local_cid())) {
-> +		NL_SET_ERR_MSG(extack,
-> +			       "a guest in the target namespace already uses the device's CID");
-> +		goto unlock;
-> +	}
-> +
-> +	ret = vsock_nl_dev_netns_fill(msg, info, net);
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	ret = genlmsg_reply(msg, info);
-> +	msg = NULL;
-> +	if (ret)
-> +		goto unlock;
-> +
-> +	old = vsock_g2h_net_swap(net, &old_tracker);
-> +
-> +	/* See vsock_maybe_set_connected() comment about synchronizing with
-> +	 * connecting sockets.
-> +	 */
-> +	vsock_for_each_connected_socket(transport_g2h,
-> +					vsock_g2h_reset_unreachable_sk);
-> +
-> +	mutex_unlock(&vsock_register_mutex);
-> +
-> +	vsock_g2h_net_release(old, &old_tracker);
-> +
-> +	return 0;
-> +
-> +unlock:
-> +	mutex_unlock(&vsock_register_mutex);
-> +	nlmsg_free(msg);
-> +
-> +	return ret;
-> +}
-> +
->  static struct sock *vsock_dequeue_accept(struct sock *listener)
->  {
->  	struct vsock_sock *vlistener;
+>  		sk->sk_socket->state = SS_CONNECTED;
+> -		vsock_insert_connected(vsk);
+>  		sk->sk_state_change(sk);
+>  		break;
+>  	case VIRTIO_VSOCK_OP_INVALID:
 
-[Severity: Medium]
-Can this sweep turn a connect() that just succeeded into a failed one?
+[Severity: High]
+Can the assign sweep land after this insert but before the thread in
+vsock_connect() wakes up?
 
-vsock_connect() drops lock_sock() and sleeps in schedule_timeout().
-When the OP_RESPONSE arrives, virtio_transport_recv_connecting() calls
-vsock_maybe_set_connected(). That sets TCP_ESTABLISHED and links vsk
-into vsock_connected_table with a reference held, and sock->state
-becomes SS_CONNECTED.
+vsock_maybe_set_connected() sets TCP_ESTABLISHED and links vsk into
+vsock_connected_table under vsock_table_lock, then drops the lock. At
+that point the connecting thread is still asleep in schedule_timeout()
+and has not retaken lock_sock(sk).
 
-If the assignment runs before the woken vsock_connect() looks at
-sk_state, vsock_g2h_reset_unreachable_sk() stores TCP_CLOSE and
-ECONNRESET. Since the sweep does not take lock_sock(), this can also
-happen after vsock_connect() has taken the lock back.
+If vsock_g2h_net_assign() runs in that window, its sweep finds vsk in
+the connected table. vsock_g2h_reset_unreachable_sk() sets TCP_CLOSE
+and ECONNRESET without lock_sock(), and leaves vsk linked:
 
-vsock_connect() only treats TCP_ESTABLISHED and TCP_CLOSING as
-connected. It therefore falls into the failure path with a socket that
-is still linked in vsock_connected_table.
+virtio_transport_recv_connecting()
+  vsock_maybe_set_connected()
+    sk_state = TCP_ESTABLISHED, vsk linked in vsock_connected_table
+vsock_g2h_net_assign()
+  vsock_g2h_reset_unreachable_sk()
+    sk_state = TCP_CLOSE, sk_err = ECONNRESET, vsk still linked
+vsock_connect() retakes lock_sock(sk)
+  sk_state is neither TCP_ESTABLISHED nor TCP_CLOSING
+  sock_error() -> ECONNRESET
+  sock->state = SS_UNCONNECTED
 
-On a signal or timeout it calls vsock_transport_cancel_pkt() on what
-are now data skbs of an established connection. That is the
-bytes_unsent leak the v8 changelog removed cancel_pkt() from the sweep
-to avoid. Otherwise it consumes sk_err with sock_error() and sets
-sock->state back to SS_UNCONNECTED.
+The wait loop in vsock_connect() only treats TCP_ESTABLISHED and
+TCP_CLOSING as a finished handshake. A peer RST on an established
+socket goes through virtio_transport_do_close(), which leaves it in
+TCP_ESTABLISHED or TCP_CLOSING, so that case is handled. The sweep
+writes TCP_CLOSE instead.
 
-A second connect() on that socket is then accepted:
+After this, the fd looks unconnected to userspace, but vsk is still in
+vsock_connected_table and still holds the reference taken by
+__vsock_insert_connected(). A second connect() on the same fd is
+accepted. It overwrites vsk->remote_addr in place without
+vsock_table_lock, which leaves vsk in the bucket for the old 4-tuple.
+vsock_assign_transport() can also swap vsk->transport while vsk is
+still linked.
 
-- To a CID served by another transport, vsock_assign_transport()
-  calls virtio_transport_release(), which does not linger because the
-  socket is TCP_CLOSE. vsock_deassign_transport() ->
-  virtio_transport_destruct() then frees vsk->trans. TX skbs queued
-  before the sweep are still in flight, so
-  virtio_transport_consume_skb_sent() then dereferences freed memory.
+If that second connect() succeeds, __vsock_insert_connected() links
+vsk->connected_table a second time. That corrupts the connected table
+(or trips CONFIG_DEBUG_LIST) and leaks a socket reference.
 
-- Through transport_g2h, once the device is reachable from the
-  socket's namespace again, the transport is unchanged, so release()
-  is skipped. The next vsock_maybe_set_connected() then calls
-  __vsock_insert_connected() on a node that is already on the list.
-  That corrupts vsock_connected_table and leaks a socket reference.
+virtio_vsock_reset_sock() already writes TCP_CLOSE the same way, but
+only when the device itself resets. Here a netlink command on a live
+device can hit exactly the handshake window that
+vsock_maybe_set_connected() was added to close.
 
-v6 moved swept sockets to TCP_CLOSING because vsock_connect() handles
-that state as established. v8 goes back to TCP_CLOSE to mirror an
-unplug. Should the sweep keep a state that vsock_connect() recognises?
-Or should vsock_connect() check for SS_CONNECTED before treating
-sk_err as a failed connect?
-
-[Severity: Medium]
-Is it safe to update sk_state and sk_err here without lock_sock()?
-
-The changelog cites virtio_vsock_reset_sock() as prior art, but there
-the device is being removed and nothing more will be delivered for the
-socket. Here the device stays live across vsock_g2h_net_assign(), so
-virtio_transport_recv_pkt() can be working on the same socket under
-lock_sock(sk) at the same time. If it looked the socket up before
-vsock_g2h_net_swap(), virtio_transport_recv_connected() ->
-virtio_transport_do_close() can store TCP_CLOSING after the sweep
-stored TCP_CLOSE. The socket then ends up in a state the sweep did not
-intend.
-
-The reset also leaves sk_shutdown and vsk->peer_shutdown untouched, so
-sk_err is the only thing a sleeper can notice. In recvmsg(),
-vsock_connectible_wait_data() breaks out on sk_err, RCV_SHUTDOWN or
-the peer's SEND_SHUTDOWN, but never looks at sk_state.
-
-Another thread can consume sk_err with sock_error() first, for example
-through getsockopt(SO_ERROR) or a woken vsock_connect(). The reader
-then finds sk_err == 0 and peer_shutdown == 0, and goes back to sleep
-on a TCP_CLOSE socket. Nothing else will wake it, so it blocks until
-its receive timeout expires, or forever if none is set.
-
-The same unlocked TCP_CLOSE store also lets a sleeping vsock_connect()
-treat an established socket as a failed connect. See the comment on
-the sweep in vsock_g2h_net_assign().
-
-Could the reset be done under lock_sock(), for example from a work
-item? Or could the sweep mark the socket shut down, so that waiters see
-a terminal condition that another thread cannot consume first?
+Should the sweep unlink the sockets it resets from the connected
+table? Alternatively, could it leave them in TCP_CLOSING, so that
+vsock_connect() takes its existing established path?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-vsock-guest-ns-v8-0-5fff852d325b%40meta.com
