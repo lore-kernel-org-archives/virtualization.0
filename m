@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244105;
-	b=h75pVRuGUG1RAY3weuHfYiB+9Q/bXmAbzcSScI4ruG7RHQ6CstOkM5jy2KzEGCIjp7pH
-	 RlHiky5sL/KwYMHJjh9zgoQuXxFhpAsLw9IXGBH50H9uHc8SZgtisMqVDFJBhoohjxJOl
-	 ejJXoOE7SIWJpQmcfjgIUh7Lwz4tVP7DaLwZA0HaCT8hMeOjOz0kU+DVd2fI26HpgwNnl
-	 /ICQ/Mk9+85qdM7bYyLQ3dunuC+R+a2am6WRgrYeUY08YlFScSLsJ+00sHszjM2rTs6vZ
-	 pRt7jDt5nIJTUdcbXK+tmnVdOIrdI8pYAzmI4F+Pkg7hzBfd/vFIbg9kw1U6SvTEIdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244105;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nZZcLzOSFT9jqUA1VtFu6sjSWAlCH7o9te8Ru0uTvRc=;
-	b=RsQlWyVAjGLFBix1fCEUNPAXwWBzNrCqVXE28GgPcfOAKZ9K8CX068UYnk9zEf3UhhDN
-	 OHieoUN99UErotMx4oIzs8zGDq5Bo62X1XC6Yxql1dP5sf0CoAj03PZfnJ9/IJCgQSK5s
-	 CiHVgDK4P2ep1jm72SYOhDWxwQEUAPLghaCMJc1Yro/0qO4rZvEDp3AvuizBZxISrUP8x
-	 svwzKiC2DBmsDih4qcaunP63+wDcYXGZS0b35HBUDwIhizAm85WhjPDL6WyFz/kdJ/zHg
-	 1SxrndM4aHZaIOPUy7dbrufocAF/kd+5rt+exT6LCjhWJCqDM8wABiyLdXPy2y+gdnA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXWhPVIM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796245471;
+	b=yzwqgsrwJvrxQB+y/ibDnKlAcZ4CC4y7Dsh4nRMq/CFseels8nLChILUWQ4oxD/yk5FS
+	 Q6Rj/jAUwOuq7Vm3uwOQ3ULe3i0CGqlVLXRhwACq8jzNH39LfcY3KJasZCg2eLtCIvUKA
+	 +I3GwNX+DDIvQ3ikHqjn915o4coH7LF3OJLcZEmE6/6rIQM0steRsdK+bTmi5y7KX8r7e
+	 aYzLAz2+98+48yR1bo0MedIBpD20G4Ee2yTX/3nhshYTF1O5QRKPJop3JXK4XIQeHIh+m
+	 sOfzekaM0DmoUAhjAfjmiG4pQYkQ6QWMQTIcVL8ub7OV+aikaaOFa68dpHj5FRTiCXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245471;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+	b=J/pzlYTgUCvuESLd4DfYu6nyEr/aFmAloOxf+prq/yoiA/qMDdtqT/P8AjzhErficoLS
+	 t6Uklx8CaDrv7RZ02i9v9nRK7WI5+WTAxqLrnRdSgzMwy5lYF/W1v7iXjGd+E9M+qe3on
+	 GIu/kkl4+17GCQ1CSK5IGNGYthMvHsqVFzGhvLxBSaRYdBzxxP6s3gvoef66E1XjI5Xli
+	 jktlsl+fmY6XCNOFTyYaXh3JBrybZhuMFxFy6spgm04mn+nOKBb7xd8g0nTXrBMY8Mu0F
+	 76i/FAw61PEevRkdM/SXdH+YrjD4UazYcN3ryJ7QOlUUonrS5zYjKP1xpsDeqQ0ITOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Sx4zCI2c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E391606A338;
-	Wed,  2 Dec 2026 20:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC1A606A6A4
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 21:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC1A606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXWhPVIM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270001F000C1;
-	Wed,  2 Dec 2026 20:41:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796244104;
-	bh=nZZcLzOSFT9jqUA1VtFu6sjSWAlCH7o9te8Ru0uTvRc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fXWhPVIMgGuVZaHKlA6zHUf8MS4eNyiP7YqegbUvZAUmv5BBL5aaQNflnZtjA6GsW
-	 RvGy//VTXdHUD38XaCqLJgCKcFL49r2dYE5prKVUQraJoxfYwuABvIYN5LPr784vBV
-	 /y7LqlrFp9ty+7ryJ2DTBLo9OYl+HrRTqLkb4J3HbIACcg8EK/SqGGpLbdSTGj5K/N
-	 ZLa0aZPoSjp9nBs8YYbnnCvjj/ROgGMXwu5n999ge6UOc0cysxKu8NCNiI1Wyrzprz
-	 HU9SPo2AIfimvKMp/NjkM0h2/2QUsQ8yIM3bv3qnJz35XsoCUcXCfxZuTQcq7DX5d3
-	 Mt9VrWWzAtGgg==
-Date: Wed, 2 Dec 2026 20:41:39 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: chenglong ma <longpareto@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Xie Yongji <xieyongji@bytedance.com>, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] vduse: reject imports backed by VDUSE domain files
-Message-ID: <axCCbhn37aBxZFd4@gremlin>
-References: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Sx4zCI2c
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so5465682b3a.3
+        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 13:04:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796245470; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pDc2bfzWD4qsr7q4wvv0cma6eQTjhp6XVG8aqXUdfDcILEQ1yG0mKi6ySREQmOQhtI
+         LgRN1pFMpxi/gzsG99w2myroarKHTUbylBpPTa0x/BWwwKHpv58RC+bMEeIFsZgx+Mq3
+         3HapVJH3TgNv/VWzORG6D3SeZXeA7UHfTyRHM6oIoijIG2QXMuGYF7ijLuQvGCjM9jxq
+         4HjkDDhcHIAPFrUEzFbDlKsTzdLGmu7Idz7rseiZc3jT09XdZapbEH9lLMdxwcyHhgtG
+         v4Dq4/qGik59lJjAC6ActMfJlFjjfa2JXtBiPb3pmSH6azFIc1t2qO7qLPvEBJ9KDNXP
+         WZLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+        fh=3y3gZaJ/Ha6kdyNZ5hk98u8kR3Y8+LOji/csrkrQ/f0=;
+        b=I9jxn3x6C0kSAu6IXbBbSjDnRt9sdcJfRj3MZiYz599602QG7MDTzAs9kt4wfGBGgL
+         wPhVZYFiJm+SnOxpSq45pKgwPmj4bJdHPXuotQj2aoW7h/Hf/amFsN6u1q7rrfc3/teK
+         xNPXGW6M94mMQM+Sa/ufsOxiuZsznuxcFGkClIMNPTdVccIuBeFnPhmapIWpvsbPtrWH
+         8rYhfV7Bbsu/BMEtpW4f4JGg8z4TPF9i7skoM030RGGJ5AmIwaqzkkTmZ/cWLr4uBd4y
+         AqpbrjdfSkI77oncWzBVL76BhnbgQqtopitMzAX/YpCwSQFrltRcxrani2nZ13RxFEAo
+         dfrg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796245470; x=1796850270; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+        b=Sx4zCI2cHPQRlaBZYtsDdG7oW2ikaJVPLj7RjPYGuPeX3v/cWRCfGEfJBPl/NyyRV3
+         KfZKucAoqjVDnX9u4oF7ox/SSIrZGqSxFezPHq8lJARYesEnZNIQG/MHzBvVLiKU+vRv
+         xvFwo9fNQIuMconuMmkJv2tEsAXEBkX18xAM6Ggzcd+7BdJ9x34yH7jqCdF7ggl/AgFx
+         Cgl+mDkSCyXiu8liXeAjI4IlCqEFkrLed8UUtV92FIxNKEKs1w7IxKvhOTqlO2pdsb7Z
+         fAVHn5j3fkkTQt9LKWEvd5XeQXJrOAxBWAIJjl+63CUnymgt1OKgdFMJkIYVKz6WGGp8
+         9ujA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245470; x=1796850270;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IMLxRGXu3w+/9GSWnnMrp200pn3E/CURWnJtjseoowY=;
+        b=yMNcEt6G8j7Y+zWws9kwbmu2xhbqNjifW1E416epxYTelvXCHxuBzYl10+yoh+MGe3
+         42G4IfwDCnNUU/Gy52Y6DfnM95LwsOHASRNpPpDfoczKhlijfxTb9nYJjchK15sD5YOq
+         bdJx95i5RlufI0pqQKfBOFyp8ZyGAGHVIULBKrDqXJBcWElbeeXNtFNCajuSGbbPPkoD
+         eeTRgmv9feEqqj0t8FKWYLpEhocL0qpDNG6tQjJcjss2HztUWsRHHWuTYdvhLroZA7Jo
+         hItO2zyg0+fRuEp3yQBrWJ7zvGPUKha6Ls9lc7j5qEkMJejlCJvwIspTkgy0m+0tPj+Y
+         NsoA==
+X-Forwarded-Encrypted: i=1; AL+hErEl2Jqfd1POMkb4Ugl2JHg7pVqj/3x2EVQZSnJera+WlVrDPzperB5M4p9YSrG+JZ+MRCUYsdSF2I0KVSkTJQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z81Wf6IRKbnZTHjybO/x8YhLK/71z1wZJjOUcrwIB74atFP0bR6
+	IDwf+R73pIedHIXxndSQ7YzOW6UpmHRIErkxRJARNiuwFtDmTVyEGG7JvWPdJC0R1n2XwFZXn2a
+	NK082c6Jcv5FfEbF8Zc+hJUQqryj74ZYD2pzZpLun
+X-Gm-Gg: AZFdTZexvcshWFE5v7DXXoxqyVGysnM7/+ksNHR/dZ0DkvXTDsRQWEMjRZOgnqVMOfW
+	lcdJIsFg7CkzwHE3NywzgwYBiO0ETlTRUTx63w86xG6c/jhRWXFfbU3ccI0zCYymztEtV4OrJhb
+	bWxlLwHCUcW7jNwaMN141HmCbDI48GtIM0EXKVnBjke2RUmD8TizYbrgL3tsZZJCwZ1uCQwYdaG
+	JynoGce0IYjU2IjllUueY4zS57zEA8oFhJzUcmhHs72Icr41CIvUkOE/wi9pKjc8v3B20FhJSNc
+	GPk46Q3EDp6hn1M2sGgDWOI6sE3v1rpBn+2WuQuhKRXC4fp1nJaGUAOEadDq1mLUoJbIfMqo19/
+	TWPVt/jUgHE4P7zf0P2AeqWEXt6S6jKB7SEvmGXHE8UqasxY2ZdgVqSrACXCvvnzYOjLz
+X-Received: by 2002:a05:6a20:7350:b0:3e2:86b6:9bed with SMTP id
+ adf61e73a8af0-4014d75e099mr48330500637.57.1796245470203; Wed, 02 Dec 2026
+ 13:04:30 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -58,61 +104,109 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+ <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+ <axAEv-44Uw5tOsBE@gremlin> <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+In-Reply-To: <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Wed, 2 Dec 2026 16:04:18 -0500
+X-Gm-Features: Aa3M54o_59D150nMQnrEuYWTzuS8nrfe8JVzNZZqJrjeM4I5-JrZ3Is85RYs30c
+Message-ID: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Juergen Gross <jgross@suse.com>, 
+	Stefano Stabellini <sstabellini@kernel.org>, 
+	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen <jarkko@kernel.org>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
+	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
+	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
+	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
+	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org, linux-mm@kvack.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 09:14:16AM +0800, chenglong ma wrote:
-> vduse_domain_set_map() rejects the target domain's own file by comparing
-> file pointers. Sashiko pointed out that once VDUSE domain mappings can
-> be imported through vhost-vdpa, this check would allow one domain to
-> take a reference to another domain's file. Two domains could then keep
-> each other's files alive.
+On Wed, Dec 2, 2026 at 11:47=E2=80=AFAM Andrew Morton <akpm@linux-foundatio=
+n.org> wrote:
+> On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org=
+> wrote:
+> > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> > > On Tue, Nov 24, 2026 at 9:04=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@ke=
+rnel.org> wrote:
+> > > >
+> > > > Move from the deprecated mmap hook to the new mmap_prepare hook for=
+ the
+> > > > policy and status files.
+> > > >
+> > > > The policy file only sets VMA flags and operations. The status file=
+ remaps
+> > > > a single page, so use the PFN remap mmap action to do so.
+> > > >
+> > > > Acked-by: Paul Moore <paul@paul-moore.com>
+> > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > > > ---
+> > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> > > >  1 file changed, 11 insertions(+), 13 deletions(-)
+> > >
+> > > Similar to the vma_flags_t patch, I didn't see this get picked up so =
+I
+> > > just merged it into the selinux/dev branch.  If you are merging this
+> > > via another route let me know so I can drop it.
+> >
+> > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop=
+ it so
+> > you can keep this in your tree?
+> >
+> > Andrew?
 >
-> All VDUSE domain files use the same file operations. Compare the file
-> operations at import time to reject any VDUSE domain file before taking
-> a reference.
+> Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
+> and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
+> merged into selinux/dev".
 >
-> Link: https://lore.kernel.org/r/sashiko-outbox-234880@kernel.org
-> Signed-off-by: chenglong ma <longpareto@gmail.com>
+> - assumes that the patches weren't dependent on other things in that
+>   series
+>
+> - assumes that Paul doesn't lose the patch ;) Not a very trusting
+>   soul, sorry.
+>
+> Traditionally when this happens I hang on to the mm.git copy until brooni=
+e
+> says "duplicate!", just to make sure it's safe.  I'll come up with a
+> less disruptive way of doing this check-it-didnt-get-lost thing.
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+I'm sure Andrew sent an email when he merged the patches into his
+tree, but I didn't see any comments in the patchwork series saying
+they had been picked up so I merged them last night while trying to
+make a dent in the review backlog.  My apologies for the confusion.
 
-But is this not also something to Fix:/Cc: Stable? Or not after all?
+Regardless, both are now in the selinux/dev branch and will be sent up
+to Linus during the next merge window.  Please note the small tweak to
+the selinuxfs/mmap patch's subject line.
 
-> ---
-> Changes since v3:
-> - Split the import check into its own patch as Lorenzo requested.
->   Apply it before removing VM_IO in patch 2/2.
-> v3: https://lore.kernel.org/r/20261130095135.862-1-longpareto@gmail.com
->
-> QEMU testing of v3 on v7.4-rc2 rejected imports of both the target
-> domain's file and another domain's file. An ordinary memfd mapping
-> imported and shared data successfully.
->
-> Codex helped split v3 and draft the commit messages for this series.
->
->  drivers/vdpa/vdpa_user/iova_domain.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
-> index 28a977248a0d..9955d66d9e83 100644
-> --- a/drivers/vdpa/vdpa_user/iova_domain.c
-> +++ b/drivers/vdpa/vdpa_user/iova_domain.c
-> @@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
->  	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
->  	     map = vhost_iotlb_itree_next(map, start, last)) {
->  		map_file = (struct vdpa_map_file *)map->opaque;
-> -		if (!map_file || map_file->file == domain->file) {
-> +		if (!map_file || map_file->file->f_op == domain->file->f_op) {
->  			ret = -EINVAL;
->  			goto err;
->  		}
->
-> base-commit: 44293796526f4343639f87b2acc53811c78b5d54
-> --
-> 2.45.2.windows.1
->
+7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
+cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
 
---
-Cheers, Lorenzo
+--=20
+paul-moore.com
