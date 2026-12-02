@@ -1,84 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245571;
-	b=BsSPTWGV7oil7GL5FwOVCIdbmrT5cCoNQTegII3o516e1wyGmj6W+9Uw+wgrY1eLE7qV
-	 wrBP5bSYyQaAiNPbbJQ9WLNKVciP/T6XXRsCt+G7YGyREWWRdRD1BeI+jZbTzs+cSyYEV
-	 rKDWl9zD0dyFWtYShWsLabtVysWeKk5f0xfEJW8U4tlni19N3Kugx+c57laBIy9Gtliu/
-	 ZDajaFdSEH5eW7P93vJ94IxLB1hLNfnCCRID3Shchd9SpVcirZVabqp23qBXSQYzv+q6i
-	 0QhCsOXqLJlBFzTLYLAduULqxVOGjGN6wMBdX6TWJoG+mUqsBG3k61/BIKUnbX9I3kg==
+	t=1796245604;
+	b=CbF+BhcsHXiiyAqZigdbrqIA+V2EmPhA6ZoOV+7jCESmltaeO9WAv7BJ5T5lTcjnRJbE
+	 JboAwsj5nDneeXM4PqvxwNRoauz27INzzBp9BBc3ODk5kKvO0Itv+fKpg7p5RQeJl4WPV
+	 Xm3s/Lhv7fDraQNtXSRtGEVEVTVCcV487Ur+yp89VvprWDHbor1cVbn1OSalE37qs4ZxC
+	 PNZZ/nxDMErIqPFDiWqeobRnP2Ox1CSrrTOdS5CfWT7GE0yG2slHu+wMfYwaG8wRGn9vh
+	 BEoZNL4bQXD+McfIfxaVoczHmH91b12bZGUsv2ErJcZ2LWegZo1O46Z6ZigVAAgtCFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245571;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	b=EWXDtd6Cg0qmRv/mimGfsrKSHTHrM1KzgI33O4gQIatU0ZKxyZcGa/W4v/hzsMS5ztQ9
-	 aAajV+WjgFqBl4mk+JBU4Nd6NdNQbhsPVB2YXqcTj7eZRbHqaroBfoMe67K2mLjzQAbW/
-	 CiS/MP77AXG9jA6FlAtS2n2akbtMw7+kLJkhJISpeNZ6qwwoz8fdPV3Jf0iLchGu0SIUs
-	 oNVAUlRnaCR71x8XoaCi2Wk7VLBEhIL9sVtw/eiJA5/QnekpdhHYuye+j99yI5247tHPE
-	 aTBF/R3TEV6dxaAC0yDpBtmcn1DJLGGUVTe4jEnYA94UCeuswVe7tT9+j2SECbyme6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ikLkPWk4AlvfljuSS9vxcEF1Z+HmmjGjUj6VFHTbCw8=;
+	b=fkJtva7P0A2qjvSv6M6Itqb42C0alvh/zbWw8emOdRy3Z8J8yjIzq+u9eKWtBpbyfHb7
+	 WkWfld1cGIN3lvR6A5EONxNZyhu4XKo3CAOK3gMLEO1PkJ62dQimVh3GfVw/u/cLBIH08
+	 +Nb1AGI3wIUuYZpvDJk6bbxQnDUts6iVwA4uHbI/9bcKN+El5wl6g961+0Z2AXh5MlFKE
+	 aqXiTUV+r97K8gA9EAgpJXkL6d4aFY198sPaAVVEPzYr4j86TOZ5W94UT7UtNymmmBiEE
+	 ZNc4z1pg3CEXM2JJ4TtJCgo6bE94JB5jym23D8XBpyd0b1lBy32nXJdmxbX/8c6mESg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=epOXTQRj;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AD7606A322;
-	Wed,  2 Dec 2026 21:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B98606A322
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 21:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B98606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS+4WfHU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42EDD1F0089C;
-	Wed,  2 Dec 2026 21:05:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245571;
-	bh=kZMAtHrdfjezJivrZLICUFsmHkXfik2AMEUuuPfiWDE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PS+4WfHUp8ljOXns8PqbGCG5n1Fn9HD7kETdXjFgh1D0uf8O+rV4HPaP//EQwil2f
-	 bNvwVXKTtY5ZKNsNROHupHrZxIO2wKK13gWDYM1d8fE6+nBd+o3tvNB2HH/pNTyd/t
-	 Hpc9zoUeKIHN2Z4J3XS7/7M+YVcyNc1MbHd2+v+0EGKOt2JDY8Rm7glri44aJAyauQ
-	 1K3K1zR1eVxow1bUjzGN90RYnPtU+B2lT5zETITx3BGABidi3da3LedHUT25LJMfq0
-	 vuyvLvykftM1gUyl/qtGI4tXpaRi//I4y25x9zMxF9TwI8sXueo0KD1qt66zaVL6Aw
-	 89Fhua5zosOhQ==
-Date: Wed, 2 Dec 2026 21:05:53 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Paul Moore <paul@paul-moore.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Juergen Gross <jgross@suse.com>, Stefano Stabellini <sstabellini@kernel.org>, 
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=epOXTQRj
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-862b090e41eso6904132a34.0
+        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 13:06:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1796245603; x=1796850403; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ikLkPWk4AlvfljuSS9vxcEF1Z+HmmjGjUj6VFHTbCw8=;
+        b=epOXTQRjyRXGHnzs1pwpuINQiaTq9uMCZojTvhiq3H1bRZFy2StR7ktKkY+5jP4XTG
+         kDQAxI2CeJPi/H4ZWWlpXU6O/F+dO+ZO/MMXpDLbRmctA7053biTfJ5dVVMDnJ/fHV5U
+         FXqGgRygJFaigAhNYWG7o3cSUa3cEHMy0uD5U/zpOAES8CZHatfVIcHnoAufPY7YN0B0
+         r7EIXyCHrrOJRsPrpoAQmlZk3wCLqMggmlEXlYErgPhfk1wZE+l3qw6xpcs+jW6rF3v0
+         YQpU0tQZm6xq8DfNGW156TKTQgR30LtOLk59K1IwqSTtGtfhbA9S9AmxoJqxrZ7oX3Xc
+         eLuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245603; x=1796850403;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ikLkPWk4AlvfljuSS9vxcEF1Z+HmmjGjUj6VFHTbCw8=;
+        b=WlzN2MJE+HpWypMyg29RBM18T+iaTStZ5kPoU/dyU/1kIL4OYpQVXvJeJefJa+Fdxg
+         M960owpt0YjKOWE2Q+p2KjCXDdwt+WFeuLsweXWeZkwcBSw7RD4GYSB9MSoX8RnXYbB4
+         TeV5HgfjyhQpdsOUJlvd+6z9WD3R5M99UoAGonrCwMssMGLSSNxT4L2dsFhSht3LXLtV
+         kc4d6Wyt+/8+tR32vz9IW5V5YN9nN+LT/Kk3oFflY/vZU+yJWE4ZSOquCZRSbUOtkw5r
+         sZDKrjqROl00DE4H+C4WyvMMXdf+RTD5ZLRhN9+5HlXUfyChsw1wr8EGVbR6h7tCKuBW
+         GwIg==
+X-Forwarded-Encrypted: i=1; AL+hErFsYXDl6oHJG8mhxMNixB23RYZRtQRHgSpmxJJM0Ar+WYgV8dQDrnjwVirj3QjgLUWGdp4wLG/MKwJM+qHz7A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+cG4Ml3+x6iTzrej1r2IOH+h7L+EQWsPmTyvLYto7/g0rUkIde
+	XHW3Tu67ONX6FqvmRIgjv8cg1kETCBQDCyNhD5QPm5gRsu9BVBWRRBgAkVEcd6N+0ls=
+X-Gm-Gg: AZFdTZfmPD5It7KgNJHnsf9pQoOKvCupCZ6+9NKJsRaivbL0Q7Rif7WsI1Gqndg0cyJ
+	Vr5EmEz7T78kDORq425YzKd+fWa4jR1Bv342uwO2NeI80ME0EL2PW6Qgqv5yB/Msgfpd0m5CqqG
+	q3/JWv78OC3P+7u5zZRouUoGMIxOL9kpUYzG0Ckl1mBnqrU067XAQzsbUW+KObxaQwMb8QkoxzG
+	Av8EKOPseseF45lVRnj0tW/Alq+8qrC9ZJunzI86De7N6/z367BgWXMNvK6RNEcT9AdX5wcZqzJ
+	oVmmlY8bDClkFJTwa8PhLP49KANECevi+/+UUqQ383a0JALzNDNB1Cqc2F3wKCedCXUKGCY83Kz
+	Te49PxpvJnwFLuPjtS1LpVEocbuFg8Pm+l/0U9VdloxpfN4oaMdaK+NCrGK9OXYFx1xBqBqoaGl
+	gGWQsHEKI/5TdqbSmtVh4slk/P3oNgDb1K1euOGRTipaUFvirqiNfGLiECI0t8dmdMaxLtmAZ+v
+	0ZZi8X56tphWidAJUY1Svrfnw70D2UepSanMqKxGTvwfYdQUs1AVk6hDx0W1lvLS4iBirTkz02X
+	4gR5Yjuy+Q==
+X-Received: by 2002:a05:6830:b14:b0:81e:a323:f3bc with SMTP id 46e09a7af769-86315963eaemr45178877a34.13.1796245602581;
+        Wed, 02 Dec 2026 13:06:42 -0800 (PST)
+Received: from 20HS2G4 ([2a09:bac6:bf21:1923::281:c])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dd6d8sm29336694a34.10.2026.12.02.13.06.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:06:41 -0800 (PST)
+Date: Wed, 2 Dec 2026 15:06:38 -0600
+From: Chris Arges <carges@cloudflare.com>
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, 
 	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Jarkko Sakkinen <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, 
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, 
-	Sumit Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran <richardcochran@gmail.com>, 
-	David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org, 
-	linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
-	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev, linux-sgx@vger.kernel.org, 
-	selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
-	netdev@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
-Message-ID: <axCIH8JzS6jRtFtg@gremlin>
-References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
- <CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
- <axAEv-44Uw5tOsBE@gremlin>
- <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
- <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Paulos Yibelo <habte.yibelo@gmail.com>, =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
+	virtualization@lists.linux.dev, linux-um@lists.infradead.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH RFC net v9 5/6] net: virtio: compute the outer checksum
+ of non-GSO tunnel packets
+Message-ID: <axB_NPcujvScN_OI@20HS2G4>
+References: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
+ <20261202.rfcv9.41657.5.zakinko@snowrabbit.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -88,69 +107,107 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAHC9VhQGnnoik9ZvD4mVcuvwCXg0pz-FCzP46Ado6bwoO3-i6g@mail.gmail.com>
+In-Reply-To: <20261202.rfcv9.41657.5.zakinko@snowrabbit.org>
 
-On Wed, Dec 02, 2026 at 04:04:18PM -0500, Paul Moore wrote:
-> On Wed, Dec 2, 2026 at 11:47 AM Andrew Morton <akpm@linux-foundation.org> wrote:
-> > On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
-> > > On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
-> > > > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> > > > >
-> > > > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
-> > > > > policy and status files.
-> > > > >
-> > > > > The policy file only sets VMA flags and operations. The status file remaps
-> > > > > a single page, so use the PFN remap mmap action to do so.
-> > > > >
-> > > > > Acked-by: Paul Moore <paul@paul-moore.com>
-> > > > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> > > > > ---
-> > > > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
-> > > > >  1 file changed, 11 insertions(+), 13 deletions(-)
-> > > >
-> > > > Similar to the vma_flags_t patch, I didn't see this get picked up so I
-> > > > just merged it into the selinux/dev branch.  If you are merging this
-> > > > via another route let me know so I can drop it.
-> > >
-> > > Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
-> > > you can keep this in your tree?
-> > >
-> > > Andrew?
-> >
-> > Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
-> > and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
-> > merged into selinux/dev".
-> >
-> > - assumes that the patches weren't dependent on other things in that
-> >   series
-> >
-> > - assumes that Paul doesn't lose the patch ;) Not a very trusting
-> >   soul, sorry.
-> >
-> > Traditionally when this happens I hang on to the mm.git copy until broonie
-> > says "duplicate!", just to make sure it's safe.  I'll come up with a
-> > less disruptive way of doing this check-it-didnt-get-lost thing.
->
-> I'm sure Andrew sent an email when he merged the patches into his
-> tree, but I didn't see any comments in the patchwork series saying
-> they had been picked up so I merged them last night while trying to
-> make a dent in the review backlog.  My apologies for the confusion.
->
-> Regardless, both are now in the selinux/dev branch and will be sent up
-> to Linus during the next merge window.  Please note the small tweak to
-> the selinuxfs/mmap patch's subject line.
->
-> 7826de2fcd50 selinux: convert selinuxfs mmap hooks to mmap_prepare
-> cae5ac463902 selinux: convert VMA flag tests to use vma_flags_t
+On 2026-12-02 13:00:00, Showta Ishizaki wrote:
+> A packet may be tagged as UDP tunnel GSO and still be too small to
+> segment. Then nothing consumes the pseudo-header seed the sender left in
+> the outer UDP checksum. The GSO layer is not run, and transmit checksum
+> offload completes only the inner checksum, so the seed goes out as the
+> outer checksum.
+> 
+> Zeroing it is not an option either: IPv6 receivers drop a zero UDP
+> checksum unless the tunnel opted in (RFC 6935, RFC 6936).
+> 
+> Compute the outer checksum when VIRTIO_NET_HDR_F_UDP_TUNNEL_CSUM asks
+> for one: with local checksum offload while the inner checksum is still
+> partial, or by a full sum once the inner one was completed in software
+> because its metadata did not match the packet. Such packets no longer
+> need to be dropped.
+> 
+> The addresses come from the outer header in the frame and the length
+> from the UDP header. udp_set_csum() is not used: it is built with
+> CONFIG_INET, which virtio_net does not depend on.
+> 
+> Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+> Suggested-by: Willem de Bruijn <willemb@google.com>
+> Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+> ---
+>  include/linux/virtio_net.h | 105 ++++++++++++++++++++++++++++++++++---
+>  1 file changed, 98 insertions(+), 7 deletions(-)
+> 
+> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+> index 714b20acd38f..9fb71a5ee991 100644
+> --- a/include/linux/virtio_net.h
+> +++ b/include/linux/virtio_net.h
+> @@ -8,8 +8,10 @@
+>  #include <linux/netdevice.h>
+>  #include <linux/udp.h>
+>  #include <net/ip.h>
+> +#include <net/ip6_checksum.h>
+>  #include <net/ipv6.h>
+>  #include <net/tcp.h>
+> +#include <net/udp.h>
+>  #include <uapi/linux/tcp.h>
+>  #include <uapi/linux/virtio_net.h>
+>  
+> @@ -553,6 +555,64 @@ virtio_net_tnl_offsets_ok(struct sk_buff *skb, bool has_eth, bool outer_isv6,
+>  	return ip_proto == IPPROTO_UDP && outer_th == thoff;
+>  }
+>  
+> +/* Fill in the outer UDP checksum of a tunnel packet that is not GSO.
+> + * While the inner checksum is still CHECKSUM_PARTIAL this is local
+> + * checksum offload, as udp_set_csum() does for udp_tunnel_xmit_skb(),
+> + * and needs the transport header at @outer_th.  Once the inner
+> + * checksum has been completed the datagram is summed in full.
+> + *
+> + * The pseudo-header comes from the frame, not from the seed the sender
+> + * put in uh->check: the addresses of the outer IP header and the
+> + * length of the UDP header, which skb->len exceeds when the frame is
+> + * padded.
+> + *
+> + * udp_set_csum() itself is not used: it is built with CONFIG_INET,
+> + * which virtio_net does not depend on.
+> + */
+> +static inline int
+> +virtio_net_tnl_set_outer_csum(struct sk_buff *skb, bool has_eth,
+> +			      bool outer_isv6, unsigned int outer_th)
+> +{
+> +	unsigned int thoff;
+> +	struct udphdr *uh;
+> +	int ip_proto, nhoff;
+> +	__be16 proto;
+> +	__wsum csum;
+> +	int len, err;
+> +
+> +	/* virtio_net_tnl_offsets_ok() has passed; this finds nhoff. */
+> +	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto) ||
+> +	    !virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
+> +		return -EINVAL;
+> +
+> +	err = skb_ensure_writable(skb, outer_th + sizeof(*uh));
+> +	if (err)
+> +		return err;
+> +
+> +	uh = (struct udphdr *)(skb->data + outer_th);
+> +	len = ntohs(uh->len);
+> +	uh->check = 0;
+> +	if (skb->ip_summed == CHECKSUM_PARTIAL)
+> +		csum = lco_csum(skb);
+> +	else
+> +		csum = skb_checksum(skb, outer_th, skb->len - outer_th, 0);
 
-LGTM and thanks very much for taking these :)
-
->
-> --
-> paul-moore.com
-
---
-Cheers, Lorenzo
+After doing some testing, I found that non-zero Ethernet padding causes
+full-checksum fallback to product incorrect outer UDP checksums. I was able
+to fix my tests with this change:
+```
+	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		csum = lco_csum(skb);
+	} else {
+		if (len < sizeof(*uh) || len > skb->len - outer_th)
+			return -EINVAL;
+		csum = skb_checksum(skb, outer_th, len, 0);
+	}
+```
