@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183420;
-	b=XiaxzQ/H58y2SrbdyYIGmu4lhhkvluPGX/kzoBqqp8c9ZaM1tJja+q5YVME8dJ3AagAQ
-	 U5jf15ki32+knPBWxYTZ8zMPKM9zC6ix60Sh4j3zYrGqCwm8GU5iklLz89bgBgZUELSB5
-	 I2CopqA0y1/WPynXirguB+klLbu9mP6meNAf6XW8MI04JaBnc9ZOMwOaylb0S2aV4GVLB
-	 oLv0JyXukdkxLtEDAJm6Mt43opiKGV0u2ht4Euqz5R1dJ1q5LfK2Eo1XheVUUeABQHrr/
-	 3L/m4lRcr6VP5Cg3/K34jdSzD+Yx5JGj0R0gM7fkVmFNWWSpc61p9cnCzMWIiDy8fLg==
+	t=1796183421;
+	b=YxJ/kgmjmQI2sCaA423G5SSgZy/wq8ULXNm9e6j7vAL7DmE0tt4B3+6EbCipbu86cOdD
+	 unKNT+X8uy5qZgQ3oPKJInMi2eVEm8r05whq/D2lrDQhHVoJXBZbXzADcEkCnvvokipyz
+	 /oY0FsbP/ucLskVoMbrfDmtWh5U+5Su7jVc48MlBGQn0ma41JqO44yzUNQQTTtRh355Kz
+	 pr1DWxIuR2T0iU0cWy+06mabgglJ66OelcApanKF4E9bewAq413umH6CUW06m3hMEcQQq
+	 fOIIwj09Yv9utTwFnx/49xGyeGTS7/yrLRgnRXOxdXTfv8mLLIzsickhwPaFJR36x5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183421;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=N7QpULzlKo1vu8ya1iAeQN+xjp0mZ8HYYI5dkVLxCNA=;
-	b=GNmtRBg1a0ZwNg6aWQMCQ+5K1lroda4PyLlVu35L/5W+rse6EPyeflO00/ypW7DNe6w5
-	 8Ur8j0TiQ/J9OL2df2gEYJ+klqq55ozC0ki11PtCCKrxACwlI3GNbK7vdATI32DOOj8DZ
-	 M6kRqZhsZ6nXDNQTRNq6B1NjEylSP4XwuBoH3HZnlh/DM9ZhkZWtI4MxHQnoWCTxAvS2n
-	 OUwWIcFtTI/7QKe0809s6/wgAeMqCW/Dj+0UMNMpM7SFdFqVk6QvkERKNRs7mEC+j66Sl
-	 RZyeETfUlBfTGo/EXlrOtVGpm19AEb4/CcjcVC881lAeqaejZG8D06Fasgxa/Dit6Rw==
+	bh=TVLJm6dlQiTmgjWSpD/sBSdrb7VAxNeufhADWvEbWlE=;
+	b=ic0UMb38ri6tyNVkEee8+MlHgwOFXWZRLADxJWE+/h0kp+sIjib0Q/+OM9X1vqILleHE
+	 cE1IQktIEH1pPyxDmr6QmPjSGQh2XZlVE37ob4qICyVbsqMiEL9izbmPZvt+5aUghViB3
+	 nnYeoK8IIJUQqTI/kYHwRS143BCPZGiOztf9z+m8ykkhMg+/oCjKFsFMBbvlXDixYGD/E
+	 gswqoQFgHj2pS2U2P2l5jZvSewfjZEAUt0IKkyOqgNtHk4nyZdEv3u7GJVIuZaAz6oUyD
+	 CvDpg6KR4LHwqukRuCRfxxJvTUSIhm3/XUmnUGAs9ZRiPSTFq2ip1wpgOLPJ03qje2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DBE8606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9DC48606A33E
 	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 03:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBE8606A33C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC48606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 89C41C9308; Wed,  2 Dec 2026 12:50:18 +0900 (JST)
+	id 7D4C1C8E1D; Wed,  2 Dec 2026 12:50:18 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S. Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -54,10 +54,10 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v9 3/6] virtio_net: parse tunnel csum_start
- little-endian
+Subject: [PATCH RFC net v9 1/6] net: account for ingress-resolved virtio net
+ hdr state
 Date: Wed, 02 Dec 2026 13:00:00 +0900
-Message-ID: <20261202.rfcv9.41657.3.zakinko@snowrabbit.org>
+Message-ID: <20261202.rfcv9.41657.1.zakinko@snowrabbit.org>
 In-Reply-To: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
 References: <20261202.rfcv9.41657.0.zakinko@snowrabbit.org>
 X-Mailing-List: virtualization@lists.linux.dev
@@ -74,45 +74,191 @@ Content-Transfer-Encoding: 8bit
 
 From: "Michael S. Tsirkin" <mst@redhat.com>
 
-All tunnel related virtio features are > 32, so none of this
-functionality can be enabled on legacy mixed-endian device.
+A later patch will add ingress resolution of uncommon virtio net
+hdr checksum metadata (software checksum completion at ingress) which
+adds performance overhead to the packet processing.
 
-Accordingly, all tunnel header fields, csum_start included, are
-little-endian.
+We should make it visible, so a hypothetical workload relying on
+uncommon metadata can be distinguished from none at all. This way issues
+in the parsing will be reported and not quietly pay the host-CPU
+checksum overhead instead of offload.
 
-The nested virtio net header import parses csum_start that way, but the
-inner transport offset is parsed with the endianness specified by the
-interface.
+Flip every call to virtio_net_hdr_to_skb to test for negative errno
+only.  The um vector raw transport even ignored the return value
+altogether: rejected packets went on into the stack with their
+metadata unvalidated, so check it there as well.
 
-If tun is misconfigured to legacy big-endian mode while the tunnel
-features are enabled, the two parses of this field disagree, and the
-value stored in skb->inner_transport_header - which is only
-bounds-checked from below - can point past the end of the packet, where
-GSO segmentation later dereferences it.
+Have tun count these events per device as rx_csum_sw, exposed via
+ethtool -S.
 
-To fix, parse the field little-endian in both places.
-
-Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
-Cc: Paolo Abeni <pabeni@redhat.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on the has_eth argument of virtio_net_hdr_tnl_to_skb()]
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- include/linux/virtio_net.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/um/drivers/vector_transports.c |  4 ++-
+ drivers/net/tap.c                   |  4 +--
+ drivers/net/tun.c                   | 44 ++++++++++++++++++++++++++---
+ drivers/net/virtio_net.c            |  2 +-
+ net/packet/af_packet.c              |  4 +--
+ 5 files changed, 48 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index fc9667176f23..3135dae031a4 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
- 	inner_l3min = virtio_l3min(inner_isv6);
- 	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+diff --git a/arch/um/drivers/vector_transports.c b/arch/um/drivers/vector_transports.c
+index e1fb2a76fdff..8b7548458663 100644
+--- a/arch/um/drivers/vector_transports.c
++++ b/arch/um/drivers/vector_transports.c
+@@ -210,7 +210,9 @@ static int raw_verify_header(
+ 		return 1;
  
--	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
-+	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
- 	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
- 	outer_th = le16_to_cpu(vhdr->outer_th_offset);
- 	if (outer_th < outer_l3min ||
+ 	skb_set_network_header(skb, ETH_HLEN);
+-	virtio_net_hdr_to_skb(skb, vheader, virtio_legacy_is_little_endian());
++	if (virtio_net_hdr_to_skb(skb, vheader,
++			virtio_legacy_is_little_endian()) < 0)
++		return -1;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 2f19fb07bb2d..101994870bac 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -650,7 +650,7 @@ static ssize_t tap_get_user(struct tap_queue *q, void *msg_control,
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, &vnet_hdr);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			drop_reason = SKB_DROP_REASON_DEV_HDR;
+ 			goto err_kfree;
+@@ -1090,7 +1090,7 @@ static int tap_get_user_xdp(struct tap_queue *q, struct xdp_buff *xdp)
+ 
+ 	if (vnet_hdr_len) {
+ 		err = tun_vnet_hdr_to_skb(q->flags, skb, gso);
+-		if (err) {
++		if (err < 0) {
+ 			rcu_read_unlock();
+ 			goto err_kfree;
+ 		}
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58aba..19647fa97775 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -211,6 +211,7 @@ struct tun_struct {
+ 	u32 flow_count;
+ 	u32 rx_batched;
+ 	atomic_long_t rx_frame_errors;
++	atomic64_t rx_csum_sw;
+ 	struct bpf_prog __rcu *xdp_prog;
+ 	struct tun_prog __rcu *steering_prog;
+ 	struct tun_prog __rcu *filter_prog;
+@@ -1969,11 +1970,15 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		break;
+ 	}
+ 
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
+-				    (tun->flags & TUN_TYPE_MASK) == IFF_TAP)) {
++	err = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, &hdr,
++				      (tun->flags & TUN_TYPE_MASK) == IFF_TAP);
++	if (err < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		err = -EINVAL;
+ 		goto free_skb;
++	} else if (err > 0) {
++		atomic64_inc(&tun->rx_csum_sw);
++		err = 0;
+ 	}
+ 
+ 	if ((tun->flags & TUN_TYPE_MASK) == IFF_TAP)
+@@ -2663,12 +2668,15 @@ build:
+ 	/* Frames always start with an Ethernet header here, as the
+ 	 * eth_type_trans() call below expects.
+ 	 */
+-	if (tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr,
+-				    true)) {
++	ret = tun_vnet_hdr_tnl_to_skb(tun->flags, features, skb, tnl_hdr, true);
++	if (ret < 0) {
+ 		atomic_long_inc(&tun->rx_frame_errors);
+ 		kfree_skb(skb);
+ 		ret = -EINVAL;
+ 		goto out;
++	} else if (ret > 0) {
++		atomic64_inc(&tun->rx_csum_sw);
++		ret = 0;
+ 	}
+ 
+ 	skb->protocol = eth_type_trans(skb, tun->dev);
+@@ -3821,7 +3829,35 @@ static void tun_get_channels(struct net_device *dev,
+ 	channels->max_combined = tun->flags & IFF_MULTI_QUEUE ? MAX_TAP_QUEUES : 1;
+ }
+ 
++#define TUN_STATS_LEN	1
++static const char tun_ethtool_strings[TUN_STATS_LEN][ETH_GSTRING_LEN] = {
++	"rx_csum_sw",
++};
++
++static int tun_get_sset_count(struct net_device *dev, int sset)
++{
++	return sset == ETH_SS_STATS ? TUN_STATS_LEN : -EOPNOTSUPP;
++}
++
++static void tun_get_strings(struct net_device *dev, u32 stringset, u8 *data)
++{
++	if (stringset == ETH_SS_STATS)
++		memcpy(data, tun_ethtool_strings,
++		       sizeof(tun_ethtool_strings));
++}
++
++static void tun_get_ethtool_stats(struct net_device *dev,
++				  struct ethtool_stats *stats, u64 *data)
++{
++	struct tun_struct *tun = netdev_priv(dev);
++
++	data[0] = atomic64_read(&tun->rx_csum_sw);
++}
++
+ static const struct ethtool_ops tun_ethtool_ops = {
++	.get_sset_count		= tun_get_sset_count,
++	.get_strings		= tun_get_strings,
++	.get_ethtool_stats	= tun_get_ethtool_stats,
+ 	.supported_coalesce_params = ETHTOOL_COALESCE_RX_MAX_FRAMES,
+ 	.get_drvinfo	= tun_get_drvinfo,
+ 	.get_msglevel	= tun_get_msglevel,
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..fb9359ef48ab 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -2548,7 +2548,7 @@ static void virtnet_receive_done(struct virtnet_info *vi, struct receive_queue *
+ 	skb_set_network_header(skb, ETH_HLEN);
+ 	if (virtio_net_hdr_tnl_to_skb(skb, &hdr->tnl_hdr, true, vi->rx_tnl,
+ 				      vi->rx_tnl_csum,
+-				      virtio_is_little_endian(vi->vdev))) {
++				      virtio_is_little_endian(vi->vdev)) < 0) {
+ 		net_warn_ratelimited("%s: bad gso: type: %x, size: %u, flags %x tunnel %d tnl csum %d\n",
+ 				     dev->name, hdr->hdr.gso_type,
+ 				     hdr->hdr.gso_size, hdr->hdr.flags,
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index e0ebd0627509..930e85e4bf73 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2941,7 +2941,7 @@ tpacket_error:
+ 		}
+ 
+ 		if (has_vnet_hdr) {
+-			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le())) {
++			if (virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le()) < 0) {
+ 				tp_len = -EINVAL;
+ 				goto tpacket_error;
+ 			}
+@@ -3164,7 +3164,7 @@ static int packet_snd(struct socket *sock, struct msghdr *msg, size_t len)
+ 
+ 	if (vnet_hdr_sz) {
+ 		err = virtio_net_hdr_to_skb(skb, &vnet_hdr, vio_le());
+-		if (err)
++		if (err < 0)
+ 			goto out_free;
+ 		len += vnet_hdr_sz;
+ 	}
 -- 
 2.54.0 (Apple Git-157)
 
