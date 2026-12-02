@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239674;
-	b=AlIuTHWeR067n7s2XizmlSpswCQy5UJ3j3tU7nFRUUkP5AkEkmhXsWVBEPwUvsT1AckD
-	 i98PQWmoMEHEGnMXQLXVpJH1vMZWS249WnMGstSx+RP1nsHeWoEIdr7uf2n1g9LmZSFCk
-	 Ptz8/ijELFzXO+AemovaLYOT/D9yXcqWPqHn/pKikKYBMHHJFYwTtay0E4fcHGXirg8t8
-	 fx7HIW4kRyMsTPpvjHweijJpaPtnUA16rvXYwTf6sb/TuX6tgQikYL23B3CX6i2+Bo3g6
-	 OOjih0lJVsTfgQekBizpwzChMzhoBNpjdt+t7jDVT3Ug3ic+t2xfhioy0icF5OdGkiQ==
+	t=1796244105;
+	b=h75pVRuGUG1RAY3weuHfYiB+9Q/bXmAbzcSScI4ruG7RHQ6CstOkM5jy2KzEGCIjp7pH
+	 RlHiky5sL/KwYMHJjh9zgoQuXxFhpAsLw9IXGBH50H9uHc8SZgtisMqVDFJBhoohjxJOl
+	 ejJXoOE7SIWJpQmcfjgIUh7Lwz4tVP7DaLwZA0HaCT8hMeOjOz0kU+DVd2fI26HpgwNnl
+	 /ICQ/Mk9+85qdM7bYyLQ3dunuC+R+a2am6WRgrYeUY08YlFScSLsJ+00sHszjM2rTs6vZ
+	 pRt7jDt5nIJTUdcbXK+tmnVdOIrdI8pYAzmI4F+Pkg7hzBfd/vFIbg9kw1U6SvTEIdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239674;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=;
-	b=d/oP3mNtUSkfQ/Fd82CRRMGAf5UEHkA6zjitP6fnRvVVz2EIiVWYTNDc3kQk3Ju2pLRb
-	 wYa/iE8cx2aGZmgyUcZeVXAqPMk8iV3txTVm0PeluCj9TNeX8XBtF9ZEvLsvZAgUpstgb
-	 +yTHxWPVcgKwd0iapXnM13j2B45juG4ozIhebYFCr0dw7eyI0ZfUIGocCzEScXTMglisr
-	 InsA/e5EEQzDxXNhcMD2vimt7UOZkgtJgRRzrLVyDmaX/r1WkzXUbfeuZT8WNCsA3dxJp
-	 J6wdTQi1zdGf+nrSE3mi0Oz0SJxFamD3G8H/i/t1xRtAGGTD+wgEKZMg5bKLXnLPwXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244105;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nZZcLzOSFT9jqUA1VtFu6sjSWAlCH7o9te8Ru0uTvRc=;
+	b=RsQlWyVAjGLFBix1fCEUNPAXwWBzNrCqVXE28GgPcfOAKZ9K8CX068UYnk9zEf3UhhDN
+	 OHieoUN99UErotMx4oIzs8zGDq5Bo62X1XC6Yxql1dP5sf0CoAj03PZfnJ9/IJCgQSK5s
+	 CiHVgDK4P2ep1jm72SYOhDWxwQEUAPLghaCMJc1Yro/0qO4rZvEDp3AvuizBZxISrUP8x
+	 svwzKiC2DBmsDih4qcaunP63+wDcYXGZS0b35HBUDwIhizAm85WhjPDL6WyFz/kdJ/zHg
+	 1SxrndM4aHZaIOPUy7dbrufocAF/kd+5rt+exT6LCjhWJCqDM8wABiyLdXPy2y+gdnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXWhPVIM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8440606A322;
-	Wed,  2 Dec 2026 19:27:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8440606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E391606A338;
+	Wed,  2 Dec 2026 20:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYpz1-00HQh5-CB; Wed, 02 Dec 2026 20:27:15 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=; b=IHui9OrE9FLwZZIuShS+NUdwn+
-	XrAnpf5JMENx1okHgR+sylqLlYifJQajtcTGy3F2LkC9mCS83IZw9KN5GJpuAIiIHSoxpMjc4k0eW
-	qRs1p73hM7cvhnMhic7XgIk27St/lruaDyrlkrPiafjdxpJnRSawrx5aPZ4LmoF6fsyzyq/4OvuCC
-	0zF3qAfmYThFytNXdNjXoMaDSmNdqUO/Bo++hZfnxpr26fFGKkP6DSQy4YnZGCtOGKCWWea9Ha2YC
-	XHW8ypWj9dfEckHZnu7AJEB9H0jMVT3q4Aw96n4kHvyXUoYvGwfyomTBla95RzO0u6cRTHFOwIm71
-	jkxLtZdQ==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xYpy4-0008Uv-CD; Wed, 02 Dec 2026 20:26:56 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xYpxr-00Gtsl-LR;
-	Wed, 02 Dec 2026 20:26:03 +0100
-Message-ID: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
-Date: Wed, 2 Dec 2026 20:26:01 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXWhPVIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270001F000C1;
+	Wed,  2 Dec 2026 20:41:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796244104;
+	bh=nZZcLzOSFT9jqUA1VtFu6sjSWAlCH7o9te8Ru0uTvRc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fXWhPVIMgGuVZaHKlA6zHUf8MS4eNyiP7YqegbUvZAUmv5BBL5aaQNflnZtjA6GsW
+	 RvGy//VTXdHUD38XaCqLJgCKcFL49r2dYE5prKVUQraJoxfYwuABvIYN5LPr784vBV
+	 /y7LqlrFp9ty+7ryJ2DTBLo9OYl+HrRTqLkb4J3HbIACcg8EK/SqGGpLbdSTGj5K/N
+	 ZLa0aZPoSjp9nBs8YYbnnCvjj/ROgGMXwu5n999ge6UOc0cysxKu8NCNiI1Wyrzprz
+	 HU9SPo2AIfimvKMp/NjkM0h2/2QUsQ8yIM3bv3qnJz35XsoCUcXCfxZuTQcq7DX5d3
+	 Mt9VrWWzAtGgg==
+Date: Wed, 2 Dec 2026 20:41:39 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: chenglong ma <longpareto@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Xie Yongji <xieyongji@bytedance.com>, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] vduse: reject imports backed by VDUSE domain files
+Message-ID: <axCCbhn37aBxZFd4@gremlin>
+References: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,62 +58,61 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
- the g2h device to a netns
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
- <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
- <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
 
-On 12/1/26 22:05, Bobby Eshleman wrote:
-> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
->> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
->> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
->> fix all those lockless transport resets. With this version, instead, we're
->> introducing more lockless socket state writes.
->>
->> thanks,
->> Michal
-> 
-> I definitely agree with that goal. But since the lockless resets are a
-> broader vsock issue (virtio_vsock_reset_sock(),
-> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
-> to treat them as pre-existing for this series and fix socket state
-> handling across vsock in follow-up patches.
-> 
-> Long term I agree with using lock_sock(), but in this series AFAICT it
-> mostly just prevents an inconsistent state that doesn't affect the user
-> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
-> ECONNRESET). I'm just not sure I see a big enough win to justify the
-> extra complexity of iterator functions, the extra mutex, etc...
-> (additional ~75 lines of code) for this series in particular.
+On Wed, Dec 02, 2026 at 09:14:16AM +0800, chenglong ma wrote:
+> vduse_domain_set_map() rejects the target domain's own file by comparing
+> file pointers. Sashiko pointed out that once VDUSE domain mappings can
+> be imported through vhost-vdpa, this check would allow one domain to
+> take a reference to another domain's file. Two domains could then keep
+> each other's files alive.
+>
+> All VDUSE domain files use the same file operations. Compare the file
+> operations at import time to reject any VDUSE domain file before taking
+> a reference.
+>
+> Link: https://lore.kernel.org/r/sashiko-outbox-234880@kernel.org
+> Signed-off-by: chenglong ma <longpareto@gmail.com>
 
-Ah, ok. I get your point. Let me know if you'll be following up on this
-locklessness or I should give it a try. I just hope my questions were not
-taken as an attempt to put more work on you.
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Thanks,
-Michal
+But is this not also something to Fix:/Cc: Stable? Or not after all?
+
+> ---
+> Changes since v3:
+> - Split the import check into its own patch as Lorenzo requested.
+>   Apply it before removing VM_IO in patch 2/2.
+> v3: https://lore.kernel.org/r/20261130095135.862-1-longpareto@gmail.com
+>
+> QEMU testing of v3 on v7.4-rc2 rejected imports of both the target
+> domain's file and another domain's file. An ordinary memfd mapping
+> imported and shared data successfully.
+>
+> Codex helped split v3 and draft the commit messages for this series.
+>
+>  drivers/vdpa/vdpa_user/iova_domain.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+> index 28a977248a0d..9955d66d9e83 100644
+> --- a/drivers/vdpa/vdpa_user/iova_domain.c
+> +++ b/drivers/vdpa/vdpa_user/iova_domain.c
+> @@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+>  	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+>  	     map = vhost_iotlb_itree_next(map, start, last)) {
+>  		map_file = (struct vdpa_map_file *)map->opaque;
+> -		if (!map_file || map_file->file == domain->file) {
+> +		if (!map_file || map_file->file->f_op == domain->file->f_op) {
+>  			ret = -EINVAL;
+>  			goto err;
+>  		}
+>
+> base-commit: 44293796526f4343639f87b2acc53811c78b5d54
+> --
+> 2.45.2.windows.1
+>
+
+--
+Cheers, Lorenzo
