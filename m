@@ -1,82 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173821;
-	b=RoqrRJCEtTczSe9AGt2984VFgmLFzNYm+QTHQpaSrtnjRuFOjUBpvt1nZQHVVMFY649+
-	 lOpltvnjaulnKu4laOaNF174PiRbijhkLMTLZHQXXSJoSmokHuA6i/sWKCoqPbY0sSVdG
-	 Jfgvj4fe86nu2GacY1NEkZt8P+klJCODBwn4ZRM1AOh0BXRAhMW+LAQ2AuOAzCXn6s/eE
-	 3flrl91OCQtLhu+l8c4t1SnC2hBnitYZIEFw/KUVZib/DXsBX7zOQ6iEzZ6Sdy3vlTmTI
-	 zRMT627Cz90MOi1jsSG0wTGEGT4fp0Yjhf0TdqHFGX7rviIRjJtcIS+Y2sZDb/JnBDg==
+	t=1796174066;
+	b=z28ajhFuowUcNQe7Bir4haFm2ZV+hWsFC8SxQNNvavAV6u4HpTYvfqKvbuTduu5ayaDu
+	 1HDRlWusbek7kdKVMc9RZMbLbdJ3y5yuZGtllojMIP78bMc6OA3MXOB4Uzic2dq137dfy
+	 +JZpxh5ubDW6K0QDNL7f8xZH/8GZ+tGyxPOs6oDYcRdPbBw1xW1fpwPjCrN13Ui7UuI5q
+	 Cor6hRGMaHRvp3Piclsx3fFwal/AP6y687AIkfkPY8Ws6h06NuDburiAFC8VLs5vcGqGY
+	 jG/Rfio24URKAx0VQoX5Q7eFIpzQ7HTUrKTZOYjNWQTY8/6MTP4dLYnupd3p3O3jNjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173821;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=mnxDRrPR2I+TfMWkenery5DpaEdce92S1f5ZNwpoMt0=;
-	b=4m7ejDx2Z2bPZjROAQpKYPlxD5B7Um/aCeR4QT/1DTMkYR+Pml3+MAlrx34BNVPH2tZG
-	 sLpXME30iWtsMO8/1X2o04F8QR7P63G5BpVGFubYUj2Kwf3/jCYbcCeLf4I9HYc2zX3aA
-	 8jUXQEuUvg0UHPJX3rWPyEc5u1/Mnj6fkeQgEwuOCMcfAEAVzjxOzrsgYFAnTw9gn5zdv
-	 Xs26FqFNxoT47cWYOATyRO0MkfaGpRaBztm742zngwgzyVvgqInxcLOemeQY9p0UNTvkW
-	 WA94vuff1U4oIWEFQ/YujHPpfqJ+nVLp62y7T0wNb32ewChVEWzA4jWEdlG84MK3/GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174066;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mxiC1pj4aLGaVAlozYoMabcc/Ke1xHrnSK0syoG5rfo=;
+	b=2E/YHsYGbKbH9DFTWyUyCvZMc2OlSBBgYdvXeLNSoOlTvZiVhRqN6h26DH32Uj41F5kb
+	 TvJOowBtDdcHJj20ISEwvNrwzTfxsR8Y4C+HRQTLTxp9Vbe9xrlC7L0TgLD31PAuaIV60
+	 6MTlGw0iLC6U8D8XyylVOjNPB3DR1a9uNRf/47GdcNDloj/ENu3tRyxrMuODCzFZiRl7q
+	 +K9EKCcODyKjdenx614/22eQQD/sQqngbLQ+haTk2SJHCIbYFs2m9CqVwYU7eCWhBXqyp
+	 MvvgOrDZhNBlX8MCxRrLIfW24gTFqFLxVhfgvP8a2muhqPrNClxZZGyZ23XrRrIvALQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=eGU5YI2A;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kM7CR8xT;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8563A606A31A
-	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 01:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8563A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF386606A322
+	for <virtualization@lists.linux.dev>; Wed,  2 Dec 2026 01:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF386606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=eGU5YI2A
-Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NUptG1212110;
-	Tue, 1 Dec 2026 17:10:16 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=mnxDRrPR2I+
-	TfMWkenery5DpaEdce92S1f5ZNwpoMt0=; b=eGU5YI2A7JC7ogsGk8SocFAelM+
-	Q8Nx+z8JDXT0mwFUoMIUQVPhfPIIFQDJWOdJDhU6frzeXQ5pFdvd6bPqO48sintS
-	irD1Pq2chjXYwZnZfHwonY64xs3/Z6rCimGR24b4byxugBksW1PfZQYfuJmUjgUB
-	40i1wxUkD2aqc81rbQUkURHSSszRaCK6DNiL6Eey8J2hhgHDkHbEuLD6zA6Es4LA
-	MnP1wXqvyd95nhAvutQVw5YjiQHEu8tIh1/PG71fDqXFPIlt2Wjpjlx1vA58U9TC
-	bckWOiqDNVWE6fgVI0Qcl3E/L6OOM6FVctAMG5EOk66coxa0wRYCSX4Y0qg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja652196g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 01 Dec 2026 17:10:16 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
- (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Wed, 2 Dec
- 2026 01:10:14 +0000
-Date: Tue, 1 Dec 2026 17:10:13 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-CC: Stefan Hajnoczi <stefanha@redhat.com>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Willem de Bruijn <willemb@google.com>,
-        Simon Horman
-	<horms@kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <kvm@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
-Message-ID: <aw9v9S44y1XYbZkn@devvm29614.prn0.facebook.com>
-References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
- <aw6C274rBngi0Xy_@sgarzare-redhat>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kM7CR8xT
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b439e37813so6636114a91.3
+        for <virtualization@lists.linux.dev>; Tue, 01 Dec 2026 17:14:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796174065; x=1796778865; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mxiC1pj4aLGaVAlozYoMabcc/Ke1xHrnSK0syoG5rfo=;
+        b=kM7CR8xTRQ0FH02BXdvIGGoLBf0Dpy0Pqxo4t/3ycS1aTYEBhoklcRyiGIakZcPSfA
+         vstbYW1aIFJgmIZxPhmLGZP3IiSwsJZDIC3J5eX1bhwr9GmhRplsv9E8FDcQxrcQ5p3Y
+         9VtQ3mLmrLJCD+vP0cKK5+BuegKNoCIH+ZD8aYH+VeoJ4jqvpstB1/WeM88RTS17NcAJ
+         m0AJ93MX/i3m69u8MrHpFatZOCKCg3OWF9WNM4Ydv1C4GlcbJL0uFWNNxA0Ubbff6z/Z
+         aqlo0FaBjtE6C6ZlWztWBUKDyImOfoszkAhx2kDe1P/RSuPdizlBDyW01F1eLocALKGw
+         8tYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796174065; x=1796778865;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mxiC1pj4aLGaVAlozYoMabcc/Ke1xHrnSK0syoG5rfo=;
+        b=O4GaquRWsu30rWjtgOKafCCRhZk2FioBSEps1MYSkRwc3wTLpr0G7dc2y9yYNPgntk
+         fbU+ayzwjkyGI2NOjcpvGNS0zWZCLq4Cn81nlhfFfKw0b6tF7jsFGhitdZ8EBkzc+XZV
+         YAnEByQ7kNuQILPpTbmg3F7KoEYd2pU+B1oxWtfBuBsFx3mmcx1F+BoB2oJ0Szj87whT
+         O5D8MNnzixl4TqybJXcvmAu7ihM9pEHFmm6QhmlIoK1TDDQcGCw04dbjBA3ElmqZWWST
+         Uf1r3BWSbhdAibRhw/niVaWFfglBe+FfsvAAXQE66L3s9IwSgfXrVDA5TPn6e5E46Ugk
+         IzsA==
+X-Forwarded-Encrypted: i=1; AL+hErFSzJzA0O+Lrl5i4ZKU3zyEo48eT++uaeXtooQkANVHO0m88tQ4iH3G2w1nSvXxTa+FrosZvcfYjJLjCdpWnQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/CpOcnUwtzYNQSRwAuCsKU7jRA93Hm2cUG+px5g2yTpLHpI6cy
+	9YwWXd1iGNcigzW/vCGmGSX6pZnDKvJ7tJ6YzMknIvqIou15feuONgAJ
+X-Gm-Gg: AZFdTZf8u9iROzYQDrGCOa0siF304QKjPFt5fqSiiCHVvJulo7GOVcd/UQcCCxY2opS
+	zXRHyxCJPhBtwIi2kkhVWLMi/YyOZZwBzAmvJLtdtsBkICmYskAOtpH3ZmtVFK4jSOvcOOtljT3
+	M5iR7vJz3A8J12Rp6NoeA3jwBViPcWIXe8P90JkOaAzLrEBspk5TA1Ifvev0fmiujLQ717EYVgE
+	Ub2KXGG0PG65rM3LbagMBGPJaM7vHwXgznoGS4YtGLQDk9FhouL8AKwso6TbqHDfjZa5QMBLz3p
+	KOxg/mzx2PXgAx8amlCwR0Sg6LcFW0HGFgAjHsKz6oM0Onpt0oUDjt5j7azgnGN29v7qdM2CP0c
+	KkW3G0idzgx9nyJZksBztFvVO2m4qgwoxjYbOiOIEs9TqyCC4zcmbZtMSjYmA+TrEFufPTxE8/0
+	tplJ4khBLU1kvuDAd6fiL4/UpgEr4KCnTmqL2ie1cbR+o9sQES6LEHYoWyqbxNdhgC7s1EkBnCc
+	87UHi2H3APUqqfZFMoLf+7DOyRPXS6r2iYZIwgT7lpfvC73fnFQhe6Dpr7Onv6Y+p8eliSyqvZz
+	cLOH6zKu79Mi/WWJ4kdAGxfEuc5mldvOUy4cieXbn9XzCl5NcEzyzFZ+oIvJ3WEtRF2v+1neJpR
+	hXWvkk4erRATfd9eKucef2w==
+X-Received: by 2002:a17:90b:388d:b0:3ac:fe93:a731 with SMTP id 98e67ed59e1d1-3b41cb235d6mr37471902a91.56.1796174065040;
+        Tue, 01 Dec 2026 17:14:25 -0800 (PST)
+Received: from O1PCCC03033100.cn.corp.seagroup.com ([143.92.127.241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b52dsm64249991a91.5.2026.12.01.17.14.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 17:14:24 -0800 (PST)
+From: chenglong ma <longpareto@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	=?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Xie Yongji <xieyongji@bytedance.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 1/2] vduse: reject imports backed by VDUSE domain files
+Date: Wed,  2 Dec 2026 09:14:16 +0800
+Message-ID: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
+X-Mailer: git-send-email 2.45.2.windows.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,47 +100,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <aw6C274rBngi0Xy_@sgarzare-redhat>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNCBTYWx0ZWRfX3CI7BFNcA27V
- kCXc3NJwNfWVdAwwdN20hOZn943StGvMqQ+uMcTSg4otalInJaLjXnbV+Mv9q/7F3Ez91U7zeCE
- zr6PMA9QdZGPTZWeud+w1E/B6gLwQkp1zLx0fA3Dn78DXRxhFJEuTjbEsM8YHdHZy/w6y0pPqPP
- a0BsYENIZeXuVQCznyEIu2DiITR8ybf4sDW0oZvurUIblMsJtNqqPdaCHvOkT5e4/PKpEqOgFBo
- D5pwA4aSFw0nKTzvcZEw0Pv25ivLM1tModTrPDzXan9SnoetZfVz3V+XRImyUUa+E7mfSgIf3za
- TpM/7l4LnQOX4SFV22w8ZI+/+i6zmAgtUvnsgy15mtCure69sZKcuixhFIqslwk2YFBgGfEG/R2
- 9vDqU6HlA7h8HcaJ7CquKjDbPImYsHDkfdIMlFI2hz99B3lJK1tdweGYwwgiF/W8U7sVyfp5OfQ
- S+U6BoboqjaVWeqTtiA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNCBTYWx0ZWRfX7iPPykFtvm1h
- +RBuGWcxmZZn306/lOcYN9NY5lhbOsKmaP2KuukRCWlkYhTEiutT1pcA0gy02praMyUdRJutN1n
- l8jd/T2Go7bPih1gVHeIvXrGeLj7IQo=
-X-Proofpoint-GUID: Glzui9EsoyZGvTkAwcGyVCPv-FYKwMLH
-X-Proofpoint-ORIG-GUID: Glzui9EsoyZGvTkAwcGyVCPv-FYKwMLH
-X-Authority-Analysis: v=2.4 cv=AbMkjHXG c=1 sm=1 tr=0 ts=6b0f6ff8 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=4h92JMTCafKA-fb_NiOh:22 a=20KFwNOVAAAA:8
- a=CyjLwVhlp2sC09ldzysA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:19:25AM +0100, Stefano Garzarella wrote:
-> On Mon, Nov 30, 2026 at 05:22:30PM -0800, Bobby Eshleman wrote:
-> > Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-> > VHOST VSOCK DRIVER to further help with patch review and ongoing
-> > maintenance.
-> > 
-> > For context, discussed offlist with Stefano and Stefan beforehand.
-> 
-> Yeah. I'm happy I convinced you, I'm sure we'll do great :-)
-> 
-> Thanks!
-> 
-> Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+vduse_domain_set_map() rejects the target domain's own file by comparing
+file pointers. Sashiko pointed out that once VDUSE domain mappings can
+be imported through vhost-vdpa, this check would allow one domain to
+take a reference to another domain's file. Two domains could then keep
+each other's files alive.
 
-Hey I was just honored by even the suggestion. Anyway, I'm looking
-forward to working together more!
+All VDUSE domain files use the same file operations. Compare the file
+operations at import time to reject any VDUSE domain file before taking
+a reference.
 
-Best,
-Bobby
+Link: https://lore.kernel.org/r/sashiko-outbox-234880@kernel.org
+Signed-off-by: chenglong ma <longpareto@gmail.com>
+---
+Changes since v3:
+- Split the import check into its own patch as Lorenzo requested.
+  Apply it before removing VM_IO in patch 2/2.
+v3: https://lore.kernel.org/r/20261130095135.862-1-longpareto@gmail.com
+
+QEMU testing of v3 on v7.4-rc2 rejected imports of both the target
+domain's file and another domain's file. An ordinary memfd mapping
+imported and shared data successfully.
+
+Codex helped split v3 and draft the commit messages for this series.
+
+ drivers/vdpa/vdpa_user/iova_domain.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 28a977248a0d..9955d66d9e83 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+ 	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+ 	     map = vhost_iotlb_itree_next(map, start, last)) {
+ 		map_file = (struct vdpa_map_file *)map->opaque;
+-		if (!map_file || map_file->file == domain->file) {
++		if (!map_file || map_file->file->f_op == domain->file->f_op) {
+ 			ret = -EINVAL;
+ 			goto err;
+ 		}
+
+base-commit: 44293796526f4343639f87b2acc53811c78b5d54
+-- 
+2.45.2.windows.1
+
