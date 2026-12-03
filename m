@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309339;
-	b=P2e74HHlt6bkajMHw4eWv3UeWdgV6bl2p6K1/PNImy9zxmXOiyHfL5wa5OGe9R60t6ey
-	 sRaL4EYalOtzZCAN7Oi0TR39O71e9DUd+L/SUZF2jyMTn1GM4K9pErEFCdg9hthwAyaho
-	 7/V5+wkiLcsqbOYFKMyWPQRPsUZO8uYgiilM3Ab12Szmu0Sq3oZMyGsWptj/g42aVRkbZ
-	 0tElbNNOSMy7lqC1cRkGSxdeNzZ9lzRVlRXqJ77cxLg0inUb5/COPDewNF/xu3a9v0DKJ
-	 rB8eHUzzsIWN6UEAQLuLxH4dlgEh+uHdKK6FTInB8eUXE7RJugqTSxCQ7g0ZFRqE4Cw==
+	t=1796310358;
+	b=2IOy3ioFTnH0b4410uSdGidol4IuJWhQ3gT7M37S1iNJDi5YeLs9/tgZx+uyBM9AqZwh
+	 LDRQ6dzLtqo/NmSgMPsrXYpI+sDG0uIuC6rHD43rAO2ZrYReRH3lmPgZQt0tELTaFE9wI
+	 aPh2grBE1PLjuFkLbTF6woTEKBdXqi81v2dlAqPEskssMrdItNWxvNLs+g4kF9ok6olXg
+	 sNPNEr6m5/asmxpAbNnfhbd0XhQmjPiggcexPji0biBz/ekiNddCgeXxlhu1EcOMiA6vh
+	 dialMI0gRQtpj5ye+oBHl2Zv1glNjdiPi9NsuKyn/2U7cXn37/sVdu2hYaHvXkdM2zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309339;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
-	b=0qu3CePXLAta65+KDGEGNYFaAWsTW1ej/UTAxwZv9Su3lU0aoW3XxpXAfRreoJUn6dwU
-	 usqXHzx/mYuhchvzqALWuhK4RwcXtMbyumhH6cs0bPCk/kBADjk6II0A9/5aBz9kAXglH
-	 bIHTRwlBJSSCuLd9izV5e5R7jR9jdM3hLIVkFsf+sd3/gbhgQPty98KBdA0r4aktFbxGU
-	 C5YsBkJGNaHU8uuJKLdA/T3HeULe5aN20RfzqRqgvGvYtFONctnP79fRJhFdPk9X+QV2o
-	 gjLJDgpeorIo7PzBovB7xpA8a1ZIRMVOF0FXvV540+S18pAEwcoSlQryPWhz/5ymRiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310358;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Ao2fxG/uH1W3kESRfob6TWm6u/27ecM92wwDF29/0MA=;
+	b=H6Sj/oCx66zZf8619JGD0CtK0WMNMq3S+ehjE/ayZ/qnHhv2PLBIIjBG0bwOoAYYQCRN
+	 VIyjA4wNI11lVSvx0YXBPxJuxWDT3AgkirEgp5b0rUm3n6BSB2JNZhr0W9TpxbtAI31kh
+	 U4NHHchdRAQeltJmNYQtFvl+9hnQIS3DSK/KWETjbcSB0qPak2UxnjbP7BGgFJNFYqiU/
+	 7gsRjZRIlaehJNIgt+0uaTgcgIz6PvuKCEfvNjMBS4YogSTfr1+Mx0IaXbqBj0OitXHDu
+	 UOCjcHIk9Fb6gG1PlWdAShjCBs/pUwv5q2sylrBD1Zvi1Zqrm/bpIR/7+8ejZs+j3MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=CLKYfz8G;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEwxCJhJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5E6606A32C
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 14:48:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5E6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C98606A333
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 15:05:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=CLKYfz8G
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1796309331; x=1796568531;
-	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=CLKYfz8GktztP2qttUYkUMBTHR9NEB6+OrSLgH2wLt8Yb6qun1SntWKGcFjKAmIoc
-	 ZCDsVbAucWTZgsCUfdi/gyrL72leegVd7Ms7G/RjXn+fub95VDvwsy9IFBB97BdyhH
-	 55LDNRK7C7x/34dLPlPoOKzcLbVjaHmslgFgvkImj60qwpDEzKS2L+/w69o2A46rt7
-	 9uC0+IZtWiKCV1dxfNARnWXZGFfDEdIWNHSSKa2f3SVjmj8WciX5g9EpxXf7vD9Mh8
-	 QpRpVpV2UDUKMIwQK/4G1BKJuAHfn6HmzLuj/sHbNB9KnrkoQNm4opne2z+aB6enLS
-	 N99gZNISmsBAA==
-Date: Thu, 03 Dec 2026 14:48:46 +0000
-To: "Michael S. Tsirkin" <mst@redhat.com>
-From: fadouse <fadouse@pm.me>
-Cc: Jason Wang <jasowangio@gmail.com>, =?utf-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, Linfeng Sun <linfeng.sun.dev@gmail.com>, Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-Message-ID: <nVad1Cchnch0RBDedyBSymZORD7WZRtLWYunjKzQmBl4qtPeQ93nkF9TNgSPpYKiVO9Y04t5Y8tDOuWfhv8TQxT1ZsrrhQJuTfVtU5uWCRM=@pm.me>
-In-Reply-To: <20261203035348-mutt-send-email-mst@kernel.org>
-References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me> <20261203035348-mutt-send-email-mst@kernel.org>
-Feedback-ID: 173252840:user:proton
-X-Pm-Message-ID: 359a3d07f8f86210d6613d550a1b8cb4d61b8ebb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEwxCJhJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A62021F00896;
+	Thu,  3 Dec 2026 15:05:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310357;
+	bh=Ao2fxG/uH1W3kESRfob6TWm6u/27ecM92wwDF29/0MA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gEwxCJhJgkFSF1jQRO/pC7C58paPpgQFRhQ/lyy3Vpv4Mk/92IA9vhbAwSHUIzkoP
+	 1OYaFN5WMLpRUjlVjTMbAAAhli/IMG4bCMigpKCzZRiR+qDHIv5ryJOtVCEyuzfmN6
+	 6c5XCLzML1FFFQEDaI89WWY39X77F23wlCwJ1tIP+CA41d4LmdQ5uC9Ph5jGx64rKR
+	 9R6Mnr0DraNlZiVpFgOjEmnVZvhkBObnq5ezWGa+m1ztEeiJ/FboW6KydxGnxJ8Xd+
+	 21y92ElRwkhZ4v/2Il2NmYML6avsMx/FD6nGHxmfJLw39PO0Ie1irW4870PIjfw/M4
+	 0wgXP0bX1Ucpw==
+Message-ID: <sashiko-outbox-248056@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v24 02/14] virtio_pci: Fix sleeping under
+ spinlock in admin command path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shahar Shitrit" <shshitrit@nvidia.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261202150502.3350030-3-shshitrit@nvidia.com>
+References: <20261202150502.3350030-1-shshitrit@nvidia.com>
+ <20261202150502.3350030-3-shshitrit@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:05:57 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -63,71 +61,105 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612"; charset=utf-8
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
-Content-Type: multipart/mixed;boundary=---------------------d6b62a5246311e488d7114c5dc33034a
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] virtio_pci: race and premature work cancel in
+  vp_modern_avq_cleanup()
+--
 
------------------------d6b62a5246311e488d7114c5dc33034a
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+commit dbe6d2ad6d64e5dddf1bddc940f5ef549b3aca9d
+Author: Shahar Shitrit <shshitrit@nvidia.com>
 
-On Thu, Dec 03, 2026 at 03:55:20AM -0500, Michael S. Tsirkin wrote:
-> vhost: reject used ring batches larger than the ring
->
-> is in stable now, and seems to be the most comprehensive way to address
-> this class of issues.
->
-> Could you pls confirm it addresses this problem?
+virtio_pci: Fix sleeping under spinlock in admin command path
 
-Yes, confirmed. I tested 700737df3b82 against the RX reproducer: the
-oversized batch is now rejected (VHOST_SET_VRING_ERR signaled,
-used->idx =3D 0) and log_base[1] stays 0x00, while a legal wrapping batch
-of size vq->num still works normally.
+This commit replaces the spinlock protecting the admin virtqueue with a
+mutex to allow GFP_KERNEL allocations in virtqueue_add_sgs(), and defers
+the completion callback from interrupt context to a work item.
 
-Thanks for the fix and the Reported-by!
+> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_p=
+ci_modern.c
+> index 3a97d0471dd27..d5ab2c11d0842 100644
+> --- a/drivers/virtio/virtio_pci_modern.c
+> +++ b/drivers/virtio/virtio_pci_modern.c
+[ ... ]
+> @@ -344,20 +352,27 @@ static void vp_modern_avq_activate(struct virtio_de=
+vice *vdev)
+>  static void vp_modern_avq_cleanup(struct virtio_device *vdev)
+>  {
+>  	struct virtio_pci_device *vp_dev =3D to_vp_device(vdev);
+> +	struct virtio_pci_admin_vq *admin_vq;
+>  	struct virtio_admin_cmd *cmd;
+>  	struct virtqueue *vq;
+> =20
+> +	admin_vq =3D &vp_dev->admin_vq;
+> +
+>  	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
+>  		return;
+> =20
+> -	vq =3D vp_dev->admin_vq.info->vq;
+> +	vq =3D admin_vq->info->vq;
+>  	if (!vq)
+>  		return;
+> =20
+> +	cancel_work_sync(&admin_vq->work);
+> +
+> +	mutex_lock(&admin_vq->lock);
+>  	while ((cmd =3D virtqueue_detach_unused_buf(vq))) {
+>  		cmd->ret =3D -EIO;
+>  		complete(&cmd->completion);
+>  	}
+> +	mutex_unlock(&admin_vq->lock);
+>  }
+> =20
+>  static void vp_modern_del_vqs(struct virtio_device *vdev)
 
-Best regards,
-YanXin Li
------------------------d6b62a5246311e488d7114c5dc33034a
-Content-Type: application/pgp-keys; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
+[Severity: Medium]
+Can cancelling admin_vq->work in vp_modern_avq_cleanup() fail already
+completed commands with -EIO and trigger BAD_RING() in
+virtqueue_get_buf()?
 
-LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYVV1T01SWUpLd1lCQkFI
-YVJ3OEJBUWRBdG5ZbFN6SFRMSEEySXp1TkUxQXk4SnJLVUN4NmhQKy8KdGM0TERYQ25yZXpOSFda
-aFpHOTFjMlZBY0cwdWJXVWdQR1poWkc5MWMyVkFjRzB1YldVK3dzQVJCQk1XCkNnQ0RCWUpwUzQ0
-eEF3c0pCd2tRdVoxZ3QrWG0yWFJGRkFBQUFBQUFIQUFnYzJGc2RFQnViM1JoZEdsdgpibk11YjNC
-bGJuQm5jR3B6TG05eVp6bTBCcDNlRVhSV2tuSWdDbFd3dmR4Wm1vMVhuVmI2RmthalhUVk0KMUIv
-akF4VUtDQVFXQUFJQkFoa0JBcHNEQWg0QkZpRUVtVWhhbzNaL0FuQkk0TEJZdVoxZ3QrWG0yWFFB
-CkFMcTJBUUQ3OEs2cGVkU1gzbGROeXFkM09IMXVNak8zdjdMWU1oTytsN2NuU0xXckVBRCtPQ1Nx
-MTFTZQphS29ic1ZHckxlalRNc21Nc1BCOGpueGZpZDNoQ04rcGV3VE9PQVJwUzQ0eEVnb3JCZ0VF
-QVpkVkFRVUIKQVFkQXdYZHpWSXFFSC94OEhaalIvUE90MkFpRmJFbTZZcVhYMmoydjJpS0RzUU1E
-QVFnSHdyNEVHQllLCkFIQUZnbWxMampFSkVMbWRZTGZsNXRsMFJSUUFBQUFBQUJ3QUlITmhiSFJB
-Ym05MFlYUnBiMjV6TG05dwpaVzV3WjNCcWN5NXZjbWRkS05RWURGV2NFVmQzeE9IZVFwNnN5bjc5
-TkZwTnFrSHoraXpwSUxCblVnS2IKREJZaEJKbElXcU4yZndKd1NPQ3dXTG1kWUxmbDV0bDBBQUR6
-UWdEL2NJSjA4OUprbm9nVHM2dnZRWitKCjNMUklEYUk5K1FtK1Q1cU9tTms0eVhFQkFMUElsSkNT
-OGFoNWRCWVphOUwrSHFqYkRtZVNnRG81OHVTeAoraVd3KzZVTAo9TXVzVAotLS0tLUVORCBQR1Ag
-UFVCTElDIEtFWSBCTE9DSy0tLS0tCg==
------------------------d6b62a5246311e488d7114c5dc33034a--
+Previously, vp_modern_avq_done() drained the used ring synchronously in
+vring_interrupt(), so virtio_synchronize_cbs() guaranteed all used entries
+were consumed and vq->last_used_idx was up to date before cleanup ran.
+Now vp_modern_avq_done() only schedules admin_vq->work, leaving used
+entries in the ring (more_used(vq) =3D=3D true) when vring_interrupt()
+returns.
 
---------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+If admin_vq->work is pending when vp_modern_avq_cleanup() runs,
+cancel_work_sync() drops the work without draining the used ring.
+virtqueue_detach_unused_buf() then detaches those completed buffers,
+clearing desc_state[id].data =3D NULL and completing the commands with
+-EIO, while vq->last_used_idx remains unadvanced.
 
------BEGIN PGP SIGNATURE-----
+Because vp_modern_del_vqs() calls vp_modern_avq_cleanup() before
+vp_del_vqs() removes the admin virtqueue from vp_dev->virtqueues or frees
+its IRQ, an interrupt firing on a shared vector before vp_del_vq() is
+reached sees more_used(vq) =3D=3D true and reschedules admin_vq->work:
 
-wrsEARYKAG0FgmsRgT4JELmdYLfl5tl0RRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmejDVQgQV/8mS/HB2B0rgDYdgPm5YFAZo6qXm0y
-G+k7OhYhBJlIWqN2fwJwSOCwWLmdYLfl5tl0AADX5wEAktXd4USGyuSVHYqd
-HeumHl5vC+2pYK+DOIyBM0th5lIA/jCo/ZIuDtc9d7DFy5yRT4+kN//mYmun
-p1qkXZmW7BQH
-=J9To
------END PGP SIGNATURE-----
+CPU0                              CPU1
+vp_modern_del_vqs()
+  vp_modern_avq_cleanup()
+    cancel_work_sync(&admin_vq->work)
+    virtqueue_detach_unused_buf(vq)
+      desc_state[id].data =3D NULL
+                                  <hardirq>
+                                  vring_interrupt()
+                                    more_used(vq) =3D=3D true
+                                    vp_modern_avq_done()
+                                      schedule_work(&admin_vq->work)
+                                  vp_modern_avq_work()
+                                    virtqueue_get_buf(vq, &len)
+                                      !desc_state[id].data
+                                      BAD_RING()
+  vp_del_vqs()
+    ...
+    vp_del_vq()
 
+Flushing admin_vq->work (or draining the used ring) instead of cancelling
+it, and doing so after the admin virtqueue is unhooked from interrupt
+dispatch, would avoid both issues.
 
---------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612--
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202150502.3350=
+030-1-shshitrit@nvidia.com?part=3D2
