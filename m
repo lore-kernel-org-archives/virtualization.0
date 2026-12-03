@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297828;
-	b=ZWBj+49kkRPu3Ay4JiiEHopDShDiKjlGpyHgQ6PZ9JNxlP0g40OaAvu648ArJy0bf8dU
-	 IOV+495/rM5H/4bFDpKBvnUyHrW+k2iWBQUuj2/uT8/4Pxmr8cBmNPanAuLP5rr8RflZ8
-	 HWPEVq1Re24LUdAoAZAFE5mUxd6oZrMMBDh6d5pVtPY62PuPWaIrsZjhafeEa+lMIMsQF
-	 jI5JDNFsxcrU4CjRdFXdevATIuhaODXH9BhyoaL5SnL4bNLU/7EPJQaIuCS4QkScqtBgy
-	 NFgZHLBMzv31YQMbwPxlGeW7srYWRLl3bveoCrkDjk6bTCoijGnuCo9zr19cJbkozrw==
+	t=1796298314;
+	b=r2nS/K6Kp/nst/5lxt45UetnZd6JSrkvNtpPfYlWP0v/A+pggbQtmJRzILNGSOqFkEe7
+	 qJTIRmadg5/IltFYGi8DIalR9bSylmvizOpjGY+jmi1PWXCVB7WzOtGUdHTU9cUW+8VrY
+	 G/kXSNMlvT2pIIZ3G6RNa2wRMht5aPwIlwUL5nBnwwTIIRWNJulhn2IjYrTikac/bIO/G
+	 USxDhcJSC6nK7XEJUc0SlcK+uyoTWu8/56bjYrV+ROpa8VwOfzt9uOSvcmJEj9xu0rK1p
+	 PYplnQ/nV8V9D+3nKkCCPfrj4EQIoACYBA45bS2TTtN+htAOsDhvg7iT9/wJfeeoiTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297828;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-	b=2857yGa4VWjijV47lll5X+0Nh+xJAT3nsROQ2Hue3fK9G3Yl2/y1dUrI8U8inAUAy5iw
-	 bOO/KxKQysb+5DidC+H+8zYTgMFrWBJvjd2eS5JPa2nQoMbLQHc5LadY6g1a3gfsw+0vP
-	 y83juG89EokUZNVEFPJN2z90nHMmCXb6xj0U9HRMMVVIYz8LTHYzinH5/Es6FueyafP5n
-	 TOyiJgo7Vs1pm/LYbPjWX98M7GMxgJRrVWmpr5w5Itz6dSMCskn/lKtCQRlvC+BamgI35
-	 VXAHFbvhhYeVR5AwQ1KqwqeZC8jyy3wRRGVpJ14U6QLmGKwt2IjcMaps4hE27pTm4EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298314;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dnx6jUOTMRWu8VZCKGYeBLbjc17IEL0wPzThIvkj+M4=;
+	b=ANhSAyaLeupQ041GYR36mmiePdvpWZCAVizub9YPEA0AeARoNYaxBQ56UBuwvdV7x8dE
+	 GREGn1QQwItO9AP3jeYefeEgfvYsdFMMpdTA4KGzW8lUmXv7htmOYET3ghDlV09NCXpRh
+	 QOaQhnwvANgOPUe6oxdmRNsuXb9ihpYcoRSkk1rgFUO1FCqmHyrf0osERIrfg5ZIwGm/L
+	 DjbLD4BwZ44ChxoUN+L4kW12A0+tRchi+7VW6nFVeS9p6tVEoB6Gztax8cF29/N9UtGtb
+	 iYXFvbKxkMrJvx+0InC0UvqaBYotrFbaTD0mAyYoWPffXDb3HymF+hf3xfU/zUco/tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="sSO9T/YZ";
+	arc=none smtp.remote-ip=91.218.175.218
+Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A21606A32D
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 11:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A21606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A011606A32D
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 11:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A011606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796297827;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-	b=RTh08kddMvRlvhX31hsUvy4WlwNxGzwZR8s6u71+KDJU2uY0dk8ONdVXoFIJEj5U9oOwnM
-	7ScP9T/Q2Yr6RfrfCBOvebFcZ4QMafZz2lYvFEuIvOFVd/hJJuD9eBXQKhOD7mLKuGxVeJ
-	COQgVj1yNGO2wOiHksiflmBjdEnvfFA=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-592-4QFnznLGOg-GFjYXfaE4Rw-1; Thu, 3 Dec 2026 11:37:05 +0000
-X-MC-Unique: 4QFnznLGOg-GFjYXfaE4Rw-1
-X-Mimecast-MFC-AGG-ID: 4QFnznLGOg-GFjYXfaE4Rw_1796297824
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0ef019a4so9190911f8f.3
-        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 03:37:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796297824; x=1796902624;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
-        b=OyP0QoMhOCKMQRWCBRBKD/N6pQPLnLI/UZY5r5yjJ5xOweyKfBzibsRDAoCFqgg55S
-         2X9ZTqIW9LBouRLlFiOKT7VgItRlrf3aNkmTSSVFU2TX5ONwsl6amRj/zEj55KOK2AyS
-         WdIVVqYyFmBUjYo9DX65tWEwsiXM5BFMcfHoDvaPebLiSWPqi09Aiz6i3YmiPZrdfwio
-         YsJGF/LkU1t6bVVZIiWjMhvmy8avWT9/I6R+f76qBmkS6z9ajdnYl2Pk2OB4TyHgfKuX
-         6LQ4+JkrpJQVvMkH+lR1bE1DWPhfLsCC1P+KtNvay0iQ9QKhY1ZH3difXz6EfE/utRPV
-         jCDg==
-X-Forwarded-Encrypted: i=1; AL+hErF/keFIY9EEd5AeDOD0CsA7+ppN63nmezFOfRLzzxYQJxL4YyMAlwLfbv9svZCjxEziec6kHMdf++tForMenQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/H4pCTYZcj0X4YOPAmaULrFgTi0Uue4gZ11eGImPM9+1a81LL4
-	Dvf04w72pdTWAuaggNzWNZRNhruPAqsz4A0l6VQ9QSAzdR7WSQ58eSxqpSbKg06Kq2I7j/AB/qK
-	GA42f236m9+IHYYvLFxtx+Nv5rqwBEBGuYQqgrQlzC5BC8ejVvMyKR16w4rYlmx6XNfmF
-X-Gm-Gg: AZFdTZcDPvkwr4DgHK6WM70bb+uWchoazzJcF1c/PObkIShoXf3CNFqlWQ2BW/9vzUp
-	JgYverHzVINVEDWyB1lmjOwZkXAKZhQ88gWyofKhkRivVk5z4O4IBnOQehP+bmv0X0cJFx7An/6
-	MwGsoqRrMYxxGARK6w3SioALHjtPTUqRlNInLYrQKxAWiHcGa+CRcvtT0L5p4UMw7ZdfjPscygp
-	qufbYvvUJCDkFKbBe3N2wZNcrnx99VpDpRjNm2TodpTy9i0vAiTIy++IclrHKx8vDOyGjv0juq5
-	FYgGIAFbLTg2smSRWmML+4VlzrC8ieAGsPXXPCLW4QrhnQnMRqYULnnJK9fcpzPjGK/mHbXzTlw
-	x29VLKdT5tzP8Do+/SfqLTNU6haVjCt4X82qABlR4sw==
-X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859516f8f.23.1796297824059;
-        Thu, 03 Dec 2026 03:37:04 -0800 (PST)
-X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859464f8f.23.1796297823555;
-        Thu, 03 Dec 2026 03:37:03 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm49534321f8f.12.2026.12.03.03.37.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:37:02 -0800 (PST)
-Date: Thu, 3 Dec 2026 06:37:00 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Dongli Zhang <dongli.zhang@oracle.com>
-Cc: fadouse@pm.me, Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-Message-ID: <20261203063642-mutt-send-email-mst@kernel.org>
-References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
- <20261203035348-mutt-send-email-mst@kernel.org>
- <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sSO9T/YZ
+X-Envelope-To: virtualization@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=4vPvAoB5PpByLr+l6ZqOLUtsx7dViW1nVWFz6y/tzHw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796298310; v=1; x=1796903110;
+ b=sSO9T/YZ8AzF2xzktN4wGIt/oiP9SZG9GaU6bjd8oWr8PfTIVcUXEpSB5wwAZV8kWhuJq32F
+ YzprQummXBTKIZQpIdIjYR8wZNylGUvPr3CWR6doHXk9b2zupG9zHO2Qkv5sO8cyEy66DzKBJqa
+ F7gUApkWOPkud3zulbl2OG8o=
+X-Envelope-To: virtualization@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 95852f3273da7d4a;
+	Thu, 03 Dec 2026 11:45:09 +0000
+X-Mizu-Trace-ID: 95852f3273da7d4a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6b3e8e40-0ba0-484c-808a-d7b4c23335ad@linux.dev>
+Date: Thu, 3 Dec 2026 19:45:04 +0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -108,27 +58,188 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 7_Hgp4MdUv89EdsYv7gf0xItXMoPqTh2V0wDPg-Sc5w_1796297824
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Cc: cui.tao@linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+ Bobby Eshleman <bobbyeshleman@meta.com>,
+ Andrey Drobyshev <andrey.drobyshev@virtuozzo.com>,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-mm@kvack.org,
+ akpm@linux-foundation.org, cuitao@kylinos.cn
+Subject: Re: [PATCH v2] vhost: account the per-device kernel allocations to
+ memcg
+To: Stefano Garzarella <sgarzare@redhat.com>
+References: <20261120054517.526275-1-cui.tao@linux.dev>
+ <aw6nar3Mkcnce6rj@sgarzare-redhat>
+From: Tao Cui <cui.tao@linux.dev>
+In-Reply-To: <aw6nar3Mkcnce6rj@sgarzare-redhat>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 12:59:58AM -0800, Dongli Zhang wrote:
-> > vhost: reject used ring batches larger than the ring
-> > 
-> > 
-> > is in stable now, and seems to be the most comprehensive way to address
-> > this class of issues.
-> > 
-> You meant mainline tree instead of stable?
+Hello, Stefano,
+
+在 2026/12/1 18:56, Stefano Garzarella 写道:
+> On Fri, Nov 20, 2026 at 01:45:17PM +0800, Tao Cui wrote:
+>> From: Tao Cui <cuitao@kylinos.cn>
+>>
+>> Everything except the worker struct is allocated with plain GFP_KERNEL:
+>> the per-vq iovec and log arrays at VHOST_SET_OWNER, the memory table at
+>> VHOST_SET_MEM_TABLE whose size follows the user supplied region count,
+>> the pending message nodes, and the vhost_net/vhost_vsock device structs
+>> with their fallback to vmalloc.  The worker has been accounted since the
+>> vhost_task conversion.
+>>
+>> A container that can open /dev/vhost-net or /dev/vhost-vsock, which
 > 
-> Thank you very much!
+> Why not including also vhost-scsi and vhost-vdpa in this patch/series?
 > 
-> Dongli Zhang
+Oversight on my part, no deeper reason: I did net and vsock first and
+never went back over the rest of drivers/vhost.  v3, following on the
+v2 thread, extends the accounting to both: device and vq structures,
+the scsi command pools and tag bitmaps, the target array set at
+endpoint, and the vdpa address spaces, mapping file and config read
+buffers.
 
-No, I mean stable.
+Thanks,
+Tao
 
--- 
-MST
+> Thanks,
+> Stefano
+> 
+>> device plugins hand out with passthrough, holds roughly 150KB of
+>> resident kernel memory per device after SET_OWNER.  Charge the rest the
+>> same way the worker already is.
+>>
+>> Acked-by: Michael S. Tsirkin <mst@redhat.com>
+>> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+>> ---
+>> Changes in v2:
+>> - rebased on next-20261118, where the vq->nheads allocation now uses
+>>   kmalloc_objs(); the flag addition follows the new form.  No
+>>   functional change.  Carries Michael's Acked-by from v1.
+>> Link to v1: https://lore.kernel.org/r/20261106131829.3228926-4-cui.tao@linux.dev
+>>
+>>  drivers/vhost/net.c   | 14 ++++++++------
+>>  drivers/vhost/vhost.c | 17 +++++++++++------
+>>  drivers/vhost/vsock.c |  5 +++--
+>>  3 files changed, 22 insertions(+), 14 deletions(-)
+>>
+>> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+>> index 435d8ed3851f..390858056d20 100644
+>> --- a/drivers/vhost/net.c
+>> +++ b/drivers/vhost/net.c
+>> @@ -249,7 +249,7 @@ vhost_net_ubuf_alloc(struct vhost_virtqueue *vq, bool zcopy)
+>>  	/* No zero copy backend? Nothing to count. */
+>>  	if (!zcopy)
+>>  		return NULL;
+>> -	ubufs = kmalloc_obj(*ubufs);
+>> +	ubufs = kmalloc_obj(*ubufs, GFP_KERNEL_ACCOUNT);
+>>  	if (!ubufs)
+>>  		return ERR_PTR(-ENOMEM);
+>>  	atomic_set(&ubufs->refcount, 1);
+>> @@ -302,7 +302,8 @@ static int vhost_net_set_ubuf_info(struct vhost_net *n)
+>>  		if (!zcopy)
+>>  			continue;
+>>  		n->vqs[i].ubuf_info =
+>> -			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV);
+>> +			kmalloc_objs(*n->vqs[i].ubuf_info, UIO_MAXIOV,
+>> +				     GFP_KERNEL_ACCOUNT);
+>>  		if  (!n->vqs[i].ubuf_info)
+>>  			goto err;
+>>  	}
+>> @@ -1340,17 +1341,18 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+>>  	struct xdp_buff *xdp;
+>>  	int i;
+>>  
+>> -	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+>> +	n = kvmalloc_obj(*n, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+>> +			 __GFP_ACCOUNT);
+>>  	if (!n)
+>>  		return -ENOMEM;
+>> -	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX);
+>> +	vqs = kmalloc_objs(*vqs, VHOST_NET_VQ_MAX, GFP_KERNEL_ACCOUNT);
+>>  	if (!vqs) {
+>>  		kvfree(n);
+>>  		return -ENOMEM;
+>>  	}
+>>  
+>>  	queue = kmalloc_array(VHOST_NET_BATCH, sizeof(void *),
+>> -			      GFP_KERNEL);
+>> +			      GFP_KERNEL_ACCOUNT);
+>>  	if (!queue) {
+>>  		kfree(vqs);
+>>  		kvfree(n);
+>> @@ -1358,7 +1360,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
+>>  	}
+>>  	n->vqs[VHOST_NET_VQ_RX].rxq.queue = queue;
+>>  
+>> -	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH);
+>> +	xdp = kmalloc_objs(*xdp, VHOST_NET_BATCH, GFP_KERNEL_ACCOUNT);
+>>  	if (!xdp) {
+>>  		kfree(vqs);
+>>  		kvfree(n);
+>> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+>> index dc973287567c..e8f9dce52aa7 100644
+>> --- a/drivers/vhost/vhost.c
+>> +++ b/drivers/vhost/vhost.c
+>> @@ -526,10 +526,14 @@ static long vhost_dev_alloc_iovecs(struct vhost_dev *dev)
+>>  
+>>  	for (i = 0; i < dev->nvqs; ++i) {
+>>  		vq = dev->vqs[i];
+>> -		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV);
+>> -		vq->log = kmalloc_objs(*vq->log, dev->iov_limit);
+>> -		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit);
+>> -		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit);
+>> +		vq->indirect = kmalloc_objs(*vq->indirect, UIO_MAXIOV,
+>> +					    GFP_KERNEL_ACCOUNT);
+>> +		vq->log = kmalloc_objs(*vq->log, dev->iov_limit,
+>> +				       GFP_KERNEL_ACCOUNT);
+>> +		vq->heads = kmalloc_objs(*vq->heads, dev->iov_limit,
+>> +					 GFP_KERNEL_ACCOUNT);
+>> +		vq->nheads = kmalloc_objs(*vq->nheads, dev->iov_limit,
+>> +					  GFP_KERNEL_ACCOUNT);
+>>  		if (!vq->indirect || !vq->log || !vq->heads || !vq->nheads)
+>>  			goto err_nomem;
+>>  	}
+>> @@ -2052,7 +2056,8 @@ static long vhost_set_memory(struct vhost_dev *d, struct vhost_memory __user *m)
+>>  		return -E2BIG;
+>>  	if (max_iotlb_entries <= 0)
+>>  		return -EINVAL;
+>> -	newmem = kvzalloc_flex(*newmem, regions, mem.nregions);
+>> +	newmem = kvzalloc_flex(*newmem, regions, mem.nregions,
+>> +			       GFP_KERNEL_ACCOUNT);
+>>  	if (!newmem)
+>>  		return -ENOMEM;
+>>  
+>> @@ -3407,7 +3412,7 @@ EXPORT_SYMBOL_GPL(vhost_disable_notify);
+>>  struct vhost_msg_node *vhost_new_msg(struct vhost_virtqueue *vq, int type)
+>>  {
+>>  	/* Make sure all padding within the structure is initialized. */
+>> -	struct vhost_msg_node *node = kzalloc_obj(*node);
+>> +	struct vhost_msg_node *node = kzalloc_obj(*node, GFP_KERNEL_ACCOUNT);
+>>  	if (!node)
+>>  		return NULL;
+>>  
+>> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+>> index 88a310390eb0..2fa205967f8a 100644
+>> --- a/drivers/vhost/vsock.c
+>> +++ b/drivers/vhost/vsock.c
+>> @@ -719,11 +719,12 @@ static int vhost_vsock_dev_open(struct inode *inode, struct file *file)
+>>  	/* This struct is large and allocation could fail, fall back to vmalloc
+>>  	 * if there is no other way.
+>>  	 */
+>> -	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+>> +	vsock = kvmalloc_obj(*vsock, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+>> +			     __GFP_ACCOUNT);
+>>  	if (!vsock)
+>>  		return -ENOMEM;
+>>  
+>> -	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs));
+>> +	vqs = kmalloc_objs(*vqs, ARRAY_SIZE(vsock->vqs), GFP_KERNEL_ACCOUNT);
+>>  	if (!vqs) {
+>>  		ret = -ENOMEM;
+>>  		goto out;
+>> -- 
+>> 2.53.0
+>>
+
