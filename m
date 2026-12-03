@@ -1,108 +1,104 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297738;
-	b=Y1Oin6+KnFNKwVPQ+me7LUZxQS6MxuosjGOdKGhzMbmZCz+k/xnOCLszGqZc/94QDng8
-	 TOJ9D1CjTnRbwEf5G++FDH7VPMq+YvwxKeXg34EFbw2NjqYnCSmllSJATRSXueYi8EqG/
-	 BbnxQ/v5opNyeRKIWA9KHmzR74MMKzu6JSVVVNuTf1/CN7niNEZQDFsJ2PtuVSY//kwU7
-	 m8tCnZxpGYinX9SZ0yJqonnAd34dFAU4UQ6Cwwhcke83QjCniUZiGsvZNRUlTcYHkYMgA
-	 qJD8Rh9kIaCMlYLwttQZYQ9E0KK3umyELd/Bq7z3TpSW38Sl+E5W8WFA6gYIZ9BfEaw==
+	t=1796297828;
+	b=ZWBj+49kkRPu3Ay4JiiEHopDShDiKjlGpyHgQ6PZ9JNxlP0g40OaAvu648ArJy0bf8dU
+	 IOV+495/rM5H/4bFDpKBvnUyHrW+k2iWBQUuj2/uT8/4Pxmr8cBmNPanAuLP5rr8RflZ8
+	 HWPEVq1Re24LUdAoAZAFE5mUxd6oZrMMBDh6d5pVtPY62PuPWaIrsZjhafeEa+lMIMsQF
+	 jI5JDNFsxcrU4CjRdFXdevATIuhaODXH9BhyoaL5SnL4bNLU/7EPJQaIuCS4QkScqtBgy
+	 NFgZHLBMzv31YQMbwPxlGeW7srYWRLl3bveoCrkDjk6bTCoijGnuCo9zr19cJbkozrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297828;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-	b=NUCJlBrRzwifSJCCaV0M2NxejA3L2nK50E225BBN0sUAzQG362th/KzB5jmsFLHXtVtE
-	 MAfSUOWu6AR9KghQ8nKxXg666J/rux9vKXIqwN289GNxLNIMyaM/0r6vBCB57N0Wn5Ijq
-	 Tj8MLyropY7mXHqyqkhi7z6WX9u7PcpggbMoGOgR4qnYtAUi3YMc6dsLLHV5GKHu0viUX
-	 61VIw9MnOlGwBpq/lgnwhwvqBuOBJH5aky29XkMnx7o3HkXBMGTF872BqxPnvVTVUIMir
-	 x1CJHIffWSElQVdRgSXJkPL3gjHBkMEZfNNOxywhAWYZXXRLpOYzzqAiS7fH4AeyoLQ==
+	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+	b=2857yGa4VWjijV47lll5X+0Nh+xJAT3nsROQ2Hue3fK9G3Yl2/y1dUrI8U8inAUAy5iw
+	 bOO/KxKQysb+5DidC+H+8zYTgMFrWBJvjd2eS5JPa2nQoMbLQHc5LadY6g1a3gfsw+0vP
+	 y83juG89EokUZNVEFPJN2z90nHMmCXb6xj0U9HRMMVVIYz8LTHYzinH5/Es6FueyafP5n
+	 TOyiJgo7Vs1pm/LYbPjWX98M7GMxgJRrVWmpr5w5Itz6dSMCskn/lKtCQRlvC+BamgI35
+	 VXAHFbvhhYeVR5AwQ1KqwqeZC8jyy3wRRGVpJ14U6QLmGKwt2IjcMaps4hE27pTm4EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Flr6k0Kc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7F6606A33D
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 11:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC7F6606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A21606A32D
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 11:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A21606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Flr6k0Kc
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RTh08kdd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796297736;
+	s=mimecast20190719; t=1796297827;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-	b=Flr6k0KcRYwnm2dPSs2owe1oKcjCl4Bn/CyfmxZwjP4loMhXDXhV+wr0fwcM4rzhuPHLPw
-	OY08fC3Wmx2b3NgLPbbQb5S2yZi2ngszNqgfQeKnAf3geldCwsVIrrJ+s0vz4nyXrZ3KIV
-	pk8ggtjDP1KZG0dfOMc3dvzeT/ftLXE=
+	bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+	b=RTh08kddMvRlvhX31hsUvy4WlwNxGzwZR8s6u71+KDJU2uY0dk8ONdVXoFIJEj5U9oOwnM
+	7ScP9T/Q2Yr6RfrfCBOvebFcZ4QMafZz2lYvFEuIvOFVd/hJJuD9eBXQKhOD7mLKuGxVeJ
+	COQgVj1yNGO2wOiHksiflmBjdEnvfFA=
 X-MC-Rep: binary re single
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-518-5i9qEnHqPV6DDHDdlZqPEw-1; Thu, 3 Dec 2026 11:35:33 +0000
-X-MC-Unique: 5i9qEnHqPV6DDHDdlZqPEw-1
-X-Mimecast-MFC-AGG-ID: 5i9qEnHqPV6DDHDdlZqPEw_1796297732
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e4d1e29f3so12006764f8f.3
-        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 03:35:32 -0800 (PST)
+ us-mta-592-4QFnznLGOg-GFjYXfaE4Rw-1; Thu, 3 Dec 2026 11:37:05 +0000
+X-MC-Unique: 4QFnznLGOg-GFjYXfaE4Rw-1
+X-Mimecast-MFC-AGG-ID: 4QFnznLGOg-GFjYXfaE4Rw_1796297824
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0ef019a4so9190911f8f.3
+        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 03:37:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796297732; x=1796902532;
+        d=1e100.net; s=20260707; t=1796297824; x=1796902624;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-        b=cpfaPY/w5LTflu5RLH92D3l6SVxofYKmqCP+XMKXj8v7g4zuBnoMuh5b1pawnJGHj7
-         zRVeUF6IbKEU3MFK2VWJ21u5DGxdQCfeIvL/huHTd4FZORLHKh4Vau+Mfcngv6R1Bppv
-         Wqxrw/bEBsXZDpI+Dv0J65KJVLztbZXFXwIrCTyBASW/YRfpGr9mBQrRyTBeWbuOEpIl
-         /dlbIG+TMKLKrIYZ33f/2uq2uMV2NIKGwg9vuA581v/pVVonWuv1UtFA7DCfOCHJELY0
-         SArkuUgw6NTOBZBCIJaDjfQEBGgY6yddiogBHXPGwsvA+n8I/AfgvNf4Wwk0rMRmiAlU
-         A1vA==
-X-Forwarded-Encrypted: i=1; AL+hErG6Ypsobm7hPd1bk/rbB/Pc3KbX3gcgWlFunvwv1Gml3MdpawpA5sK+HZ3BUJUjeDZg8VRgnvQYHzjMAmfrrg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/9ID3yErHWFvvk3mBguQ/N5ogTtmFmesFYDRyI7HSb/n3r5Iv5
-	dIMcw+5WuyZE6/eaC2hJqUXUabiiptjJB7mY1lCxDKVoNa11p8Viv/aMdyDbFbKyH+h50vg1QUE
-	24H5aVTIKJUw9UkbvAHzb3uIdBRttJNIcp70AQB1GgeIw/t6CLfNrp2KjSe1N0bzZbqDA
-X-Gm-Gg: AZFdTZd5jycO0AO8azg2jtbmR1WXX9K06TPkRcXwVUhUHiPbyeuB95K8Ti+1CLFddbC
-	aHFVmMyARU20ezP4hp7Nd47jgSZBxcCzIUKoIzukGCJwcMy5RsrffohH/8NcG7VCcRnU1c7osCv
-	BDTORRMLy+LG0uKKuwa77W0rx6I08VfD3uPmvq4+KhL7XuGj/tgslntdvlUOkuG2GjGRXn1YF+s
-	1OfhuaRmQDcgLh9rcglTW1R3hWOgGttRxzv3wAFV8ZslFXCW4gGpLAKqLFP2HtqlLMagktpc9Xg
-	Kbb0niiOyxFol501Zevz4FhBSr3WIFWWtgwWLVvDJ6G/RmYVjPnlq9VMXAjwWD003bODfS/IjzB
-	GheFqHDN5cT3BFM/qnkFNQnxN2oqx+HxeBfqM6/PGhg==
-X-Received: by 2002:a05:6000:26ce:b0:4ac:2194:755a with SMTP id ffacd0b85a97d-4c934096675mr16735332f8f.41.1796297731778;
-        Thu, 03 Dec 2026 03:35:31 -0800 (PST)
-X-Received: by 2002:a05:6000:26ce:b0:4ac:2194:755a with SMTP id ffacd0b85a97d-4c934096675mr16735263f8f.41.1796297731174;
-        Thu, 03 Dec 2026 03:35:31 -0800 (PST)
+        bh=Vcru66dAnMUKqGG2HBM0gACJesoR6cYeChTkF25uA08=;
+        b=OyP0QoMhOCKMQRWCBRBKD/N6pQPLnLI/UZY5r5yjJ5xOweyKfBzibsRDAoCFqgg55S
+         2X9ZTqIW9LBouRLlFiOKT7VgItRlrf3aNkmTSSVFU2TX5ONwsl6amRj/zEj55KOK2AyS
+         WdIVVqYyFmBUjYo9DX65tWEwsiXM5BFMcfHoDvaPebLiSWPqi09Aiz6i3YmiPZrdfwio
+         YsJGF/LkU1t6bVVZIiWjMhvmy8avWT9/I6R+f76qBmkS6z9ajdnYl2Pk2OB4TyHgfKuX
+         6LQ4+JkrpJQVvMkH+lR1bE1DWPhfLsCC1P+KtNvay0iQ9QKhY1ZH3difXz6EfE/utRPV
+         jCDg==
+X-Forwarded-Encrypted: i=1; AL+hErF/keFIY9EEd5AeDOD0CsA7+ppN63nmezFOfRLzzxYQJxL4YyMAlwLfbv9svZCjxEziec6kHMdf++tForMenQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/H4pCTYZcj0X4YOPAmaULrFgTi0Uue4gZ11eGImPM9+1a81LL4
+	Dvf04w72pdTWAuaggNzWNZRNhruPAqsz4A0l6VQ9QSAzdR7WSQ58eSxqpSbKg06Kq2I7j/AB/qK
+	GA42f236m9+IHYYvLFxtx+Nv5rqwBEBGuYQqgrQlzC5BC8ejVvMyKR16w4rYlmx6XNfmF
+X-Gm-Gg: AZFdTZcDPvkwr4DgHK6WM70bb+uWchoazzJcF1c/PObkIShoXf3CNFqlWQ2BW/9vzUp
+	JgYverHzVINVEDWyB1lmjOwZkXAKZhQ88gWyofKhkRivVk5z4O4IBnOQehP+bmv0X0cJFx7An/6
+	MwGsoqRrMYxxGARK6w3SioALHjtPTUqRlNInLYrQKxAWiHcGa+CRcvtT0L5p4UMw7ZdfjPscygp
+	qufbYvvUJCDkFKbBe3N2wZNcrnx99VpDpRjNm2TodpTy9i0vAiTIy++IclrHKx8vDOyGjv0juq5
+	FYgGIAFbLTg2smSRWmML+4VlzrC8ieAGsPXXPCLW4QrhnQnMRqYULnnJK9fcpzPjGK/mHbXzTlw
+	x29VLKdT5tzP8Do+/SfqLTNU6haVjCt4X82qABlR4sw==
+X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859516f8f.23.1796297824059;
+        Thu, 03 Dec 2026 03:37:04 -0800 (PST)
+X-Received: by 2002:adf:ee47:0:b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4abb514608bmr65859464f8f.23.1796297823555;
+        Thu, 03 Dec 2026 03:37:03 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f204sm104975835f8f.21.2026.12.03.03.35.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm49534321f8f.12.2026.12.03.03.37.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:35:30 -0800 (PST)
-Date: Thu, 3 Dec 2026 06:35:27 -0500
+        Thu, 03 Dec 2026 03:37:02 -0800 (PST)
+Date: Thu, 3 Dec 2026 06:37:00 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Seonghyeon Lim <forfortuna@naver.com>
-Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
-	Francesco Valla <francesco@valla.it>,
-	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] can: virtio: fix virtqueue use before DRIVER_OK
-Message-ID: <20261203063458-mutt-send-email-mst@kernel.org>
-References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
- <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
- <20261203033538-mutt-send-email-mst@kernel.org>
- <b03b7612b0387b80fbf979683d8e62fe@cweb004.nm>
+To: Dongli Zhang <dongli.zhang@oracle.com>
+Cc: fadouse@pm.me, Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
+Message-ID: <20261203063642-mutt-send-email-mst@kernel.org>
+References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
+ <20261203035348-mutt-send-email-mst@kernel.org>
+ <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -112,36 +108,27 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <b03b7612b0387b80fbf979683d8e62fe@cweb004.nm>
+In-Reply-To: <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: autfenRfJQdAsi4i9ybLgEEqNG48zU1zxhqASlVIhPU_1796297732
+X-Mimecast-MFC-PROC-ID: 7_Hgp4MdUv89EdsYv7gf0xItXMoPqTh2V0wDPg-Sc5w_1796297824
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Thu, Dec 03, 2026 at 08:19:27PM +0900, Seonghyeon Lim wrote:
-> On Thu, Dec 03, 2026 at 03:35:38AM -0500, Michael S. Tsirkin wrote:
-> > > +   virtio_device_ready(vdev);
-> > > +
-> > >     virtio_can_populate_rx_vq(vdev);
-> > >
-> > >     err = register_virtio_can_dev(dev);
-> >
-> > But this means device is now enabled on register failure.
-> > You have to reset it on failure then.
+On Thu, Dec 03, 2026 at 12:59:58AM -0800, Dongli Zhang wrote:
+> > vhost: reject used ring batches larger than the ring
+> > 
+> > 
+> > is in stable now, and seems to be the most comprehensive way to address
+> > this class of issues.
+> > 
+> You meant mainline tree instead of stable?
 > 
-> The failure path already does that: when register_virtio_can_dev()
-> fails, probe calls virtio_can_del_vq(), which starts with
-> virtio_reset_device() before deleting the virtqueues. The same goes for
-> restore when virtio_can_open() fails.
+> Thank you very much!
 > 
-> I can add a note about this to the commit message if you'd like.
-> 
-> Thanks,
-> Seonghyeon
+> Dongli Zhang
 
-
-Ah, right. No, no need I think.
+No, I mean stable.
 
 -- 
 MST
