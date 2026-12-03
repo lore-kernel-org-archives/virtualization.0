@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796310358;
-	b=2IOy3ioFTnH0b4410uSdGidol4IuJWhQ3gT7M37S1iNJDi5YeLs9/tgZx+uyBM9AqZwh
-	 LDRQ6dzLtqo/NmSgMPsrXYpI+sDG0uIuC6rHD43rAO2ZrYReRH3lmPgZQt0tELTaFE9wI
-	 aPh2grBE1PLjuFkLbTF6woTEKBdXqi81v2dlAqPEskssMrdItNWxvNLs+g4kF9ok6olXg
-	 sNPNEr6m5/asmxpAbNnfhbd0XhQmjPiggcexPji0biBz/ekiNddCgeXxlhu1EcOMiA6vh
-	 dialMI0gRQtpj5ye+oBHl2Zv1glNjdiPi9NsuKyn/2U7cXn37/sVdu2hYaHvXkdM2zw==
+	b=B7tvg31SxBwHHEN83O8Akek7ZKbeM8eZKDzxiFMXGqryoe1BJq5X6ScJtMSH/QP4y5HH
+	 LvQXtX6FBfc95LjTiTkEZDuYStkPADcL6tdIsiT3O8KcngqIh53jhThZck9EG+SDTJs4O
+	 6nqzqQzUtHmUMhYIV44QfMjJBvHl2PSICBdYbmxpek1yhJUYAhUNt17O2PDqz6GXlJW07
+	 ioEYeZA6H3gwCxZ0oclZigzD46/fgpPUZi3jVICVUbFGO3Jj13Fa1huCKVxMGx7V+/uyk
+	 siSduPu3HEubIkLmdt1AUI/berBLIt8cAWGH2nSK2UaBTZqQcYOsyVcea2eW2pVZmMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796310358;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ao2fxG/uH1W3kESRfob6TWm6u/27ecM92wwDF29/0MA=;
-	b=H6Sj/oCx66zZf8619JGD0CtK0WMNMq3S+ehjE/ayZ/qnHhv2PLBIIjBG0bwOoAYYQCRN
-	 VIyjA4wNI11lVSvx0YXBPxJuxWDT3AgkirEgp5b0rUm3n6BSB2JNZhr0W9TpxbtAI31kh
-	 U4NHHchdRAQeltJmNYQtFvl+9hnQIS3DSK/KWETjbcSB0qPak2UxnjbP7BGgFJNFYqiU/
-	 7gsRjZRIlaehJNIgt+0uaTgcgIz6PvuKCEfvNjMBS4YogSTfr1+Mx0IaXbqBj0OitXHDu
-	 UOCjcHIk9Fb6gG1PlWdAShjCBs/pUwv5q2sylrBD1Zvi1Zqrm/bpIR/7+8ejZs+j3MA==
+	bh=0Fnfmuj9JtVQZVUe6qBrBEmO9SGdyoRUpez3oqrbkJE=;
+	b=QftDMtQI9f4MgtIbY+Bz4TL08OQxyr0TXyUhKVxLWLfuxnaeYdbeogHU4Zjt4qvZRz7+
+	 yLXFQDYoB5hCbw8Om0vMJiuVTGs8cdbweIM0zg2z9ir9Uu9cEbGCaln8XV3ni96UcVSho
+	 kY+GcKJbV1V7j5y1eKhQOhgHdmKFyD5U6382jRVfhlcgNWVXLi2OCbD/UseyvwrzH1wzr
+	 DRm4M+Dq7NorqSXgpyZPuekk42nndjyTyjcj127GQJX7wcbjD9S4ZA1yrl5shX8K/U5Ba
+	 oBQN97jL0j+MJ316G4Fm7s/7AS4v0VBY9D7Icv1uI0B2sxcvtZ7oe8H+F0i6dlT+odQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEwxCJhJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3O6B1FT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C98606A333
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 15:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAEB606A338
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 15:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEwxCJhJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A62021F00896;
-	Thu,  3 Dec 2026 15:05:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3O6B1FT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365F51F000C1;
+	Thu,  3 Dec 2026 15:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310357;
-	bh=Ao2fxG/uH1W3kESRfob6TWm6u/27ecM92wwDF29/0MA=;
+	s=k20260515; t=1796310358;
+	bh=0Fnfmuj9JtVQZVUe6qBrBEmO9SGdyoRUpez3oqrbkJE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gEwxCJhJgkFSF1jQRO/pC7C58paPpgQFRhQ/lyy3Vpv4Mk/92IA9vhbAwSHUIzkoP
-	 1OYaFN5WMLpRUjlVjTMbAAAhli/IMG4bCMigpKCzZRiR+qDHIv5ryJOtVCEyuzfmN6
-	 6c5XCLzML1FFFQEDaI89WWY39X77F23wlCwJ1tIP+CA41d4LmdQ5uC9Ph5jGx64rKR
-	 9R6Mnr0DraNlZiVpFgOjEmnVZvhkBObnq5ezWGa+m1ztEeiJ/FboW6KydxGnxJ8Xd+
-	 21y92ElRwkhZ4v/2Il2NmYML6avsMx/FD6nGHxmfJLw39PO0Ie1irW4870PIjfw/M4
-	 0wgXP0bX1Ucpw==
-Message-ID: <sashiko-outbox-248056@kernel.org>
+	b=a3O6B1FT9YJ70rPMOnRWpGxv7qZPo1DBis3mhlG1E5trLMkA1s757KVtWZZvDHzxo
+	 OwQHOLHAr6NiYsYiboIh8bhZDoW2MNdLm9uMrPcLfieVrMTxJh/qBgkplzCYZRL+3h
+	 AGOW39WQRpmansYA7IqjAHbGSYLzhNFuaGHrAFoyba98m4S2NkNSDYOLmyY7n/10PI
+	 DTeWfbcJB/N1328FoIMT0t5upjy05hOKUMrCQsTPL1yUW7IvsB6yJkB0sPTZcPZiMh
+	 KxMHMR/Kqxu8m0XIg2JpjooHu5TQw9NUWfNzWrEUmyDpttEIKy+fpg5n/dzt97HVqX
+	 dyMQGqRN4zWFA==
+Message-ID: <sashiko-outbox-248058@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v24 02/14] virtio_pci: Fix sleeping under
- spinlock in admin command path
+Subject: Re: [PATCH net-next v24 04/14] virtio: Expose generic device
+ capability operations
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Shahar Shitrit" <shshitrit@nvidia.com>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261202150502.3350030-3-shshitrit@nvidia.com>
+In-Reply-To: <20261202150502.3350030-5-shshitrit@nvidia.com>
 References: <20261202150502.3350030-1-shshitrit@nvidia.com>
- <20261202150502.3350030-3-shshitrit@nvidia.com>
+ <20261202150502.3350030-5-shshitrit@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Thu, 03 Dec 2026 15:05:57 +0000
@@ -64,102 +64,164 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] virtio_pci: race and premature work cancel in
-  vp_modern_avq_cleanup()
+- [Low] virtio: duplicated capability command logic in
+  virtio_admin_commands.c
 --
 
-commit dbe6d2ad6d64e5dddf1bddc940f5ef549b3aca9d
-Author: Shahar Shitrit <shshitrit@nvidia.com>
+commit 433f36930ddca8a1d9168aa95c377a032729ab34
+Author: Daniel Jurgens <danielj@nvidia.com>
 
-virtio_pci: Fix sleeping under spinlock in admin command path
+virtio: Expose generic device capability operations
 
-This commit replaces the spinlock protecting the admin virtqueue with a
-mutex to allow GFP_KERNEL allocations in virtqueue_add_sgs(), and defers
-the completion callback from interrupt context to a work item.
+This commit adds generic helpers in virtio_admin_commands.c and
+virtio_admin.h to query capability ID lists and get or set device
+capabilities via admin commands, and expands the supported_caps bitmap in
+struct virtio_admin_cmd_query_cap_id_result to cover up to
+VIRTIO_ADMIN_MAX_CAP.
 
-> diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_p=
-ci_modern.c
-> index 3a97d0471dd27..d5ab2c11d0842 100644
-> --- a/drivers/virtio/virtio_pci_modern.c
-> +++ b/drivers/virtio/virtio_pci_modern.c
-[ ... ]
-> @@ -344,20 +352,27 @@ static void vp_modern_avq_activate(struct virtio_de=
-vice *vdev)
->  static void vp_modern_avq_cleanup(struct virtio_device *vdev)
->  {
->  	struct virtio_pci_device *vp_dev =3D to_vp_device(vdev);
-> +	struct virtio_pci_admin_vq *admin_vq;
->  	struct virtio_admin_cmd *cmd;
->  	struct virtqueue *vq;
-> =20
-> +	admin_vq =3D &vp_dev->admin_vq;
+> diff --git a/drivers/virtio/virtio_admin_commands.c b/drivers/virtio/virt=
+io_admin_commands.c
+> new file mode 100644
+> index 0000000000000..d4bf8c48e1d91
+> --- /dev/null
+> +++ b/drivers/virtio/virtio_admin_commands.c
+> @@ -0,0 +1,100 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
 > +
->  	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
->  		return;
-> =20
-> -	vq =3D vp_dev->admin_vq.info->vq;
-> +	vq =3D admin_vq->info->vq;
->  	if (!vq)
->  		return;
-> =20
-> +	cancel_work_sync(&admin_vq->work);
+> +#include <linux/module.h>
+> +#include <linux/types.h>
+> +#include <linux/slab.h>
+> +#include <linux/virtio.h>
+> +#include <linux/virtio_config.h>
+> +#include <linux/virtio_admin.h>
+> +#include <linux/overflow.h>
+> +#include <uapi/linux/virtio_pci.h>
 > +
-> +	mutex_lock(&admin_vq->lock);
->  	while ((cmd =3D virtqueue_detach_unused_buf(vq))) {
->  		cmd->ret =3D -EIO;
->  		complete(&cmd->completion);
->  	}
-> +	mutex_unlock(&admin_vq->lock);
->  }
-> =20
->  static void vp_modern_del_vqs(struct virtio_device *vdev)
+> +int virtio_admin_cap_id_list_query(struct virtio_device *vdev,
+> +				   struct virtio_admin_cmd_query_cap_id_result *data)
+> +{
+> +	struct virtio_admin_cmd cmd =3D {};
+> +	struct scatterlist result_sg;
+> +
+> +	if (!vdev->config->admin_cmd_exec)
+> +		return -EOPNOTSUPP;
+> +
+> +	sg_init_one(&result_sg, data, sizeof(*data));
+> +	cmd.opcode =3D cpu_to_le16(VIRTIO_ADMIN_CMD_CAP_ID_LIST_QUERY);
+> +	cmd.group_type =3D cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
+> +	cmd.result_sg =3D &result_sg;
+> +
+> +	return vdev->config->admin_cmd_exec(vdev, &cmd);
+> +}
+> +EXPORT_SYMBOL_GPL(virtio_admin_cap_id_list_query);
+> +
+> +int virtio_admin_cap_get(struct virtio_device *vdev,
+> +			 u16 id,
+> +			 void *caps,
+> +			 size_t cap_size)
+> +{
+> +	struct virtio_admin_cmd_cap_get_data *data;
+> +	struct virtio_admin_cmd cmd =3D {};
+> +	struct scatterlist result_sg;
+> +	struct scatterlist data_sg;
+> +	int err;
+> +
+> +	if (!vdev->config->admin_cmd_exec)
+> +		return -EOPNOTSUPP;
+> +
+> +	data =3D kzalloc_obj(*data);
+> +	if (!data)
+> +		return -ENOMEM;
+> +
+> +	data->id =3D cpu_to_le16(id);
+> +	sg_init_one(&data_sg, data, sizeof(*data));
+> +	sg_init_one(&result_sg, caps, cap_size);
+> +	cmd.opcode =3D cpu_to_le16(VIRTIO_ADMIN_CMD_DEVICE_CAP_GET);
+> +	cmd.group_type =3D cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
+> +	cmd.data_sg =3D &data_sg;
+> +	cmd.result_sg =3D &result_sg;
+> +
+> +	err =3D vdev->config->admin_cmd_exec(vdev, &cmd);
+> +	kfree(data);
+> +
+> +	return err;
+> +}
+> +EXPORT_SYMBOL_GPL(virtio_admin_cap_get);
+> +
+> +int virtio_admin_cap_set(struct virtio_device *vdev,
+> +			 u16 id,
+> +			 const void *caps,
+> +			 size_t cap_size)
+> +{
+> +	struct virtio_admin_cmd_cap_set_data *data;
+> +	struct virtio_admin_cmd cmd =3D {};
+> +	struct scatterlist data_sg;
+> +	size_t data_size;
+> +	int err;
+> +
+> +	if (!vdev->config->admin_cmd_exec)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (check_add_overflow(sizeof(*data), cap_size, &data_size))
+> +		return -EOVERFLOW;
+> +
+> +	data =3D kzalloc(data_size, GFP_KERNEL);
+> +	if (!data)
+> +		return -ENOMEM;
+> +
+> +	data->id =3D cpu_to_le16(id);
+> +	memcpy(data->cap_specific_data, caps, cap_size);
+> +	sg_init_one(&data_sg, data, data_size);
+> +	cmd.opcode =3D cpu_to_le16(VIRTIO_ADMIN_CMD_DRIVER_CAP_SET);
+> +	cmd.group_type =3D cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
+> +	cmd.data_sg =3D &data_sg;
+> +	cmd.result_sg =3D NULL;
+> +
+> +	err =3D vdev->config->admin_cmd_exec(vdev, &cmd);
+> +	kfree(data);
+> +
+> +	return err;
+> +}
+> +EXPORT_SYMBOL_GPL(virtio_admin_cap_set);
 
-[Severity: Medium]
-Can cancelling admin_vq->work in vp_modern_avq_cleanup() fail already
-completed commands with -EIO and trigger BAD_RING() in
-virtqueue_get_buf()?
+[Severity: Low]
+This isn't a bug, but could virtio_pci_admin_cmd_cap_init() and
+virtio_pci_admin_cmd_dev_parts_objects_enable() in
+drivers/virtio/virtio_pci_modern.c be converted to use
+virtio_admin_cap_id_list_query(), virtio_cap_in_list(),
+virtio_admin_cap_get(), and virtio_admin_cap_set()?
 
-Previously, vp_modern_avq_done() drained the used ring synchronously in
-vring_interrupt(), so virtio_synchronize_cbs() guaranteed all used entries
-were consumed and vq->last_used_idx was up to date before cleanup ran.
-Now vp_modern_avq_done() only schedules admin_vq->work, leaving used
-entries in the ring (more_used(vq) =3D=3D true) when vring_interrupt()
-returns.
+Both virtio_pci_config_ops and virtio_pci_config_nodev_ops already wire
+admin_cmd_exec to vp_modern_admin_cmd_exec(), so leaving the open-coded
+scatterlist setup and VIRTIO_ADMIN_CMD_CAP_ID_LIST_QUERY,
+VIRTIO_ADMIN_CMD_DEVICE_CAP_GET, and VIRTIO_ADMIN_CMD_DRIVER_CAP_SET
+calls in virtio_pci_modern.c duplicates these helpers:
 
-If admin_vq->work is pending when vp_modern_avq_cleanup() runs,
-cancel_work_sync() drops the work without draining the used ring.
-virtqueue_detach_unused_buf() then detaches those completed buffers,
-clearing desc_state[id].data =3D NULL and completing the commands with
--EIO, while vq->last_used_idx remains unadvanced.
+drivers/virtio/virtio_pci_modern.c:virtio_pci_admin_cmd_dev_parts_objects_e=
+nable() {
+	...
+	get_data->id =3D cpu_to_le16(VIRTIO_DEV_PARTS_CAP);
+	sg_init_one(&data_sg, get_data, sizeof(*get_data));
+	sg_init_one(&result_sg, result, sizeof(*result));
+	cmd.opcode =3D cpu_to_le16(VIRTIO_ADMIN_CMD_DEVICE_CAP_GET);
+	cmd.group_type =3D cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
+	cmd.data_sg =3D &data_sg;
+	cmd.result_sg =3D &result_sg;
+	ret =3D vp_modern_admin_cmd_exec(virtio_dev, &cmd);
+	...
+}
 
-Because vp_modern_del_vqs() calls vp_modern_avq_cleanup() before
-vp_del_vqs() removes the admin virtqueue from vp_dev->virtqueues or frees
-its IRQ, an interrupt firing on a shared vector before vp_del_vq() is
-reached sees more_used(vq) =3D=3D true and reschedules admin_vq->work:
+drivers/virtio/virtio_pci_modern.c:virtio_pci_admin_cmd_cap_init() {
+	...
+	sg_init_one(&result_sg, data, sizeof(*data));
+	cmd.opcode =3D cpu_to_le16(VIRTIO_ADMIN_CMD_CAP_ID_LIST_QUERY);
+	cmd.group_type =3D cpu_to_le16(VIRTIO_ADMIN_GROUP_TYPE_SELF);
+	cmd.result_sg =3D &result_sg;
 
-CPU0                              CPU1
-vp_modern_del_vqs()
-  vp_modern_avq_cleanup()
-    cancel_work_sync(&admin_vq->work)
-    virtqueue_detach_unused_buf(vq)
-      desc_state[id].data =3D NULL
-                                  <hardirq>
-                                  vring_interrupt()
-                                    more_used(vq) =3D=3D true
-                                    vp_modern_avq_done()
-                                      schedule_work(&admin_vq->work)
-                                  vp_modern_avq_work()
-                                    virtqueue_get_buf(vq, &len)
-                                      !desc_state[id].data
-                                      BAD_RING()
-  vp_del_vqs()
-    ...
-    vp_del_vq()
-
-Flushing admin_vq->work (or draining the used ring) instead of cancelling
-it, and doing so after the admin virtqueue is unhooked from interrupt
-dispatch, would avoid both issues.
+	ret =3D vp_modern_admin_cmd_exec(virtio_dev, &cmd);
+	...
+}
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202150502.3350=
-030-1-shshitrit@nvidia.com?part=3D2
+030-1-shshitrit@nvidia.com?part=3D4
