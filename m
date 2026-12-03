@@ -1,61 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313117;
-	b=0pLxeebjHCa6AdX6xRmmh2k0ZQpcy/Ci1spn69dshRK7Ih8CwbQaCnuu3TJKJ9aBhZ9W
-	 1iKuD1fGUoavJ1bTFFskS/Vko1cFLeXramBHpp+jMKBtiQeIq1n+E5v7aeuQuq2K+swBm
-	 D7to6KAAs1tOw2twRNOMfqOYVBoSPUqGD+pJ3g3Z7wKykNxuy769/OoqAjdSmDPMJMqQf
-	 z9AUs15dQpn7hPLqtmsr2KRC2fAk1/aEg5PsXIzIZ07R6DcRTUVMGOo/WzY7hv9BwkWSy
-	 5oaWEQNpXbjdx0NPOG7oYuPpE+UUmZS45AVQN/AswI6qXwn9+YWM/OZPjfOWuN9Isfg==
+	t=1796314958;
+	b=KVKXIedRWLMNXBGj2meTgmTSX38V2FrkK5jTu8gVEEvhX/IF/TehtUsbwVRCO/iC0QvF
+	 y03YfekpB9FkBO/wc/+3mnHjsrpxEL7XAyNgaNChjd0CZ5tl0st04heXCrsRzzXTvVUOI
+	 6tHVbZrbadlTZ9KOzNsslN9BkSp1asLn7FDfKAabIgfkaOmKeER1yWElDjx9KIWRUK5jM
+	 DrvbWdmj/sw4PLLhIPSQTjaph47DM0YanYPtalSAelRaM3l/ACnjB605qZ/vdZjQSl6i8
+	 76VgBvCKG/hUP/rRbMsHmVZ9Fg6vzOcn2Do4nEi4RQTmOUIRU7ix1ZTt3TsBYbkEL0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313117;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=QERWBbMX/wECHtUzeA9lYqWnJ3oJCY46arc146DPtYY=;
-	b=ML7D4fcXhxHa6MYMaRA1wfB6H7vIglYUw2uvoWw+Fh+R74dvBar7EdkkX4VfNfDvVKPy
-	 yQhot7jQ+D2rDb1YZDvCPOejEZzU7DYowG52/urzEmvYOjaQTZbyN7r06DQYLZn31/PgP
-	 aZasgtrPLTGByZq8pIAUEuF4ZEk+RciHbYU7sml4//pQ8vOImQHXJjM5BlV3E0zNE1wVh
-	 LjrSazeg9FT4MNwLJ6dwhCeYk5AKZZeU9mInEiHLLY/qGtXiLGZi2RPpDKtM7vHhMU+cz
-	 qxyQmY5+r6dLGw0Cb5V0DovzNLRCFXS2B+PpVG1tist3Xbkjftknaw6pzCydWQfQjTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rSqrIgaUQuXo3fQQbkB49qFiUsv3luc4MsqREUVeq94=;
+	b=WZkwodnuHihl+0Y8kRNFb6/cJ94yNJcArfpWIyvolL4SBM6o3yoxzfC/xcG6hv4qKr2I
+	 JoSZl13WoMl64hxKtDG7SBrhNAWuTVrsRcLmfR069lG+EhUGnkGXSC/WlPXlbXmZlJ+uw
+	 ZSoatL0ylstcykaDwyVTeHfQbVKB/39Jb0S+iElyt8Yww58+kgIxKSprk/EjU1UFZfXk4
+	 RVRJoTyBR/CMs4V3wqKPmDSeCBp1q4YHosPXBS1TRUFRV6v3xFjYUSaEecGcEoJZeig9K
+	 OEqeOBVD+UFqYEGkdScr+fJJOhmam6vrv4HiviuhqMg1zTJy8odC7mmtDLdfGgj1qNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhW7HJ+V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXaJtgKU;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666B9606A32C;
-	Thu,  3 Dec 2026 15:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556B2606A32F
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 16:22:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 556B2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhW7HJ+V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24A791F00898;
-	Thu,  3 Dec 2026 15:51:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313117;
-	bh=QERWBbMX/wECHtUzeA9lYqWnJ3oJCY46arc146DPtYY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LhW7HJ+VzPVEuMeX2azRw/mCaJ9X/CCZHOLAjEASULjMe2rfgk42QjJ3s6JwauJFm
-	 IBdiOYObkdpP8BuFp75PTp0V6nTZ+HdLmF5yp0fVMv4qpGXj3hvRYEZtNVOHofCwJV
-	 hmmF9ocM9KtgbDKJCOePFvlT+ypTchFvQq+zlpaksiX7lUfWqrV/MYvlRUsyZsfkD+
-	 TcfXgVCEyri0zL8SdB6wy3JGZqNtAG2Ms3DizW9Dicc6cuce7H94J/dMFOeowk9pju
-	 65J69EGkWd26LwFR4w2U65QlBan0zEdFGaZL7P6hN0xF1o+7xwubcPk6M5jGwPFJn8
-	 sHyjfWA2DfIkg==
-Subject:
- Re: [PATCH net-next v24 14/14] virtio_net: Add get ethtool flow rules ops
-From: netdev-bot+sashiko@kernel.org
-To: shshitrit@nvidia.com
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowang@redhat.com,
- pabeni@redhat.com, virtualization@lists.linux.dev, parav@nvidia.com,
- yohadt@nvidia.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- jgg@ziepe.ca, kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
- edumazet@google.com, danielj@nvidia.com
-Date: Thu, 03 Dec 2026 15:51:55 +0000
-Message-ID: <179631311569.3146.15980565420294958624@kernel.org>
-In-Reply-To: <20261202150502.3350030-15-shshitrit@nvidia.com>
-References: <20261202150502.3350030-15-shshitrit@nvidia.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXaJtgKU
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso5117794c88.0
+        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 08:22:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796314956; x=1796919756; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rSqrIgaUQuXo3fQQbkB49qFiUsv3luc4MsqREUVeq94=;
+        b=sXaJtgKU0vXDSG+qnykp14e2a4qMJWlpInaDEI4t2I+xXKMKCnCWrMkJ5tkOVnsVcc
+         YkBWrt849ewosMK7cAlGMmRDDsxDbtAVnioG9mvzhdaMBF4EPTlf2EHMjn0XPSYXJ9v8
+         hXoh9RNmcRxuUo7S03SwTWemuKU0apEPWXfY6FTogv9KxmEjPowzsacZzU0bA89iJfME
+         DSEHjFhvZAy2Fk7zkZ4YOh+hHz93jpJ1bxowegALSFIZYAHGrtxqFZv2ewRTW/gSy6pS
+         ruGTywjODTkVZA3N3lgSVCbtrXAqBKr01BxjM4VXFlCzZrfa6bUqKkrsNG45NzhSknax
+         bv2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796314956; x=1796919756;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rSqrIgaUQuXo3fQQbkB49qFiUsv3luc4MsqREUVeq94=;
+        b=S2NiRl3a6/A4RJFVRiBWOOF5DdKpdsjv5m33i5PCgEgnXj5VNL8QAzpA2C7Up8nQAf
+         YNpjm3jwLc80K1mcX1YUrHRBzQIfgEPiWGbCLbAPuf7pHp3rDdX8q98fkd6W42AnZv4g
+         6M8arlybHXjnE/MWAfA223amO0EEaDQ1p8lQTDUPhwLr+u8Np1PDMKcVSBhSZfqG0gVs
+         hoaEOL3KvjOkkMgVqRwbN5AXROzVhm1V3bOhMytbked/s7yPZXj4KmbGDe415I18ZFQK
+         ry10OSnkhDeg4fcuD9KZEve1PONVBWY+zIOzDQJusADLtlFA1ogVEJnLNij0G/VmNk6s
+         0UhA==
+X-Forwarded-Encrypted: i=1; AL+hErHZiIfwa6Fcfe/hhI5Vh4yOoC7T/TbiJ22P3ALjIb8uDqO1105bUIX47k8kkBBhFpa2JhoaNTc4oAki/wqUkA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9AiYCaWyQqpsjS8Vi7eTOXW+Cb2nUMDZK39Xjv/ZivGLq0ALSX
+	NgfBJpJiMg7pyqg6TS978SBHKeeKGmEVUrtuhpzsoVE3b6G/ppnTeode
+X-Gm-Gg: AZFdTZfwv2O0cGFU033WpRQ+26U5IWCDQ+TXfQCYeQSKoCyspSdsEqgjwv8m87r2khh
+	5ilaCZpbA540+bTk/in7iJq5qbFjVASV4Ii6hsuzr7mP3+Jg2CwJBEuN/wGsI0KVeHv2bn2wAS/
+	BD3wCwECOrNN05OsTbjPwh5tyO4Fc3Qz/RoYWwfb1ERPMa90QyR6+qpQDEerx5Nofafu7p56YCB
+	2gFzY5ZDRxChWWkOxsCt+Diy3UAw9rwhl7Apil56f8guPvO0QDLSo6j6qRuppjqMIBS4GnAlaUC
+	lmTWIjZqEwUfqW79XYia8EhvIKt1NFcIfjMKr7b5U6FV0X8SwSwUKNwA/s0Q03b6Axqfyos3UX3
+	I4qwCfGFhdKtLyxeync3yvdYcmvC0VaOmyoyQop79tu9HqvLF16N5maSK1suq+WaafM6jCmev5j
+	SOq4Fr5Ap36UgukR9G2kWJceZY8ITvQdgOlofC931yEb/5J2RuKVPlIl4Ve6/bQiPpHzZSmA5MN
+	d6lN8GSqYQnuyJId+/wEvOCOCWsmCyAYZPlZP8/0l8VuyFidybP/YaXEwQV2HqutK/lZu+7rI0z
+	GA53a2TepJ/RUqckohhujHFJ/MhAwr3S1bx9Gge7
+X-Received: by 2002:a05:7300:6703:b0:387:4409:ac6 with SMTP id 5a478bee46e88-38744090d28mr2693057eec.35.1796314956139;
+        Thu, 03 Dec 2026 08:22:36 -0800 (PST)
+Received: from fedora ([2409:4070:8e95:7706:a0da:ff07:8e64:44dc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3866f299d0bsm115614113eec.19.2026.12.03.08.22.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:22:35 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: [PATCH v2] vhost_task: avoid hanging in vhost_task_stop() when worker is frozen
+Date: Thu,  3 Dec 2026 21:51:42 +0530
+Message-ID: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,84 +101,129 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+vhost_task_stop() currently waits for the worker thread to exit by calling
+wait_for_completion(&vtsk->exited). But, vhost_task workers run as
+PF_USER_WORKER threads and call get_signal() when a signal or freeze
+request is pending.
 
-Low priority / nit picks for your consideration:
+This causes an indefinite hang in the following scenarios:
+1. A process holding a vhost_task worker (for example, KVM's
+   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+2. Another unfrozen process closes the last reference to the VM/device and
+   calls vhost_task_stop().
+3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+   get_signal() immediately loops back into the freeze/stop trap without
+   returning to vhost_task_fn().
+4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+   forever in D state.
 
-- [Low] The author's DCO sign-off in commit "virtio_net: Add get ethtool
-  flow rules ops" misspells the author's name.
-- [Low] Registering `.get_rxnfc = virtnet_get_rxnfc` in
-  `virtnet_ethtool_ops` also changes channel-count behaviour, and the…
+Fix this strictly in the signal_pending() slow path by adding a single
+internal state bit, VHOST_TASK_FLAGS_IN_SIGNAL, serialized under the
+existing exit_mutex:
 
---
+- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+  VHOST_TASK_FLAGS_STOP is already set, it breaks out and exits via the
+  normal completion path without entering get_signal(); otherwise it sets
+  VHOST_TASK_FLAGS_IN_SIGNAL and releases exit_mutex.
+- In vhost_task_stop(), while holding exit_mutex to set
+  VHOST_TASK_FLAGS_STOP, check VHOST_TASK_FLAGS_IN_SIGNAL. If set, the
+  worker is guaranteed to be inside get_signal() (not running vtsk->fn()),
+  so return immediately and transfer vtsk cleanup ownership to the worker.
+- When the worker later returns from get_signal() (after thaw, SIGCONT, or
+  SIGKILL), it re-acquires exit_mutex. If VHOST_TASK_FLAGS_STOP is set, it
+  releases vtsk->task, frees vtsk, and calls do_exit(0) directly without
+  invoking vtsk->fn() or handle_sigkill(). Otherwise it clears
+  VHOST_TASK_FLAGS_IN_SIGNAL and continues normally.
 
-virtio_net: Add get ethtool flow rules ops
+Because VHOST_TASK_FLAGS_IN_SIGNAL and VHOST_TASK_FLAGS_STOP are paired
+under exit_mutex, exactly one side frees vtsk, and the worker can never
+access vtsk->data after vhost_task_stop() returns. The !signal_pending()
+hot path and non-frozen teardown remain completely unchanged.
 
-This adds a get_rxnfc ethtool op to virtio_net. It reports the rule count
-(ETHTOOL_GRXCLSRLCNT), a single rule (ETHTOOL_GRXCLSRULE) and all rule
-locations (ETHTOOL_GRXCLSRLALL), taken from the driver's ethtool flow
-filter xarray.
+Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+---
+Changes in v2:
+- Removed per-iteration exit_mutex locking in vhost_task_fn() and
+  refcount_t on struct vhost_task per Michael S. Tsirkin's feedback.
+- Restricted synchronization to the signal_pending() slow path using
+  VHOST_TASK_FLAGS_IN_SIGNAL under the existing exit_mutex.
 
-> Signed-off-by: Dniel Jurgens <danielj@nvidia.com>
+Tested with the syzbot cgroup v1 reproducer, custom cgroup v2 and SIGSTOP
+(SIGCONT/SIGKILL) reproducers, and a 50-iteration race loop under KASAN,
+Lockdep, and KCSAN with no vhost_task warnings or leaked worker threads.
 
-[Severity: Low]
-This isn't a bug, but the author's sign-off has a typo: "Dniel" instead
-of "Daniel". It doesn't match the Author: line, and checkpatch.pl reports
-it as a From:/Signed-off-by: name mismatch.
+ kernel/vhost_task.c | 30 +++++++++++++++++++++++++++++-
+ 1 file changed, 29 insertions(+), 1 deletion(-)
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 6fcc157464f3e..a5fe4a5b383ed 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -6712,6 +6786,7 @@ static const struct ethtool_ops virtnet_ethtool_ops = {
->  	.get_rxfh_fields = virtnet_get_hashflow,
->  	.set_rxfh_fields = virtnet_set_hashflow,
->  	.get_rx_ring_count = virtnet_get_rx_ring_count,
-> +	.get_rxnfc = virtnet_get_rxnfc,
->  	.set_rxnfc = virtnet_set_rxnfc,
->  };
-
-[Severity: Low]
-Should the commit message mention that registering .get_rxnfc also
-changes how ethtool -L behaves?
-
-Before this patch, ethtool_get_max_rxnfc_channel() in
-net/ethtool/common.c returned early:
-
-	if (!ops->get_rxnfc)
-		return -EOPNOTSUPP;
-
-As a result, ethtool_check_max_channel() fell back to max_rxnfc_in_use = 0,
-and flow rules never blocked a channel reduction.
-
-With this op registered, the core now walks the installed rules, takes the
-largest ring_cookie, and rejects the request in ethtool_check_max_channel():
-
-	if (channels.combined_count + channels.rx_count <= max_rxnfc_in_use) {
-		if (info)
-			GENL_SET_ERR_MSG(info, "requested channel counts are too low for existing ntuple filter settings");
-		return -EINVAL;
-	}
-
-The ioctl path, ethtool_set_channels(), and the netlink channels path
-both apply this check.
-
-The new behaviour looks correct. validate_flow_input() only checks
-ring_cookie against curr_queue_pairs when a rule is inserted. Without
-this op, a later "ethtool -L <dev> combined M" with M at or below a rule's
-target queue would succeed and leave that rule steering to a queue the
-driver no longer uses.
-
-The commit message describes the patch only as read-only rule reporting.
-Could it also say that the patch turns on the core's ntuple-aware channel
-validation for virtio_net? Anyone backporting only the set_rxnfc patches
-would then know they need this one as well.
-
+diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+index 3717885a5..4fd38e092 100644
+--- a/kernel/vhost_task.c
++++ b/kernel/vhost_task.c
+@@ -11,6 +11,7 @@
+ enum vhost_task_flags {
+ 	VHOST_TASK_FLAGS_STOP,
+ 	VHOST_TASK_FLAGS_KILLED,
++	VHOST_TASK_FLAGS_IN_SIGNAL,
+ };
+ 
+ struct vhost_task {
+@@ -33,8 +34,29 @@ static int vhost_task_fn(void *data)
+ 
+ 		if (signal_pending(current)) {
+ 			struct ksignal ksig;
++			bool dead;
+ 
+-			if (get_signal(&ksig))
++			mutex_lock(&vtsk->exit_mutex);
++			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
++				mutex_unlock(&vtsk->exit_mutex);
++				break;
++			}
++			set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++
++			dead = get_signal(&ksig);
++
++			mutex_lock(&vtsk->exit_mutex);
++			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
++				mutex_unlock(&vtsk->exit_mutex);
++				put_task_struct(vtsk->task);
++				kfree(vtsk);
++				do_exit(0);
++			}
++			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
++			mutex_unlock(&vtsk->exit_mutex);
++
++			if (dead)
+ 				break;
+ 		}
+ 
+@@ -88,13 +110,19 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+  */
+ void vhost_task_stop(struct vhost_task *vtsk)
+ {
++	bool in_signal = false;
++
+ 	mutex_lock(&vtsk->exit_mutex);
+ 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+ 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++		in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+ 		vhost_task_wake(vtsk);
+ 	}
+ 	mutex_unlock(&vtsk->exit_mutex);
+ 
++	if (in_signal)
++		return;
++
+ 	/*
+ 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+ 	 * freeing it below.
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202150502.3350030-1-shshitrit%40nvidia.com
+2.56.1
+
