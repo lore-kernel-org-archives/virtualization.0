@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796261254;
-	b=tt0DeLeOaRW1xD0Uz1X+obsIEMSTEBkYMFakGTL1y3UE8cMkwydvBmmQ9GvNvi8CWegR
-	 pV99IkdMGlezCQTyPoXhV3GG5NIeZtdBbTE2vKxeaJXBWCJ30MeJtbbDhVj4eezlUMV9B
-	 yKJoxmBL7PgmtsxccjJagPcQsgRPttCWwtseZBZMhAUnjjbhPEjV78lYZp1WYMKfZQJmU
-	 s7JoYLZmSVaZhtStyJHd0j/uGIKzL/hlUKhxPbTxfWAFLbIQi0ujdAlpOqbLKvD10B+bh
-	 7FKHP6XL811QnmWxLKpqyPW7/1bh40BSjpf6dN5dMqPdsrW7Dx/5XTwtYe173gn+E8w==
+	t=1796261956;
+	b=rdAyRJh+XKAjpXZOEUZnzFCXxVC4Id8a2Sam1w7rmzu9rawb5uiycuRDd4f6Kob3lwhd
+	 KQb+7MpknMtiVqLvPbbpOw5cLwjKnA8qW9tnRa0HMFGx2P62j0ZYvDw/0jPI1/2yiz4nm
+	 gmpRZnR7MmpQSHNX1jPTl3V4FZbs2GgfDZ+veAtkZjUgPEScdWDBETUxHON7dGska92/K
+	 obKu5oIw4oJqzkzjsT/Llsr3y1y9eXxSeilNCLxod4pQ+o1Ny0i9/1espo87UNKKxLzj3
+	 HXu0G/J47LMl0GTGYsmU+zesSJmVRFCIHf6qGnsHLpYBzZio2WGG8dDupXKe3Q64aPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261254;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WJnBaWA06Cph5yI26KWI3OtzH0Mn6XuF7Eh/WnorFWM=;
-	b=Vk3D7X31TQ7Q4nJIC1zUQb9993mOMQSGMcQHUVmrJoRL/J+dh8os95oaQl11R4QUVx6Z
-	 nuco8FH6UGcHGzLBZXvVHWtsstgr4z/8f7vExn5cFxEeNEU8itKDhrwX2FbUh2Pt3yS+t
-	 ZzDS3WjzztgwUZZDxapdnIBskfdKyA1qUT+GolW/I1cGvv8nKMotALZgnCVdoNlz1mil3
-	 NvnK24tQnnEpsvs51POaYACGhpV0C0WognuSXUm2u+M7lREvd7aHQ7SboqHRCB5z1yX1S
-	 LcT+301QPVJ1WZ0/yn0l9gkw75pzPQckRNw+eaor35BvmnAIneZDxAqQoW6n38ibzfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261956;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:MIME-Version:Content-Type:Date;
+	bh=7uiTLiZrKx8b7dXoxCABwr62tNZOaAZnIpbqwRhPOEs=;
+	b=07Oi3GRzTv7RjVqYlGs28rPd9heaTMbpznj66Zl2JIgUlF/5mzceQujjfvw2kHSuitMN
+	 t2xeZsKG/m/82FzJwINQOiaxVJc311QAZBmLDdCskqp0ecb1H9uY8+TgLC2wSZC8ALIuc
+	 lrP9xufCLZogpF66fCPH0liBBH8OaDPzcEzPMEU3zigVC8AVkpEpH0+uVyx4MnWJzqHJS
+	 JSI/hTBzHP42LUUidBC6gfdjIdrM+uddbt/sKOH8/d1HJ13lCDOVRdnKFsBvIGG1RRCyT
+	 DOw5GIcxvfuggcdMBNzwxGJ0WtaB8s8E9Ah7p3tLqgcDXPVuXQum7fzWTvFEefa7wxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/B2OUlr";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5ED606A322
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 01:27:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/B2OUlr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 853FE1F000C1;
-	Thu,  3 Dec 2026 01:27:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796261253;
-	bh=WJnBaWA06Cph5yI26KWI3OtzH0Mn6XuF7Eh/WnorFWM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A/B2OUlrONg3Luo85qgE/FXfQ0oxou9/GJeh8KnltQgpg+h6wVw3PgCr2kwDd+wiQ
-	 +YjcSV8rcsWcTGf+pkuBudMJIZlHM6JK7VAuy4qwLEVdeunV6r3UxS9Q1MLXoUVAgq
-	 xSv58fe1K5NyraQqCgJGObgd/sbTKUXmAnL7ewHspp/jps0VZ3Xky0iNdlZQV1fZU7
-	 529vIHhrBCJy8MBrRDkuB5qXMEQ9L+7VI/F6zGG3WPZxL1BCjQTANxVhZIR1lNcLW/
-	 GWSfrhVNi6PXNdlPsZ9qNWsJWNix68TKhPez9cuisuSEdgnitL2mCPvUZuk3xL+rmN
-	 hO1NNSrhSSsOg==
-Message-ID: <sashiko-outbox-246897@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] virtio_input: clear the virtqueue pointers on freeze
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mingbing Zhai" <zhaimingbing@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261203012445.1202-1-zhaimingbing@cmss.chinamobile.com>
-References: <20261203012445.1202-1-zhaimingbing@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 01:27:33 +0000
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 123B0606A322
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 01:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 123B0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id AC1E0C92FC; Thu,  3 Dec 2026 10:39:13 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Chris Arges <carges@cloudflare.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH RFC net v9 5/6] net: virtio: compute the outer checksum of non-GSO tunnel packets
+In-Reply-To: <axB_NPcujvScN_OI@20HS2G4>
+References: <20261202.rfcv9.41657.5.zakinko@snowrabbit.org>
+	<axB_NPcujvScN_OI@20HS2G4>
+Message-ID: <20261203.rfcv9-reply5.zakinko@snowrabbit.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -59,26 +67,17 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Date: Thu,  3 Dec 2026 10:39:13 +0900 (JST)
 
-> virtinput_freeze() tears down the virtqueues with del_vqs() but
-> leaves vi->evt and vi->sts pointing at the freed memory.  If the
-> resume then fails (virtio_find_vqs() in virtinput_restore() fails),
-> the driver stays bound and the next freeze or remove uses the freed
-> queues in virtqueue_detach_unused_buf() and calls del_vqs() a second
-> time -- on virtio-mmio that also frees the same IRQs again.
->=20
-> Factor the detach and del_vqs() into virtinput_del_vqs(), clear the
-> pointers after the queues are gone, and make it a no-op once they
-> are.  This mirrors the hwrng (0f7bf47f5a0c) and vsock (2a24ba1694f1)
-> fixes for a failed restore.
->=20
-> Fixes: 271c865161c5 ("Add virtio-input driver.")
-> Fixes: 528d92bfc093 ("virtio_input: Improve freeze handling")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+On 2026-12-02 15:06:38 -0600, Chris Arges wrote:
+> After doing some testing, I found that non-zero Ethernet padding causes
+> full-checksum fallback to product incorrect outer UDP checksums. I was able
+> to fix my tests with this change:
 
-Sashiko has reviewed this patch and found no issues.
+Thanks -- you're right. I reproduced it: with non-zero Ethernet padding and
+the inner checksum completed in software, the outer checksum comes out wrong
+on v9, v4 and v6, and your change fixes it. I'll take it as it stands in v10.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203012445.1202=
--1-zhaimingbing@cmss.chinamobile.com?part=3D1
+Showta
