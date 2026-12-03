@@ -1,65 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262881;
-	b=JPg7VajTWw8POhDqgNShXDY/8mHsx6ZFRgEXlcHEAgsjSG76/9U4ndYVnVHBGguHjiS7
-	 3uumc1n3p9i822XhB4SurrmI2hN4Juj7iNwQdp7rk2r6pJtbHNpS7DoAn2ee2LOcRHac9
-	 j/GJrtlj2s1tH8jA6Aiy+bpbPoepKc2Xq1sS4pmxYA0s+yUqCn3X7c5nTSGnJXmQcoLoa
-	 oxoxqC6b/uYsPV0BqSwl87+NsfW9vp+SnNmJQbfe4mdzJnooxBf65Y4iQaz6yvhA/0mP3
-	 +6AWW9A9FrOq+En/CEHeS/uRlGYynK0V1nTnjnKgnlpLMq5SBIhgLydFJ8i2xJaeIoQ==
+	t=1796263157;
+	b=fUz+1B7j8oUQiefK0mACSkbvNSjkXXG4/+my9EtY3Jlw+TRw16vWGlW54Zypl8wtLH8/
+	 B69Nm0aaBkm68nFg1DsMH0utEAHL6oOjUfDOA/o4knf0m5K8gvmQApNHSJEM4S+E5pZ1w
+	 32Cnrdu1raCezOGMaQ3uRirzY21aBolWGfpuCFqy6+M9nYWjapCJHCPcwK8GeHa7Pk+Z/
+	 N8nLOyUBdul69A9sPxPWfA0TshWHUY6Fs2fkXKBX8xy9YAU9+3Xh1bEtSXkOQ+Oli4dk+
+	 BOabynDmr9H1KjoFNL8TAi+sMs2Bzme1764BQGihVEsWaAnLyF3Ys2NB3sO3fdhWrsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262881;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TvcqD2Fn12yuW2PofiNToZE5id7EwrwHBkd9GV08plM=;
-	b=EAW2wiNHikzzwEX55JjoDaPvUmdrwUOBskKRKizcpFAJSpWc4+QU2uY/koqXrEZt0upF
-	 DAeyLNT3y0UMmwGV49+U0zcheOATJO3CghanrjqfStVe/6k/QI72+zNch57TgotOimOVR
-	 8TFECyWOdKz26nSxuo2h4HWByLbTiSLUvIVi9QDh5ZM9vJeFnCxA4mPdpgs3b90vo/0ZY
-	 HJy6Wqk+nYmncc7osA+eW6h8j3IrIc1CZbrarZJmx62+p9utYNmx+aaTZHCYiubnduJJx
-	 sBX0jnOH7nQZsIV1rByg10nCYgWPt1NYb7DpHBqA6elwoIlQ4Ywa0zy7+VbACq6pGtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263157;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=wFrcwCqQoPQgeV9/J2GcBZDBN2VuQdjx2bt8nI6t6pzVvQt4RnQXzmyM4g04aVVbP3Ib
+	 fs7c8f705LUj9bEM7cqiOZskjEsQd4t+8Nj5BaOEZZQNWmUjMV31xTFal5qvNfHeHseWu
+	 o6dTV2WWkGeUtjRrTZJznb8sfzKdLgyXW51BF6OsyKDgn+M3ABqDaC4QOKQtmTXCDoGIf
+	 /0FdB/S3dpq5JqqxfQShH/eCK9h5gZaECjCNpNODk5Z8Q98UNPiIA/8PhpeK19aQ1thHn
+	 /oetNXLkqO5x6JNg1/NJGDPf3nsz8tzrZJngjBDl2CTGuNMz9nDFRlq7cuTUyNvWZaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F2CC606A32F
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 01:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F2CC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id B426FC92FE; Thu,  3 Dec 2026 10:54:39 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Michael S. Tsirkin <mst@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	David S. Miller <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Simon Horman <horms@kernel.org>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chris Arges <carges@cloudflare.com>,
-	Paulos Yibelo <habte.yibelo@gmail.com>,
-	Björn Töpel <bjorn@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-um@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v10 6/6] net: add a sysctl to opt out of virtio net
- hdr checksum validation
-Date: Thu, 03 Dec 2026 10:53:19 +0900
-Message-ID: <20261203.rfcv10.52108.6.zakinko@snowrabbit.org>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDPWiKFE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E553E606A322;
+	Thu,  3 Dec 2026 01:59:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WDPWiKFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A29B1F000C1;
+	Thu,  3 Dec 2026 01:59:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796263156;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WDPWiKFECsyl6Dh22hNgCCZ3X+YP9xKNKwG6BJ1Thai1YH0z/DYbv9tqsZa6ZfuBj
+	 lZJg+e1BMLNVEYnD+lAywOxs6I1JPsshzqh70W9I6NuCUJs30xlC4VsyHTigOwVROS
+	 kinKgi3d0DdIEKiJzV3klbam8lZ77/orE3vyDSx9dV2REEt9EHSQkUTekCcGCV6CDh
+	 rB4w6RrTItXm5TIEDpTt2Qrun8UrH1hPBYeyYomPLuR7PXKqn3pOP9nXWs7fEwJT98
+	 HDRKjAflND3LuY0jR05oI8oZl6amTI3gUzzgeil4RDssmQVdKG8Bqu35hBdnhbjOdM
+	 bkFKG+YybNCnQ==
+From: netdev-bot+sinfo@kernel.org
+To: Showta Ishizaki <zakinko@snowrabbit.org>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+ Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Jason Wang <jasowangio@gmail.com>, netdev@vger.kernel.org,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>,
+ Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Richard Weinberger <richard@nod.at>,
+ Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+ Johannes Berg <johannes@sipsolutions.net>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Chris Arges <carges@cloudflare.com>, Paulos Yibelo <habte.yibelo@gmail.com>,
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@kernel.org>,
+ virtualization@lists.linux.dev, linux-um@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH RFC net v10 0/6] more virtio-net csum hardening
+Date: Thu, 03 Dec 2026 01:59:15 +0000
+Message-ID: <179626315509.3305.6607913790638974560@kernel.org>
 In-Reply-To: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
 References: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -69,256 +74,22 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-From: Michael S. Tsirkin <mst@redhat.com>
+Hi!
 
-The ingress validation as implemented earlier in this
-series is stricter than what it replaced: GSO
-packets whose checksum metadata matches no transport header are
-dropped, and non-GSO ones get their checksum completed in place.
-Such packets used to pass with the metadata unvalidated,
-and with no overhead.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-I judge that this should not affect any deployments, but there is still
-some risk that it does.  In case a deployment depends on them anyway,
-provide a per-netns switch to get the old behavior back:
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-echo 0 > /proc/sys/net/core/virtio_net_hdr_validate
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-The default is validating.
-
-Cc: Björn Töpel <bjorn@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-[showta: rebased; virtio_net_tnl_offsets_ok() is not subject to the knob:
- the tree checks the outer headers unconditionally]
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- Documentation/admin-guide/sysctl/net.rst | 19 +++++++++
- include/linux/virtio_net.h               | 22 +++++++++++
- include/net/netns/core.h                 |  1 +
- net/core/dev.c                           |  7 ++++
- net/core/net_namespace.c                 |  1 +
- net/core/sysctl_net_core.c               | 50 ++++++++++++++++++++++++
- 6 files changed, 100 insertions(+)
-
-diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
-index fe43e8595958..3d89772cb7fe 100644
---- a/Documentation/admin-guide/sysctl/net.rst
-+++ b/Documentation/admin-guide/sysctl/net.rst
-@@ -246,6 +246,25 @@ processes are dropped unless socket option SOF_TIMESTAMPING_OPT_TSONLY is set.
- Default: 1 (on)
- 
- 
-+virtio_net_hdr_validate
-+-----------------------
-+
-+When processing packets with a virtio net header (through tun, tap, a
-+packet socket or a virtio network device) that request checksum offload
-+(VIRTIO_NET_HDR_F_NEEDS_CSUM), validate the packet: complete the checksum
-+in software, or drop the packet where the header does not match it.
-+
-+When disabled, the header is trusted not to corrupt the packet, and the
-+checksum is offloaded to hardware (or not verified if it never reaches
-+hardware). This is only safe if no protocol is processing the packets.
-+
-+The setting is per network namespace, but only writable by the host
-+root: root inside a network namespace created by an unprivileged user
-+cannot disable the validation.
-+
-+Default: 1 (on)
-+
-+
- wmem_default
- ------------
- 
-diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-index 6fe0c5921717..9e4b4440d062 100644
---- a/include/linux/virtio_net.h
-+++ b/include/linux/virtio_net.h
-@@ -5,6 +5,7 @@
- #include <linux/if_vlan.h>
- #include <linux/ip.h>
- #include <linux/ipv6.h>
-+#include <linux/jump_label.h>
- #include <linux/netdevice.h>
- #include <linux/udp.h>
- #include <net/ip.h>
-@@ -88,6 +89,18 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
- 	return (struct iphdr *)(skb->data + nhoff);
- }
- 
-+/* Defined in net/core/dev.c, enabled while any network namespace
-+ * has net.core.virtio_net_hdr_validate set to 0.
-+ */
-+DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
-+
-+/* The caller must keep the netns of skb->dev alive. */
-+static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
-+{
-+	return static_branch_unlikely(&virtio_net_hdr_validate_disabled_key) &&
-+	       !READ_ONCE(dev_net(skb->dev)->core.sysctl_virtio_net_hdr_validate);
-+}
-+
- /* Where does the L3 header start, and what protocol is it?
-  * With @has_eth, the frame starts with an Ethernet header, possibly
-  * followed by VLAN tags. Otherwise the L3 header starts at the network
-@@ -208,6 +221,12 @@ virtio_net_csum_partial_ok_at_offset(struct sk_buff *skb, u8 hdr_gso_type,
- 	unsigned int thoff;
- 	int ip_proto;
- 
-+	/* Failsafe: a namespace opted out of the validation,
-+	 * trust the checksum metadata as before.
-+	 */
-+	if (virtio_net_hdr_validate_disabled(skb))
-+		return true;
-+
- 	if (!virtio_net_l4_start(skb, nhoff, proto, &thoff, &ip_proto))
- 		return false;
- 
-@@ -251,6 +270,9 @@ virtio_net_csum_partial_ok(struct sk_buff *skb, bool has_eth,
- 	int nhoff;
- 	__be16 proto;
- 
-+	if (virtio_net_hdr_validate_disabled(skb))
-+		return true;
-+
- 	if (!virtio_net_l3_start(skb, has_eth, &nhoff, &proto))
- 		return false;
- 
-diff --git a/include/net/netns/core.h b/include/net/netns/core.h
-index 9ef3d70e5e9c..02ce232fe9a9 100644
---- a/include/net/netns/core.h
-+++ b/include/net/netns/core.h
-@@ -18,6 +18,7 @@ struct netns_core {
- 	u8	sysctl_txrehash;
- 	u8	sysctl_tstamp_allow_data;
- 	u8	sysctl_bypass_prot_mem;
-+	u8	sysctl_virtio_net_hdr_validate;
- 
- #ifdef CONFIG_PROC_FS
- 	struct prot_inuse __percpu *prot_inuse;
-diff --git a/net/core/dev.c b/net/core/dev.c
-index cd0796a1dbfd..bdef4403b7e4 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -128,6 +128,7 @@
- #include <linux/if_vlan.h>
- #include <linux/ip.h>
- #include <net/ip.h>
-+#include <linux/virtio_net.h>
- #include <net/mpls.h>
- #include <net/route.h>
- #include <linux/ipv6.h>
-@@ -2429,6 +2430,12 @@ EXPORT_SYMBOL(tcf_sw_enabled_key);
- 
- DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
- EXPORT_SYMBOL(netstamp_needed_key);
-+
-+/* Enabled while any network namespace has net.core.virtio_net_hdr_validate
-+ * set to 0.
-+ */
-+DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
-+EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
- #ifdef CONFIG_JUMP_LABEL
- static atomic_t netstamp_needed_deferred;
- static atomic_t netstamp_wanted;
-diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
-index 217021eeab13..8c61892d94c6 100644
---- a/net/core/net_namespace.c
-+++ b/net/core/net_namespace.c
-@@ -401,6 +401,7 @@ static __net_init void preinit_net_sysctl(struct net *net)
- 	net->core.sysctl_optmem_max = 128 * 1024;
- 	net->core.sysctl_txrehash = SOCK_TXREHASH_ENABLED;
- 	net->core.sysctl_tstamp_allow_data = 1;
-+	net->core.sysctl_virtio_net_hdr_validate = 1;
- 	net->core.sysctl_txq_reselection = msecs_to_jiffies(1000);
- }
- 
-diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
-index 473c162736d6..04cd2d758ccc 100644
---- a/net/core/sysctl_net_core.c
-+++ b/net/core/sysctl_net_core.c
-@@ -18,6 +18,8 @@
- #include <linux/slab.h>
- #include <linux/sched/isolation.h>
- #include <linux/hex.h>
-+#include <linux/virtio_net.h>
-+#include <linux/jump_label.h>
- 
- #include <net/ip.h>
- #include <net/sock.h>
-@@ -693,6 +695,43 @@ static struct ctl_table net_core_table[] = {
- 	},
- };
- 
-+/* Protects changes to virtio_net_hdr_validate_disabled_key and each
-+ * net->core.sysctl_virtio_net_hdr_validate.  The packet path reads
-+ * the value without a lock.
-+ */
-+static DEFINE_MUTEX(virtio_net_hdr_validate_mutex);
-+
-+static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
-+					  int write, void *buffer,
-+					  size_t *lenp, loff_t *ppos)
-+{
-+	u8 *value = table->data;
-+	u8 old, new;
-+	int ret;
-+
-+	/* Root in a user namespace must not be able to weaken the
-+	 * validation for the network namespace it controls.
-+	 */
-+	if (write && !capable(CAP_NET_ADMIN))
-+		return -EPERM;
-+
-+	mutex_lock(&virtio_net_hdr_validate_mutex);
-+
-+	old = READ_ONCE(*value);
-+	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
-+	new = READ_ONCE(*value);
-+	if (write && !ret && old != new) {
-+		if (new)
-+			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
-+		else
-+			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
-+	}
-+
-+	mutex_unlock(&virtio_net_hdr_validate_mutex);
-+
-+	return ret;
-+}
-+
- static const struct ctl_table netns_core_table[] = {
- #if IS_ENABLED(CONFIG_RPS)
- 	{
-@@ -752,6 +791,15 @@ static const struct ctl_table netns_core_table[] = {
- 		.extra1		= SYSCTL_ZERO,
- 		.extra2		= SYSCTL_ONE
- 	},
-+	{
-+		.procname	= "virtio_net_hdr_validate",
-+		.data		= &init_net.core.sysctl_virtio_net_hdr_validate,
-+		.maxlen		= sizeof(u8),
-+		.mode		= 0644,
-+		.proc_handler	= virtio_net_hdr_validate_sysctl,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_ONE
-+	},
- 	/* sysctl_core_net_init() will set the values after this
- 	 * to readonly in network namespaces
- 	 */
-@@ -856,6 +904,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
- 	tbl = net->core.sysctl_hdr->ctl_table_arg;
- 	unregister_net_sysctl_table(net->core.sysctl_hdr);
- 	BUG_ON(tbl == netns_core_table);
-+	if (!net->core.sysctl_virtio_net_hdr_validate)
-+		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
- #if IS_ENABLED(CONFIG_RPS)
- 	kfree(net->core.rps_default_mask);
- #endif
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.54.0 (Apple Git-157)
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
