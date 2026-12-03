@@ -1,60 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.160
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796284685;
-	b=yzcYLFMRghtMrebDwdaAGqsXUvCc9A2ASlbyxQh834zKZR6rDRNTYbe5SHu1eJPuF64k
-	 AePWWSXlrDwchxPbBDZ/nR+08C2RA8WmDEZQo7mhT8dmB7soPUst/1xhxV26PU7/jZUrW
-	 cky7ghgDMLbrZSuGsDvZOwo5WZURltcApPqD8gagGect0hYol3vu7o9UIH4tO7fWMNCVH
-	 noYGqGylvY3xSjkyuf5KuFK2nxdJjiGp1ifseszt2swo9oczNW1jLoMvPWViZf7nSFEoS
-	 LJ9BzZDiNajbgkG7xQUVbPjtZsZQdn0pPhG+TTFOcHpEvsJvA5imgUOWHdnmRlDKnpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284685;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=kwhsOuT8YXtCAxicSHqBqj2gM5nLhACY+P7XlBWInUY=;
-	b=aeGB0FrnsEYgIzhOQoE6TUkahJFAhwe/mm97igOANJFZbaNKKfN4SUjgA6tQCbPigfYv
-	 ZvcbwZhdBETx1fcTGQPN1nb0XkSJgyRrR4LhgMCatFEK+5HYM3LksvTWkw2s7t7am0VsO
-	 vhuaDqHphmKf24daUBYS8Z3r2UTuk38fDYoKoyChaTUXvmhWJvxAxgDqJEK2zHr2kgfd9
-	 rCD9DZOYy4xPG0zHeoXDj0WjeoCrdAPMr0WjW1SegD1BVbzBZL5xrY1Pr+Qe/RJyhc71m
-	 BK2KhkFCJXDqLNBKs9ibAE3rIWkUnIEqRS933C72d5x3SU/Jq15bzxnM036kwHmrpLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eldare.de;
-	spf=pass smtp.mailfrom=eldare.de;
-	dkim=pass header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=RnmADuIg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.160
-Received: from mail-200160.simplelogin.co (mail-200160.simplelogin.co [176.119.200.160])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796287697;
+	b=38h9iUJIKJpjGW2t2aN2xxl9hUTW71UuevpztjVtt93JBTeOVsFgckliucT6TNMghan/
+	 Rq5Mc9+agzDFHeFdeoIsS1HPy+489dI0bUFTGce+83iFv5n4psCs1sChquxoOt2XaWwjD
+	 CTrrv7op8UVRcYGbWjYRY/uKU4PVTWodpk0MbUNZG9XRcnG2pqcKoSalx/K7Tbu9WzdCY
+	 xhXi29jJRY3XTtKbozXR41PnuM1DY0Dlld4RyMGXopebqv4hk0gMLjKhCAbPHrwBtO5w0
+	 0/iMrdBQusauThPyrqjCS3FA8mT/eS9JhIjHV6r/ksTaj8DL8BiM2KitHf4LlsGQ0Sg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287697;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
+	b=kUb5oguQ9tgVKDFBL0MCL9yKjJtG3vVNAxWNR0LTw6q0zvQycYIjtUbGSXPDjJsuXJ6A
+	 V9WT1RbVa7t/JgUjD2LDl7ThYSBHapGpqNmeAYUxL9wJHSltilQAgL02XE1fMj0CG8COD
+	 VZ40LyWwBkwdHmT8EzDE02xm6Iv6LlfRJFrsTV2Z6EZ03F21feYn2pd5EFUxLEmKZoWXF
+	 b2EYTPjsIJLMnhFhB9xQANLincAjjxkOHZb4rfN1eI2rKaML2pURR/smXvuikxq/0IS+n
+	 iMR/GCyM9sVmMA1M2ClQwnE9bDgQDur2R4TGsNC7t4UuVkCJtgkR2P8L+32UZ18UomA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MrEnMtvD;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A55A606A32D
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 07:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A55A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eldare.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eldare.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B48E606A32C
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 08:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B48E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=RnmADuIg
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796284682;
-	cv=none; b=qhLymYb0mkWyenrsJX8OS92mkMsu+I1AWVNWgOSCj4k3IcuZd4PS6zb0PlahbkbhWmH40q+Ex4qBwLhNJXCwOIKYx042yacyR5vK9NXipa4j+aWDfyiNCkQ7JNkIbMZjtNWBRET6SUEKun4Nbl4wwvJzpUtinrNrPj6hJ6ajDFJSWPCfyzgfsbc7GzhLuZbAGAtV28pH7W5qfyoD2wQyrIwv8PC9EDvv5UbhJafk8ILeqhJ/sdtR5Po/ZCu9RJaw1I1Q7RMep1iwc6TyoLmLHrrMz8QxI3QUdjuojp1nSGB4Lmg8F097+Jnjq3OS8P71iqC1Z96PXjvZ2n3D4YkS3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1796284682; c=relaxed/simple;
-	bh=kwhsOuT8YXtCAxicSHqBqj2gM5nLhACY+P7XlBWInUY=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=Pd9+sCRey6LOyUrSnP5z9K9HzeFseRn8ffDggGPqtLPxAwT//CgBz64oiFm6poWtJtAlZRnk9OA+btOVY5PuNYcaQcKYGSk6pIJFmTi3OcGd8j9vJb/aBTdRMfaEZkkcUq9nMDN0LcQxQFIXK8wSqdPFJKdR9TgMIm2HKgeAK4SaNZZo1GNtJwrM8xhuYIZcqwD/4KrwhbvSVX+D2MNrVNlhkVHcvgPghqo0klcQ9iUbFqZIhY6wmdVs3SsdvROQg4yyJD+pO3jUaccIC0gODjy2FvmuDFu8nhBhOeY6CYXINMS9kyxOur4Y6KiIy+cy2bv4P9/E3JZAF/5v7Vsu/w==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eldare.de; s=dkim;
-	t=1796284682;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MrEnMtvD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796287695;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kwhsOuT8YXtCAxicSHqBqj2gM5nLhACY+P7XlBWInUY=;
-	b=RnmADuIgaclD4VZ1X4VyplwwnhhkMJuhCzENupdV2o4fl5BXjqCz2LJE04orILzSlTX5iP
-	aZI7e4zvQqx5LIQE2X00ZcyXVlmS61UKU635yDQXSzF+YrZMxhbD+mlsO0YHe4URZiXC9Z
-	S6aKH6FFnVRIk69Lu9X+hSgW2TUmKi0=
-Date: Thu, 03 Dec 2026 07:57:55 +0000
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
- read
-In-Reply-To: <aw_g9_8PNUl6BI8o@sgarzare-redhat>
+	bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
+	b=MrEnMtvDG9HTYQSMrCIRgPbmQbb+XaG394lYxMfrn50XCZ7cSuq/YGfM6uqXBsibYk3k+l
+	D6xtfkhI2K9oxtE2Pt/mKFksIaIZnJcOn/T06+peFsapNfHD6ECKFxgb3GK0cjD15eG8TF
+	bYax2jLEQ4BvWx0wQGRHZYqN84Ns/Es=
+X-MC-Rep: binary re single
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-345-h2CvkR5UPaeo_ib3mYrtLQ-1; Thu, 3 Dec 2026 08:48:14 +0000
+X-MC-Unique: h2CvkR5UPaeo_ib3mYrtLQ-1
+X-Mimecast-MFC-AGG-ID: h2CvkR5UPaeo_ib3mYrtLQ_1796287693
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb9379a835so78937285e9.3
+        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 00:48:13 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796287693; x=1796892493;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
+        b=2RGiIeEJcj93bcRk4mh+EfhD3uWfsKKYGN7mfNaReE6X2VANKpBFjwNl/2V9MnFU8J
+         19g9Wp1n+Vke3v9eRczzs7z5GWYpKBCwlLPaJ5ygiWpxyW1gb25cWMd99DkmRbkzfv+i
+         iTTJDy+H3RshPy1HprWR5emqHgd7sgthxNejK42IZIQtYK2LCpxisU8s/est373XcsCH
+         gU+IGy2VFPBEcJAxKdXgds6JdxpbFBZamOGCWy2DZOIdSTJiL7wn94ClLXZssSKROL4j
+         hQ5fEGfm5fWtF4m8a0lac/Pn8kxJ0n/ezmrrMjXpeJojRQv4FG6L6r7fMJ8h9hKbNmk3
+         YBHg==
+X-Forwarded-Encrypted: i=1; AL+hErHTKGgLyf5HsFi+LogdxpkUL0dR74YBOvX1DqA2sxpxrOopidnyS5enOmSkAE+xnZ7KJffvE0UCPGjMyo/cZQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8Ad1TGExqrWHT2AMZHLRH596vQ2C5qBeK2FM8aKvwH6CATF2oQ
+	bbTnOKzKNxxZGvurkvyefzOp9ZEbmGlfbRMITSxbaUg1TzLBA6gQ0KQpVTMQtoc2Xsgw/qmYDxI
+	0clfb5Z5zKRDxLToNk+S9zzTc3qN91zxwL9zcWGyWtLIooaPQw4E4LK7jy/d5kqIBvsgpwrR9YO
+	YN
+X-Gm-Gg: AZFdTZcRP+OhDT8I6fn0FfjCVv9P6Sr1kR4/F/P7R6S1HHw4cJuThvCAfEz0+TZi8WT
+	sppSf77da0BdfRutRsHDBG1188DuZizlUiTo9cJtzoqfjtAG5bp862nSpFDTYhDNDCcRoKsNK1S
+	4x0zVy33NR7EqlYq0btC/PsbGbY+fOwN9VxqmRStBAiDL8ODDnD+ddlt2w7rQ+uO+4uHfiaBsW4
+	35mZO9xvHyo4NfFDUpjEZK8GIIp/yKp8YJm40aBQqD1yOhWnXMUoHzPnPuEpas3t20NdUTvH/1j
+	eh/dYdZ/xcmLLCExUEFfb83EVfO+3mP1+xG5qqxmD09ye2zxlOpfa5iZx9zolc6tTLlzut6GrAA
+	CT3Uwl9LcZu+4iVLvf/Gx8iI597fQXSiTZom8LHF2qw==
+X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr804708945e9.17.1796287692202;
+        Thu, 03 Dec 2026 00:48:12 -0800 (PST)
+X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr804708225e9.17.1796287691613;
+        Thu, 03 Dec 2026 00:48:11 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm805296885e9.2.2026.12.03.00.48.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:48:10 -0800 (PST)
+Date: Thu, 3 Dec 2026 03:48:07 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: forfortuna@naver.com
+Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
+	Francesco Valla <francesco@valla.it>,
+	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] can: virtio: fix virtqueue use before DRIVER_OK
+Message-ID: <20261203033538-mutt-send-email-mst@kernel.org>
+References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
+ <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -64,32 +111,84 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: jrmmhm.kernel@eldare.de
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,"David S. Miller"
- <davem@davemloft.net>,Eric Dumazet <edumazet@kernel.org>,Jakub Kicinski
- <kuba@kernel.org>,Paolo Abeni <pabeni@redhat.com>,Willem de Bruijn
- <willemb@google.com>,Simon Horman <horms@kernel.org>,"Michael S. Tsirkin"
- <mst@redhat.com>,Alexei Starovoitov <ast@kernel.org>,Michal Luczaj
- <mhal@rbox.co>,linux-kernel@vger.kernel.org,virtualization@lists.linux.dev,netdev@vger.kernel.org,bpf@vger.kernel.org,Sashiko
- <sashiko-bot@kernel.org>,stable@vger.kernel.org
-Message-ID: <179628468236.8.3720263822159590406.1829255724@eldare.de>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
- <aw_g9_8PNUl6BI8o@sgarzare-redhat>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1829255735
-X-SimpleLogin-Want-Signing: yes
+In-Reply-To: <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: yDcpkikqWLuuJ59DWhG0thChd-THidr_-eHR5iRksdU_1796287693
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Wed, Dec 02, 2026 at 10:15:32AM +0100, Stefano Garzarella wrote:
-> IMO this can go after ---
->
-> Anyway, if you are happy with that and net maintainers like it, I'm fine.
+On Fri, Nov 20, 2026 at 03:56:04PM +0900, Seonghyeon Lim via B4 Relay wrote:
+> From: Seonghyeon Lim <forfortuna@naver.com>
+> 
+> virtio_can_probe() and virtio_can_restore() fill the RX virtqueue and
+> kick it before the device is set DRIVER_OK. The virtio specification
+> does not allow the driver to notify the device before DRIVER_OK.
+> 
+> In restore, if the interface was up, virtio_can_open() then sends a
+> START control message and waits for the reply. DRIVER_OK is only set
+> by the virtio core after restore returns, so the device may never
+> handle the request and the wait never completes, which hangs system
+> resume:
+> 
+>   task:kworker/u4:5 state:D
+>   Workqueue: async async_run_entry_fn
+>   Call Trace:
+>    __wait_for_common
+>    virtio_can_send_ctrl_msg
+>    virtio_can_open
+>    virtio_can_restore
+>    virtio_device_restore_priv
+>    dpm_run_callback
+>    device_resume
+> 
+> In probe, an ndo_open() right after register_candev() can likewise
+> send the START message before DRIVER_OK.
+> 
+> Call virtio_device_ready() before the first virtqueue use in both
+> probe and restore, as virtio-net does. Config change callbacks are
+> still deferred by the virtio core until probe or restore returns, and
+> virtqueue callbacks that arrive before NAPI is enabled are handled in
+> virtio_can_napi_enable().
+> 
+> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Seonghyeon Lim <forfortuna@naver.com>
+> ---
+>  drivers/net/can/virtio_can.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+> index 9055d7e43235..549e8d789d74 100644
+> --- a/drivers/net/can/virtio_can.c
+> +++ b/drivers/net/can/virtio_can.c
+> @@ -925,6 +925,9 @@ static int virtio_can_probe(struct virtio_device *vdev)
+>  		err = -ENOMEM;
+>  		goto on_failure;
+>  	}
+> +
+> +	virtio_device_ready(vdev);
+> +
+>  	virtio_can_populate_rx_vq(vdev);
+>  
+>  	err = register_virtio_can_dev(dev);
 
-Thanks for the review. I am fine either way: I can send a v2 with the
-discovery sentences below the ---, or they can be moved there when
-applying, whatever the net maintainers prefer.
 
-Jerome
+But this means device is now enabled on register failure.
+You have to reset it on failure then.
 
+
+> @@ -979,6 +982,9 @@ static int __maybe_unused virtio_can_restore(struct virtio_device *vdev)
+>  		virtio_can_del_vq(vdev);
+>  		return -ENOMEM;
+>  	}
+> +
+> +	virtio_device_ready(vdev);
+> +
+>  	virtio_can_populate_rx_vq(vdev);
+>  
+>  	if (netif_running(ndev)) {
+> 
+> -- 
+> 2.43.0
+> 
