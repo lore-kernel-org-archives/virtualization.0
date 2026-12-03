@@ -1,131 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796288406;
-	b=DG56YooMtB2KW/adIFWXXW4KH/SeP0fbSIDd6zlvPoCUbP6ZL4hI7ICBZQgsKu4apVoc
-	 6XlSLGj4K5K6uwXM7A992wAHt8uy5KL7ZnhMA25mgxDc7ITc66nLpS+v9yIh0A6W/Vatl
-	 6lK4jSvl0BWEfWD8LVkIcyeaAyNCXwai8qgAQNh8jU9LjEv4kH5Sq5tvmqXCrQnLM+4Pt
-	 0WbbL/SrjoOZtiR7bVeLEQzsfQZvHz35D/tTM62lGrs7Xcza0zeqvkMkivWCyE3AQQozh
-	 hWjsLndsFE4B0Vl8he0l/NhLYbDG0DA26t3VBlIjuD1YFt2AvvSjlM5VtZ9/CUkcVPw==
+	t=1796291697;
+	b=euod0CElD3J+saKWpK/ehl3DdTjskmapCiy1qCiBcCJtCvK1kYKZqiOsNeXncO5ybTda
+	 O5u/i8pdslw2bXq9A29yu/TTT+bybXJniIDladriwaJBhdIFOxiSaEfTwHhioTp/2CdxG
+	 zvHV4NwojF7446at+btHVKrUSX0to2/0Jg5SC69TBsvDb2s7KgFUSTj1LbYnXiuxYaCP0
+	 iZfJJqQsbqH6IZfTf8xznmvyes9j2UMbSRyZrHUs/OsW10UGDUippvd1jyJtfa4eFcw96
+	 fWR6FtR9ofK6CONLEwWUE7MHryK0WQd3XHKadZmIjmoqAbHksRt9VTuWa2fQapVUUkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288406;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis;
-	bh=MSDsvXaX9P0wIF+HS6KWlZRlsSsTriLWnvPNTxUkR5U=;
-	b=UoQuv1T2fMkQu+cmwqw3DT/jScYcVzRnI4YmqQNiFngsnI5qpI2kGaV/4DFYAjP42Adj
-	 eo7KalL3ZaNyJuj9BlaiurfjprS9l8gWKalTXRsLslZL7d4AD2w64HvYkjJ9f9M8OBdUl
-	 polhL7XJQ7IRXdD7j73fA1LHn1aScSc0NFoZllo+sMm3Btny4Nt9Upku4ApTqMKKQ+dbR
-	 vaBq85yAgyeB2ZB+BmvaSOeQLWqrwt/NQLZtEpiWakKwA7UZleRvNwF/4FDY4tj4N0/5R
-	 Nv1Frjv8XkihQTuKp1FonwywgaWnR/UFNBlxYgNHQTlWcwhaSP/cNTx1wY2JYIpcpng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291697;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=0WFM4szt259sn5YE6aP77Jho4wdcjWWJ0Oo8h70PKQs=;
+	b=fbttoR/EUKAw0GuvpQvhx2kzRlwhkndBuTvFW5YSjh0WYwnKLFoAeRl0CNypoyNkK0EP
+	 MEsDb0UyDi/+BuOPRaGPIhOnckQ7FQ9NguWray2jIc3h3wKObEvd41tuBG08hH7oMQQ/Q
+	 +tJn6XmgnH5Rnc0B69xXbigfJyHEydTfMoauPflzSNyf93J0J25gXWwLJ/xTDtAwxNJDg
+	 whOn4ZORwn+yQq2Uc82PsL7ty5NIHth7OFNpvNrtvFHb4kx3vR87LRUQcO4bki2AmbL7r
+	 ++K/Qh4NG67NEIsz0ESuhNRP3UZbxR5ojDKhWYx9khr6/+NyAI8Q+nN53ohi18hX+XQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=qOEOh2hK;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=M1plgCJJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
-Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hI7uQpRH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFDE606A33A
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 09:00:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EFDE606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E7D606A337
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 09:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E7D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=qOEOh2hK;
-	dkim=pass (1024-bit key, unprotected) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=M1plgCJJ
-Received: from pps.filterd (m0246630.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B312Sul2473944;
-	Thu, 3 Dec 2026 09:00:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=MSDsvXaX9P0wIF+HS6KWlZRlsSsTriLWnvPNTxUkR5U=; b=
-	qOEOh2hKx3VH1HBhoqUrwXCV9/7nX2nhiqlKeo+MhBKRW/8O4aGl7PTK5LiAq/HW
-	dZE+HE1lfqiTMfL2WmHVkxa+16qHDnodWtiTg1mtMdlAy59hm45NEKFHl/0d/2EP
-	uR/mVKgW6E4ckCotP+6cp8ZxnLdaXgVZG0reEGjo3Bg0V/COAuOoivxFBdfuziCn
-	PHys+vRka1uGRUSbgFdhzrcsXiDAfO5/BE5m47PRqOdO6hic1/OmdTnwx5jKfYa8
-	LmAS5DRngMXYBAwPcYMqXqEqr3ahvqfPU88seYkwsA7Auhh2KnU2qKzK2gDhP0bU
-	L0R5Dj2Sn7uZu/kZ2/fQ1Q==
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4ja827taj2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Thu, 03 Dec 2026 09:00:03 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6B38mPtR292649;
-	Thu, 3 Dec 2026 09:00:02 GMT
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11012035.outbound.protection.outlook.com [52.101.53.35])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jb3ham97k-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Thu, 03 Dec 2026 09:00:02 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aVi8WDvRLHp13K5xid6IMqbZsFyIVPqH+2n8eliVjdWjeKagqthKEXfuNBYHz2iShR2O4IaAuyFYuwUCz+eEygjA24DjIcMHGBC90XfuapnWohd4vCtcr9FCJD9mT8Y1AmVDf9sqNO1t4vaLLYFeD3wvdvxUmZ2PaqsfugWZcTJSBJ5dUZUWT6ImStknHaYcmMsnKtbGxlLVziAkKR8ISOvRNeeTgL4FWAgpe6HW7MRfwp4Kw4z9SxvhMgX1bQYQN/plbGwTzbOC8Qhhph2tS7FkD5MalehwAOupbb4PDK1IsyWobBFFmU8HZAwr2bFQUfxT7KszfHIDkdTlRiHgUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MSDsvXaX9P0wIF+HS6KWlZRlsSsTriLWnvPNTxUkR5U=;
- b=lcgutaEI2/nOQdusGBgik5AGWkCESLLmdUTRb1sMSO2N7LH8eQlx9XbcH7v/rQ3eP3u5tZrTxPVsgScOo5X/7JeofQuiX3pG5mRHvo6R5Tlqx5aXTzQ1Yr7WACvT5qXSdMZWBumBliPi4W1bNlpW4NPWIC3uFmtlfq8p7NVYKBuLdxhctCAEewVgYmU1yrwHruXJM1kILoubLjepm3QJUh8fkvjaXYBkb4QGMUWZmpOvudfHH/VqcT4gtBfB7eU6CQHRAMWrG9ehidiI0gSRZisDU6hCuQ+Bj8JHhoANBagu+bBefOwn7xCXENYvSqv6q4Hq4ikjAR8Xg0UekxA12g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hI7uQpRH
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-93f269e335eso1604418685a.3
+        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 01:54:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796291696; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UCnEJZvm58mOTJx+HvT+Q4x7KO13y8jY3p5KUvrqJ1+89wLb25vASJIcnN9OVZmt8K
+         6AszBhGYJ6xjJ46KRcKZqA0VMjrZfvd/TtjkdSzxswKNVlxAougm/F0zgUq6JbhDh1br
+         gM/8OUad2onTu+CLzTbKx6GuEZzO2Q/AgCdIyFi7f3S/dIZ3Cyt2N9DpJMHpv7KhkQNE
+         SngFnQph9Vt5FPWTpLVB9YKBb4fYeQwb8CwyIrrmPOpXhOYVtZJ2aTMGPW1cbvaSHiWO
+         9AD7ZVCplbl3TOhfnxXliH561SuVZ1z9oyUnSniDTnZO66fiesG6OERYw/Gw8YUJllHS
+         y2eQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=0WFM4szt259sn5YE6aP77Jho4wdcjWWJ0Oo8h70PKQs=;
+        fh=c++Zx5fBs+C9FRCmEs/oWwlBIojdwBzTQL4toq58+/Q=;
+        b=pZt5xaF7YD4i/HJ9uWiGqYtwrnx4K1JatN5Hs5xLPRx1uOETK/ra6IqfQQ5vNsIlGO
+         toigGiJ8lruHfj/TfezJvikDHlr7s2NQjOYXrbiWWsIwUI3zxhHeZFZ1EBioGcASFLtf
+         BymXEGNa/FGpfBBx68pmlVB+0V3wwbriZzcqpkP55Jf16ItkZ6lMGg3aX7YSHsBGUlxi
+         SEbi0veeAi5hT3IrOSjR/zMaEo3NmCw3aVegquCkodm1VVgFC3NkZrgaPi02ysurpAOc
+         ZwYYOhD0pGie9A6srpyoFPtTvYxyfTX81DLmmnULX21HpUKg0f4ctfc6s3kDds4OgTdx
+         Hiqw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MSDsvXaX9P0wIF+HS6KWlZRlsSsTriLWnvPNTxUkR5U=;
- b=M1plgCJJaAqxgw2tXOY4GzhzSu9wcUHEahTpHZxYMOtZeGNqdmjmy1qppYJ9LxnmVP5/cq2K1wI8ckQWdo/DfF7XDYLyS6pEJB79AhkZbdNy/ayaXrgxHNSnvg/Y6zxOpiLcW8cEKGd8Cm7pk1d2zDGO7kFJDoZ6cbYK/rqtvQs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from CO1PR10MB5506.namprd10.prod.outlook.com (2603:10b6:303:161::7)
- by CH4PR10MB8049.namprd10.prod.outlook.com (2603:10b6:610:240::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 08:59:59 +0000
-Received: from CO1PR10MB5506.namprd10.prod.outlook.com
- ([fe80::da72:a0a9:5f18:cda4]) by CO1PR10MB5506.namprd10.prod.outlook.com
- ([fe80::da72:a0a9:5f18:cda4%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 08:59:59 +0000
-Message-ID: <7b0f7feb-75d0-4041-9660-3b53b6c177ec@oracle.com>
-Date: Thu, 3 Dec 2026 00:59:58 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
-To: "Michael S. Tsirkin" <mst@redhat.com>, fadouse@pm.me
-Cc: Jason Wang <jasowangio@gmail.com>,
-        =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>,
-        Linfeng Sun <linfeng.sun.dev@gmail.com>,
-        Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
-        virtualization@lists.linux.dev, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
- <20261203035348-mutt-send-email-mst@kernel.org>
-Content-Language: en-US
-From: Dongli Zhang <dongli.zhang@oracle.com>
-In-Reply-To: <20261203035348-mutt-send-email-mst@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BYAPR05CA0053.namprd05.prod.outlook.com
- (2603:10b6:a03:c0::29) To CO1PR10MB5506.namprd10.prod.outlook.com
- (2603:10b6:303:161::7)
+        d=gmail.com; s=20260707; t=1796291696; x=1796896496; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0WFM4szt259sn5YE6aP77Jho4wdcjWWJ0Oo8h70PKQs=;
+        b=hI7uQpRH89SUoeHy3gsNe95DHAUWqhHZwiQuqEVfspfryaxo6SHalY8GuqkJTH5N2F
+         qO2sdhZZ8rf734r4L4knm0c2F5yzLR36trs6zhWWc19LJcKQhC7POBlHbwa/813SyAGw
+         fCqv+Vn9ESX5eEOrNijfIZ/OOv2W3nRrpotj93pdauQQyHfYde0dIuBrYTAWb5XFkrZv
+         Hhs8IehMVr7LzAzcdC2+nUly3lmVufebw973gK18qeWXvy6S9/R9Y1VcF7Yhotnusnla
+         FowFIfoeYsSFlBz96JivYKStzJGBaRzCRhgptw9iHxMfDka/UXqjlMfFF4Vc0m2sl0YE
+         QTuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291696; x=1796896496;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0WFM4szt259sn5YE6aP77Jho4wdcjWWJ0Oo8h70PKQs=;
+        b=JhUvzo9kJhPL0kTY+jEgc2/tRRVObYjH6VBO0qlZ8oFoicLweC4kV6sGktUUfcRKo+
+         GI+qEAnTG1sp3V92LoWceTMCdXOxysJ/+Hyu0w9asyPaeuXvKaWDuti5TeJq7a7XhOFP
+         AItAAzWZxVgkkClTRI0rQTWDzjbFjxCEZoz9EyWlmi5lKvZyByVBDk8kmRIOE36pO3tM
+         MvAoZtx0KcysLgd/igOFB7NDkv/+8jBRKx/zWEbkM1k44UzbmWwC87++IfsJuFLbxaCh
+         dZ1plGk9cGRAIRT7mveY0ihQZPBoBZQ+Quu5kDOpRd2y6tVbv792X82RDPDBNnpau6uZ
+         lssg==
+X-Forwarded-Encrypted: i=1; AL+hErGd+4mVFWmOG1ko4uQrRoO3SydmYm9Vnj4xppCaLtAMjcn2t+yhP5bD6ngVajSWo2ShEYzyNkUmXxC4UuAq4Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+xRyVCosPzgtaPhZHP0IfL/zV6NXNKkwNKrpe2oyB9dP5hhJQC
+	eAlQ7otpUX8V6y55yUjt0gonKv5dNsq7BruimzKfYKK1UoSEe4aGxk0dG0drfen3oZETlm+cCKC
+	rXVgYjEfe6iggMG4MqTiXKW1zTa4wVd0=
+X-Gm-Gg: AZFdTZcbSM3T5JnMxrh3BkjgYrdj7lto0tz7tVzcqryekWBy4huuRtAjB6qoYvAyBDR
+	yYqX7Zv3SJdqr28jGpK8R0AnTccVt5Eg/VNWSBWmMlihm55Z8mui2hxqJdfXi/uNdXGnCzSv7uV
+	ar3hNLvpY1TaJaKxKh1/xYrhamWf16KCs5FF9mtmfjQwkYbBWzd2UDVLrl9u5JS7Lqdt1uMYDkG
+	h41PT6veY541IbwFUc7rfHaLS+inpSXuiuAKBWZK/pSNoqCZSolrekQu0yAUsPdvFYIC8R+Xna4
+	CZEXhQjkreNP8KF0+AP/xB5bNt4F2O0gblYa5XgEXzG/Ed+LfzeAPoi/nstgbkxMQEAR3rRF/Nu
+	0E+kmu6Q3KPMCJYRVr+DDTzkg1m/0rApsu2scv7CAVPKl9RTpbolY4QckClOvHd6es47lgRk=
+X-Received: by 2002:a05:620a:2856:b0:93b:d7a1:ba16 with SMTP id
+ af79cd13be357-949bab28427mr8273064685a.65.1796291695026; Thu, 03 Dec 2026
+ 01:54:55 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -135,186 +103,666 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR10MB5506:EE_|CH4PR10MB8049:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9dc90cf2-0723-4bbd-49f0-08df511bcf66
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|4143699003|6133799003|18002099003|22082099003|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261009223027099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	qluFcv3XjIVsh0S+ijNcHjQp6+bt0gcSJMnvHzCTvPRTQRW4b37vnenckW7Xy9OPDSwLHN1Bud7SSKg2d66WuGI3C1gtOjo6s3pEkY2r02ZeFnZY7dRtQgsVKH6DJhVqAdiQL7WXbN+OsNHR+ijcbPGaQMhBilTzMMcx7gn/s5VAQ6JJ605rO7hi7sKw3tPDO4WZoiPma1G6285G+WOz7xfQYkWRTi20TAbMyciAxOc2I4DUudiFN9qQz3MzCCNT7VsV4DLIUw5lRGcxnHRbxJTFPGg5MTAXzl5xF53JgJ4+eGgJKff8/D19aBDC0qXr0yYNpWF/G+G9gn51icsaQrcBHypty9gFblwKGr4nMX19eFXnmbm69v1CZ/CYcu6aFo7Fx7iFqrSE1arPaEBHrJLpQAK3Ty/BscqUzbQLGmm/hmzZFNdjNvK9jGbbJ0S80pEY7v2+VUeohPZQvKJZYbiEcKgCe9ZJqXLIlgdZmMFL0MDNbIoMEIy1AoLMSxreA/AX4qE2gOvDoqzglrpmaY8F32G/9XnUfUWXs8Talp+8kVh8eiWiynBSs2S8oHQXO7+ax5fyN6lToy4Ys9ZRE8X5nASoZ9C4wB1qfUHT6tqfXEvJD0WwihT8tWlM9QK+f4gjRJBX88zvhWoNWjaZpbOo5IASzRO5YnGQAErewHk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR10MB5506.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?My9PWUJYeitNNWVGMjZObmt4N3kzV1UxcE1VcE1lRzIvU3lJNktUbW5zRTRT?=
- =?utf-8?B?UmhQbXpSWlBKcUJxL2ZUcURLVmZLS3p5VGxyN3NFUUgrdTRLcDRZQy9pZGps?=
- =?utf-8?B?YU5tR0Ivd1lSM3ZYb1ZvOWdIZ1h1V3V0TWQ5N21acnQrVTl4Q1pibGhlTXYv?=
- =?utf-8?B?c2VRWHo5R0VCZmpMUlB1UmdKcC83UFBZUDkxWTZkN0lpSnJENUY0ZC82Tlpo?=
- =?utf-8?B?NVNRdk12OVNJcUdEWENkbk1FcUdzY0FMUDlKendZam9iRVpYNjFMNmh3M1Vi?=
- =?utf-8?B?OVUyWWhvTEo4VlJ5UWZYb1VsRTFtVWRUQk04QnZ2emdCNlp1RTV4NTFNWThM?=
- =?utf-8?B?a0VjREIxWHpjcE5tV3ZuZGd6YVpTMG45ekV2L3gyaG42d0YvbWV6VTlBazM5?=
- =?utf-8?B?MmVoZ1g4M2szY2g2SzEyOHc4RzBsY09EN3FnaUYwRVFydjJqbXJrZHBzcCs2?=
- =?utf-8?B?YU9idklQcE4rV3d1VGVubkNBUXJNNUppaWRPTUxjamNJL1UydmlPeGIxTmxY?=
- =?utf-8?B?eUEyL01qaDhvR3ZvV1BFSTB0UzZOZ0F3ZjZ1blBoNGI1S0VqekFyM2tIREkz?=
- =?utf-8?B?QTdwNE9xWER1SVF0V1BCVVVBVFk4WFNmSHBXc0VGc2RSM2oxSVpDL1REempJ?=
- =?utf-8?B?Qy9OWDhWOUdkWHk5amFIeUIzUUNGM3czTUhSSmNtc1E3RkNYN01XZUtILzNm?=
- =?utf-8?B?bWNyZXJXVGdzSzFIUjdHOFdaTktnZEZKQUhJTkFiNkxZaVFyVGJQazJMOSs2?=
- =?utf-8?B?cXVLMlN5NUs0ampnK1dGWXFFb1d3c0Z5ZGg0djc3Y2pTaWZQVWcvQ29INGtP?=
- =?utf-8?B?cHZPcy9qZnJtR2VxVDhUWmt2REl4ZW1WS1hucFlsKy9Oc1pFTlI0aU9DK1JF?=
- =?utf-8?B?cGpzeVUrN3QvZ25GdEVWeExnbjBYN1NCR0NpK2F2TURTbnZTSnk0RGhMeGVR?=
- =?utf-8?B?bW1oUjYvSmIzeHQ3anpWaHIyUWxGMUdIWVp4NlZEdjg0WktSZ0V2L0d3MitW?=
- =?utf-8?B?cy81OGYrcm9VVmd4RFlLWUxYZHZNakNENXliZWQ2S1B0Vk1QTFpPb0k3c1JV?=
- =?utf-8?B?cEsyMWpyNnFlWFFLMURTcW9OZlRaRnZTdzY1am9ndFJzejkvSEcvbEVNQ1F6?=
- =?utf-8?B?bmYzODdkd3hmYk1NdlE1SmIvdE1tOEt6a0dSWG1laVk5c0lPVE9ZbTR1ZGcz?=
- =?utf-8?B?clhzOGFYNUNTYUY2RXFDMmg1b05VODI2K3JRL1JwL0ViRWZLblJEeUU5MVV1?=
- =?utf-8?B?LzJpdkhFYXhlZndyT05PWW55Q3dFbUlJdzdiejArYmxoK29CamdJS3BiYWt4?=
- =?utf-8?B?V0JZZzFnaDB5ZlJvcGkwOXowMXlWZjQ5UXU1YkJmMCs0b29Samc2eW5RMFI3?=
- =?utf-8?B?TVlGTktlMExSZVhQR2JVck1YblUrdkhmU3FjMUlUNW1HNGNKaVNHM0ZZVlRD?=
- =?utf-8?B?WThORXgxVzEzNUNTUjljWmJyTnU3bXpiTHpYR0UwRmJ5OTNmKytvRVpYTi9F?=
- =?utf-8?B?ZVNHSTgxYVBvMzJScTZ0ZGlrRllmdnBoUmtIWE4zQlQ3bU5VK1ZBbUlwZG9r?=
- =?utf-8?B?MU9pZm0vVGQ3V01nM044MUFoK09BTlYzdkRGa1dPcUdpS3kvSHhkS0RvK3RZ?=
- =?utf-8?B?UVB0cTdnWU40MmpROFBlbHF4cTBPOUMxcjducFdnSWlmWWdIaGx6K3kzWVVN?=
- =?utf-8?B?WEJZbHlEanlWQWpEckFFaFY3RHhoQ2daV2Y1RDNvZVBnNHVmM0pwY2FvWUE3?=
- =?utf-8?B?cWtSZ0tXc3lwTEoxSFRIRWpMaGpHZnV4U1czVHdRL0J1ako5Slk0dXIzMUk3?=
- =?utf-8?B?TnlCUHA1dld0b3lwcy9SNTR6RmFZUWVsQnZLSmtMeWYvMWRrK041ZXZ1SXhJ?=
- =?utf-8?B?K1lGS2dST0VhZm1kcjg1WGI1NVFDb2hraWcwVFFKQXoxL1N3UGI4cksvYWtV?=
- =?utf-8?B?a3V0aGRWYnUrMDVEUGtDeW5IK1ZzMUJ6VWc0TWxqWFZzODlrOTRNNDNKVGwx?=
- =?utf-8?B?NC9WdVlDQzJyN1pGZHBYS0N1Mk1SaFJmNGpuVjdtbitCenlqNE9VYUFibmQw?=
- =?utf-8?B?eTR6SEFxVUJqMWdsUkc1MnJUTG1oYzJZbFN3VkxmUEg2WGpTaENwQWhhaXJ4?=
- =?utf-8?B?T3VrLzhhUWFRNmdOYWYyUXRLTFpTRkxad2VOejVDUXVvNmRobGM0NTBlZktB?=
- =?utf-8?B?WWk3M2JUQkJGd0NFZFU2WEdweDFhM3RNM0xwYzBvVjRNN0lxQ2wzZ0NHUHR1?=
- =?utf-8?B?NVAxQXB3M0ZWNmpFaTYwV3IxaHRLbEMvNitiSmlCbkMvQXdic1JLakF5N0d1?=
- =?utf-8?B?dGZwcGZFSjNwcEFqT3B5MDZzRFo5REpiemtZbXVXVjhBZVExNTZHZz09?=
-X-Exchange-RoutingPolicyChecked:
-	KsHZrB4MpsiEVeIEawupVVICqr2i6Nr4aJHnVvs7dQi1U/Or7ehKURrRM4AwsvvNosK4ptMzPpGjmOOYQmdouk29dWEKfOfw1aUkgmyn8y/6JAy6SZ5fEBDvN5JbmWX7UMsEenGbZUxj/RaMrM45aAX2CdWohS2+EKjeaNyJ5/1VLV/KBtV+j9bzclqU4qCB/tuLQhsj4m89YyEG+os+KktLGPRkmebln53XWYcJo687D5jn6tpyAp5ZlVavfAhVFblBP/eRznpz0UqFdhDtY/P6fi1Xv9glV2IHeQnFq9Q68wvpM/rymHhbKEvBbxPl6932x1qofSPIsWXW4BNG7Q==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	AURKbSVjgR/Vxa01npx4I/vfQy3FRp2oeY6onIw3WEeDquv02OyGoYQME97VQugzjMuVwB2cUQX0qZF7SVbPwNkygOZUFc1C2T6G+rIiHp8B7KQuDtLwhrn5rxkqbsTDcvpm+uIT0Pcbk1VxEzqqBUg7l9saj4yMnvMs4lSrL2VALUr/4sqP9BEvtQu+ir425qnHBQ+l+uTbkUHKJ5UU+hxpWNE/RVYoCm7q/30TjuFj8fRBhK9WCjVoh9MokLzCPmyJbGkPFdu6/lLV+y+rrytQzMYSIOuCX4bD+jmAVwU+ySLeZvQcXbtl/l/5vqrQ+35NlS3M4f7L5hNrDGXmeDPnw6+s+MB+TzE1fZxivzhjTsCSFSYv+Sh/4+uQY4mev8hEVBiRJC1lFn0Wl4PNqe3xgpZgT9o7J/zRYOhxAuk4CMQfE9dS5tp4KjtCSfUHcaDxKIoJ2K60Wyw9f3amb5DgWfDYgC+TIzHG77BeQg/gVvVyZwn13IejTmVA85zOtODyx/aAr5ZgqyxQa9pMIA2UJnhLIjCpueo0xXyHrgymHdh/WyYl03vkiBxoRDZkJPIymYsziV6F8Qh5nTELvWJnUdi/xS5bEgIAaQ3/ACY=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9dc90cf2-0723-4bbd-49f0-08df511bcf66
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR10MB5506.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:59:59.6888
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BeYhGgzYRFKXjXnLYL0ZTkEe/TKeaMltXDLTt2zQDna20VyhTnqi7r5Qr3ZDihlU2OGpo+ahBpg8BlftoQaHJw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR10MB8049
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- adultscore=0 spamscore=0 suspectscore=0 malwarescore=0 mlxscore=0
- phishscore=0 lowpriorityscore=0 bulkscore=0 classifier=spam adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030035
-X-Proofpoint-ORIG-GUID: HADFf9LJGGWekqvYnVTXBqFvhcUBNM7D
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNSBTYWx0ZWRfX3bHRx+ZgP6YO
- TI0QMvMp+b4UlxQBwxkZAOko2LmWhsO/zHZfQsvixtGQ60iwEpfBdgBvFMk9QKpxU/LaWSAJtC9
- RXBlZ/qJCWzqifM56lNyjWUGYsXaC4n/SSE80JrnkY0oliwq/D1W
-X-Proofpoint-GUID: HADFf9LJGGWekqvYnVTXBqFvhcUBNM7D
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNSBTYWx0ZWRfXw8ZhHfeCCw5s
- 6RdgKNKZ79P8k7VKJDyY8Wv1PwvxwcDo3Kd/Ra4V2awan8zYoFrQ3KTIAd7MV29SbO6Zz9fsGeD
- dCLwS8I0NiVN15sMs3IRk/Yi+Fg8Ry6DoSwT4il+YAv/c1Q7uiUcAe+WqYCr3jEwwfGIUlnA7Ou
- GLc8He49T2n/ahNTMMlAo+Vz0mMYY4AVPWFYsneiOdhHwgzhKxbNjXghyKBxfBBfaToRzSkkluy
- wQApXV0IkEYXz+rLEhzSbxU7oZYCGVfKzMnsgFGprjwoFWfS/MSoB7lnEP0bpynGcGVcWglBnrH
- GMmcVO4aJaaxq4gnOOh7jwxoJ8lGMyEW+LySnCwjtpRegq7DwCNPVutnIMpA3FKlgunAOB88+dw
- 7I3rdwHbdE1KquNCz7A36QTIN0i6k3NtMMLcGLtvGqD7UmFb08H87IfPyspJbob0FHZIjnK55jV
- +u+Pmb/hsv29i3xQvzw==
-X-Authority-Analysis: v=2.4 cv=BNwmP1QG c=1 sm=1 tr=0 ts=6b112f93 cx=c_pps
- a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=x4eqshVgHu-cdnggieHk:22 a=VwQbUJbxAAAA:8
- a=9Dgy9lkZ-QtiWBfH0uoA:9 a=QEXdDO2ut3YA:10
+References: <20261127062700.29387-1-physicalmtea@gmail.com>
+ <20261127062700.29387-3-physicalmtea@gmail.com> <axAa3U8J1jviZ0y1@sgarzare-redhat>
+ <CAJwVaM+pnmwSxhWkGWS73+4RSr04yUOHxrs3kBk8ZGKRJQ4-JQ@mail.gmail.com>
+In-Reply-To: <CAJwVaM+pnmwSxhWkGWS73+4RSr04yUOHxrs3kBk8ZGKRJQ4-JQ@mail.gmail.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Thu, 3 Dec 2026 17:54:19 +0800
+X-Gm-Features: Aa3M54rBTrSyqXkKasu6VLaf1_ZbbAWbPf7hGjaiirM-dIBEbkumzoVqMsU0bmA
+Message-ID: <CAJwVaMKLDv6RVJ07A2BTTSnNx=ySeOKRxE-MicpPxNZ5+7HMGA@mail.gmail.com>
+Subject: Re: [PATCH net-next v6 2/2] vsock/virtio: amortize RX socket locking
+ for stream packets
+To: Stefano Garzarella <sgarzare@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@gmail.com>, "Michael S . Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Stefano,
 
+Following your earlier comment about the leftovers, I took another look.
+There are indeed still some leftover pieces from P4/P5 in v5. In
+summary, the following unnecessary parts should also be removed:
 
-On Thu, Dec 3, 2026 12:55:20AM -0800, Michael S. Tsirkin wrote:
-> On Sun, Nov 22, 2026 at 09:19:07PM +0800, YanXin Li via B4 Relay wrote:
->> From: YanXin Li <fadouse@pm.me>
->>
->> vhost_add_used_n_in_order() plays the batch of used-ring writes back a
->> second time for dirty logging.  Commit e244725e86be ("vhost: fix used
->> ring index wrap in vhost_add_used_n_in_order") masked the index in the
->> descriptor-publishing loop.  The dirty-logging loop introduced by
->> bfcde6b64769 still uses the single-subtraction form
->>
->>     next = start + nheads[i];
->>     if (next >= vq->num)
->>         next -= vq->num;
->>
->> If the guest refills the available ring while get_rx_bufs() collects
->> one mergeable-RX packet, that packet can consume more heads than
->> vq->num.  get_rx_bufs() permits up to UIO_MAXIOV = 1024 descriptor
->> chains in one call, so a single subtraction is not enough.  For
->> vq->num = 32, last_used_idx = 0 and nheads[0] = 64, next becomes
->> 64 - 32 = 32, which is still equal to vq->num and out of bounds.  The
->> next iteration then logs
->>
->>     used = vq->used->ring + 32;
->>     log_used(vq, 4 + 32 * 8, 8);
->>
->> which starts past the end of the 260-byte ring body (4 + 32 * 8).
->> For a used ring placed inside page 7 at guest address 0x7ef8 (so the
->> entire 262-byte ring occupies [0x7ef8, 0x7ffe) and
->> vq_log_used_access_ok() validates only log_base[0]), log_used()
->> marks [0x7ffc, 0x8004) as dirty.  log_write() then sets a bit in
->> log_base[1] for page 8, past the single validated byte.  On a
->> vhost-net RX queue configured with VIRTIO_F_IN_ORDER,
->> VIRTIO_NET_F_MRG_RXBUF,
->> VHOST_F_LOG_ALL, VHOST_VRING_F_LOG, vq->num = 32, and
->> log_guest_addr = 0x7ef8, delivering one 8 KiB frame consuming 64
->> mergeable buffers followed by one 1-buffer frame in the same
->> count = 2 flush writes
->>
->>     log_base[1] = 0x01
->>
->> where log_base[0] = 0x80 is the only byte the kernel was entitled to
->> touch.  A guest attached to a vhost-net backend with dirty-page
->> logging enabled (for example during live migration) and a small RX
->> ring can therefore corrupt dirty-log bitmap memory that the VMM owns
->> outside the region registered for this ring.
->>
->> Wrap the logging loop index the same way the first loop does:
->>
->>     next = (start + nheads[i]) & (vq->num - 1);
->>
->> vhost_vring_set_num() already enforces that vq->num is a nonzero
->> power of two, so this is well defined for every accepted ring size.
->> The coalescing invariant is preserved: if a run is not flushed,
->> next == start + 1.  When start == vq->num - 1, start + 1 == vq->num,
->> whereas the masked next is always less than vq->num.  The run is
->> therefore flushed before the cursor wraps.
->> With this change the same vhost-net configuration publishes
->> used->idx = 65 and confines the dirty log to log_base[0] = 0x80,
->> leaving log_base[1] = 0x00.  The mask keeps next in [0, vq->num) for
->> every accepted power-of-two ring size.  As a bounded cross-check of
->> the index arithmetic, a Z3 model over ring sizes {1, 2, 4, 8, 16, 32}
->> and buffer counts in [1, 64] finds an out-of-range result for the old
->> subtraction (vq->num = 16, start = 15, nheads = 17) and none for the
->> mask within those bounds.
->>
->> Runtime verification and fix validation were performed in an x86-64
->> QEMU/KVM guest running mainline after v7.4-rc3, with Generic KASAN,
->> UBSAN, lockdep, and DEBUG_OBJECTS.
->>
->> Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: YanXin Li <fadouse@pm.me>
-> 
-> 
-> vhost: reject used ring batches larger than the ring
-> 
-> 
-> is in stable now, and seems to be the most comprehensive way to address
-> this class of issues.
-> 
-You meant mainline tree instead of stable?
+- virtio_transport_sock_has_psock(),
+  virtio_transport_rx_batch_can_receive(), and the associated
+  single-packet fallback branch.
+- The redundant buf_used + len check, and the unnecessary can_add()
+  check for an empty batch.
 
-Thank you very much!
+After these changes, there will be only one additional
+trace_virtio_transport_recv_pkt() call site. I wonder whether the
+trace_virtio_transport_recv_pkt() change could be deferred to a later
+version. I would like to ask for your opinion.
 
-Dongli Zhang
+If you think the above is okay, I will make these changes in v7.
+
+Thanks,
+Jia
+
+>
+> >
+> > On Fri, Nov 27, 2026 at 06:27:00AM +0000, Jia Jia wrote:
+> > >The virtio-vsock RX worker looks up a socket and takes its lock for every
+> > >packet. Retain the connected lookup reference and socket lock across a
+> > >bounded run of STREAM/RW packets for one established native socket.
+> > >
+> > >Reuse the locked socket while packets match the same flow. Finish the
+> > >batch on a malformed packet, flow change, non-RW traffic, or a change to
+> > >the socket state, transport, protocol, sockmap state, or receive buffer
+> > >limits. A connected lookup miss falls back to the existing receive path,
+> > >which can still find a bound socket.
+> > >
+> > >Limit an uninterrupted socket-lock ownership interval to 64 packets and
+> > >64 KiB of payload. The payload limit is one
+> > >VIRTIO_VSOCK_MAX_PKT_BUF_SIZE. Small or zero-length packets still incur
+> > >per-packet work, so an independent packet limit is needed. The 64-packet
+> > >limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
+> > >than a protocol limit.
+> > >
+> > >Beyond these limits, a larger batch would only further amortize socket
+> > >lookup and lock/unlock operations, while virtqueue work, validation,
+> > >tracing, skb ownership, credit update, and queueing remain per-packet. I
+> > >therefore expect diminishing returns while the uninterrupted socket-lock
+> > >interval continues to grow, but I have not measured larger limits yet.
+> > >
+> > >Only the guest virtio RX worker is changed. The benchmark exercises the
+> > >host-sender-to-guest-receiver direction, where this worker is on the
+> > >receive path. I have not measured the corresponding worker and socket-lock
+> > >overhead in vhost-vsock or vsock_loopback, and they use different worker
+> > >and locking models. Leave those paths unchanged pending separate policy
+> > >and validation. I plan to evaluate vhost-vsock separately as follow-up
+> > >work.
+> > >
+> > >Performance:
+> > >
+> > >These results cover both patches in this series.
+> > >
+> > >Tested on a single-stream vsock connection (one Guest receiver thread on
+> > >CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
+> > >accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
+> > >
+> > >For throughput, vsock_perf runs on the host as the
+> > >sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
+> > >using blocking recv(). The table uses a 64K buffer. The virtio-vsock
+> > >IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
+> > >payloads into a bounded, deterministic window and avoid long runs being
+> > >skewed by host background noise or virtualization scheduling jitter,
+> > >transfer sizes scale proportionally with the request size (64B/64M,
+> > >256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
+> > >recv() size and count explicit; vsock_perf's receiver uses poll()+read().
+> > >
+> > >End-to-end RX throughput
+> > >(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+> > >
+> > >  payload  baseline RX  series RX  throughput change (95% CI)
+> > >           (Gbit/s)     (Gbit/s)
+> > >  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+> > >  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+> > >  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+> > >  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+> > >  4K           3.5175      6.3239  +79.78% [+72.79%, +87.06%]
+> > >  8K           4.1183      5.6867  +38.08% [+31.06%, +45.48%]
+> > >  16K          5.0155      6.8346  +36.27% [+31.12%, +41.62%]
+> > >  64K          5.0541      5.8403  +15.56% [+11.12%, +20.17%]
+> > >
+> > >Fixed-syscall stress test
+> > >(receiver recv() size = sender write size; Gbit/s):
+> > >
+> > >  payload  baseline RX  series RX  throughput change (95% CI)
+> > >           (Gbit/s)     (Gbit/s)
+> > >  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+> > >       recv() calls (baseline/series): 1048577/1048577
+> > >  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+> > >       recv() calls (baseline/series): 1048577/1048577
+> > >  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+> > >       recv() calls (baseline/series): 1048577/1048577
+> > >  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+> > >       recv() calls (baseline/series): 1048577/1048577
+> > >  4K           2.9234      6.3365  +116.75% [+110.78%, +122.89%]
+> > >       recv() calls (baseline/series): 538537/525565
+> > >  8K           4.0430      7.1193  +76.09% [+69.04%, +83.44%]
+> > >       recv() calls (baseline/series): 276901/264412
+> > >  16K          4.9182      7.7688  +57.96% [+54.40%, +61.60%]
+> > >       recv() calls (baseline/series): 147674/132088
+> > >  64K          5.6683      7.1636  +26.38% [+20.49%, +32.56%]
+> > >       recv() calls (baseline/series): 50615/33343
+> > >
+> > >Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+> > >---
+> > > include/linux/virtio_vsock.h                  |  23 ++
+> > > .../events/vsock_virtio_transport_common.h    |  40 +--
+> > > net/vmw_vsock/virtio_transport.c              |   7 +-
+> > > net/vmw_vsock/virtio_transport_common.c       | 268 +++++++++++++++++-
+> > > 4 files changed, 297 insertions(+), 41 deletions(-)
+> > >
+> > >diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
+> > >index f91704731057e..748633aa0cc81 100644
+> > >--- a/include/linux/virtio_vsock.h
+> > >+++ b/include/linux/virtio_vsock.h
+> > >@@ -282,6 +282,29 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
+> > >
+> > > void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > >                              struct sk_buff *skb, struct net *net);
+> > >+
+> > >+/*
+> > >+ * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
+> > >+ * lock and the reference returned by vsock_find_connected_socket_net(). The
+> > >+ * caller retains both until it calls virtio_transport_rx_batch_finish(). An
+> > >+ * empty batch owns neither.
+> > >+ */
+> > >+struct virtio_transport_rx_batch {
+> > >+      struct sock *sk;
+> > >+      unsigned int pkts;
+> > >+      size_t bytes;
+> > >+};
+> > >+
+> > >+static inline bool
+> > >+virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
+> > >+{
+> > >+      return !batch->sk;
+> > >+}
+> > >+
+> > >+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > >+                                   struct sk_buff *skb, struct net *net,
+> > >+                                   struct virtio_transport_rx_batch *batch);
+> > >+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
+> > > void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
+> > > u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
+> > > void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
+> > >diff --git a/include/trace/events/vsock_virtio_transport_common.h b/include/trace/events/vsock_virtio_transport_common.h
+> > >index f1ebe36787c3d..53a4c9ec47dae 100644
+> > >--- a/include/trace/events/vsock_virtio_transport_common.h
+> > >+++ b/include/trace/events/vsock_virtio_transport_common.h
+> > >@@ -88,24 +88,12 @@ TRACE_EVENT(virtio_transport_alloc_pkt,
+> > >
+> > > TRACE_EVENT(virtio_transport_recv_pkt,
+> > >       TP_PROTO(
+> > >-               __u32 src_cid, __u32 src_port,
+> > >-               __u32 dst_cid, __u32 dst_port,
+> > >-               __u32 len,
+> > >-               __u16 type,
+> > >-               __u16 op,
+> > >-               __u32 flags,
+> > >-               __u32 buf_alloc,
+> > >-               __u32 fwd_cnt
+> > >+               const struct virtio_vsock_hdr *hdr,
+> > >+               const struct sockaddr_vm *src,
+> > >+               const struct sockaddr_vm *dst
+> > >       ),
+> > >       TP_ARGS(
+> > >-              src_cid, src_port,
+> > >-              dst_cid, dst_port,
+> > >-              len,
+> > >-              type,
+> > >-              op,
+> > >-              flags,
+> > >-              buf_alloc,
+> > >-              fwd_cnt
+> > >+              hdr, src, dst
+> > >       ),
+> > >       TP_STRUCT__entry(
+> > >               __field(__u32, src_cid)
+> > >@@ -120,16 +108,16 @@ TRACE_EVENT(virtio_transport_recv_pkt,
+> > >               __field(__u32, fwd_cnt)
+> > >       ),
+> > >       TP_fast_assign(
+> > >-              __entry->src_cid = src_cid;
+> > >-              __entry->src_port = src_port;
+> > >-              __entry->dst_cid = dst_cid;
+> > >-              __entry->dst_port = dst_port;
+> > >-              __entry->len = len;
+> > >-              __entry->type = type;
+> > >-              __entry->op = op;
+> > >-              __entry->flags = flags;
+> > >-              __entry->buf_alloc = buf_alloc;
+> > >-              __entry->fwd_cnt = fwd_cnt;
+> > >+              __entry->src_cid = src->svm_cid;
+> > >+              __entry->src_port = src->svm_port;
+> > >+              __entry->dst_cid = dst->svm_cid;
+> > >+              __entry->dst_port = dst->svm_port;
+> > >+              __entry->len = le32_to_cpu(hdr->len);
+> > >+              __entry->type = le16_to_cpu(hdr->type);
+> > >+              __entry->op = le16_to_cpu(hdr->op);
+> > >+              __entry->flags = le32_to_cpu(hdr->flags);
+> > >+              __entry->buf_alloc = le32_to_cpu(hdr->buf_alloc);
+> > >+              __entry->fwd_cnt = le32_to_cpu(hdr->fwd_cnt);
+> > >       ),
+> > >       TP_printk("%u:%u -> %u:%u len=%u type=%s op=%s flags=%#x "
+> > >                 "buf_alloc=%u fwd_cnt=%u",
+> > >diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > >index 4f9aa9c4c3aa5..9af85712bd387 100644
+> > >--- a/net/vmw_vsock/virtio_transport.c
+> > >+++ b/net/vmw_vsock/virtio_transport.c
+> > >@@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > > {
+> > >       struct virtio_vsock *vsock =
+> > >               container_of(work, struct virtio_vsock, rx_work);
+> > >+      struct virtio_transport_rx_batch batch = {};
+> > >       struct virtqueue *vq;
+> > >
+> > >       mutex_lock(&vsock->rx_lock);
+> > >@@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > >                       /* Drop short/long packets */
+> > >                       if (unlikely(len < sizeof(*hdr) ||
+> > >                                    len > virtio_vsock_skb_len(skb))) {
+> > >+                              virtio_transport_rx_batch_finish(&batch);
+> > >                               kfree_skb(skb);
+> > >                               continue;
+> > >                       }
+> > >@@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > >                       hdr = virtio_vsock_hdr(skb);
+> > >                       payload_len = le32_to_cpu(hdr->len);
+> > >                       if (unlikely(payload_len > len - sizeof(*hdr))) {
+> > >+                              virtio_transport_rx_batch_finish(&batch);
+> > >                               kfree_skb(skb);
+> > >                               continue;
+> > >                       }
+> > >@@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> > >                       /* Force virtio-transport into global mode since it
+> > >                        * does not yet support local-mode namespacing.
+> > >                        */
+> > >-                      virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
+> > >+                      virtio_transport_recv_pkt_batch(&virtio_transport, skb,
+> > >+                                                      NULL, &batch);
+> > >               }
+> > >       } while (!virtqueue_enable_cb(vq));
+> > >
+> > > out:
+> > >+      virtio_transport_rx_batch_finish(&batch);
+> > >       if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
+> > >               virtio_vsock_rx_fill(vsock);
+> > > out_nofill:
+> > >diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > >index bebf63115b263..34d6864917bc9 100644
+> > >--- a/net/vmw_vsock/virtio_transport_common.c
+> > >+++ b/net/vmw_vsock/virtio_transport_common.c
+> > >@@ -33,6 +33,15 @@
+> > > #define MAX_COLLAPSE_LEN \
+> > >       SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
+> > >
+> > >+/*
+> > >+ * Bound the interval that an RX worker owns a socket lock. One maximum packet
+> > >+ * buffer (64 KiB) bounds payload in one uninterrupted ownership interval.
+> > >+ * Small and zero-length packets need a packet limit to bound per-packet work;
+> > >+ * the 64-packet policy uses VHOST_NET_BATCH as a reference.
+> > >+ */
+> > >+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS    64
+> > >+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES   VIRTIO_VSOCK_MAX_PKT_BUF_SIZE
+> > >+
+> > > static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
+> > >                                              bool cancel_timeout);
+> > > static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
+> > >@@ -1787,10 +1796,70 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
+> > >       return sk;
+> > > }
+> > >
+> > >+static bool
+> > >+virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
+> > >+{
+> > >+      if (skb_set_owner_sk_safe(skb, sk))
+> > >+              return true;
+> > >+
+> > >+      WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > >+      return false;
+> > >+}
+> > >+
+> > >+static bool
+> > >+virtio_transport_sock_has_psock(const struct sock *sk)
+> > >+{
+> > >+      return (uintptr_t)rcu_access_pointer(__sk_user_data(sk)) &
+> > >+             SK_USER_DATA_PSOCK;
+> > >+}
+> > >+
+> > >+/* The caller holds sk's socket lock. */
+> > >+static bool
+> > >+virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
+> > >+                                     struct sock *sk, u32 len)
+> > >+{
+> > >+      struct virtio_vsock_sock *vvs;
+> > >+      struct vsock_sock *vsk;
+> > >+
+> > >+      vsk = vsock_sk(sk);
+> > >+      vvs = vsk->trans;
+> > >+
+> > >+      /*
+> > >+       * Keep a connected lookup reference only for the native, established
+> > >+       * STREAM path. Sockets outside ESTABLISHED can change table membership;
+> > >+       * a completed or reassigned socket must resume the per-packet path.
+> > >+       */
+> > >+      if (sk->sk_state != TCP_ESTABLISHED ||
+> > >+          sk->sk_type != SOCK_STREAM ||
+> > >+          sock_flag(sk, SOCK_DONE) ||
+> > >+          vsk->transport != &t->transport || !vvs)
+> > >+              return false;
+> > >+
+> > >+      return (u64)vvs->buf_used + len <= vvs->buf_alloc;
+> >
+> > Should we remove this, since it will be checked in
+> > virtio_transport_inc_rx_pkt() in any case?
+> >
+>
+> I originally added this for the same kind of boundary
+> case discussed in v5. The v5 case checked the skb
+> metadata budget, while this checks the payload
+> against buf_alloc.
+>
+> Given that, this special handling probably isn't necessary,
+> so I'll remove it in the next version.
+>
+> > >+}
+> > >+
+> > >+/* The caller holds sk's socket lock. */
+> > >+static bool
+> > >+virtio_transport_rx_batch_can_receive(struct virtio_transport *t,
+> > >+                                    struct sock *sk, u32 len)
+> > >+{
+> > >+      if (!virtio_transport_rx_batch_can_continue(t, sk, len))
+> > >+              return false;
+> > >+
+> > >+      /*
+> > >+       * Sockmap can replace sk_prot and publish a psock without the socket lock.
+> > >+       * Check both at each packet boundary; a boundary that sees a replacement
+> > >+       * returns to the existing per-packet path.
+> > >+       */
+> > >+      return READ_ONCE(sk->sk_prot) == sk->sk_prot_creator &&
+> > >+             !virtio_transport_sock_has_psock(sk);
+> >
+> > Is this a leftover or we really need this check?
+> >
+>
+> Yes, virtio_transport_sock_has_psock() is no longer
+> needed either. I'll remove it in the next version. Thanks.
+>
+> > >+}
+> > >+
+> > > /*
+> > >- * The caller holds sk's socket lock.
+> > >+ * The caller holds sk's socket lock. Return false if socket/source validation
+> > >+ * rejects the packet.
+> > >  */
+> > >-static void
+> > >+static bool
+> > > virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> > >                                struct sk_buff *skb, struct sock *sk,
+> > >                                struct net *net)
+> > >@@ -1813,7 +1882,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> > >            !vsock_check_source(vsk, &t->transport, &src))) {
+> > >               (void)virtio_transport_reset_no_sock(t, skb, net);
+> > >               kfree_skb(skb);
+> > >-              return;
+> > >+              return false;
+> > >       }
+> > >
+> > >       space_available = virtio_transport_space_update(sk, skb);
+> > >@@ -1846,6 +1915,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> > >               kfree_skb(skb);
+> > >               break;
+> > >       }
+> > >+
+> > >+      return true;
+> > > }
+> > >
+> > > /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
+> > >@@ -1863,14 +1934,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > >       vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
+> > >                       le32_to_cpu(hdr->dst_port));
+> > >
+> > >-      trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
+> > >-                                      dst.svm_cid, dst.svm_port,
+> > >-                                      le32_to_cpu(hdr->len),
+> > >-                                      le16_to_cpu(hdr->type),
+> > >-                                      le16_to_cpu(hdr->op),
+> > >-                                      le32_to_cpu(hdr->flags),
+> > >-                                      le32_to_cpu(hdr->buf_alloc),
+> > >-                                      le32_to_cpu(hdr->fwd_cnt));
+> > >+      trace_virtio_transport_recv_pkt(hdr, &src, &dst);
+> >
+> > Why we are doing these changes in this patch?
+> >
+>
+> In v5, I initially added a helper around this tracepoint for the new
+> batching call site. Bobby suggested refactoring the tracepoint directly
+> instead, since the helper was unnecessary. Since this patch has two call
+> sites for the tracepoint, I kept that refactoring.
+>
+> > >
+> > >       if (!virtio_transport_valid_type(le16_to_cpu(hdr->type))) {
+> > >               (void)virtio_transport_reset_no_sock(t, skb, net);
+> > >@@ -1892,10 +1956,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > >               goto free_pkt;
+> > >       }
+> > >
+> > >-      if (!skb_set_owner_sk_safe(skb, sk)) {
+> > >-              WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > >+      if (!virtio_transport_recv_pkt_set_owner(skb, sk))
+> > >               goto free_pkt;
+> > >-      }
+> > >
+> > >       lock_sock(sk);
+> > >       virtio_transport_recv_pkt_locked(t, skb, sk, net);
+> > >@@ -1912,6 +1974,184 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> > > }
+> > > EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
+> > >
+> > >+/*
+> > >+ * Release an active RX batch. A non-empty batch holds the socket lock and the
+> > >+ * reference returned by vsock_find_connected_socket_net(). An empty batch
+> > >+ * holds neither.
+> > >+ */
+> > >+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
+> > >+{
+> > >+      struct sock *sk = batch->sk;
+> > >+
+> > >+      batch->sk = NULL;
+> > >+      batch->pkts = 0;
+> > >+      batch->bytes = 0;
+> > >+
+> > >+      if (!sk)
+> > >+              return;
+> > >+
+> > >+      release_sock(sk);
+> > >+      sock_put(sk);
+> > >+}
+> > >+EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
+> > >+
+> > >+static bool
+> > >+virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
+> > >+                                const struct sockaddr_vm *src,
+> > >+                                const struct sockaddr_vm *dst,
+> > >+                                struct net *net)
+> > >+{
+> > >+      struct vsock_sock *vsk = vsock_sk(batch->sk);
+> > >+
+> > >+      /* The connected table is keyed by peer address and local port. */
+> > >+      return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
+> > >+             dst->svm_port == vsk->local_addr.svm_port &&
+> > >+             vsock_net_check_mode(sock_net(batch->sk), net);
+> > >+}
+> > >+
+> > >+static bool
+> > >+virtio_transport_rx_batch_can_add(const struct virtio_transport_rx_batch *batch,
+> > >+                                u32 len)
+> > >+{
+> > >+      if (batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS ||
+> > >+          batch->bytes >= VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES)
+> >
+> > Why putting a limit to the total bytes in a batch?
+> >
+>
+> My thinking is that the two limits bound different things: the 64-packet
+> limit bounds per-packet work for small or zero-length packets, while the
+> 64 K limit bounds how much data can be queued while the reader is unable
+> to acquire the socket lock.
+>
+> A single packet can carry up to 64K, so a packet-only limit could let one
+> batch cover up to 4M. Since the receive buffer can be enlarged, the
+> default 256K buffer is not a substitute for that bound. Keeping the byte
+> limit also bounds the delay before the reader can dequeue data and return
+> credit to the peer, since that cannot happen while the batch holds the
+> socket lock.
+>
+> I would therefore prefer to keep both limits.
+>
+>
+> > >+              return false;
+> > >+
+> > >+      return len <= VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES - batch->bytes;
+> > >+}
+> > >+
+> > >+static void
+> > >+virtio_transport_rx_batch_account(struct virtio_transport_rx_batch *batch,
+> > >+                                u32 len)
+> > >+{
+> > >+      batch->pkts++;
+> > >+      batch->bytes += len;
+> > >+}
+> > >+
+> > >+static void
+> > >+virtio_transport_rx_batch_process(struct virtio_transport *t,
+> > >+                                struct sk_buff *skb, struct net *net,
+> > >+                                struct virtio_transport_rx_batch *batch,
+> > >+                                const struct sockaddr_vm *src,
+> > >+                                const struct sockaddr_vm *dst)
+> > >+{
+> > >+      struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+> > >+      u32 len;
+> > >+
+> > >+      len = le32_to_cpu(hdr->len);
+> > >+      trace_virtio_transport_recv_pkt(hdr, src, dst);
+> > >+
+> > >+      if (!virtio_transport_recv_pkt_set_owner(skb, batch->sk)) {
+> > >+              virtio_transport_rx_batch_finish(batch);
+> > >+              kfree_skb(skb);
+> > >+              return;
+> > >+      }
+> > >+
+> > >+      if (!virtio_transport_recv_pkt_locked(t, skb, batch->sk, net) ||
+> > >+          !virtio_transport_rx_batch_can_continue(t, batch->sk, 0)) {
+> > >+              virtio_transport_rx_batch_finish(batch);
+> > >+              return;
+> > >+      }
+> > >+
+> > >+      virtio_transport_rx_batch_account(batch, len);
+> > >+      if (!virtio_transport_rx_batch_can_add(batch, 0))
+> > >+              virtio_transport_rx_batch_finish(batch);
+> > >+}
+> > >+
+> > >+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > >+                                   struct sk_buff *skb, struct net *net,
+> > >+                                   struct virtio_transport_rx_batch *batch)
+> > >+{
+> > >+      struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+> > >+      struct sockaddr_vm src, dst;
+> > >+      struct sock *sk;
+> > >+      u32 len;
+> > >+
+> > >+      /*
+> > >+       * Batch only STREAM data packets. Control packets can change connection
+> > >+       * state or send a reply. Keep SEQPACKET on its existing path: its EOM/EOR
+> > >+       * record-boundary semantics have not been separately evaluated for batching.
+> > >+       */
+> > >+      if (le16_to_cpu(hdr->type) != VIRTIO_VSOCK_TYPE_STREAM ||
+> > >+          le16_to_cpu(hdr->op) != VIRTIO_VSOCK_OP_RW) {
+> > >+              virtio_transport_rx_batch_finish(batch);
+> > >+              goto recv_pkt;
+> > >+      }
+> > >+
+> > >+      len = le32_to_cpu(hdr->len);
+> > >+      vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
+> > >+                      le32_to_cpu(hdr->src_port));
+> > >+      vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
+> > >+                      le32_to_cpu(hdr->dst_port));
+> > >+
+> > >+      if (!virtio_transport_rx_batch_empty(batch)) {
+> > >+              /* A post-processing check cannot bound a packet already admitted. */
+> > >+              if (!virtio_transport_rx_batch_can_add(batch, len) ||
+> > >+                  !virtio_transport_rx_batch_matches(batch, &src, &dst, net)) {
+> > >+                      virtio_transport_rx_batch_finish(batch);
+> > >+              } else if (!virtio_transport_rx_batch_can_receive(t, batch->sk,
+> > >+                                                         len)) {
+> > >+                      virtio_transport_rx_batch_finish(batch);
+> > >+                      goto recv_pkt;
+> > >+              }
+> > >+      }
+> > >+
+> > >+      if (!virtio_transport_rx_batch_empty(batch)) {
+> > >+              virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
+> > >+              return;
+> > >+      }
+> > >+
+> > >+      /*
+> > >+       * A packet larger than the byte cap must take the regular path. Starting a
+> > >+       * one-packet batch would already exceed the bound on socket-lock ownership.
+> > >+       */
+> > >+      if (!virtio_transport_rx_batch_can_add(batch, len))
+> > >+              goto recv_pkt;
+> >
+> > In which conditions this can happen?
+> >
+>
+> I took another look, and this check is indeed unnecessary.
+> Thanks for pointing it out.
+>
+> > Thanks,
+> > Stefano
+> >
+> > >+
+> > >+      sk = vsock_find_connected_socket_net(&src, &dst, net);
+> > >+      if (!sk) {
+> > >+              /*
+> > >+               * A connected lookup miss can still match a bound socket in
+> > >+               * virtio_transport_recv_pkt().
+> > >+               */
+> > >+              goto recv_pkt;
+> > >+      }
+> > >+
+> > >+      if (virtio_transport_get_type(sk) != le16_to_cpu(hdr->type)) {
+> > >+              /* Let the regular receive path send the type-mismatch reset. */
+> > >+              sock_put(sk);
+> > >+              goto recv_pkt;
+> > >+      }
+> > >+
+> > >+      lock_sock(sk);
+> > >+      if (!virtio_transport_rx_batch_can_receive(t, sk, len)) {
+> > >+              /* State or receive-buffer failures keep the regular lookup path. */
+> > >+              if (!virtio_transport_rx_batch_can_continue(t, sk, len)) {
+> > >+                      release_sock(sk);
+> > >+                      sock_put(sk);
+> > >+                      goto recv_pkt;
+> > >+              }
+> > >+
+> > >+              trace_virtio_transport_recv_pkt(hdr, &src, &dst);
+> > >+              if (virtio_transport_recv_pkt_set_owner(skb, sk))
+> > >+                      virtio_transport_recv_pkt_locked(t, skb, sk, net);
+> > >+              else
+> > >+                      kfree_skb(skb);
+> > >+
+> > >+              release_sock(sk);
+> > >+              sock_put(sk);
+> > >+              return;
+> > >+      }
+> > >+
+> > >+      batch->sk = sk;
+> > >+      virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
+> > >+      return;
+> > >+
+> > >+recv_pkt:
+> > >+      virtio_transport_recv_pkt(t, skb, net);
+> > >+}
+> > >+EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
+> > >+
+> > > /* Remove skbs found in a queue that have a vsk that matches.
+> > >  *
+> > >  * Each skb is freed.
+> > >--
+> > >2.53.0
+> > >
+> > >
