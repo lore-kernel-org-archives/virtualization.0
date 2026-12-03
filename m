@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262872;
-	b=jWRWMwzElbHFWz5uhtn7ueqqu6vuHAiPDEc3AsLZ7/oSm6wSAEfdTW2MfwHk6OgdnJK9
-	 nDT7Ygsh3Mi8n00KHnB7yE+Mww29RT03M4ZCPY5YoysD8dXPZ7BH9lT4Xn2ySok7Ufvet
-	 5bMROS+HQNP93ga4NBHmW/7EldKPrRdBJUCPRV/km7zuHU9CEKStP8MgFrGv9d6j0YZxq
-	 dppz6TyBuv99OkYf0kW4BEwJyJxEK1O/vvaIFvkC+pzzhbgXaA/Fmtn5VGbXOIdpUMlev
-	 MzauKn08HLAYkeRTqCeRsksOtwjbx78ZgWWMTq6Z9XKqsaG22Ud5qgS9A92Hu9MNoZQ==
+	t=1796262874;
+	b=Zl2eUZekrMbcuOiN5cG609UglGyCfLei2JTQemI7AtdanlVOWL+nsKPATlDuWiHsp6il
+	 AIuNMJ3Z3nVxZdcCkUDigCguEu88RPTByN1zyjFOEEsFlGtsHiROfr1NqXSh3H5k39Tvl
+	 lHKwrPIF1Tu5xaPIrpv7tpP0amR14BAkkLGcpmNUNb1txbQ+RZprev1HdtBB3xwDACGhI
+	 9ZnVBaxCwI1rjwHbTF/ZV6lLiNjUIBH2QOmY+GrDhY2M82n6s2GSn9m41gOutM0puno92
+	 Tevjze0A6EJzkR7frLvZYlrp3T6VK6HwPpukuteh5dC/yiwXW0MTP+gqiwmLbYT1BIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262874;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oMH2qyDlUTDFdNpXd9VdB/jN7L51B92pLjaAlx20g40=;
-	b=c3sHpqBTRlP/WfLwt9EQ4C14tjYMtin0dmALndDX6mhxk3EIth+7UEskhYLWgbgNZ9l3
-	 WxxZaJq23Jm4Ih12d0AOvAQis5s0g9dVxunSVc8wyowtPC9HanEzxgSYIEghzkHQ7rrjY
-	 njXWkq0vGeSNMISTD/m5lnz3oecEHouUXuuX34S9iF2KB3U4AZuayqtfjcPSPKyVKaR3Q
-	 MKO3LiQl5ZCnqkMwzGxT6BtFZiK64JjLuo0XL84g3CcT0/oGWGPXHTrXgf6KWsabxHskv
-	 JXQ3DpNaKXjrDY9FcoReE/n2Hzmtb3wYITXTVJRDhkcIOeptnXT7JIlVCQSLNlEkFyA==
+	bh=8kg2K19l6CON+JqTH5N4W9EowssFB03NyKHRQwBT88E=;
+	b=IW0WS3c+M//pvawITSG6qo8/uRRTuPjym9v2Otze3d79Qgy1KN54SUW2g8nCx3IMCEr6
+	 JhuxOpljg55ZHlB0QYMMTNa5YdAjGzWn063+sL5LqM4EPMIGsgG2znFCNz4v8A9qUPTK8
+	 3qitO9JFH1R5KCkO2HBSzqTX/LdSkDlRSQrXn768SX6SJfoxjqTwRUqW2yalLhbMCA6xY
+	 X8NRsdLJT/ZFFtQx3wsh4Y2cMR46tykl14L7hrKCa46yhdI8BHtooCMntAOdFJreHrcJv
+	 Z1YB0ctd/jmZWwcuR0volGB95HTvsaa+XK8HiPyVCTSzLEJGxLL/8bU/swblFcYQHoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06116606A335
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 01:54:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06116606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 263C4606A337
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 01:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263C4606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 5A11AC9311; Thu,  3 Dec 2026 10:54:31 +0900 (JST)
+	id 706FAC9331; Thu,  3 Dec 2026 10:54:33 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -54,10 +54,10 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v10 2/6] um: vector: trim skbs before verifying the
- header
+Subject: [PATCH RFC net v10 3/6] virtio_net: parse tunnel csum_start
+ little-endian
 Date: Thu, 03 Dec 2026 10:53:19 +0900
-Message-ID: <20261203.rfcv10.52108.2.zakinko@snowrabbit.org>
+Message-ID: <20261203.rfcv10.52108.3.zakinko@snowrabbit.org>
 In-Reply-To: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
 References: <20261203.rfcv10.52108.0.zakinko@snowrabbit.org>
 X-Mailing-List: virtualization@lists.linux.dev
@@ -74,61 +74,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Michael S. Tsirkin <mst@redhat.com>
 
-The vector receive path over-allocates the skb and only trims it
-to the received length after the transport header is verified.
+All tunnel related virtio features are > 32, so none of this
+functionality can be enabled on legacy mixed-endian device.
 
-A follow up patch will complete the packet checksum in software within
-virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
-checksum would be computed incorrectly over the unreceived tail of the
-buffer).
+Accordingly, all tunnel header fields, csum_start included, are
+little-endian.
 
-Trim first, so the import sees the packet as it was received.
+The nested virtio net header import parses csum_start that way, but the
+inner transport offset is parsed with the endianness specified by the
+interface.
 
-Reviewed-by: Willem de Bruijn <willemb@google.com>
+If tun is misconfigured to legacy big-endian mode while the tunnel
+features are enabled, the two parses of this field disagree, and the
+value stored in skb->inner_transport_header - which is only
+bounds-checked from below - can point past the end of the packet, where
+GSO segmentation later dereferences it.
+
+To fix, parse the field little-endian in both places.
+
+Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+Cc: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- arch/um/drivers/vector_kern.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/linux/virtio_net.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index e902e78c5ff6..828bd61995b8 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -873,6 +873,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index fc9667176f23..3135dae031a4 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	inner_l3min = virtio_l3min(inner_isv6);
+ 	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
  
- 	if (skb != NULL) {
- 		if (pkt_len > vp->header_size) {
-+			pskb_trim(skb, pkt_len - vp->rx_header_size);
- 			if (vp->header_size > 0) {
- 				header_check = vp->verify_header(
- 					vp->header_rxbuffer, skb, vp);
-@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
- 					skb->ip_summed = CHECKSUM_UNNECESSARY;
- 				}
- 			}
--			pskb_trim(skb, pkt_len - vp->rx_header_size);
- 			skb->protocol = eth_type_trans(skb, skb->dev);
- 			vp->dev->stats.rx_bytes += skb->len;
- 			vp->dev->stats.rx_packets++;
-@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
- 	for (i = 0; i < packet_count; i++) {
- 		skb = (*skbuff_vector);
- 		if (mmsg_vector->msg_len > vp->header_size) {
-+			pskb_trim(skb,
-+				mmsg_vector->msg_len - vp->rx_header_size);
- 			if (vp->header_size > 0) {
- 				header_check = vp->verify_header(
- 					mmsg_vector->msg_hdr.msg_iov->iov_base,
-@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
- 					skb->ip_summed = CHECKSUM_UNNECESSARY;
- 				}
- 			}
--			pskb_trim(skb,
--				mmsg_vector->msg_len - vp->rx_header_size);
- 			skb->protocol = eth_type_trans(skb, skb->dev);
- 			/*
- 			 * We do not need to lock on updating stats here
+-	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
++	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
+ 	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+ 	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+ 	if (outer_th < outer_l3min ||
 -- 
 2.54.0 (Apple Git-157)
 
