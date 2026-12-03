@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305286;
-	b=xKTtLTtjUZT6yz28xD+BdjAVsmUzCKsPCQmzx4r7PUksRBqfN1QIS93fid9EAynyleJj
-	 Cbljr5+8tNJ1MrQ61D6GjGwSaYnSesc95XvvQphhpOjI5eCzgtbFF2OqhEyiThQzxa0Nb
-	 pFOekHL3oYuofiEEWGbF8K3ZLYe8dAVcOdxSYYM1DXYpnpGUxxvDT68zoRzCei6RN4cE3
-	 dzrFdCqJXHbjxqzm22CFD9RSW1bxx/VomF0wgYRddRYtXE+dReN+XlOv/sSAtM+WtQvEw
-	 VerdMNVb97xazyEaR6r9zZFJjTvG3xyTVXwZfd8UdLgs72rmQ0MwL0ErDNwAQAQE0eA==
+	t=1796309339;
+	b=P2e74HHlt6bkajMHw4eWv3UeWdgV6bl2p6K1/PNImy9zxmXOiyHfL5wa5OGe9R60t6ey
+	 sRaL4EYalOtzZCAN7Oi0TR39O71e9DUd+L/SUZF2jyMTn1GM4K9pErEFCdg9hthwAyaho
+	 7/V5+wkiLcsqbOYFKMyWPQRPsUZO8uYgiilM3Ab12Szmu0Sq3oZMyGsWptj/g42aVRkbZ
+	 0tElbNNOSMy7lqC1cRkGSxdeNzZ9lzRVlRXqJ77cxLg0inUb5/COPDewNF/xu3a9v0DKJ
+	 rB8eHUzzsIWN6UEAQLuLxH4dlgEh+uHdKK6FTInB8eUXE7RJugqTSxCQ7g0ZFRqE4Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305286;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hm8MWCZFYBj3BJqp6PN49dq5QWddoiG9eoCDC5px6M0=;
-	b=OuAVR5ocxSb5AICdaYNJO8bOaXQH3yoLrzN/qY8xBN3I745430c6EjNhmIV5Z3pd7smI
-	 z8IjCuLRKavg0t+rcZiqQvYrGAoPAT8/KNXdkkGn5ZtwIS8Q8qXxwoju19CVd9sCTuXgc
-	 lItd5f3rMFn9lGlZ9zzs/qZmK0qbAvjnSu+ZeN8pA5gA+O7Kzrr6VnKwfDWS0Lk4Cnv1M
-	 95WJAwNFK5f9AeEay3A/kwecNEqAF02z9V7lEOYxYeIlVaU1d7qfGQTQilUqLuESCCph7
-	 E0IRMwXokO/5UrGT74E+B3ALLVfU0pIk25oBkjkCcR/WuFwIvVwKLvV1/4xjhx6Cgfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309339;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type;
+	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
+	b=0qu3CePXLAta65+KDGEGNYFaAWsTW1ej/UTAxwZv9Su3lU0aoW3XxpXAfRreoJUn6dwU
+	 usqXHzx/mYuhchvzqALWuhK4RwcXtMbyumhH6cs0bPCk/kBADjk6II0A9/5aBz9kAXglH
+	 bIHTRwlBJSSCuLd9izV5e5R7jR9jdM3hLIVkFsf+sd3/gbhgQPty98KBdA0r4aktFbxGU
+	 C5YsBkJGNaHU8uuJKLdA/T3HeULe5aN20RfzqRqgvGvYtFONctnP79fRJhFdPk9X+QV2o
+	 gjLJDgpeorIo7PzBovB7xpA8a1ZIRMVOF0FXvV540+S18pAEwcoSlQryPWhz/5ymRiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeQLfcfB;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=CLKYfz8G;
+	arc=none smtp.remote-ip=79.135.106.28
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B260606A690
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 13:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B260606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5E6606A32C
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 14:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5E6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeQLfcfB
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b589050416so7990993c88.0
-        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 05:41:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796305285; x=1796910085; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hm8MWCZFYBj3BJqp6PN49dq5QWddoiG9eoCDC5px6M0=;
-        b=CeQLfcfB6oJc5GfysEb1fHmNqJOioJxtvkINKobP9OovE1G1JRTweZCvb8oAzqid5w
-         6kQp+7mDBlnXeXIe1Mrtr7jaT+iLcUFWGqpFmqx2wFCwaTNN8PpCwyPP8UaG6cGv6G/k
-         JIrN9piPT9+G/xPtqENMbPr6xt9dfK70F2dfwcSTR5tX7piqM8oiMMaIPvyBBhCEAkYK
-         pjntypuaIS1DVqwCBvbElwZciRKSqP96qHFs7NIXODWqT823Rf1uTwSz+lqGS88Y969m
-         pIvKQiC7L+5jHOQWu/U8HaXsYe9ceJiE+0cKAUPGVMKGKvJ66ZdLyE0J++kiYchJShCx
-         dkZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796305285; x=1796910085;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hm8MWCZFYBj3BJqp6PN49dq5QWddoiG9eoCDC5px6M0=;
-        b=KBBUMWvPl39OF+br90nHaUre0pifz0H2n/ljA1sa81SVZBv15JPHRuN1W2FMPQ+vPS
-         nY4PfLfyMoI/zjHK9qV3CA8ca1x13goptdIjCI3GSyvpuoYACc8wBWS7DZ3zdsaxi0lV
-         J6FKmPFj1bwLThMu6f9do9aEaTxsz6MzqEhvcX3MjXV9RjpgmXv8AKqp+BDhcPjD9OlP
-         ItFySY4acxwi44KP72pOMwckp1CM0KFU3/OcZMB4N8bW9LGkCY7hf7vlxNTpShtUVfe5
-         bJkBGylDlVGlM16/iyolfOxRGv+Tu+MGl92pWW/eayCy20Ip+Q1LfmPVJo4jGdfX6Jj/
-         OgSQ==
-X-Forwarded-Encrypted: i=1; AL+hErHe8z4gZM+0dxQllulfO6tNZ7VBkKNtVhRgMkT6bDoFu3phdL+PeG0MFN0ULGookgnV6e1RYkppMbfFZX7qog==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/+91NYvoCSUygcM+1aDUXDsjQqJ5TcTaqPbXZ+KfuR0CQzuSR4
-	ULhX+Gt52D9M0R1w+iI/oseSisPjbh9xKK6fOk3zaIg6MmTrMv+pY90u
-X-Gm-Gg: AZFdTZeZaPu1aTXb5D/dEeTxEMttaFUN9eC+kyhhnw8zRCJC/0aj3Uu0HCL+fA/cX+R
-	+pxSyOG9VwUvcr0Q7YrYtccpXGHFMvVbVxBmiSJovs6QBvHKw3u1yvZ/LMhQi0KBWVC6//eDtH/
-	GdMJIW8uvqlRRYDWnsAMHKRsaAXmfu0Qfk5iRtIdR/Rnf2SF3MVeMjf1lt7GGZ68g1nSbe5Vg4N
-	2gH7TxIrcG2LLpXCb2lh53g40umGgeRqbjDzZMt3ukwiwMtwoJ7N/WBm9ymMh3SozvwojvQLgto
-	9rB0NDHcD8iX9Crh/gciCqeoxtduEx9IhTrjIxkgtC2URbXGMKp6/j4vSVvLToGcGq4yZzC4etJ
-	N/l14GJcyOswDraLGhx1sgCrqkK0vq8FhiXqQFl0G5FN7OCzj1bzJYGdLLux4tNER7p7tqk9iXn
-	7kWN2RUKtUyLZm/BVTZogsStKN970RpSGwBP5r25Tn8eGlfpnmOXfcDoLNh7mbMOW2eE6pCzQWR
-	gX0uXBSsy4iwaNkG2wKW5lZmonJ2SpaNWkkg34QaUE5VzXjrzD0sZX4RI+HejNpAA0Tu/amrSdg
-	kpyX+gjVHIq8FrYBCJL6TRBAIlYuI/omsivRNZ25P5gwL54EJ0SxyPxwWuAYRwuSGBqvIEaM9wF
-	ewhvFAVrXglX3JDXJHcp15FnUMw5vnrF5pqkYb4HGpcKcyTsjPbg=
-X-Received: by 2002:a05:7301:5f14:b0:387:403e:860b with SMTP id 5a478bee46e88-387403e8e3amr3297236eec.36.1796305284565;
-        Thu, 03 Dec 2026 05:41:24 -0800 (PST)
-Received: from [127.0.1.1] (M106072044160.v4.enabler.ne.jp. [106.72.44.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm89309842eec.0.2026.12.03.05.41.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:41:23 -0800 (PST)
-From: Krzysztof =?utf-8?q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, Michael S. Tsirkin <mst@redhat.com>,
- Bobby Eshleman <bobbyeshleman@meta.com>, Jason Wang <jasowangio@gmail.com>,
- Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
- virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing guest_cid
-Date: Thu, 03 Dec 2026 12:13:52 +0000
-Message-ID: <179630003262.439139.12879743486189024236@gmail.com>
-In-Reply-To: <axFG8LeimFx1Zrk9@sgarzare-redhat>
-References: <179627895906.335073.17960904565008606745@gmail.com>
- <axFG8LeimFx1Zrk9@sgarzare-redhat>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=CLKYfz8G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796309331; x=1796568531;
+	bh=h+aL1ZYUGtRk6rDsb6whTaHdrCVq/iA1M9gXVmYIKi0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=CLKYfz8GktztP2qttUYkUMBTHR9NEB6+OrSLgH2wLt8Yb6qun1SntWKGcFjKAmIoc
+	 ZCDsVbAucWTZgsCUfdi/gyrL72leegVd7Ms7G/RjXn+fub95VDvwsy9IFBB97BdyhH
+	 55LDNRK7C7x/34dLPlPoOKzcLbVjaHmslgFgvkImj60qwpDEzKS2L+/w69o2A46rt7
+	 9uC0+IZtWiKCV1dxfNARnWXZGFfDEdIWNHSSKa2f3SVjmj8WciX5g9EpxXf7vD9Mh8
+	 QpRpVpV2UDUKMIwQK/4G1BKJuAHfn6HmzLuj/sHbNB9KnrkoQNm4opne2z+aB6enLS
+	 N99gZNISmsBAA==
+Date: Thu, 03 Dec 2026 14:48:46 +0000
+To: "Michael S. Tsirkin" <mst@redhat.com>
+From: fadouse <fadouse@pm.me>
+Cc: Jason Wang <jasowangio@gmail.com>, =?utf-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, Linfeng Sun <linfeng.sun.dev@gmail.com>, Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
+Message-ID: <nVad1Cchnch0RBDedyBSymZORD7WZRtLWYunjKzQmBl4qtPeQ93nkF9TNgSPpYKiVO9Y04t5Y8tDOuWfhv8TQxT1ZsrrhQJuTfVtU5uWCRM=@pm.me>
+In-Reply-To: <20261203035348-mutt-send-email-mst@kernel.org>
+References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me> <20261203035348-mutt-send-email-mst@kernel.org>
+Feedback-ID: 173252840:user:proton
+X-Pm-Message-ID: 359a3d07f8f86210d6613d550a1b8cb4d61b8ebb
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,57 +64,70 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612"; charset=utf-8
 
-On Thu, Dec 03, 2026 at 11:43:29AM +0100, Stefano Garzarella wrote:
-> 1 commit for all of those fixes?
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
+Content-Type: multipart/mixed;boundary=---------------------d6b62a5246311e488d7114c5dc33034a
+
+-----------------------d6b62a5246311e488d7114c5dc33034a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;charset=utf-8
+
+On Thu, Dec 03, 2026 at 03:55:20AM -0500, Michael S. Tsirkin wrote:
+> vhost: reject used ring batches larger than the ring
 >
-> BTW it seems your LLMs are founding the same issue in the last weeks,
-> so, please, before posting a patch, can you check if there are patches
-> fixing the same issue?
+> is in stable now, and seems to be the most comprehensive way to address
+> this class of issues.
 >
-> Please test those patches already posted, and comment on them if you
-> think they are not complete.
+> Could you pls confirm it addresses this problem?
 
-Hi Stefano,
+Yes, confirmed. I tested 700737df3b82 against the RX reproducer: the
+oversized batch is now rejected (VHOST_SET_VRING_ERR signaled,
+used->idx =3D 0) and log_base[1] stays 0x00, while a legal wrapping batch
+of size vq->num still works normally.
 
-My sincere apologies for the duplicate submission and for bundling
-multiple changes into a single commit. This is one of my first kernel
-submissions: I checked torvalds/linux HEAD (d06ce6f1eb5e) without
-checking net-next and lore.kernel.org/netdev first, and I should also
-have split distinct changes into separate commits. Going forward I will
-always check net-next and lore/Patchwork before posting.
+Thanks for the fix and the Reported-by!
 
-Please drop/ignore this patch in Patchwork in favor of Nguyen Dinh Phi's
-merged net-next commit c68d8b4cb2e7 ("vhost/vsock: annotate lockless
-accesses to guest_cid") and Bilal Hashim's v2 thread
-(179614298864.2872.3567081270371906851@126.com).
+Best regards,
+YanXin Li
+-----------------------d6b62a5246311e488d7114c5dc33034a
+Content-Type: application/pgp-keys; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey - fadouse@pm.me - 0x99485AA3.asc"; name="publickey - fadouse@pm.me - 0x99485AA3.asc"
 
-Looking through Bilal's v2 and Michael's hlist_nulls follow-up there,
-two small notes in case they help that discussion:
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCgp4ak1FYVV1T01SWUpLd1lCQkFI
+YVJ3OEJBUWRBdG5ZbFN6SFRMSEEySXp1TkUxQXk4SnJLVUN4NmhQKy8KdGM0TERYQ25yZXpOSFda
+aFpHOTFjMlZBY0cwdWJXVWdQR1poWkc5MWMyVkFjRzB1YldVK3dzQVJCQk1XCkNnQ0RCWUpwUzQ0
+eEF3c0pCd2tRdVoxZ3QrWG0yWFJGRkFBQUFBQUFIQUFnYzJGc2RFQnViM1JoZEdsdgpibk11YjNC
+bGJuQm5jR3B6TG05eVp6bTBCcDNlRVhSV2tuSWdDbFd3dmR4Wm1vMVhuVmI2RmthalhUVk0KMUIv
+akF4VUtDQVFXQUFJQkFoa0JBcHNEQWg0QkZpRUVtVWhhbzNaL0FuQkk0TEJZdVoxZ3QrWG0yWFFB
+CkFMcTJBUUQ3OEs2cGVkU1gzbGROeXFkM09IMXVNak8zdjdMWU1oTytsN2NuU0xXckVBRCtPQ1Nx
+MTFTZQphS29ic1ZHckxlalRNc21Nc1BCOGpueGZpZDNoQ04rcGV3VE9PQVJwUzQ0eEVnb3JCZ0VF
+QVpkVkFRVUIKQVFkQXdYZHpWSXFFSC94OEhaalIvUE90MkFpRmJFbTZZcVhYMmoydjJpS0RzUU1E
+QVFnSHdyNEVHQllLCkFIQUZnbWxMampFSkVMbWRZTGZsNXRsMFJSUUFBQUFBQUJ3QUlITmhiSFJB
+Ym05MFlYUnBiMjV6TG05dwpaVzV3WjNCcWN5NXZjbWRkS05RWURGV2NFVmQzeE9IZVFwNnN5bjc5
+TkZwTnFrSHoraXpwSUxCblVnS2IKREJZaEJKbElXcU4yZndKd1NPQ3dXTG1kWUxmbDV0bDBBQUR6
+UWdEL2NJSjA4OUprbm9nVHM2dnZRWitKCjNMUklEYUk5K1FtK1Q1cU9tTms0eVhFQkFMUElsSkNT
+OGFoNWRCWVphOUwrSHFqYkRtZVNnRG81OHVTeAoraVd3KzZVTAo9TXVzVAotLS0tLUVORCBQR1Ag
+UFVCTElDIEtFWSBCTE9DSy0tLS0tCg==
+-----------------------d6b62a5246311e488d7114c5dc33034a--
 
-1. On Michael's question whether synchronize_rcu() runs on every VM
-   boot: on initial VM boot vsock->guest_cid is 0 (kzalloc'd in
-   vhost_vsock_dev_open()), so synchronize_rcu() is skipped and only
-   triggers if user space calls VHOST_VSOCK_SET_GUEST_CID again to
-   reassign an already-configured fd. Still, holding global
-   vhost_vsock_mutex across synchronize_rcu() blocks unrelated VMs'
-   vhost_vsock_dev_release() and SET_GUEST_CID calls during that grace
-   period, and leaving vsock->guest_cid non-zero across synchronize_rcu()
-   lets vhost_vsock_handle_tx_kick() keep accepting TX packets with the
-   unlinked CID until guest_cid is updated.
+--------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-2. On Michael's hlist_nulls sketch: get_nulls_value(node) != bucket
-   catches cross-bucket moves at end-of-chain, without needing
-   synchronize_rcu(), if other == vsock returns early. One subtlety is
-   same-bucket CID reassignment (e.g. CID 3 -> 259, both hashing to the
-   same 8-bit bucket): if two instances in the same bucket are
-   repeatedly re-added at head via hlist_nulls_add_head_rcu() without a
-   grace period, a concurrent RCU reader positioned on them can bounce
-   between the two nodes without reaching the nulls marker. Also,
-   hlist_nulls_add_head_rcu() updates n->next via WRITE_ONCE() before
-   publishing head->first, so rehashing an existing live node (unlike a
-   freshly allocated SLAB_TYPESAFE_BY_RCU node) needs smp_wmb() between
-   updating guest_cid and overwriting n->next.
+-----BEGIN PGP SIGNATURE-----
 
-Thanks, and sorry again for the noise,
-Krzysztof Woś
+wrsEARYKAG0FgmsRgT4JELmdYLfl5tl0RRQAAAAAABwAIHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmejDVQgQV/8mS/HB2B0rgDYdgPm5YFAZo6qXm0y
+G+k7OhYhBJlIWqN2fwJwSOCwWLmdYLfl5tl0AADX5wEAktXd4USGyuSVHYqd
+HeumHl5vC+2pYK+DOIyBM0th5lIA/jCo/ZIuDtc9d7DFy5yRT4+kN//mYmun
+p1qkXZmW7BQH
+=J9To
+-----END PGP SIGNATURE-----
+
+
+--------2ab178c9f4ba19373ae9811412fa71337c09e751e32a917789e6c7ee2d354612--
+
