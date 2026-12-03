@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303819;
-	b=XrFWmHKlIpf+c2pj9FuEBUweERQ5zyNTgrtiJqNLcyW4bPLbJ7cwWzonMrRWb/MNiUs3
-	 UgKkbr2eNDovNrnQzDLeiyaG7HfP/kjEeqH5Hy1mekdnUpTmPUGNclkn6d7uRYKG6YMCX
-	 SfCqQBajy3UE0VVuf5QW3ewXwVFhe82euiZM9NeyrELehI5gu0kxoByaSt1lAdvJ2KARN
-	 Z4d1OlXVi03E7UJi4zVZyTcKURl8ZRt3O9f7KaVzhCM3ddPfbLVgDG2H4L1e55HhlqIMZ
-	 I922JmHZktD+TafNsRgh5+z9n8W4Pq5WUXi5nAT/II49WYgVOHAo7u/903iaah1X3TA==
+	t=1796303961;
+	b=v1jfVPJ48RjKuSX2+y22BuEaLENzq1qL/xW/0RtwIpNWcC+JZXiZdyVJTz1U+NmF+LgD
+	 lfoWfZdeb6rTCUh/wRCnDZ/rtHrSMtM2dERehz2fNvWDkLP5b9L6B0Vz52UU8duOur9+f
+	 obyCg3czlQ7yxhrAz75/1gKppqXZ1IBtMbu4lxY3rTej4SLCtxlXxmVYiVDSDksDq9fSm
+	 QYP+xhBj3GxTlVcrjcyby+otPIEiVEXJYodZUA0DOVrRbdn6xeEe09C+U/SW6fOhCIDW0
+	 DJUmhYpeLJMCMG1ygiIbGMUPglagpY6X59312vLVHmiIdtwQtWzD/KpLUrK8ZynybhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303961;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
-	b=4Lib7D53hOw/juuESL3NcIpQHuC85/WX3yKELi9aE8OkyaLXtYppafTyq4yyOeDoK8pA
-	 r8TQDGOKEABg+Upi25NLgqSMm1w4Nny2BOgOCJ9y+yND6aZ4xOH7HVDbdxUXT0qhX9zdq
-	 YMldtf8PN4RrWNoggZGdu/wSbUpwefiPnjmFly9mEfNfTzb1JMgYejANkwTHCTuX3vwy0
-	 FiM1dyGAcQbzhIXC3aubSYm1/83O+huXsLDZDbFNX0nyZq47cVMemHLm3jNt4i0uJduBh
-	 J0kyeNBEEno857NMiW4YmrhYzWhtp8M9pinuwKRlNa1S0hVH4pUal/7RsieWq2dMHSw==
+	bh=0fsDBwWyU9mtYSHGFhpU+n3ElTZZvdGUsRsah50wOHk=;
+	b=eHYporUJZYzHv0qqgKI2EIeRnWuGs8yKQhj9g5JPsf+z/MnG3YBqZ4WDhR9hcKasqEDb
+	 TRUnCxWbHyvV1DFis25zlfK6L3+u4D/Bz4DFiA6M+RYWDKd3cFCE2tqLgkzC/p0AS1tdl
+	 hrdNDo0OV32Ez2IQ8tdm+U31E0GvDMKhY3YDslNhKXtmbLCNw6IeyC92mfKG9IflNOs6y
+	 06Elr3X64kCMVrhsF2pWZ/gU5QcEulzK9wHZsB5y1nadjob97vUpT5LDofugaWP5jcvkr
+	 /WWEMPK5sPztPUFsIyXsWHWlTI3261MyxEmxwswDt8u/GpAK5RMGa0gyjIQFElAR+kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AmP1YWA6;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="O57g/LNm";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA5B606A322
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 13:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DA5B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB57606A322
+	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 13:19:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB57606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AmP1YWA6
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=O57g/LNm
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796303818;
+	s=mimecast20190719; t=1796303959;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
-	b=AmP1YWA6B5VZASoZX4IbtYRbOBYtGhWEVNH4RlnyDBrq9kgMy204NmbNs2e/HVKF5/hcvX
-	R8NLvoochEm77ggI4it/3DMUgMipqlLFJQLeFJeLYD3rL/6+tCn+Dxiv3L9k4gYghnFBT+
-	ieztaVbpz0WXUWnVBcDGAfsoRIY3CVc=
+	bh=0fsDBwWyU9mtYSHGFhpU+n3ElTZZvdGUsRsah50wOHk=;
+	b=O57g/LNmKXFX+xC8TOtVZ1F+OjjW1K9SfCVWw2SnNm3jRsf+zF8v3gj/xGWt2cfldLt8pY
+	kNcTRrV3mofapPSr1cQiF3wxiYHDsW5hhDvWtK4XaaTWBcCW+kuB/TZOlqCQKnWpCtF2+l
+	eUhUla/vsQYQm8aBr9Zn1phfa11MIJg=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-28-cJgQwvo2OXipvXUL8OXNCQ-1; Thu, 3 Dec 2026 13:16:49 +0000
-X-MC-Unique: cJgQwvo2OXipvXUL8OXNCQ-1
-X-Mimecast-MFC-AGG-ID: cJgQwvo2OXipvXUL8OXNCQ_1796303808
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bb66fc3aa6so121286175e9.2
-        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 05:16:49 -0800 (PST)
+ us-mta-681-SnFDmnA4MAm5xyJKj1YQUQ-1; Thu, 3 Dec 2026 13:19:17 +0000
+X-MC-Unique: SnFDmnA4MAm5xyJKj1YQUQ-1
+X-Mimecast-MFC-AGG-ID: SnFDmnA4MAm5xyJKj1YQUQ_1796303956
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4ab855a8c21so11754100f8f.1
+        for <virtualization@lists.linux.dev>; Thu, 03 Dec 2026 05:19:17 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796303808; x=1796908608;
+        d=1e100.net; s=20260707; t=1796303956; x=1796908756;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pAZQ4nlhthAi+YYRZglKPBVDHDISlaNUPk1FTorztTU=;
-        b=r33kTDTpGDGxz3BaBagAoln3n1rlnIqADu4TroEmwP9BkGpfolYkZ0OUiNjsKXk3SX
-         ssaPw+61TrjiNDWsRcbg0YPdKBafeN+9o+hYNbGBVVX6ROiyyCA34l/79uhTD2emFQfd
-         eMcz0KnAVR0Jste/C7D0kx/wPZmq5N+P0rqf7g5tRgGXsGxZG2/IVvPlQhcjgkRUpcvs
-         htUVFIqBhGPo4AX8bgQxWfQGRKGmWhh/jidnswitOKtbbe7Bz/y1dT3OrlLHwp3mFQ7B
-         8cflGHP7yUyGItTrnZDybdCLPr+Zw7eKmwa3dzOiW1gSgD5Pkmv2gu1bZ67mSJ7Wbpzz
-         POUQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMJgLxFzkYp9ot2k5NnOLf7V8KaYICpoEdNY67qTqt1hRcDGm5KlYOkIU9gfeWTbuMXO06TXb77uu7VXKgAA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9OcYpyopG/h03pbP9dqudJKfKKEp42sbqablSxsjECoeTbp4hH
-	S+gqg9R4WH0M8thL45WAZRhCUsQAdKwbzTSXylRYBXC3IqLk8HyT6VgL8mq9sTNq9y6I+dSPN+r
-	5MgOCvUIX4IU1lXq1EN/zAibVJvKyAIg3hOCsWy7+5mGnnyA+onEKhskKqALVnJO4bGoZ
-X-Gm-Gg: AZFdTZcUFNaqw4Jf6u2sqN4TYF+OTdYDhwzY15Oyjy2o6HhspWrtbG+BCFT8aT76y2E
-	SPc4bPpYeUBHgGJAkpC0yHxzDQN1JVGeVlSGG3ntT7rSZwmEVQJfGaPiWF0GDDkj39fDxcvJeQ3
-	TJLGb4bK8iNMgVUpraaTUHtPDagg6Jl0ir6DjUzDEN4IMw51m6gf0Ozzti0Lu9ygLPji+Cz3ddp
-	nfkYqON358gbSfiOPxLrXj6ZyDfpTA3wr0ad8paa9DRZ5MVajVDxehskjeKoztLQTFxF5ZJA06M
-	RiGJz97FD/mLPgwV4R3lRQEnL6P+vUV/25u0foWoGpL9z0kzav9DA8ibbg4e3TUne+oXO7sK0d7
-	bZOx21d9WHRYrtBlwIe1/1tdTf32zLWs+WWNUXJh9Ag==
-X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr554621355e9.9.1796303808089;
-        Thu, 03 Dec 2026 05:16:48 -0800 (PST)
-X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr554620645e9.9.1796303807381;
-        Thu, 03 Dec 2026 05:16:47 -0800 (PST)
+        bh=0fsDBwWyU9mtYSHGFhpU+n3ElTZZvdGUsRsah50wOHk=;
+        b=GH4X9978mxYv24G6ruU0scy1nw+TJbIRSej5yxNMLj47KldTjA49juqq0w9rjPfO7t
+         HcOX62CassYzL76ECX2JiwxhflE8MLllz6DngWvxKcsdURPkW6l8F7b3mZJkjn38RlXF
+         VOTwPgVWFBAJqU1eaTsXV1mdqxfOLznBkQVbK+6/7Li2158CvrXU9V4dEpbjkcXfcrNR
+         nqMUPkFmEYghnyMZq/+N7UhYDCdsvFbezTPjycSttP7w6YjxuJG4mXhXNwr775beBcu5
+         kIRY7e7MMiY/FaZ2nG8QU9439jn5u6bVNfW3MLuxEYLwP8exFQGhABgEgJFjt9omHDRJ
+         WmBg==
+X-Forwarded-Encrypted: i=1; AL+hErGy9wOoXUMWqK/OxWpSUm7DMIpRb5u4yJJYhZiZ/u1xVA2i5iQINFu88N+ho7spP6AIP8fIYev4kL0vu0r4MQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z//Q0lRaWekh20JbACIrn2Uflz7+9iKAPyCgoZdIR2/sbZrYZbt
+	P34QGO8IPpJxMLoDZO0kqJzGKZdfVC+fl3uX1o4920p5f/tCc1hCARiaC467V6XyXATr9/tevaK
+	oPJIlALMI2oqqGyE1fcg2aEiTm8Zhf036qlhx5ugKt4tlmzHLGbGUD49vRqy9dOEIx18p
+X-Gm-Gg: AZFdTZfZfWqITCei/0q00z6NwWMShf4cP2IkzZV+6NT4yToL8VGfpvfNlSu7kbhNLLJ
+	DTcHIvKEEjTcTfkNEWwnDpbSGCItdLfqHskDrn/SAxsnO9cMtWsaeOaGVRyVUoJxky12vofFrUA
+	hDw/7Rxp31+NQgbhsaO9aa4ytqJ2f70C9sQpHijqxanL+59Ky35ksWXreevREEAIvlh25MBZ75v
+	jyxLrCC0ffH2zMy1GN3l9ZBAJdumY5txVC18uxxcC9CJ2Xmt0VR23/8IjKbvAaEjQlAcTidzjfc
+	2TM/Vc7uigYj0U8OqJBjf182FYQqERwkH7UQb/kD4W2t9y2lgv9UBz7E5qOIo3tF3R2CMCKGYuv
+	c+xzx4pSEBveNhVl7CISr6CFzsyjnpbsMHnvEdmhnTA==
+X-Received: by 2002:a05:600c:1548:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bb88800013mr921437605e9.6.1796303955797;
+        Thu, 03 Dec 2026 05:19:15 -0800 (PST)
+X-Received: by 2002:a05:600c:1548:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bb88800013mr921436795e9.6.1796303955175;
+        Thu, 03 Dec 2026 05:19:15 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0055483sm79150225e9.6.2026.12.03.05.16.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00664e8sm74391675e9.12.2026.12.03.05.19.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 05:16:46 -0800 (PST)
-Date: Thu, 3 Dec 2026 08:16:43 -0500
+        Thu, 03 Dec 2026 05:19:14 -0800 (PST)
+Date: Thu, 3 Dec 2026 08:19:11 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: Shahar Shitrit <shshitrit@nvidia.com>
 Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
@@ -93,11 +93,11 @@ Cc: netdev@vger.kernel.org, jasowang@redhat.com, pabeni@redhat.com,
 	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, jgg@ziepe.ca,
 	kevin.tian@intel.com, kuba@kernel.org, andrew+netdev@lunn.ch,
 	edumazet@google.com, danielj@nvidia.com
-Subject: Re: [PATCH net-next v24 06/14] virtio_net: Query and set flow filter
- caps
-Message-ID: <20261203081523-mutt-send-email-mst@kernel.org>
+Subject: Re: [PATCH net-next v24 09/14] virtio_net: Implement layer 2 ethtool
+ flow rules
+Message-ID: <20261203081731-mutt-send-email-mst@kernel.org>
 References: <20261202150502.3350030-1-shshitrit@nvidia.com>
- <20261202150502.3350030-7-shshitrit@nvidia.com>
+ <20261202150502.3350030-10-shshitrit@nvidia.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,443 +107,718 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261202150502.3350030-7-shshitrit@nvidia.com>
+In-Reply-To: <20261202150502.3350030-10-shshitrit@nvidia.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: luYUPk4v3C9cquLnLyUcP5bQgv0HcmA_Qutq5EN6rp8_1796303808
+X-Mimecast-MFC-PROC-ID: GApIzz3BTzFwopGDNcJj7cpG9WbL6qpYlzyGNmXeM2s_1796303956
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Wed, Dec 02, 2026 at 05:04:54PM +0200, Shahar Shitrit wrote:
-> When probing a virtnet device, attempt to read the flow filter
-> capabilities. In order to use the feature the caps must also
-> be set. For now setting what was read is sufficient.
+On Wed, Dec 02, 2026 at 05:04:57PM +0200, Shahar Shitrit wrote:
+> From: Daniel Jurgens <danielj@nvidia.com>
 > 
-> This patch adds uapi definitions virtio_net flow filters define in
-> version 1.4 of the VirtIO spec.
+> Filtering a flow requires a classifier to match the packets, and a rule
+> to filter on the matches.
 > 
-> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
+> A classifier consists of one or more selectors. There is one selector
+> per header type. A selector must only use fields set in the selector
+> capability. If partial matching is supported, the classifier mask for a
+> particular field can be a subset of the mask for that field in the
+> capability.
+> 
+> The rule consists of a priority, an action and a key. The key is a byte
+> array containing headers corresponding to the selectors in the
+> classifier.
+> 
+> This patch implements ethtool rules for ethernet headers.
+> 
+> Example:
+> $ ethtool -U ens9 flow-type ether dst 08:11:22:33:44:54 action 30
+> Added rule with ID 1
+> 
+> The rule in the example directs received packets with the specified
+> destination MAC address to rq 30.
+> 
 > Signed-off-by: Daniel Jurgens <danielj@nvidia.com>
+> Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
 > Reviewed-by: Parav Pandit <parav@nvidia.com>
+> Reviewed-by: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
 > ---
->  drivers/net/virtio_net.c           | 237 +++++++++++++++++++++++++++++
->  include/uapi/linux/virtio_net_ff.h |  91 +++++++++++
->  2 files changed, 328 insertions(+)
->  create mode 100644 include/uapi/linux/virtio_net_ff.h
+>  drivers/net/virtio_net.c           | 535 +++++++++++++++++++++++++++--
+>  include/uapi/linux/virtio_net_ff.h |  50 +++
+>  2 files changed, 557 insertions(+), 28 deletions(-)
 > 
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3159638..03aea14da492e 100644
+> index d5ca5a4d4378c..e9caed7f0ef66 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
-> @@ -27,6 +27,10 @@
->  #include <net/netdev_queues.h>
->  #include <net/xdp_sock_drv.h>
->  #include <net/page_pool/helpers.h>
-> +#include <linux/virtio_admin.h>
-> +#include <net/ipv6.h>
-> +#include <net/ip.h>
-> +#include <uapi/linux/virtio_net_ff.h>
+> @@ -31,6 +31,7 @@
+>  #include <net/ipv6.h>
+>  #include <net/ip.h>
+>  #include <uapi/linux/virtio_net_ff.h>
+> +#include <linux/xarray.h>
 >  
 >  static int napi_weight = NAPI_POLL_WEIGHT;
 >  module_param(napi_weight, int, 0444);
-> @@ -284,6 +288,14 @@ static const struct virtnet_stat_desc virtnet_stats_tx_speed_desc_qstat[] = {
+> @@ -288,6 +289,11 @@ static const struct virtnet_stat_desc virtnet_stats_tx_speed_desc_qstat[] = {
 >  	VIRTNET_STATS_DESC_TX_QSTAT(speed, ratelimit_packets, hw_drop_ratelimits),
 >  };
 >  
-> +struct virtnet_ff {
-> +	struct virtio_device *vdev;
-> +	bool ff_supported;
-> +	struct virtio_net_ff_cap_data *ff_caps;
-> +	struct virtio_net_ff_cap_mask_data *ff_mask;
-> +	struct virtio_net_ff_actions *ff_actions;
+> +struct virtnet_ethtool_ff {
+> +	struct xarray rules;
+> +	int    num_rules;
 > +};
 > +
+>  #define VIRTNET_FF_ETHTOOL_GROUP_PRIORITY 0
+>  #define VIRTNET_FF_MAX_GROUPS 1
+>  
+> @@ -297,6 +303,8 @@ struct virtnet_ff {
+>  	struct virtio_net_ff_cap_data *ff_caps;
+>  	struct virtio_net_ff_cap_mask_data *ff_mask;
+>  	struct virtio_net_ff_actions *ff_actions;
+> +	struct xarray classifiers;
+> +	struct virtnet_ethtool_ff ethtool;
+>  };
+>  
 >  #define VIRTNET_Q_TYPE_RX 0
->  #define VIRTNET_Q_TYPE_TX 1
->  #define VIRTNET_Q_TYPE_CQ 2
-> @@ -475,6 +487,8 @@ struct virtnet_info {
+> @@ -5688,34 +5696,6 @@ static u32 virtnet_get_rx_ring_count(struct net_device *dev)
+>  	return vi->curr_queue_pairs;
+>  }
 >  
->  	struct virtio_net_rss_config_hdr *rss_hdr;
->  
-> +	struct virtnet_ff ff;
-> +
->  	/* Must be last as it ends in a flexible-array member. */
->  	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
->  		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
-> @@ -518,6 +532,7 @@ static struct sk_buff *virtnet_skb_append_frag(struct receive_queue *rq,
->  static void virtnet_xsk_completed(struct send_queue *sq, int num);
->  static void free_unused_bufs(struct virtnet_info *vi);
->  static void virtnet_del_vqs(struct virtnet_info *vi);
-> +static void remove_vq_common(struct virtnet_info *vi);
->  
->  enum virtnet_xmit_type {
->  	VIRTNET_XMIT_TYPE_SKB,
-> @@ -5794,6 +5809,199 @@ static const struct netdev_stat_ops virtnet_stat_ops = {
+> -static const struct ethtool_ops virtnet_ethtool_ops = {
+> -	.supported_coalesce_params = ETHTOOL_COALESCE_MAX_FRAMES |
+> -		ETHTOOL_COALESCE_USECS | ETHTOOL_COALESCE_USE_ADAPTIVE_RX,
+> -	.get_drvinfo = virtnet_get_drvinfo,
+> -	.get_link = ethtool_op_get_link,
+> -	.get_ringparam = virtnet_get_ringparam,
+> -	.set_ringparam = virtnet_set_ringparam,
+> -	.get_strings = virtnet_get_strings,
+> -	.get_sset_count = virtnet_get_sset_count,
+> -	.get_ethtool_stats = virtnet_get_ethtool_stats,
+> -	.set_channels = virtnet_set_channels,
+> -	.get_channels = virtnet_get_channels,
+> -	.get_ts_info = ethtool_op_get_ts_info,
+> -	.get_link_ksettings = virtnet_get_link_ksettings,
+> -	.set_link_ksettings = virtnet_set_link_ksettings,
+> -	.set_coalesce = virtnet_set_coalesce,
+> -	.get_coalesce = virtnet_get_coalesce,
+> -	.set_per_queue_coalesce = virtnet_set_per_queue_coalesce,
+> -	.get_per_queue_coalesce = virtnet_get_per_queue_coalesce,
+> -	.get_rxfh_key_size = virtnet_get_rxfh_key_size,
+> -	.get_rxfh_indir_size = virtnet_get_rxfh_indir_size,
+> -	.get_rxfh = virtnet_get_rxfh,
+> -	.set_rxfh = virtnet_set_rxfh,
+> -	.get_rxfh_fields = virtnet_get_hashflow,
+> -	.set_rxfh_fields = virtnet_set_hashflow,
+> -	.get_rx_ring_count = virtnet_get_rx_ring_count,
+> -};
+> -
+>  static void virtnet_get_queue_stats_rx(struct net_device *dev, int i,
+>  				       struct netdev_queue_stats_rx *stats)
+>  {
+> @@ -5812,6 +5792,451 @@ static const struct netdev_stat_ops virtnet_stat_ops = {
 >  	.get_base_stats		= virtnet_get_base_stats,
 >  };
 >  
-> +static size_t get_mask_size(u16 type)
-> +{
-> +	switch (type) {
-> +	case VIRTIO_NET_FF_MASK_TYPE_ETH:
-> +		return sizeof(struct ethhdr);
-> +	case VIRTIO_NET_FF_MASK_TYPE_IPV4:
-> +		return sizeof(struct iphdr);
-> +	case VIRTIO_NET_FF_MASK_TYPE_IPV6:
-> +		return sizeof(struct ipv6hdr);
-> +	case VIRTIO_NET_FF_MASK_TYPE_TCP:
-> +		return sizeof(struct tcphdr);
-> +	case VIRTIO_NET_FF_MASK_TYPE_UDP:
-> +		return sizeof(struct udphdr);
-> +	}
+> +struct virtnet_ethtool_rule {
+> +	struct ethtool_rx_flow_spec flow_spec;
+> +	u32 classifier_id;
+> +};
 > +
-> +	return 0;
-> +}
+> +/* The classifier struct must be the last field in this struct */
+> +struct virtnet_classifier {
+> +	size_t size;
+> +	u32 id;
+> +	struct virtio_net_resource_obj_ff_classifier classifier;
+> +};
 > +
-> +static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+> +static_assert(sizeof(struct virtnet_classifier) ==
+> +	      ALIGN(offsetofend(struct virtnet_classifier, classifier),
+> +		    __alignof__(struct virtnet_classifier)),
+> +	      "virtnet_classifier: classifier must be the last member");
+> +
+> +static bool check_mask_vs_cap(const void *m, const void *c,
+> +			      u16 len, bool partial)
 > +{
-> +	size_t ff_mask_size = sizeof(struct virtio_net_ff_cap_mask_data) +
-> +			      sizeof(struct virtio_net_ff_selector) *
-> +			      VIRTIO_NET_FF_MASK_TYPE_MAX;
-> +	struct virtio_admin_cmd_query_cap_id_result *cap_id_list;
-> +	struct virtio_net_ff_selector *sel;
-> +	unsigned long sel_types = 0;
-> +	size_t real_ff_mask_size;
-> +	int err;
+> +	const u8 *mask = m;
+> +	const u8 *cap = c;
 > +	int i;
 > +
-> +	if (!vdev->config->admin_cmd_exec)
-> +		return -EOPNOTSUPP;
-> +
-> +	cap_id_list = kzalloc(sizeof(*cap_id_list), GFP_KERNEL);
-> +	if (!cap_id_list)
-> +		return -ENOMEM;
-> +
-> +	err = virtio_admin_cap_id_list_query(vdev, cap_id_list);
-> +	if (err)
-> +		goto err_cap_list;
-> +
-> +	if (!(virtio_cap_in_list(cap_id_list, VIRTIO_NET_FF_RESOURCE_CAP) &&
-> +	      virtio_cap_in_list(cap_id_list, VIRTIO_NET_FF_SELECTOR_CAP) &&
-> +	      virtio_cap_in_list(cap_id_list, VIRTIO_NET_FF_ACTION_CAP))) {
-> +		err = -EOPNOTSUPP;
-> +		goto err_cap_list;
+> +	for (i = 0; i < len; i++) {
+> +		if (partial && ((mask[i] & cap[i]) != mask[i]))
+> +			return false;
+> +		if (!partial && mask[i] != cap[i])
+> +			return false;
 > +	}
 > +
-> +	ff->ff_caps = kzalloc(sizeof(*ff->ff_caps), GFP_KERNEL);
-> +	if (!ff->ff_caps) {
-> +		err = -ENOMEM;
-> +		goto err_cap_list;
-> +	}
+> +	return true;
+> +}
 > +
-> +	err = virtio_admin_cap_get(vdev,
-> +				   VIRTIO_NET_FF_RESOURCE_CAP,
-> +				   ff->ff_caps,
-> +				   sizeof(*ff->ff_caps));
+> +static
+> +struct virtio_net_ff_selector *get_selector_cap(const struct virtnet_ff *ff,
+> +						u8 selector_type)
+> +{
+> +	struct virtio_net_ff_selector *sel;
+> +	void *buf;
+> +	int i;
 > +
-> +	if (err)
-> +		goto err_ff;
-> +
-> +	if (!le32_to_cpu(ff->ff_caps->groups_limit) ||
-> +	    !le32_to_cpu(ff->ff_caps->classifiers_limit) ||
-> +	    !le32_to_cpu(ff->ff_caps->rules_limit) ||
-> +	    !le32_to_cpu(ff->ff_caps->rules_per_group_limit) ||
-> +	    !ff->ff_caps->selectors_per_classifier_limit) {
-> +		err = -EINVAL;
-> +		goto err_ff;
-> +	}
-> +
-> +	/* VIRTIO_NET_FF_MASK_TYPE start at 1 */
-> +	for (i = 1; i <= VIRTIO_NET_FF_MASK_TYPE_MAX; i++)
-> +		ff_mask_size += get_mask_size(i);
-> +
-> +	ff->ff_mask = kzalloc(ff_mask_size, GFP_KERNEL);
-> +	if (!ff->ff_mask) {
-> +		err = -ENOMEM;
-> +		goto err_ff;
-> +	}
-> +
-> +	err = virtio_admin_cap_get(vdev,
-> +				   VIRTIO_NET_FF_SELECTOR_CAP,
-> +				   ff->ff_mask,
-> +				   ff_mask_size);
-> +
-> +	if (err)
-> +		goto err_ff_mask;
-> +
-> +	ff->ff_mask->count = min_t(u8, ff->ff_mask->count,
-> +				   VIRTIO_NET_FF_MASK_TYPE_MAX);
-> +
-> +	ff->ff_actions = kzalloc(sizeof(*ff->ff_actions) +
-> +					VIRTIO_NET_FF_ACTION_MAX,
-> +					GFP_KERNEL);
-> +	if (!ff->ff_actions) {
-> +		err = -ENOMEM;
-> +		goto err_ff_mask;
-> +	}
-> +
-> +	err = virtio_admin_cap_get(vdev,
-> +				   VIRTIO_NET_FF_ACTION_CAP,
-> +				   ff->ff_actions,
-> +				   sizeof(*ff->ff_actions) + VIRTIO_NET_FF_ACTION_MAX);
-> +
-> +	if (err)
-> +		goto err_ff_action;
-> +
-> +	ff->ff_actions->count = min_t(u8, ff->ff_actions->count,
-> +				      VIRTIO_NET_FF_ACTION_MAX);
-> +	if (!ff->ff_actions->count) {
-> +		err = -EINVAL;
-> +		goto err_ff_action;
-> +	}
-> +
-> +	err = virtio_admin_cap_set(vdev,
-> +				   VIRTIO_NET_FF_RESOURCE_CAP,
-> +				   ff->ff_caps,
-> +				   sizeof(*ff->ff_caps));
-> +	if (err)
-> +		goto err_ff_action;
-> +
-> +	real_ff_mask_size = sizeof(struct virtio_net_ff_cap_mask_data);
-> +	sel = (void *)&ff->ff_mask->selectors;
+> +	buf = &ff->ff_mask->selectors;
+> +	sel = buf;
 > +
 > +	for (i = 0; i < ff->ff_mask->count; i++) {
-> +		/* If the selector type is unknown it may indicate the spec
-> +		 * has been revised to include new types of selectors
-> +		 */
-> +		if (!sel->type || sel->type > VIRTIO_NET_FF_MASK_TYPE_MAX)
-> +			break;
+> +		if (sel->type == selector_type)
+> +			return sel;
 > +
-> +		if (sel->length != get_mask_size(sel->type) ||
-> +		    test_and_set_bit(sel->type, &sel_types)) {
-> +			err = -EPROTO;
-> +			goto err_ff_action;
-> +		}
-> +		real_ff_mask_size += sizeof(*sel) + sel->length;
-> +		if (real_ff_mask_size > ff_mask_size) {
-> +			err = -EPROTO;
-> +			goto err_ff_action;
-> +		}
-> +		sel = (void *)sel + sizeof(*sel) + sel->length;
+> +		buf += sizeof(struct virtio_net_ff_selector) + sel->length;
+> +		sel = buf;
 > +	}
-> +	ff->ff_mask->count = i;
 > +
-> +	err = virtio_admin_cap_set(vdev,
-> +				   VIRTIO_NET_FF_SELECTOR_CAP,
-> +				   ff->ff_mask,
-> +				   real_ff_mask_size);
+> +	return NULL;
+> +}
+> +
+> +static bool validate_eth_mask(const struct virtnet_ff *ff,
+> +			      const struct virtio_net_ff_selector *sel,
+> +			      const struct virtio_net_ff_selector *sel_cap)
+> +{
+> +	bool partial_mask = !!(sel_cap->flags & VIRTIO_NET_FF_MASK_F_PARTIAL_MASK);
+> +	struct ethhdr *cap, *mask;
+> +	struct ethhdr zeros = {};
+> +
+> +	cap = (struct ethhdr *)&sel_cap->mask;
+> +	mask = (struct ethhdr *)&sel->mask;
+> +
+> +	if (memcmp(&zeros.h_dest, mask->h_dest, sizeof(zeros.h_dest)) &&
+> +	    !check_mask_vs_cap(mask->h_dest, cap->h_dest,
+> +			       sizeof(mask->h_dest), partial_mask))
+> +		return false;
+> +
+> +	if (memcmp(&zeros.h_source, mask->h_source, sizeof(zeros.h_source)) &&
+> +	    !check_mask_vs_cap(mask->h_source, cap->h_source,
+> +			       sizeof(mask->h_source), partial_mask))
+> +		return false;
+> +
+> +	if (mask->h_proto &&
+> +	    !check_mask_vs_cap(&mask->h_proto, &cap->h_proto,
+> +			       sizeof(__be16), partial_mask))
+> +		return false;
+> +
+> +	return true;
+> +}
+> +
+> +static bool validate_mask(const struct virtnet_ff *ff,
+> +			  const struct virtio_net_ff_selector *sel)
+> +{
+> +	struct virtio_net_ff_selector *sel_cap = get_selector_cap(ff, sel->type);
+> +
+> +	if (!sel_cap)
+> +		return false;
+> +
+> +	switch (sel->type) {
+> +	case VIRTIO_NET_FF_MASK_TYPE_ETH:
+> +		return validate_eth_mask(ff, sel, sel_cap);
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +static int setup_classifier(struct virtnet_ff *ff, struct virtnet_classifier *c)
+> +{
+> +	int err;
+> +
+> +	err = xa_alloc(&ff->classifiers, &c->id, c,
+> +		       XA_LIMIT(0, le32_to_cpu(ff->ff_caps->classifiers_limit) - 1),
+> +		       GFP_KERNEL);
 > +	if (err)
-> +		goto err_ff_action;
+> +		return err;
 > +
-> +	err = virtio_admin_cap_set(vdev,
-> +				   VIRTIO_NET_FF_ACTION_CAP,
-> +				   ff->ff_actions,
-> +				   sizeof(*ff->ff_actions) + ff->ff_actions->count);
+> +	err = virtio_admin_obj_create(ff->vdev,
+> +				      VIRTIO_NET_RESOURCE_OBJ_FF_CLASSIFIER,
+> +				      c->id,
+> +				      VIRTIO_ADMIN_GROUP_TYPE_SELF,
+> +				      0,
+> +				      &c->classifier,
+> +				      c->size);
 > +	if (err)
-> +		goto err_ff_action;
-> +
-> +	ff->vdev = vdev;
-> +	ff->ff_supported = true;
-> +
-> +	kfree(cap_id_list);
+> +		goto err_xarray;
 > +
 > +	return 0;
 > +
-> +err_ff_action:
-> +	kfree(ff->ff_actions);
-> +	ff->ff_actions = NULL;
-> +err_ff_mask:
-> +	kfree(ff->ff_mask);
-> +	ff->ff_mask = NULL;
-> +err_ff:
-> +	kfree(ff->ff_caps);
-> +	ff->ff_caps = NULL;
-> +err_cap_list:
-> +	kfree(cap_id_list);
+> +err_xarray:
+> +	xa_erase(&ff->classifiers, c->id);
 > +
 > +	return err;
 > +}
 > +
-> +static void virtnet_ff_cleanup(struct virtnet_ff *ff)
+> +static void destroy_classifier(struct virtnet_ff *ff,
+> +			       u32 classifier_id)
 > +{
-> +	if (!ff->ff_supported)
-> +		return;
+> +	struct virtnet_classifier *c;
+> +	int err;
 > +
-> +	kfree(ff->ff_actions);
-> +	kfree(ff->ff_mask);
-> +	kfree(ff->ff_caps);
-> +	ff->ff_supported = false;
+> +	c = xa_load(&ff->classifiers, classifier_id);
+> +	if (c) {
+> +		err = virtio_admin_obj_destroy(ff->vdev,
+> +					       VIRTIO_NET_RESOURCE_OBJ_FF_CLASSIFIER,
+> +					       c->id,
+> +					       VIRTIO_ADMIN_GROUP_TYPE_SELF,
+> +					       0);
+> +		WARN_ON_ONCE(err);
+> +
+> +		xa_erase(&ff->classifiers, c->id);
+> +		kfree(c);
+> +	}
 > +}
 > +
->  static void virtnet_freeze_down(struct virtio_device *vdev)
->  {
->  	struct virtnet_info *vi = vdev->priv;
-> @@ -5811,6 +6019,10 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
->  	netif_tx_lock_bh(vi->dev);
->  	netif_device_detach(vi->dev);
->  	netif_tx_unlock_bh(vi->dev);
+> +static int destroy_ethtool_rule(struct virtnet_ff *ff,
+> +				struct virtnet_ethtool_rule *eth_rule)
+> +{
+> +	int err;
 > +
-> +	rtnl_lock();
-> +	virtnet_ff_cleanup(&vi->ff);
-> +	rtnl_unlock();
->  }
-
-
-So do we need rtnl_lock around virtnet_ff_cleanup?
-Because below it is called without rtnl_lock.
-
->  
->  static int init_vqs(struct virtnet_info *vi);
-> @@ -5838,6 +6050,20 @@ static int virtnet_restore_up(struct virtio_device *vdev)
->  			goto err_destroy_pools;
->  	}
->  
+> +	ff->ethtool.num_rules--;
+> +
+> +	err = virtio_admin_obj_destroy(ff->vdev,
+> +				       VIRTIO_NET_RESOURCE_OBJ_FF_RULE,
+> +				       eth_rule->flow_spec.location,
+> +				       VIRTIO_ADMIN_GROUP_TYPE_SELF,
+> +				       0);
+> +
+> +	xa_erase(&ff->ethtool.rules, eth_rule->flow_spec.location);
+> +	destroy_classifier(ff, eth_rule->classifier_id);
+> +	kfree(eth_rule);
+> +
+> +	return err;
+> +}
+> +
+> +static int insert_rule(struct virtnet_ff *ff,
+> +		       struct virtnet_ethtool_rule *eth_rule,
+> +		       u32 classifier_id,
+> +		       const u8 *key,
+> +		       u8 key_size)
+> +{
+> +	struct ethtool_rx_flow_spec *fs = &eth_rule->flow_spec;
+> +	struct virtio_net_resource_obj_ff_rule *ff_rule;
+> +	int err;
+> +
+> +	ff_rule = kzalloc(sizeof(*ff_rule) + key_size, GFP_KERNEL);
+> +	if (!ff_rule)
+> +		return -ENOMEM;
+> +
+> +	/* Intentionally leave the priority as 0. All rules have the same
+> +	 * priority.
+> +	 */
+> +	ff_rule->group_id = cpu_to_le32(VIRTNET_FF_ETHTOOL_GROUP_PRIORITY);
+> +	ff_rule->classifier_id = cpu_to_le32(classifier_id);
+> +	ff_rule->key_length = key_size;
+> +	ff_rule->action = fs->ring_cookie == RX_CLS_FLOW_DISC ?
+> +					     VIRTIO_NET_FF_ACTION_DROP :
+> +					     VIRTIO_NET_FF_ACTION_RX_VQ;
+> +	ff_rule->vq_index = fs->ring_cookie != RX_CLS_FLOW_DISC ?
+> +					       cpu_to_le16(rxq2vq(fs->ring_cookie)) : 0;
+> +	memcpy(&ff_rule->keys, key, key_size);
+> +
+> +	err = virtio_admin_obj_create(ff->vdev,
+> +				      VIRTIO_NET_RESOURCE_OBJ_FF_RULE,
+> +				      fs->location,
+> +				      VIRTIO_ADMIN_GROUP_TYPE_SELF,
+> +				      0,
+> +				      ff_rule,
+> +				      sizeof(*ff_rule) + key_size);
+> +	if (err)
+> +		goto err_ff_rule;
+> +
+> +	eth_rule->classifier_id = classifier_id;
+> +	ff->ethtool.num_rules++;
+> +	kfree(ff_rule);
+> +	kfree(key);
+> +
+> +	return 0;
+> +
+> +err_ff_rule:
+> +	kfree(ff_rule);
+> +
+> +	return err;
+> +}
+> +
+> +static bool supported_flow_type(const struct ethtool_rx_flow_spec *fs)
+> +{
+> +	switch (fs->flow_type) {
+> +	case ETHER_FLOW:
+> +		return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +static int validate_flow_input(struct virtnet_ff *ff,
+> +			       const struct ethtool_rx_flow_spec *fs,
+> +			       u16 curr_queue_pairs)
+> +{
+> +	u8 required_action = fs->ring_cookie == RX_CLS_FLOW_DISC ?
+> +			     VIRTIO_NET_FF_ACTION_DROP :
+> +			     VIRTIO_NET_FF_ACTION_RX_VQ;
+> +	int i;
+> +
+> +	/* Force users to use RX_CLS_LOC_ANY - don't allow specific locations */
+> +	if (fs->location != RX_CLS_LOC_ANY)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (fs->ring_cookie != RX_CLS_FLOW_DISC &&
+> +	    fs->ring_cookie >= curr_queue_pairs)
+> +		return -EINVAL;
+> +
+> +	for (i = 0; i < ff->ff_actions->count; i++)
+> +		if (ff->ff_actions->actions[i] == required_action)
+> +			goto action_ok;
+> +	return -EOPNOTSUPP;
+> +
+> +action_ok:
+> +	if (fs->flow_type != ethtool_flow_type_mask(fs->flow_type))
+> +		return -EOPNOTSUPP;
+> +
+> +	if (!supported_flow_type(fs))
+> +		return -EOPNOTSUPP;
+> +
+> +	return 0;
+> +}
+> +
+> +static void calculate_flow_sizes(struct ethtool_rx_flow_spec *fs,
+> +				 u8 *key_size, size_t *classifier_size,
+> +				 int *num_hdrs)
+> +{
+> +	*num_hdrs = 1;
+> +	*key_size = sizeof(struct ethhdr);
 > +	/*
-> +	 * Initialize flow filters. Not supported is an acceptable and common
-> +	 * return code
+> +	 * The classifier size is the size of the classifier header, a selector
+> +	 * header for each type of header in the match criteria, and each header
+> +	 * providing the mask for matching against.
 > +	 */
-> +	rtnl_lock();
-> +	err = virtnet_ff_init(&vi->ff, vi->vdev);
-> +	if (err && err != -EOPNOTSUPP) {
-> +		rtnl_unlock();
-> +		virtnet_freeze_down(vi->vdev);
-> +		remove_vq_common(vi);
+> +	*classifier_size = *key_size +
+> +			   sizeof(struct virtio_net_resource_obj_ff_classifier) +
+> +			   sizeof(struct virtio_net_ff_selector) * (*num_hdrs);
+> +}
+> +
+> +static void setup_eth_hdr_key_mask(struct virtio_net_ff_selector *selector,
+> +				   u8 *key,
+> +				   const struct ethtool_rx_flow_spec *fs)
+> +{
+> +	struct ethhdr *eth_m = (struct ethhdr *)&selector->mask;
+> +	struct ethhdr *eth_k = (struct ethhdr *)key;
+> +
+> +	selector->type = VIRTIO_NET_FF_MASK_TYPE_ETH;
+> +	selector->length = sizeof(struct ethhdr);
+> +
+> +	memcpy(eth_m, &fs->m_u.ether_spec, sizeof(*eth_m));
+> +	memcpy(eth_k, &fs->h_u.ether_spec, sizeof(*eth_k));
+> +}
+> +
+> +static int
+> +validate_classifier_selectors(struct virtnet_ff *ff,
+> +			      struct virtio_net_resource_obj_ff_classifier *classifier,
+> +			      int num_hdrs)
+> +{
+> +	struct virtio_net_ff_selector *selector = (void *)classifier->selectors;
+> +	int i;
+> +
+> +	if (num_hdrs > ff->ff_caps->selectors_per_classifier_limit)
+> +		return -EINVAL;
+> +
+> +	for (i = 0; i < num_hdrs; i++) {
+> +		if (!validate_mask(ff, selector))
+> +			return -EINVAL;
+> +
+> +		selector = (((void *)selector) + sizeof(*selector) +
+> +					selector->length);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int build_and_insert(struct virtnet_ff *ff,
+> +			    struct virtnet_ethtool_rule *eth_rule)
+> +{
+> +	struct virtio_net_resource_obj_ff_classifier *classifier;
+> +	struct ethtool_rx_flow_spec *fs = &eth_rule->flow_spec;
+> +	struct virtio_net_ff_selector *selector;
+> +	struct virtnet_classifier *c;
+> +	size_t classifier_size;
+> +	int num_hdrs;
+> +	u8 key_size;
+> +	u8 *key;
+> +	int err;
+> +
+> +	calculate_flow_sizes(fs, &key_size, &classifier_size, &num_hdrs);
+> +
+> +	key = kzalloc(key_size, GFP_KERNEL);
+> +	if (!key)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * virtio_net_ff_obj_ff_classifier is already included in the
+> +	 * classifier_size.
+> +	 */
+> +	c = kzalloc(classifier_size +
+> +		    sizeof(struct virtnet_classifier) -
+> +		    sizeof(struct virtio_net_resource_obj_ff_classifier),
+> +		    GFP_KERNEL);
+> +	if (!c) {
+> +		kfree(key);
+> +		return -ENOMEM;
+> +	}
+> +
+> +	c->size = classifier_size;
+> +	classifier = &c->classifier;
+> +	classifier->count = num_hdrs;
+> +	selector = (void *)&classifier->selectors[0];
+> +
+> +	setup_eth_hdr_key_mask(selector, key, fs);
+> +
+> +	err = validate_classifier_selectors(ff, classifier, num_hdrs);
+> +	if (err)
+> +		goto err_classifier;
+> +
+> +	err = setup_classifier(ff, c);
+> +	if (err)
+> +		goto err_classifier;
+> +
+> +	err = insert_rule(ff, eth_rule, c->id, key, key_size);
+> +	if (err) {
+> +		/* destroy_classifier will free the classifier */
+> +		destroy_classifier(ff, c->id);
+> +		goto err_key;
+> +	}
+> +
+> +	return 0;
+> +
+> +err_classifier:
+> +	kfree(c);
+> +err_key:
+> +	kfree(key);
+> +
+> +	return err;
+> +}
+> +
+> +static u32 virtnet_ff_rules_limit(const struct virtnet_ff *ff)
+> +{
+> +	return min(le32_to_cpu(ff->ff_caps->rules_limit),
+> +		   le32_to_cpu(ff->ff_caps->rules_per_group_limit));
+> +}
+> +
+> +static int virtnet_ethtool_flow_insert(struct virtnet_ff *ff,
+> +				       struct ethtool_rx_flow_spec *fs,
+> +				       u16 curr_queue_pairs)
+> +{
+> +	struct virtnet_ethtool_rule *eth_rule;
+> +	int err;
+> +
+> +	if (!ff->ff_supported)
+> +		return -EOPNOTSUPP;
+> +
+> +	err = validate_flow_input(ff, fs, curr_queue_pairs);
+> +	if (err)
 > +		return err;
-> +	}
-> +	rtnl_unlock();
 > +
->  	netif_tx_lock_bh(vi->dev);
->  	netif_device_attach(vi->dev);
->  	netif_tx_unlock_bh(vi->dev);
-> @@ -7142,6 +7368,15 @@ static int virtnet_probe(struct virtio_device *vdev)
->  
->  	virtio_device_ready(vdev);
->  
-> +	/* Initialize flow filters. Not supported is an acceptable and common
-> +	 * return code
-> +	 */
-> +	err = virtnet_ff_init(&vi->ff, vi->vdev);
-> +	if (err && err != -EOPNOTSUPP) {
-> +		rtnl_unlock();
-> +		goto free_unregister_netdev;
+> +	eth_rule = kzalloc(sizeof(*eth_rule), GFP_KERNEL);
+> +	if (!eth_rule)
+> +		return -ENOMEM;
+> +
+> +	err = xa_alloc(&ff->ethtool.rules, &fs->location, eth_rule,
+> +		       XA_LIMIT(0, virtnet_ff_rules_limit(ff) - 1),
+> +		       GFP_KERNEL);
+> +	if (err)
+> +		goto err_rule;
+> +
+> +	eth_rule->flow_spec = *fs;
+> +
+> +	err = build_and_insert(ff, eth_rule);
+> +	if (err)
+> +		goto err_xa;
+> +
+> +	return err;
+> +
+> +err_xa:
+> +	xa_erase(&ff->ethtool.rules, eth_rule->flow_spec.location);
+> +
+> +err_rule:
+> +	fs->location = RX_CLS_LOC_ANY;
+> +	kfree(eth_rule);
+> +
+> +	return err;
+> +}
+> +
+> +static int virtnet_ethtool_flow_remove(struct virtnet_ff *ff, int location)
+> +{
+> +	struct virtnet_ethtool_rule *eth_rule;
+> +	int err = 0;
+> +
+> +	if (!ff->ff_supported)
+> +		return -EOPNOTSUPP;
+> +
+> +	eth_rule = xa_load(&ff->ethtool.rules, location);
+> +	if (!eth_rule) {
+> +		err = -ENOENT;
+> +		goto out;
 > +	}
 > +
->  	if (vi->has_rss || vi->has_rss_hash_report) {
->  		if (!virtnet_commit_rss_command(vi)) {
->  			dev_warn(&vdev->dev, "RSS disabled because committing failed.\n");
-> @@ -7226,6 +7461,7 @@ static int virtnet_probe(struct virtio_device *vdev)
+> +	err = destroy_ethtool_rule(ff, eth_rule);
+> +
+> +out:
+> +	return err;
+> +}
+> +
+>  static size_t get_mask_size(u16 type)
+>  {
+>  	switch (type) {
+> @@ -5830,6 +6255,50 @@ static size_t get_mask_size(u16 type)
+>  	return 0;
+>  }
 >  
->  free_unregister_netdev:
->  	unregister_netdev(dev);
-> +	virtnet_ff_cleanup(&vi->ff);
->  free_failover:
->  	net_failover_destroy(vi->failover);
->  free_page_pools:
-> @@ -7275,6 +7511,7 @@ static void virtnet_remove(struct virtio_device *vdev)
->  	virtnet_free_irq_moder(vi);
+> +static int virtnet_set_rxnfc(struct net_device *dev, struct ethtool_rxnfc *info)
+> +{
+> +	struct virtnet_info *vi = netdev_priv(dev);
+> +
+> +	switch (info->cmd) {
+> +	case ETHTOOL_SRXCLSRLINS:
+> +		return virtnet_ethtool_flow_insert(&vi->ff, &info->fs,
+> +						   vi->curr_queue_pairs);
+> +	case ETHTOOL_SRXCLSRLDEL:
+> +		return virtnet_ethtool_flow_remove(&vi->ff, info->fs.location);
+> +	}
+> +
+> +	return -EOPNOTSUPP;
+> +}
+> +
+> +static const struct ethtool_ops virtnet_ethtool_ops = {
+> +	.supported_coalesce_params = ETHTOOL_COALESCE_MAX_FRAMES |
+> +		ETHTOOL_COALESCE_USECS | ETHTOOL_COALESCE_USE_ADAPTIVE_RX,
+> +	.get_drvinfo = virtnet_get_drvinfo,
+> +	.get_link = ethtool_op_get_link,
+> +	.get_ringparam = virtnet_get_ringparam,
+> +	.set_ringparam = virtnet_set_ringparam,
+> +	.get_strings = virtnet_get_strings,
+> +	.get_sset_count = virtnet_get_sset_count,
+> +	.get_ethtool_stats = virtnet_get_ethtool_stats,
+> +	.set_channels = virtnet_set_channels,
+> +	.get_channels = virtnet_get_channels,
+> +	.get_ts_info = ethtool_op_get_ts_info,
+> +	.get_link_ksettings = virtnet_get_link_ksettings,
+> +	.set_link_ksettings = virtnet_set_link_ksettings,
+> +	.set_coalesce = virtnet_set_coalesce,
+> +	.get_coalesce = virtnet_get_coalesce,
+> +	.set_per_queue_coalesce = virtnet_set_per_queue_coalesce,
+> +	.get_per_queue_coalesce = virtnet_get_per_queue_coalesce,
+> +	.get_rxfh_key_size = virtnet_get_rxfh_key_size,
+> +	.get_rxfh_indir_size = virtnet_get_rxfh_indir_size,
+> +	.get_rxfh = virtnet_get_rxfh,
+> +	.set_rxfh = virtnet_set_rxfh,
+> +	.get_rxfh_fields = virtnet_get_hashflow,
+> +	.set_rxfh_fields = virtnet_set_hashflow,
+> +	.get_rx_ring_count = virtnet_get_rx_ring_count,
+> +	.set_rxnfc = virtnet_set_rxnfc,
+> +};
+> +
+>  static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+>  {
+>  	size_t ff_mask_size = sizeof(struct virtio_net_ff_cap_mask_data) +
+> @@ -5992,6 +6461,8 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
+>  	if (err)
+>  		goto err_ff_action;
 >  
->  	unregister_netdev(vi->dev);
-> +	virtnet_ff_cleanup(&vi->ff);
+> +	xa_init_flags(&ff->classifiers, XA_FLAGS_ALLOC);
+> +	xa_init_flags(&ff->ethtool.rules, XA_FLAGS_ALLOC);
+>  	ff->vdev = vdev;
+>  	ff->ff_supported = true;
 >  
->  	net_failover_destroy(vi->failover);
+> @@ -6016,11 +6487,19 @@ static int virtnet_ff_init(struct virtnet_ff *ff, struct virtio_device *vdev)
 >  
+>  static void virtnet_ff_cleanup(struct virtnet_ff *ff)
+>  {
+> +	struct virtnet_ethtool_rule *eth_rule;
+> +	unsigned long i;
+>  	int err;
+>  
+>  	if (!ff->ff_supported)
+>  		return;
+>  
+> +	xa_for_each(&ff->ethtool.rules, i, eth_rule)
+> +		WARN_ON_ONCE(destroy_ethtool_rule(ff, eth_rule));
+
+This is not safe because destroy_ethtool_rule calls xa_erase.
+You want xa_for_each_safe maybe.
+
+
+> +
+> +	xa_destroy(&ff->ethtool.rules);
+> +	xa_destroy(&ff->classifiers);
+> +
+>  	err = virtio_admin_obj_destroy(ff->vdev,
+>  				       VIRTIO_NET_RESOURCE_OBJ_FF_GROUP,
+>  				       VIRTNET_FF_ETHTOOL_GROUP_PRIORITY,
 > diff --git a/include/uapi/linux/virtio_net_ff.h b/include/uapi/linux/virtio_net_ff.h
-> new file mode 100644
-> index 0000000000000..f9e771a0baff1
-> --- /dev/null
+> index b0780e49df9f0..9152021c99baa 100644
+> --- a/include/uapi/linux/virtio_net_ff.h
 > +++ b/include/uapi/linux/virtio_net_ff.h
-> @@ -0,0 +1,91 @@
-> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
-> + *
-> + * Header file for virtio_net flow filters
-> + */
-> +#ifndef _LINUX_VIRTIO_NET_FF_H
-> +#define _LINUX_VIRTIO_NET_FF_H
-> +
-> +#include <linux/types.h>
-> +#include <linux/stddef.h>
-> +
-> +#define VIRTIO_NET_FF_RESOURCE_CAP 0x800
-> +#define VIRTIO_NET_FF_SELECTOR_CAP 0x801
-> +#define VIRTIO_NET_FF_ACTION_CAP 0x802
-> +
+> @@ -13,6 +13,8 @@
+>  #define VIRTIO_NET_FF_ACTION_CAP 0x802
+>  
+>  #define VIRTIO_NET_RESOURCE_OBJ_FF_GROUP 0x0200
+> +#define VIRTIO_NET_RESOURCE_OBJ_FF_CLASSIFIER 0x0201
+> +#define VIRTIO_NET_RESOURCE_OBJ_FF_RULE 0x0202
+>  
+>  /**
+>   * struct virtio_net_ff_cap_data - Flow filter resource capability limits
+> @@ -103,4 +105,52 @@ struct virtio_net_resource_obj_ff_group {
+>  	__le16 group_priority;
+>  };
+>  
 > +/**
-> + * struct virtio_net_ff_cap_data - Flow filter resource capability limits
-> + * @groups_limit: maximum number of flow filter groups supported by the device
-> + * @classifiers_limit: maximum number of classifiers supported by the device
-> + * @rules_limit: maximum number of rules supported device-wide across all groups
-> + * @rules_per_group_limit: maximum number of rules allowed in a single group
-> + * @last_rule_priority: priority value associated with the lowest-priority rule
-> + * @selectors_per_classifier_limit: maximum selectors allowed in one classifier
-> + */
-> +struct virtio_net_ff_cap_data {
-> +	__le32 groups_limit;
-> +	__le32 classifiers_limit;
-> +	__le32 rules_limit;
-> +	__le32 rules_per_group_limit;
-> +	__u8 last_rule_priority;
-> +	__u8 selectors_per_classifier_limit;
-> +	/* private: */
-> +	__u8 reserved[2];
-> +};
-> +
-> +/**
-> + * struct virtio_net_ff_selector - Selector mask descriptor
-> + * @type: selector type, one of VIRTIO_NET_FF_MASK_TYPE_* constants
-> + * @flags: selector flags, see VIRTIO_NET_FF_MASK_F_* constants
+> + * struct virtio_net_resource_obj_ff_classifier - Flow filter classifier object
+> + * @count: number of selector entries in @selectors
 > + * @reserved: must be set to 0 by the driver and ignored by the device
-> + * @length: size in bytes of @mask
-> + * @reserved1: must be set to 0 by the driver and ignored by the device
-> + * @mask: variable-length mask payload for @type, length given by @length
+> + * @selectors: array of selector descriptors that define match masks
 > + *
-> + * A selector describes a header mask that a classifier can apply. The format
-> + * of @mask depends on @type.
+> + * Payload for the VIRTIO_NET_RESOURCE_OBJ_FF_CLASSIFIER administrative object.
+> + * Each selector describes a header mask used to match packets
+> + * (see struct virtio_net_ff_selector). Selectors appear in the order they are
+> + * to be applied.
 > + */
-> +struct virtio_net_ff_selector {
-> +	__u8 type;
-> +	__u8 flags;
-> +	__u8 reserved[2];
-> +	__u8 length;
-> +	__u8 reserved1[3];
-> +	__u8 mask[] __counted_by(length);
-> +};
-> +
-> +#define VIRTIO_NET_FF_MASK_TYPE_ETH  1
-> +#define VIRTIO_NET_FF_MASK_TYPE_IPV4 2
-> +#define VIRTIO_NET_FF_MASK_TYPE_IPV6 3
-> +#define VIRTIO_NET_FF_MASK_TYPE_TCP  4
-> +#define VIRTIO_NET_FF_MASK_TYPE_UDP  5
-> +#define VIRTIO_NET_FF_MASK_TYPE_MAX  VIRTIO_NET_FF_MASK_TYPE_UDP
-> +
-> +/**
-> + * struct virtio_net_ff_cap_mask_data - Supported selector mask formats
-> + * @count: number of entries in @selectors
-> + * @reserved: must be set to 0 by the driver and ignored by the device
-> + * @selectors: packed array of struct virtio_net_ff_selector.
-> + */
-> +struct virtio_net_ff_cap_mask_data {
+> +struct virtio_net_resource_obj_ff_classifier {
 > +	__u8 count;
 > +	__u8 reserved[7];
 > +	__u8 selectors[];
 > +};
 > +
-> +#define VIRTIO_NET_FF_MASK_F_PARTIAL_MASK (1 << 0)
-> +
-> +#define VIRTIO_NET_FF_ACTION_DROP 1
-> +#define VIRTIO_NET_FF_ACTION_RX_VQ 2
-> +#define VIRTIO_NET_FF_ACTION_MAX  VIRTIO_NET_FF_ACTION_RX_VQ
 > +/**
-> + * struct virtio_net_ff_actions - Supported flow actions
-> + * @count: number of supported actions in @actions
+> + * struct virtio_net_resource_obj_ff_rule - Flow filter rule object
+> + * @group_id: identifier of the target flow filter group
+> + * @classifier_id: identifier of the classifier referenced by this rule
+> + * @rule_priority: relative priority of this rule within the group
+> + * @key_length: number of bytes in @keys
+> + * @action: action to perform, one of VIRTIO_NET_FF_ACTION_*
 > + * @reserved: must be set to 0 by the driver and ignored by the device
-> + * @actions: array of action identifiers (VIRTIO_NET_FF_ACTION_*)
+> + * @vq_index: RX virtqueue index for VIRTIO_NET_FF_ACTION_RX_VQ, 0 otherwise
+> + * @reserved1: must be set to 0 by the driver and ignored by the device
+> + * @keys: concatenated key bytes matching the classifier's selectors order
+> + *
+> + * Payload for the VIRTIO_NET_RESOURCE_OBJ_FF_RULE administrative object.
+> + * @group_id and @classifier_id refer to previously created objects of types
+> + * VIRTIO_NET_RESOURCE_OBJ_FF_GROUP and VIRTIO_NET_RESOURCE_OBJ_FF_CLASSIFIER
+> + * respectively. The key bytes are compared against packet headers using the
+> + * masks provided by the classifier's selectors. Multi-byte fields are
+> + * little-endian.
 > + */
-> +struct virtio_net_ff_actions {
-> +	__u8 count;
-> +	__u8 reserved[7];
-> +	__u8 actions[] __counted_by(count);
+> +struct virtio_net_resource_obj_ff_rule {
+> +	__le32 group_id;
+> +	__le32 classifier_id;
+> +	__u8 rule_priority;
+> +	__u8 key_length; /* length of key in bytes */
+> +	__u8 action;
+> +	__u8 reserved;
+> +	__le16 vq_index;
+> +	__u8 reserved1[2];
+> +	__u8 keys[];
 > +};
-> +#endif
+> +
+>  #endif
 > -- 
 > 2.49.0
 > 
