@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284160;
-	b=vqAk1PNiVD2qmGD1x2AhREh7Raohh1ZKC8Cxyt0Ie+1IqEO9AxdsGlRqrhtivkvDsa4M
-	 kvd/LsDZVLxwwpkP4lSGiru51m3JFqdCLNPbxa7CgVySCCu7rK3tphNKujcfaxQh051Yb
-	 vkWGaq3389joXcxm2Z+AQTNgTUAgbjSimKyB06y6reuNvWMxjhEIWKmUv/MGzpYoBIyDX
-	 IF2RUKKjxxkd6uwt1uITpu4QF/kPEnZa1ZMP/y6XXbkUXZIiks7ShNW1Ohj+QAOgE2GpR
-	 izraZRSv2qhvJPgK/VlkMXtODDwothIlv/ljDpjrgx/RXlxo9KUGjVgdygsV8PrKPqQ==
+	t=1796284226;
+	b=SEqQgr5oxJQj+aop5SETy6X7UCcbVpuhtw7tNg09YwB4esyKD7b1vA6saaIgfMmPkT7a
+	 v+kTArU8bOGxEi2DScbhZVPYycvFXeExfNOP7IJwgXVYNGuj4dfIeVbAlwUfoeVkOEYhd
+	 qPzKYuSahm0qtF5cjWp5XVYkVVML17fXGyA0E4dpnd/URmywNsYHwKH6JdA3FAKXLX8zP
+	 p47+eW2m7zWxrbuyoNlN50vpvm5uavMgF8AOYX7x+mrCIAegJDVOCnJlPMfPFJOkztJl8
+	 IYicDGi1d2HQGoj+T6Koe+J7R5Ng8YMfquaeikDdyLw36caSCfqRSQLaMt5PlO4fXRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284226;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
 	 X-Spam-Level:X-Spam-Flag;
-	bh=d5LE45Wuq7qogoP9gBbIgRYV61DvnN+diY1Oj7EJFqw=;
-	b=Tf84Vyt2Wqzs/XF/GE0QqZ7yEb3533y0MA+BlXTsMLx/UfLOb0ogqQ7nY9WujOvoVmCI
-	 wf/EGACZQBcabRLzUDwYi5UiyoLIpjXaoOFhunsUk6AUv9pQJ515E59LAgRwI94+uZZcN
-	 4/crqA2swi8bXdq6rEE72ap+Z24NPvXgc7MXC8fBC68KVHWYxAsk6R7y/4R0wfQYAqTbV
-	 2kci4PM/YsXKIZ4oQOBWnClUO2uggYnAsUw9bHKme/0/w9S7f4Su6Zl8XM0bP9HG1khH/
-	 XfWjINAEH4W7h2gL9RxxDBeuxlC2OD4hoyngDTJV9WZSEtYtdTSOK7vffnjNuYZhlNg==
+	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
+	b=ALFc1UH1EuaPNdsWUxQI4Hig+4k17RbOmlyHNck8IGNX5nnhr5TzPZQCvdcNAk3Q+YnV
+	 pL0MzsJHxTy1lQpUCg0uzfvnRdj9yeiV7nMtx4XMyRxEt6KurmmxFwxXf8tz+4wRtpLaH
+	 qHJwN7/kPKb047NmEUVwwiaMYfrKayEvOsZqNunJu9CE5CH5tobKGcmkHPM0Q6SYnuhWn
+	 zp6rOP49P15MvIDE515kyBiGwzt8cfaRzQbfohmLyFKCnYe2BbRrb/U/FlwPTw3bxoMwT
+	 DIJZ+vXZZHzVMG/SbTJxCcbQgGcIT2UxoRaofy8spON9ROC+0yNTEHbk1AUi8OJi1DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ow8WSgY8;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g6ZHraTK;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ow8WSgY8;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g6ZHraTK;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3683606A322;
-	Thu,  3 Dec 2026 07:49:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3683606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A6D7606A681;
+	Thu,  3 Dec 2026 07:50:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A6D7606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ow8WSgY8;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g6ZHraTK;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ow8WSgY8;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g6ZHraTK
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=m7FztJLY;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ZPvBYqPZ
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id BCAFB34C73;
-	Thu,  3 Dec 2026 07:49:17 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id B32BE5C718;
+	Thu,  3 Dec 2026 07:50:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284157; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796284223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=d5LE45Wuq7qogoP9gBbIgRYV61DvnN+diY1Oj7EJFqw=;
-	b=ow8WSgY85u+i6ViL0gf0MnJGzorlgFPiUXf8pb3FOWMWzf8HcudxTTzYgwAtPEVVk3jeUE
-	+RRM439RK+vF/naQN6H+LhbD6B4nQ1lN31qq5oR9tdxkr8zxAPuQq4tP9pO/BokpKVW8PB
-	HSjeAYB173tuYlLZbRsmiZEcYE3DJb8=
+	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
+	b=m7FztJLYypl93UYq00UwgG7yyfiIWsBUfkSMczoZIbVA6h6TIWZzUFDy+L3o8VPJBIBcCk
+	F0BtnLsmogGJZBR7jQBzUfkxEomNMrreRiIGqKe6xixaUjALwayiIj+jBBdgVmLFL5ATPQ
+	EmSvSuqnSRa/TmEUnFfu/kcCd/kP7YU=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284157;
+	s=susede2_ed25519; t=1796284223;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=d5LE45Wuq7qogoP9gBbIgRYV61DvnN+diY1Oj7EJFqw=;
-	b=g6ZHraTKg9Kh4YvUDFknMieeDQuEOMmKN4LMpJqkIT5KmYXAKYWS1y11oXM/H94IzjByOp
-	q8PZ1GseSe97edCg==
-Authentication-Results: smtp-out1.suse.de;
+	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
+	b=ZPvBYqPZeqlAIE1wLforUO7GIFnrKivxU6ofLOAi05ekpFBeIVXp1nFG+cZ517yiqrnRpo
+	IZNlNA5X78NVyLCA==
+Authentication-Results: smtp-out2.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796284157; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1796284223; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=d5LE45Wuq7qogoP9gBbIgRYV61DvnN+diY1Oj7EJFqw=;
-	b=ow8WSgY85u+i6ViL0gf0MnJGzorlgFPiUXf8pb3FOWMWzf8HcudxTTzYgwAtPEVVk3jeUE
-	+RRM439RK+vF/naQN6H+LhbD6B4nQ1lN31qq5oR9tdxkr8zxAPuQq4tP9pO/BokpKVW8PB
-	HSjeAYB173tuYlLZbRsmiZEcYE3DJb8=
+	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
+	b=m7FztJLYypl93UYq00UwgG7yyfiIWsBUfkSMczoZIbVA6h6TIWZzUFDy+L3o8VPJBIBcCk
+	F0BtnLsmogGJZBR7jQBzUfkxEomNMrreRiIGqKe6xixaUjALwayiIj+jBBdgVmLFL5ATPQ
+	EmSvSuqnSRa/TmEUnFfu/kcCd/kP7YU=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796284157;
+	s=susede2_ed25519; t=1796284223;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=d5LE45Wuq7qogoP9gBbIgRYV61DvnN+diY1Oj7EJFqw=;
-	b=g6ZHraTKg9Kh4YvUDFknMieeDQuEOMmKN4LMpJqkIT5KmYXAKYWS1y11oXM/H94IzjByOp
-	q8PZ1GseSe97edCg==
+	bh=u378Sl4DyncXUzE7YVmsoeHlVtu8I2+AGtp3bvDeRHQ=;
+	b=ZPvBYqPZeqlAIE1wLforUO7GIFnrKivxU6ofLOAi05ekpFBeIVXp1nFG+cZ517yiqrnRpo
+	IZNlNA5X78NVyLCA==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5449B1348F;
-	Thu,  3 Dec 2026 07:49:16 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8E64C1352B;
+	Thu,  3 Dec 2026 07:50:22 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id FTyJCvweEWtteAAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:49:16 +0000
-Message-ID: <0a743abb-a012-4ea7-9660-75256d3faa39@suse.de>
-Date: Thu, 3 Dec 2026 08:49:15 +0100
+	id elHbGj4fEWtSeQAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:50:22 +0000
+Message-ID: <d1cb7972-f3c9-4d0c-891c-ea480c017419@suse.de>
+Date: Thu, 3 Dec 2026 08:50:21 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,7 +107,7 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v17 08/10] genirq/affinity: Restrict managed IRQ affinity
+Subject: Re: [PATCH v17 10/10] genirq/affinity: Confine pre and post vectors
  to housekeeping CPUs
 To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
  aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
@@ -125,10 +125,10 @@ Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
  linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
  linux-kernel@vger.kernel.org
 References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-3-atomlin@atomlin.com>
+ <20261129072612.257915-5-atomlin@atomlin.com>
 Content-Language: en-US
 From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261129072612.257915-3-atomlin@atomlin.com>
+In-Reply-To: <20261129072612.257915-5-atomlin@atomlin.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Spamd-Result: default: False [-11.79 / 50.00];
@@ -155,66 +155,44 @@ X-Spamd-Result: default: False [-11.79 / 50.00];
 	RCVD_COUNT_TWO(0.00)[2];
 	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[atomlin.com:email,windriver.com:email,suse.de:email,imap1.dmz-prg2.suse.org:helo]
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,atomlin.com:email,windriver.com:email]
 X-Spam-Score: -11.79
 X-Spam-Level: 
 X-Spam-Flag: NO
 
 On 11/29/26 8:26 AM, Aaron Tomlin wrote:
-> At present, the managed interrupt spreading algorithm distributes vectors
-> across all available CPUs within a given node or system. On systems
-> employing CPU isolation (e.g. "isolcpus=managed_irq"), this behaviour
-> defeats the primary purpose of isolation by routing hardware interrupts
-> (such as NVMe completion queues) directly to isolated cores.
+> From: Ionut Nechita <ionut.nechita@windriver.com>
 > 
-> Update irq_create_affinity_masks() to respect the housekeeping CPU mask.
-> By passing the HK_TYPE_MANAGED_IRQ mask directly to the topological
-> distribution function (group_mask_cpus_evenly()), we ensure that managed
-> interrupts are kept strictly off isolated CPUs.
+> The managed IRQ affinity spreading for isolcpus=managed_irq restricts the
+> affinity of managed interrupt vectors to housekeeping CPUs. However, the
+> reserved vectors that do not participate in managed affinity spreading,
+> namely affd->pre_vectors (such as the NVMe admin completion queue) and
+> trailing affd->post_vectors, are still initialised unconditionally from
+> irq_default_affinity, which by default spans all CPUs including isolated
+> ones.
 > 
-> This patch additionally addresses the architectural constraints of
-> restricted vector distribution:
+> Although these reserved vectors are not marked managed, on a freshly
+> probed device an admin queue interrupt can still be delivered to an
+> isolated CPU before user space has a chance to re-steer it. On PREEMPT_RT
+> this stray threaded interrupt wakeup on an isolated core directly
+> perturbs latency-critical workloads.
 > 
->      1.  Vector limits and multi-set scaling
+> When HK_TYPE_MANAGED_IRQ is enabled, confine these reserved pre/post
+> vectors to the intersection of irq_default_affinity and the housekeeping
+> mask (falling back to the housekeeping mask if that intersection contains
+> no online CPUs). This keeps unmanaged device queues off isolated CPUs
+> from the moment of allocation while still honouring irqaffinity= when
+> configured, and leaves behaviour unchanged when managed_irq isolation is
+> disabled. Update the managed_irq documentation to reflect this behaviour.
 > 
->          Updated irq_calc_affinity_vectors() to bound the maximum number
->          of allocated vectors to the weight of the housekeeping mask for
->          single-set drivers. For drivers providing a calc_sets()
->          callback, vector calculations continue to scale with the
->          driver's requested set sizes (maxvec - resv), preventing
->          unnecessary queue contention across distinct functional sets
->          while irq_create_affinity_masks() guarantees that all allocated
->          vectors remain strictly restricted to housekeeping CPUs.
-> 
->      2.  Multi-set alignment and leak prevention
-> 
->          When isolation constraints result in fewer available masks than
->          requested vectors for a given set, the remaining vector slots
->          are padded with the housekeeping mask. This replaces the
->          historical irq_default_affinity padding, ensuring excess managed
->          queues do not leak interrupts onto isolated CPUs.
-> 
->      3.  Minimum vector safety net
-> 
->          To prevent fatal -ENOSPC device probe aborts on heavily isolated
->          systems (where the housekeeping CPU count might be lower than a
->          device's structural minimum), the final vector calculation is
->          safeguarded to never drop below minvec. Queues will safely share
->          the available housekeeping CPUs instead of failing the probe.
-> 
->      4.  Zero overhead
-> 
->          The housekeeping mask is conditionally assigned via a direct
->          pointer, completely avoiding temporary mask allocations (e.g.
->          alloc_cpumask_var) and bitwise operations when CPU isolation is
->          disabled. This guarantees zero performance or memory overhead
->          for standard configurations.
-> 
-> Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
+> Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
+> Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
 > Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 > ---
->   kernel/irq/affinity.c | 29 ++++++++++++++++++++++-------
->   1 file changed, 22 insertions(+), 7 deletions(-)
+>   .../admin-guide/kernel-parameters.txt         |  3 +-
+>   Documentation/core-api/irq/managed_irq.rst    |  9 ++++--
+>   kernel/irq/affinity.c                         | 28 +++++++++++++++++--
+>   3 files changed, 34 insertions(+), 6 deletions(-)
 > 
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
