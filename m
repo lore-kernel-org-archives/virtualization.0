@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281777;
-	b=fUnR1yXVbKi8HhwHBQJlqi/QcVJ0TGEoviWWcPzbtR0LTY3WbPI0uanXnaK4C/O0vfOA
-	 ngw61Kr9jvU4GUOeV/sqKEI8GfhTBWsd2T3ADjSgnK0Ws9P/hL7cRapEyBx8jXxw1qSYv
-	 tNC0O90ziuv8PRkGJWNfrCRixrGzce9ts0+xwNReh44DePfhBP5PzsEhlGmKEfg+XsQJh
-	 yIv8jHqtrXqkVJBz/KJG09EK7ns7fRp28tsfU7DaPwdHWiRSYfAc/2bKiN8WhwN0gGLAd
-	 4UpP9rFb1AxuUI78EibyhZXqMO3Ih/6a1hj4sb0wXYeLndJEVpaZLN1o5UrJX1PioUg==
+	t=1796283299;
+	b=p4XQramxpcTy/8A8j9QDfl5Fz9RwrrAPOW7zkm+qA8z4eetovmgzyluvs11BDZoEbdsJ
+	 LJoKAL8DQSyEFaeLnoqBZTLOU7WY5UhHhdEmiZxzE2hRsYe1lZG/Vq56pezHkvEbU2gDw
+	 2Ot2ZsIWwBmy57mMup73KRCxXLwDMxOmh3bWZ43p9Jfb7JiTnFxpWNjwDBvlr3K3QZkYu
+	 GccxfH/nBb+pp6gY0c8IXMPoSFVVDxJMJrPCLzOnD0Lc9wPNGTbyZJ8irw39pnDnL1gqR
+	 M4Bi9uS4hl3jwUNw+IYrTksLAPepa5+26Yudvq4rj057aBShCGuDIIC1PTWhXU1hKkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281777;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
-	b=zSPwqt1u6EkxbikwrlY3+ZJjyXw2XduU8KmbkrjL910jq7HzBllGh6v0fkAfEVOLey3T
-	 bBTEPqcAvGFtDoG7tyFcE4WGAtvMhZT1n4KkhqxGQd2nXW03CWQMhdqdCIcNkr3BIIkXj
-	 xpNPtp76Rt0IPr+MeuZIfwEm+VAjb46M2f7YO3iaWWtGHUf9hiGduENK4a/YvibD+QLk3
-	 r4fELqtQmjP3fv2H3Eji5GJzaOZaDIGzIc+XfL5vE37IFXIGGN0Z143tmmJRwK0yE/C/c
-	 MzsFXV2jPmhH3eU5iEhhGZzkHZe84j56P7brOzz+kn6UptQRIblYONuOPe/3YqvoDfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283299;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=eNnR9sj/Pn9SOMygYeSdLlBjZ0ZN2m+hokYeuH7QipPK0QtaGVW56EDRicH87bFXJDOa
+	 JsK5u7Kvi6XGSkSOGVC0OBRguq8NDEowQj8tT4UbskC8T/O+nszueLSjsEahujcLYDVeg
+	 3PbJmKUkVIW49OVZ44sg2FJeNzse3A0W9L+8GlzONx/mfcy/Q8TNXYrQ12G+AtO6tD4SN
+	 MDxVt01P4NhL+/W2Ys8OBTHV8U6zc/PDLJEfahhxuXO5EhiKFhG8nZaaH9eZwfC7VDrFP
+	 AGumtkSuBi97TOCYgzjj2uwPp/x1XZoB2nVn/LKSAYHGgdHihLkrHboEG7VyL/z1MiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TnCaPbKc;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E78A606A338
-	for <virtualization@lists.linux.dev>; Thu,  3 Dec 2026 07:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E78A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F325606A32D;
+	Thu,  3 Dec 2026 07:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F325606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TnCaPbKc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796281775;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q2mGdFdG
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 9671A34C1A;
+	Thu,  3 Dec 2026 07:34:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796283296; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
-	b=TnCaPbKcR5MlZIlWLV54EKQ/A6mWpzyEvWkE6uiEJAsGN2vA5HIOLo0AHMn7t6xSOs1lVz
-	hcxRIQp2jqbYXOavK/vfFHbBQ8Xlr2O8wsDXyqWBKFh0p/f73GEI6BXRm1PwGdE7UxAmEY
-	DzoSPbgLOP7CZxVIGpJXQ2/5KfZYjrg=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-607-QiKr0UJ8PRuBMcMRQKcPxA-1; Thu, 3 Dec 2026 07:09:33 +0000
-X-MC-Unique: QiKr0UJ8PRuBMcMRQKcPxA-1
-X-Mimecast-MFC-AGG-ID: QiKr0UJ8PRuBMcMRQKcPxA_1796281772
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bba5f21b85so3174585e9.1
-        for <virtualization@lists.linux.dev>; Wed, 02 Dec 2026 23:09:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281772; x=1796886572;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ETzGdDizTvzfXblD9XT0h92GlxtS52hMloknGgf2l5Q=;
-        b=NBXdZHeI02nDODLZyPQe8IMScHxfiflzN1zOR83V7zNhtTnVU4FCjVM2Wv38Pnsfwd
-         UookeukgvOKnw0xy5QTb1L5rl6w6KD+j7z4b/Gt0DAUGpW0fttZoLMc8Dyn8SjffToqU
-         aoe7s0katRAXTIyHBR9nxQ3c3LCdg/LPmB3jC3pUrXbyjoQX1rSoIScnWOuYIa7J6QEk
-         IFsWx1A1x6JPYpe+UmJYZY0/mTjdorVOaDkn13TFoz14Z4JCOlmuhGKuCFOXyum2rpAU
-         +Hp73iErKnr4IBLi3DUuhkmW/kZCAQyQUykgIjChP8n1NffKZ0Rn5sQTzmEj3LAJc9Z3
-         GzXQ==
-X-Forwarded-Encrypted: i=1; AL+hErE7XcwpkvC2KgLGrA2QaaWZQn+DZby1+z/fbVr2KT05LcHJCTqk36e3GWdvUUR7+6o2f5emkhFgdr9qUcN+Qg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9tXp/NBVb6GE+zE9EpCJVvDF+1RUgEJXH+9ZNbBPvUU1ApQH1y
-	poV39eOSwmNRXlntr+bqT3IHRGAVAGPjC5cV783ey+9E624XI5m6fpSi9MYi0LCDU5jRCU2QjDm
-	NfCGXh3L2HkGy/VxjkgSsytTsCmXuEKCTwJnMTfkNGBmPAKMHvy58pIFAV/dUty7Hdt4H
-X-Gm-Gg: AZFdTZfBhEvuUSE96fUrWwI1tqELpFLEPe+pnLlVKXKzj8jJIXEYOxaJrPMWs2Bv2ct
-	wjGUoCaBE/VIzop2zguBpxPe10y9BvVAhGX8u2/rGWIWDXTGt1VtFp/o1VPhzxUdpz8LqDjDJve
-	4qt89LenFoP0ihjP3g1qX2Nk2R5NArEuBtlKgef793nBwr0wUwgYKZa3DtNbTKRLmf+Ihksbmt+
-	973SfuDvY1oH9tK9EmyLk47cc9RhlKqU78j+7UxtWNW1ZAPqR+6XjGyQdB6ZvI2pQoRgO0QIaPs
-	S37kV/21GA+8tSsHDLAKZ8lmHDWjJXCKZLaRdV+aPZOoIcb1YTk1h05z1zjTU1Nq2sFDYqsU/q9
-	Rd3Y9cMKc8qebWocIhS/rEr/hL0x3fZVylcxOlJB1rw==
-X-Received: by 2002:a7b:cd14:0:b0:4a2:10d:5e0d with SMTP id 5b1f17b1804b1-4bbe19f3dbamr15079185e9.14.1796281772257;
-        Wed, 02 Dec 2026 23:09:32 -0800 (PST)
-X-Received: by 2002:a7b:cd14:0:b0:4a2:10d:5e0d with SMTP id 5b1f17b1804b1-4bbe19f3dbamr15078545e9.14.1796281771567;
-        Wed, 02 Dec 2026 23:09:31 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ca120cbee5sm13697571f8f.32.2026.12.02.23.09.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:09:30 -0800 (PST)
-Date: Thu, 3 Dec 2026 02:09:28 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-Cc: Jason Wang <jasowang@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	kvm@vger.kernel.org, virtualization@lists.linux.dev,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Subject: Re: [PATCH] vhost_task: avoid hanging in vhost_task_stop() when
- worker is frozen
-Message-ID: <20261203020714-mutt-send-email-mst@kernel.org>
-References: <20261202062516.677164-1-K.Prabhakarr84@gmail.com>
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=YsV67y2y4gkIAYEi0DGGCpWUFSxBOKOlUdf+cP3tVCFs5kiSguPsiPqjhVzK9ki+PqYMXe
+	WcOXX1m6OYipJ7+9vwNz3POE09Ub2v2oyYShJvuDuLfbW2wmeIPFqxw/Wmd231oEc45Nzz
+	Rw+FGfgU+c7Lar4NgPIj3zvMHyTVkkY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796283296;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=q2mGdFdG3f4hEnlmoUvOk3nlxGIMmNEprp6HiVZMtMGlqULUiWzlrn0NJrMuMaPmEI0dA2
+	SG8rQtHyZwDEfuDA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=YsV67y2y;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q2mGdFdG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796283296; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=YsV67y2y4gkIAYEi0DGGCpWUFSxBOKOlUdf+cP3tVCFs5kiSguPsiPqjhVzK9ki+PqYMXe
+	WcOXX1m6OYipJ7+9vwNz3POE09Ub2v2oyYShJvuDuLfbW2wmeIPFqxw/Wmd231oEc45Nzz
+	Rw+FGfgU+c7Lar4NgPIj3zvMHyTVkkY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796283296;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vTdc7T+HcrLhWT0lhJvkAry1E80aqghOS6wCJQEFUQ0=;
+	b=q2mGdFdG3f4hEnlmoUvOk3nlxGIMmNEprp6HiVZMtMGlqULUiWzlrn0NJrMuMaPmEI0dA2
+	SG8rQtHyZwDEfuDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2B3B91348F;
+	Thu,  3 Dec 2026 07:34:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id xD0cAZ8bEWuzaQAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 07:34:55 +0000
+Message-ID: <b8729f7f-a273-4f53-bd46-c69aa8e5d72e@suse.de>
+Date: Thu, 3 Dec 2026 08:34:54 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -106,174 +108,125 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261202062516.677164-1-K.Prabhakarr84@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: PqAMm_aI9fJ8vpULwtzeuMsvPqIvP8z2IKebEpjIFpA_1796281772
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in
+ isolcpus= boot parameter parser
+To: Aaron Tomlin <atomlin@atomlin.com>, axboe@kernel.dk, tglx@kernel.org,
+ aacraid@microsemi.com, James.Bottomley@HansenPartnership.com,
+ mkp@kernel.org, frederic@kernel.org, bigeasy@linutronix.de,
+ gmaglione@redhat.com, vgoyal@redhat.com, stefanha@redhat.com,
+ miklos@szeredi.hu
+Cc: dwagner@suse.de, eperezma@redhat.com, tom.leiming@gmail.com,
+ ionut.nechita@windriver.com, corbet@lwn.net, vincent.guittot@linaro.org,
+ mingo@redhat.com, peterz@infradead.org, radu@rendec.net,
+ akpm@linux-foundation.org, steve@abita.co, sean@ashe.io, chjohnst@gmail.com,
+ neelx@suse.com, mproche@gmail.com, nick.lange@gmail.com,
+ marco.crivellari@suse.com, rishil1999@outlook.com,
+ linux-doc@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-scsi@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <20261129045436.255364-5-atomlin@atomlin.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261129045436.255364-5-atomlin@atomlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 9671A34C1A
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.00 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[37];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_CC(0.00)[suse.de,redhat.com,gmail.com,windriver.com,lwn.net,linaro.org,infradead.org,rendec.net,linux-foundation.org,abita.co,ashe.io,suse.com,outlook.com,vger.kernel.org,lists.linux.dev];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	R_RATELIMIT(0.00)[to_ip_from(RLa69n94r1o5e7q6w56nwf4kxm)];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.00
 
-On Wed, Dec 02, 2026 at 11:55:16AM +0530, Prabhakar Reddy K wrote:
-> vhost_task_stop() currently waits for the worker thread to exit by calling
-> wait_for_completion(&vtsk->exited). But, vhost_task workers run as
-> PF_USER_WORKER threads and call get_signal() when a signal or freeze
-> request is pending.
+On 11/29/26 5:54 AM, Aaron Tomlin wrote:
+> The "isolcpus=" boot parameter parser in housekeeping_isolcpus_setup()
+> contains an out-of-bounds memory read bug when handling unterminated
+> flags.
 > 
-> This causes an indefinite hang in the following scenario:
-> 1. A process holding a vhost_task worker (for example, KVM's
->    kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
->    cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
-> 2. Another unfrozen process closes the last reference to the VM/device and
->    calls vhost_task_stop().
-> 3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
->    get_signal() immediately loops back into the freeze/stop trap without
->    returning to vhost_task_fn().
-> 4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
->    forever in D state.
+> When parsing the boot parameter string, the logic expects flags to be
+> comma-separated. If a user passes an unrecognised or legitimate flag
+> at the very end of the string without a trailing comma (e.g.,
+> "isolcpus=unknown"), the strict strncmp() checks will fail.
 > 
-> Instead of waiting for a frozen or stopped worker to exit, split the
-> two tasks that wait_for_completion() previously did:
+> The execution then falls through to a fallback for loop designed to
+> skip the unknown sub-parameter. This inner loop consumes characters until
+> it encounters either a comma or the NULL terminator ('\0'). When the loop
+> terminates due to hitting the end of the string, the str pointer rests
+> exactly on the NULL terminator.
 > 
-> - Lifetime of struct vhost_task: Replace struct completion with a
->   refcount_t initialized to 2 (one reference for the worker, one for the
->   caller). Whichever side finishes last releases vtsk->task and frees vtsk.
-> - Lifetime of vtsk->data: Extend exit_mutex to also serialize vtsk->fn().
->   In vhost_task_stop(), set VHOST_TASK_FLAGS_STOP and wake the worker
->   first (so callbacks sleeping in schedule_timeout() wake up immediately),
->   then briefly lock and unlock exit_mutex. This waits for any in-flight
->   vtsk->fn() or handle_sigkill() to finish without blocking on a worker
->   trapped in get_signal().
+> However, immediately following this inner loop, the code unconditionally
+> executes str++. This advances the pointer past the end of the string
+> and into uninitialised memory. The outer while (isalpha(*str)) loop
+> subsequently evaluates this out-of-bounds memory. If the adjacent byte
+> happens to be alphabetical, the parser will continue reading garbage
+> data, potentially leading to undefined behavior or boot anomalies.
 > 
-> When the cgroup is later thawed or the process receives SIGCONT/SIGKILL,
-> the worker leaves get_signal(), sees VHOST_TASK_FLAGS_STOP, skips
-> vtsk->fn() and handle_sigkill(), drops its reference, and exits cleanly.
+> Fix this by adding a bounds check immediately before the pointer
+> increment. This ensures the parsing loop cleanly terminates when
+> reaching the end of the boot parameter string.
 > 
-> Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
-> Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
-> Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-
-Sorry I'm not inclined to add extra locking nd refcounting all over the
-place for the sole benefit of the slowest of the slow paths of freeze.
-Pls find a way to do it without so much overhead.
-
-
+> Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=" to skip unknown sub-parameters")
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+> Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 > ---
-> Tested with the syzbot cgroup v1 reproducer, custom cgroup v2 and SIGSTOP
-> reproducers, and a 100-iteration race loop under KASAN and Lockdep with no
-> warnings or leaked worker threads.
+>   kernel/sched/isolation.c | 2 ++
+>   1 file changed, 2 insertions(+)
 > 
-> This is one of my first kernel patches, so any feedback on the approach
-> (especially regarding exit_mutex in vhost_task_fn's loop) is very welcome
-> 
->  kernel/vhost_task.c | 40 +++++++++++++++++++++++++---------------
->  1 file changed, 25 insertions(+), 15 deletions(-)
-> 
-> diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
-> index 3717885a5..56b908046 100644
-> --- a/kernel/vhost_task.c
-> +++ b/kernel/vhost_task.c
-> @@ -3,7 +3,7 @@
->   * Copyright (C) 2021 Oracle Corporation
->   */
->  #include <linux/slab.h>
-> -#include <linux/completion.h>
-> +#include <linux/refcount.h>
->  #include <linux/sched/task.h>
->  #include <linux/sched/vhost_task.h>
->  #include <linux/sched/signal.h>
-> @@ -17,13 +17,21 @@ struct vhost_task {
->  	bool (*fn)(void *data);
->  	void (*handle_sigkill)(void *data);
->  	void *data;
-> -	struct completion exited;
-> +	refcount_t refcnt;
->  	unsigned long flags;
->  	struct task_struct *task;
-> -	/* serialize SIGKILL and vhost_task_stop calls */
-> +	/* serialize fn, SIGKILL, and vhost_task_stop calls */
->  	struct mutex exit_mutex;
->  };
->  
-> +static void vhost_task_put(struct vhost_task *vtsk)
-> +{
-> +	if (refcount_dec_and_test(&vtsk->refcnt)) {
-> +		put_task_struct(vtsk->task);
-> +		kfree(vtsk);
-> +	}
-> +}
-> +
->  static int vhost_task_fn(void *data)
->  {
->  	struct vhost_task *vtsk = data;
-> @@ -38,15 +46,19 @@ static int vhost_task_fn(void *data)
->  				break;
->  		}
->  
-> +		mutex_lock(&vtsk->exit_mutex);
->  		/* mb paired w/ vhost_task_stop */
->  		set_current_state(TASK_INTERRUPTIBLE);
->  
->  		if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
->  			__set_current_state(TASK_RUNNING);
-> +			mutex_unlock(&vtsk->exit_mutex);
->  			break;
->  		}
->  
->  		did_work = vtsk->fn(vtsk->data);
-> +		mutex_unlock(&vtsk->exit_mutex);
-> +
->  		if (!did_work)
->  			schedule();
->  	}
-> @@ -62,8 +74,8 @@ static int vhost_task_fn(void *data)
->  		vtsk->handle_sigkill(vtsk->data);
->  	}
->  	mutex_unlock(&vtsk->exit_mutex);
-> -	complete(&vtsk->exited);
->  
-> +	vhost_task_put(vtsk);
->  	do_exit(0);
->  }
->  
-> @@ -88,20 +100,18 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
->   */
->  void vhost_task_stop(struct vhost_task *vtsk)
->  {
-> -	mutex_lock(&vtsk->exit_mutex);
-> -	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
-> -		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-> +	set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-> +	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags))
->  		vhost_task_wake(vtsk);
-> -	}
-> -	mutex_unlock(&vtsk->exit_mutex);
->  
->  	/*
-> -	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
-> -	 * freeing it below.
-> +	 * Wait for any in-flight vtsk->fn() or handle_sigkill() to finish
-> +	 * before returning so callers can safely free vtsk->data.
->  	 */
-> -	wait_for_completion(&vtsk->exited);
-> -	put_task_struct(vtsk->task);
-> -	kfree(vtsk);
-> +	mutex_lock(&vtsk->exit_mutex);
-> +	mutex_unlock(&vtsk->exit_mutex);
-> +
-> +	vhost_task_put(vtsk);
->  }
->  EXPORT_SYMBOL_GPL(vhost_task_stop);
->  
-> @@ -134,7 +144,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
->  	vtsk = kzalloc_obj(*vtsk);
->  	if (!vtsk)
->  		return ERR_PTR(-ENOMEM);
-> -	init_completion(&vtsk->exited);
-> +	refcount_set(&vtsk->refcnt, 2);
->  	mutex_init(&vtsk->exit_mutex);
->  	vtsk->data = arg;
->  	vtsk->fn = fn;
-> -- 
-> 2.56.1
-> 
+> diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
+> index c0c8b8862cbd..9198f6dbdadb 100644
+> --- a/kernel/sched/isolation.c
+> +++ b/kernel/sched/isolation.c
+> @@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str)
+>   		}
+>   
+>   		pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
+> +		if (!*str)
+> +			break;
+>   		str++;
+>   	}
+>   
+
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
