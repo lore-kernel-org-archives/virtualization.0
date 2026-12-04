@@ -1,49 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394005;
-	b=nvkuPszQzCxSGPSUiXkoNDCT0cDuX/tWc1l9uGfZaQBZCa98wMxd/9a4RUfhEmZjhUsH
-	 p4Ei1p8UnoXqktJQhKgrkrOj+Y/VOSb6T13yLHWmXiwQ7B8QfPMm/RNDJ8RjEkBJDj603
-	 ni5SiLUEwah88/Gd477s4oDp7E8jrOgMSZsRL/Oy5Jfv6/s/JlAdBJrydnsRKXjGvy3J4
-	 u24BNihJvjNcW8BmECsUY6KN2cu2ZdyXBC4nzE/O8NosFXPi+GXE2xIEMRIzCd/be13jg
-	 9gNxKypKRP1/vjLSAGuz+rbbBeCQlfcUfjcoSrL93mjxeSkYHZ3Pqmk+jjQlV4MR6bw==
+	t=1796395530;
+	b=o2L3a1YxLo2ywV79Fq4+MduVzQOAApsdHyZJLOffa1JuvVs2YcUmRj0Zz5wt9ZPwO01K
+	 j1R45IoO5BYiXk7gRQ+zSh4Zg8BL2V6IkxNQspyAWdjTPcRq++60rLHrpsds/FB9FlhCC
+	 h3eiJAG7ftpHf1YYT7KJsU4nlQBzNA9Aikr6ofWClEEU/hQ4eFLmpcNl3CNS5eI8IUmhH
+	 rOc9e7+1HlAGKMNdTvaDwC16vDG0t/GmlfyPt6d6/hSH1nUhKZEMG6SBsqBcal9lNdVsN
+	 hX+X5t2vwOOFE9IbwEA+sXFf7OgVCLduLYgd/LlKyP5mgJGqjjO0zI0LjgNI/ePTthA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394005;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=n3ZFv9Nil5mgXDmlCc3fyFSw2Exl3WPMrMl7DQWHG10=;
-	b=tAjTSOVe2OSfYD8OfVNuG3k72HfveQS8riUvfEQx867l9WxPaaXRXYWbwu8jZ7Z2maps
-	 nGklLDi2s6BT8mWfdPTf+qsaN4Fm04ojdVj2kxSiPchdy78QEv3+qL9p0grhmq3jqeMjF
-	 tjZMam1pOMzxPOe4W6yDal1o+6Ra6waPZr5w8NATGQp04snmRhg+AmtSt1N58MDCTKiE8
-	 J2ocT+XGj0edPljki3sOmkkmy1G8+TXds8fE4jsnFFmgxJBiZ+schv/qLHbhtShkWS+mv
-	 eeN07T26Si0TazQ8kDuh7a1GYNXDPhB0qXDIJld+aRQqQ2jBJ31vpMLeE2nt1UlNvbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395530;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=2BtI3GrF3fUf7PU8cKJI26XaLe1uwODX26ep3rbua1A=;
+	b=krs4nZwdPrh6Hs2TiekcxfZbA5WTSBBnagFzfgh2VCep24Q7egUX8ySbZrf/Pkqyrqnl
+	 5rctMTtE6/9aFJJe+7bAGeV0ZjrmYneBM/AUBm61m/xR9/oMzDaBAaedgebn+8U15oUde
+	 542l5v9Xeto/gFaQVKK6ftE2OuoSkMEhW43DJry0RGqIjK/1h8GCcYggOQLZZAubPI/Mv
+	 Xpa1shWzyJSssi0vOGYXLi85Zz0Z/c19qrolegbsDozjETbo4l4fXZt+dAPD0WBrQZAh5
+	 zPZeKhLx7B41tvGuZbbmj9X/zpm4SF3lw8LHrtaHC4ZZFi5Xh5mvBEcLAJHtTiQWR3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHyaZG4+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPsHgxVd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1ED1606A322;
-	Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECE7606A322;
+	Fri,  4 Dec 2026 14:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHyaZG4+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6564C1F000C2;
-	Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPsHgxVd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEFD01F000C2;
+	Fri,  4 Dec 2026 14:45:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796394005;
-	bh=n3ZFv9Nil5mgXDmlCc3fyFSw2Exl3WPMrMl7DQWHG10=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gHyaZG4+++ubTKP7JAR9fCezcdLYKG8A4fO3+4aImPEkSNPpuBvUAuGtLhUv1q38g
-	 Va+UkW3lPSTt0ZdaJCTdNb81mLFn51ADhJrSdNEksbmzt8SFTeDX4iKNlsEnMflJm+
-	 PE6X7TLafrjq1xlSaTI9bNlhjST/muddCRN6XvOIlE/bgrgkG4ymumFDAHneTPT+qm
-	 FxL/KswuVP4jiMsmqA9krXCJw4/g8HA4yVChOVREdcrEjmCvw0fdkZ7gIEh8AaDjQg
-	 wSllTdiJSPo7mUpyTTWFbHE7/3wYv1Vz54TWQjrukUtFEU0vQSoQBpN7nTUTZ7xdin
-	 x90H1eBETXbmA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59C2A3808236;
-	Fri,  4 Dec 2026 14:20:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796395530;
+	bh=2BtI3GrF3fUf7PU8cKJI26XaLe1uwODX26ep3rbua1A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nPsHgxVddQhDl01D8+7Ky4MnD2B86mpaydn+Laqk+nXnp0UFzesUx+rTwxf4x/HHy
+	 vsnDI21ZDnIn8CnwnaKazFGKbOGYZSK/MnXrYZAxzZ6s93yekdTylsxF39w1/C5VYm
+	 jmYNaD+Y1/SYqQVzCCDYtjek216kXB+uITtMvMJPQniOuMSerFa6OZsbWqoHFJO8aE
+	 wKLVHZb5TDn6D/WTj15n7Fahp52H8TXOjf6I50a56R/xlBD7hmNr5KvF0i4RS4VwVS
+	 J4O/aHgzMNMdXojQk6hBvA7xcCv6PsapphQXhoNLvOWhfizwUgLOn9fw7I8cRL592y
+	 cXLQ+NAZpi0aQ==
+Message-ID: <sashiko-outbox-250007@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/4] PCI: loongson: Handle missing function 0
+ explicitly not via isolated functions
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Niklas Schnelle" <schnelle@linux.ibm.com>
+Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org, virtualization@lists.linux.dev, "Heiko
+ Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261204-ari_no_bus_dev-v6-2-855e75237600@linux.ibm.com>
+References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
+ <20261204-ari_no_bus_dev-v6-2-855e75237600@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:45:29 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -52,45 +63,82 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] MAINTAINERS: add Bobby Eshleman as vsock
- co-maintainer
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179639400415.1187341.3369666053294272778.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 14:20:04 +0000
-References: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
-In-Reply-To: <20261130-maintainers-v1-1-5ad9e83d2d34@meta.com>
-To: Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: sgarzare@redhat.com, stefanha@redhat.com, mst@redhat.com, kuba@kernel.org,
- pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
- willemb@google.com, horms@kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI: loongson: unsynchronized bus_flags RMW in
+  pci_loongson_add_bus()
+--
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+commit a00d743eeef918a05cf235d984b0deccce027b91
+Author: Niklas Schnelle <schnelle@linux.ibm.com>
 
-On Mon, 30 Nov 2026 17:22:30 -0800 you wrote:
-> Add myself as a co-maintainer of VM SOCKETS (AF_VSOCK) and VIRTIO AND
-> VHOST VSOCK DRIVER to further help with patch review and ongoing
-> maintenance.
-> 
-> For context, discussed offlist with Stefano and Stefan beforehand.
-> 
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> 
-> [...]
+PCI: loongson: Handle missing function 0 explicitly not via isolated functi=
+ons
 
-Here is the summary with links:
-  - [net-next] MAINTAINERS: add Bobby Eshleman as vsock co-maintainer
-    https://git.kernel.org/netdev/net/c/e9d78fc6741a
+This commit introduces the PCI_BUS_FLAGS_MAYBE_NO_FN0 bus flag for
+Loongson PCI controllers via pci_loongson_add_bus() and checks it in
+pci_scan_slot(), replacing the CONFIG_LOONGARCH check in
+hypervisor_isolated_pci_functions().
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Link: https://lore.kernel.org/lkml/CAAhV-H6qqppoX_G5KrWmPor16bXfvNTE2x8Xx6y=
+ajAYPqxpigw@mail.gmail.com/
+Link: https://lore.kernel.org/linux-pci/20251014074100.2149737-1-chenhuacai=
+@loongson.cn/
 
+> diff --git a/drivers/pci/controller/pci-loongson.c b/drivers/pci/controll=
+er/pci-loongson.c
+> index 6c0b7a3f4ba05..6241b8038fe16 100644
+> --- a/drivers/pci/controller/pci-loongson.c
+> +++ b/drivers/pci/controller/pci-loongson.c
+> @@ -252,6 +252,19 @@ static void __iomem *cfg1_map(struct loongson_pci *p=
+riv, struct pci_bus *bus,
+>  	return priv->cfg1_base + addroff;
+>  }
+> =20
+> +static int pci_loongson_add_bus(struct pci_bus *bus)
+> +{
+> +	/*
+> +	 * Some Loongson systems rely on PCI devices with
+> +	 * a disabled function 0. Tell common code to keep looking
+> +	 * for PCI functions even if function 0 is missing.
+> +	 * This does not drop the checks for ARI and multifunction.
+> +	 */
+> +	bus->bus_flags |=3D PCI_BUS_FLAGS_MAYBE_NO_FN0;
+> +
+> +	return 0;
+> +}
 
+[Severity: Low]
+Can this read-modify-write on bus->bus_flags race with msi_bus_store()
+on child buses?
+
+During a PCI rescan or hotplug of a bridge, pci_device_add() exposes
+the bridge's msi_bus sysfs attribute before pci_alloc_child_bus() creates
+its subordinate bus.  Inside pci_alloc_child_bus(), bridge->subordinate
+is published before device_register(&child->dev) and
+child->ops->add_bus(child) run, while msi_bus_store() modifies
+subordinate->bus_flags without holding any lock:
+
+CPU0                              CPU1
+pci_alloc_child_bus()
+  bridge->subordinate =3D child
+  device_register(&child->dev)
+                                  msi_bus_store()
+                                    subordinate =3D pdev->subordinate
+  pci_loongson_add_bus(child)
+    bus->bus_flags |=3D ...           subordinate->bus_flags |=3D ...
+                                    <-- data race on bus_flags
+
+Because both sides perform unlocked non-atomic read-modify-writes, a
+concurrent update can silently lose a PCI_BUS_FLAGS_NO_MSI toggle even
+though msi_bus_store() returns success.
+
+Since pci_alloc_child_bus() already inherits parent->bus_flags before
+publishing bridge->subordinate, setting PCI_BUS_FLAGS_MAYBE_NO_FN0 only
+when pci_is_root_bus(bus) is true would avoid the redundant write on
+child buses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-ari_no_bus=
+_dev-v6-0-855e75237600@linux.ibm.com?part=3D2
