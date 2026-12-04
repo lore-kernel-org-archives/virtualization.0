@@ -1,84 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796393672;
-	b=gD47oMwASXtBr6EcAIG51vx+blQLBT6FOxDIxvXqDf3PbdG31iRdtEybbfL9dFoivMpH
-	 dTCrpBIoAEDG5XTtyk/0V1c3aKGhm5GoulNgYVKhbuRc9GNx3sGU7pngZsRffjTgsMnVE
-	 +xWU/SoKGtw3Peh3p+klf1wlYI98DT7gJtEs/ykdtGTLc/tYfn4ivUrXjO9oVIN3CGF/z
-	 2chthnX0jfbCUTBh50esMQO/4iUMlj1onyCKMUA6gbMRT38IIpygpqepuLxStrMsM8OUL
-	 cn0/0s2mc/GMPsqROMWm8BKtdpEzeBaTuHY7cVUYv7sW7D9FL+5EmuGuZvxsVDq9mUQ==
+	t=1796393676;
+	b=dNjxJVyiBRu729+UUrT+OO8/HIG71CEFOiHpKBruQPZ2vEDoSWqwrj+qR19zk6i6qtsR
+	 f8gGyNyfoemjesENSjvOK/rlD++LZwvtv+RLx5x/fMTDNRoJBYWUMJlYwxhmCcGoTrHyx
+	 5ygAzy2zaZ8kARLRIrHfJIsi9abqMadQgQs1NzZX6WYRWHcBpodZduXdG05sEwdyE4HV4
+	 eemKSTGI7UlsgfF7B/AtUmrg1sApxexmHAKeMb6kilp76ngxf0L0kG43ytTcc2XERaq2k
+	 SRuf+YldxU0VYLsehn/bIjZAAXVM7CJmIDEOLANtShtfMIT4etK9huLb3qOvfY1qjSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796393672;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WImrbbD+tiCwP90l96WXdR9ayNF0fhlCDdyOKaNSZw8=;
-	b=LJwBsMYIbHWN9cu7rqH/Hv/P/3k98aPrXRiS/d4fKjfs4hPQTFWKY/y48uY8d8CyV3iC
-	 NkMksB58F7jxJRtTZYIzVrYswOY4LROCGZirKEeIrCVdLrBeVNWDiEqrUOR9lSu3NQfCe
-	 TkkbfiKuhJaoIWWLjAy9R0BeeQ0oyJL/wnzG5EWIQ7r7Bonx+o8GTF6WuhfLnXha1N+FR
-	 g4IzG+3u/vQuUN6VB+kNPH860HNKEKQVDtNoX4H4nW6Ex0/H2TP0J+Z1DSisVwxqkjZD7
-	 OnTkBijTbCooX3fIMfHmLG8z74k957v+Twvqye57fu8mt6AOyxonwcmvrWHc5aVnIOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393676;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4cdBOjU+MMbOqqVSAKFdDrDLgwwUGL4edbDZOZF5tUc=;
+	b=QaTN0Uk0h9m2VF27L/e+X/iYN7cw8SeEb835hNJH1IwyniWg1ixH3egRw4kltoV7Q4ba
+	 0RzkgLcExQq3jCOTwZJ1Dpf3GeHsQK9VPqlOhKIyCKO2oPVrxU6zoPBF2RcEkiAU4563B
+	 o8e6UwBU0r4f1uR6OEfstjFUVu2dDuH5K3SyU7PljCsbHxcs6AghqUKIdHchpkgdwoxIt
+	 WjaQMvtvZgdLswmAElJS9Dw6rcp/u1tGQdf5Y7WGVFX+vfjS4Esy5ydNbeoqsoKaGESFj
+	 tJ6nuPQ1FHkPn0YVoiCg8gy9CS4cBaurlHq7rRcnnjuLk36PtHjcSy1uoVMfL3o95Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GIbw93pb;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJUInjuN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CCB606A332;
-	Fri,  4 Dec 2026 14:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CCB606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22A7606A322;
+	Fri,  4 Dec 2026 14:14:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GIbw93pb
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BYow6367118;
-	Fri, 4 Dec 2026 14:14:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pp1; bh=WImrbbD+tiCwP90l96WXdR9ayNF0
-	fhlCDdyOKaNSZw8=; b=GIbw93pbhva9W4tQmA01aEX/Mf77oKP7wpy9NBfwv7PH
-	7yTH0IYa25+xNZfoErNYAudaz+czd+oP/lZtYIzPuxAtbHm/Uy4+/02hOmUOlXzM
-	TpstqEPRJWlS9IMWQGOOfI/ZeiPwB7RXWzBi7pvE2QthBmC6t6pC5rqAKNStoH2w
-	wvmzUFpAkZ2N0fLAoNcvxG+cz9H/1IvgbuU/qu6EnMjGVxKQxA1ihuxPZke+TBpP
-	X4yFBn5mzRPh2ga66DqlNtiVGTb0kxBJpyfR91jv5iYrJBiWVvjW05immlmLuCw3
-	/NTqzJuPE/sCNKNuR7A1cSKaIS29MxhA4VWRL8NnZA==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgct754-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:14:26 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4BJOiG1297671;
-	Fri, 4 Dec 2026 14:14:25 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajskb2w-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 14:14:25 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B4EEOFj30802644
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 14:14:24 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8881F58061;
-	Fri,  4 Dec 2026 14:14:24 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 70DD258060;
-	Fri,  4 Dec 2026 14:14:20 +0000 (GMT)
-Received: from [127.0.1.1] (unknown [9.87.85.9])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 14:14:20 +0000 (GMT)
-From: Niklas Schnelle <schnelle@linux.ibm.com>
-Subject: [PATCH v6 0/4] PCI: Fix isolated function probing and enable ARI
- for s390
-Date: Fri, 04 Dec 2026 15:14:01 +0100
-Message-Id: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJUInjuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E41B1F000C2;
+	Fri,  4 Dec 2026 14:14:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796393675;
+	bh=4cdBOjU+MMbOqqVSAKFdDrDLgwwUGL4edbDZOZF5tUc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LJUInjuNMDTyaEE79LTgPL9k9Y1J92iy0jdgAmuWZczVkIA7MB8lbzOTqWOl2x0aR
+	 DB2KAFJgBPXvJ9Wuld8y2DxCVSt7CczdUsoTKrVbF7yIy+tWdJ5pNl+qYWsY1kpPuB
+	 2snr6ceCMU/0Hop5DShezXvK1TI8TvxSO8s+4VAzfA5vgnwAFDQmF40sXwOsLt3nWe
+	 YZNRBiDfKK2GaPq9BunPJM+XJJV0Qo2K+GgOZYPzFnWRBKi62E909QDuFNhIwICOl/
+	 Ij9zU7KuxpXA3QUg29ZPnMF6L0d5nsOOqURp9MHNJ3YcUDhsbWIlfNFGpzIBt6vPNL
+	 buebCnqCDX9Ug==
+Date: Fri, 4 Dec 2026 14:14:27 +0000
+From: Will Deacon <will@kernel.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Joerg Roedel <jroedel@suse.de>,
+	Srinath Mannam <srinath.mannam@broadcom.com>,
+	Oza Pawandeep <quic_poza@quicinc.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+	devicetree@vger.kernel.org, kvm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v8 4/4] iommu/of: Add support for "iommu-ranges" on a
+ device node
+Message-ID: <axLKw7wKrpuBUx4A@willie-the-truck>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -88,152 +80,156 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23P3WoDIRCG4VsJHteg43+Peh+lLLqOjdDsFm0kJ
- ey914T+kd3D94N5YC6kYslYyePuQgq2XPM89dAPOzIe/PSKNMfeBBhIZkBSX/IwzUM41SFiowo
- CeDBJSK1JP3ovmPL5Bj6/9D7k+jGXz5vf+HX9pgS7pxqnnJqI3Gijk0v49Jan03mfw3E/zkdy5
- Rr8EY7bFQGdsGJM3jnOLKQtQvwQikluVoToRPDS9pec99JsEfKX4AzEipCUUSstIGDkLMQtQv0
- n3IpQnYjOK/RBG4zsnliW5Qt3V/XkvAEAAA==
-X-Change-ID: 20240724-ari_no_bus_dev-52b2a27f3466
-To: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen <chenhuacai@kernel.org>,
-        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring <robh@kernel.org>
-Cc: Juergen Gross <jgross@suse.com>, Ajay Kaher <ajay.kaher@broadcom.com>,
-        Alexey Makhalov <alexey.makhalov@broadcom.com>,
-        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bibo Mao <maobibo@loongson.cn>,
-        linux-s390 <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
-        Farhan Ali <alifm@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Tianrui Zhao <zhaotianrui@loongson.cn>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Gerd Bayer <gbayer@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
-        x86@kernel.org, Niklas Schnelle <schnelle@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3385;
- i=schnelle@linux.ibm.com; h=from:subject:message-id;
- bh=rYEPKfSWmVJl3r+HM2ky9o+TdK6L8k0A1gj0LhhOyAw=;
- b=owGbwMvMwCX2Wz534YHOJ2GMp9WSGLKFTu1ij2Ces/NJXpPAj2cO3F9VbhgYrFIvkAzY55iUu
- D/2gcGZjlIWBjEuBlkxRZZFXc5+6wqmmO4J6u+AmcPKBDKEgYtTACYycyHDP3NxvZD/N+rn3ow+
- ZZoQHn5K6Zl4/Z2wSffOfPpwscCvrZCR4f3Oz/N55bfdaCgLPah8XP6lTZKSbQ4by3LeF7eq73/
- VZAIA
-X-Developer-Key: i=schnelle@linux.ibm.com; a=openpgp;
- fpr=9DB000B2D2752030A5F72DDCAFE43F15E8C26090
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: x7lBXjzqdxZezphDsDuEbEFbFDh0laxa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX5KPS4zBaOhsm
- 3M0WOp7svUoxmWjRZrAAvimFfTfioikCAllEjG3DD2lk4Z4TQvUvfV56wh5NMhB2lwoXExPQeGB
- NgIGXbFomBkrNvR1L2z+YqIj3JXx0lVlvk8HcQn6orDAjCFyF4IsgHrHvgcaU6nKmnhoGwWCgkP
- M69SsSuKlYioDZtkZp3YbHvkXPHAZUMPk9u8Qnqht4SMMBBORTYbo2cIlGB43EzvdObqOikcyhB
- Z/6S4L3+chhGqmcneSPaY3LI1MeDpJdypINCE0tviAeAQuBSdWm+fYCw405uYBOVPuW9lnaoM5Q
- R0cav8/JD0YAlubfBZvuAzFZMwMnOzVU4qiTpLdlF0sSukj4lVduQkiUGTk1Ut9rj4fyCFp8bKs
- wU1vAM36L3sSbLyty2pgp5BM6e/MCjHeCu1Fbmnug89fkIb3nXa+ElcIHBCj4wZ9YryWVRruljx
- 17UkTZenFflVeJApM+w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1NiBTYWx0ZWRfX5aoMukoNPC1t
- 1aB1krlYVIUcT5JIkhxjd5t7txABHq9l3Y8ApQadzKrs0Pqx16Z23Ye4ycDzxmFBv0EJsKN5I/9
- fKTjB66fBYIHHRniiIncIZEv8TFkscY=
-X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b12cac3 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=JbK4PTJI6oI6KIPyxQAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: s2hk3yK7eoVmZXwPGc8v6c3Y9B6DUHL0
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- suspectscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040056
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-add_iommu_ranges-v8-4-d90486973b73@oss.qualcomm.com>
 
-Hi Bjorn, Hi Huacai,
+On Fri, Nov 20, 2026 at 04:05:16PM +0530, Vikash Garodia wrote:
+> Reserving an IOVA address using "iommu-addresses" requires it to be
+> placed in the reserved-memory node. But when "iommu-addresses" is the
+> only property being described and there is no backing "reg" (i.e. no
+> actual reserved system memory), it does not really belong under
+> /reserved-memory. A device IOVA range is specific to its own address
+> space, and does not describe the system physical memory to make it
+> qualify under reserved-memory. Given this, place "iommu-addresses"
+> inside reserved-memory only when it is paired with a "reg", otherwise,
+> define it within the device own node. It was discussed here:
+> https://lore.kernel.org/all/662f7093-fb0a-4564-9ca0-98e03e68ba9a@kernel.org
 
-This series originally aimed to correctly detect ARI as being used on
-s390. I had missed however that this breaks the isolated function
-probing because the ARI chain may be broken due to only a subset of the
-chain being passed through. So instead of following ARI chains simply
-probe all possible functions blindly. On platforms with virtualized
-config space accesses this is generally safe and on s390 at least, it is
-also fast as config access for non-existent functions gets
-short-circuited..
+nit: Move this to a Link: tag
 
-Besides the effect on s390 moving ari_enabled to the bus should also
-ensure that VFs on a virtual bus created via virtfn_add_bus() correctly
-present ARI as enabled. Sadly, I don't have access to any affected
-device to test this.
+> Existing "iommu-addresses" property expects a phandle, which does
+> not make sense when the property is defined within the device node.
+> "iommu-ranges" was introduced to specify the device specific IOVA ranges
+> when there is no backing "reg".
+> 
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> ---
+>  drivers/iommu/of_iommu.c | 107 +++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 107 insertions(+)
+> 
+> diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
+> index 6675fc900e6c2d55b34c61dc9effaeb48e24f18f..2ee5490ba3572cd9f2d2b7655cbe93055ac87d03 100644
+> --- a/drivers/iommu/of_iommu.c
+> +++ b/drivers/iommu/of_iommu.c
+> @@ -190,6 +190,111 @@ iommu_resv_region_get_type(struct device *dev,
+>  	return IOMMU_RESV_RESERVED;
+>  }
+>  
+> +/**
+> + * of_iommu_derive_resv_regions - derive reserved regions which
+> + *                                are outside of iommu-ranges
+> + * @dev: device for which to get reserved regions
+> + * @list: reserved region list
+> + *
+> + * A device can describe its own usable IOVA ranges directly on its node
+> + * via "iommu-ranges". Everything not under those ranges is derived
+> + * as a reserved region so the IOMMU allocator won't use it. Entries may
+> + * appear in any order in the property.
+> + */
+> +static void of_iommu_derive_resv_regions(struct device *dev, struct list_head *list)
+> +{
+> +	struct of_iommu_range {
+> +		struct list_head node;
+> +		phys_addr_t start;
+> +		phys_addr_t end;
+> +	} *pos, *new, *next_range;
+> +	int size, prot = IOMMU_READ | IOMMU_WRITE;
+> +	struct iommu_resv_region *region;
+> +	const __be32 *maps, *end;
+> +	struct list_head *prev;
+> +	phys_addr_t next = 0;
+> +	LIST_HEAD(ranges);
+> +
+> +	maps = of_get_property(dev->of_node, "iommu-ranges", &size);
+> +	if (!maps)
+> +		return;
+> +
+> +	end = maps + size / sizeof(__be32);
+> +
+> +	while (maps < end) {
+> +		phys_addr_t iova, iova_end;
 
-In v5 it turned out however that this breaks Loongson systems with
-hidden functions which must not be touched. So now the first patch
-detangles the LoongArch bare metal use case for handling missing
-function 0 from the hypervisor use case and drop LoongArch's claim
-for the latter.
+I must say, the types and naming seem like a bit of a mess for the IOVA
+stuff. I'll reply on the first patch, because that's really confusing
+in this area.
 
-If LoongArch still requires the hypervisor use-case too we could add
-a virtualization check in hypervisor_isolated_pci_functions() and get
-the existing behavior on bare metal and blind probing in VMs where it is
-safe but so far I could not find evidence that LoongArch actually relies
-on the hypervisor use case.
+> +		resource_size_t length;
+> +
+> +		maps = of_translate_dma_region(dev->of_node, maps, &iova, &length);
+> +		if (!maps) {
+> +			dev_err(dev, "%pOF: failed to parse iommu-ranges\n",
+> +				dev->of_node);
+> +			goto exit;
+> +		}
+> +
+> +		if (!length)
+> +			continue;
+> +
+> +		iova_end = iova + length - 1;
+> +
+> +		if (iova_end < iova) {
+> +			dev_err(dev, "%pOF: iommu-ranges overflows address space\n",
+> +				dev->of_node);
+> +			goto exit;
+> +		}
+> +
+> +		prev = &ranges;
+> +		list_for_each_entry(pos, &ranges, node) {
+> +			if (pos->start > iova)
+> +				break;
+> +			prev = &pos->node;
+> +		}
+> +
+> +		new = kmalloc_obj(*new);
+> +		if (!new)
+> +			goto exit;
+> +
+> +		new->start = iova;
+> +		new->end = iova_end;
+> +		list_add(&new->node, prev);
+> +	}
+> +
+> +	if (list_empty(&ranges))
+> +		return;
+> +
+> +	if (of_dma_is_coherent(dev->of_node))
+> +		prot |= IOMMU_CACHE;
 
-Note on Testing: 
-- Tested on a Xeon Sapphire Rapids x86_64 system with both as is and
-  with a temporary hack to return true from
-  hypervisor_isolated_pci_functions(). 
-- Tested on s390 as is and with a temporary disable of the special
-  handling of VFs with their parent PF not visible introduced by commit
-  25f39d3dcb48 ("s390/pci: Ignore RID for isolated VFs")
-- I need help testing on Loongson as I don't have the hardware
+Why do we care about 'prot' at all for IOMMU_RESV_RESERVED regions? This
+is just about the IOVA allocation, so I think we should just pass 0 for
+the prot.
 
-Thanks,
-Niklas
+> +	list_for_each_entry_safe(pos, next_range, &ranges, node) {
+> +		if (pos->start > next) {
+> +			region = iommu_alloc_resv_region(next, pos->start - next, prot,
+> +							 IOMMU_RESV_RESERVED, GFP_KERNEL);
+> +			if (region)
+> +				list_add_tail(&region->list, list);
+> +		}
+> +
+> +		if (pos->end >= PHYS_ADDR_MAX - 1)
+> +			goto exit;
+> +
+> +		if (pos->end >= next)
+> +			next = pos->end + 1;
+> +
+> +		list_del(&pos->node);
+> +		kfree(pos);
+> +	}
+> +
+> +	region = iommu_alloc_resv_region(next, PHYS_ADDR_MAX - next,
+> +					 prot, IOMMU_RESV_RESERVED, GFP_KERNEL);
+> +	if (region)
+> +		list_add_tail(&region->list, list);
 
-Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
----
-Changes in v6:
-- Detangle LoongArch's missing function 0 from the use of
-  hypervisor_isolated_pci_functions()
-- On s390 don't disable ARI on a bus just because one device
-  doesn't have the capability, ARI is always enabled.
-- Add a leak fix for jailhouse_paravirt() on non-x86
-  found by LLM review.
-- Link to v5: https://lore.kernel.org/r/20251029-ari_no_bus_dev-v5-0-d9a5eab67ed0@linux.ibm.com
+Does the list of regions ever get checked for consistency? For example,
+if we have overlapping regions, or if somebody tries to reserve the
+MSI_IOVA_BASE etc?
 
-Changes in v5:
-- Rename variables to match "fn" abbreviation
-- Add Cc stable
-- Rebase on v6.18-rc3
-- Link to v4: https://lore.kernel.org/r/20251023-ari_no_bus_dev-v4-0-8482e2ed10bd@linux.ibm.com
-
----
-Niklas Schnelle (4):
-      jailhouse: Fix leak of device node in jailhouse_paravirt() on non-x86
-      PCI: loongson: Handle missing function 0 explicitly not via isolated functions
-      PCI: Fix isolated PCI function probing with ARI and SR-IOV
-      PCI: s390: Handle ARI on bus without associated struct pci_dev
-
- arch/s390/pci/pci_bus.c               |  9 ++++++++-
- drivers/pci/controller/pci-loongson.c | 16 +++++++++++++++
- drivers/pci/pci.c                     |  4 ++--
- drivers/pci/probe.c                   | 38 ++++++++++++++++++++++-------------
- include/linux/hypervisor.h            |  7 +++----
- include/linux/pci.h                   |  5 +++--
- 6 files changed, 56 insertions(+), 23 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20240724-ari_no_bus_dev-52b2a27f3466
-
-Best regards,
--- 
-Niklas Schnelle
-
+Will
