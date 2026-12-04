@@ -1,119 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372509;
-	b=fCofuYOdGYwRRPI70Y3IjvUaD5X7MN2EiHn6uCz9YMFSsBTkJ0mOuQJeKJ4jXNRMQ94A
-	 /pINKmpcgzXfhPpzKyaDWi+elxMx8mgXSpAE6OS4Lm89HdIYnpfJH/b6jWQoF58shPnPA
-	 lAxl+xuVBxVDsMv0SArjcmoiXg7suS2dOXx3SnuswKruQNt/CyjvLcGzx5YcJbadN96SN
-	 kJkuSs1PPvUQWCYe2MY0bUAYEFArv6MBX4pJeRvEzNfWlwjYDtoiA7w7ZjzYXgcgdhd++
-	 Gt5hPoCkSn4/Tbq8428KYJUHzX+cq3gXEH6pMul7MOE87VyLZDYxoBZ3f6bRxsFcBWw==
+	t=1796381272;
+	b=dJx75LqV2CfI2de8IUKSVB25RT9a4kEnxOmmUj/P2GyHXpTZatBxmKa2XFdNnwwxw0e8
+	 djeQN7oXI3SE4nQp8bFQdaFKj1rjC+iwHrxv7FGsYZf33XP3ulUyoRIAg0i0pShCwEH/x
+	 VNNCqB7gqaUzgLSofXn9j0P2adYXHMwaTFV5EvBOnW+pW39ozxRBAJSfeX6O6M8IPp7aB
+	 itnvd4cKtHtEMeqdFaK1hXAVGW+Qi0UdqZ16taiUmX88IULpijuoqWhYZW2ZN62c7YKay
+	 hDTsAwijDKKmvRR0Ji9OMKUyDCFEav/U0SFkPlf+EuykuMBPhoVY0RvVhKpnZE+otlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372509;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=SdGxuRidFTClWfN5IgtM+Cg1fHIxSuvaIwc0gSQaO14A79vtf6V/WoffsWyTPbSqx5iF
-	 XWzm/Hu2Z+DTj9SPfvH+G9EpC8r6GhC0P/69bRPaaSSVdnXn7t8mC467K9g8eBzPLrJQw
-	 4PXAZc/WB2qE/QuX00gO85HSrMOAI0j4wMbc9chyOkNOTT7CuCaHqG9dzZylNUI5Y+Wia
-	 PoVpd50Trq+uhMi8G5DsLRLM/D/cjrZ1IB6/cL6gwH6dwmpRkS94rb+W5XZkpfNUHmlol
-	 FHNpJ21CvS4jdSdvOjP0unG+xkm0u6YSO9oSBoWjGOfQ+PwR6DIf7AA2Vy8c4KhV6HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=l+6YRPpA92MDRnogi+WkNTbAbbZesMefgdfVLtURFhepHkUHnTutcN+6nxPXVmBeahQF
+	 HCNm1xKpQxcvScrpxebAjfVqlXWefAN3jgFKPQuNAbpmw1J9wXUbpmsB1i2ghf01ko2g3
+	 SeNbrc7uEonfZOVu/DevY/gR2EGLN7tq+n5zvgt41F+1yLo1769AD4V1eY0j4TUYULyQ0
+	 W/NB2TEuKuZHUF4O7HsUu6x33oEoLzvIIl8VItiz+XO64OMLvEg0Sv2wFbIRzrXuh5WcJ
+	 t8o2iZOHMXGPcUjkj7hcU8cTcBcSx0Y48WdGs4fWryUdHSrCNImi8wJUAAYv8lfi2ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=V7yjXPyp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d0F68gzX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=buRrKcx4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2Nr9HzHf;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RVzZ7KUc;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCFA606A322
-	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 08:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CCFA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F86606A337
+	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F86606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=V7yjXPyp;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=d0F68gzX;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=buRrKcx4;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=2Nr9HzHf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 7480D5FB29;
-	Fri,  4 Dec 2026 08:21:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796372506; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=V7yjXPypyxPtSpcj4zKc4TfKMvjBQ5vNodCCPHWGz6btM9QgaCI+gPa7ZMhFUVOGGNA9hI
-	TZDNWwpqV5rqfFj/st6k8yl8GJwaAp/eioAIXi7UnvuDSYq0RT4IycaF2YXi6Y8b9qbLiT
-	VOOPvs7RnuI1Y0dynQsR4H7dzCJNaVY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796372506;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=d0F68gzXOjvOvHY5+A417bIoyGf8AByqk3grupgnmMWEdd1LScs5EZqvwY+UA9/TXbyvvF
-	Yo0MZKWf4varrAAA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796372505; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=buRrKcx4Wl1wkuTZN1TVfTNEo03DCWcZ1U5vZr1FYgtpwWX6iYNtDW8bxVPaMBlEBwNu3y
-	qV7sn3/c72WfYnuLD2CmT22lh/7MngJEhRnu10cnRKSgumEHdduRfLR7XazQQh3NVI619A
-	Qr5O38KITfPnouFiJuXwWgYWZEUYvUg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796372505;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4axlZq9P/5MpS8sjb1OQPUZJSR5nom8bUMAflcaz5/A=;
-	b=2Nr9HzHfHGe2gjyAk2imm+OrDFm6ePa1b1q2QhQjes7O28sr2NSJzj2L0orMjxi/VziXjC
-	JZz330kAXfNE4ODg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E34651342D;
-	Fri,  4 Dec 2026 08:21:44 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Ck8zLhh4EmtQTwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Fri, 04 Dec 2026 08:21:44 +0000
-Date: Fri, 04 Dec 2026 09:21:44 +0100
-Message-ID: <87pkvhtq07.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Joonho Lee <mynameisjune111@gmail.com>
-Cc: Takashi Iwai <tiwai@suse.de>,
-	linux-sound@vger.kernel.org,
-	anton.yakovlev@opensynergy.com,
-	mvaralar@redhat.com,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RVzZ7KUc
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so4493155e9.0
+        for <virtualization@lists.linux.dev>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=RVzZ7KUcFWR0cxL+N0l+/UvvsRBg5LrhGlftCxf+8L+NmP+Fsnh08han9Ubt9go/Ny
+         bk7kQY18kd47RpII91+PAYaz7HB8HbhLA4J/o14nddgG1sMt09+VaTnd/lunuFAKq/c7
+         dMUFIsy9xeZsbOFmn9YctB9tIa79796/Osul/aDX2kGf0M9M4f90pTu6ObOMKTXu9JXn
+         JaHjghhVsOcH+rd8vFj/GBcx5Pfw64Np7yQVshtS2muxkYTry1DAZo8jFZN8cjTthfdK
+         m1hXxaPhKac6wfXuGSyhB2TnHKAVh83S+Oz3v7ChHzSDKdZGR9NiXImQctNHSzagWggE
+         398A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=B6vvAogHq4ZnIoVJH/JVXFaqmPXXatnoNu2mP8SMGlxWmZKMFuImirHnvLRkjgw/FI
+         JNUDUxZmomHUlBXG+02kOSgs1eJAQKmTY/FXNjIHIKWu/sPBPwmmA1LqP5Lm35As83X9
+         ZBJTPprjlxc4Qktwu+4YzHB7v1fAeYfcZX892G2OuUc5aJb/KgzTUQ1oKxcwmPEmPApa
+         jDiz36KnsK27cU5b+lnZHKLqEmYHe5q6RrGyyEJSabHKEJk26SGNsrWFzBjeIOqPBtxY
+         0Y677UIgOeUaH9AH+Lsy1lHIeH8pmbOVvavn5VlrRCr9j/g5V8UlPNTxB+D6WVAxRD48
+         +OjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHinRsdRsS9+Utmko6ItdI+whGD0ixh3Ku+r5l+Hi6iJNBUMLVeGKe1/A8tE0HSVowa8jt92Z9ppS/kLl6MTg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/QctyN9WaRgxmUiTE0/H161ICFguSSrgW/gXv+tiKJ3fN/zHyr
+	3P7d/EGCCxreZaUnaFG9OhkNaCnpzOjGnBzp9mx7NLi45PTjLcALYgNUXd+bg8xNk3s=
+X-Gm-Gg: AZFdTZecU4vpZ+b3cPUhSkvbMnErgDm3EdWyMDvRC6O7mjQSBGN+z3hxS8ab0rUUKrJ
+	55A2WjPYq4WKBh0kX9IjV5+RIj955rX6wLGlMvd4lknDuq9EKv6aVO0UN63j95xZn2dqlaaeVI/
+	fwLBv4o5cHSGbFHtBILJBGqWcWkNoI3ggEt8qQ2qQHx8dhFhaa27HexPZ4emcJDG4u7G8tgMWn3
+	VuDUi7xp20zFhUMeMHp/zjKNcgRG3bPCnfv7tNsbtnrw+teiB0qlORN4LMQ+wVYG3/M09iFe66b
+	SxwFkcN88ZH/q+GjUcXYTD1M0BHdDklSef7nZQH+lPabYQI8zkQruJoGV5DSmc5Vbj1OyUe4W8M
+	ogtBEtzUymYRp5yGeLb69FbAPd18Q1TRHdPf0sPdtnWzcuXiD9uwLhtyh6n1K+qXc+n9hDLVhwv
+	PIct2AwEMFYCi0oP2e8MxfP0EFDy7hSKtIbDr846q2wNyLOKd7TjNeZUd11Df264Z3zcG9kBKym
+	jCOjHlh6ENc/u2Brh3hiwGlzUK2rlf54KNVfPea9HFFLCRrDotqf94onLwDOTP3OilF/BpeWrpS
+	b2cNA7W2zdXjsK0lngCJAVSnHmxyAjuQkqgKNZ8/+LHtS5Jjo7Yexuj6c8IHuHXn96XpAeywEf3
+	TqMXpRHzjkfPFuRpM
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
-In-Reply-To: <179634617856.15491.368694265706846481@gmail.com>
-References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
-	<20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
-	<871p7zyjfb.wl-tiwai@suse.de>
-	<179634617856.15491.368694265706846481@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -122,57 +170,139 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 02:03:32 +0100,
-Joonho Lee wrote:
-> 
-> Hi Takashi,
-> 
-> I tested virtio-snd without "prepare_complete" on QEMU. At first guess I
-> thought it needs a direct callback at that time, but I think that not
-> introducing the callback from your introduction is much more beneficial.
-> 
-> But in some cases, if both streams were already PREPARED when B's
-> re-prepare failed, userspace could still call START on the group. A
-> started on the device, B rejected START, and ALSA stopped A and returned
-> -EPIPE. Is this rollback implementation policy is acceptable? Love to
-> hear your thoughts.
+Hello,
 
-I guess that would be fine as long as it doesn't break the existing
-usage patterns.  OTOH, it's no mandatory behavior, as the management
-of linked streams is a matter of applications, after all.
+here comes v3 of this series, compared to v2[1] the following things
+changed:
 
-That said, if the implementation doesn't look too intrusive and
-verifications with existing apps using the links are done, that can be
-a nice improvement.
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
+
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
+
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
+
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
+
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
+
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
+
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
+
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
+
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
 
 
-thanks,
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
 
-Takashi
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
+
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
+
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
+
+
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.47.3
