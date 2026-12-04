@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796400565;
-	b=1PVninWUY4YB+lKASV63n/jDfH+zPwyKtFRJYBNa/PKSqgSKkbIDLWcyWy+y5XxAhUzG
-	 nVIYu3ESSrKY+ArSjzkE2BHcI4H3aKEn0A/lDBCvPysajDj+NsGtM4Z3V2gBRO6BejbdX
-	 gqzq0v73FYFQ4XZQ+i4rwElyAs9zuEy1PYXwTutLU980vPUxxB5D2s5ZHc2jqybhbvYCw
-	 LegCGqizvbx0ljxl86gdT9Ni3HPgtVNeWVeXgvXda0ZFUxFjai0JrzcqMtvYzzB9uxVm7
-	 ict0qX6+cDXDaErw0dssdNbRM/pmrf076lu6S7MK3fYCUF18asYLhYmSM2TobiBfORA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400565;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YiJMkaM6UExiopMfZKidL2Dj8rJZZ7XVdzgKB8atN/k=;
-	b=MWxm9vSVpb/HPv3oMB0V7bZ7oiCpDwk5tHUtJdQPBqtJ7k8swvvnKmaSCRfv9w++Sd4f
-	 E8EXUbJ4gdLeQ32BT9sAEr+DPLOOjbcikWJf9hvBMlU5zf/vvIrYPgJNqu856UcPCY0Y4
-	 kpQxWivpIRYE3UHzJy2OMHj1AQbz4w6bYLbUtx6t8TOYIiPPsl5LkDuuDrExIfi06/9CW
-	 XrXZ6nrEAa7o8h4GgJxsZIYuzuSniX3/d9svHFFavWJHuiENDuJh6VzKI7LZD2umGx3Jt
-	 2PXrQWox0+ZxrL64SL52sSmW+Vne10nXgkPqWWSRbSTKulnJI7f1lokUMSDqdrJ88TQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HUdQ0xjs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.30
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011030.outbound.protection.outlook.com [52.103.66.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796400792;
+	b=4JOFsLvCD2lc21P0efq//H6k/62dfeLFzeWADoMz1xE4ksK/j8HdYb/307CEz/tJkMob
+	 rrl3hJEY81kwGJjhvVthJB/n1Y10RwTdVwp5gIpcx+3vWaEUu1Gtg1nnunmZsbDqXA+xL
+	 +1XNrEHb7zsBpZcDIz+uJ8g/bx0plbwwwYJ3QI2J4mUwhyFOhiuBFvvQ5S+0mKGLcl3Xp
+	 fA4Tk6rPbXv78xbTNjPTtBXgiLAjjyBx6EjOUwcQxoa2LcbrFKBXBqJoMH+u7uzbUBHVD
+	 WvjqCB8UGA4ProDEphL/WRozhKhwFgExFFjEjOkritJP/+0rzMysypAsDSyIshH5QhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400792;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=f6f3ZJFYnJ8aIlWztNLOY1DhgPLYPJ5GCQo0SbAAdcg=;
+	b=0iBfGq8GfW2/j1EPL0dmKopL48dkNL9PsKE8MMxIaI8oLQD95kxlNvRYXTjEhgFtkxjK
+	 cyeQR5kUz+R4pBnr0sPp6fLmttS1tQmCUYgrTIhNuF/dM/0KripkSCBFAbt05wO1LQ5MM
+	 Mw/oMj1YM9UG12M5x79xRRQCrtXmfyCq4t2VtBT88GpBgb9zZggC3EhnqjJ1V172DHIdB
+	 RM3yyN4pDMyw9YYmvAUbI8SFi0gZmgfBDxxeNQ0cKdrCX/K/GhSBRGg4byds6obXhqUXI
+	 SydyzbDp+YYbsgozobYV2CZK5unkOhpf/a49EJNqaIdV16wcMCNqYEF00EmOuLpYBLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xuviceu3;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432F4606A335
-	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 16:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432F4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECD66606A322
+	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 16:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECD66606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=HUdQ0xjs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xgVOv3slHGpdRLaVpofHha5bDClQvX6yTZrhkisNtT/tVMKTFJLB90pvfcNhktO1GZVH0F6wUCaJ+uxacS4iZaBLRjsJw3e5Ky9aMUYD3G0FOnwkhmfxKPgIiyw3sLWkw2pYUQXwyGLgN/Iw+JNvJdYGldXIJxiq2OpqrbOhhEekKu7rxA0X/vxOrI/hX8uGWZowb2MhQdViMV+HR8GLPy2pHQs+XerdVCoSUsFEo+9k8ImUJG6T5Qgc6peV034/EgoU/QNiibIUXi3YV8XkhmxibhBV8vQqyTFyvD51ODqUlatGrZICm2oEDuX1OnVOx9qlCcImROdzu0jl7qAvpg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YiJMkaM6UExiopMfZKidL2Dj8rJZZ7XVdzgKB8atN/k=;
- b=WwSJRxJ96+DdVs63Us9bj1DB5kcYGGBzhBki+AT+IUHEefi0LFfhJbriBNMymMbCbys2SQBPFxw1lNheIG/fzmnV96byhMs2t9j3i73SEcCO/KNDG6HFmAfoZ1yej8Zqob0/y7aGL3VwVo0nX8AIOPOBlTX020+jYkb1Wk6cv23qlRoj6H8I35uCSliT5+tXrLRo/1v6zD945ucWtD6CR3963IR4iw74jkejrpvtk8l9c6LG/8kSwr7R1uVWAnbC6WSeUpDOl73rBMUYO6QoycfkolOtpozaQ3KAKtFp250rNQUzNfaVnWRKRvqZ/7PxkGsKr8/7F1h+y6W1TPesBQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YiJMkaM6UExiopMfZKidL2Dj8rJZZ7XVdzgKB8atN/k=;
- b=HUdQ0xjsiHuPw5lBRCMKn88lsyQTldq2IbBwaqaoG2ahmvgGzOdhhEaBzzp9jXfc+okKK1ssXO46hUq6rlmSWB8jACDgsa91SJPREEi63hVNygWAD1l20UnHM/bgMOiWZyH7y/BfUXJ6g0bAk1pcLOnsSeCQIo45up64xOM8KLSX67O2ouHbaUodSi0tLEJmYEEVyiw81vzZnTMegSfRKJp2rNFtRWf+yVzP4dcDHOFZVRt52hrVLMHgyWhq2xbQ6tIE+y3QmakgMa+2T4aP/v+ODzBimzo4Hos9QvCAuQmjqylKuZ96ctLg3+7T85FRfTDjEabahPMHqzv5QSv7sA==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by OS9PR01MB17305.jpnprd01.prod.outlook.com (2603:1096:604:44c::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 16:09:20 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 16:09:20 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: =?us-ascii?Q?Re:_[PATCH_v2]_vhost=5Ftask:_avoid_hanging_in_vhos?=
-	=?us-ascii?Q?t=5Ftask=5Fstop()_when_worker_is_frozen?=
-Message-ID:
- <OS3PR01MB1025157EC9E47147A430CDC53E74A2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "Prabhakar Reddy K" <k.prabhakarr84@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowang@gmail.com>, "=?utf-8?Q?Eugenio_P=C3=A9rez?="
-	<eperezma@redhat.com>, 
-	<virtualization@lists.linux.dev>, <kvm@vger.kernel.org>
-In-Reply-To: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
-References: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
-Date: Fri, 4 Dec 2026 16:09:16 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0006.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:2::6)
- To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <c0410769-b609-44bc-9574-9601de14caae@milk.local>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Xuviceu3
+Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FVdqH3647087;
+	Fri, 4 Dec 2026 08:13:01 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=f6f3ZJFYnJ8
+	aIlWztNLOY1DhgPLYPJ5GCQo0SbAAdcg=; b=Xuviceu3S8ncPSQL2IlxI+LL9f1
+	oJ+J+1IgNm8zSjnDNiceuErP59pCBj8dEexoW4lNICvCJINItQUXwOLcQZlKfWS4
+	3nTLizYHKra6fQKZ0q8sgtr2fxASZcgMT7C70kyMvk7x6ebR9IBfojBKdUAmcFRx
+	gYdWyyACkNXvVWI8bhJkTft89EOMdEeFdLQr0zkQpTFHr/87PcK3FpSwWuQCPEFN
+	DjSHhVwaXOLANypB7P5rx618j7TSvBCbNhqxVuGdcXqODE8pvOPH5zm6ah2EYVGs
+	Wh3OPpVh7xQKM2Hjz+33DilYWWnDzaUVYbeFgqN8TBwWv5lbyD3I9pmXO7w==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7kbdf5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Fri, 04 Dec 2026 08:13:01 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Fri, 4 Dec
+ 2026 16:12:59 +0000
+Date: Fri, 4 Dec 2026 08:12:59 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Andrew Stellman <bugs@stellman-greene.com>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?=
+	<eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>, <virtualization@lists.linux.dev>,
+        <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net v2] vsock: wait for EOM before reporting SEQPACKET
+ readable
+Message-ID: <axLmi9eWHBtpHqYx@devvm29614.prn0.facebook.com>
+References: <20261203184926.10262-1-bugs@stellman-greene.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -97,106 +91,112 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OS9PR01MB17305:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89228584-f6ac-45cb-b5cd-08df5220f420
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|15080799012|24121999003|22091999003|25031999004|55001999006|24021099003|25010399006|19110799012|8060799015|41001999006|5072599009|6090799003|51005399006|40105399003|3412199025|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?THpOZUd0R1RQTTRGN2dQNEJ5Y3NnZFI4YVVOdUNGcUZCZWhpeVE4bXRmb002?=
- =?utf-8?B?S3drL3FyeTNXMi9SQkpwbG5tY3g5MzB6bjBGM1NXa0djbG8zdFBNNW1mTWQ2?=
- =?utf-8?B?aGI2aGFLUjVNUElYeXVkeFFHVStxTDNZa1BwWUlmL0VoMGZjTk9xL04vY1o3?=
- =?utf-8?B?QjhZMEhPSzg2d01VSXlQMFB5blBlMVlLOHdLaGdEbE1mWWZYVmVLdDlZeFRh?=
- =?utf-8?B?RFhvSEExRkg3L1hjeTZ0TGlmdkVLUklXVTV3VDFuN1lrV0JOMnhjcXN4clpI?=
- =?utf-8?B?bXIxbzBIMGZTejZlT25Hb2FjQWJ4T1JjTlBWZVoyZ2tWL2xWTDFoSnZRQ2Zx?=
- =?utf-8?B?akRVOGM4ZTlBb0trWGRpbkhlYUdtcDUwMUg5bXU4cUwvS2phVnRNMmdET3dL?=
- =?utf-8?B?K0FGdTRBdnFtOEpOV0ppSThTTzhISnVaY3YyTWc2dGhyVTM4Njk5dzlEMjJj?=
- =?utf-8?B?Q2xWYW54WTFaUS9KRjV4VElLRlpxbHEwaHFndTRqWksvMXlHblRycU0rd0NP?=
- =?utf-8?B?RGtnTDdqNUdvTWRobjNJWjBvejc4MHFIdG92Y200VmQ0VzBiVElUQ1g4dU96?=
- =?utf-8?B?SUg0M3h0WENoRGR3R1BuRmo4YkxCdmpLb1lwNWo0SEViM2xTWlRIRXd3QUlw?=
- =?utf-8?B?WmRnRklSclI4UUUvY0VxcUNCeU5lOStXY2VJdWFGc1JKYlFPSzBYSjJwbDFr?=
- =?utf-8?B?cGFnMUp1TllDanBtckpQM1Z0WlVoU2I0Vm5kVHRkRzBubWdWZTdkOFNwVlUv?=
- =?utf-8?B?d2Fxci8wZWtiQ3RqNHVvcHAzbkJVQ1g3NG1rU3RMWXFxNzJQOWFMUFB1aU9x?=
- =?utf-8?B?Y2sreFRlRnFZSy9ETXVCdlNITnR3clB5SnY2U28wdzlNUjVyZ01SZHh4ZDlv?=
- =?utf-8?B?SThESnJkaEJaeDBRYXlOdE9IV215RDdwTmEya3hUSmRqbUhZZW9WTWNveEc0?=
- =?utf-8?B?N1NDM3VWcTdMMW9zODV4dmdTMVhlUTVWam01YldvMjlsb0JyRnNJYlI3dXBL?=
- =?utf-8?B?Ymw3ekJHZkhiOVVnbmx3cTRsZnh3K3dpQkZ0V3JzNVFZNkZmVi9PeUY4MDFk?=
- =?utf-8?B?eGY2MndaQlNZZzNib0ZrVGgzdUxPNlN2UU95RUwyQ3FEVWd5KzYzOTk5YUNk?=
- =?utf-8?B?bzE2aW1qb2ZMRWdDTzBNOWtHU0dBekEzZ1JOcE9GMDJveDJqWTAyL0NWYUsr?=
- =?utf-8?B?UFZtcU1MSElRNENLVW5iNHA3Wk8wT1lBSm1lbmFBMVorUzRmbWRxN09DclI2?=
- =?utf-8?B?R3pLbVlOalVRdk52YkYvcUtsWWpkV0FhVTgwT1FHb0RFekp3YUJsUm5hVU8y?=
- =?utf-8?B?T2ErL0xTVHdVUktNMXRqRWVuWTFramc5c2dFRjMzWXlrMzE4aS9odUlIdTY3?=
- =?utf-8?B?UTMvcE5ZSjdubDUwTXYvT2hPNXJZQ3FpYktydjFvVDBOcW1INzVIMVNXOHYx?=
- =?utf-8?B?dU1TN1JRYXNUeHN4d0dNWTZEY2hFcHNBTGtpcW9mM1c2YTFKUHlkZzJPNGJa?=
- =?utf-8?Q?zIvSb0x79u+la3bORMwMr0ic3AI?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VjhsS3RwZ09ESTUrL3FMY05jMDRiNEd1MlpFc1F0Q2hxeTJUVWV4aVNZZVBC?=
- =?utf-8?B?dGNzUnlrdVJ4Q0lKNmV5LzRmY1RNMXZqckV1TEtabmYyZHloM0VGSms3eHZB?=
- =?utf-8?B?UVg0MlpkS2k0a0t0eitEbFJ0cXBEZ3o2SEdzbmJBVGNqRTRUUEdDYm03c09h?=
- =?utf-8?B?czJvK0l4c1pxdlBNWkxjU29LZGVYN2x5dnIxMGlCc3A4YnRCUElqejJzbEJV?=
- =?utf-8?B?eG9HUkVyK2lJcnVMSG1KSG1BWkVwRVMyVGlQQmNDT3F1MWNiVmxjdGRPUGU1?=
- =?utf-8?B?R25LUEtxYkE5UU1Qanh6bXRWMUhIdWxISG50WEdvZEZyWmt0eXk1R1hqRHNX?=
- =?utf-8?B?WXZjSDh1TE10bmZSWnA1ZXlRRS81LzYzTjY1dktlMUZ5aUhydlF1MnNISkFF?=
- =?utf-8?B?VlZqSmR5NUVIZGJ0Z1ZoUm0xcGh4Y28ySjBqTTBvdkVNNXNmR3pXVHhLWW8x?=
- =?utf-8?B?NWdxRmRqQ3hxS1ZxWVY0VHErRkFXZXZDOUFZSzB6ZVg2Qy9zL0ZRMmxiNGZv?=
- =?utf-8?B?Q0N4bVdZV2pSdy9rZVJ0Q0lZRWd5eC9DSGwwM213eGxjSFhrZ1phNXRLOHUz?=
- =?utf-8?B?SzZLcVliblBmdjJpZ3UzQ2xqdk9kUlRRUC9GRjUrU0NTaE9PWlB5YnN3K3lv?=
- =?utf-8?B?aWFjZVVMY2VoVmNDWThUL1FtNlBuSTZkZyt0Wi9tVEtVQkQwd3RyeU9DdEov?=
- =?utf-8?B?OU8vbnh5TFdyY3ZRcHIzajdjZXdYUnZObXdUZGdyZTRpUVU3c2dWMWltK2RJ?=
- =?utf-8?B?VGQ5Qmp2NVV5OUp5bTR1eFJkUlhUZkp3dU55cDMyYnpuWGo4YzhabE5NMUQw?=
- =?utf-8?B?dGlHMDZZTTh0QnVIdS90eFpxM09IMUNjdTdLK2dBcHFaM0dhamtZNlV3MGIw?=
- =?utf-8?B?eTdKVGdQOXIyUUc3QUJHem1BRkllSk9ITDFwaGJRQW0vYnkyakVqNGZDWllm?=
- =?utf-8?B?anZYWUVlbnlSaXBsRkwrTGVqd3B5VDRkYUxBQnZ2QXdwSk4rNGJKKzlkVkNs?=
- =?utf-8?B?MmtTd0VCSnBRL09mTXRHRXpUUEQ5emFPOWRXUlJSUitKR1VDcUp3Y2hOaXAv?=
- =?utf-8?B?Q3RybFlEWlVNSzVrbzFqYUMzRCs0ZlpFOEp6SWtqM0htNm45bDFsTUNSZndt?=
- =?utf-8?B?YUloQVdyOHFkMEd1RXpya1MvQVlyWHlwclUvekZGdXRXVWZXMEVYQzA5bmR5?=
- =?utf-8?B?bkRIYm9KbkcwWWNkci9LaGxzUll5TlFYdWQydnVkalRYRXJrYlVoZm1jUXUw?=
- =?utf-8?B?WFEzZHhGZ09qa29ROFFTZVFrL1pqVUltcUZkS1lOVjBrd0hYQU9vZnhERS92?=
- =?utf-8?B?amxiVyszSy81ZkI4NnpIZXJMMDVDd0cwWlN2M2xLUXpwUFhSQ2JtamVyTTBK?=
- =?utf-8?B?QUYxTWhVSHBldDVmNGgyeFJkRXRDNFUxZElvQlhxYTJJOHhDc3BMRFJBaXVi?=
- =?utf-8?B?MWdEZWJLV1AwQ2hQYmxhR05YMFIxbStWQXExMENKVnFLNFJTLzlLSzJNOE91?=
- =?utf-8?B?NXBzME1UKzZjSFlBL3ZWczFVYUJkRk1pbER3YVR6VWdEd2dwQ1U5SFBIb01a?=
- =?utf-8?B?Tmw3TENLRzl1ZFovREtEMUJ1U0YxbEkvYlZCSE1oWE5kUGpkRFJTVEtQWjV2?=
- =?utf-8?B?QnVScnEwOEtvb3ZyQzNVUkhGVGJ3aGRSc1FCN0lMTy81L1l0cnlYTTVBUWU4?=
- =?utf-8?B?bnVkUVY1VFpMM0ExaHpaM2FxRXNIMGt2dnhFTkphN0dva291V0EvMzRjU1kv?=
- =?utf-8?B?ZXlUT0RDZDhhNDRxQkxLRE1lYW5jb1djZjlhTm8vc1U0Z3dQcDdjaVl5S3hq?=
- =?utf-8?B?NE9tUnJZNG5yT2VqRWVxZXMzd0xITklySUxtaW5SeHZOb1JjOG9NSWwwdU93?=
- =?utf-8?B?SGtZNWlVQ2J1UXZtbHlxZ1Q5d1ZacGdiQyt2VHBVT3o1amc9PQ==?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89228584-f6ac-45cb-b5cd-08df5220f420
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:09:20.0384
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB17305
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261203184926.10262-1-bugs@stellman-greene.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXxOG1xNeDh1eP
+ LKnHC2Y4wKZH1oh50PK/SlomG28txDlqRZTV1R5iwoAz7ikdDvgyqAGf1S/Pm/5QdYuelOPGDMr
+ FxPJS+0V8j4stX/EbAxKXdtPcQnkp+cu9vyOq6C2q7PtGxS6SCIwQSmu6KQm0OM/sAYJZ0hI2lq
+ ZgypIQYVWwoq9mGO4lZsBUuDLPcZbgUHUdlvIu3DXqdhjIW0mW0jfNcarwO7KxrO2smpdpHcXUu
+ +aMl00U8See6xgJmPknta1pyffc2+2Bz7tME2pSskq1wE0+JQvQjR5LiEsRxJGoN086k70OxUyV
+ MQDK6CwrD7FFIyqmIk6veyAVODu1G5Oab7DyQ2dQ4u1ryJxNHg2cxxJhU3eWlMf6Q9S37EHP44l
+ sKkmc3oGfBA2LF50jAmzOD1/NUNumzqZIUi6m00uLLko1YtKYLtNjsglvWBpnxF92f554hJTYMm
+ erUe8YPPujUUwn5sm1g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXzrbzH1ssTTuC
+ sQTEd8r3asynbFcCy+0u7EQH8qL90TdYiGEOZIg2SVtsLUSKmMPaTYbOVG4zIRelyjM4TX0ngz2
+ D6Ls2JSVPlkX1yNFSfJdJkrnXYw6Uaw=
+X-Proofpoint-ORIG-GUID: I07lFZNoR47wSh05dbCYKB8pLSfVE1Z6
+X-Proofpoint-GUID: I07lFZNoR47wSh05dbCYKB8pLSfVE1Z6
+X-Authority-Analysis: v=2.4 cv=WbGZ+EhX c=1 sm=1 tr=0 ts=6b12e68d cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8
+ a=9FA5dTSvAAAA:8 a=NEAV23lmAAAA:8 a=YigiNSlBuZtaj2V3Du4A:9 a=CjuIK1q_8ugA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
 
-On Thu, Dec 03, 2026 at 09:51:42PM +0530, Prabhakar Reddy K wrote:
-[...]
->  void vhost_task_stop(struct vhost_task *vtsk)
+On Thu, Dec 03, 2026 at 01:49:26PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+> 
+> For SOCK_SEQPACKET, virtio_transport_notify_poll_in() and
+> vsock_data_ready() check the number of queued bytes, so poll reports
+> the socket readable and blocked poll and epoll waiters are woken before
+> the packet carrying EOM has arrived, while a nonblocking recv still
+> fails with -EAGAIN. Check for a complete message instead in both
+> places. SO_RCVLOWAT then no longer affects SEQPACKET poll results or
+> data-ready wakeups.
+> 
+> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> v2: Also skip the data-ready wakeup for an incomplete SEQPACKET
+> message, as Bobby Eshleman suggested, and drop the comment from v1.
+> v1: https://lore.kernel.org/all/20261202181307.73934-1-bugs@stellman-greene.com/
+> 
+> Tested on net 90ae4042bd9f (7.4.0-rc4) in an arm64 QEMU guest with KASAN
+> and vsock loopback: with a test-only three-second gap before EOM, poll
+> and epoll reported readable while recv failed with EAGAIN in 12/12
+> samples on plain net and 0/12 with the patch; with SO_RCVLOWAT=4096,
+> a blocked poll or epoll woke for a complete 26-byte message with the
+> patch and stayed blocked until the test's timeout on plain net; and
+> vsock_test ran IDs 0-43 on both local peers, with both exiting 0.
+> 
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude
+> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> 
+> A reproducer is available on request.
+> 
+>  net/vmw_vsock/af_vsock.c                | 3 ++-
+>  net/vmw_vsock/virtio_transport_common.c | 5 ++++-
+>  2 files changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> index 1d7d53542724..d403d3226ef8 100644
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -1117,9 +1117,10 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
+>  
+>  void vsock_data_ready(struct sock *sk)
 >  {
-> +	bool in_signal =3D false;
-> +
->  	mutex_lock(&vtsk->exit_mutex);
->  	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
->  		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-> +		in_signal =3D test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
->  		vhost_task_wake(vtsk);
->  	}
->  	mutex_unlock(&vtsk->exit_mutex);
-> =20
-> +	if (in_signal)
-> +		return;
-> +
+> +	int target = sk->sk_type == SOCK_SEQPACKET ? 1 : sk->sk_rcvlowat;
+>  	struct vsock_sock *vsk = vsock_sk(sk);
 
-BTW, don't forget to update the kernel-doc for vhost_task_stop().
+I don't love this ternary in the var assignment. Any chance we can do
+something like this? (untested):
 
-If the worker is parked in get_signal(), we don't wait for it at all
-anymore. We just make sure fn() and handle_sigkill() are done and
-won't be called again.
+	struct vsock_sock *vsk = vsock_sk(sk);
+	int target = 1;
 
+	if (sk->sk_type == SOCK_STREAM)
+		target = sk->sk_rcvlowat;
+
+>  
+> -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
+> +	if (vsock_connectible_has_data(vsk) >= target ||
+>  	    sock_flag(sk, SOCK_DONE))
+>  		sk->sk_data_ready(sk);
+>  }
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df4..7baab79d5808 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1107,7 +1107,10 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+>  				size_t target,
+>  				bool *data_ready_now)
+>  {
+> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
+> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
+> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
+> +	else
+> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+>  
+>  	return 0;
+>  }
+
+The rest LGTM.
+
+Best,
+Bobby
