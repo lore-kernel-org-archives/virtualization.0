@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796411224;
-	b=mQDcq8Iau/mNO9qlCSNEpMXqDhsqGPgIgvwcyayliFdX35vmOm8HezLFr5WU5Jo6TeSO
-	 fFi9YJPGI7sUijUCnCKhiJ0+eYnKxgyGxAjJWJ4NknbP1cG2f1vqei5I/TWKoBAdb2mLk
-	 B7Nns4kGj//E41xCpuOslLgeAXFrwwwdMyYLF2p46yRyqnPzU/epxjKDh6fgPp3PC0HN8
-	 ZRKMdVWDDvhrUhBAOkf9NGyTuf2cmeCci8jiWj4cT/qt1Jj1pv2LrCSxO8ds8yzA/gwth
-	 me0ziwYsCrEHRgrW9uKlg9iDIU116esP/379kRF0wRaKu8glo8yAjl4Ffzgc8DdDBzQ==
+	t=1796411632;
+	b=eUW7r1BgnzGFSsKoXP1tVF4cxJNS0KMzZRA+awI7/47E8TJU+9nF7Ac9VimDnF+2gVX+
+	 fkcQmzBkpPmjU6VjFw7fPkN3oT2wlsyYQunUpiT9bqKeSiboh9VsPG9ncFF4C0SJHiyuM
+	 wtbgWo/lGCD8c2IWuYv0ckcD5kyRCvWFz9/S620/qs6oTmN1O014QKDmSQKHR+6sDVfM5
+	 WWVy5kH7eHkH2ReA94+m6jP5D7spAgWb4i4ImlT9zoy4oJ9h+itJbG4RQZ4ErkIjt5Kpv
+	 6cRAKOVXvGyfmtkrsBrsBKXkKHLi9PmUok32uDe74+10r7KdcQ1JZGL0Jv1mgeb7nDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796411224;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=;
-	b=ifZQgql9K5yGFSrpZmoQEsgif7IyOVTDA+uxZFescfP5w9xUIog5F+jEcPJBywLQGGoM
-	 uUQuBwae8Sm85gI5QaRWvbYwIhnA2E26s/AuXzguD5gbX0nSMak5LKgtmwtQOtPmDNCnP
-	 E2V8OyrOzA/uqF6Mp6ZJZJoqabR920EHQZyzMjxS9KtFG/xjn0ibR+FiwR5cefVayzRJ1
-	 nAFV9bVMvG5fmao1wv/sUs/wX+El/HPE9is+gqc1RFd5abROljTtd83Zd/5t1FNj88oz5
-	 eq/38oTgDUe63c2gdGsnzpum60OgDHlnYMRHcA2ZsvhvM1YQ8weMpeIGrS5Jru0UAKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411632;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iSIDm6rBaVlm49ELF5MwGs5t+Jx1KLn9gN1UMXktdYE=;
+	b=HpFmUG7JhCT6WUoQ0T3WL/9SgM39yAnn9LqLPrW8qg72DrymBgPK2JI/94XOQgy/jGNb
+	 Z8a2WAmLwIUrvJHGn9VSjdN8LAMGa0GrRpL31cpEdbAYS3CWe6XjlJowmdRHT4ATbKPGt
+	 apOHQE/wDA70Nfm5WbzQlS44vC1yvOVXi6dSYJx+yJUcZxA2B5jGQZhmK0visCI4WhXBm
+	 VU7q8YRkx/EbF9YWMFQ182goN4cIOL101+MdjRSp0bCQfmbUMvMlJpSgcY6unJh7SK9ng
+	 A0cosvNpryjVOxCOIPDMCowlGNaHXTjqmUGwWON5/SBYqD7SIdIribq29+jiI4B9JCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8Dn18ZE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3312606A339;
-	Fri,  4 Dec 2026 19:07:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3312606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90295606A322;
+	Fri,  4 Dec 2026 19:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=M7NFtcnX
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZYcL-004wbY-Lc; Fri, 04 Dec 2026 20:06:49 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
-	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
-	bh=KrTODhfQaaQ8t330V4DLGmmgzLD21Ef6nUb3UIfSPXM=; b=M7NFtcnX5zRechfJrQg6ORNk9q
-	A7ktlJTXR6pjzXyw/Qfebq0YceaiAzDpGD4DJ/BiL10Ls/GaKlyZ3lz/w66mfLhTjMsA9/Nf528Ye
-	cEZzFwRTdrLyTeTQSSZtdHmRHW6K9Kn7KoPIV13C+YvC/qO+pw1M+OkAal+ZqAVhKeLDTwKR7bwxH
-	CO2dgspRw9p+va692MAWWb+LOd9JwV8Ne9vbEpnBABsxvXel3kIoAIz7s1xaYMp/Vlx4TlprTQo2y
-	wu+lM+l8f5bH1pt+8rcIAKr91/7o+lAk6LwhzHAq14x8Tx+gwld8Y0tIy7a0exwXHYWZ0TKD3zrTh
-	Yf5YIeqQ==;
-Received: from [10.9.9.74] (helo=submission03.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xZYcA-0008FK-Kc; Fri, 04 Dec 2026 20:06:38 +0100
-Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xZYc9-0044Vm-TQ;
-	Fri, 04 Dec 2026 20:06:38 +0100
-Message-ID: <170b397a-0ccb-43d0-9405-a496f873309d@rbox.co>
-Date: Fri, 4 Dec 2026 20:06:36 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8Dn18ZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260B91F00936;
+	Fri,  4 Dec 2026 19:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796411632;
+	bh=iSIDm6rBaVlm49ELF5MwGs5t+Jx1KLn9gN1UMXktdYE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L8Dn18ZExi5dlZik2yXteomJZohBkMJIoASY3Y9wbb01yWNzlCn/niTQfuxrAqrCz
+	 DZ02Xt7fxNRK0BEYiWuhzydEgFtxWnyVnQYNNwJ+L1uyfMKY+caEk6PUg9zV2z2i2h
+	 z4g3xgKWqcCgj3INbLHFWMTlui2DKTqg3/L5U6ccQBeAso3lHIQZPeKAOgMSXhvt3q
+	 efLGtjEDRRUFbFk95rnoCswztgTaRxSZAV3PHkEeWsjR72xBDH8XOAberot7C13Z84
+	 QXOjaJ3KMU8PSbXSSZKrzsaJ+VZI4X4pes/3q8PD3Z8pEyIEAjVxzXQXf+FsDAi3R/
+	 +dVhZEmJ//jSg==
+Subject:
+ Re: [PATCH net v2] vsock: wait for EOM before reporting SEQPACKET readable
+From: netdev-bot+sashiko@kernel.org
+To: bugs@stellman-greene.com
+Cc: sgarzare@redhat.com, stefanha@redhat.com, bobbyeshleman@meta.com,
+ mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ xuanzhuo@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Fri, 04 Dec 2026 19:13:50 +0000
+Message-ID: <179641163064.3146.10029233264816252719@kernel.org>
+In-Reply-To: <20261203184926.10262-1-bugs@stellman-greene.com>
+References: <20261203184926.10262-1-bugs@stellman-greene.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,66 +66,109 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Michal Luczaj <mhal@rbox.co>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
- <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
- <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
- George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
- Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
- jlinbox@meta.com, Bobby Eshleman <bobbyeshleman@gmail.com>
-References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
- <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Language: pl-PL, en-GB
-In-Reply-To: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/1/26 02:06, Bobby Eshleman wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
->  bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch suppresses data-ready callbacks for pre-EOM SEQPACKET
+  fragments, and this breaks vsock SOCK_SEQPACKET sockets that sit in a…
+
+--
+
+vsock: wait for EOM before reporting SEQPACKET readable
+
+For SOCK_SEQPACKET sockets, this patch changes
+virtio_transport_notify_poll_in() and vsock_data_ready() to look for a
+complete message (msg_count != 0) rather than the number of queued
+bytes. Poll no longer reports the socket readable, and data-ready
+wakeups no longer fire, before the EOM packet has arrived.
+SO_RCVLOWAT no longer affects SEQPACKET poll or wakeups.
+
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> index 1d7d53542724f..d403d3226ef8b 100644
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -1117,9 +1117,10 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
+>  
+>  void vsock_data_ready(struct sock *sk)
 >  {
-> -	return vsock_net_mode_global(vsk);
-> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+> +	int target = sk->sk_type == SOCK_SEQPACKET ? 1 : sk->sk_rcvlowat;
+>  	struct vsock_sock *vsk = vsock_sk(sk);
+>  
+> -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
+> +	if (vsock_connectible_has_data(vsk) >= target ||
+>  	    sock_flag(sk, SOCK_DONE))
+>  		sk->sk_data_ready(sk);
 >  }
 
-> @@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->  	struct virtio_vsock *vsock;
->  	bool seqpacket_allow;
->  
-> -	if (!vsock_net_mode_global(vsk))
-> +	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
->  		return false;
+[Severity: High]
+Can this stall a SOCK_SEQPACKET vsock socket that is in a BPF sockmap
+with a verdict program?
 
-I was comparing this with other transports and noticed
+sock_map_sk_state_allowed() accepts established vsock SEQPACKET
+sockets. When a verdict program is attached, sk_psock_start_verdict()
+sets sk->sk_data_ready to sk_psock_verdict_data_ready(). That function
+calls read_skb() once per callback and does not loop:
 
-static bool vsock_loopback_stream_allow(struct vsock_sock *vsk, u32 cid,
-					u32 port)
-{
-	return true;
+net/core/skmsg.c:sk_psock_verdict_data_ready() {
+    ...
+	copied = ops->read_skb(sk, sk_psock_verdict_recv);
+    ...
 }
 
-static bool
-vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
-{
-	return vsock_net_mode_global(vsk);
+For virtio, read_skb() ends up in virtio_transport_read_skb(), which
+dequeues a single skb and decrements msg_count only when that skb
+carries EOM:
+
+net/vmw_vsock/virtio_transport_common.c:virtio_transport_read_skb() {
+    ...
+	skb = __skb_recv_datagram(sk, &vvs->rx_queue, MSG_DONTWAIT, &off, &err);
+    ...
+	if (le32_to_cpu(hdr->flags) & VIRTIO_VSOCK_SEQ_EOM)
+		vvs->msg_count--;
+    ...
 }
 
-If I'm not mistaken, local-mode same-ns loopback stream is allowed, but
-seqpacket is not. Just checking, was this the intention?
+Before this patch, virtio_transport_recv_connected() called
+vsock_data_ready() for every enqueued packet. With the default
+sk_rcvlowat of 1, each of those calls produced a callback.
 
-thanks,
-Michal
+A message can arrive as several skbs, F1..Fn-1 without EOM and Fn
+with EOM. vhost_transport_do_send_pkt() splits host-to-guest packets
+to the guest RX buffer size and keeps EOM only on the last piece. The
+receive side merges only small payloads into the previous skb. With
+the new gate:
+
+  F1..Fn-1 enqueued, msg_count == 0       -> no sk_data_ready()
+  Fn enqueued, msg_count == 1             -> one sk_data_ready()
+    sk_psock_verdict_data_ready()
+      vsock_read_skb()
+        virtio_transport_read_skb()       -> dequeues F1 only
+                                             msg_count stays 1
+
+F2..Fn then stay in vvs->rx_queue until another packet arrives or
+SOCK_DONE is set. Each later callback drains only one more skb, so the
+verdict and redirect path falls further behind with every
+multi-fragment message. Wouldn't a request/response or proxy setup
+hang here, since the rest of the message is never handed to the
+verdict program?
+
+The commit message says only that SO_RCVLOWAT no longer affects
+SEQPACKET data-ready wakeups. It doesn't mention that pre-EOM
+fragments no longer get a callback, or how that affects psock
+consumers. Should the sockmap case be handled here, either by keeping
+a per-skb callback when a psock is attached or by draining up to the
+EOM in the read_skb path?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203184926.10262-1-bugs%40stellman-greene.com
