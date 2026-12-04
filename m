@@ -1,59 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385693;
-	b=IK09KmQDxNfBuMyEYvtIRUWHtQlKocmjerxxoKW308dVWjjNgMQd+ErsQfrU7+4GZyUn
-	 e+AaUjMvXQkwBOmfCry8dT4Ez+NEfBfaV4mIP7H5aRJY0EZjA+cm+gnUz13N+lfi+nvDN
-	 f374Ofhakm47w4TftpxaztzMTj3BjetTSjXvRgD8WBMQa1JkuhG1LnZWoDCLh8I5qreq+
-	 eGUYYHcFLSOa30jWqXtIN+qg3Mu4pouZahbGxAcFWBcAEm/cOSVboBC6/4uOPtTNkRE7x
-	 ZPyNUkp7aCCBq+Uq1TYZIRDDYgBfHP02wdA1UIgy/qX/2u6ZMBglaxxrHN1XyRrD1ng==
+	t=1796393643;
+	b=nWhl7PmIT+OWYYPTHH59Gtjiku85/pDOrvJpJOYXowUbI61qr8eOVRYce9gsXhHJP7Ky
+	 dp8eY2dGfW8qiPbFN4n/bmTQEV/v2IqNVzKJsxC7PbBcgUPGwFbicvxtq6+Hw/WxE/tu7
+	 AeSK8VVWDSsVJO50e3rghrSzcYf6qqaPyrNJEQBIPSoSqhSzKuUvJ4JHQKlZ9S+qvpg+Q
+	 FqvlnCXwtt+fTEdfcmJ7p92w+kAuPqmWzt467QxPTELSJBLeooh+ryKBY8WQm1hH4nnXe
+	 WrxIUuDMn40QxCKyOqj+2tXeEShX+RMNNmrpByKjBbUAXHnGBCgjN5pjCZyLrdX3u7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385693;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Sx/CgX0FljWO8mnMlRdV9qzxTA2GzCeYyUWj6y+ShpU=;
-	b=KfBu0rclJfmm+mxn6/6yfxxUGC9QOapOgImWlxSVZJRoi/cBCNGOadto18QLl/X1Rydy
-	 V05qGjoLEeeVnx9pXwBtPzbNIcUDF7UEyVwINrOqe0onNyQOo6TMjdsDCGfMER0Q5yW49
-	 8VCdpC7GaXuKMjXT1KYsBqGrRpk0MBHOgD9bfgKaO/HToo+cr4jEgClad5Ln7kMFqsdWL
-	 94O8vFJMgOLTteMwPYd39QTUmf8B1aeSWvz/LSRvN52ktPOO5agPFLCQYIRpC8KrpnqC8
-	 sSjl4/txVg6onYFxL0aP1Os2XBviS/VwJG70iWOUA8D7NCR7hJAai7ldc2XWMkOcx7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796393643;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	b=gU9heWj043Ws7JeUDE75R3xki6H/VWgsa5ARrgmdJtv/AMkrPVpXCTHUJqc8rx0bAMsF
+	 45saGZ8jbVoldS+djq1J9vNrGjN78C/YwTZ4s1Tq5BRqWc0EHV71Q8U6vDfulfmpO+giK
+	 buyM/auvWEG1uVQOuogrX27/cqLb1hJTqFy/5Rd+gcQS2mPd25esW74QURegJH8t8brBo
+	 5B+860ZClIByCk+SbdqBeWjLPus9IXfogXFtXxhSMhp49sl2P8M+g3+YKNvEa2+VkuvHi
+	 QpL8NhyUSDT3lBwqHnynHZTXYQSwCDrzUQA5QbGT+w95bCvnl0TJe8sgFVhRlOBpjoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMYH9FY2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F23606A335;
-	Fri,  4 Dec 2026 12:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31CE606A322;
+	Fri,  4 Dec 2026 14:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMYH9FY2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6CE1F00897;
-	Fri,  4 Dec 2026 12:01:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGQdqoMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05AC31F000CE;
+	Fri,  4 Dec 2026 14:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385692;
-	bh=Sx/CgX0FljWO8mnMlRdV9qzxTA2GzCeYyUWj6y+ShpU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gMYH9FY22ghJUrqrfTc7OveXd5r82x+9O0Dko8wWurMnv0Pvr23sXnP3Slh96V3c1
-	 WESknNeEa4kvgt/tIdcjF3iIWNEbU1H9QNgj684FjTSWDow4YU7KhndY7I+SceoIcr
-	 PemVYi7YKHhD5jMnabdBZUeZkzZE1rVlMmL6wst95MEFFw31Mh0CqMzShb1f3NVvrA
-	 dtaIYc4XK6Rje8RthXl5BhaAJUW+GUjHfzXXbxKPnB/08s591LEGKEkuM/nzXQI30g
-	 8dFFF9iWoZDxBByRKXRbgWaZyMky+ApMzZQNcUYycP+gB1L0TXwAc9RvuHoCoU4Lm7
-	 l6mfJUNEgcBBg==
-Message-ID: <sashiko-outbox-249744@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] vhost: account the per-device kernel allocations to
- memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tao Cui" <cui.tao@linux.dev>, "Michael S. Tsirkin" <mst@redhat.com>
-Cc: "Jason Wang" <jasowangio@gmail.com>, =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Stefan
- Hajnoczi" <stefanha@redhat.com>, "Stefano Garzarella" <sgarzare@redhat.com>, "Bobby
- Eshleman" <bobbyeshleman@meta.com>, "Mike Christie" <michael.christie@oracle.com>, "Andrey
- Drobyshev" <andrey.drobyshev@virtuozzo.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-mm@kvack.org, akpm@linux-foundation.org, cuitao@kylinos.cn
-In-Reply-To: <20261203120106.2607381-1-cui.tao@linux.dev>
-References: <20261203120106.2607381-1-cui.tao@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:01:31 +0000
+	s=k20260515; t=1796393643;
+	bh=JzRcq2psAI9IXGSiEn+YV8ggnHBRFufHTi+Kx9DCtwY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aGQdqoMnneN3OHBpUL8G14UryZdv8DQjniS+sqgfd5X0OYv0c6LyVlBLqujoE1AiD
+	 36AOufr+RT0EyHuMNeGajD80DZXEnuan8zmIqaHWopCthIQHvv88X3tz6CGz3HTO3Z
+	 4yfZSNB2B1ECHvsBU21Iyu+u5M5l82/zRSDLK8Ue65RsRWYoWMNERMOxEjlTeUJIAu
+	 miRs6iPsFDxE9gyirakpU45qup0X0Jr9ryBmKeiXmKBveTgp6hwhbLJJLeC+PquGTN
+	 K8v6blFGtNehAkb4/EodXhfzdjsr3gxLkbq6sL6hKxMY+lN0z6wZc/py/YokyZXR02
+	 pSBf7brdONMjQ==
+Date: Fri, 4 Dec 2026 14:13:53 +0000
+From: Will Deacon <will@kernel.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Joerg Roedel <jroedel@suse.de>,
+	Srinath Mannam <srinath.mannam@broadcom.com>,
+	Oza Pawandeep <quic_poza@quicinc.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+	devicetree@vger.kernel.org, kvm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+Message-ID: <axLKody1BAlHudmx@willie-the-truck>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,144 +80,84 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] vhost/vdpa: __GFP_ACCOUNT in vhost_vdpa_probe() charges wrong
-  memcg
-- [Low] vhost/scsi: persistent per-vq cmd->tvc_log pool buffer left
-  unaccounted
---
+On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+> The IOVA allocator tracks address ranges by page frame number (PFN).
+> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+> the PFN are lost.
+> A reserved region that ends at the top of the address space then gets
+> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+> bridge windows above 16TiB and the reservation after the last PCI DMA
+> window hit the same problem.
+> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+> clamp the end one PFN below the anchor. The allocator never hands out
+> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+> nothing changes there.
 
-commit 96c8a4875392fddf28877578e29b8895152689ec
-Author: Tao Cui <cuitao@kylinos.cn>
+Do you have a crash log you could include here?
 
-vhost: account the per-device kernel allocations to memcg
+There is some driver code doing similar things, does that need fixing
+too? (see e.g. ipu7_get_fw_code_region()).
 
-This commit adds __GFP_ACCOUNT / GFP_KERNEL_ACCOUNT to per-device
-allocations across vhost core and the net, scsi, vdpa, and vsock
-backends so resident kernel memory is charged to the owning memcg.
+> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+> ---
+>  drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>  1 file changed, 20 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>  	return res_a->res->start > res_b->res->start;
+>  }
+>  
+> +/*
+> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+> + */
+> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
+> +{
+> +	u64 lo = start >> iova_shift(iovad);
+> +	u64 hi = end >> iova_shift(iovad);
+> +
+> +	if (lo < ULONG_MAX)
+> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
+> +}
 
-> diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-> index e44044449cef8..d70472a87eae4 100644
-> --- a/drivers/vhost/scsi.c
-> +++ b/drivers/vhost/scsi.c
-> @@ -2000,18 +2000,19 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_=
-virtqueue *vq, int max_cmds)
->  	if (svq->scsi_cmds)
->  		return 0;
-> =20
-> -	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL,
-> +	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL_ACCOUNT,
->  			      NUMA_NO_NODE, false, true))
->  		return -ENOMEM;
->  	svq->max_cmds =3D max_cmds;
-> =20
-> -	svq->scsi_cmds =3D kzalloc_objs(*tv_cmd, max_cmds);
-> +	svq->scsi_cmds =3D kzalloc_objs(*tv_cmd, max_cmds, GFP_KERNEL_ACCOUNT);
->  	if (!svq->scsi_cmds) {
->  		sbitmap_free(&svq->scsi_tags);
->  		return -ENOMEM;
->  	}
-> =20
-> -	svq->upages =3D kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES);
-> +	svq->upages =3D kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES,
-> +				   GFP_KERNEL_ACCOUNT);
->  	if (!svq->upages)
->  		goto out;
-> =20
-> @@ -2020,7 +2021,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_vi=
-rtqueue *vq, int max_cmds)
-> =20
->  		if (vs->inline_sg_cnt) {
->  			tv_cmd->sgl =3D kzalloc_objs(struct scatterlist,
-> -						   vs->inline_sg_cnt);
-> +						   vs->inline_sg_cnt,
-> +						   GFP_KERNEL_ACCOUNT);
->  			if (!tv_cmd->sgl) {
->  				pr_err("Unable to allocate tv_cmd->sgl\n");
->  				goto out;
-> @@ -2030,7 +2032,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_vi=
-rtqueue *vq, int max_cmds)
->  		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI) &&
->  		    vs->inline_sg_cnt) {
->  			tv_cmd->prot_sgl =3D kzalloc_objs(struct scatterlist,
-> -							vs->inline_sg_cnt);
-> +							vs->inline_sg_cnt,
-> +							GFP_KERNEL_ACCOUNT);
->  			if (!tv_cmd->prot_sgl) {
->  				pr_err("Unable to allocate tv_cmd->prot_sgl\n");
->  				goto out;
+I appreciate that you're trying to fix an existing issue here, but the
+terminology used in the IOVA code is really confusing to me. iova_pfn()
+shifts a virtual address (the "va" in "iova" to get a pfn, which is
+completely different to how we think about this on the CPU side where
+the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+It would be good to remove iova_pfn() altogether, if we can.
 
-[Severity: Low]
-Should cmd->tvc_log in vhost_scsi_copy_cmd_log() also use
-GFP_KERNEL_ACCOUNT?
+Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+so poor old dma-iommu.c gets caught in the middle a bit here.
 
-drivers/vhost/scsi.c:vhost_scsi_copy_cmd_log() {
-	if (!cmd->tvc_log)
-		cmd->tvc_log =3D kmalloc_objs(*cmd->tvc_log, vq->dev->iov_limit);
-	...
-}
+Anyway, I think what you have here is fine, I just think that we could
+probably do more.
 
-Although allocated lazily on the first logged command, cmd->tvc_log is
-preserved across commands in vhost_scsi_get_cmd() alongside cmd->sgl and
-cmd->prot_sgl, and freed with the per-vq pool in
-vhost_scsi_destroy_vq_cmds().
-
-Without accounting, enabling VHOST_F_LOG_ALL lets a container hold
-16 KiB per command slot (2 MiB for a 128-entry virtqueue) outside its
-memcg limit.
-
-[ ... ]
-
-> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-> index c729efd108d07..9a5bd454fe7b5 100644
-> --- a/drivers/vhost/vdpa.c
-> +++ b/drivers/vhost/vdpa.c
-
-[ ... ]
-
-> @@ -1689,7 +1689,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdp=
-a)
->  	    (vdpa->ngroups > 1 || vdpa->nas > 1))
->  		return -EOPNOTSUPP;
-> =20
-> -	v =3D kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
-> +	v =3D kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
-> +			__GFP_ACCOUNT);
->  	if (!v)
->  		return -ENOMEM;
-> =20
-> @@ -1711,7 +1712,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdp=
-a)
->  	v->dev.release =3D vhost_vdpa_release_dev;
->  	v->dev.parent =3D &vdpa->dev;
->  	v->dev.devt =3D MKDEV(MAJOR(vhost_vdpa_major), minor);
-> -	v->vqs =3D kmalloc_objs(struct vhost_virtqueue, v->nvqs);
-> +	v->vqs =3D kmalloc_objs(struct vhost_virtqueue, v->nvqs,
-> +			      GFP_KERNEL_ACCOUNT);
->  	if (!v->vqs) {
->  		r =3D -ENOMEM;
->  		goto err;
-
-[Severity: Medium]
-Won't accounting v and v->vqs in vhost_vdpa_probe() charge the wrong
-memcg?
-
-Unlike the other vhost backends that allocate device state on open(),
-vhost_vdpa_probe() runs on bus probe and frees v and v->vqs only in
-vhost_vdpa_release_dev() when the device is removed.
-
-When a device is created from a non-root provisioning cgroup via
-vdpa_nl_cmd_dev_add_set_doit(), v and v->vqs (~19 KiB per virtqueue) are
-charged to that probing cgroup for the device's lifetime, pinning a
-dying memcg if it exits and risking spurious -ENOMEM on probe.
-
-Conversely, when probed in the root cgroup, containers opening
-/dev/vhost-vdpa-N are never charged for them.  Keeping probe-time
-allocations unaccounted, or moving v->vqs allocation to
-vhost_vdpa_open() and vhost_vdpa_cleanup(), would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203120106.2607=
-381-1-cui.tao@linux.dev?part=3D1
+Will
