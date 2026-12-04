@@ -1,120 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381282;
-	b=lSl03v2HglvXBPAWZumd+N9HZH+aXLPYWSsVCvmPzq6bR7qsuI3R4n/vSRwTNHvPY3lZ
-	 1bWPN7Fn/n0+kNaOfy+gd5vabjsdO2ix/cWpL2w3cIAWZV5mR4yCMoa8WqHsXx1Ee7ayJ
-	 CK7LX1wwcczfJnacf7s1ZxUYpEE0B3fODfB7wz60PHe/svUcN4SfPJWUAAdNfV6FRkIJO
-	 5ycmhT36sdU7mzZorE+7doGjQ+LLIs1Pekqlm0rjTwtpq+LHriS5rJ21tn3mbiTop5ghb
-	 5HKsZk6KDtVy58HW0eFcB+FrQoxbF1XCF22BoP8OaesccXE5N3gcwc8Zch4D6aLNqFw==
+	t=1796385693;
+	b=IK09KmQDxNfBuMyEYvtIRUWHtQlKocmjerxxoKW308dVWjjNgMQd+ErsQfrU7+4GZyUn
+	 e+AaUjMvXQkwBOmfCry8dT4Ez+NEfBfaV4mIP7H5aRJY0EZjA+cm+gnUz13N+lfi+nvDN
+	 f374Ofhakm47w4TftpxaztzMTj3BjetTSjXvRgD8WBMQa1JkuhG1LnZWoDCLh8I5qreq+
+	 eGUYYHcFLSOa30jWqXtIN+qg3Mu4pouZahbGxAcFWBcAEm/cOSVboBC6/4uOPtTNkRE7x
+	 ZPyNUkp7aCCBq+Uq1TYZIRDDYgBfHP02wdA1UIgy/qX/2u6ZMBglaxxrHN1XyRrD1ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381282;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=SDhj07Vlx9Y8hroLc5YL/Nzs8YvJxTax+iJoOqoBEfw=;
-	b=GM/dxE7tOz9lEMeJlHAN9OGOt2Xo1i4IbXCaFfFRezGuPnrQOmA/arDMaChqElXPhjIL
-	 srhNk35LegUPnS+vtLDpjL3rmmp+Zz/xgg5Vg0G3gndmeYYfiVi8zwuiKuqay2S1zfOJm
-	 8D81vmJUvCUVuinqJQDZY3y+xVHPP08V1GchtbO2b5XlcOpYe1y2axh76A1M/A1LB5suT
-	 OHjnOgnNgM+ds4XGtvd2dOa+ed0PCD0fHk728lXSV1M8+z0/OkRZi2+jodRs/Hx/aDlrw
-	 8rkXoVX3R9LjNTL9rgRHiTncY+2GW/NjV0Dks5sTu9ELpswTB1mmftuAI0Cer/+gUeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385693;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Sx/CgX0FljWO8mnMlRdV9qzxTA2GzCeYyUWj6y+ShpU=;
+	b=KfBu0rclJfmm+mxn6/6yfxxUGC9QOapOgImWlxSVZJRoi/cBCNGOadto18QLl/X1Rydy
+	 V05qGjoLEeeVnx9pXwBtPzbNIcUDF7UEyVwINrOqe0onNyQOo6TMjdsDCGfMER0Q5yW49
+	 8VCdpC7GaXuKMjXT1KYsBqGrRpk0MBHOgD9bfgKaO/HToo+cr4jEgClad5Ln7kMFqsdWL
+	 94O8vFJMgOLTteMwPYd39QTUmf8B1aeSWvz/LSRvN52ktPOO5agPFLCQYIRpC8KrpnqC8
+	 sSjl4/txVg6onYFxL0aP1Os2XBviS/VwJG70iWOUA8D7NCR7hJAai7ldc2XWMkOcx7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HhrMFCnr;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMYH9FY2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4313606A69C
-	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 10:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4313606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F23606A335;
+	Fri,  4 Dec 2026 12:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HhrMFCnr
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49412eb1474so307058f8f.3
-        for <virtualization@lists.linux.dev>; Fri, 04 Dec 2026 02:48:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796381280; x=1796986080; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SDhj07Vlx9Y8hroLc5YL/Nzs8YvJxTax+iJoOqoBEfw=;
-        b=HhrMFCnrBeL2QtCQqiKQLsD35mUwqNyee8WqVwWQbCYlV8CyKRYZaZYOOQkQavXudF
-         lLPhdgTJZGydhh61M8HhF40X3AMCfgxMEiuDJ+uY7+ACh8To0ZgvBmg1h+ZV/aNpGPJT
-         NJytbD1RecUjBhQDgYX4tFJ7P7qs/2L94cW76f5WrXxlsYszPvZnkDts7VEJCHtUMCJ8
-         n0+tV1eoAI0l1btnlAMAEwDNdxVb52vH5ByCrjHKSO1OtIeXtrYFgloiDdwZDMH7xoxm
-         vgBrI4XUs4mrmMulQc5ddvvHLeENeksApgMZF0YugwoeAgC1DKmzGav9eJvj5mlLjrMb
-         MKBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381280; x=1796986080;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SDhj07Vlx9Y8hroLc5YL/Nzs8YvJxTax+iJoOqoBEfw=;
-        b=t/mFxYXAAapeYxEwKBhvEZhu7OCCpRRwaSTx4aWFVG+X8axqlsj83QIYjzIKWaZOvj
-         +3Q2y70nSi9E+fLz62kAwczNEhX7kz1O+bg8wju55/VH8hVBtsMgm+6s9ZYYVwLia8Qb
-         Rav30nPlUsa54xb0a2HVG0TOFdlHGPuPXuTkQUmV2u7LFERJkMNosBUvUJn3JXqSCA33
-         FcxqIAanMXw6q1RQviSqhueGG1uwtvk2MrN2+ZMk7VqLkcTbrwG79i3uRvsV53+lInMY
-         Me77TQ6zN2MSuJwn8owb0wJA7GyLt8wDbRbsEXJc+xuysX8kAH5k7Mu0BblQ8tedfjlf
-         A9+g==
-X-Forwarded-Encrypted: i=1; AL+hErFXCTnyIFoCrJj58FdqdsjO837Ss++sgel3eid2uy3xGSARTY6T1fN+UW0/Xw8oWy6pngv1QN+f4zXy5TBmXA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9Li1cB0JlO6u527RiBI9PQ1xYyKJMtXkPaw/OoMXwXUdOHzAgG
-	W6Cb2FBsjma7yq0P+5OKCSlk4ES+5Ami8/yUOGQrT2e2bJp20zx65JbQQ+x6+Aq1f3Q=
-X-Gm-Gg: AZFdTZd3Mlt/xPwbwKfDZXrKwRG/5s4lcFIB3gKnoCiP+zE+Ah64uSFZaI23ywK+Can
-	+XHMyVf3z8wXh69OItdxIq8SNCXrA1/LZO/LWczFknuhbHge0Ny8V4VmUEad7o8ZaxxHBbZQI7M
-	8zL33fHMmAmlynDpbYCFLNzQa0WDzkIxMjXIyJwaMJQ55+cKMwdj+0YSfygZ/Q/amrM9KOUab3y
-	N0Y7Muo9EOnZ9VY3DmXhExQmkkZ181Hc4Bq0ugzwMJ4+Sq11evt+zZ2a4z0jvZUSjC3n7KPP2UP
-	yDhLLmeA2X5CHEbuuwHWguJq+mVI7DS0l4BdbIeO5TFUF+yxqYx4LcbBJ1iY6sOyAeL+0fwZ9eO
-	U6rdMJj99WEvFBiVZuEB7h930jrS3clIBNOMc8hDqCzuO1MSKMub51GAhFZv/Qy6H/DIB/ZooEp
-	wVbWPi0GwV5y+ODTnWYiyAa7DPKrQERM+hztpN7G5bgczD6kKK+WvjVb9CM+O5xJYStfAoRFZOv
-	goKDJAFiBwpHBIUlomVN8Is94vbXUd17I5GAnltoSjxF1LrNX4VHL2Rg5cx3CBWe7Sp+8MdhDrf
-	4fl9vzDUnaLMah2qLhN2Gl3gljUy5JUqKBIKRtDqk2PVozldCXwh+EDX6V9gy9H6lMicbvKJrvd
-	Y8SxAqydFfb75v3sS8KsxAS9DqcqggGU6npsdKQ==
-X-Received: by 2002:a5d:5f46:0:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4d1ec0732a2mr3004294f8f.45.1796381280201;
-        Fri, 04 Dec 2026 02:48:00 -0800 (PST)
-Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d1723b8b54sm4067560f8f.17.2026.12.04.02.47.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:47:59 -0800 (PST)
-From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alex Williamson <alex@shazbot.org>
-Cc: Gary Guo <gary@garyguo.net>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Ioana Ciornei <ioana.ciornei@nxp.com>,
-	Longfang Liu <liulongfang@huawei.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Yishai Hadas <yishaih@nvidia.com>,
-	Shameer Kolothum <skolothumtho@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Julian Ruess <julianr@linux.ibm.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	Brett Creeley <brett.creeley@amd.com>,
-	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
-	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
-	Eric Auger <eric.auger@redhat.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Yuan Yao <yaoyuan0329os@gmail.com>,
-	Simon Song <xinmengs@nvidia.com>,
-	kvm@vger.kernel.org,
-	qat-linux@intel.com,
-	virtualization@lists.linux.dev,
-	intel-xe@lists.freedesktop.org,
-	Yuan Yao <yaoyuan@linux.alibaba.com>
-Subject: [PATCH v3 07/11] vfio: Allow untainted use of driver_override
-Date: Fri,  4 Dec 2026 11:47:25 +0100
-Message-ID:  <bdd6d1b83efc62fc44ae0ff2924c9f3af91d0926.1796376468.git.u.kleine-koenig@baylibre.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
-References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMYH9FY2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6CE1F00897;
+	Fri,  4 Dec 2026 12:01:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385692;
+	bh=Sx/CgX0FljWO8mnMlRdV9qzxTA2GzCeYyUWj6y+ShpU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gMYH9FY22ghJUrqrfTc7OveXd5r82x+9O0Dko8wWurMnv0Pvr23sXnP3Slh96V3c1
+	 WESknNeEa4kvgt/tIdcjF3iIWNEbU1H9QNgj684FjTSWDow4YU7KhndY7I+SceoIcr
+	 PemVYi7YKHhD5jMnabdBZUeZkzZE1rVlMmL6wst95MEFFw31Mh0CqMzShb1f3NVvrA
+	 dtaIYc4XK6Rje8RthXl5BhaAJUW+GUjHfzXXbxKPnB/08s591LEGKEkuM/nzXQI30g
+	 8dFFF9iWoZDxBByRKXRbgWaZyMky+ApMzZQNcUYycP+gB1L0TXwAc9RvuHoCoU4Lm7
+	 l6mfJUNEgcBBg==
+Message-ID: <sashiko-outbox-249744@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] vhost: account the per-device kernel allocations to
+ memcg
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tao Cui" <cui.tao@linux.dev>, "Michael S. Tsirkin" <mst@redhat.com>
+Cc: "Jason Wang" <jasowangio@gmail.com>, =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Stefan
+ Hajnoczi" <stefanha@redhat.com>, "Stefano Garzarella" <sgarzare@redhat.com>, "Bobby
+ Eshleman" <bobbyeshleman@meta.com>, "Mike Christie" <michael.christie@oracle.com>, "Andrey
+ Drobyshev" <andrey.drobyshev@virtuozzo.com>, virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-mm@kvack.org, akpm@linux-foundation.org, cuitao@kylinos.cn
+In-Reply-To: <20261203120106.2607381-1-cui.tao@linux.dev>
+References: <20261203120106.2607381-1-cui.tao@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 12:01:31 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -123,223 +62,144 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8781; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=7/czxlnCoXyApEsaGbEnWfG11/HUd4KHBvGWalhkuNU=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEppHVbUs8VWa24GqAWbens4BNLcjE399ZrYVw xPCQ51bcx6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaRwAKCRCPgPtYfRL+ Th/nB/0aYqYlti9xOPhg7eNCLIoCZY2LXJGNUrBw1+fzsGdRHxZknvfWGnIWhacto6DWVIRvjmc Bgrc9vOKxGgoq016HEGsVoWYp4e6Nt7gyVDgEtFyZlzSbZFUfxeTKUzaDy4iWBiBTvZ/1b9gyLI SR5IOdnWK/nvy1tQcxd0eOo7sMSrXp2yHq7rqC6DFXnPzbPrzjTLvp4Hiqs4Y/Ub5hlnvr6ADEq aSayYdIQ+vQ84PPXYNcy74Cn7RDkVpjGm9/DCp7S1nIFukxGFrM5zSMRdJk2lXuknPkK10LrBrB QvYZARGEHU/W63wVTLnMyURi4vC3N22s1wSPuvjX3/4oCwID
-X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
-Content-Transfer-Encoding: 8bit
 
-From: Alex Williamson <alex@shazbot.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] vhost/vdpa: __GFP_ACCOUNT in vhost_vdpa_probe() charges wrong
+  memcg
+- [Low] vhost/scsi: persistent per-vq cmd->tvc_log pool buffer left
+  unaccounted
+--
 
-Driver overrides are the standard mechanism for binding vfio drivers
-to devices.  With the introduction of the support_driver_override flag
-in the core driver struct, it's now required for drivers to declare
-themselves as driver_override compatible, otherwise driver_override
-bindings will be denied or generate a kernel taint.
+commit 96c8a4875392fddf28877578e29b8895152689ec
+Author: Tao Cui <cuitao@kylinos.cn>
 
-Set the support_driver_override flag on the driver struct across all
-vfio drivers.
+vhost: account the per-device kernel allocations to memcg
 
-Signed-off-by: Alex Williamson <alex@shazbot.org>
-Reviewed-by: Brett Creeley <brett.creeley@amd.com>
-Reviewed-by: Mostafa Saleh <smostafa@google.com>
-Reviewed-by: Ankit Agrawal <ankita@nvidia.com>
-Reviewed-by: Yuan Yao <yaoyuan0329os@gmail.com>
-Reviewed-by: Pranjal Shrivastava <praan@google.com>
-Reviewed-by: Longfang Liu <liulongfang@huawei.com>
-Reviewed-by: Ioana Ciornei <ioana.ciornei@nxp.com> # for vfio-fsl-mc
-Reviewed-by: Yuan Yao <yaoyuan@linux.alibaba.com>
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
----
- drivers/vfio/cdx/main.c                        | 1 +
- drivers/vfio/fsl-mc/vfio_fsl_mc.c              | 1 +
- drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c | 3 ++-
- drivers/vfio/pci/ism/main.c                    | 3 ++-
- drivers/vfio/pci/mlx5/main.c                   | 3 ++-
- drivers/vfio/pci/nvgrace-gpu/main.c            | 3 ++-
- drivers/vfio/pci/pds/pci_drv.c                 | 3 ++-
- drivers/vfio/pci/qat/main.c                    | 3 ++-
- drivers/vfio/pci/vfio_pci.c                    | 3 ++-
- drivers/vfio/pci/virtio/main.c                 | 3 ++-
- drivers/vfio/pci/xe/main.c                     | 3 ++-
- drivers/vfio/platform/vfio_amba.c              | 1 +
- drivers/vfio/platform/vfio_platform.c          | 1 +
- 13 files changed, 22 insertions(+), 9 deletions(-)
+This commit adds __GFP_ACCOUNT / GFP_KERNEL_ACCOUNT to per-device
+allocations across vhost core and the net, scsi, vdpa, and vsock
+backends so resident kernel memory is charged to the owning memcg.
 
-diff --git a/drivers/vfio/cdx/main.c b/drivers/vfio/cdx/main.c
-index 28dc8c825600..fb7679bf92fd 100644
---- a/drivers/vfio/cdx/main.c
-+++ b/drivers/vfio/cdx/main.c
-@@ -358,6 +358,7 @@ static struct cdx_driver vfio_cdx_driver = {
- 	.match_id_table	= vfio_cdx_table,
- 	.driver	= {
- 		.name	= "vfio-cdx",
-+		.support_driver_override = true,
- 	},
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/fsl-mc/vfio_fsl_mc.c b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-index 15b05b8c0c90..1603f81e0257 100644
---- a/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-+++ b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-@@ -597,6 +597,7 @@ static struct fsl_mc_driver vfio_fsl_mc_driver = {
- 	.remove		= vfio_fsl_mc_remove,
- 	.driver	= {
- 		.name	= "vfio-fsl-mc",
-+		.support_driver_override = true,
- 	},
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-index c82c59246a3f..5c56aff8db01 100644
---- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-+++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-@@ -1737,7 +1737,8 @@ static struct pci_driver hisi_acc_vfio_pci_driver = {
- 	.id_table = hisi_acc_vfio_pci_table,
- 	.probe = hisi_acc_vfio_pci_probe,
- 	.remove = hisi_acc_vfio_pci_remove,
--	.driver = { .pm = pm_ptr(&hisi_acc_vf_pm_ops) },
-+	.driver = { .pm = pm_ptr(&hisi_acc_vf_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &hisi_acc_vf_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/ism/main.c b/drivers/vfio/pci/ism/main.c
-index cce3bdf1f070..263b377e87c4 100644
---- a/drivers/vfio/pci/ism/main.c
-+++ b/drivers/vfio/pci/ism/main.c
-@@ -399,7 +399,8 @@ static struct pci_driver ism_vfio_pci_driver = {
- 	.id_table = ism_device_table,
- 	.probe = ism_vfio_pci_probe,
- 	.remove = ism_vfio_pci_remove,
--	.driver	= { .pm = pm_ptr(&ism_vfio_pm_ops) },
-+	.driver	= { .pm = pm_ptr(&ism_vfio_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &ism_vfio_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/mlx5/main.c b/drivers/vfio/pci/mlx5/main.c
-index ebcc22bcb754..41695d975ad3 100644
---- a/drivers/vfio/pci/mlx5/main.c
-+++ b/drivers/vfio/pci/mlx5/main.c
-@@ -1456,7 +1456,8 @@ static struct pci_driver mlx5vf_pci_driver = {
- 	.id_table = mlx5vf_pci_table,
- 	.probe = mlx5vf_pci_probe,
- 	.remove = mlx5vf_pci_remove,
--	.driver	= { .pm = pm_ptr(&mlx5vf_pm_ops) },
-+	.driver	= { .pm = pm_ptr(&mlx5vf_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &mlx5vf_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
-index 5ddec340b73b..946da32c61ff 100644
---- a/drivers/vfio/pci/nvgrace-gpu/main.c
-+++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-@@ -1438,7 +1438,8 @@ static struct pci_driver nvgrace_gpu_vfio_pci_driver = {
- 	.id_table = nvgrace_gpu_vfio_pci_table,
- 	.probe = nvgrace_gpu_probe,
- 	.remove = nvgrace_gpu_remove,
--	.driver = { .pm = pm_ptr(&nvgrace_gpu_pm_ops) },
-+	.driver = { .pm = pm_ptr(&nvgrace_gpu_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &nvgrace_gpu_vfio_pci_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/pds/pci_drv.c b/drivers/vfio/pci/pds/pci_drv.c
-index cf7e33d4d17b..1fcef987f1b0 100644
---- a/drivers/vfio/pci/pds/pci_drv.c
-+++ b/drivers/vfio/pci/pds/pci_drv.c
-@@ -184,7 +184,8 @@ static struct pci_driver pds_vfio_pci_driver = {
- 	.id_table = pds_vfio_pci_table,
- 	.probe = pds_vfio_pci_probe,
- 	.remove = pds_vfio_pci_remove,
--	.driver = { .pm = pm_ptr(&pds_vfio_pm_ops) },
-+	.driver = { .pm = pm_ptr(&pds_vfio_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &pds_vfio_pci_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/qat/main.c b/drivers/vfio/pci/qat/main.c
-index 69448fa57df4..8a616f9b6494 100644
---- a/drivers/vfio/pci/qat/main.c
-+++ b/drivers/vfio/pci/qat/main.c
-@@ -695,7 +695,8 @@ static struct pci_driver qat_vf_vfio_pci_driver = {
- 	.id_table = qat_vf_vfio_pci_table,
- 	.probe = qat_vf_vfio_pci_probe,
- 	.remove = qat_vf_vfio_pci_remove,
--	.driver	= { .pm = pm_ptr(&qat_vf_pm_ops) },
-+	.driver	= { .pm = pm_ptr(&qat_vf_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &qat_vf_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/vfio_pci.c b/drivers/vfio/pci/vfio_pci.c
-index e7c012febe91..fde2c3fc88eb 100644
---- a/drivers/vfio/pci/vfio_pci.c
-+++ b/drivers/vfio/pci/vfio_pci.c
-@@ -260,7 +260,8 @@ static struct pci_driver vfio_pci_driver = {
- 	.remove			= vfio_pci_remove,
- 	.sriov_configure	= vfio_pci_sriov_configure,
- 	.err_handler		= &vfio_pci_err_handlers,
--	.driver		= { .pm = pm_ptr(&vfio_pci_pm_ops) },
-+	.driver		= { .pm = pm_ptr(&vfio_pci_pm_ops),
-+			    .support_driver_override = true },
- 	.driver_managed_dma	= true,
- };
- 
-diff --git a/drivers/vfio/pci/virtio/main.c b/drivers/vfio/pci/virtio/main.c
-index 123ff5193812..1e02a8fd4a61 100644
---- a/drivers/vfio/pci/virtio/main.c
-+++ b/drivers/vfio/pci/virtio/main.c
-@@ -222,7 +222,8 @@ static struct pci_driver virtiovf_pci_driver = {
- 	.id_table = virtiovf_pci_table,
- 	.probe = virtiovf_pci_probe,
- 	.remove = virtiovf_pci_remove,
--	.driver = { .pm = pm_ptr(&virtiovf_pm_ops) },
-+	.driver = { .pm = pm_ptr(&virtiovf_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &virtiovf_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
-index 7dab3e024aa8..e0ab61f604de 100644
---- a/drivers/vfio/pci/xe/main.c
-+++ b/drivers/vfio/pci/xe/main.c
-@@ -592,7 +592,8 @@ static struct pci_driver xe_vfio_pci_driver = {
- 	.id_table = xe_vfio_pci_table,
- 	.probe = xe_vfio_pci_probe,
- 	.remove = xe_vfio_pci_remove,
--	.driver = { .pm = pm_ptr(&xe_vfio_pm_ops) },
-+	.driver = { .pm = pm_ptr(&xe_vfio_pm_ops),
-+		    .support_driver_override = true },
- 	.err_handler = &xe_vfio_pci_err_handlers,
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/platform/vfio_amba.c b/drivers/vfio/platform/vfio_amba.c
-index fa754f203b2d..2c87caf1b7f7 100644
---- a/drivers/vfio/platform/vfio_amba.c
-+++ b/drivers/vfio/platform/vfio_amba.c
-@@ -137,6 +137,7 @@ static struct amba_driver vfio_amba_driver = {
- 	.id_table = vfio_amba_ids,
- 	.drv = {
- 		.name = "vfio-amba",
-+		.support_driver_override = true,
- 	},
- 	.driver_managed_dma = true,
- };
-diff --git a/drivers/vfio/platform/vfio_platform.c b/drivers/vfio/platform/vfio_platform.c
-index a4d3ace3e02d..93d06032cdde 100644
---- a/drivers/vfio/platform/vfio_platform.c
-+++ b/drivers/vfio/platform/vfio_platform.c
-@@ -116,6 +116,7 @@ static struct platform_driver vfio_platform_driver = {
- 	.remove		= vfio_platform_remove,
- 	.driver	= {
- 		.name	= "vfio-platform",
-+		.support_driver_override = true,
- 	},
- 	.driver_managed_dma = true,
- };
--- 
-2.47.3
+> diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+> index e44044449cef8..d70472a87eae4 100644
+> --- a/drivers/vhost/scsi.c
+> +++ b/drivers/vhost/scsi.c
+> @@ -2000,18 +2000,19 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_=
+virtqueue *vq, int max_cmds)
+>  	if (svq->scsi_cmds)
+>  		return 0;
+> =20
+> -	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL,
+> +	if (sbitmap_init_node(&svq->scsi_tags, max_cmds, -1, GFP_KERNEL_ACCOUNT,
+>  			      NUMA_NO_NODE, false, true))
+>  		return -ENOMEM;
+>  	svq->max_cmds =3D max_cmds;
+> =20
+> -	svq->scsi_cmds =3D kzalloc_objs(*tv_cmd, max_cmds);
+> +	svq->scsi_cmds =3D kzalloc_objs(*tv_cmd, max_cmds, GFP_KERNEL_ACCOUNT);
+>  	if (!svq->scsi_cmds) {
+>  		sbitmap_free(&svq->scsi_tags);
+>  		return -ENOMEM;
+>  	}
+> =20
+> -	svq->upages =3D kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES);
+> +	svq->upages =3D kzalloc_objs(struct page *, VHOST_SCSI_PREALLOC_UPAGES,
+> +				   GFP_KERNEL_ACCOUNT);
+>  	if (!svq->upages)
+>  		goto out;
+> =20
+> @@ -2020,7 +2021,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_vi=
+rtqueue *vq, int max_cmds)
+> =20
+>  		if (vs->inline_sg_cnt) {
+>  			tv_cmd->sgl =3D kzalloc_objs(struct scatterlist,
+> -						   vs->inline_sg_cnt);
+> +						   vs->inline_sg_cnt,
+> +						   GFP_KERNEL_ACCOUNT);
+>  			if (!tv_cmd->sgl) {
+>  				pr_err("Unable to allocate tv_cmd->sgl\n");
+>  				goto out;
+> @@ -2030,7 +2032,8 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_vi=
+rtqueue *vq, int max_cmds)
+>  		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI) &&
+>  		    vs->inline_sg_cnt) {
+>  			tv_cmd->prot_sgl =3D kzalloc_objs(struct scatterlist,
+> -							vs->inline_sg_cnt);
+> +							vs->inline_sg_cnt,
+> +							GFP_KERNEL_ACCOUNT);
+>  			if (!tv_cmd->prot_sgl) {
+>  				pr_err("Unable to allocate tv_cmd->prot_sgl\n");
+>  				goto out;
 
+[Severity: Low]
+Should cmd->tvc_log in vhost_scsi_copy_cmd_log() also use
+GFP_KERNEL_ACCOUNT?
+
+drivers/vhost/scsi.c:vhost_scsi_copy_cmd_log() {
+	if (!cmd->tvc_log)
+		cmd->tvc_log =3D kmalloc_objs(*cmd->tvc_log, vq->dev->iov_limit);
+	...
+}
+
+Although allocated lazily on the first logged command, cmd->tvc_log is
+preserved across commands in vhost_scsi_get_cmd() alongside cmd->sgl and
+cmd->prot_sgl, and freed with the per-vq pool in
+vhost_scsi_destroy_vq_cmds().
+
+Without accounting, enabling VHOST_F_LOG_ALL lets a container hold
+16 KiB per command slot (2 MiB for a 128-entry virtqueue) outside its
+memcg limit.
+
+[ ... ]
+
+> diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
+> index c729efd108d07..9a5bd454fe7b5 100644
+> --- a/drivers/vhost/vdpa.c
+> +++ b/drivers/vhost/vdpa.c
+
+[ ... ]
+
+> @@ -1689,7 +1689,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdp=
+a)
+>  	    (vdpa->ngroups > 1 || vdpa->nas > 1))
+>  		return -EOPNOTSUPP;
+> =20
+> -	v =3D kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL);
+> +	v =3D kzalloc_obj(*v, GFP_KERNEL | __GFP_RETRY_MAYFAIL |
+> +			__GFP_ACCOUNT);
+>  	if (!v)
+>  		return -ENOMEM;
+> =20
+> @@ -1711,7 +1712,8 @@ static int vhost_vdpa_probe(struct vdpa_device *vdp=
+a)
+>  	v->dev.release =3D vhost_vdpa_release_dev;
+>  	v->dev.parent =3D &vdpa->dev;
+>  	v->dev.devt =3D MKDEV(MAJOR(vhost_vdpa_major), minor);
+> -	v->vqs =3D kmalloc_objs(struct vhost_virtqueue, v->nvqs);
+> +	v->vqs =3D kmalloc_objs(struct vhost_virtqueue, v->nvqs,
+> +			      GFP_KERNEL_ACCOUNT);
+>  	if (!v->vqs) {
+>  		r =3D -ENOMEM;
+>  		goto err;
+
+[Severity: Medium]
+Won't accounting v and v->vqs in vhost_vdpa_probe() charge the wrong
+memcg?
+
+Unlike the other vhost backends that allocate device state on open(),
+vhost_vdpa_probe() runs on bus probe and frees v and v->vqs only in
+vhost_vdpa_release_dev() when the device is removed.
+
+When a device is created from a non-root provisioning cgroup via
+vdpa_nl_cmd_dev_add_set_doit(), v and v->vqs (~19 KiB per virtqueue) are
+charged to that probing cgroup for the device's lifetime, pinning a
+dying memcg if it exits and risking spurious -ENOMEM on probe.
+
+Conversely, when probed in the root cgroup, containers opening
+/dev/vhost-vdpa-N are never charged for them.  Keeping probe-time
+allocations unaccounted, or moving v->vqs allocation to
+vhost_vdpa_open() and vhost_vdpa_cleanup(), would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203120106.2607=
+381-1-cui.tao@linux.dev?part=3D1
