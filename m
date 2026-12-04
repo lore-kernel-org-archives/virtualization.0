@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410375;
-	b=iJf23pbe4D6Dd4kMlLVPu+LRp3eRqDV40pRiSHMr4mMZn6AhE2dBS7qioYwPixH4kJqc
-	 /VcKd2qbW2DnDOklZMyfMvbysS0g0WR3riNNxLUC98bjt310bICc1GDwW0zaomrV3cXmE
-	 NaNG6jij7KV1ToGlnXEDGCYur8WVjmfkNaQ6jVX5OpawVk60pubBxuCjtjda2W8JNvWVf
-	 mw9MuAJ76lKxGF/iGgf7A8cODujrBnjn/l08STCFzEmjnT1cI80f6YC+mQL2gBC7BegZL
-	 hDlpsWKXhOl+tazkvz80mx6bjRUZiMIPUScv7t4pSXWkSjzDKjM0keUcEdr7Qwp5g+A==
+	t=1796411219;
+	b=yrd3gw2w5iNYI8nhbE5nNKPeK+Ovwyi7WyFpazUaMM4CxPCeBmlyZp0UQ810fWXetJ8C
+	 HtyxEBj73SRZFMbeoNTNhGoW4kAI0Leszyq1yeFKElPeN+mypWg/ThyriuKo2jjf2lPAD
+	 WfsWnjqBn6fM5BpyHegXbWTEVIGOqA+UESAYUQtx7vVcnyayDkuvkIt34vIpEUi+rqH9P
+	 7j5A5bytugiBYH2g2f3BLNAUrgCzKvZXLE1reU2Eiz47BQjoBW/Os42XDt7nrbfkwkp0m
+	 2jPzZV1KAj0a3oOcgTDcNLQbjXbwD5dS7QVg7ZQctvWzC6nHXzLsuYkmlX3kPctAIHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410375;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FtLgoR0Rmbn2Yk/gVbuyplCqt53g6kNTHRdPsZkeyk8=;
-	b=x3NWSaoEaUi+BcI21lYUiB9PqVmN7Hz0E2GbrwUJOh7e3seIGYXOYdU6dxBtiZTbtOid
-	 cCu/CnahWShSTLcAzcSJmaEacMKcSrYTd1c+o9Un2EAeO1FyaHfMNiakY2nIrJd9Zo2gS
-	 lDKyX3jGhsVgef9Ptdl4wePMCyQWrejVbYp3MclXKg+Xrh793oiv4YlN6IUStl6XLgXkr
-	 FpGY/hialq7Kns1+AgEkVDJooL3xH2zzsTvyw/kJLjQ4NmjyaHX54ywnJsHTwJlw1/5dY
-	 4Yq0pvaPDlg1V74MgcjWy/S88FTBWIejBt9zJrHyqXlpRhAc58XHR+frgLPyHTLLIyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796411219;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NiiFavSZUJUlwdtP43TOa2+5LFfcFNSk5dNdzNbZ5mI=;
+	b=KA5XNFrXJIWTT1LPow5IbMtZgxVjORCexiWf8TutuC6NBDaL4q3e4JlH5bpzGIJmFQ3K
+	 6npqvRLIu2QCFM07TRbY+XfdbXSG71mYQqjrDj9g/7c2WBs+X99vc4sD8pTCfcbudUt3N
+	 wH00uXjdpHU4Kg4p34u4EwC4ccKyJbaO7F/o4icRZ8ao712OBpkwpMPcwwCEaDOf7/j/i
+	 oSO9+EiKosQvtNsT2JGrRy75xso8vDXhiDykV/GXImTJ9kaaXXmm4nMhdwr8+Ienk8yPh
+	 /vNaFNpGiwxL4/0ovfis0JQ4ySSkcb9IkdQhKWl308Cyj1KRnRz/Vr0h06hHNmG2c/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnU2UEWu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=mEnFpfbo;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B956606A680;
-	Fri,  4 Dec 2026 18:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B72606A32C;
+	Fri,  4 Dec 2026 19:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B72606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnU2UEWu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8E2F1F00A11;
-	Fri,  4 Dec 2026 18:52:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796410375;
-	bh=FtLgoR0Rmbn2Yk/gVbuyplCqt53g6kNTHRdPsZkeyk8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QnU2UEWun7an+JWku6xicKr8QlNYjodcdSq4hCAvBC1pgila40YrsNVaTQiUjTpEZ
-	 e/S9e4FbRguy/k0Fb/Vp8y+v7/s+S/8lIhzVeY4iUvdi/bVqoDLeGlqQZQ+XQdmLvN
-	 8bhC5TPRsoBqWUJSdsSscApnhthwJAt1HJya+QjdYwn1hJ7x1gSuIbHqQwPg46R1x8
-	 kkHUIKyrylMYflj400lnTbhk66AYtyLFyqO+bvGymy0O206PkxvHJDOEdahtAgcpwT
-	 BG2nDg/dah8k/C/j9aFlJdqNn7UaMnHmF2uh8+pOpZHaHWjo/tQ46X0UO5LNuxDpqM
-	 AimN2muoVNG3g==
-Message-ID: <sashiko-outbox-250465@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] vsock: wait for EOM before reporting SEQPACKET
- readable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261203184926.10262-1-bugs@stellman-greene.com>
-References: <20261203184926.10262-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 18:52:54 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=mEnFpfbo
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYcB-004wah-4u; Fri, 04 Dec 2026 20:06:39 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=NiiFavSZUJUlwdtP43TOa2+5LFfcFNSk5dNdzNbZ5mI=; b=mEnFpfbomQ4gGSIOYr0CqKm4OO
+	xojmM7kHM608wuHXRLjRVWhMqSiGMs1Jz8ZbeHcb1CI9XQY+JpPe7y2rUTwSV0wVO2TQIWdiDza01
+	9s566qPWtvSkDFOzisa7b+lQIdEvDsmFtP1fMSWBD0oPAT1wgG/S28aXa0yOXjSmjNcDwTHodLDza
+	WYvf9AZG0um7XrdT127Zc2bVWqw0XU9/SV3+X69P0xADFxxaMyqy5e6BFr1YSdk3Qq0A7e5saA2ju
+	LaaGQUsXHfnmkRdU/PlSfwLGCzb+iO5aaxgDpefCvGIxPVmA0JRm2FzittC/VcIzZ+gbPbSP5k9TB
+	EgYqembg==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZYbz-0008EK-Or; Fri, 04 Dec 2026 20:06:27 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZYbs-0043AU-Rt;
+	Fri, 04 Dec 2026 20:06:20 +0100
+Message-ID: <a9af3137-008b-4f84-ac77-776b03bc38ba@rbox.co>
+Date: Fri, 4 Dec 2026 20:06:19 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,61 +65,63 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next RFC 0/5] vsock: constify transports
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Bryan Tan <bryan-bt.tan@broadcom.com>, Vishnu Dasa
+ <vishnu.dasa@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, virtualization@lists.linux.dev,
+ kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-hyperv@vger.kernel.org
+References: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
+ <axLn6cRuGGSMBisR@devvm29614.prn0.facebook.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <axLn6cRuGGSMBisR@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] vsock: deferring vsock_data_ready() until EOM breaks BPF
-  sockmap SEQPACKET
---
+On 12/4/26 17:18, Bobby Eshleman wrote:
+> On Thu, Dec 03, 2026 at 05:32:16PM +0100, Michal Luczaj wrote:
+>> Hardening in the spirit of commit 56130915bbe3 ("VSOCK: constify
+>> vsock_transport structure"), which constified the only vsock transport of
+>> its time, but then effectively got reverted in commit c0cfa2d8a788 ("vsock:
+>> add multi-transports support").
+>>
+>> virtio_transport structs are immutable, move them to RO memory. No
+>> functional change. Value added: less .data, fewer options to take over
+>> function pointers [1].
+>>
+>> File sizes are essentially unchanged (deltas -8 to +64 bytes, <= +0.01%).
+>> Sizes of .text and .bss are unchanged, only movement being few hundred
+>> bytes of the transport structs relocating from .data to .rodata:
+>>
+>>                                       .rodata  .data
+>> vsock.ko                              0        0
+>> vsock_loopback.ko                     +384     -384
+>> vmw_vsock_virtio_transport.ko         +384     -384
+>> vmw_vsock_virtio_transport_common.ko  0        0
+>> vmw_vsock_vmci_transport.ko           +352     -352
+>> hv_sock.ko                            +352     -352
+>> vhost_vsock.ko                        +384     -384
+>>
+>> [1] https://www.kernel.org/doc/html/v7.4-rc5/security/self-protection.html#function-pointers-and-sensitive-variables-must-not-be-writable
+> 
+> Thanks for following up on this. All LGTM. Sorry for letting it slip
+> through the cracks in my series.
 
-commit f7a0289cd402e3133a79450eba0ffb3fc3a8bb87
-Author: Andrew Stellman <astellman@stellman-greene.com>
+Great, I'll wait for your series to land and adapt this accordingly.
 
-vsock: wait for EOM before reporting SEQPACKET readable
-
-This commit updates vsock_data_ready() and virtio_transport_notify_poll_in()
-to check for a complete message rather than queued bytes on SOCK_SEQPACKET
-sockets.
-
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 1d7d53542724f..d403d3226ef8b 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
-> @@ -1117,9 +1117,10 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
-> =20
->  void vsock_data_ready(struct sock *sk)
->  {
-> +	int target =3D sk->sk_type =3D=3D SOCK_SEQPACKET ? 1 : sk->sk_rcvlowat;
->  	struct vsock_sock *vsk =3D vsock_sk(sk);
-> =20
-> -	if (vsock_stream_has_data(vsk) >=3D sk->sk_rcvlowat ||
-> +	if (vsock_connectible_has_data(vsk) >=3D target ||
->  	    sock_flag(sk, SOCK_DONE))
->  		sk->sk_data_ready(sk);
->  }
-
-[Severity: High]
-Does deferring sk->sk_data_ready() until EOM break BPF sockmap verdict
-programs on SOCK_SEQPACKET sockets?
-
-When a multi-fragment SOCK_SEQPACKET message arrives (for example, split
-across guest RX buffers by vhost_transport_do_send_pkt()), vvs->msg_count
-stays zero on the non-EOM fragments.  vsock_data_ready() then invokes
-sk_psock_verdict_data_ready() only once when the EOM fragment arrives.
-
-sk_psock_verdict_data_ready() calls virtio_transport_read_skb() once, and
-virtio_transport_read_skb() only dequeues a single skb from vvs->rx_queue.
-Fragments 2..N, including the EOM packet, are left stranded in vvs->rx_queue
-with vvs->msg_count still 1 and no further sk_data_ready() call.
-
-Under an SK_DROP verdict on fragment 1, vsock_bpf_recvmsg() sees
-vsock_has_data() true with an empty psock queue and falls back to
-__vsock_recvmsg(), delivering fragments 2..N directly to userspace and
-bypassing the BPF policy.
-
-If vsock_data_ready() is deferred until EOM, should
-virtio_transport_read_skb() loop to drain vvs->rx_queue like tcp_read_skb()?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203184926.1026=
-2-1-bugs@stellman-greene.com?part=3D1
+Michal
