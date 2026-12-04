@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796399664;
-	b=b1puuMbtR/i0lUSgk4GXJ072YuW+Y5jvzdjjsdq43oEMPZojHxEd312/pTkL+IgA/aEE
-	 XSGWo0fZZ2QTem/kVavhpIFEgraDzLqSaICQo86Q4b/EgVNCWQEW0TmwTCQcqwkra7syd
-	 sjeJlZPnQbQmklI+IWizaBBHrxdQPylYqlJj3Dfd/MP/L0NSc/1KO643LojmAtIG/oPOG
-	 Dy2VWUUKKRp7TEgy+sGaeCIJH3F60ihGUBgbsUzTo23p8R/7AckRVXY+qh1bnP18V6G8s
-	 u0nlS8zWtQv9sb033TLPAQl8kTus1eBH1JVwXuouSdlMjdQa+7SHd2+8b8t2+slscUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796399664;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZmW1jUVL9KAcuCzZBmB3QtAbFzCFBBymeSCOdfSi5wc=;
-	b=QGIJJwaKsno/308KHlTIZbKXvMsWmYCPPLShpqzysFHa4Y3BAxG3Qfds3fDGCBC813dd
-	 Pe8Xa+MViLCdDnBvYiFwxK/yJSdA2clKdrs4kGMLioqtZZRKoeLitKMFX0duNLHPWOOhD
-	 HAIYYaX9GDsdm+/wxOheuFZkFAuhsWq106Hot4ONW0wOCNOc6t60YgyxdwP1bJ9FDj9Je
-	 ZKmcK8mbIHy1VIDHumtgkD393UpfRVsrWxgeY1n3IE2Cn9rZ4Z8wwCnuFbZTXFaHVqhE6
-	 HEOCJs1gNlJF5vx/cEwdRHEsghbIjXvqhkIibm8JNT1nl+ahmpgvR6qw4nwYiIS7V9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="C/La9LV+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.1
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010001.outbound.protection.outlook.com [52.103.66.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796399667;
+	b=FS/NdyXqcaT0Vg46MNexaC2c5e5pQfth3RglK66wi+LU78GxvgIRZ4AVqeypLm7X8VCB
+	 bd2LoQrauxzgukDrERkWVX3/5fr2UQcfGxI9tFruNPtdXKONsVgZuTeCDA8phefNQLZXV
+	 S5c1baeDvRSy+AxQE7SAHbKjXMD/vMYl5zUcXdbdxYdUBidHugnk+5XXJfHowB9I8p0uW
+	 W6tSlNsLlANmtcv7OAcMUotFjKMJpBstylY+Ls9jfUHgBplup/yJn7X3jjRgqK3ZdIo7q
+	 VO+w6Ul6F2rNxd250sGZkv7AkyodtxadBwWpZFeOcTNAEmFcPIKld6Vow4x603XT2eg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399667;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Originating-IP:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=F4nTXx3mRaX4xMVQ9q84LUiiPQRiW+zf0IUxFwFnjDM=;
+	b=B17sKDpgLEW6ruyksMYt/XL1f0jMDVY9N5a4CZ27Ti/iDPvO/F7kV6ov1pqWIAG9sNgA
+	 BGS85nTM7eDoJM1GlUWiDY2bCFDx9+QLbeiGKhdIOo7X/3c6a2Ms42YqAbCWpq//onab+
+	 d5ADF3eXB6FC1iOEAShLxURkO2psseZLqOq2SL+g5Fdlk1dFdJxYqIp5tfa4unOn2ZByB
+	 MJG4ydZapcgaESNFMZLl30gTA0jsUapGMTOPk48mh4bq+/4UGQOC3FeN2BJyp86ys+lW9
+	 E36btEqQeV2r+uRjVCm+YW1xuw0jn5j/YoUONoygkF0PvKnBQfO5ujQuNUUl4JD2ILQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="PzbwDPd/";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CA9606A338
-	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 15:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95CA9606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BB5606A683
+	for <virtualization@lists.linux.dev>; Fri,  4 Dec 2026 15:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BB5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=C/La9LV+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aGMh6bajjOMN8+OdIHmqZVWHf2JAadhGaNT0CAnlaCVMCPjOviJ0OZs0ntl7IDuU6IS7yYoTgoUhDjs2UxxhMCeiLbb6OZh21JiEvp7oDSqEBeDYLKDl/evjuuADv8m69mMn2YhHxlR3H5wi+99BuNMlAnO5FdoaiFxXgqblWFdck5uBo1Gxg4qoXN7zeR/rEVe5beMZzT/o0m5eUYq0FJxNbhfPrgrkvXSbVw8l953NkHS2DnsVldXwlfg+ZBwxb+wPMQbggUkOe37Z+636OXzI6h18MYLKjiTj0iOdwbmpsFgb5/8oRyD6G0u8+dFoVdlhY6qk//zIf8anT+gKsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZmW1jUVL9KAcuCzZBmB3QtAbFzCFBBymeSCOdfSi5wc=;
- b=Moje7k9hQ3NFxf2vSZQbz00kHfEir/zrnw+6q2JsdaA68CGqax9wIE2oGulw/kIa0iG4/1cUNRRctaHv2DJN5mO09bsDqw0tbjX2J16MI2u8qAQ8wtekzHk/YT1sT4ZlO8YSPqvDnuykgghptC/MYS29Wy8pPeZLvkpZBew64er1eeyhHebCPO5bf5jesE4cZC/o/5RYprOQfD/C7R7YLWmZVMpOu3Xyt8YLyg8YbzBchy0yI7wm8Jco11p4hOB/XmBuqaEHG8W9ebEbf6zqdsVUbireeCY/BLC3ikWm/QSXCqTUnLBzGKYd9nUtuxc/vbiKTi2asckLT6Iabon3tg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZmW1jUVL9KAcuCzZBmB3QtAbFzCFBBymeSCOdfSi5wc=;
- b=C/La9LV+5ejk2r62bEOrIhhnmmyvyri5eakVeoC6ZvcrSKS+1dLfBuVYuAkwqDHoX3LgNwN4P37/KfNqBc8NMqNoJDULwEEqZuuF0r7iwO3g1gO0m6nVkkFOdyseG+TqdxjhbF2h9yWt1PEgbf/rGIldTcZ6kTJ1Ji1wk/BvtJo4f6+t7qQr5zMoMMQA5LnLRuTA6rWERXfTBilHAx1NBVi2MRYRYa7gCVJy04ye8YpL+IioIJWlzlpPAQa67HK00ntB1wRew1AS5F1Ifb4ftZFElWXJgKr1h5h3KRdLBc0SMXJZ5A5sbJPYtboZrZcOaMaRzNYSYLi6jDkXIBBnNQ==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY3PR01MB10093.jpnprd01.prod.outlook.com (2603:1096:400:1dd::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 15:54:19 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 15:54:18 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: =?us-ascii?Q?Re:_[PATCH_v2]_vhost=5Ftask:_avoid_hanging_in_vhos?=
-	=?us-ascii?Q?t=5Ftask=5Fstop()_when_worker_is_frozen?=
-Message-ID:
- <OS3PR01MB10251E244CB22801F00AA0942E74A2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "Prabhakar Reddy K" <k.prabhakarr84@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowang@gmail.com>, "=?utf-8?Q?Eugenio_P=C3=A9rez?="
-	<eperezma@redhat.com>, 
-	<virtualization@lists.linux.dev>, <kvm@vger.kernel.org>
-In-Reply-To: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
-References: <20261203162142.787153-1-K.Prabhakarr84@gmail.com>
-Date: Fri, 4 Dec 2026 15:54:14 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TP0P295CA0029.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::9)
- To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <8369b9eb-a791-47cd-a6f2-bc22fd5afb69@milk.local>
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=PzbwDPd/
+Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FX8cP222891;
+	Fri, 4 Dec 2026 07:53:54 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=F4nTXx3mRaX4xMVQ9q84LUiiPQRiW+zf0IUxF
+	wFnjDM=; b=PzbwDPd//Yn++1zDlxAZVP7Ibfgk+3fsvXWNDdXORyLGy+VGswwU9
+	ZwranG1bHaRxaA/1iHJ28humzecSxqaussf9ldBch1FLEsvQv2N3fr1/HUtElLQb
+	0a59DeLGsvzQJAOydyNoQe1uufKfeSprUGIAM5WchAcoIEbykokux7yEiPNaYqV2
+	yo0yep/VLUoWWQWRZVDyk46eb45a57e8tJoOYpf02pCW+Q0bZ6l0g7ka27ZCERtS
+	Ql7msJyIGVlV1Nc4GoTngIdWy67uFqdC7f0/+cgarxl78cz6zSOJjCrVO+B7w2vi
+	8cfRi/xUcc0DavDI/Itr+iAllwXT3wqCw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7q38dq-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Fri, 04 Dec 2026 07:53:54 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Fri, 4 Dec
+ 2026 15:53:52 +0000
+Date: Fri, 4 Dec 2026 07:53:51 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
+        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
+        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
+        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
+        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
+        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
+        <willemb@google.com>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
+        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
+        <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <axLiD6nPQDYwpjNS@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <179623843306.3146.12501387936973395451@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -97,136 +86,331 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY3PR01MB10093:EE_
-X-MS-Office365-Filtering-Correlation-Id: 107ae591-6c20-4813-9680-08df521edac4
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|15080799012|8022599003|24121999003|22091999003|25031999004|55001999006|24021099003|19110799012|8060799015|25010399006|6090799003|5072599009|12091999003|3071699003|3412199025|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?TGRBcVlBVFBpTmxQN0RpVSsvR2dSb0FNb20vSlNwT1krZE1pTU15M2x5WVkx?=
- =?utf-8?B?eTYyVmZsTHQ2R3ZTZzNmSG91UXZwK1p5QjJWbUptOUF6SW41aXVzNEFiQTRS?=
- =?utf-8?B?QThnc29VRGRQUnJGdUhBVWkvZ25qeWR4R1N0OXQ2U0Y0T25vUmJEYVQ0K3pR?=
- =?utf-8?B?RFJ6SFJmNUVyUk9CNTNaWmFZT3lTNytVelh0S09LSzg0UXNPS2g5SXN4N3Rr?=
- =?utf-8?B?YkFnNU9pcUVIR2E1d01pS3FuaXRYY3QyUnFwRFl3RXpacXZZbUo2TTZ1UVlT?=
- =?utf-8?B?dmxkSk9BSjJRSTVxMGEzY3RwTEN3dzlTS3U2VlErTUVzKzdSb1RQWEY3LzR5?=
- =?utf-8?B?T21UMnRWT0N3V0QrMS9DTnJRREJVSkZ3cGNiNFNnQnAwVVY0N0Q0UjRNUnZG?=
- =?utf-8?B?aHFYbW9SNkZucHh5WlRyMk1Wb1hkVlBvOHB0ZnhkM200MFdSTWs4UExhbFFj?=
- =?utf-8?B?b0JKdXFiQ0JKc0t5bGZPdlRxRXJ4OHhHNEJxYWJUWUN6OXcxQUlycjcxZ0Fx?=
- =?utf-8?B?RVdhR2t3bFZGbzVZZ0Z5T0pCM3pUTWVQYVgzMWxPWWxtUUNHWU04MmhlVEp3?=
- =?utf-8?B?TTU3SS9iVFkwTjRYczVaZEE5YVpyTVhrNGtVdU9vOFRva3BtQnM1T2RpbTlw?=
- =?utf-8?B?OTFkaVhYYmp2L1VrekgzRGNJR240dXFYNmo3WGFMQnhaKytwaklqM3licHBw?=
- =?utf-8?B?Nk5razY3TGZheWdrS2lyMTdWMGJ1L3ZmNFFRWnA0czZ4VWI5T0FiNHRBTENO?=
- =?utf-8?B?aDloTjR4SDBxeDg2dU9nQjN5SlBZeERjWUlJNFJleGxuaFVUY0FTbmdPa0RS?=
- =?utf-8?B?ZFdnUzQyUVpWdHpxSnZsMm4veGRoSWoxWFd0WENrVk5zZFRXZmlwb1F2Mjd0?=
- =?utf-8?B?WStSTXNIdzVIT0VtdXlnd3RvZTc1NFVNaE9KZ01mQTJMLzJPOHhIMENQTmJ1?=
- =?utf-8?B?MkFIZENKa1JXSEw4K2taS29VN0l1SlBwVDljVnFUU0lFSzljSlNXVTB1WnZk?=
- =?utf-8?B?U3o3Qmw3bjh3QlkxeVI1dWVDeWdvUDBSaXRiT1UzMmpMa1lkcW93Y2ppM3hY?=
- =?utf-8?B?SmZ1M0hTNWZPc2EvaHErcWtIdEN2UWVXNHFOalNzYW5zc1R1RC9IUEl0cmxR?=
- =?utf-8?B?Zk5iWTQrTzA3amFXM3ZMVC94WlBKaGNWQ1lLMVZYdUgzSnZzbGh0THhRNWl3?=
- =?utf-8?B?QzhUdTBxY2JNRHJpeTg1MGF5WDMvUkkzM2hubGVvT1UwdXE4YzF2MlpuMmlm?=
- =?utf-8?B?YzhHNmZRdzJ5dG9lNjZsQTFKYXQ1N1JWM3YvSmNsN280WlpkRGozMDdoSVRk?=
- =?utf-8?B?azlvc05kT0dnbEw5bE92SkszWVphN2hsL2dhOTJ5SEcyalkzMURGR0I2NzJ2?=
- =?utf-8?B?ZWFYQitPRW9lRGh6Q3ZrR1hpT2pYL2NxamVPL0VZdVRmZDAwcERZVlJ6M3Ns?=
- =?utf-8?B?bXNoUjZpWEZpRzExc1dKZUxvYVlKWDlQVHFEayt4VFR5Mk1PYWVCazM3b1RI?=
- =?utf-8?Q?FQZ7/3sfFcZNtnElBCnvmJAlRv4?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eUt0VHJ1Nm5kbFM0M2FkK2lPNVBRVXpGV2srNUJSVVlCTVFOa3BnMEtJd3JV?=
- =?utf-8?B?ZVU1Y1hzZDc3RkFQUzR4S3BwNzB0VTRabmxTSnhkSHhWUERhaVc4bzFHVUlG?=
- =?utf-8?B?MjRpYlRjSXV6blo0aFFwZFBaaEU0YzAybXZVTVZhbEZJclRlUGJ1dERsRVZ0?=
- =?utf-8?B?UVBGL2RYMlloaG02YzRxdERjeDNWbFRiZGltekRiS1NTc2ZpejZFRjZlbmJC?=
- =?utf-8?B?UWMwZWpZUkY1c0J1cmVSdk5nUGJUdTFtNmNSMFFHaFZpTDZ0OW1jOVRsM0dF?=
- =?utf-8?B?TnZ3RmRoVTg3RU4veUIxdzZHVnAwditnSkRUeXhhcVBBNmFzUUQ0NjNhQUF6?=
- =?utf-8?B?L0paek9tWU82aTg4ZGRrMkRjeDNDeGhpOUxDRU1TMWtpZUtGbEVLd1d1TjNs?=
- =?utf-8?B?bU5qeWt0a2xFQWdFV2JUbzlBWjkzNDdqSGxsYm5TZ0NyL3VYZjlOVlJ5WCtB?=
- =?utf-8?B?MDJtMFlncFR0bFI3T2dSTk9XbmREcnk5NFB2dlBzSFNkeFM3eUs2bkx3MnNv?=
- =?utf-8?B?Ym5rRnN6VkNYOU9qSUgzUlJHa0RKU0dKamQ3WUU1dWRlUVhkM2RWU3YycnMz?=
- =?utf-8?B?MGU5RFFFZWxvWUlHTlRuUWFCa3NXbmNMbDlkR1RrV1hramN2bGdzUmoza0pE?=
- =?utf-8?B?VTBJeVMwd3VSUUNZYVhXUnM4dm51K1E3SzRWVEV5UE4zRGpZWERVV2pVMXBF?=
- =?utf-8?B?RTNLQ1Jxb0ZURGFHc3RTTkh4NUNtbHN3RlhoUTZjUCs3Zm9NYy9WQVNySkJo?=
- =?utf-8?B?bEVDN3VVZXhnQ3dLTDE5YSt4V3IwU3ZLUDZVZHVmVFc4WGE3VFYwK1MrZmc3?=
- =?utf-8?B?a3VPWVVHcjJaZkRrUXVueXh3cGw2T0VGa0xkTm1JTnkzVDZPRkRzbjdXMURp?=
- =?utf-8?B?alU0VzVPQnJ1dnRZN2FzdHdiZnVidHlyYjZXSUdENkJnMjl5RWNubThIRnB0?=
- =?utf-8?B?c0NXR2VWRFc0M1dVRnNHV053QWIyaWx1NXNWRk01cVlqMEFXbjJIMlF2cFJt?=
- =?utf-8?B?Q3lOMEFxSlp3dytqMXdxdkVWd2w0akZJR3hwTDdZUnB5MzkrV3NaU3B1RUpi?=
- =?utf-8?B?cW5ISmlQVGN1dmczTWlOb0RlSXpGdG9id05yUWJrZjdycUZNZDZJNndvYXVr?=
- =?utf-8?B?MEFoQ0VEUmhqWXNWMHg1bGM2SWViVFZWeUd3S1YrZjVKUnEyUzBWb0puNmVm?=
- =?utf-8?B?TkwyVHA1eFBlWFVxaTFMVytvcEVYZFdaaTBHdnlQMWtEVkt6Qmd3N1VmeHl4?=
- =?utf-8?B?c3pOMldqcE9VY3FFazYxemljVzd5WnU1Mmd1WGNMZmNFU3lIQldONjVOOTFS?=
- =?utf-8?B?bFdKeEQ0VSt6N2NVWEhGY2FNbWUrQ0FFNkM3ay9XNGo0a3haUDdqZ1F0ZFkr?=
- =?utf-8?B?RXRMa3BBUytCM2V6bzAwZWl1N3NhTG1lZkxRT1d6Y1hZK2JyYnc0S00yejdV?=
- =?utf-8?B?Nk9EVlFEYXM0U3hSNXlVT1BHYmoreklhUllESGZuSzY2RElXSC90VDZSZmpV?=
- =?utf-8?B?Mklmbmp2dmR0ZEpHMHZCdFVoUG9JRFdzR01EdUpxdU40U2U4ZnBJWVp1ZmJ4?=
- =?utf-8?B?TFlzdThVdVJ5MVhNSHV2RVpHNkVTdnhBNjB4RHpHRm5TYUZRTkVybEg2SVJW?=
- =?utf-8?B?U28yOS9MeFQvWDJjMHpMTHNJMUVYbVBHeGlxTFJBeGFTT3lCbXA1S09IdU10?=
- =?utf-8?B?aENjSk5xWnZaM3R3b1RWOTJhenZydFFuQmVIWDd6WWd5T0xGWTF2M0dWNTll?=
- =?utf-8?B?bys5WnNPL3R3NUR1UDBubjAwQTZsSmtobjBpeW9PNXBXeFVyTzUwbXFNaUpS?=
- =?utf-8?B?UFY3ZEtGekpIaTZHYmpjNEJidW9EdGt3TGR6Rkp6djhZZmZIYWlSWVN0MDhq?=
- =?utf-8?Q?qfJapdxSn7ALA?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 107ae591-6c20-4813-9680-08df521edac4
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:54:18.8823
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB10093
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179623843306.3146.12501387936973395451@kernel.org>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2MyBTYWx0ZWRfX9g6yr570iMdB
+ sObgJkG5v8t55si+q59aJFvC96EjRvAVjc+cCnYP3qs/l/wJDNXDgyPU8td7c02iXuRyQako0dY
+ FmHy+9+As8F+jfzBp6z62FI8tjXCZaU=
+X-Proofpoint-ORIG-GUID: QekUKIPBKUw-DN7ZMoVlaXJyfpLMuITB
+X-Authority-Analysis: v=2.4 cv=NvBE4MdJ c=1 sm=1 tr=0 ts=6b12e212 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=H4RdS6Ye-A5bI8oXaJYA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2MyBTYWx0ZWRfXwT3b4xudgZnA
+ fbFIH53fHNSUcmMpLkixw78xst+aUVOsxgW0olFZ0WbiBI8Gpj3xm4tCQiqgMuqbAGCjRHK5JBE
+ 5MOECNONOEtHO+KaqXOAWi99Vp+R/iXp2pqt02jn6HSyoFq2MNIiHQXqnheVNW8rN/foxGs4gVy
+ H5Te3kZVX72XzjIhBN4SpyIFtvD2C647CJakQc27ySX2ihmr51NvKz5bAQUx7F/MtWo6dW+jPmB
+ VNejzpTynmYhrCXrRAZ2DBw8td16RxWnPKNYRAcoMCB0bnyQgEC5+p/5+0m18XOttG6hoALC326
+ YWZB/SlTr1ernri+txGrtW3E2SXmFon76i5m/qr/X8Q0XGvbIxwr02kVWD3RjbrRnrkFpHrRFtr
+ 9knkrOvNDriMe2gVA+WztDQMW1GEKCjtW0YZ9t7YxWVZDpGvswMurB7xlghDc9sOlu2+Qlio/zA
+ 9gf64zn5KguBOZkTC2w==
+X-Proofpoint-GUID: QekUKIPBKUw-DN7ZMoVlaXJyfpLMuITB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
 
-On Thu, Dec 03, 2026 at 09:51:42PM +0530, Prabhakar Reddy K wrote:
-[...]
-> +			dead = get_signal(&ksig);
-> +
-> +			mutex_lock(&vtsk->exit_mutex);
-> +			if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
-> +				mutex_unlock(&vtsk->exit_mutex);
-> +				put_task_struct(vtsk->task);
-> +				kfree(vtsk);
-> +				do_exit(0);
-> +			}
+On Wed, Dec 02, 2026 at 07:07:13PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 2
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] vsock: unsafe lockless TCP_CLOSE reset in
+>   vsock_g2h_reset_unreachable_sk()
+> - [Medium] vsock: vsock_g2h_reset_unreachable_sk() TCP_CLOSE races with
+>   vsock_connect()
+> - [Low] In the main use case, the VSOCK_CMD_DEV_NETNS_SET reply does not
+>   say where the device went.
+> - [Low] Documentation/admin-guide/sysctl/net.rst says that assigning the
+>   device to another namespace "is the only way to undo an assignment".
+> 
+> --
+> 
+> vsock: add a netlink command to assign the g2h device to a netns
+> 
+> This commit adds a vsock generic netlink family. VSOCK_CMD_DEV_NETNS_SET
+> moves the guest's G2H vsock device into a network namespace, and
+> VSOCK_CMD_DEV_NETNS_GET reads the assignment back as an nsid relative to
+> the caller. Connected sockets that can no longer reach the device after
+> a move are reset with ECONNRESET, and assignments that would cause a CID
+> collision are refused.
+> 
+> Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> 
+> > diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
+> > index fe43e85959583..0d219d80e6741 100644
+> > --- a/Documentation/admin-guide/sysctl/net.rst
+> > +++ b/Documentation/admin-guide/sysctl/net.rst
+> > @@ -529,6 +529,46 @@ their hosts. The behavior of VSOCK sockets in a network namespace is determined
+> 
+> [ ... ]
+> 
+> > +An assignment keeps the namespace alive, the same way an open socket does, so
+> > +deleting that namespace does not move the device. Assigning the device to
+> > +another namespace, such as init_net, is the only way to undo an assignment, and
+> > +releases the reference the assignment held on the previous namespace.
+> 
+> [Severity: Low]
+> Is "the only way to undo an assignment" accurate? vsock_core_unregister()
+> also moves the device back to init_net when the g2h transport
+> unregisters, for example when rmmod of the virtio transport runs
+> virtio_vsock_exit():
 
-Hmm... this looks like the classic mutex_unlock() UAF trap.
+Not worth a respin alone IMHO, but I can tighten the language there if
+we need a new rev.
 
-Acquiring a mutex doesn't mean the previous owner is done with
-mutex_unlock(). It may still be touching the mutex itself, as
-documented in mutex_unlock()'s kernel-doc.
+> 
+> net/vmw_vsock/af_vsock.c:vsock_core_unregister() {
+>     ...
+> 	if (transport_g2h == t) {
+> 		transport_g2h = NULL;
+> 		old = vsock_g2h_net_swap(&init_net, &old_tracker);
+> 	}
+>     ...
+> }
+> 
+> When the transport registers again, the device is in init_net, so every
+> global mode namespace can reach it again. Userspace is not told about
+> this, because the family has no multicast group.
+> 
+> The comment in af_vsock.c covers this path ("on another assignment or when
+> the transport unregisters"), but the admin guide does not. Could the admin
+> guide also mention the unregister path? This text is unchanged at the end
+> of the series.
+> 
+> [ ... ]
+> 
+> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> > index 649bdf48d03bd..a20446f2c6fbb 100644
+> > --- a/net/vmw_vsock/af_vsock.c
+> > +++ b/net/vmw_vsock/af_vsock.c
+> 
+> [ ... ]
+> 
+> > +static int vsock_nl_dev_netns_fill(struct sk_buff *msg, struct genl_info *info,
+> > +				   struct net *g2h)
+> > +{
+> > +	struct net *net = genl_info_net(info);
+> > +	bool equal;
+> > +	void *hdr;
+> > +	s32 id;
+> > +
+> > +	lockdep_assert_held(&vsock_register_mutex);
+> > +
+> > +	equal = net_eq(net, g2h);
+> > +	if (!equal) {
+> > +		if (vsock_net_assignable(transport_g2h) &&
+> > +		    !vsock_net_check_mode(net, g2h))
+> > +			id = NETNSA_NSID_NOT_ASSIGNED;
+> > +		else
+> > +			id = peernet2id_alloc(net, g2h, GFP_KERNEL);
+> > +	}
+> 
+> [Severity: Low]
+> Does this give a useful VSOCK_CMD_DEV_NETNS_SET reply when the target is
+> a local mode namespace?
+> 
+> vsock_g2h_net_assign() builds the SET reply with the target namespace
+> passed as g2h. Here, net is genl_info_net(info), the caller's namespace.
+> vsock_net_check_mode() returns false whenever the two namespaces differ
+> and either one is in local mode.
+> 
+> Consider an admin in init_net, or in any global namespace, who moves the
+> device into a local mode namespace with netns-fd or netns-pid:
+> 
+> vsock_nl_dev_netns_set_doit()
+>   vsock_g2h_net_assign()
+>     vsock_nl_dev_netns_fill(msg, info, net)
+>       net_eq(init_net, target)                  -> false
+>       vsock_net_assignable(transport_g2h)       -> true
+>       vsock_net_check_mode(init_net, target)    -> false
+>       id = NETNSA_NSID_NOT_ASSIGNED
+> 
+> vsock_net_assignable() returns true for virtio once the later commit
+> "vsock/virtio: support guest device network namespace" sets
+> .netns_assign_allow = true.
+> 
+> The admin always gets NETNSA_NSID_NOT_ASSIGNED back in this case. That
+> is the main isolation use case for the feature. SET is GENL_ADMIN_PERM,
+> and the caller picked the target itself, so hiding the target from this
+> caller does not seem to protect anything.
+> 
+> The commit message says:
+> 
+>     VSOCK_CMD_DEV_NETNS_SET
+>     replies the same way for the namespace the device was moved to.
+> 
+> That reads as if the reply identifies the new namespace, but it does not
+> in this case.
+> 
+> The same rule also means a GET from init_net can never report which
+> local namespace holds the device.
+> 
+> This reply format becomes uAPI once released. Could the SET reply skip
+> the mode check, so that it identifies the namespace the device was moved
+> to? The code is unchanged at the end of the series.
+> 
+> > +
+> > +	hdr = genlmsg_iput(msg, info);
+> > +	if (!hdr)
+> > +		return -EMSGSIZE;
 
-I think we can get there like this:
+Yes, this is a good catch. Will change next rev.
 
-  vhost_task_stop()                     vhost_task_fn()
-  -----------------                     ---------------
-                                        get_signal() returns (thaw)
-  mutex_lock(exit_mutex)
-  set STOP, sees IN_SIGNAL
-  <preempted>
-                                        mutex_lock(exit_mutex)
-                                          owner not running: queued, sleeps
-  vhost_task_wake()                       (woken, not yet running)
-  mutex_unlock(exit_mutex)
-    __mutex_unlock_slowpath()
-      release owner (WAITERS set)
-      <interrupt>
-                                          runs, takes the lock
-                                        sees STOP
-                                        mutex_unlock(exit_mutex)
-                                        kfree(vtsk)
-      raw_spin_lock(&lock->wait_lock)   <-- UAF
+> 
+> [ ... ]
+> 
+> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> > +{
+> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> > +		return;
+> > +
+> > +	sk->sk_state = TCP_CLOSE;
+> > +	sk->sk_err = ECONNRESET;
+> > +	sk_error_report(sk);
+> > +}
+> 
+> [ ... ]
+> 
+> > +	vsock_for_each_connected_socket(transport_g2h,
+> > +					vsock_g2h_reset_unreachable_sk);
+> 
+> [ ... ]
+> 
+> [Severity: Medium]
+> Can this sweep turn a connect() that just succeeded into a failed one?
+> 
+> vsock_connect() drops lock_sock() and sleeps in schedule_timeout().
+> When the OP_RESPONSE arrives, virtio_transport_recv_connecting() calls
+> vsock_maybe_set_connected(). That sets TCP_ESTABLISHED and links vsk
+> into vsock_connected_table with a reference held, and sock->state
+> becomes SS_CONNECTED.
+> 
+> If the assignment runs before the woken vsock_connect() looks at
+> sk_state, vsock_g2h_reset_unreachable_sk() stores TCP_CLOSE and
+> ECONNRESET. Since the sweep does not take lock_sock(), this can also
+> happen after vsock_connect() has taken the lock back.
+> 
+> vsock_connect() only treats TCP_ESTABLISHED and TCP_CLOSING as
+> connected. It therefore falls into the failure path with a socket that
+> is still linked in vsock_connected_table.
+> 
+> On a signal or timeout it calls vsock_transport_cancel_pkt() on what
+> are now data skbs of an established connection. That is the
+> bytes_unsent leak the v8 changelog removed cancel_pkt() from the sweep
+> to avoid. Otherwise it consumes sk_err with sock_error() and sets
+> sock->state back to SS_UNCONNECTED.
+> 
+> A second connect() on that socket is then accepted:
+> 
+> - To a CID served by another transport, vsock_assign_transport()
+>   calls virtio_transport_release(), which does not linger because the
+>   socket is TCP_CLOSE. vsock_deassign_transport() ->
+>   virtio_transport_destruct() then frees vsk->trans. TX skbs queued
+>   before the sweep are still in flight, so
+>   virtio_transport_consume_skb_sent() then dereferences freed memory.
+> 
+> - Through transport_g2h, once the device is reachable from the
+>   socket's namespace again, the transport is unchanged, so release()
+>   is skipped. The next vsock_maybe_set_connected() then calls
+>   __vsock_insert_connected() on a node that is already on the list.
+>   That corrupts vsock_connected_table and leaks a socket reference.
+> 
+> v6 moved swept sockets to TCP_CLOSING because vsock_connect() handles
+> that state as established. v8 goes back to TCP_CLOSE to mirror an
+> unplug. Should the sweep keep a state that vsock_connect() recognises?
+> Or should vsock_connect() check for SS_CONNECTED before treating
+> sk_err as a failed connect?
 
-Managed to hit this under QEMU + KASAN on vhost-scsi
-(VHOST_NEW_WORKER, SIGSTOP, then SIGCONT + VHOST_FREE_WORKER
-from a CLONE_VM child), with a few msleep()/mdelay()s to
-force the above ordering.
+This goes away with this patch:
+https://lore.kernel.org/all/20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com/
 
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x76/0xe0
-   __mutex_unlock_slowpath.isra.0+0x110/0x580
-   mutex_unlock+0xc2/0xd0
-   vhost_task_stop+0x157/0x1e0
-   vhost_worker_destroy+0xac/0x100
-   ...
-  Freed by task 110:
-   kfree+0x17c/0x460
-   vhost_task_fn+0x504/0x600
+The vsock_transport_cancel_pkt() on signal/timeout is pre-existing,
+since TRANSPORT_RESET can land in the same window after another thread
+has already queued data.
 
+The bytes_unsent leak comes from virtio_transport_purge_skbs(), which
+does not account for bytes_unsent (I think it was originally for non-RW
+pkts). I'd rather fix that there (adjust bytes_unsent if pkt type is
+OP_RW) than work around the issue in this series.
+
+It doesn't really affect users either. bytes_unsent is only read by
+SIOCOUTQ and by SO_LINGER on close(). The socket is TCP_CLOSE after the
+failed connect(), so close() doesn't linger, and with the connect() fix
+above it can't be connected again and carry the stale count into a new
+connection. What's left is SIOCOUTQ reporting stale bytes on a socket
+whose connect() just failed.
+
+> 
+> [Severity: Medium]
+> Is it safe to update sk_state and sk_err here without lock_sock()?
+> 
+> The changelog cites virtio_vsock_reset_sock() as prior art, but there
+> the device is being removed and nothing more will be delivered for the
+> socket. Here the device stays live across vsock_g2h_net_assign(), so
+> virtio_transport_recv_pkt() can be working on the same socket under
+> lock_sock(sk) at the same time. If it looked the socket up before
+> vsock_g2h_net_swap(), virtio_transport_recv_connected() ->
+> virtio_transport_do_close() can store TCP_CLOSING after the sweep
+> stored TCP_CLOSE. The socket then ends up in a state the sweep did not
+> intend.
+> 
+> The reset also leaves sk_shutdown and vsk->peer_shutdown untouched, so
+> sk_err is the only thing a sleeper can notice. In recvmsg(),
+> vsock_connectible_wait_data() breaks out on sk_err, RCV_SHUTDOWN or
+> the peer's SEND_SHUTDOWN, but never looks at sk_state.
+> 
+> Another thread can consume sk_err with sock_error() first, for example
+> through getsockopt(SO_ERROR) or a woken vsock_connect(). The reader
+> then finds sk_err == 0 and peer_shutdown == 0, and goes back to sleep
+> on a TCP_CLOSE socket. Nothing else will wake it, so it blocks until
+> its receive timeout expires, or forever if none is set.
+> 
+> The same unlocked TCP_CLOSE store also lets a sleeping vsock_connect()
+> treat an established socket as a failed connect. See the comment on
+> the sweep in vsock_g2h_net_assign().
+> 
+> Could the reset be done under lock_sock(), for example from a work
+> item? Or could the sweep mark the socket shut down, so that waiters
+> see a terminal condition that another thread cannot consume first?
+
+First, these aren't real bugs that impact users. If a peer RST races the
+sweep, the socket ends up TCP_CLOSING instead of TCP_CLOSE, still w/
+ECONNRESET. poll() and close() treat those the same, so the only
+difference is recv() returning 0 instead of -ENOTCONN, which is also
+what you'd see if the RST had come in just before the netns move. I
+don't really see this as a problem.
+
+Second, these symptoms all show up on TRANSPORT_RESET and device unplug
+too, where contrary to what Sashiko writes above, the reset does happen
+on live devices with live sockets (see how qemu migration works...
+TRANSPORT_RESET + live sockets + live device).
+
+Even for virtio_vsock_vqs_del() we reset the sockets before truly
+shutting down the device by stopping rx_work.
+
+lock_sock() doesn't help with the sock_error() issue...
+getsockopt(SO_ERROR) consumes sk_err without the lock.
+
+It's also pre-existing. Connecting to a port with no listener gets an
+RST back, which only sets sk_err. If another thread reads SO_ERROR
+first, the thread in connect() goes back to sleep until connect_timeout.
+That happens today w/o this series, and any transport reset can do the
+same to a reader in recv().
+
+Will respin for at least the API change though.
+
+pw-bot: cr
+
+Best,
+Bobby
