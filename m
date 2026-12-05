@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452464;
-	b=0P3JqD07v/RudGkBwPFAGAcQQkMyUwlmmq/EkYPo4DKnCM8MFxlTxnLIv/1s34c4v9YW
-	 un7KLZ6DVpFmdsiXE85H+aU1wspqJCgzYhy0j8g2BSrm5+OHBoZfb66+rqPPKcvofKngg
-	 HXayqswCH7nZIkIvbDamzKepfyKkkOrbpljpXbUXOp269Pjr1JlxsIzLISUAXwcv5WX6N
-	 llB6O02ffB4k28KxRGndh07ECLxWqZpViGCuq8pKut5YG86a4ftDfGbbcWrw+uH0DR4fN
-	 q9ZTRia1FaU+WoxFkljsuITdJEEAU3yBXWQZb298FzV7LUQnKAZkYKlWmDIy3n/Q3lw==
+	t=1796453890;
+	b=ZyMw2G77G2fu8ANowRYxIo1z4xaIXE+zL3b63/IiMwFTxlya6iY3hPKK2zzV/O39BZmI
+	 2syxkvA1Nq2ruyGJUUFsScc9sDMUN6kE2Haw3PifzyKTl6ID2ON9e/EYBvosELsFacS0E
+	 qzEge0lbP976DjzWkhj3Zjs+KnnugJZwdEtyswmynnlyHBqRQSqZyYxIW0J1P4gdCQSKT
+	 ueJb4ty+3O3wT7enrp3s+jvmt4hkmnxzgzu9+4bgEMfqU2QAMDQz5oBLpKgyni/g6l4Ne
+	 NziYEPB6p6Tkd3ooQbR4TFTUdwOvjKwKbq/KqY9RfhBnLhY6Ue3rL+8k+qQ9/kr/A/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Pf/LMyaEwwqCd2jeF6K7zqINFVlvKxlmhr0o/Yud0jY=;
-	b=MIIb+kBJSpzipn6V6m38ZvcksRniQG1wr49vztwYsxTfrDtwFV+FpPamyVRHJDCCgoJQ
-	 nILCCu2f3hnAq44tdC03e01rIphyrihA4mmWMaQ2yXnRyMO5lNI99SncTThoz/uQH65+H
-	 R2pyA9DqBVTxt4fKM7bCrvO2yp3aZ+bLa84H18yYG3yCRoa4bB+K3qdhebIbqzpKj5MF5
-	 Iy2YQmx9Bp199k002WpqswGZFLXM7yNz1Jkqy2T3XFOiGqNipfpRN4iRxW84axpON1NQg
-	 njJMBe935qblCIM1Zu+DSuZcnRM3LABFHj1eLcDL7840jn9f1sx/QrOVSBJz4elWC2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453890;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=9AgipINivofU7DU0LPjTCSjYB/QeJUA/xxHq5k9pKYI=;
+	b=oDs7f4Ag3yt6C80YvOykY8GMc7lJTXCfWhbh0rr9f2K64gMUv8z4+3P7lvfhQsmZ4ro0
+	 oGoBqE/hl1b56xiMByKVhHv0ZSxAwxzZPOmogUjGaVMZIwXxSp1xg2I36krU/BpLkpZul
+	 97RAte1Ip4BLV2G0ICpxZ2PtHgrQ2X+P3bFn7jdemrEOBvXEndBQUQodEM/d8iIFzFWXf
+	 gUEHyEozpG79GFpLDa85gyc+W85jnEFvh6OJLEV1tMDdes3dZQCg8fKYwCmwG4Yn9ObfM
+	 RxbEiXFl4FIEvMTx0mjw0Cn9MeskKOrYrtWNsQHy5dJ+hU1Ew1JfL+FGYFAlI2B64Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Let6TTzQ;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQBGqymp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C84606A32F
-	for <virtualization@lists.linux.dev>; Sat,  5 Dec 2026 06:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1C84606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0B6606A322
+	for <virtualization@lists.linux.dev>; Sat,  5 Dec 2026 06:58:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Let6TTzQ
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6d290b10a35so710318eaf.2
-        for <virtualization@lists.linux.dev>; Fri, 04 Dec 2026 22:34:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452463; x=1797057263; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pf/LMyaEwwqCd2jeF6K7zqINFVlvKxlmhr0o/Yud0jY=;
-        b=Let6TTzQyHtORaB7rxtF9CWTMotxfMLOvjyHHWflCSA1dgVMawOPNzYKO5TI8W5J1y
-         T1z5cDm5tN/tz8k81VMfqtqnlzKblqkyANYljVSz3QKSs8IFJBXFqF9jBXkcZDOLAdNv
-         GXMKBTgiTqBvDTMevWNVuRfyZp5yb1FgKm1zcnJWryHUuy7QCy2aS9kAgkpubfbYNyT4
-         y3UFyc7cfgo8eoirVGexfrV+f2uhtxCzsWeJxHZlPNd/bwpQnLImMOfqo3oaZPlSr7k8
-         wR1nzseMaQ3Pzti/YJLJZhQcExea1V68T0klqfBfUx0cyk4obNLPjiz5yYa5jtfAvlxC
-         oShg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452463; x=1797057263;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pf/LMyaEwwqCd2jeF6K7zqINFVlvKxlmhr0o/Yud0jY=;
-        b=1soXeYqaHzKhWm0bvmP5MxAP6FdjLKPaWHDWOdUtRkYFAtc3gkgmb+Vz8cKHOHMflB
-         7AIwziycrVb9cE2pjI6LyX+r278Jt5JIDp6M7rfX7OvRITiEoPy8skQ996yuKPrspBA2
-         Ak6Y1OIuKo3bcGOeFpnOo9jUzo7aS305vdROGHCzcfqSj/aWFNZsRaQTQdhe0ddX+ily
-         dJ1X5WJWLGQWzhpwuHa5HckjM4/merAdwobl+LIpVTOvaBooOqBoVZnhONu8jtfeNocg
-         scdhdCe5V45k9EXRHWU7W5QoDFmtF0ALYDfEiui0+sRfytw0KDjckzu4ZYjtXXYxgHLY
-         RIYw==
-X-Gm-Message-State: APuU4Z9ewlYjR7fvBBdnqMp7x5rsKCva9342VTKZUg8Y59nbr5+uVs6X
-	rHvKLobW9518GvSRC4OusCVwxOk9c0E83uRy8D1ihhdEpCwM0qd0z8Ox
-X-Gm-Gg: AZFdTZeT/qKSpcppK4rAdZI69gz/74KwF5e3YJTjW4og0pHgsOYii0AsP5axNqvGNtt
-	Fm6JOXMK2fweS3WDjyrH0uHkW2RAHkHXUk0p5EuBOyX13prwqEpbH4lnVOG3pFhRTC+lUbt0uOJ
-	aztV0Kh86SYtGJOMOfuacVzX7viu8ngD1vNSL3l5E6mo3Efldup9o8u8OY8enJe31CfFnrU87jY
-	2ZajXK1mMMkIppPBnQChXHmfJ+3d+MdTfA88x06OEWeu9LUOh+fHN5zETCywSXEYbzwdYbr5tEd
-	9SJI8d3YekwIfKqTuhj2XDZLA+VqXGliRtkex/vRC24h2BdWst3TtMP5kPYZkIkWTofkxD1zJWr
-	WFkKBAGoEPSZ8abz28vM7/WND2BKNabaduW85a0iVnkJ7F4wbXgsH7ge3zhsEQIMh97SYE6zd59
-	qOGIKNicsR6EE4l5nm35t3McWd0zLKbIZFI4CyddasP0DePPbd9OwKbcS9raSYRpuTwIxReW48Z
-	z3NhFbbIHww6fUlLbSEseSX7c+E/rL8g4h0RXIgykIdEXz4mJQ+vxksfCzlFUUZIJHGRGeOFFoC
-	DoUoCwMYiyqHxw1NrloEM711JESAF46Kozuo5nRXPbfLArAXJScQOvVFJVk6jwGwmXr62UQy20W
-	DjZZD7r2E+w==
-X-Received: by 2002:a05:6820:1353:b0:71b:1d8c:af83 with SMTP id 006d021491bc7-71bf18d102emr4262000eaf.0.1796452462800;
-        Fri, 04 Dec 2026 22:34:22 -0800 (PST)
-Received: from localhost.localdomain ([72.12.197.23])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f815e97asm4511615a34.1.2026.12.04.22.34.22
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 22:34:22 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: virtualization@lists.linux.dev,
-	airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com,
-	gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	tipreaditya@gmail.com
-Subject: [RFC PATCH 2/2] drm/virtio: test transfer and damage history
-Date: Sat,  5 Dec 2026 01:33:21 -0500
-Message-ID: <20261205063321.56168-3-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261205063321.56168-1-tipreaditya@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQBGqymp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F321F00936;
+	Sat,  5 Dec 2026 06:58:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453890;
+	bh=9AgipINivofU7DU0LPjTCSjYB/QeJUA/xxHq5k9pKYI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OQBGqympnvhTQ+cBzusSlxnJ/GApN5xEkxuIyNXCiXt5xlN3zerjtPdtPjiX3A/Wo
+	 kxd67fVdOJJChGdwRTPYxCKCd0N+xkEz4+l1rJ1JLqhu6ytPk7HJPDMfmblvWg1Mzs
+	 9TAUA6cjb8wcFOOpP8AwLBcu469M84x6GNrWV9CtyStgxsj9msZx8ys2RZfj+dgc2B
+	 85tEdPQf/vpQFU/+Sj6+ZT7Ap4kxnLooec77rICNeLW0IDFbW/q1pWAho9kAgdpirl
+	 2yizNvodpeZl2HfSt98bv60pRlOUvd02GQHManSathtXTGJYVhn+fPlD1X44Scsw7O
+	 GsIllDzG+0ARQ==
+Message-ID: <sashiko-outbox-251169@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 2/2] drm/virtio: test transfer and damage history
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Tipre" <tipreaditya@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261205063321.56168-3-tipreaditya@gmail.com>
 References: <20261205063321.56168-1-tipreaditya@gmail.com>
+ <20261205063321.56168-3-tipreaditya@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 06:58:09 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -101,971 +60,155 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add KUnit coverage for transfer ownership, response validation,
-cancellation, bounded history, buffer reuse, writer invalidation,
-counter exhaustion, and out-of-order completions.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/virtio: self-deadlock in virtio_gpu_dequeue_ctrl_func() via
+  free_vbuf()
+- [Medium] drm/virtio: NULL dereference in transfer_test_exit() on init
+  failure
+- [Low] drm/virtio: duplicate conflicting MODULE_LICENSE() in embedded
+  KUnit tests
+--
 
-Run 500 randomized updates across three simulated host buffers. Apply
-the planned upload when needed and compare the selected host buffer
-with the complete reference scene after each update.
+commit dd698453aabfa8903931653819f0e8fe9b1fff6e
+Author: Aditya Tipre <tipreaditya@gmail.com>
 
-OpenAI Codex assisted with test design and implementation.
+drm/virtio: test transfer and damage history
 
-Signed-off-by: Aditya Tipre <tipreaditya@gmail.com>
+This commit adds KUnit tests for virtio-gpu transfer ownership, response
+validation, and bounded damage history, linked into the virtio-gpu module
+when CONFIG_DRM_VIRTIO_GPU_KUNIT_TEST is enabled.
 
----
-diff --git a/drivers/gpu/drm/virtio/Kconfig b/drivers/gpu/drm/virtio/Kconfig
---- a/drivers/gpu/drm/virtio/Kconfig
-+++ b/drivers/gpu/drm/virtio/Kconfig
-@@ -23,3 +23,15 @@
- 	   required.
- 
- 	   If unsure, say Y.
-+
-+config DRM_VIRTIO_GPU_KUNIT_TEST
-+	bool "KUnit tests for virtio GPU transfers and damage" if !KUNIT_ALL_TESTS
-+	depends on DRM_VIRTIO_GPU && KUNIT=y
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Test transfer completion validation, resource lifetime and bounded
-+	  damage history without requiring a virtio GPU device. The tests cover
-+	  malformed and reordered responses, writer invalidation, buffer reuse
-+	  and randomized damage accumulation.
-+
-+	  If unsure, say N.
-diff --git a/drivers/gpu/drm/virtio/Makefile b/drivers/gpu/drm/virtio/Makefile
---- a/drivers/gpu/drm/virtio/Makefile
-+++ b/drivers/gpu/drm/virtio/Makefile
-@@ -9,4 +9,7 @@
- 	virtgpu_ioctl.o virtgpu_prime.o virtgpu_trace_points.o virtgpu_submit.o \
- 	virtgpu_transfer.o virtgpu_damage.o
- 
-+virtio-gpu-$(CONFIG_DRM_VIRTIO_GPU_KUNIT_TEST) += tests/virtgpu_transfer_test.o
-+virtio-gpu-$(CONFIG_DRM_VIRTIO_GPU_KUNIT_TEST) += tests/virtgpu_damage_test.o
-+
- obj-$(CONFIG_DRM_VIRTIO_GPU) += virtio-gpu.o
-diff --git a/drivers/gpu/drm/virtio/tests/virtgpu_damage_test.c b/drivers/gpu/drm/virtio/tests/virtgpu_damage_test.c
-new file mode 100644
---- /dev/null
-+++ b/drivers/gpu/drm/virtio/tests/virtgpu_damage_test.c
-@@ -0,0 +1,542 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <kunit/test.h>
-+
-+#include "../virtgpu_transfer.h"
-+
-+struct damage_test {
-+	struct virtio_gpu_device *vgdev;
-+	struct virtio_gpu_object bo[3];
-+	struct drm_framebuffer fb;
-+	struct virtio_gpu_plane_state state;
-+	bool modeset;
-+};
-+
-+static int damage_test_init(struct kunit *test)
-+{
-+	struct damage_test *ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+
-+	if (!ctx)
-+		return -ENOMEM;
-+	ctx->vgdev = kunit_kzalloc(test, sizeof(*ctx->vgdev), GFP_KERNEL);
-+	if (!ctx->vgdev)
-+		return -ENOMEM;
-+	test->priv = ctx;
-+	spin_lock_init(&ctx->vgdev->ctrlq.qlock);
-+	virtio_gpu_transfer_init(ctx->vgdev);
-+	ctx->vgdev->damage_enabled = true;
-+	ctx->vgdev->num_scanouts = 1;
-+	ctx->fb.width = 640;
-+	ctx->fb.height = 480;
-+	return 0;
-+}
-+
-+static struct virtio_gpu_transfer damage_test_begin(struct kunit *test, u32 bo,
-+						   struct drm_rect damage)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_plane_state old = ctx->state;
-+	struct virtio_gpu_transfer transfer = {
-+		.bo = &ctx->bo[bo],
-+		.damage = true,
-+		.full = DRM_RECT_INIT(0, 0, ctx->fb.width, ctx->fb.height),
-+		.pitch = ctx->fb.width * 4,
-+	};
-+
-+	ctx->state = (struct virtio_gpu_plane_state) {
-+		.base.fb = &ctx->fb,
-+		.damage_eligible = true,
-+		.frame_damage = damage,
-+	};
-+	KUNIT_EXPECT_TRUE(test, virtio_gpu_damage_begin(ctx->vgdev, 0, &ctx->state,
-+						      &old, ctx->modeset));
-+	ctx->modeset = false;
-+	transfer.stamp.cookie = ctx->state.damage_cookie;
-+	return transfer;
-+}
-+
-+static bool damage_test_plan(struct kunit *test, struct virtio_gpu_transfer *transfer)
-+{
-+	struct damage_test *ctx = test->priv;
-+	bool copy;
-+
-+	spin_lock(&ctx->vgdev->ctrlq.qlock);
-+	copy = virtio_gpu_damage_plan(ctx->vgdev, transfer);
-+	spin_unlock(&ctx->vgdev->ctrlq.qlock);
-+	return copy;
-+}
-+
-+static void damage_test_submit(struct kunit *test, struct virtio_gpu_transfer *transfer)
-+{
-+	struct damage_test *ctx = test->priv;
-+
-+	spin_lock(&ctx->vgdev->ctrlq.qlock);
-+	virtio_gpu_damage_submitted(ctx->vgdev, transfer);
-+	ctx->vgdev->transfer_count[0]++;
-+	spin_unlock(&ctx->vgdev->ctrlq.qlock);
-+}
-+
-+static void damage_test_reply(struct kunit *test, struct virtio_gpu_transfer *transfer,
-+			      bool matched, bool success)
-+{
-+	struct damage_test *ctx = test->priv;
-+
-+	spin_lock(&ctx->vgdev->ctrlq.qlock);
-+	virtio_gpu_damage_completed(ctx->vgdev, transfer, matched, success);
-+	if (matched)
-+		ctx->vgdev->transfer_count[0]--;
-+	spin_unlock(&ctx->vgdev->ctrlq.qlock);
-+}
-+
-+static void damage_test_complete(struct kunit *test, struct virtio_gpu_transfer *transfer)
-+{
-+	if (damage_test_plan(test, transfer)) {
-+		damage_test_submit(test, transfer);
-+		damage_test_reply(test, transfer, true, true);
-+	}
-+}
-+
-+static void damage_test_rect(struct kunit *test, const struct drm_rect *actual,
-+			     struct drm_rect expected)
-+{
-+	KUNIT_EXPECT_TRUE_MSG(test, drm_rect_equals(actual, &expected),
-+		"got %d,%d-%d,%d expected %d,%d-%d,%d", actual->x1, actual->y1,
-+		actual->x2, actual->y2, expected.x1, expected.y1, expected.x2, expected.y2);
-+}
-+
-+static void damage_test_first_and_reuse(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+	struct drm_rect small = DRM_RECT_INIT(10, 20, 32, 32);
-+
-+	transfer = damage_test_begin(test, 0, small);
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+	KUNIT_ASSERT_TRUE(test, ctx->bo[0].damage_stamp.valid);
-+	transfer = damage_test_begin(test, 0, small);
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, small);
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_stamp.cookie.sequence, 2);
-+}
-+
-+static void damage_test_three_buffers(struct kunit *test)
-+{
-+	struct virtio_gpu_transfer transfer;
-+	u32 i;
-+
-+	for (i = 0; i < 4; i++) {
-+		transfer = damage_test_begin(test, i % 3, DRM_RECT_INIT(i * 40, i * 24, 32, 32));
-+		damage_test_complete(test, &transfer);
-+		if (i < 3)
-+			damage_test_rect(test, &transfer.upload, transfer.full);
-+	}
-+	/* Ring entries contain raw frame damage, not the earlier full uploads. */
-+	damage_test_rect(test, &transfer.upload, DRM_RECT_INIT(40, 24, 112, 80));
-+}
-+
-+static void damage_test_history_boundary(struct kunit *test)
-+{
-+	struct virtio_gpu_transfer transfer;
-+	u32 i;
-+
-+	for (i = 0; i < 9; i++) {
-+		transfer = damage_test_begin(test, i == 0 || i == 8 ? 0 : 1,
-+			DRM_RECT_INIT(i * 4, 0, 4, 4));
-+		damage_test_complete(test, &transfer);
-+	}
-+	damage_test_rect(test, &transfer.upload, DRM_RECT_INIT(4, 0, 32, 4));
-+}
-+
-+static void damage_test_history_expiration(struct kunit *test)
-+{
-+	struct virtio_gpu_transfer transfer;
-+	u32 i;
-+
-+	for (i = 0; i < 10; i++) {
-+		transfer = damage_test_begin(test, i == 0 || i == 9 ? 0 : 1,
-+			DRM_RECT_INIT(i * 4, 0, 4, 4));
-+		damage_test_complete(test, &transfer);
-+	}
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+}
-+
-+static void damage_test_empty_binding_change(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+	u64 version;
-+
-+	transfer = damage_test_begin(test, 0, (struct drm_rect) {});
-+	damage_test_complete(test, &transfer);
-+	transfer = damage_test_begin(test, 1, (struct drm_rect) {});
-+	damage_test_complete(test, &transfer);
-+	version = ctx->bo[0].damage_version;
-+	transfer = damage_test_begin(test, 0, (struct drm_rect) {});
-+	KUNIT_EXPECT_FALSE(test, damage_test_plan(test, &transfer));
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_version, version);
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_stamp.cookie.sequence, 3);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+}
-+
-+static void damage_test_missing_damage(struct kunit *test)
-+{
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(10, 10, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	/* The KMS damage helper normalizes a missing blob to the full source. */
-+	transfer = damage_test_begin(test, 0, transfer.full);
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+}
-+
-+static void damage_test_predecessor_discontinuity(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+	u64 epoch;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	epoch = ctx->state.damage_cookie.epoch;
-+	ctx->state.damage_cookie.sequence = 0;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+	KUNIT_EXPECT_GT(test, transfer.stamp.cookie.epoch, epoch);
-+}
-+
-+static void damage_test_layout_change(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	ctx->fb.width = 320;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, DRM_RECT_INIT(0, 0, 320, 480));
-+}
-+
-+static void damage_test_modeset(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	ctx->modeset = true;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+}
-+
-+static void damage_test_pending_output(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer first, second;
-+
-+	first = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &first);
-+	first = damage_test_begin(test, 1, DRM_RECT_INIT(2, 2, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &first));
-+	damage_test_submit(test, &first);
-+	second = damage_test_begin(test, 0, DRM_RECT_INIT(3, 3, 4, 4));
-+	KUNIT_EXPECT_TRUE(test, damage_test_plan(test, &second));
-+	damage_test_rect(test, &second.upload, second.full);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 1);
-+	damage_test_reply(test, &first, true, true);
-+}
-+
-+static void damage_test_overlapping_writes(struct kunit *test, bool reverse)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer first, second;
-+
-+	first = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &first));
-+	damage_test_submit(test, &first);
-+	second = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &second));
-+	damage_test_rect(test, &second.upload, second.full);
-+	damage_test_submit(test, &second);
-+	damage_test_reply(test, reverse ? &second : &first, true, true);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_stamp.valid);
-+	damage_test_reply(test, reverse ? &first : &second, true, true);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_stamp.valid);
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_pending, 0);
-+	second = damage_test_begin(test, 0, DRM_RECT_INIT(3, 3, 4, 4));
-+	damage_test_complete(test, &second);
-+	damage_test_rect(test, &second.upload, second.full);
-+	KUNIT_EXPECT_TRUE(test, ctx->bo[0].damage_stamp.valid);
-+}
-+
-+static void damage_test_ordered_replies(struct kunit *test)
-+{
-+	damage_test_overlapping_writes(test, false);
-+}
-+
-+static void damage_test_reversed_replies(struct kunit *test)
-+{
-+	damage_test_overlapping_writes(test, true);
-+}
-+
-+static void damage_test_taint_pending(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &transfer));
-+	damage_test_submit(test, &transfer);
-+	virtio_gpu_damage_taint(ctx->vgdev, &ctx->bo[0]);
-+	damage_test_reply(test, &transfer, true, true);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_stamp.valid);
-+	ctx->modeset = true;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_stamp.valid);
-+	KUNIT_EXPECT_TRUE(test, ctx->bo[0].damage_tainted);
-+}
-+
-+static void damage_test_epoch_pending(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &transfer));
-+	damage_test_submit(test, &transfer);
-+	virtio_gpu_damage_invalidate(ctx->vgdev, 0);
-+	damage_test_reply(test, &transfer, true, true);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_stamp.valid);
-+}
-+
-+static void damage_test_stale_plan(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &transfer));
-+	damage_test_rect(test, &transfer.upload, DRM_RECT_INIT(2, 2, 4, 4));
-+	/* A writer intervenes while a submitter waits for queue space. */
-+	virtio_gpu_damage_taint(ctx->vgdev, &ctx->bo[0]);
-+	KUNIT_EXPECT_TRUE(test, damage_test_plan(test, &transfer));
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+	KUNIT_EXPECT_FALSE(test, transfer.stamp.valid);
-+}
-+
-+static void damage_test_error_repair(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &transfer));
-+	damage_test_submit(test, &transfer);
-+	damage_test_reply(test, &transfer, true, false);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_stamp.valid);
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+	KUNIT_EXPECT_TRUE(test, ctx->bo[0].damage_stamp.valid);
-+}
-+
-+static void damage_test_uncertain_quarantine(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	KUNIT_ASSERT_TRUE(test, damage_test_plan(test, &transfer));
-+	damage_test_submit(test, &transfer);
-+	damage_test_reply(test, &transfer, false, false);
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_pending, 1);
-+	KUNIT_EXPECT_TRUE(test, ctx->bo[0].damage_tainted);
-+	spin_lock(&ctx->vgdev->ctrlq.qlock);
-+	virtio_gpu_damage_cancelled(&transfer);
-+	ctx->vgdev->transfer_count[0]--;
-+	spin_unlock(&ctx->vgdev->ctrlq.qlock);
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_pending, 0);
-+}
-+
-+static void damage_test_allocation_identity(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	ctx->bo[0].hw_res_handle = 7;
-+	ctx->bo[1].hw_res_handle = 7;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	transfer = damage_test_begin(test, 1, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+}
-+
-+static void damage_test_backing_replacement(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+
-+	virtio_gpu_damage_backing(ctx->vgdev, &ctx->bo[0]);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_tainted);
-+	virtio_gpu_damage_backing(ctx->vgdev, &ctx->bo[0]);
-+	KUNIT_EXPECT_TRUE(test, ctx->bo[0].damage_tainted);
-+}
-+
-+static void damage_test_counter_wrap(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	ctx->bo[0].damage_version = U64_MAX;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	KUNIT_EXPECT_TRUE(test, damage_test_plan(test, &transfer));
-+	KUNIT_EXPECT_TRUE(test, ctx->vgdev->damage_broken);
-+	damage_test_rect(test, &transfer.upload, transfer.full);
-+	KUNIT_EXPECT_EQ(test, ctx->bo[0].damage_version, U64_MAX);
-+}
-+
-+static void damage_test_handle_sharing(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+
-+	virtio_gpu_damage_handle_open(ctx->vgdev, &ctx->bo[0]);
-+	KUNIT_EXPECT_FALSE(test, ctx->bo[0].damage_tainted);
-+	virtio_gpu_damage_handle_open(ctx->vgdev, &ctx->bo[0]);
-+	KUNIT_EXPECT_TRUE(test, ctx->bo[0].damage_tainted);
-+}
-+
-+static void damage_test_sequence_limit(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+	struct virtio_gpu_damage_history *history = &ctx->vgdev->outputs[0].damage;
-+
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(1, 1, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	history->sequence = U64_MAX - 1;
-+	ctx->state.damage_cookie.sequence = U64_MAX - 1;
-+	ctx->bo[0].damage_stamp.cookie.sequence = U64_MAX - 1;
-+	transfer = damage_test_begin(test, 0, DRM_RECT_INIT(2, 2, 4, 4));
-+	damage_test_complete(test, &transfer);
-+	damage_test_rect(test, &transfer.upload, DRM_RECT_INIT(2, 2, 4, 4));
-+	KUNIT_EXPECT_EQ(test, history->sequence, U64_MAX);
-+	KUNIT_EXPECT_FALSE(test, virtio_gpu_damage_begin(ctx->vgdev, 0,
-+		&ctx->state, &ctx->state, false));
-+	KUNIT_EXPECT_TRUE(test, ctx->vgdev->damage_broken);
-+	KUNIT_EXPECT_EQ(test, history->sequence, U64_MAX);
-+}
-+
-+static void damage_test_device_wrap(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+
-+	ctx->vgdev->damage_epoch = U64_MAX;
-+	virtio_gpu_transfer_stop(ctx->vgdev);
-+	KUNIT_EXPECT_TRUE(test, ctx->vgdev->damage_broken);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->damage_epoch, U64_MAX);
-+	virtio_gpu_transfer_start(ctx->vgdev);
-+	KUNIT_EXPECT_TRUE(test, ctx->vgdev->damage_broken);
-+}
-+
-+static void damage_test_randomized_surface(struct kunit *test)
-+{
-+	struct damage_test *ctx = test->priv;
-+	struct virtio_gpu_transfer transfer;
-+	u32 *scene, *host;
-+	u32 seed = 0x31415926;
-+	u32 frame, slot, x, y, row, value;
-+	const u32 width = 64, height = 48;
-+	struct drm_rect damage;
-+
-+	ctx->fb.width = width;
-+	ctx->fb.height = height;
-+	scene = kunit_kcalloc(test, width * height, sizeof(*scene), GFP_KERNEL);
-+	host = kunit_kcalloc(test, 3 * width * height, sizeof(*host), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, scene);
-+	KUNIT_ASSERT_NOT_NULL(test, host);
-+	for (frame = 0; frame < 500; frame++) {
-+		seed ^= seed << 13;
-+		seed ^= seed >> 17;
-+		seed ^= seed << 5;
-+		slot = seed % 3;
-+		x = (seed >> 8) % (width - 4);
-+		y = (seed >> 16) % (height - 4);
-+		value = frame + 1;
-+		damage = DRM_RECT_INIT(x, y, 4, 4);
-+		if (frame % 13) {
-+			for (row = y; row < y + 4; row++)
-+				for (u32 col = x; col < x + 4; col++)
-+					scene[row * width + col] = value;
-+		} else {
-+			damage = (struct drm_rect) {};
-+		}
-+		if (frame % 29 == 0)
-+			damage = DRM_RECT_INIT(0, 0, width, height);
-+		ctx->modeset = frame % 53 == 0;
-+		transfer = damage_test_begin(test, slot, damage);
-+		if (damage_test_plan(test, &transfer)) {
-+			KUNIT_ASSERT_GE(test, transfer.upload.x1, 0);
-+			KUNIT_ASSERT_GE(test, transfer.upload.y1, 0);
-+			KUNIT_ASSERT_LE(test, transfer.upload.x2, width);
-+			KUNIT_ASSERT_LE(test, transfer.upload.y2, height);
-+			for (row = transfer.upload.y1; row < transfer.upload.y2; row++) {
-+				u32 offset = row * width + transfer.upload.x1;
-+
-+				memcpy(&host[slot * width * height + offset], &scene[offset],
-+				       drm_rect_width(&transfer.upload) * sizeof(*scene));
-+			}
-+			damage_test_submit(test, &transfer);
-+			damage_test_reply(test, &transfer, true, true);
-+		}
-+		KUNIT_ASSERT_MEMEQ(test, &host[slot * width * height], scene,
-+				   width * height * sizeof(*scene));
-+	}
-+}
-+
-+static struct kunit_case damage_test_cases[] = {
-+	KUNIT_CASE(damage_test_first_and_reuse),
-+	KUNIT_CASE(damage_test_three_buffers),
-+	KUNIT_CASE(damage_test_history_boundary),
-+	KUNIT_CASE(damage_test_history_expiration),
-+	KUNIT_CASE(damage_test_empty_binding_change),
-+	KUNIT_CASE(damage_test_missing_damage),
-+	KUNIT_CASE(damage_test_predecessor_discontinuity),
-+	KUNIT_CASE(damage_test_layout_change),
-+	KUNIT_CASE(damage_test_modeset),
-+	KUNIT_CASE(damage_test_pending_output),
-+	KUNIT_CASE(damage_test_ordered_replies),
-+	KUNIT_CASE(damage_test_reversed_replies),
-+	KUNIT_CASE(damage_test_taint_pending),
-+	KUNIT_CASE(damage_test_epoch_pending),
-+	KUNIT_CASE(damage_test_stale_plan),
-+	KUNIT_CASE(damage_test_error_repair),
-+	KUNIT_CASE(damage_test_uncertain_quarantine),
-+	KUNIT_CASE(damage_test_allocation_identity),
-+	KUNIT_CASE(damage_test_backing_replacement),
-+	KUNIT_CASE(damage_test_handle_sharing),
-+	KUNIT_CASE(damage_test_counter_wrap),
-+	KUNIT_CASE(damage_test_sequence_limit),
-+	KUNIT_CASE(damage_test_device_wrap),
-+	KUNIT_CASE(damage_test_randomized_surface),
-+	{}
-+};
-+
-+static struct kunit_suite damage_test_suite = {
-+	.name = "virtio-gpu-damage",
-+	.init = damage_test_init,
-+	.test_cases = damage_test_cases,
-+};
-+
-+kunit_test_suite(damage_test_suite);
-+
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/virtio/tests/virtgpu_transfer_test.c b/drivers/gpu/drm/virtio/tests/virtgpu_transfer_test.c
-new file mode 100644
---- /dev/null
-+++ b/drivers/gpu/drm/virtio/tests/virtgpu_transfer_test.c
-@@ -0,0 +1,370 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <kunit/test.h>
-+
-+#include "../virtgpu_transfer.h"
-+
-+struct transfer_test_bo {
-+	struct virtio_gpu_object bo;
-+	unsigned int *freed;
-+};
-+
-+struct transfer_test {
-+	struct virtio_gpu_device *vgdev;
-+	struct transfer_test_bo *bo;
-+	struct virtio_gpu_transfer *owned[VIRTIO_GPU_TRANSFER_LIMIT + 1];
-+	unsigned int count;
-+	unsigned int freed;
-+	bool owns_bo;
-+};
-+
-+static void transfer_test_free_bo(struct drm_gem_object *obj)
-+{
-+	struct transfer_test_bo *bo =
-+		container_of(gem_to_virtio_gpu_obj(obj), struct transfer_test_bo, bo);
-+
-+	(*bo->freed)++;
-+}
-+
-+static const struct drm_gem_object_funcs transfer_test_bo_funcs = {
-+	.free = transfer_test_free_bo,
-+};
-+
-+static int transfer_test_init(struct kunit *test)
-+{
-+	struct transfer_test *ctx;
-+	struct drm_gem_object *obj;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+	ctx->vgdev = kunit_kzalloc(test, sizeof(*ctx->vgdev), GFP_KERNEL);
-+	ctx->bo = kunit_kzalloc(test, sizeof(*ctx->bo), GFP_KERNEL);
-+	if (!ctx->vgdev || !ctx->bo)
-+		return -ENOMEM;
-+	test->priv = ctx;
-+	spin_lock_init(&ctx->vgdev->ctrlq.qlock);
-+	spin_lock_init(&ctx->vgdev->fence_drv.lock);
-+	INIT_LIST_HEAD(&ctx->vgdev->fence_drv.fences);
-+	ctx->vgdev->fence_drv.context = dma_fence_context_alloc(1);
-+	virtio_gpu_transfer_init(ctx->vgdev);
-+	/* Only GEM reference counting is needed; no device or backing is used. */
-+	obj = &ctx->bo->bo.base.base;
-+	kref_init(&obj->refcount);
-+	obj->funcs = &transfer_test_bo_funcs;
-+	ctx->bo->freed = &ctx->freed;
-+	ctx->owns_bo = true;
-+	return 0;
-+}
-+
-+static void transfer_test_exit(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	unsigned int i;
-+
-+	virtio_gpu_transfer_stop(ctx->vgdev);
-+	virtio_gpu_transfer_cancel_all(ctx->vgdev);
-+	for (i = 0; i < ctx->count; i++)
-+		virtio_gpu_transfer_put(ctx->owned[i]);
-+	if (ctx->owns_bo)
-+		drm_gem_object_put(&ctx->bo->bo.base.base);
-+	KUNIT_EXPECT_EQ(test, ctx->freed, 1);
-+	KUNIT_EXPECT_TRUE(test, list_empty(&ctx->vgdev->fence_drv.fences));
-+	KUNIT_EXPECT_TRUE(test, list_empty(&ctx->vgdev->pending_transfers));
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+}
-+
-+static struct virtio_gpu_transfer *transfer_test_alloc(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer;
-+
-+	transfer = virtio_gpu_transfer_alloc(ctx->vgdev, &ctx->bo->bo, 0);
-+	if (!transfer)
-+		return NULL;
-+	ctx->owned[ctx->count++] = transfer;
-+	return transfer;
-+}
-+
-+static int transfer_test_publish(struct transfer_test *ctx,
-+				 struct virtio_gpu_transfer *transfer)
-+{
-+	struct virtio_gpu_ctrl_hdr request = {};
-+	int ret;
-+
-+	spin_lock(&ctx->vgdev->ctrlq.qlock);
-+	ret = virtio_gpu_transfer_admit(ctx->vgdev, transfer);
-+	if (!ret) {
-+		virtio_gpu_fence_emit(ctx->vgdev, &request, transfer->fence);
-+		virtio_gpu_transfer_publish(ctx->vgdev, transfer);
-+	}
-+	spin_unlock(&ctx->vgdev->ctrlq.qlock);
-+	return ret;
-+}
-+
-+static struct virtio_gpu_ctrl_hdr transfer_test_response(struct virtio_gpu_transfer *transfer)
-+{
-+	return (struct virtio_gpu_ctrl_hdr) {
-+		.type = cpu_to_le32(VIRTIO_GPU_RESP_OK_NODATA),
-+		.flags = cpu_to_le32(VIRTIO_GPU_FLAG_FENCE),
-+		.fence_id = cpu_to_le64(transfer->fence_id),
-+	};
-+}
-+
-+static void transfer_test_success(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr response;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, transfer), 0);
-+	response = transfer_test_response(transfer);
-+	KUNIT_EXPECT_TRUE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
-+							  &response, sizeof(response)));
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_COMPLETE);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+	KUNIT_EXPECT_EQ(test, kref_read(&transfer->ref), 1);
-+	virtio_gpu_fence_event_process(ctx->vgdev, transfer->fence_id);
-+}
-+
-+static void transfer_test_error(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr response;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, transfer), 0);
-+	response = transfer_test_response(transfer);
-+	response.type = cpu_to_le32(VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID);
-+	KUNIT_EXPECT_TRUE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
-+							  &response, sizeof(response)));
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_FAILED);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+	KUNIT_EXPECT_EQ(test, dma_fence_get_status(&transfer->fence->f), -EIO);
-+}
-+
-+static void transfer_test_unpublished_reply(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr response;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	response = transfer_test_response(transfer);
-+	KUNIT_EXPECT_FALSE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
-+							   &response, sizeof(response)));
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_PREPARED);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+}
-+
-+static void transfer_test_duplicate_reply(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr response;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, transfer), 0);
-+	response = transfer_test_response(transfer);
-+	KUNIT_EXPECT_TRUE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
-+							  &response, sizeof(response)));
-+	KUNIT_EXPECT_FALSE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
-+							   &response, sizeof(response)));
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_COMPLETE);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+	KUNIT_EXPECT_EQ(test, kref_read(&transfer->ref), 1);
-+	virtio_gpu_fence_event_process(ctx->vgdev, transfer->fence_id);
-+}
-+
-+enum bad_response {
-+	SHORT_RESPONSE,
-+	LONG_RESPONSE,
-+	UNFENCED_RESPONSE,
-+	WRONG_ID_RESPONSE,
-+	WRONG_TYPE_RESPONSE,
-+};
-+
-+static void transfer_test_bad_response(struct kunit *test, enum bad_response bad)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr response;
-+	unsigned int length = sizeof(response);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, transfer), 0);
-+	response = transfer_test_response(transfer);
-+	switch (bad) {
-+	case SHORT_RESPONSE:
-+		length--;
-+		break;
-+	case LONG_RESPONSE:
-+		length++;
-+		break;
-+	case UNFENCED_RESPONSE:
-+		response.flags = 0;
-+		break;
-+	case WRONG_ID_RESPONSE:
-+		response.fence_id = cpu_to_le64(transfer->fence_id + 1);
-+		break;
-+	case WRONG_TYPE_RESPONSE:
-+		response.type = cpu_to_le32(VIRTIO_GPU_RESP_OK_DISPLAY_INFO);
-+		break;
-+	}
-+	KUNIT_EXPECT_FALSE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
-+							   &response, length));
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_UNCERTAIN);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 1);
-+	KUNIT_EXPECT_EQ(test, kref_read(&transfer->ref), 2);
-+	KUNIT_EXPECT_EQ(test, dma_fence_get_status(&transfer->fence->f), -EIO);
-+	/* Simulate freeing the atomic/vbuffer state and closing the GEM handle. */
-+	ctx->owned[0] = NULL;
-+	virtio_gpu_transfer_put(transfer);
-+	ctx->owns_bo = false;
-+	drm_gem_object_put(&ctx->bo->bo.base.base);
-+	KUNIT_EXPECT_EQ(test, ctx->freed, 0);
-+	virtio_gpu_transfer_stop(ctx->vgdev);
-+	virtio_gpu_transfer_cancel_all(ctx->vgdev);
-+	KUNIT_EXPECT_EQ(test, ctx->freed, 1);
-+}
-+
-+static void transfer_test_short_response(struct kunit *test)
-+{
-+	transfer_test_bad_response(test, SHORT_RESPONSE);
-+}
-+
-+static void transfer_test_long_response(struct kunit *test)
-+{
-+	transfer_test_bad_response(test, LONG_RESPONSE);
-+}
-+
-+static void transfer_test_unfenced_response(struct kunit *test)
-+{
-+	transfer_test_bad_response(test, UNFENCED_RESPONSE);
-+}
-+
-+static void transfer_test_wrong_id_response(struct kunit *test)
-+{
-+	transfer_test_bad_response(test, WRONG_ID_RESPONSE);
-+}
-+
-+static void transfer_test_wrong_type_response(struct kunit *test)
-+{
-+	transfer_test_bad_response(test, WRONG_TYPE_RESPONSE);
-+}
-+
-+static void transfer_test_admission_limit(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer;
-+	unsigned int i;
-+
-+	for (i = 0; i <= VIRTIO_GPU_TRANSFER_LIMIT; i++) {
-+		transfer = transfer_test_alloc(test);
-+		KUNIT_ASSERT_NOT_NULL(test, transfer);
-+		KUNIT_EXPECT_EQ(test, transfer_test_publish(ctx, transfer),
-+				i == VIRTIO_GPU_TRANSFER_LIMIT ? -EBUSY : 0);
-+	}
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], VIRTIO_GPU_TRANSFER_LIMIT);
-+}
-+
-+static void transfer_test_stop_start(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	virtio_gpu_transfer_stop(ctx->vgdev);
-+	KUNIT_EXPECT_EQ(test, transfer_test_publish(ctx, transfer), -ENODEV);
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_PREPARED);
-+	virtio_gpu_transfer_start(ctx->vgdev);
-+	KUNIT_EXPECT_EQ(test, transfer_test_publish(ctx, transfer), 0);
-+}
-+
-+static void transfer_test_later_fence_is_not_response(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *first = transfer_test_alloc(test);
-+	struct virtio_gpu_transfer *second = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr response;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, first);
-+	KUNIT_ASSERT_NOT_NULL(test, second);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, first), 0);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, second), 0);
-+	virtio_gpu_fence_event_process(ctx->vgdev, second->fence_id);
-+	KUNIT_EXPECT_TRUE(test, dma_fence_is_signaled(&first->fence->f));
-+	KUNIT_EXPECT_EQ(test, first->state, VIRTIO_GPU_TRANSFER_QUEUED);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 2);
-+	response = transfer_test_response(second);
-+	KUNIT_EXPECT_TRUE(test, virtio_gpu_transfer_reply(ctx->vgdev, second,
-+							  &response, sizeof(response)));
-+	KUNIT_EXPECT_EQ(test, first->state, VIRTIO_GPU_TRANSFER_QUEUED);
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 1);
-+	response = transfer_test_response(first);
-+	KUNIT_EXPECT_TRUE(test, virtio_gpu_transfer_reply(ctx->vgdev, first,
-+							  &response, sizeof(response)));
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+}
-+
-+static void transfer_test_cancel_before_publish(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *transfer = transfer_test_alloc(test);
-+	struct virtio_gpu_ctrl_hdr request = {};
-+
-+	KUNIT_ASSERT_NOT_NULL(test, transfer);
-+	/* The fence ID is prepared, but descriptor insertion then fails. */
-+	virtio_gpu_fence_emit(ctx->vgdev, &request, transfer->fence);
-+	virtio_gpu_fence_cancel(ctx->vgdev, transfer->fence, -ENOMEM);
-+	KUNIT_EXPECT_EQ(test, dma_fence_get_status(&transfer->fence->f), -ENOMEM);
-+	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_PREPARED);
-+	KUNIT_EXPECT_TRUE(test, list_empty(&ctx->vgdev->pending_transfers));
-+	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
-+}
-+
-+static void transfer_test_cancel_only_own_fence(struct kunit *test)
-+{
-+	struct transfer_test *ctx = test->priv;
-+	struct virtio_gpu_transfer *first = transfer_test_alloc(test);
-+	struct virtio_gpu_transfer *second = transfer_test_alloc(test);
-+
-+	KUNIT_ASSERT_NOT_NULL(test, first);
-+	KUNIT_ASSERT_NOT_NULL(test, second);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, first), 0);
-+	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, second), 0);
-+	virtio_gpu_fence_cancel(ctx->vgdev, second->fence, -ENOSPC);
-+	KUNIT_EXPECT_EQ(test, dma_fence_get_status(&second->fence->f), -ENOSPC);
-+	KUNIT_EXPECT_FALSE(test, dma_fence_is_signaled(&first->fence->f));
-+}
-+
-+static struct kunit_case transfer_test_cases[] = {
-+	KUNIT_CASE(transfer_test_success),
-+	KUNIT_CASE(transfer_test_error),
-+	KUNIT_CASE(transfer_test_unpublished_reply),
-+	KUNIT_CASE(transfer_test_duplicate_reply),
-+	KUNIT_CASE(transfer_test_short_response),
-+	KUNIT_CASE(transfer_test_long_response),
-+	KUNIT_CASE(transfer_test_unfenced_response),
-+	KUNIT_CASE(transfer_test_wrong_id_response),
-+	KUNIT_CASE(transfer_test_wrong_type_response),
-+	KUNIT_CASE(transfer_test_admission_limit),
-+	KUNIT_CASE(transfer_test_stop_start),
-+	KUNIT_CASE(transfer_test_later_fence_is_not_response),
-+	KUNIT_CASE(transfer_test_cancel_before_publish),
-+	KUNIT_CASE(transfer_test_cancel_only_own_fence),
-+	{}
-+};
-+
-+static struct kunit_suite transfer_test_suite = {
-+	.name = "virtio-gpu-transfer",
-+	.init = transfer_test_init,
-+	.exit = transfer_test_exit,
-+	.test_cases = transfer_test_cases,
-+};
-+
-+kunit_test_suite(transfer_test_suite);
-+
-+MODULE_LICENSE("GPL");
+> diff --git a/drivers/gpu/drm/virtio/Makefile b/drivers/gpu/drm/virtio/Mak=
+efile
+> index cede1184fa4ea..9db1b859d9a4f 100644
+> --- a/drivers/gpu/drm/virtio/Makefile
+> +++ b/drivers/gpu/drm/virtio/Makefile
+> @@ -9,4 +9,7 @@ virtio-gpu-y :=3D virtgpu_drv.o virtgpu_kms.o virtgpu_gem=
+.o virtgpu_vram.o \
+>  	virtgpu_ioctl.o virtgpu_prime.o virtgpu_trace_points.o virtgpu_submit.o=
+ \
+>  	virtgpu_transfer.o virtgpu_damage.o
+> =20
+> +virtio-gpu-$(CONFIG_DRM_VIRTIO_GPU_KUNIT_TEST) +=3D tests/virtgpu_transf=
+er_test.o
+> +virtio-gpu-$(CONFIG_DRM_VIRTIO_GPU_KUNIT_TEST) +=3D tests/virtgpu_damage=
+_test.o
+> +
+>  obj-$(CONFIG_DRM_VIRTIO_GPU) +=3D virtio-gpu.o
+
+[Severity: Low]
+Does linking tests/virtgpu_transfer_test.o and tests/virtgpu_damage_test.o
+directly into virtio-gpu.o cause their MODULE_LICENSE("GPL") declarations to
+conflict with MODULE_LICENSE("GPL and additional rights") in virtgpu_drv.c?
+
+Because these tests are compiled into the composite virtio-gpu module rather
+than standalone test modules, each MODULE_LICENSE() adds a duplicate,
+conflicting license=3D entry (and duplicate virtio_gpu.file=3D entries when
+built-in) to .modinfo.  Removing MODULE_LICENSE("GPL") from both test files
+avoids this.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/virtio/tests/virtgpu_transfer_test.c b/drive=
+rs/gpu/drm/virtio/tests/virtgpu_transfer_test.c
+> new file mode 100644
+> index 0000000000000..a6ad76f601e19
+> --- /dev/null
+> +++ b/drivers/gpu/drm/virtio/tests/virtgpu_transfer_test.c
+
+[ ... ]
+
+> +static int transfer_test_init(struct kunit *test)
+> +{
+> +	struct transfer_test *ctx;
+> +	struct drm_gem_object *obj;
+> +
+> +	ctx =3D kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
+> +	if (!ctx)
+> +		return -ENOMEM;
+> +	ctx->vgdev =3D kunit_kzalloc(test, sizeof(*ctx->vgdev), GFP_KERNEL);
+> +	ctx->bo =3D kunit_kzalloc(test, sizeof(*ctx->bo), GFP_KERNEL);
+> +	if (!ctx->vgdev || !ctx->bo)
+> +		return -ENOMEM;
+> +	test->priv =3D ctx;
+
+[ ... ]
+
+> +static void transfer_test_exit(struct kunit *test)
+> +{
+> +	struct transfer_test *ctx =3D test->priv;
+> +	unsigned int i;
+> +
+> +	virtio_gpu_transfer_stop(ctx->vgdev);
+
+[Severity: Medium]
+Can transfer_test_exit() dereference a NULL ctx when transfer_test_init()
+fails?
+
+If any of the three kunit_kzalloc() calls returns NULL, transfer_test_init()
+returns -ENOMEM before setting test->priv.  KUnit still invokes
+suite->exit(test) in kunit_run_case_cleanup() on init failure, so
+transfer_test_exit() dereferences ctx->vgdev and oopses.  Returning early
+when !ctx avoids the crash while letting KUnit free any partial allocations.
+
+[ ... ]
+
+> +static void transfer_test_success(struct kunit *test)
+> +{
+> +	struct transfer_test *ctx =3D test->priv;
+> +	struct virtio_gpu_transfer *transfer =3D transfer_test_alloc(test);
+> +	struct virtio_gpu_ctrl_hdr response;
+> +
+> +	KUNIT_ASSERT_NOT_NULL(test, transfer);
+> +	KUNIT_ASSERT_EQ(test, transfer_test_publish(ctx, transfer), 0);
+> +	response =3D transfer_test_response(transfer);
+> +	KUNIT_EXPECT_TRUE(test, virtio_gpu_transfer_reply(ctx->vgdev, transfer,
+> +							  &response, sizeof(response)));
+> +	KUNIT_EXPECT_EQ(test, transfer->state, VIRTIO_GPU_TRANSFER_COMPLETE);
+> +	KUNIT_EXPECT_EQ(test, ctx->vgdev->transfer_count[0], 0);
+> +	KUNIT_EXPECT_EQ(test, kref_read(&transfer->ref), 1);
+> +	virtio_gpu_fence_event_process(ctx->vgdev, transfer->fence_id);
+> +}
+
+[Severity: High]
+In the real completion path added by commit "drm/virtio: accumulate
+confirmed dumb-buffer damage", can free_vbuf() self-deadlock
+ctrlq.dequeue_work when virtio_gpu_transfer_put() drops the last BO
+reference?
+
+A damage-tracked transfer holds one GEM reference in entry->objs and another
+in transfer->bo.  If userspace closes the GEM handle while the transfer is
+in flight, virtio_gpu_dequeue_ctrl_func() wakes ctrlq.ack_queue (allowing
+submitters to refill ctrlq.vq), schedules obj_free_work to drop entry->objs,
+and then calls free_vbuf() synchronously:
+
+CPU0 (ctrlq.dequeue_work)               CPU1 (obj_free_work)
+virtio_gpu_dequeue_ctrl_func()
+  virtio_gpu_transfer_reply()
+    virtio_gpu_transfer_put()
+  wake_up(&vgdev->ctrlq.ack_queue)
+  virtio_gpu_array_put_free_delayed()
+                                        virtio_gpu_array_put_free_work()
+                                          drm_gem_object_put(bo)
+  free_vbuf(vgdev, entry)
+    virtio_gpu_transfer_put()
+      virtio_gpu_transfer_release()
+        drm_gem_object_put(bo)
+          virtio_gpu_free_object()
+            virtio_gpu_cmd_unref_resource()
+              virtio_gpu_queue_ctrl_sgs()
+                wait_event(ctrlq.ack_queue, ...)  <-- self-deadlock
+
+Because ctrlq.dequeue_work is the only worker that reclaims ctrlq
+descriptors and wakes ctrlq.ack_queue, the entire control virtqueue hangs
+permanently.  This is the same deadlock commit f0c6cef7e717 ("drm/virtio:
+add worker for object release") avoided by deferring GEM object release to
+obj_free_work.  Deferring transfer release (or its BO reference drop) to
+obj_free_work would avoid running drm_gem_object_put() from
+ctrlq.dequeue_work.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063321.5616=
+8-1-tipreaditya@gmail.com?part=3D2
