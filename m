@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796443312;
-	b=t/ms03fim4d4KPy1KYvTf8eoMqZF+278K0aklALWkiCe1ORzCeGqmlQg0xWQaFRRv9gK
-	 e01ORaBHknsSqkkKi8FIRSm48UbXZ864DODo5jwhp6rFrfb2oBInEhJ1hUhg1OMPGNHBi
-	 pyZHK7tZN3x1s0YfEYNFY9r28Qu9oQ5CTsD5ZZuhq5jMFBHn6vcf0SIpZ9OUpW2QarLgV
-	 7JPRvxQwF1O69QulKQa84b0mXRVvtZorbMAGZOWFWudBdiWBn38+l75LoexP2a6eU8HsL
-	 h0+/hr2/2pbZTxmbqlZM8CqE95/JECkaA13TRAxLXXLog1a6VHd71cfXFxLwFf9lIng==
+	b=YopfUWYx8cagC2uWjdVh2QQQtdCFB2ckLODAPeoCADOzPtajhrl3D3yg+To49OB1NBdE
+	 1+4WcmLEOmZRybt7n49UXzdPcsZzX+e92Ll/xZRc0ScfFzkV6XAsUWDcVVG1rtGGWIt+L
+	 jl8ubs7P/LRgNqsAlrx2yoldwnP40xs1yoIiNAp4h1rDx0yj5nGO2uQG1TnBSqyRX/U8L
+	 HFaI3nNJufD6ON9dvdx06I26669jcsionzbumoH8j19xE41U9Bm92eav23IlDNns24Teh
+	 Vxm5DVcC+NAuny0kd/PB1YhkMagH90UTQ74r4LNDS+QhF9epFoxR2dvB09ZvHATC9gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796443312;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FK/bUf37QoMZ1f4CHF0KpNzgl/XDHABv6MzfaRd9WXs=;
-	b=yZzGVuqBo4ppOhDxm4hgudy57fqtz7DupiO328ApLj3H5l/7ivJWt/WeDyDs2jNFKpQ8
-	 bPlGTZlKzVSmTailjFg7e0ReEXZ4HjPbrmM6/nAEkSZ0bdg7+jAdrORG8YaQ8hMFUWc1u
-	 8UVBh1iJjkaEtedn6CGx8/XrQaIdbOlGBW8KgnI8i0dod0VxiaIndc+JWrsMsMh0X0XTz
-	 Tgwv6TvNG8otF7foeVKTLA73zCAqcoG906UM2I3muAhTDXbfMAZWiCkHNKLTXhOYwOiCI
-	 Ev+GmFssK2X926t/yK2T/YyCZr+7wLIAfBkoqq5f2OI7qEuUsBKZr7Iz0YGJF7BDCeQ==
+	bh=8VFgcRPG1ffqy5X+X+h04M3YCxvAbP74r6TPAE+SToA=;
+	b=F1em7U5QpzESYfDbzu5nsIyPSakwFsDDQHgc7+1/aYIrxyysurW2+4L3dzT2NRLmhJu1
+	 Bl8Cmz61HaMJu0l102wYRdF5QzqYQnmp7DHPYPZA43jsHIv1y+/N4wG+Yfc7iJiIEJklk
+	 nZ+q1U/JzVtUI5V0Qx/1vKYXr7odzzLM8ZfzG2KLjNY3AEl/Z0Fb3DXIuZvSgSF/AgaNy
+	 uHtiJ0+Ik1XP2OZjh6YQSAi23JMv/G1cbso4WcN7OyS6kPjtIydws7BHI+dhrCfXzYaza
+	 W/YsZDrDLEiHNlv0OVh1SVzouOQDc/XmXLR8BIePQ1IhbG+QGbIsUD1/g0kmucoPr5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAUB+nCE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AytPL/00";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71243606A32D
-	for <virtualization@lists.linux.dev>; Sat,  5 Dec 2026 04:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D38606A32F
+	for <virtualization@lists.linux.dev>; Sat,  5 Dec 2026 04:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAUB+nCE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2521F0092B;
-	Sat,  5 Dec 2026 04:01:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AytPL/00
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393A21F00A07;
+	Sat,  5 Dec 2026 04:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796443311;
-	bh=FK/bUf37QoMZ1f4CHF0KpNzgl/XDHABv6MzfaRd9WXs=;
+	s=k20260515; t=1796443312;
+	bh=8VFgcRPG1ffqy5X+X+h04M3YCxvAbP74r6TPAE+SToA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EAUB+nCEt2epRhPg4kYG+G8u1I1wyI09e8TfCBg6Iep889pMvSS2KzpbDxlrdaq/w
-	 NxAdpDj9TsqhYHAUhjJowMxCFvsxCuLs3nDAjBt8pCgUOAyoFFN+fqXOcbGe+7u0y9
-	 g0787EkR7gaW7Xgw+CyaECUg+FcY4nYk1XhAgtfvydC5W/bnrQ27lX0Xd6JXuNtvyS
-	 sfati+1Nbb+IypWtgX+Pld4g9kwLwm7jygRgboIerC3+hNOWxa1bD4IzOE+ZbBKZtQ
-	 6/de7EV0PZ2praGzG4RrDdDKA9fRKuqSWGRBAcewnidl/N7XfC+dXQvqzorift/ErO
-	 xsZX2D3OLO46w==
-Message-ID: <sashiko-outbox-251038@kernel.org>
+	b=AytPL/00FrVhp2bEt2pMvsNH3ZV7sKTYwX0GupPJQjER3yuFT5+cXBcuOaCX9YHc+
+	 a9YMjuJGEbETuxKGF12aiQudmDVbZi9kBAdzNqAgcJwyPdOKIaSEuyuvlM0I4Bnqkm
+	 0RbdMaT9vfd545iLThCleZ+z1xCZRN5jv5z2VK4PpqJ7mnXhbMZZCdOfTqkjpI7s//
+	 p8RHlr50oWF0Tk/Yw+xde3aMR26AlTq3HMqUQ34O0OUyKvppHx+EX5eFPoY5j8zBdZ
+	 1ILgOI7v/8ES62pdpi7PbdVuEG1Rpct3l3OqETxaUFnzWyNS9Q2wIe8PTKnj7ip7ut
+	 9x7Iz5/BI1RKg==
+Message-ID: <sashiko-outbox-251039@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net v11 1/6] net: account for ingress-resolved
- virtio net hdr state
+Subject: Re: [PATCH RFC net v11 2/6] um: vector: trim skbs before verifying
+ the header
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Showta Ishizaki" <zakinko@snowrabbit.org>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261204.rfcv11.99731.1.zakinko@snowrabbit.org>
+In-Reply-To: <20261204.rfcv11.99731.2.zakinko@snowrabbit.org>
 References: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
- <20261204.rfcv11.99731.1.zakinko@snowrabbit.org>
+ <20261204.rfcv11.99731.2.zakinko@snowrabbit.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Sat, 05 Dec 2026 04:01:51 +0000
@@ -64,49 +64,56 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tun: device-wide atomic64_t rx_csum_sw causes false sharing
-  in tun_struct
+- [High] um: vector: NULL skb dereference in vector_mmsg_rx() on
+  allocation failure
 --
 
-commit 565eda5d8ee04fb6c73d9fb10982bd2d4103c120
+commit e31f8cf054920da38ad1454a853c93da403fdef4
 Author: Michael S. Tsirkin <mst@redhat.com>
 
-net: account for ingress-resolved virtio net hdr state
+um: vector: trim skbs before verifying the header
 
-This commit updates callers of virtio_net_hdr_to_skb() and
-virtio_net_hdr_tnl_to_skb() to treat only negative return values as errors,
-and adds a per-device rx_csum_sw counter in tun exposed via ethtool -S.
+This commit moves pskb_trim() ahead of vp->verify_header() in
+vector_legacy_rx() and vector_mmsg_rx() so that received skbs are trimmed
+before header verification.
 
-> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-> index ae05b1e58abaa..19647fa977757 100644
-> --- a/drivers/net/tun.c
-> +++ b/drivers/net/tun.c
-> @@ -211,6 +211,7 @@ struct tun_struct {
->  	u32 flow_count;
->  	u32 rx_batched;
->  	atomic_long_t rx_frame_errors;
-> +	atomic64_t rx_csum_sw;
->  	struct bpf_prog __rcu *xdp_prog;
->  	struct tun_prog __rcu *steering_prog;
->  	struct tun_prog __rcu *filter_prog;
+> diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+> index e902e78c5ff67..828bd61995b86 100644
+> --- a/arch/um/drivers/vector_kern.c
+> +++ b/arch/um/drivers/vector_kern.c
 
-[Severity: Medium]
-Can placing atomic64_t rx_csum_sw here cause false sharing on
-struct tun_struct?
+[ ... ]
 
-rx_csum_sw sits directly between rx_batched and the read-mostly RCU pointers
-(xdp_prog, steering_prog, and filter_prog) with no cacheline separation, so
-it shares a 64-byte cacheline with fields read on every RX and TX packet.
+> @@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, =
+int budget)
+>  	for (i =3D 0; i < packet_count; i++) {
+>  		skb =3D (*skbuff_vector);
+>  		if (mmsg_vector->msg_len > vp->header_size) {
+> +			pskb_trim(skb,
+> +				mmsg_vector->msg_len - vp->rx_header_size);
+>  			if (vp->header_size > 0) {
+>  				header_check =3D vp->verify_header(
+>  					mmsg_vector->msg_hdr.msg_iov->iov_base,
 
-On a multi-queue device, accepted packets completing checksums in software
-(such as non-TCP/UDP packets with VIRTIO_NET_HDR_F_NEEDS_CSUM) run
-atomic64_inc(&tun->rx_csum_sw) in tun_get_user() and tun_xdp_one().  That
-dirties the shared cacheline across other CPUs running fast-path RX/TX queu=
-es.
+[Severity: High]
+Can pskb_trim() dereference a NULL skb here when allocation fails?
 
-Using a per-CPU counter summed in tun_get_ethtool_stats() would avoid both
-the false sharing and cross-CPU atomic contention across queues.
+When prep_skb() fails its GFP_ATOMIC allocation with vp->header_size > 0,
+it stores NULL in *skbuff_vector while leaving iov[0] sized to
+vp->rx_header_size.
+
+For IPv4 GRE, build_gre_transport_data() adds sizeof(struct iphdr) to
+vp->rx_header_size, so an incoming packet into that slot can satisfy
+mmsg_vector->msg_len > vp->header_size while skb is NULL.
+
+Before this patch, packets rejected by vp->verify_header() went straight
+to NULL-safe dev_kfree_skb_irq(skb) and skipped pskb_trim().  Moving
+pskb_trim() first causes a NULL pointer dereference in NAPI softirq even
+for invalid or unauthenticated packets.
+
+Checking skb !=3D NULL (and mmsg_vector->msg_len > vp->rx_header_size)
+before calling pskb_trim() would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204.rfcv11.997=
-31.0.zakinko@snowrabbit.org?part=3D1
+31.0.zakinko@snowrabbit.org?part=3D2
