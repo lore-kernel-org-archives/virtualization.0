@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488655;
-	b=AjqtN9yYLqkGWUmVyhhbpO5WJfE+6WkFIyL9s6jrG5KaSa3LdenxDEVDXIq6ivslSia+
-	 2NazkvEYEiblXfvOkVY4Dk+KKCWSN+wlcTMveX89EIIZ0AsZ5zNMkxuMUEO0rj+dVbiRY
-	 lDiJdwj+By6aUJJpdGBwRgYYRxUAzTfTM7lo8QwhpcwpD8V8CxhEcViARzTioOd6EKvBh
-	 StbX/ygsPV4D1/LOURNtaKIqLNrorzubPE5Vwg7lrNjbTtFoGtwaQsqk8XC/gkY8lc3yu
-	 R1OVRb+6uOea88o1I4sISnpbDddbXnwbMP+77hueWBtIQN3PvD4PHdKGQS0ei2mLwNA==
+	t=1796491943;
+	b=V/SgKqPosZN0G3DTmyGr3sI+if3g+8b1sgR9/RsQU1Sqc1BFKPsAQK7sI6FWJhqtzmKS
+	 qBd1XLJKFedzBDrqwbKyPCJK8fjHvtOeHwsex1dF9S867o0D/O4uertGThe8ZHTyPPqm+
+	 tJUA7IiXx0VI2kQorlOWgreTfXF5Ut5GOpRihPOCPpwk9PPHVH9KkzbR/+pq4eRk/4+ik
+	 Mj3S+hk8EimdwpniepYIxCrGfMbJT7+akDPL1/hdr9A0hWUR4kViN2oXg23nEvmXC+fXt
+	 eUBOKN6IB1BFKLYfPyHFoIjun5xO09tbay0pySBnpGT9Z1FbhOVtJkFZeZle9tpV9DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488655;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=dcWrSXL97IF9fu5rs716q3FXeSiaePWwIkV3HXRLTFo=;
-	b=NONa6blgC6LEo/QX3dN0lbtYxUYxgI0NhNKSxQI2fYTx6SIc6v5K5VeAbTYw2XSEErES
-	 IFb1JXkvMPfW8Rd2N0sOIgn1iWp0thUXy0OAIhVe4/drBy1zRsiNqoqhNzZX+SeAyma33
-	 E1gOm17LHXauMD0yeVCo/xlEyvpRnTxoDVZ7Vgx7yfL56O5CjKNztwSVUSR/42mQ2aBrG
-	 1izlkM4b6r3NzZ66Xo7O1RAUCpeIiMxP1YXFTfXKPfhwiwVGd3+s/D0IlqhT4X98xzFGW
-	 BxnemsXfmiLitVJDtt3n3HT5Ik3B3Vo2gexCyGGsvs3I3IZ7nV5mKK/39f0AQTTrFzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491943;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IZ+31CnEHLnzOJAox05yCws4WvMlnUFRkx5M/XkwOJA=;
+	b=CAs4GXHgHZRcVMqcCVvfGRxUwheuZifwH7lPyu2tVadH8zU9m1yFrYq+R6WV4Erbb5y7
+	 5e3G31dQJR4IzpdCU95KdDfrPqJYvyp5U/KbKelpXW1DUm4a6bHWGcJP13qXTy/LeoZw0
+	 XjwOnYR58wBMWNlC31LvHICPe8aOYX6MviZFjlZU5OykQ+KGEGTW2wYK3ifL+z2WPRzMT
+	 y3H0i3/qji5aFU0ypzWqmCXP7DO+TRqtvLFiT2n18T+Z8OQGlPqFR6aZ8KgxIlqPKvK4C
+	 gHZyL3APi3BcbFNKWkmSmgssxEqd6+3SAn475BTy/mroU7VtGhtZHUFwjaTZAcmR7ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiaXPUwP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxSMPaLC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3183606A31F;
-	Sat,  5 Dec 2026 16:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412EF606A31F;
+	Sat,  5 Dec 2026 17:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiaXPUwP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9A351F0092B;
-	Sat,  5 Dec 2026 16:37:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxSMPaLC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9773E1F00936;
+	Sat,  5 Dec 2026 17:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796488655;
-	bh=dcWrSXL97IF9fu5rs716q3FXeSiaePWwIkV3HXRLTFo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MiaXPUwParnRn5eYLfcX7z7if6ohcjikUiWBSuWbvL+t9X/DzcrdnkeDnraX+ddVt
-	 DxuxN2JZ4+RDyMinFrTMpNnScc9fM4PNi+EUwA2Cl1PSxR396Yf7ewbDeE9tjavYA8
-	 dapZoXPbGoJYiCAqOZi/litCX7tZTzbKg04AcDbre9nEPz0PLMtFsaxgABuLARqbkd
-	 LaovzXUM0P3Shm5X3cU/aXe5afrlYQXzZ9AbzVH/XFc0bWhmk4mzRhVRBHYtl7yao/
-	 R0LbRD2yrRuQ0tCGdncXNfQjoPmdTyvefAcDn50WleTg6Ii4sGNtencLuBVMkRkwGg
-	 4IKjey5QYhsaw==
-Subject:
- Re: [PATCH net] vsock: avoid narrowing the receive queue length to int
-From: netdev-bot+sashiko@kernel.org
-To: ryosuke@ikotaslabs.com
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- arseny.krasnov@kaspersky.com
-Date: Sat, 05 Dec 2026 16:37:34 +0000
-Message-ID: <179648865425.3146.7234122413294045831@kernel.org>
-In-Reply-To: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
-References: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796491942;
+	bh=IZ+31CnEHLnzOJAox05yCws4WvMlnUFRkx5M/XkwOJA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=lxSMPaLCOtuozS4wpqIoYNndMTxZuB6yHr9mQlP3dqcm8/YdusfwjU3U2CixpiRbs
+	 E2Hk4dwdRxD5dbCvwb/J5PEIxdLsScyc4JAEyzOCIhuL403k3fz3f7phXjSH5ZY1pw
+	 2XBZhqCl9vRgcpiEzUidg87L89kHbvSwiUh47q3oR2mWMTb+I+Z5m+LHJlncUkt7LB
+	 vMYEbZ7sVuXzD5kXTXK4UKNX38XmtjIgBiJS6dO0/kUE5Ycl+6DAqa0j9fpgz9DXqh
+	 Nci6zy0tgwyCqBFTu6zcpD0beO7ZDJXH0Pv0T5Rji1gnUfNWn7f7r4dhMSrB5tUseM
+	 qE+NiZmndVz+w==
+Date: Sat, 5 Dec 2026 11:32:21 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Niklas Schnelle <schnelle@linux.ibm.com>,
+	linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
+	virtualization@lists.linux.dev, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH v6 0/4] PCI: Fix isolated function probing and enable ARI
+ for s390
+Message-ID: <20261205173221.GA978088@bhelgaas>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -64,92 +62,20 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250092@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Fri, Dec 04, 2026 at 03:25:42PM +0000, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 4-patch series:
+> 
+> - Patch 1: no issues found.
+> - Patch 2 ("PCI: loongson: Handle missing function 0 explicitly..."): 1
+>   potential issue (1 Low)
+> - Patch 3 ("PCI: Fix isolated PCI function probing with ARI and..."): 2
+>   potential issues (1 High, 1 Medium)
+> - Patch 4 ("PCI: s390: Handle ARI on bus without associated stru..."): 3
+>   potential issues (2 Medium, 1 Low)
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch is titled "vsock: avoid narrowing the receive queue
-  length to int", but it fixes only vsock_connectible_wait_data().
-
---
-
-vsock: avoid narrowing the receive queue length to int
-
-For virtio stream sockets, vsock_connectible_has_data() returns the
-queued byte count as an s64. vsock_connectible_wait_data() could narrow
-that count to a negative int, and its recvmsg callers would then report
-an error even though data was available. The patch makes
-vsock_connectible_wait_data() return 1 when data is available.
-
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 1d7d53542724f..3bfc0bf9bd1de 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
-> @@ -2468,7 +2468,7 @@ static int vsock_connectible_wait_data(struct sock *sk,
->  	if (data < 0)
->  		return -ENOMEM;
->  
-> -	return data;
-> +	return data > 0;
->  }
-
-[Severity: Medium]
-The subject says "avoid narrowing the receive queue length to int", but
-the SIOCINQ ioctl in the same file appears to narrow the same value. Should
-that path be fixed as well?
-
-In vsock_do_ioctl(), arg is an int __user *:
-
-net/vmw_vsock/af_vsock.c:vsock_do_ioctl() {
-    ...
-	case SIOCINQ: {
-		ssize_t n_bytes;
-    ...
-		n_bytes = vsock_stream_has_data(vsk);
-		if (n_bytes < 0) {
-			ret = n_bytes;
-			break;
-		}
-		ret = put_user(n_bytes, arg);
-		break;
-	}
-    ...
-}
-
-The n_bytes < 0 check only rejects error values. put_user() then stores
-the ssize_t into an int.
-
-With virtio, virtio_transport_notify_buffer_size() clamps buf_alloc only
-to VIRTIO_VSOCK_MAX_BUF_SIZE (0xFFFFFFFF). An unprivileged user can raise
-it with SO_VM_SOCKETS_BUFFER_MAX_SIZE and SO_VM_SOCKETS_BUFFER_SIZE, so
-rx_bytes can go past INT_MAX. That is the same condition this patch
-handles.
-
-When it does, can ioctl(SIOCINQ/FIONREAD) give userspace a negative or
-wrapped byte count?
-
-vsock_stream_inq_hint() in the same file already clamps the same value:
-
-	data = vsock_stream_has_data(vsk);
-	if (data < 0)
-		return -1;
-	if (data > 0)
-		return min_t(s64, data, INT_MAX);
-
-Would a similar clamp fit the SIOCINQ case?
-
-This patch does fix the recvmsg error described in the commit body. The
-SIOCINQ code comes from an earlier commit, so a separate patch with its
-own Fixes: tag may work better. Otherwise, could the commit message say
-that only the vsock_connectible_wait_data() path is covered?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA%40mail.gmail.com
+Let me know if these are false positives or if you've already sussed
+that out in previous postings.
