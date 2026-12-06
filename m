@@ -1,82 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796563662;
-	b=mOb/bGohalx93VXPyIxcRARuUA5n55y9QpTpwaQNZjmR9Fz9Po3OU5Lvlcgp2wWjs+W9
-	 OnlsB/26GfcUiSaWpZNPJPRONrXAt2MY8qzVchyyjRYX3Z76ixw7e4mvIICofwx6iar+a
-	 QE8y10+azE1ditDm4RzyPj2oZaSqkm9ljpzPNIFz79/UbvfZN4TOgGfWsGwjrjrrV+v4F
-	 HQJ01G+DoGyALN6xmG5bgMsNSMhSJlhKSLiaG7h/ELVxoZ50cH+kv5DCYtPCaVvzpHQSF
-	 pJyeyJM+O/K7iiTq5qvFsPzeHhi1mu02DbqFUTfDJQc2HXT64OBl2zuH9GLsPD0paPQ==
+	t=1796565146;
+	b=pnxP6ZsG0Ea32N4QUM+G9NU0ci6tST8RHAlruJCyznjdUeQEOWkKQcWxqauETKIsFbs7
+	 u0har15d622Trpu6hBv9sXVMePNd+KN5glVpAS9OrMmx27vq/Wyt7FBU8QMeRhnaSpQIr
+	 7tpTMhOd5C96vl4XQmNYA/Ta4TJTYG0bGwidVV/aaq9PIXoSyxySzbNIQ81HDik1ixpKJ
+	 c2yS3voXn3+Hy9qLs6YU46+zzToFy0vNZ/m3esOjX54piRMnGCjTJ6OWkYxlTfr4pa3RU
+	 8m3nSOGPyI/zggi/qPtKrjNPwGXA+WC/J6GfzqW/pRn2+08x9DpXn6TqBKxa6UuLJVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796563662;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OlC8E+jCSbLTkb8xBarMXd4JCEOa1cL91Qem/fYVtOs=;
-	b=dgCqSZtu+yu+YNd6+WKr8CFwjuR/kseY/Fr8beBDp4rXB+h+23ErTcZTLlN516xHSHZJ
-	 VC6tYuRUVIY1Wrp2AmQKQ4301n/ucqQYa2NnINDOKt5vIc9I+UDoRdRsEf2F4eMasMKa1
-	 mZ0BsnF2FTPcUu1VRt7spKOpX1IEX4YpUkON2pjhIhjQWTW6aS7U2lvWczwVeYaCOw4Cq
-	 4fCfeZK13p77d9Tqv21MeVb0s/Y8GaQVPPZYnmHzANaS8I55qSuCtNgX7Elgf/C2lVuek
-	 XHQpBT58EuF3x/BMaml/8CRmcAuq3It6XcEm5eJti2zaFtCi3nVtZ+EKOtOcrOJb+Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796565146;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DADB1XO/YMlrKYoEmUVsyKj1/Lf/NVZ7Wp5vDaZW9GE=;
+	b=B6zepnIB8mRx88jyoDW5K6mbjZqpwen5hIGOrT/DRc8C43Enhn/Opr7bJWXvXP4IXhc6
+	 3AerTjtvRSRaofJcTVTfD+j3H+ubKII0Mk73ut7Cw4kpZcHbTt16wStUgCpaQGnZrqJ+e
+	 vN/X1TSFWrgODndc+pMWrhViSrZNQLjBbTmVi42hus035giaIP8qNjpxfzWeHRz3FTQ2+
+	 TCI61+2AsUDHqhZatElfAwuktCwT/APH0Q6aQlGeG16K77tawTC70UtpA8QLD9t6WPnCy
+	 yCD+hITYBW8pz7ShHAJ8ox7lXaXBB/c53tatM6QO8qTNJLXk7EYkHfquR7tyTTApiuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IZndtGgS;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D86C606A332
-	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 13:27:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D86C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rd6Z8Wc0;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AAF606A321
+	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 13:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AAF606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IZndtGgS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rd6Z8Wc0
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so18982175e9.3
+        for <virtualization@lists.linux.dev>; Sun, 06 Dec 2026 05:52:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=IZndtGgS7I4I/Vv6ufiIJQiE+iG/IM5xc2AL+7/1P9YoYDQ9m7W9k7bIurFiDnFIemV2dysXPBTlG
-	 qGy72EkGnDC+UHHd7T63FsuOLydERIpUyD6Gm8E/X6vUiXC8yPGQoXYSWv+RmpX5ylSADCdviJCzrw
-	 qrvfGgl5YuOSiSlE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b1562c9e52-b7300;
-	Sun, 06 Dec 2026 21:27:38 +0800 (CST)
-X-RM-TRANSID:2ee96b1562c9e52-b7300
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1562909ac-d7268;
-	Sun, 06 Dec 2026 21:27:38 +0800 (CST)
-X-RM-TRANSID:2ee46b1562909ac-d7268
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	kvm@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796565145; x=1797169945; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DADB1XO/YMlrKYoEmUVsyKj1/Lf/NVZ7Wp5vDaZW9GE=;
+        b=rd6Z8Wc0VdwWBX9Po3lRijc1fz2HWLHr3KnG2BwSwdu5IMDtk2AovuRvbzeRz7Augs
+         RE/FQQdvw6pJd8Yu7FU1BnzVKzPcbVxH2o89kENYn1Qyy1bZqYSlouVPofMjU1FLo7lW
+         NfS90B10wGGhJM2q/oXJi/lx6r1l+zcDpcmRzDBSXaQPDSSXh7JH20MC0/HObuOg4KOX
+         +SkK7F4LIQsQXuin2+zKVxOFKZmY+prx/K1RSB9xn/04U3tWJknayLjMsMWtlvDWzYAv
+         npc1hZ87vsvscRdhfx/7PYqMGpT2UfkJrmJnH29o2QUag3RxWQFNWG3Rj4HcZ6tnZsCF
+         Kl+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796565145; x=1797169945;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DADB1XO/YMlrKYoEmUVsyKj1/Lf/NVZ7Wp5vDaZW9GE=;
+        b=Wl77yU1LTPiYPlUhvrMY0TuKMNvxGqYvMAvXwAMXZQUopK4l+XdWvzLrGXHHV4XTwu
+         SLdTiVnr+VjDS9wvLrjAXnho9otZfiwIOtVufn0YMtuvgP5nDWVAyPIea2wA5+oxUCcy
+         xIKsGcFKl9a0Q5J5D2gqMmsipcICknftoPNUhsJ+WTLDNkU5vOdfGx/35z/9sUlGC84U
+         GN9En2X2SxDQLnAh8DF44XlaujijCjPEhjQrzbGG63/d6zXqOges2YqlW8fyCEuxdjRj
+         qfnFvVrttshs+RiOtcN9K67bVVw8qcGWtqmlgl1Zi/oS9wPliQQ/uPwj2jw5T2TTj51C
+         aW+A==
+X-Forwarded-Encrypted: i=1; AL+hErGws1C+Hk/zAX6qZkS12HXnBzoMsG4YGC1HuflAIL40nreZKw1K6qZ3qvRZGCPau9HIl+d8x76VZ14M6XmeBQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9+ftlk+czk3hCNOCT+m79NXq5epTz152eufz0wDjDLDCSVlx9L
+	dvcHdfDJuxB8gv2P0Zj+TkoHdWmxCRb8ST8kBBW9agiuFW4NTuJYi7wR
+X-Gm-Gg: AZFdTZdf0mJVSJSRqZ9s1JrxpBZdZsxNv+dXUHdY72vLNZfSXphWYWhMwWmBKtigwgN
+	pWA1NJ5UGteP4DLcEWoEq2Ax9pXDpe5+Cp73k/sERaPRcEC0qZBdO+Ewf70HXwv6PjtYrvWas16
+	32rOBS6QQvirUkrt4K5cJ6EUq3HbMj8Vu18LwlW+lM54LnlGiAx/Vmh4g2PkBC481VmJ/0qNQ47
+	khE43T3ERw9R7TMAEAJd4QpOKjhSYePfaYmAZwOlGqvxLkPsT3TUztuEwV4c68Wq2gaZox4rgys
+	rlX8nhGQ4Zga6FpGxBUpf1EN3iA7808OstJl2WYfhc5E5t/Am3jR/HQZDoxFX9FblmSvfzDIFl0
+	Rgmix/WyCRS6965QhJonW9XPJp9dFBZGT6TWQVdgnsD8HzTZeRiOItxD9FPu1Rzhj1sxIdr2xHB
+	RMVTX03A8vdJbmxorjUBlIm6n6qpZOf+8tnU8f7UKC+HNZ08U2cYE4x7sCwR/cBOks5eSLmmVsV
+	vWkfh0NTGY5jl/Pw2orubt3o3SoIHumVBGtR6zL1ziUN2bsmfl2Uk85mr0pEYZlVeB71kWtBwp3
+	pKjlaFv5jUMuOmlGZ+yUok6d7+Ql
+X-Received: by 2002:a05:600c:a55:b0:4bb:e5d9:d42 with SMTP id 5b1f17b1804b1-4bbeb91f3e1mr156598975e9.35.1796565144459;
+        Sun, 06 Dec 2026 05:52:24 -0800 (PST)
+Received: from fedora ([2a0e:424:154a:0:edd7:fad2:eec4:4c5b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm17132693f8f.20.2026.12.06.05.52.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 05:52:23 -0800 (PST)
+From: Alessio Maroni <alessiomaroni0@gmail.com>
+To: Yury Norov <yury.norov@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Michael S . Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
 	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 2/2] vhost_net: drop TX packets with a bad header in the XDP batch path
-Date: Sun,  6 Dec 2026 05:26:36 -0800
-Message-ID: <20261206132636.17250-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+	linux-kernel@vger.kernel.org,
+	Alessio Maroni <alessiomaroni0@gmail.com>
+Subject: [PATCH 0/2] bitmap: add bitmap_all_set()/bitmap_all_clear() and use in virtio-mem
+Date: Sun,  6 Dec 2026 14:52:18 +0100
+Message-ID: <20261206135220.153130-1-alessiomaroni0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -88,47 +104,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When vhost_net_build_xdp() fails with anything but -ENOSPC,
-handle_tx_copy() puts the descriptor back and the worker retries the
-same packet at once. For -EINVAL (csum_start beyond the packet) this
-never ends: one bad packet stops the queue and the worker uses a full
-CPU.
+This series introduces bitmap_all_set() and bitmap_all_clear() to check
+whether all bits in an arbitrary [start, start + nbits) range are set
+or clear, and uses them to clean up open-coded find_next_*_bit() checks
+in virtio-mem.
 
-Drop the packet on -EINVAL and -EFAULT, as the non-batched path does.
-On -ENOMEM nothing has been copied yet, so send it as a single packet.
+Patch 1 adds the two helpers in include/linux/bitmap.h (with compile-time
+fast paths for zero, single-bit, and small single-word ranges) along
+with selftest coverage in lib/test_bitmap.c.
 
-Found by code review. Tested by queueing a bad packet followed by a good
-one on /dev/vhost-net for each error (-EINVAL, -EFAULT, injected
--ENOMEM): before, the queue is stuck; after, both packets complete.
+Patch 2 replaces the manual find_next_zero_bit() / find_next_bit()
+expressions in drivers/virtio/virtio_mem.c, resolving the existing TODO
+comments.
 
-Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/vhost/net.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Tested with lib/test_bitmap selftests (all 454551 tests passed) and
+memory hotplug/unplug cycles on QEMU x86_64 with virtio-mem-pci, as
+well as W=1 builds and checkpatch.pl --strict.
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 30ed1c8150c9a..107ee354ef90b 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -824,11 +824,11 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
- 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
- 			if (!err) {
- 				goto done;
--			} else if (unlikely(err != -ENOSPC)) {
-+			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-+				/* Bad packet, retrying can't help: drop it. */
- 				vhost_tx_batch(net, nvq, sock, &msg);
--				vhost_discard_vq_desc(vq, 1, ndesc);
--				vhost_net_enable_vq(net, vq);
--				break;
-+				pr_debug("Fail to build XDP buff: err %d", err);
-+				goto done;
- 			}
- 
- 			if (nvq->batched_xdp) {
+Alessio Maroni (2):
+  bitmap: add bitmap_all_set() and bitmap_all_clear()
+  virtio-mem: use bitmap_all_set() and bitmap_all_clear()
+
+ drivers/virtio/virtio_mem.c | 11 ++-------
+ include/linux/bitmap.h      | 47 +++++++++++++++++++++++++++++++++++++
+ lib/test_bitmap.c           | 38 ++++++++++++++++++++++++++++++
+ 3 files changed, 87 insertions(+), 9 deletions(-)
+
 -- 
-2.43.0
-
-
+2.56.1
 
