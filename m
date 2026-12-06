@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796584545;
-	b=C+4dGXTKKG7Crfjtd4mJ4QKBcP/JVe+H/LB33eq0sp8b8MyTfEcm4g5SXGJf7A4o4tYU
-	 hX4+9N3S+87SK+TVMXJBf/PGsQuLA+k+9unOD4srWju7TwA9SKd+UPjn4TaEyCMIBk+uc
-	 xjKeUMZ8etTr9A7T+c8LgzTO91xMRX4/Yl5zWQp8rlfqqfJXG0XlH4fSnntg4LceLOKFC
-	 EHobLryH4cGGcMdaz+ZWRbNW4/hZfOcUHlt7t+97F9wJxYTABl3hWzX3iStTniFo9Z63Z
-	 i41sW4hlF03j9yZg83umstCN/TwJjpa2QWRpXb36NKGllVnp5dv4h06SS6w1L63PABg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796584545;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=++3jc56ttI9sTl1ayI32aVcyfP6iGK1nijYt0QQAcOg=;
-	b=gU5r0emKJA29DE7V9NWQccxaQOPZoE+aPTlK4BNZuEFKwHCW8MtvmaSizfGbeaylvlWA
-	 bvjxxXT+NGoh+V4MvGzkR8sUm+kEYRpxIGBntniaLNvQvaQF1Rmvz2mjDJhKVwOrUJW0K
-	 s8Z2AffL8ouBvNYsr/qYdtWrBuhaVkFlntm1k3jrOAOZOaaCx2O9+33KD9PNzj0TMmXwL
-	 odKMiJr0TDMxqS+bhSVxdGqW/182ynOQ0wQbMsOtojTOTpOWn1ya2FY9sZIwaprpIsYOU
-	 bRwBjxVNXB82RfL3eK83Njs4V09KOzsBjTfTxvujgmF5315/25iPSq8gADzn0X/oDlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ma82ez1h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.137
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796597475;
+	b=L6lFatQWsmC5Kp+jZEoaDheNKn8bPfvT4YemYUxVDdR9ow9jA5xuRFS8QTm07mTHbd1a
+	 9Ce8FNKDrQ29la2sIVAcNqV541FPF88SreBLQ0/KknDrsHCWp85/zF8z973cR1BCH3j96
+	 QmkAYrhs3Bm+Tg8yJkN+P0xo3naB5ss6JG0bBecnkpRoRWoEiu8LUvRf+SBrL2JoVxEiU
+	 N1Yb9fozUyCotXHOoRPIahtP/LV7sxrUs1bBV4M2qbnhSDCMugACHqId/uXct5gONHGoA
+	 VVoOo+zPFhHWnbJxnCT4mVJJ0Jix/aHqDDwT36x60grxuLIV7A5QvmJIVlgOpbrudPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597475;
+	h=Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=TP9ak1KYdIMtwilYrc1MXHp8hnk08n4hVs83/L/eYBY=;
+	b=M/O4SYWMlzFiIVWOYf/spFmgxzaIRAJT5Z9lm/MaLoBabPrExv1rP6NiE244p/7w9QJL
+	 QdXDI7irp/9JwDRWTl4ozdeBkQ2obzYbqz0dP7+si9I+w9pWis+y0oYTC3V0l+PtmWSxL
+	 cwuUkftfYMW0kvdtVbVHKeOIcqR9UfQLJ8c8zdfIe74q3IwAkzfOgECZKCd51O9t+J4xj
+	 UalzdrS0dcY807OYYAC6qE44lruEtLG6X6eVvSImSD1u0GNNbCexoqaRq6L4shBh0ocTi
+	 UJ9E+TNAyGyjdW6O6Nr8C5XTD/6vl3Edsrh+lJOrKi3XUk1Urr2Xpjj96GkJEjE49hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJbZn9Lj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.137
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D05606A31F;
-	Sun,  6 Dec 2026 19:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA2160A261B
+	for <virtualization@lists.linux-foundation.org>; Sun,  6 Dec 2026 22:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ma82ez1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 116581F0092B;
-	Sun,  6 Dec 2026 19:15:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJbZn9Lj
+Received: from localhost (localhost [127.0.0.1])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 80B2640698
+	for <virtualization@lists.linux-foundation.org>; Sun,  6 Dec 2026 22:51:14 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+X-Spam-Flag: NO
+X-Spam-Score: -2.651
+X-Spam-Level:
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id E2uJnMGu9Kpx for <virtualization@lists.linux-foundation.org>;
+ Sun,  6 Dec 2026 22:51:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B70D540695
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796597473;
+	b=FtW2f25/vTc1++41gA1jDS4c3J7r7E4lFLvYTeh6U6vYyDztWw4jSU8tocf5PlN04LNv
+	 5K/B/mK+uxlGtm8mqa4BTDQAftaThKYDqHew3ND9sowBlJFe1lTybK/CiXTc0nQf/+O1I
+	 Z+lzM+AJEpnmq0qyyemsd4dG+eV3aMiiPJRH2pLvatrSHbkFQ+zvkpnedBhAL9JJKVRuz
+	 eFhMyAMPFAU+724QsxQVwA/z12mkUBJBRpt6nViYWyrNzMLhlgmAGP/b2dmMWLkZQ14QQ
+	 AsFgr3i00he4rK9bq4hUpofY1tRrflkMTipb5MH2/WznWs7A61gFiv6uzGWhy5ZTNSg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796597473;
+	h=Received-SPF:Received:Received:DKIM-Signature:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:Message-Id:Date:
+	 References:In-Reply-To:To:Cc;
+	bh=TP9ak1KYdIMtwilYrc1MXHp8hnk08n4hVs83/L/eYBY=;
+	b=bE+pl9Y9eAg9WIziQw5xpwi5YQawwKPFnVQaUvBWmlGxafAnnLh78A0yw+u5zYbyeWIP
+	 Aaiu8butwWPz4W75Enq8//WOxB2pzUhSk5xfSTf4Zd2/rzPKu7yemiv9yIbTctkH8GbWX
+	 o1ylzeh1kRgERGni6WQbXS3yUfj1vj+JiWdpSnfKuggGuT+Dp1Jm4LE5rNFMdPicNMJA1
+	 1xbSqs42xU2uPH96MUKAK3J6DRAwBBbbii9ZtirHe4VOwO3sMGwwwp2yIveiVU6Sa9lyb
+	 4mPEouXHSNiUi99OcYxODsKVlrRLBBxjPPVsJpCt9wKl2aBEbRIIFaMeZ6eAOdszCrw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJbZn9Lj;
+	arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp4.osuosl.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJbZn9Lj
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+	by smtp4.osuosl.org (Postfix) with ESMTPS id B70D540695
+	for <virtualization@lists.linux-foundation.org>; Sun,  6 Dec 2026 22:51:13 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 726FB618FC;
+	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261371F00A07;
+	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796584545;
-	bh=++3jc56ttI9sTl1ayI32aVcyfP6iGK1nijYt0QQAcOg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ma82ez1hp/AMdVeSkSWkdLxGyYpAytIx4kewpPVoSWULH3o3PQMe83mFn0YB80t5S
-	 DAEvy5D/KTGyI0bmcPnXqnnAkzMMqxj7Dg5o2oUPTTgVrrRR/exEYkC/0oT9K1pWCW
-	 sjzewLgmvmNWeRY+0vK+5xjgeHluKMSCkn/IWsqIteQCYjivP9bBwUF3UKQDTVlUBZ
-	 BiF5THRAcSRPXoe5l//1wfumGzaT8KhpLcNOZJ3/D947OOSa1erNRPGt7X4sVgd+zB
-	 aWh+/v+poZNDSMxp7RgMG9RUMWdQImk5n1/aAFz+cNSG2khLSvbNkis/yscliJgi4G
-	 l8/X1o8BbF/fw==
-Message-ID: <sashiko-outbox-252763@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET
- readable
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261205191532.24016-1-bugs@stellman-greene.com>
-References: <20261205191532.24016-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 19:15:44 +0000
+	s=k20260515; t=1796597471;
+	bh=TP9ak1KYdIMtwilYrc1MXHp8hnk08n4hVs83/L/eYBY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=QJbZn9LjTczj8B6WXrksjXvb18JbnkMGczgf/t0h1Z5u8LwDpLJZwPnHmnNbfDGnP
+	 2ASQQO9umC3dPXqAXNvSrAawJYNgngqyHAihGfB738yha0DrafWEu8cJ0k2byWgMRj
+	 wZ+J9m4Z9GoGrl2RNxxdeSifK73r37pE4B/hyMBwaQuLsIrUEwRTZgH6CHlDiuShbA
+	 zq0VAD5GL/7I4Sm7jFA7nD+siaBBZ37/y42QJ0VeasJAfowrseefO5s+O4skrZBxuC
+	 p2gayZKXJudyxyKj8zcWSVKVeMdqKTDzyMF1FvkvpVd/O3TiV5bJdiwSKa03CoAu6l
+	 szXWnNMCU0rsg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB403808236;
+	Sun,  6 Dec 2026 22:51:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,60 +98,50 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [GIT PULL] vhost,virtio: fixes, tests
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179659746964.2792667.16917927532621101099.git-patchwork-notify@kernel.org>
+Date: Sun, 06 Dec 2026 22:51:09 +0000
+References: <20261130105008-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261130105008-mutt-send-email-mst@kernel.org>
+To: Michael S. Tsirkin <mst@redhat.com>
+Cc: torvalds@linux-foundation.org, kvm@vger.kernel.org,
+ virtualization@lists.linux-foundation.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, david@kernel.org, elb12345@hotmail.co.uk,
+ eperezma@redhat.com, francesco@valla.it, gubin@cmss.chinamobile.com,
+ jasowangio@gmail.com, jhubbard@nvidia.com, karthiproffesional@gmail.com,
+ michael.christie@oracle.com, oss.patchbox@gmail.com, sashiko-bot@kernel.org,
+ shakeel.butt@linux.dev, shunsheng1218@gmail.com, stjepan.poljak@gmail.com,
+ syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com,
+ u.kleine-koenig@baylibre.com, virtualization@lists.linux.dev,
+ yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com,
+ zhaoguohan@kylinos.cn
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] vsock: vsock_data_ready() misses wakeups for 0-byte SEQPACKET
-  EOM messages
---
+Hello:
 
-commit 106a183aabbee899c69c3b97218d21d217c3c87e
-Author: Andrew Stellman <astellman@stellman-greene.com>
+This pull request was applied to bpf/bpf.git (master)
+by Linus Torvalds <torvalds@linux-foundation.org>:
 
-vsock: wait for EOM before reporting SEQPACKET readable
+On Mon, 30 Nov 2026 10:50:08 -0500 you wrote:
+> Sadly, a bunch of issues still left. Working on testing and merging.
+> Notably vduse is still borken, and v3 of a fix just landed in my
+> inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
+> 
+> 
+> The following changes since commit 5570a998b884c988dbe105430d7e2d8e9411e37e:
+> 
+> [...]
 
-This commit changes virtio_transport_notify_poll_in() to check for a
-complete message via virtio_transport_seqpacket_has_data() for
-SOCK_SEQPACKET, and restricts the SO_RCVLOWAT check in vsock_data_ready()
-to SOCK_STREAM sockets.
+Here is the summary with links:
+  - [GIT,PULL] vhost,virtio: fixes, tests
+    https://git.kernel.org/bpf/bpf/c/d06ce6f1eb5e
 
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 1d7d53542724f..8f3daee52d45a 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
-> @@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
->  void vsock_data_ready(struct sock *sk)
->  {
->  	struct vsock_sock *vsk =3D vsock_sk(sk);
-> +	int target =3D 1;
-> =20
-> -	if (vsock_stream_has_data(vsk) >=3D sk->sk_rcvlowat ||
-> +	if (sk->sk_type =3D=3D SOCK_STREAM)
-> +		target =3D sk->sk_rcvlowat;
-> +
-> +	if (vsock_stream_has_data(vsk) >=3D target ||
->  	    sock_flag(sk, SOCK_DONE))
->  		sk->sk_data_ready(sk);
->  }
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-[Severity: Medium]
-Can vsock_data_ready() miss wakeups for a zero-length SOCK_SEQPACKET
-message?
 
-A peer such as a guest over vhost-vsock can send a zero-length
-VIRTIO_VSOCK_OP_RW packet with VIRTIO_VSOCK_SEQ_EOM on an empty receive
-queue.  virtio_transport_recv_enqueue() queues the skb and increments
-vvs->msg_count while leaving vvs->rx_bytes at 0.
-
-virtio_transport_notify_poll_in() now reports readable because
-vvs->msg_count is non-zero, while vsock_stream_has_data() returns 0.
-vsock_data_ready() then skips sk->sk_data_ready(sk), leaving blocked
-poll/epoll waiters asleep until another packet or disconnect arrives.
-
-Also checking vsock_connectible_has_data(vsk) > 0 for SOCK_SEQPACKET in
-vsock_data_ready() would wake waiters on zero-length EOM messages while
-keeping per-fragment callbacks for packets that carry data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205191532.2401=
-6-1-bugs@stellman-greene.com?part=3D1
