@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796562261;
-	b=kmUpPJ+FOcXHTazpUe4jv23G4WxJrQYWaw7c1K5GVBxx/4h1FHk+MEcmh1K0rnK0QsuP
-	 TELn5e/cvTSX1Fo4AOhr8BFqelHD4R3V9zskl5rERgtFzJpqb0drrM6PqHidjTE4iTcKX
-	 JTFk2R1tIk//Wo4s15gIGc5AnKdbb6gbCo+5MYvE2BdtG8sBLbmDAbQMrsBLeywRKv6VJ
-	 uVfpjAArRAg4xR3eyf409uO7PF/UeOs9BR5Soq8iH3yBiXC3I0J94oo8xpzKx0EO4EOKu
-	 nUPcSn7N12rRdjaX1pK9r40uGcN7GPP20wb8O92+JR7xuD8KjNoj0NT8REvEgg1r2DQ==
+	t=1796563642;
+	b=QlLQPF9y/5W/KKNGJpKCBZzKfzPrjjsMp7RgW9xoQGyel4US4bTm1BhRB9v0C50PJmRV
+	 m/exzoI7avW/5RfADv5sRs/GyJo7g81u8AfRFl1ENo6sl+Epl3AGUZtCcd0zq/0qo0+aT
+	 2uCdvGct9L/qa6mE5kJYthIcPhFHH8chVsV8gtJFLDvx5RDVZ03sUYTHoNetmnaeX1WWg
+	 QKhNgWrPqMSn/bUoX31RoXnHXkHdaclAxXyv2oiDeNdRcl3XSjMVoCw4U7IooAzAgn63U
+	 Z8/s2+RWIIg9otX9ld0kbUvZ2rO4XkN4GYAAOw9BC272MwC/2Xo43aeZZdp0YD+/i5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796562261;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TEeOQlBxqEbc1654ILYy3uEcjiXUXe8zkseqdzu484g=;
-	b=Tza9eRy357UqxTy7z25PeOT6r2LF8litJDhvFCpvlp8qdy6HR/mzhPIvdcqEe8X7TnPz
-	 NTLXqso0WEiRfmV0jcgTuHNLEvfxkYjmNMlZPuSFp83XgcHDELLlIcJo8xAkL0Vz0U9SG
-	 aQg7z16EGecW+njE4D9of3opyPEVuaUVb2qDuAYPQGO/fm+cxbmFDt+tmewdaWHnuzrNp
-	 5klz0aJG5YGvo5swY0cI/42/6UejkI0YqPLqLi4Lcui6msltPa6ddPbGt1ehYopJF2cCS
-	 czJk9yDibs1tijtAmQsmK95Z5L2lW++b0JPg+3AVYjZxRaHXP927E0IXUIRO8+m+lOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796563642;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FHGHJc5n1tW0Lix0VD/riMu4uugnTtQ4s8ekLJ5ZAMQ=;
+	b=Kx/MxxeAfjD690BwJSAc1IJZ7H5Iat1SIcESvmzZwE79Guf6U1Z599y7y1mRlyp0b6bh
+	 cGncs3VbikoL6DE/S42DGFQdvYmOveXajFrB84Eurz1DsxYxEgvlBgOVx5L05GtNd74Re
+	 kpC6czIG0zOazbl/p9BW62oDldhuuS9ZejrAvL5L117YeduZmuCOmIMWipdKJ2HUhKjcr
+	 Lp+Uw0ePxhRwp0Mfr1cLSzxVPEQFdpwoU/K+esK1M8uXVY7+2ZBSCdukIRFnzQ4XeWrvA
+	 9F7ngDiPy/kqNP3lF8Vm+uiQjfkbELPj7uZYH5bSBj+bUMqf86RW9Dz3302ooSTwsOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8RQIZHn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D28606A688
-	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 13:04:21 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wXxP2r7n;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2EC0606A321
+	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 13:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EC0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8RQIZHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416931F0093B;
-	Sun,  6 Dec 2026 13:04:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796562261;
-	bh=TEeOQlBxqEbc1654ILYy3uEcjiXUXe8zkseqdzu484g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=S8RQIZHnGZvzLUT6NEFcbC9eAI/H/bm3QH0FVNWr+itwbYM76355wxtahbJtHb2hN
-	 xGqQhtIH8RW7+VcXg3itGcSwyPs1wPQVMxJg9oogfCxfmZu+sxEfHcLRspuJ0PCV/C
-	 wllDRecm+xpA0bS/1k+tsYvWAfUWBmtXlB+DgCqAzZf2dVv+dvMaabbn67xJ4O2Kd2
-	 uYJHWODdnjJDB43cU2ShPM1ka/tIAXnmqFalKs88QKhMtzcsq2BLpdEuZFfR2H2PNb
-	 Jy3cz9mHsuyBxuMfpqP4dmJAMXWQIJxxXBGuRnD7JSgKEoolrJ0zrpBEtllcqYBtQv
-	 BzRUBGazyRwXA==
-Message-ID: <sashiko-outbox-252438@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/9] vfio/pci: Per-BAR excluded ranges
-Reply-To: sashiko-reviews@lists.linux.dev
-To: mhonap@nvidia.com
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261206123843.1727988-1-mhonap@nvidia.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 13:04:20 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wXxP2r7n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=wXxP2r7nWSgkIe7K7mI7habK4CuOah8NKFCQ0P8SjnVy+wZBIZnVanlRHUyIjmeq0tYNn4yZ31OzZ
+	 CVhb+4QQBIb7iut0ZfIut0DV+jzEgLD/GLengjCjlG4rXQh6b4i2/25LAquozmo0HQJokd+p3++07n
+	 8JUDm0pbx0D7kQ5U=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b1562a4056-ae623;
+	Sun, 06 Dec 2026 21:27:10 +0800 (CST)
+X-RM-TRANSID:2ee56b1562a4056-ae623
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1562909ac-d722f;
+	Sun, 06 Dec 2026 21:27:10 +0800 (CST)
+X-RM-TRANSID:2ee46b1562909ac-d722f
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/2] vhost_net: do not spin on TX errors that a retry cannot fix
+Date: Sun,  6 Dec 2026 05:26:34 -0800
+Message-ID: <20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -59,15 +83,40 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 9-patch series:
+When sendmsg() or vhost_net_build_xdp() fails with an error that a retry
+cannot fix, vhost_net puts the descriptor back and the worker retries the
+same packet at once. The TX queue stops and the worker uses a full CPU.
 
-- Patches 1-7 and 9: no issues found.
-- Patch 8 ("vfio/pci: Add per-BAR excluded ranges and put the MS..."): 1
-  potential issue (1 Low)
+Patch 1 drops the packet on -ENOMEM/-ENOBUFS from sendmsg() (e.g. an 8MB
+frame on tun). Patch 2 drops packets with a bad virtio-net header in the
+XDP batch path.
 
-A detailed review has been sent as a separate reply to patch 8.
+Trade-off of patch 1: a transient allocation failure now drops the packet
+instead of retrying. With 10% of order >= 3 allocations failing in the
+vhost worker, a guest TCP stream went from 104 to 42 Gbit/s; at 1% there
+was no throughput loss, only some retransmits. I can add a bounded retry
+instead if preferred.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206123843.1727=
-988-1-mhonap@nvidia.com
+Tested on x86_64 with a program that drives /dev/vhost-net and queues a
+bad packet followed by a good one: before, the queue is stuck; after,
+both packets complete.
+
+The issues were found with the help of an AI coding assistant.
+
+Haishuang Yan (2):
+  vhost_net: drop TX packets that tun cannot allocate
+  vhost_net: drop TX packets with a bad header in the XDP batch path
+
+ drivers/vhost/net.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+-- 
+2.43.0
+
+
+
