@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796560778;
-	b=pht6WyzKFKTMDV88GFFfBE3Ui5o1YV0D03eJ19JhavUPdWw3fNbQWH9lXYufgY2RcFyZ
-	 pFi0KvCRcrNGnOu374/UH3MzRkv+k3gKI/P2Bu4ho4X7GSByz+pMal9fvSykK/ERc8Sbm
-	 c25PM5b3cSM+a0SEwuaHoBdK74VvcDUT8UKuFvbdFEXAj05GfKmk67gMEPe8Zjhy/nwkX
-	 Zdprk+VIfTyTf4dfoIgFDi1Cyflz8+Ld1ep34B2kzutTb30oHkHuWalIdwe0UklMlJ6ad
-	 qg+jb6fw5OHm+ukNfMJwss/GJU54J4aP0KNcZdFcKp9J3Cb7hXiQGIY5IHzzU/9VDMg==
+	t=1796560784;
+	b=l3ZHo5nUwFCT4osVQNjErmn8VAj32rDiEzdoF7II3k1FUavffuOV/irnPVVPs5ubsiso
+	 wnDcn2FtBGGS4fbDDysJ3L2eZNUT3JVUHxfYKyo0IMs5aQ8BnXZ6rYc67cO0aQHTdUMpB
+	 D1Gex42ISkhyFPZO3cJlu78MTs/DQV4ubJyZRH65ZaoK+oNsFzkHkAPh28+IjOPF0dPeg
+	 gqwUGjopmZNHoVJIqN/8y7ztMrChjGJeOW59/q70v0AL9bqkpBLcDFe/tN4S+7puP+PYb
+	 8jMVqFQV77E0BQR6dA/Kk1eDl9NQTItESP03ch4nXcTH8YEmMCLxkemsqBJSLUelHng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560784;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
@@ -26,81 +26,81 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pX2bq5OTbIsILkwmRwZanLoSxCSh98fGELU00YpWwH8=;
-	b=KLYtCk+ZXr8MHv8mIImt7ZF7dL6UqrsPU52W5kLTSuJG1NordUfFEkj0Ezu4w6szoD9P
-	 PLm4YdAeSj05a5oMd/lco1G6PTCjKZwu+tuZgBnwNu36eKtwjz0EGnGGSPuuaq6IlSHew
-	 n0LoTkVQFNMwnn2UWJy3EeCYZ18Z+VeNZkkRJoHPv82YjQouHIURGVaoYTWQp5oXl5DS6
-	 Hz9YHVmehAwmWPESLdQbMooFGM8lkm5xTLY8H4YNqBZjLcXe3MpH8hUw4iYf3qOfCatD2
-	 1wNqgDD6orn+CYIdcdphav16t8hIZ9gM0jLy+76N+0IVb6ozJga0Z4PJTH/dipn9SIw==
+	bh=8vnlAVK7VqgnS+YHB++RUUxK8gzBVXzwcvLN/cP7eTY=;
+	b=HqX/JjKCPBLSygi7MWt0GIZWg396MIXw2IysbSfoYYvPfJAts3ax+9KeEpQ85pdsOxSD
+	 G8s2ZFyqyVgzjkk9GuxqJfgCYkYUBja0Z2lhOWDMxa7nf5RVCjvQoV5U79kW1AmKy+PfN
+	 0ojwYjTAh58UmZds6MzNwuWPKR4AUK9aMCSRqknkL5R21fizhwyvC3ceOCYQ2dD1pJUDr
+	 Igrkp8m1fJ9rR7Ns8Ft6ZMgqGWpbBhY10/VjzVC/M/kLUfXLo3gBPJ90zZd6ZmyEaMIkI
+	 Eym3Oy24Tro19QIT1camVd7WfDO2SC+UE2IiscGvMMI/agK3TIeyLwUEpMneDST6nLg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cQ6aDVzE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.35
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013035.outbound.protection.outlook.com [40.93.201.35])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UxcF2ZYF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.51
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010051.outbound.protection.outlook.com [52.101.193.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C94606A683
-	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 12:39:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C94606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283E1606A685
+	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 12:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 283E1606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cQ6aDVzE
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UxcF2ZYF
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jifysFk6V8CcvD5GSeIM7iqQZqPaOl5zf1xEjyrTjjm1WT2xx7v60qoxijUQWAsnpXwnxq28rfQ8ZcfEIQyva/GEvjdAimTQ0mVnndQvt4X5IyzSXRSABfG7z+YWNjAEgsjRii7+a51gkfQqQt5KZQsuffWqXY60atYlShE3cirsCjD2L/4RFMCQaUBMHOTl5PYnk1S0vaORlpKAd0FTI856Pxy2Xhpt9bEddBer5NZ1UV4yWRc6XFVxb7ABN/fv8tQ5FpOFssRqFw9+LNes5ZdJucmOOSfgNQJpJX+e4yllJgl4e5sJnYwD3L+/Au0JYO+QWn+Plsp1kWiY7HhWbA==
+ b=JiXXnb81NJ9xRZknZppOLt9GXkj9sdP/gA87+J5JesDmLDB42SYOtuzO7zV+rMRnK5kAh+01LMDcJDmwH0Yerg/z95DKItFPE/6QIkyQZwoYWGHbJ3rYKwzdRlCeGDY5kbijM2xBJgMz7a6HTYGvLRyZ8CdPKYLe8ouuX/5cbjkGvqvgQl0vzYo6Oggtf7Sd9oDK7wTh+Z5fl9KG/9VRl6s9HoSugNi7Q9Dfc5n2GJQ784QjnWteBG56Qehb9ZcpsIj8AxAXrSwP1dyW33NMB90ftEOPDRTP8JR3gxTfuPC1ii/IwkHDMMhlHQ3FDysk8NXY/DkvLekZtrgEjrKKUQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pX2bq5OTbIsILkwmRwZanLoSxCSh98fGELU00YpWwH8=;
- b=HkrpXOpp3IPJeokLN+HvIVc/oembmEMhNrrKbvdwTXvEk4HNzZuXK0rNthw8mY2TZUI8LhZg7sZiPYhykD6mR/wakp69sH1SSou6y+hT97Xy3rf4Q+PocsjQK681CKi+FvZJRiT9wAUaVukaeixa4esLVrLfTVqae1aI5ueHmgg3cpFwrXPDenMNnLgqwIjQFHOeJTBL/twkHLdTZ+dO7ziUGVkZV0BWhRjFZJGcrHvff8mpvofExgdt4Afceny3DpH4Bo67LRWHm3SbObD4cye+bO1cXRZPc+26Fs/w+L09S/vBR017gRWAracFx83vOxc5yOPG668f74gYXIl7Ig==
+ bh=8vnlAVK7VqgnS+YHB++RUUxK8gzBVXzwcvLN/cP7eTY=;
+ b=pZ6iSe0rS/UzbY41sSGNnRvpR1otHMx9X2fCdQvTCjVnAtjH756xqkTn46KumTdSJtDCFL6HGar3VRTqagGAwYosqRaaQ2b4N/gTQ2SnxlAOOHJCoAAyGnAlrBsRSezHYs7Rs/ldAACHO9QHXQDcPiVbx7pixvaFaSSjf/bABHqPslzUHqNYii8NbEe5yQR9Nm11/z0rvWrSsi2btodFOgFLfQXIZFnR+aOBHZKoPxMyu9DMAbfzOZ3qAzWeV5APYndEJcq0ZKFhb2veyYfehpXKEPGBIftaZnviEj/JoqwXU/Do4jw2PFt+zFMXetaMAiPnkrr3GQVQ5KtgGaRxdQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ 216.228.117.161) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pX2bq5OTbIsILkwmRwZanLoSxCSh98fGELU00YpWwH8=;
- b=cQ6aDVzEBOvSMs89V6udU4xrnDGZqwKnErUBVQsjEehCi/MGDZie9xiyoUmDM7DWlnMfzk4vYmK+IrSjoruwsy9d0Ps3FSHmwuKv3I63VnISb8hWbTNZAODCB9Dw1AuDC4KcCzs/LTOu2GTG691b1+RDsvhB1u3asql7OSNygLedmH4NaJf2Sh77R8WGbIwB9v/u5RMmkFMyqqcQb1UQk5lOfpRFErDHDSU7zno6sb6rEAnPZMB5ngEJ3ycS7nPyJNF3Lju6BxEgGG9voSVecdeiOVla4upT9SkH55tf/gtl2tETZidroE6ZwFbfkTn7NxcgkARxlds7ekLDPF4HlA==
-Received: from BN0PR08CA0009.namprd08.prod.outlook.com (2603:10b6:408:142::13)
- by CH0PR12MB8579.namprd12.prod.outlook.com (2603:10b6:610:182::10) with
+ bh=8vnlAVK7VqgnS+YHB++RUUxK8gzBVXzwcvLN/cP7eTY=;
+ b=UxcF2ZYFNL82gZmrjhS0p7Vjm6O5H/UrvZVnIWKuoc60t8oG9z1mDiqGUQLy7Ntr5d/oeYTBPONIE3BbejuMyKVkU7c9SNx1VnUjOjV2AY9YFbdXVDCApYu33YYP2CBcgyHzd5g/tDaq35iAsXSOugYTFhoG1CTjUE/k666IL5RW998PBI3MWIeW+xTzifsNY1SYcr0L9qgqEs2ZC1i5Y2M5Bfh+0fy876DLhn6a21zSLAylNrERfzKxF+Qx8deDLQHcKty8Reog3E2vwswDQVeC91ijIOe6bPjQRe3FO8lNAaEx5zHc+oTzq8Ywbe3KTl/fg1FomB7GuE4loicqbg==
+Received: from CH0P223CA0002.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::21)
+ by DS0PR12MB329683.namprd12.prod.outlook.com (2603:10b6:8:4e9::15) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sun, 6 Dec
- 2026 12:39:24 +0000
-Received: from BN3PEPF00022BD4.namprd03.prod.outlook.com
- (2603:10b6:408:142:cafe::95) by BN0PR08CA0009.outlook.office365.com
- (2603:10b6:408:142::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
+ 2026 12:39:36 +0000
+Received: from DSM2EPF0000000C.namprd02.prod.outlook.com
+ (2603:10b6:610:116:cafe::19) by CH0P223CA0002.outlook.office365.com
+ (2603:10b6:610:116::21) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Sun, 6
- Dec 2026 12:39:24 +0000
+ Dec 2026 12:39:36 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
 Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN3PEPF00022BD4.mail.protection.outlook.com (10.167.248.102) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 12:39:24 +0000
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ DSM2EPF0000000C.mail.protection.outlook.com (10.167.23.6) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 12:39:36 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
- 2026 04:39:11 -0800
+ 2026 04:39:23 -0800
 Received: from nvidia-4028GR-scsim.nvidia.com (10.126.231.37) by
  rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 6 Dec 2026 04:39:08 -0800
+ 15.2.2562.57; Sun, 6 Dec 2026 04:39:19 -0800
 From: <mhonap@nvidia.com>
 To: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>
 CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
 	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
 	<linaro-mm-sig@lists.linaro.org>, <mhonap@nvidia.com>,
 	<linux-cxl@vger.kernel.org>
-Subject: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
-Date: Sun, 6 Dec 2026 18:08:36 +0530
-Message-ID: <20261206123843.1727988-3-mhonap@nvidia.com>
+Subject: [PATCH v2 5/9] vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a range
+Date: Sun, 6 Dec 2026 18:08:39 +0530
+Message-ID: <20261206123843.1727988-6-mhonap@nvidia.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206123843.1727988-1-mhonap@nvidia.com>
 References: <20261206123843.1727988-1-mhonap@nvidia.com>
@@ -119,69 +119,184 @@ X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD4:EE_|CH0PR12MB8579:EE_
-X-MS-Office365-Filtering-Correlation-Id: e2fb71a7-e21a-4257-ecf9-08df5395f586
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000C:EE_|DS0PR12MB329683:EE_
+X-MS-Office365-Filtering-Correlation-Id: 505ad676-c895-4e61-50fe-08df5395fc83
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|22082099003|10067099003|261026121527099003|56012099006|261026140227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261102130727099003|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|11063799006|261009223027099003|261021123027099003|261021121427099003|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	lPkPJBlRNMfIZnERQDRSjlnhG3OmoB3FmZqxqkFNYVbUYN2qr7Og3RM5a8QLHt2UU3abjhAjxWo7agZBLGAhsD4YjM6zDseXtpB5RgRv7lKtAs+cjQPAueTD48/fF4/PSS4PLvcKScIVo3xMLFSYZQhZQ+z9BnaBunsuuzIGux4318TO5kbqQIk80SJOaK79clZ9NSuFNSIL8dZXcE6w14jaTAPVeevEzIuTcAYzjIl/Vk+R7M8Sub5Gmjkn4I4D8oru+iYHAZMyTjFxX/SrjSCgYDKy5fAcmwDLI3deUfFr3lAxZhu0lDgJellU8CM4IMH0edQc8qGQCRoTwZpMnqQqx70TjfsUqWaifCrYax3v6l2MguTDl78Dx1cPuEyQZyU1RdoUQdCKHHIkTNzwYuaaOlVwhwIhJgsIe443Xe9XkjWbMt3Y3x6VjkeOi9/u8RBFsWm0Po248uRHeYzHkobSEjg1zIMH8dAYpM7d2xG73mHf/gvRRCF+NOX5xtI7h+deaSqzBc78kR8Z0nwSLOCMGdRnoCCiDF4sq3mqsK20XEYP8mbrDLPp0vKfO9PIjO4t8H3oNlVC4hxThz069hjaozdduXhI7ikAn/yZ7MRa0tJL6jMD49lHoVCn7cdn5tUXaHJU5A4XV+hayNs5SO/5171lu7IgARy0XBE24pSaCDYzyy44vgvw6WS86tnFPecarf84T+ymsTyKpu/HtA==
+	WBzGb0EaMYu19SVY51ArwYK8ja/FaSp8VLqfatBE4vLgWovuQicA71K+dt9gdaKCJZT3NwcJKf1ZF7BlGJ6XiP+b6zO45V3Nfm3cmkDDcG2ZEpl9jvFiI63sqw9h5OFxUyqT3dg7OdlmtNGpsHhZJNmqKk12EKQliGCsg7Wan+ny4dYec2zYnL6u7hS9qsvdBbkgrOPc2yVHsljbENakwVsAnG35guM9rEmjdKwIIdu2Vi0XpgurgG/zN0oEpPwVAiF0jmoh8zo8fK8YBkm15UUOMGOFc4jvE/CDVvqd7F2LQdWYU+TdY1hJF9Wl1uN9p8OTPwEtt0KxvG6Z9YSq76LWyyvICaO9CUw/7sLVXnioWEZq+f82v4vIIbuwp8rZU8j6zdq3NIC7ZXR8e15IfKQ/fvePEU9bISaBR9YvY1AkrsN43o4UarXVnokI1MS1cIPYntnfsxsY05rRCRd4ZIwor8PDvTrFo1Zd17Ta/Mu9lg1A1h78qT5zecO0OWy/wV4V2rViXmASOoXnyJ/XN+XVea8/4hdYOV3BbrCrhtuKtmtpY17H7269qUGwBNOm5Cu9mtmQ38NbY1glp5lL6vZs3JUNjrTOjql15tTCYLYdf/zVu33TpL5B/x5MwDjj1qHpo0sQdfwZofT0c2qPG4dybGgbTYpPxppxQ8fk3K+DSxaRAnqplMycIlcm3OEUtVibo5oVg24OWhYt+hghtg==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(22082099003)(10067099003)(261026121527099003)(56012099006)(261026140227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261102130727099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	YmlQAHfHBX8ToSfYcwjzDYpsFODph2zfrYIz48ABWOl1RyldLTGSwsZWp7PGSuhlY2w/L/iC0gdMfaPdtrvVXjw0c3p99t8n/IuMO70ddLLPJ4TTzgMP6x3qIDwTySE2XUqABfBq8kGiDAPb9DDUYzeKIsk+cDwlOKpYUlggSZPJMn7r0UnGXWrzDtVdD7lKPnB8jmvW7Nhi2IMBXEyoUaQ9GEGyEA6WimDjTG6Y/3xCOWkEBDPAgp9cjXMArthVUNAxLxb+kQwjZok3VGNzpD8FtwOCUkRNBkKRn/RTERhWg6tTVOkJVCthmnvJghXgjJ8QLpfkgzC5Fjn7fRUd+TPbRJFG3Asy89hSefk2CbFpJq7awKwK9p1lHKdqDBWhzFKUNvfMTY3m1OAg/UsOTuE2N8ZKxqSb5AxleS2R9DH9CMw09wCnM8Vn4kt6ZbwB
+	Mz8M0o5k7HYpdDmGwYW0AgHeTqxih/+2xBGl3T2WFOcBuZhnYvRN9fQlpSSQQcGCNtT8ouda4PgsXPnAeX9vingmjNfTWlfK93XmVPklKiL4JMyVp8c72P8iXmM3L2Ds/fegAVqiWe+rwvMAKyJZvwblDTbkqVeAWpYY+nNIsbRKKgnTVAJfdZ9Djf3Zmih1t5NpWjc4ftCUcvre1mDxB6Qri2PHvLEgqIGY9i10p6EG/t+dJ2El+CpjZSiAA0z/8qMT2u4sxhuozkX2B2Fw4Q82h7FJZ5EkCqHmWlg9hFRZtEkrBYMh4kzl4x1tOvP7R3kfv3xkmMUsqHcWLlbTWW1bg3PNpSUlcJZg9Y6VxCYtir9wWzbZuTB1meOnrp6Jue+fmE8iYP3uC3vyml95UV2FMgZ/HcAD97htDfybsq2tPIJDgPxRM6tITb8TO1w2
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 12:39:24.2573
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 12:39:36.0330
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e2fb71a7-e21a-4257-ecf9-08df5395f586
+X-MS-Exchange-CrossTenant-Network-Message-Id: 505ad676-c895-4e61-50fe-08df5395fc83
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BD4.namprd03.prod.outlook.com
+	DSM2EPF0000000C.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8579
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB329683
 
 From: Manish Honap <mhonap@nvidia.com>
 
-vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
-it has initialized igate and ioeventfds_lock. vfio_init_device() does
-not call .release when .init fails, so the two mutexes are never
-destroyed.
+A BAR of a CXL device can hold the HDM decoder registers as well as
+the MSI-X table, so vfio_pci_core_do_io_rw() will need more than one
+excluded range. Replace x_start and x_end with a struct range, or NULL
+for none.
 
-Destroy them before returning the error.
-
-Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions by default")
+No functional change.
 Signed-off-by: Manish Honap <mhonap@nvidia.com>
 ---
- drivers/vfio/pci/vfio_pci_core.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/vfio/pci/nvgrace-gpu/main.c |  4 ++--
+ drivers/vfio/pci/vfio_pci_rdwr.c    | 34 ++++++++++++++++++-----------
+ include/linux/vfio_pci_core.h       |  5 +++--
+ 3 files changed, 26 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
-index fcbb2da860e2..92887de0c83c 100644
---- a/drivers/vfio/pci/vfio_pci_core.c
-+++ b/drivers/vfio/pci/vfio_pci_core.c
-@@ -2181,12 +2181,17 @@ int vfio_pci_core_init_dev(struct vfio_device *core_vdev)
- 	INIT_LIST_HEAD(&vdev->sriov_pfs_item);
- 	ret = pcim_p2pdma_init(vdev->pdev);
- 	if (ret && ret != -EOPNOTSUPP)
--		return ret;
-+		goto err_destroy;
- 	INIT_LIST_HEAD(&vdev->dmabufs);
- 	init_rwsem(&vdev->memory_lock);
- 	xa_init(&vdev->ctx);
+diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
+index 40bdb83cd8e4..31e68cd35ba1 100644
+--- a/drivers/vfio/pci/nvgrace-gpu/main.c
++++ b/drivers/vfio/pci/nvgrace-gpu/main.c
+@@ -788,7 +788,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
+ 		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+ 					      nvdev->resmem.ioaddr,
+ 					      buf, offset, mem_count,
+-					      0, 0, false, VFIO_PCI_IO_WIDTH_8);
++					      NULL, false, VFIO_PCI_IO_WIDTH_8);
+ 		if (done < 0)
+ 			ret = done;
+ 	}
+@@ -929,7 +929,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
+ 		done = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
+ 					      nvdev->resmem.ioaddr,
+ 					      (char __user *)buf, pos, mem_count,
+-					      0, 0, true, VFIO_PCI_IO_WIDTH_8);
++					      NULL, true, VFIO_PCI_IO_WIDTH_8);
+ 		if (done < 0)
+ 			ret = done;
+ 	}
+diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
+index 5cd033b78093..36ad643f7196 100644
+--- a/drivers/vfio/pci/vfio_pci_rdwr.c
++++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+@@ -127,17 +127,19 @@ VFIO_IORDWR(32)
+ VFIO_IORDWR(64)
  
- 	return 0;
+ /*
+- * Read or write from an __iomem region (MMIO or I/O port) with an excluded
+- * range which is inaccessible.  The excluded range drops writes and fills
+- * reads with -1.  This is intended for handling MSI-X vector tables and
++ * Read or write from an __iomem region (MMIO or I/O port) with an optional
++ * excluded range which is inaccessible.  The excluded range drops writes and
++ * fills reads with -1.  This is intended for handling MSI-X vector tables and
+  * leftover space for ROM BARs.
+  */
+ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ 			       void __iomem *io, char __user *buf,
+-			       loff_t off, size_t count, size_t x_start,
+-			       size_t x_end, bool iswrite,
++			       loff_t off, size_t count,
++			       const struct range *excluded, bool iswrite,
+ 			       enum vfio_pci_io_width max_width)
+ {
++	u64 x_start = excluded ? excluded->start : 0;
++	u64 x_end = excluded ? excluded->end + 1 : 0;
+ 	ssize_t done = 0;
+ 	int ret;
+ 
+@@ -204,7 +206,7 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	struct pci_dev *pdev = vdev->pdev;
+ 	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
+ 	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+-	size_t x_start = 0, x_end = 0;
++	struct range x, *excluded = NULL;
+ 	resource_size_t end;
+ 	void __iomem *io;
+ 	struct resource *res = &vdev->pdev->resource[bar];
+@@ -224,20 +226,25 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	count = min(count, (size_t)(end - pos));
+ 
+ 	if (bar == PCI_ROM_RESOURCE) {
++		size_t rom_start;
 +
-+err_destroy:
-+	mutex_destroy(&vdev->ioeventfds_lock);
-+	mutex_destroy(&vdev->igate);
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(vfio_pci_core_init_dev);
+ 		/*
+ 		 * The ROM can fill less space than the BAR, so we start the
+ 		 * excluded range at the end of the actual ROM.  This makes
+ 		 * filling large ROM BARs much faster.
+ 		 */
+ 		if (pci_resource_start(pdev, bar)) {
+-			io = pci_map_rom(pdev, &x_start);
++			io = pci_map_rom(pdev, &rom_start);
+ 		} else {
+ 			io = ioremap(pdev->rom, pdev->romlen);
+-			x_start = pdev->romlen;
++			rom_start = pdev->romlen;
+ 		}
+ 		if (!io)
+ 			return -ENOMEM;
+-		x_end = end;
++		if (rom_start < end) {
++			x = DEFINE_RANGE(rom_start, end - 1);
++			excluded = &x;
++		}
  
+ 		/*
+ 		 * Certain devices (e.g. Intel X710) don't support qword
+@@ -257,12 +264,13 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	}
+ 
+ 	if (bar == vdev->msix_bar) {
+-		x_start = vdev->msix_offset;
+-		x_end = vdev->msix_offset + vdev->msix_size;
++		x = DEFINE_RANGE(vdev->msix_offset,
++				 vdev->msix_offset + vdev->msix_size - 1);
++		excluded = &x;
+ 	}
+ 
+ 	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
+-				      count, x_start, x_end, iswrite, max_width);
++				      count, excluded, iswrite, max_width);
+ 
+ 	if (done >= 0)
+ 		*ppos += done;
+@@ -336,7 +344,7 @@ ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
+ 	 * to the memory enable bit in the command register.
+ 	 */
+ 	done = vfio_pci_core_do_io_rw(vdev, false, iomem, buf, off, count,
+-				      0, 0, iswrite, VFIO_PCI_IO_WIDTH_4);
++				      NULL, iswrite, VFIO_PCI_IO_WIDTH_4);
+ 
+ 	vga_put(vdev->pdev, rsrc);
+ 
+diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+index 2f3fa2787737..d311534b185d 100644
+--- a/include/linux/vfio_pci_core.h
++++ b/include/linux/vfio_pci_core.h
+@@ -18,6 +18,7 @@
+ #include <linux/uuid.h>
+ #include <linux/notifier.h>
+ #include <linux/pm.h>
++#include <linux/range.h>
+ 
+ #ifndef VFIO_PCI_CORE_H
+ #define VFIO_PCI_CORE_H
+@@ -196,8 +197,8 @@ void vfio_pci_core_disable(struct vfio_pci_core_device *vdev);
+ void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
+ ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
+ 			       void __iomem *io, char __user *buf,
+-			       loff_t off, size_t count, size_t x_start,
+-			       size_t x_end, bool iswrite,
++			       loff_t off, size_t count,
++			       const struct range *excluded, bool iswrite,
+ 			       enum vfio_pci_io_width max_width);
+ bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
+ bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
 -- 
 2.53.0
 
