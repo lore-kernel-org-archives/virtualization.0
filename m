@@ -1,66 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.212
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560569;
-	b=FCYyz7KxHNfWFefHG2vfS8Iq67SEhkIEummWRjYWP6x02mbVgMJvQQ6l8EJkC7+BkIlQ
-	 9NPiF46lf1bEp0JhCnSX1qyExl8J7Z/rX/lj1NfTjHyG4SWlQZwfX0psyB8dZ2knPcCm6
-	 g2NFxEGWDOuqFjKO3VWWYZPDbIXdVVG1e6ACzeQGk+tyM7YJ5P/FFGEDdaVhlvUmJTGyY
-	 UB7gx1+CYX76c9jvoNvvN4GReoOWEh1HpB3z0vMsITd3DucDMZq8Z0/w6kWhDj/9bLJBH
-	 89xrtpQx18PFhXbHWAKDJsPr5/4lGMBTMR3Q1x6tvce85PySoh1pndYLQC8Y1JgSFmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560569;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=13X0O6EcTcutDfWcIay8MGJp03v3DNAsCVHyqgiEk5Q=;
-	b=Wt+vsBF35TXrLtR37oM8XH6lJGFqduQSXptYb9Ho+YEZi1P3Kceha9Qhk409t6UISmzs
-	 rS3J4yFhJEHxrfgDxIkfiwgBO0SSyWftk0GO130zkOuxAB3Fs+7fOdtR7lCX20RxNDA0H
-	 ysu2njHVvToEUSiZEUYBfcF0c4e4FWBS/TFEWSnJ46Q3YKufOgzvK18Ne8x+VYvwsstEr
-	 vnNB03rQypycErZYvBUsDBqKwBzc016a+kYSDzBbdRBnlh7OgsFqha2VPECnVSUN2y3cc
-	 idV4Qt2EgOzA4CQ5pN91UuHeVIh1YGdA4kkhnak/3nOlGul4M877z/+WFKTtBDQDOCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Pf1tF+/v";
-	arc=none smtp.remote-ip=91.218.175.212
-Received: from mta0.migadu.com (out-212.mta0.migadu.com [91.218.175.212])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796560767;
+	b=L9KTwfth0Aid6lFxF/UjjsA5/f2meIhg+k7eF1TDBvfIuRtmFWD01k2B8d2yXT9nsivF
+	 784Dl8BH1PgqJP9dkXDI/vNGIMU9d+302rn2GygAyaybhkopjZcs4/nl2NWWauGwaIZLi
+	 Rrw4TFK+t3BUTNwsUwwTyttfeIzznFHWpHpjJ+opzQLVx/mGicVOa14P/g9pnELq78Wu/
+	 oPUBvijVCN/TgfWqHF6wlrC+/6sMfROozMLj0xLDct7zMKHX31QWCcjGDPuUOei8oFLpT
+	 Q+4Ab9tu7wEUE5GFeMfiOHEcD7k6v9khwrcz9jvdoMUmBhAMTwkzOikqd+4hvuw/VNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796560767;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qf/jT5oOL0Gyyg2RnsVtB2W7j+nYiefQ5t3IOPQsYlc=;
+	b=FbungSJRsR1CoYlsvRr4guzJAyKug9dODciS5Dty6MwWIPXDMkMbHa1ynhV7cqXdGXDi
+	 ord2HgUDQqzy4jXZMGs+jxmKVIkPwidgPHSr51iYgGuGvP4wR2hDiNRDbCFOszf4mOuTS
+	 OXpDvIrZsHkXI+2MuAQvC7jbX69Aku5EyaUgZRBVJ5I2oVrIOiQ77ug6JRNW1rGm7EBgC
+	 dxL7FdPU6MKXyNXqgFGChATaDYJgRTCEF889AJGe5LezTR6sqhzshrBIWwmB7e89kf20X
+	 LvwKLDAIbJosWsCXxlGOWm9jxfAw1nIDyNvYihksUGvx2Lm6FwCWeQUiEFS6ZXAk5Dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Dz73BWac;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.68
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010068.outbound.protection.outlook.com [52.101.61.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FD3606A332
-	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 12:36:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4FD3606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FAC606A339
+	for <virtualization@lists.linux.dev>; Sun,  6 Dec 2026 12:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FAC606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pf1tF+/v
-X-Envelope-To: virtualization@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=dy4vcAvCXTB3skcR2rTopWeZ/THNQfVDz2YsYhGyOu8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796560566; v=1; x=1797165366;
- b=Pf1tF+/v3rjF4wpdJxyPTmScp22L3dSTlBMPpcoNTtKxVnLpe2XHkm9RORpblVAymMXw6gaI
- uejvLLUN6JTfsXm4/mO5i840w4FAPBtVYq4xI4Q5o8ZmsfnnyNDfYcYFmJZ/CJSdM0A9nPLsF+m
- ClKDrn4B5HLaT+KzonoJbj9M=
-X-Envelope-To: virtualization@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id db4020b640e3ce6e;
-	Sun, 06 Dec 2026 12:36:06 +0000
-X-Mizu-Trace-ID: db4020b640e3ce6e
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 6 Dec 2026 20:35:54 +0800
-From: Peng Fan <peng.fan@linux.dev>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH] virtio: reset the device when probe fails
-Message-ID: <axVWql_egNtrrjaU@fedora>
-References: <20261205-virtio-reset-v1-1-c2203390b005@nxp.com>
- <20261205073228-mutt-send-email-mst@kernel.org>
- <axVA3PHCzLGm7jux@fedora>
- <20261206062620-mutt-send-email-mst@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Dz73BWac
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NqsOdbnumA0pzi04+R6STjlKHfLPvBgp63/+x2FQ6jFlOMJxjzvuDxqLXXCmLnVf8MMyq+r0SrTByVGZaQSbWgjMf5LtrpniIW2Uo9ejgc1qZKZcG5ty+M/BtCutjzZffMd94DGHHvWpS93HzsVSTJGMN7lTuCnhma6XABzH/vk9bP/4skQ0FEYw7UuQauAO+7uucYYrM/XD13J2ifwcKB7JuSbD4VHf6Z4CkYxgtZDR6nqgGOYiaAyCu3jvLqAiysYRjTpKc/4zHkXPv030XPi4HdcjI+Bo1KQtAtxG1NDe890tpMp7Z+LfzlCOADxeUd+/6dLYLGsQ9RtPtVJ9ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qf/jT5oOL0Gyyg2RnsVtB2W7j+nYiefQ5t3IOPQsYlc=;
+ b=hEOafNC10t3XFVEZ9mn8s3wTCFHgvcfYmfT4XgQkPoTMI5HA6Xu3yij9iuzsuOJMpR96zvhJEEYnyPIl/LFyFVRD6MpUSHYNdGh+2jTzr9HHkYeQcC9KQlI0hfv9DHJxKdxP5Elp/LY3xKy2DPjriWSPsz/IOr8bthSfuHzQputMAIrmERX0kTY2tU8H5IFa/q4LlKBJZMxImioXukhYJvC7g2SS78pewrv/phW08yQ7ozyyAlJNsTJShj3FcyRT9ymVha0plx8v6cgwbVOAMrf/1wJsmTTwJT6hCRXquiGIM7Zadj4FaqDsIoQ6epumQKwB3MvIZToDUU1rxmcp8g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qf/jT5oOL0Gyyg2RnsVtB2W7j+nYiefQ5t3IOPQsYlc=;
+ b=Dz73BWacs9hP36PYvyrmJe3+WIbhv97ys8iHbFtUnSCncM2derqrXPBbwyLzEoIILyxFN5iwMKFKKH4Ql642bBa9xvZrlI2gwPq9tcwYGQ3TJ0xUrlS2GM/coCpv58kXvHgKZ8mFGuOIeKZX8hL0k1m9UXXAs5GC5mdsPC8ZlirOwth0ZeW9Bij0M6EE0vjzH3IQCdXQmLYLpmSkrNWnppWo0pO2uWaRX+cW8bD3FYp3f+V1TdI6FFo8CdrL4IVFbE8Iz/abUZJaSQd3n7UQNjKb8JA42FfP4wyXZLM5v36zD/e1ldWx05Rqt0Onr3hZDObf7z4WJPL9s3uYfNB2yw==
+Received: from BN9PR03CA0354.namprd03.prod.outlook.com (2603:10b6:408:f6::29)
+ by DM6PR12MB4315.namprd12.prod.outlook.com (2603:10b6:5:223::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
+ 2026 12:39:18 +0000
+Received: from BN3PEPF00022BDB.namprd03.prod.outlook.com
+ (2603:10b6:408:f6:cafe::76) by BN9PR03CA0354.outlook.office365.com
+ (2603:10b6:408:f6::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Sun, 6
+ Dec 2026 12:39:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BN3PEPF00022BDB.mail.protection.outlook.com (10.167.248.106) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Sun, 6 Dec 2026 12:39:18 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 6 Dec
+ 2026 04:39:04 -0800
+Received: from nvidia-4028GR-scsim.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 04:39:00 -0800
+From: <mhonap@nvidia.com>
+To: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>
+CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <mhonap@nvidia.com>,
+	<linux-cxl@vger.kernel.org>
+Subject: [PATCH v2 0/9] vfio/pci: Per-BAR excluded ranges
+Date: Sun, 6 Dec 2026 18:08:34 +0530
+Message-ID: <20261206123843.1727988-1-mhonap@nvidia.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -70,197 +111,99 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261206062620-mutt-send-email-mst@kernel.org>
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BDB:EE_|DM6PR12MB4315:EE_
+X-MS-Office365-Filtering-Correlation-Id: c07eda9f-338c-4f51-77f9-08df5395f1e4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|11063799006|261009223027099003|13003099007|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	ou/li90igtHdGrcBAhSVUq+cgwBBj8kGiBhaMUFqEtO7YLdbCF3vGNQvSx4LxIF8HmIOF4QPpQYnyWaTVk6QaFafYPo8In9NJReJtnjuOPcLZIEz8W79gJoUWl6rEroDUNgNEhZnyh7f1XWrE5a2Qwznkx0S/HDEheqXzyZNl60cdDrGzTz6xXISbo1Y5CGff+tfJ8DBRilTenh3oVBDe3aFMYFQGLNo/OfWrwSNR9WAme8cOBUagPLlIZpgWlHxagPWvnCoGIhrH7xfPS67Fl5GrpkNMKgL4yiPPY8xXxdQ9W4YxJ87lmdDqQOikBRMNkaiVtFp5K4lOd+k6wZt2so2pQJ2ubcfla07Iu784ohaI62pUicbJACiNo04tjyHYDq+kIcJSsPsysxotefrGdopylloBLrPvyP9ABrzUxpTL489PPRmVXZWpX56R4e++sg1tWYndKZt8NArhwTYr3HB+cFXdR6Np+Tgk025a31KMOvsd2i9cZQbxd8ldPnvIM+oEP6JZxloY9o1iGxp9zlLSx7VKyn/B4EBH1drywtXQJ53TXSSCfm4+ptQbWXdxeokFTxc92t232aMjHjD60+3Tvu0pSldFI5XgIjy/hpKDeX8q4x6vUfsbQY0E9dzUNLbiTIZfVQER13uZ7fr3ljMeiChCSt1YRJAKI7WHAQcuOkphZJiCAU7iDngVKeGuOUGrav8ZhfVS5/2aw/nAw==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(13003099007)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	1yFBbju0wMtdqEXsmufI4gvFVeyBiwLaNgclg6/Fl+5FbUEUINOYWgiF5JYZtZawy4Bnl22EGUi34DFdMBX2lxUDxyy8ba+sADO8uyjTvaVNJnuBQcQBBOc1xPwBEWFvrp0hyFxyBZOyS20GEByrc98WTPvg/BoRNBTl091Oh6z1HrBzHq3CjZc9ys2+KF+zKerkrJJt5PxkHINbExmvm0oTfOZ0q9XnfHcba8KTsXkrcG8hll7RGYObojkMwGyvRcLJwg7jJCZK0gwjUFg9bIg4Qirjwv0jkRDixTI2OewVzd9i1iou3HEoJSu0RXRyATujGsmJ00Pcce45m+QcseP8pnynQy4Xo595SWQH/g0VdtAaFNq3jbUwrrhBcGJ6YuVBfSbLmN8KoWwJaS0kYZ7lpp119qc+0CLNjBdALS1voekHFO5IcEHpl7F9a0oN
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 12:39:18.1618
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c07eda9f-338c-4f51-77f9-08df5395f1e4
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BDB.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4315
 
-Hi Michael,
+From: Manish Honap <mhonap@nvidia.com>
 
-On Sun, Dec 06, 2026 at 06:33:58AM -0500, Michael S. Tsirkin wrote:
->On Sun, Dec 06, 2026 at 07:02:52PM +0800, Peng Fan wrote:
->> On Sat, Dec 05, 2026 at 07:35:04AM -0500, Michael S. Tsirkin wrote:
->> >On Sat, Dec 05, 2026 at 06:27:26PM +0800, Peng Fan wrote:
->> >> From: Peng Fan <peng.fan@nxp.com>
->> >> 
->> >> A driver probe can fail after the transport has already enabled the
->> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
->> >> modern delete path does not clear it, so a failed probe leaves the queues
->> >> enabled. Because register_virtio_device()'s reset is not repeated on a
->> >> later sysfs bind,
->> >
->> >what is a sysfs bind?
->> 
->> It is something below:
->> ret = writef("/sys/bus/virtio/drivers/virtio_probe_test/bind", "%s\n", dev);
->
->why are you trying to do this?
+vfio-pci keeps the user away from one range of a BAR, the MSI-X table.
+vfio-cxl needs the same for the HDM decoder registers of a CXL device,
+and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for one
+generic interface [2]. This series adds it, with the MSI-X table as its
+first user.
 
-For example after virtio-input driver probe fails, the driver and device are not
-bound. User could write device name to 'bind' to trigger probe again.
+Patches 1 to 4 are fixes: two error paths that do not destroy the
+mutexes vfio_pci_core_init_dev() initialized, and the two bugs Sashiko
+found in v1.
 
->
->> >
->> >> setup_vq() then rejects the still-enabled queue and the
->> >> device can never be bound again.
->> >> 
->> >> Reset the device in virtio_dev_probe()'s error path before marking it
->> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
->> >> 
->> >> Signed-off-by: Peng Fan <peng.fan@nxp.com>
->> >> ---
->> >> A driver probe can fail after the transport has already enabled the
->> >> virtqueues. virtio-pci only clears queue_enable on a device reset, and the
->> >> modern delete path does not clear it, so a failed probe leaves the queues
->> >> enabled. Because register_virtio_device()'s reset is not repeated on a
->> >> later sysfs bind,
->> >> setup_vq() then rejects the still-enabled queue and the
->> >> device can never be bound again.
->> >> Reset the device in virtio_dev_probe()'s error path before marking it
->> >> FAILED, so a failed probe leaves the device in a clean state for rebind.
->> >
->> >why is this repeated?
->> 
->> Hope I not missunderstand. If you are asking a repeated reset,
->
->I am asking why did you repeat the same message twice in the commit log.
+Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
+into a sorted list of ranges, each excluded from read, write or both.
+No functional change.
 
-Sorry. I use b4 to manage the patch, I intented to put more info in cover-
-letter (mainly the test code) with some background info, so the commit message
-was duplicated in cover-letter.
+Patch 8 adds a list for each standard BAR, fixed while the device is
+registered, and puts the MSI-X table on it. The table location is read
+once, at init, instead of at each open.
 
-I will drop that.
+Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
+MSI-X test.
 
->
->> the reset in
->> register_virtio_device() happens only when the virtio device is first registered:
->> /* in register_virtio_device() */
->> virtio_reset_device(dev);
->> ...
->> device_add(&dev->dev);   /* triggers the initial probe */
->> 
->> A later sysfs bind does not re-run register_virtio_device(); it goes through
->> driver_probe_device() -> virtio_dev_probe() only. So if the first probe failed
->> after virtio_find_vqs() left queue_enable set, the next bind has no reset to
->> clear it.
->> 
->> The added reset is only in virtio_dev_probe()’s error path, so it is not on
->> the normal bind path and not repeated per bind - it runs once when a probe
->> fails. Successful probes are unchanged.
->> 
->> Maybe the commit message wording is confusing.
->> 
->> BTW: Sashiko reported an issue in current patch, I think I may need to update
->> patch as below(not tested):
->> 
->> --- a/drivers/virtio/virtio.c
->> +++ b/drivers/virtio/virtio.c
->> @@ -274,6 +274,21 @@ static int virtio_dev_probe(struct device *_d)
->>  	u64 device_features;
->>  	u64 driver_features;
->>  	u64 driver_features_legacy;
->> +	unsigned int status;
->> +
->> +	/*
->> +	 * Driver initialisation must start from a freshly reset, acknowledged
->> +	 * device. A previous probe may have failed and
->> +	 * left VIRTIO_CONFIG_S_FAILED set: FAILED is sticky, only a reset
->> +	 * clears it. The device may also have been unbound without being
->> +	 * reset. Start over in both cases -- the reset additionally clears
->> +	 * any queue_enable left behind by the failed probe.
->> +	 */
->> +	status = dev->config->get_status(dev);
->> +	if (status != VIRTIO_CONFIG_S_ACKNOWLEDGE) {
->> +		virtio_reset_device(dev);
->> +		virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
->> +	}
->>  
->>  	/* We have a driver! */
->>  	virtio_add_status(dev, VIRTIO_CONFIG_S_DRIVER);
->
->This adds an extra status read on data path.
+The vfio-cxl series adds the HDM decoder registers, and the mmap and
+dma-buf exclusion with them.
 
-virtio_dev_probe() is the probe/bind path. it runs once per device bind.
-The function already does several config accesses, so I think one additional
-get_status() read is negligible. Or I may miss-understand something?
+Changes since v1 [3]:
+- Patches 1-7 refactored and added Fixes tag as per review suggestions.
+- Patch 8 reads the MSI-X table location once, at init, and a config
+  read error fails the init with -EIO; patch 9 removes msix_offset and
+  msix_size. A range added after registration gets -EBUSY.
 
-Thanks
-Peng
+Testing:
+- Series applies cleanly to linux-stable v7.4-rc4 (b6a9fa34ce41)
+- Tested with a passthrough ubuntu guest on VR-NVL72 system with
+  running CUDA/UVM workloads in guest.
 
->
->> @@ -362,6 +377,18 @@ static int virtio_dev_probe(struct device *_d)
->>  	return 0;
->>  
->>  err:
->> +	/*
->> +	 * Reset the device so a failed probe does not leave enabled queues
->> +	 * behind (virtio-pci queue_enable can only be cleared by reset),
->> +	 * which would otherwise make a later rebind fail in setup_vq().
->> +	 */
->> +	virtio_reset_device(dev);
->> +	/*
->> +	 * Status is 0 after the reset: re-acknowledge before flagging the
->> +	 * failure, otherwise the status field jumps straight from 0 to
->> +	 * FAILED and the next probe has to build on an unacknowledged,
->> +	 * failed device.  Same order as virtio_device_restore_priv().
->> +	 */
->> +	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
->>  	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
->>  	return err;
->>  }
->> 
->> >
->> >> 
->> >> My test code as below, two parts: a test ko, and a userspace program.
->> >> 
->> >> ---------------Driver-------------------------
->> >> // SPDX-License-Identifier: GPL-2.0
->> >> 
->> >> static bool fail_first = true;
->> >> 
->> >> static int vpt_probe(struct virtio_device *vdev)
->> >> {
->> >> 	struct virtqueue_info info = {
->> >> 		.name = "vptest",
->> >> 		.callback = NULL,
->> >> 	};
->> >> 	struct virtqueue *vq;
->> >> 	int ret;
->> >> 
->> >> 	ret = virtio_find_vqs(vdev, 1, &vq, &info, NULL);
->> >> 	if (ret) {
->> >> 		pr_err("VTTEST find_vqs failed: %d\n", ret);
->> >> 		return ret;
->> >> 	}
->> >> 
->> >> 	virtio_device_ready(vdev);
->> >
->> >This is the bug, is it not?  If you call virtio_device_ready you must
->> >reset?
->> 
->> ah, right. That test hook was only a minimal trigger for the core error path,
->> not a model of correct driver behavior, so I've dropped it.
->> 
->> A real path in virtio_input:
->> 
->> err = virtinput_init_vqs(vi);        /* find_vqs(): queue_enable = 1 */
->> ...
->> vi->idev = input_allocate_device();  /* can fail */
->> if (!vi->idev) {
->>     err = -ENOMEM;
->>     goto err_input_alloc;
->> }
->> ...
->> err_input_alloc:
->>     vdev->config->del_vqs(vdev);     /* no reset */
->> 
->> On modern virtio-pci, del_vqs() does not clear queue_enable, so a later bind
->> fails in setup_vq().
->> 
->> I replaced my test with a failslab reproducer that fails
->> input_allocate_device() in the real virtio_input driver.
->> 
->> Hope it is clear now.
->> 
->> Thanks
->> Peng
+[1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
+[2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
+[3] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
+
+Manish Honap (9):
+  vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+  vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+  vfio/nvgrace-gpu: Return 0 for a successful resmem access
+  vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+  vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
+    range
+  vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+  vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+  vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+  vfio/pci: Refuse ioeventfds over write-excluded ranges
+
+ drivers/vfio/pci/nvgrace-gpu/main.c |  22 ++--
+ drivers/vfio/pci/vfio_pci_core.c    | 141 +++++++++++++++++++++---
+ drivers/vfio/pci/vfio_pci_rdwr.c    | 165 +++++++++++++++++++---------
+ drivers/vfio/pci/virtio/main.c      |   5 +-
+ include/linux/vfio_pci_core.h       |  18 ++-
+ 5 files changed, 270 insertions(+), 81 deletions(-)
+
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+-- 
+2.53.0
+
