@@ -1,122 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647235;
-	b=ThCMpZz2Ntdxgjg0AguwZTlJLhvuk8cJ2Leer8LdzvHfMr9gqHZba4izHzXMzMBciFnj
-	 2oxxpSEhECLF2nWo/9a1H1IIMXHWQEnUpyto6dsWqTIk7PA2jtifkA+H+iVJsIbx4N5A1
-	 0OQzdpHfnhbEicDL3dXuMOQ6wk2/Zy85vf5xPwsuq18OgPlKjA6DvnrvRWcP6SdGj5y37
-	 hQODt9Z3hYMsbU0m4ItX7mkfJz102JSyvh43puSQYC1ZAd5b6Jxe8sbseSbSDkKUyFPbj
-	 sOnrEFIpXyvjkhyliyT7020ZoWjKIp07mXUAiTMTLQ0vjaC672Jicr+KBlrhJJMWwBA==
+	t=1796648198;
+	b=Bf/SzT5Oa9Jnnuqw2dUqXiezbZmQ2ejRvyKLk+bpGkCKl/uHohh5GQeqKq/QDC2Zk52U
+	 tsusbYUxZGGq6RxQDpUdoOqqnu00XRy9JOrm0XJxqe2ZRlnZKxDswWgkOZUVhdRUR6ud1
+	 cR2wSmMqegZBbC3AW5ZYl+x0ZuPh7stEnhMs4fF3s9eos/MfaIVBvpHE9rLiR1+yL0edF
+	 GPYFJryf6PiauYBOzWTdLUjGMYik2YAsBxsaRd+XLGMQxrWP0JilJy0tFzoWh428yTKov
+	 czdC1sYf5UcZT5hb3GEzbSOACJTQKmcfMaAZL3hve7QxyyT4RIskjWDJfYDZ3pSlTxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647235;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=H3m271QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=;
-	b=ogxAlvS9Uga6bohybHgZsB6Q7y8LfjDwEcEgfHPXmeiB7JHSB+zO2OU4dAXFzDyd8BOs
-	 tVSF8ISgDSW250wBjKzgcXi38JEvIm0+o6v/M/2kq/GS+IXHCMZ6WwU4JOYSl5rCmLvgf
-	 VTULnNc8MAn7BDdkVw8Nw6Fk6xkQy7zhO4wqEF5EvqTTzLaX+Bdn1J6nyBD7hyvOXqYX2
-	 Y1eWRcQ/Ev0y4mMi94P50dCNGhMLsKV+TlSv/vpZNyCPnQGqZsgMc64Kc/GiFXznuODn+
-	 iCDlj3AbgNYPkz91ZDdCCsrmUtFiyjKPy7H1nIvn/5RNRcKabN4K+WHb0G/umZ9rPdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648198;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=;
+	b=aVe5h3tlegnLrpjZdWPXQVP8vj8KdTPrsjA+B4kMg6L0mByVIjduKOHRrexUzE7m0trV
+	 ZjDnPUbOo8tOUTDmOmgd1oGVnj6iWLjt/yk4/LZ1mjmOi7xcHlUz86qzoDqIY60P8JZzC
+	 Uf6OU5mNH9VDfjPXZwLdxBoO+eT1amNYHUfIfzrfDMw93mwNqqJQMdUIJmEKhMuVtX2jo
+	 Nn5SU22EL93cH+II3LhIfMFQ9tntxljD4wDYfjqylMfXBOgKvHtNTMy6Ja/vhZaRY8T4L
+	 EKmPAX4CMOUhGrk+/RfEwoQSpCjbEpwEeVlag5pfAMAr9Xz0xSdISddQY6coHQVScew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P0Oe9pID;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bh0SMt51;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B026A606A31D;
-	Mon,  7 Dec 2026 12:40:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B026A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF607606A680
+	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 12:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF607606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUJjR1912651;
-	Mon, 7 Dec 2026 12:40:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=H3m271
-	QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=; b=qw4tbF8+5poKds49A1GQLn
-	Pha/seXE4DbtdRuFSIwXWlAS6ZJHqoKzuM/NPdFe4TqszR6Hv0OfrJX2u8KnPaAN
-	pYQ1tOHy4XpNMQqTvcN+PYb3IH0Z8Y7cRIJQ29YAxzhqJkrCS7NNS7lICkkTnuzN
-	mT+tmLA2U5EF2UfIOSL/0/iXp3lLUbvaG4gSKzkBKBr2FFjHjMQob4WC2igBMbF2
-	SPeZGFKSuzKOZrEUDQidSo8qszCPNE8sGE6sk4HrjqtwLNX5s4XSs7ejtPYIzhkH
-	UMdz+zxLs68UW0vEi3bVUwQLSqKpwCoiTk0Sgc7QZv0xh6Un1ds2XhfebvuqG+TA
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s0hqj-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 12:40:30 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYIFN3471722;
-	Mon, 7 Dec 2026 12:40:29 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh50c1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 12:40:29 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7CeSOL12976726
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 12:40:28 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6235B58050;
-	Mon,  7 Dec 2026 12:40:28 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1E5D358045;
-	Mon,  7 Dec 2026 12:40:23 +0000 (GMT)
-Received: from dilbert6 (unknown [9.68.14.168])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 12:40:22 +0000 (GMT)
-Date: Mon, 7 Dec 2026 13:37:23 +0100
-From: Gerd Bayer <gbayer@linux.ibm.com>
-To: Niklas Schnelle <schnelle@linux.ibm.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen
- <chenhuacai@kernel.org>,
-        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring
- <robh@kernel.org>,
-        Juergen Gross <jgross@suse.com>, Ajay Kaher
- <ajay.kaher@broadcom.com>,
-        Alexey Makhalov <alexey.makhalov@broadcom.com>,
-        Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Krzysztof =?UTF-8?B?V2lsY3p5?=
- =?UTF-8?B?xYRza2k=?= <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam
- <mani@kernel.org>,
-        Bibo Mao <maobibo@loongson.cn>,
-        linux-s390
- <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
-        Farhan Ali
- <alifm@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Tianrui
- Zhao <zhaotianrui@loongson.cn>,
-        Gerald Schaefer
- <gerald.schaefer@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily
- Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Christian Borntraeger
- <borntraeger@linux.ibm.com>,
-        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
-        x86@kernel.org
-Subject: Re: [PATCH v6 1/4] jailhouse: Fix leak of device node in
- jailhouse_paravirt() on non-x86
-Message-ID: <20261207133621.55611453@dilbert6>
-In-Reply-To: <20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
-References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-	<20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P0Oe9pID;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Bh0SMt51
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7B7oxR3530095
+	for <virtualization@lists.linux.dev>; Mon, 7 Dec 2026 12:56:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=; b=P0Oe9pIDxS68z8MZ
+	THf4KlAotKEQLB4QVsXGT6sVSQ5bJrBr3854hE92VVeF/F1AVRKNcYuJEvZJzsMA
+	gIrvbDtf5ekOXipj/14HEsuEnMqiz4juJaANwLrOdufzjDW5LHHPnaz2CVMB5le5
+	kCOmx2EZcVpYxr0nHGkGp+vobwPdYMbUvGdaseZrO0faxNFtYwcPU1k1qQhG6eXv
+	NkyQljwCTDDSYEMa+u3bBjq1igXDTLm8n7c8aw+xgu9FlRBN0Ax+cYOVhCx6oYrh
+	uI3HH0TxTVH6XfHpZ1tQel+KXTtVU1g/zd++yBdqhB/Qq3Tl9UwSoGs+MH+VAZgj
+	CnFQRA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdunh0fb6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <virtualization@lists.linux.dev>; Mon, 07 Dec 2026 12:56:34 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3875029077eso10244921eec.0
+        for <virtualization@lists.linux.dev>; Mon, 07 Dec 2026 04:56:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796648193; x=1797252993; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=;
+        b=Bh0SMt51/xHZPkwrKWcQpPEDNeyXdbzKPVQ+1mtuAj+IoJU0k02vEnMXWO0Tsphs+V
+         7bzIdPgokdUnAZ5eF2PfJY89r32hUdGiV7k7ATeoK+Tm44dIdaRucWeXXECJo9PYHBNv
+         u9S+9s6mrTdft05r4gK8HERDqrkn5PUWI70b/OsLxkSPeC7137hrKM2xgPNX9Si/1z7D
+         RjlXu5ZlTHRCXJkguxp3YAXKELV8mPV+1U9ReEz4SOr1Zpx1O5ClYleUqhniCmOAJqR5
+         1Kx0i0VKTTLkNXtNVg1+/xOHOxlArZNRnNmI8eCFra3q4Sit30s6xK8BrxcyzPBqVh1l
+         e87Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796648193; x=1797252993;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NL4dDTb3nXBMni44EGS2+r4oErzNtX88AM/EiGOrH9w=;
+        b=Nn5oZO/YwnCFmANOUY1tFootpnVRdizMRmwf9zohVOIccUlcYi5m0CbXRddSBS+kAC
+         qzYDAS+cmqETNwxStz/fRUhNxjj4BviXV5p4HzKc4nHZwoZ8u2/1QqmIN2C8I23BdwJf
+         4jZHnM3yE8BCDSBiKKfhKqpIO5f+z6ys39r+W9NczVh/k3oNhhUFrlQYq1Omn/IARBIM
+         kBOmmISeCQfp50+lUVq0N4x/p3cMfOjAgdpZdr3qgs1TAVWLngJu+4cYzn8+RGIaBITh
+         cVfAMseuLvuD116Ei1J/kKx10KatiiR6O9vZCnLw//h9Z8HNuZmB6duIm8uXahZ3HYJC
+         Q5VQ==
+X-Forwarded-Encrypted: i=1; AL+hErFEIYARd5QLV0yeNI2GDO4jjhMhsjf9ke8VQbxAwWUXcsSoDnlfXE7IW7NfNE/e1UxE2esqjgN2gbHinxCoCg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEF2nLnCyOiYmYq95BcOCb4BsAG9E3Ajr4l8k3jahBr7NyRDA6R
+	vJjD0i7Z79CTFoX2VX1ckmBKji+Eegf/BZZmnT1cdt24gr66h8d8fwdiC+5KsqEJ3NzK/47d4iL
+	9kKqxkOCLzReULeNGbwSJhUAuOm9ZT8/E1mFWenkMB383P8BSj+/YWGfdZ/cTdXzJjVtrDQ==
+X-Gm-Gg: AZFdTZe+NGg9lm60FCH39xhdro2vGL49Ep3G1gP3TUbTbOnYPdWflnbuXwfzbIvgbxU
+	WjLzcsPOawhknvGr7cs1t9RSJdMv81Q29bHLvYDOerJ16lVE0+zPDcBasd5CWsU3x65hS8C5vvM
+	g2cqb1I/jbKPmqXOBex1nr3/hqpJk4dz4IiSTVBusxPuLz0DXuwiqiU0rBX+Mwo8Ml2Fvx32/Pq
+	7mWeycCEfNlMlLWjtYHTBGJ+Fz21A8o+mwa1nk6bBNpninqK6ZhPQkWkGtN56bs7pNGkSa2m+Fq
+	T3XD1po+nQbAmL8YtY48RcJnrh6gj2cyKSJ00kgCaA2ZuDSwYqEMGMwJ41zJIgRJpY2JrPLP+eZ
+	snYx/em5aPxE67lz4OcwIHhBQo12iSdTACIWsqf2fsQ/mZXjdNGcqOijUyYj9n9G4zY217OmpOr
+	6II5pW
+X-Received: by 2002:a05:7300:d084:b0:369:21a:dcca with SMTP id 5a478bee46e88-387520dbfe2mr10287774eec.10.1796648193268;
+        Mon, 07 Dec 2026 04:56:33 -0800 (PST)
+X-Received: by 2002:a05:7300:d084:b0:369:21a:dcca with SMTP id 5a478bee46e88-387520dbfe2mr10287741eec.10.1796648192689;
+        Mon, 07 Dec 2026 04:56:32 -0800 (PST)
+Received: from [10.204.101.12] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm40352612eec.6.2026.12.07.04.56.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:56:32 -0800 (PST)
+Message-ID: <f8e6940b-21b8-41a3-8412-7a7521e56d04@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 18:26:22 +0530
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -126,78 +116,174 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/4] iommu/dma: Keep reserved regions below the IOVA
+ rbtree anchor
+To: Will Deacon <will@kernel.org>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Vasant Hegde <vasant.hegde@amd.com>,
+        Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        David Woodhouse <dwmw2@infradead.org>,
+        Lu Baolu <baolu.lu@linux.intel.com>,
+        Jean-Philippe Brucker <jpb@kernel.org>, Rob Herring <robh@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Tomasz Nowicki <tomasz.nowicki@caviumnetworks.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Joerg Roedel
+ <jroedel@suse.de>,
+        Srinath Mannam <srinath.mannam@broadcom.com>,
+        Oza Pawandeep <quic_poza@quicinc.com>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Alex Williamson <alex@shazbot.org>, iommu@lists.linux.dev,
+        linux-kernel@vger.kernel.org, virtualization@lists.linux.dev,
+        devicetree@vger.kernel.org, kvm@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+        Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+References: <20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com>
+ <20261120-add_iommu_ranges-v8-1-d90486973b73@oss.qualcomm.com>
+ <axLKody1BAlHudmx@willie-the-truck>
+Content-Language: en-US
+From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+In-Reply-To: <axLKody1BAlHudmx@willie-the-truck>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16a93e cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=tT89IBzrPtWtawqT7kAA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-GUID: CFNdJz5F7vWYu-0e7uiJ4sXYT1OeXS3v
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfXwPfbIQSKHqJ1
- eX1HQrJpscFuxz4AKDocATYRUacBPhuZh1kmUKJabKavFxBjyncoMVtAo62/b22sDjHdyUXH1/5
- qyxcGEDC7sFwA//u47Bl1Sg8LfQNnacWB7Lf6K64nv0mvQt3tJDlOCy4pwEkIiRr4q6IK/jG2Bd
- yXRr6Pyx4guVOi5Y/L9WoMxtVdPNEkYy0g8L3CHGYMNV6g+eYZcAPsp4F3+6ZS6yQu579zYqPUR
- qjnI86K+hrJ3gh4inWpBGplWZ1W/zpMbDUiKyRx2CjNpI1evqJfECYQYPITNga7gRGmA166XD5A
- C1hsSGkz8QVnCEm7hXroLEqQCsoQrA6Kwu3ai0XJDJTd88mndWo0O5MYOkfPck3yolqFohRlHv5
- A33aI/lGTjbbXsKlQ78vpInsx/7JLYuu3ghp37o2XnQ8t71O/j99XXhW3A0/k3ThDsuQuwGFd4r
- s8cl05h3YmdqWA3dMbA==
-X-Proofpoint-ORIG-GUID: SaH8g3bCtkIJYFjrGCFadE_PTVvhOXhS
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfX6eKbDMeviNPs
- 4DgjpO1xETN+YxIZDPulqGcXcFFoX+RIoUu0JlRK9G2BocsBxWn9RNqI1tLner2C4TYkhSaF0lO
- nQlwc0IvP24okpEca3npTO6lYiu5T6Y=
+X-Proofpoint-GUID: VQQV9ZOtjqOJ4wAD569O_jjziwEDj7e9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX4kwwO7tHa5zy
+ vc888DrLkJhQhwo5RisWS7aocNz8JtxY7OgfUnSdkqhOH00BJKVaLjVGR8f/NZe62w2nz07svl/
+ TotNMr9g7/m0+8cbJSIicMeWqWX+GUY=
+X-Authority-Analysis: v=2.4 cv=QeTzLcbv c=1 sm=1 tr=0 ts=6b16ad02 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=DYWWu7-YpYfHopp4FysA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MSBTYWx0ZWRfX8ZDQtATTnOq7
+ 1LZ7Zw80FgGwMxqxsp9wnftZVgxmLCA+tghyXvlfa0vAfOEsM9XPmxqcrdQrl64yF2D/7YgiLvW
+ xJc21hnG93h2bXCZSGq5g7EFf3AO1Ot3/xDv0tsx+w4PbNPcQSYIIMyjGv/SmEFsmKK9RIuyCih
+ ZErJaKhQDZdUVLZFVG3485Lhh/R9Vq+b9YJBZmuZQmR7D0vSz3BEHeMrrnU4U7aT2qt08BRzawc
+ 6Ja0UT4S8Cl/IwcsK5ZzJ3enKen1F7ahfS4pWDkLbNyTrJ1AKEXx+vzUPYw24WJvLJEx3yA/ers
+ Z+szQCsCBrGckGnAWK1i5eQwD6/xlIXdR9jARhiZidpgmP4QOdGg70zB7JXAY1UB7uO4gO7wNhR
+ 5imAbDjnEr9JiF8qgXb2OktJSE5vghWh+8uvPCzDn+dUdMoVo3H6zHBsSJNy17xPZdt0rmvaRxZ
+ 4+op3pGFQHea6mqkMSQ==
+X-Proofpoint-ORIG-GUID: VQQV9ZOtjqOJ4wAD569O_jjziwEDj7e9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1011 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070039
+ clxscore=1015 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 phishscore=0 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070041
 
-On Fri, 04 Dec 2026 15:14:02 +0100, Niklas Schnelle wrote:
-> The device node returned by of_find_compatible_node() is reference
-> counted, so drop the reference after lookup.
+Hi Will,
+
+On 12/4/2026 7:43 PM, Will Deacon wrote:
+> On Fri, Nov 20, 2026 at 04:05:13PM +0530, Vikash Garodia wrote:
+>> The IOVA allocator tracks address ranges by page frame number (PFN).
+>> The highest node in its rbtree is a fixed anchor at PFN ~0UL, which is
+>> embedded in the DMA cookie. dma-iommu converts reserved regions to PFNs
+>> with iova_pfn(), which returns unsigned long. On x86-32 with PAE,
+>> addresses are 64-bit but unsigned long is 32-bit, so the upper bits of
+>> the PFN are lost.
+>> A reserved region that ends at the top of the address space then gets
+>> the anchor's PFN. reserve_iova() merges it into the anchor and lowers
+>> the anchor's pfn_lo. At teardown, free_iova_mem() no longer recognises
+>> the anchor and frees it to iova_cache, which corrupts the slab. PCI host
+>> bridge windows above 16TiB and the reservation after the last PCI DMA
+>> window hit the same problem.
+>> Compute the PFNs in u64. Skip ranges that start above the PFN space and
+>> clamp the end one PFN below the anchor. The allocator never hands out
+>> those IOVAs, so nothing is lost. On 64-bit, PFNs never reach ~0UL, so
+>> nothing changes there.
 > 
-> Cc: stable@vger.kernel.org
-> Fixes: 63338a38db95 ("jailhouse: Provide detection for non-x86 systems")
-> Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
-> ---
->  include/linux/hypervisor.h | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
+> Do you have a crash log you could include here?
+
+There is no crash logs, the patch was raised to address sashiko comments.
+
 > 
-> diff --git a/include/linux/hypervisor.h b/include/linux/hypervisor.h
-> index be5417303ecf..ce5a173bdefb 100644
-> --- a/include/linux/hypervisor.h
-> +++ b/include/linux/hypervisor.h
-> @@ -27,7 +27,9 @@ static inline void hypervisor_pin_vcpu(int cpu)
->  
->  static inline bool jailhouse_paravirt(void)
->  {
-> -	return of_find_compatible_node(NULL, NULL, "jailhouse,cell");
-> +	struct device_node *np __free(device_node) =
-
-Hi Niklas,
-
-I had to familiarize myself with the __free(device_node) concept.
-Apparently, this expands to calling of_node_put() when np moves out of
-scope, as intended.
-
-> +		of_find_compatible_node(NULL, NULL, "jailhouse,cell");
-> +	return np;
->  }
->  
->  #endif /* !CONFIG_X86 */
+> There is some driver code doing similar things, does that need fixing
+> too? (see e.g. ipu7_get_fw_code_region()).
 > 
 
-With that feel free to accept my
-Reviewed-by: Gerd Bayer <gbayer@linux.ibm.com>
+ipu7_get_fw_code_region() and ipu7_dma_map_sg() are 2 such apis and they 
+both operates on fixed addresses within 32bit range. Truncation is not 
+possible in those cases, hence they don't need fixing.
 
-BTW, it struck me that there's a typo in the header guard of
-include/linux/hypervisor.h since this file's introduction with commit
-47ae4b05d0fa ("virt, sched: Add generic vCPU pinning support"). But
-it's probably not the right time to go after these types of issues.
+>> Fixes: fade1ec055dc ("iommu/dma: Avoid PCI host bridge windows")
+>> Fixes: 7c1b058c8b5a ("iommu/dma: Handle IOMMU API reserved regions")
+>> Fixes: aadad097cd46 ("iommu/dma: Reserve IOVA for PCIe inaccessible DMA address")
+>> Reported-by: Sashiko <sashiko-bot@kernel.org>
+>> Closes: https://lore.kernel.org/all/sashiko-outbox-195658@kernel.org/
+>> Cc: stable@vger.kernel.org
+>> Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
+>> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>> Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+>> ---
+>>   drivers/iommu/dma-iommu.c | 32 ++++++++++++++++++++------------
+>>   1 file changed, 20 insertions(+), 12 deletions(-)
+>>
+>> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+>> index b66e83cfbc5f195a46d286d376068fcc13148611..2ee30df470730fd03b5dc46b46e3eaba2df130d6 100644
+>> --- a/drivers/iommu/dma-iommu.c
+>> +++ b/drivers/iommu/dma-iommu.c
+>> @@ -505,21 +505,34 @@ static int iommu_dma_ranges_sort(void *priv, const struct list_head *a,
+>>   	return res_a->res->start > res_b->res->start;
+>>   }
+>>   
+>> +/*
+>> + * IOVA PFNs are unsigned long, and ~0UL is the rbtree anchor. On 32-bit
+>> + * with a 64-bit dma_addr_t, iova_pfn() would truncate the range. Compute
+>> + * the PFNs in u64 instead, skip a range that starts beyond the PFN space
+>> + * and clamp its end below the anchor. Such IOVAs cannot be allocated.
+>> + */
+>> +static void iova_reserve_range(struct iova_domain *iovad, u64 start, u64 end)
+>> +{
+>> +	u64 lo = start >> iova_shift(iovad);
+>> +	u64 hi = end >> iova_shift(iovad);
+>> +
+>> +	if (lo < ULONG_MAX)
+>> +		reserve_iova(iovad, lo, min(hi, ULONG_MAX - 1));
+>> +}
+> 
+> I appreciate that you're trying to fix an existing issue here, but the
+> terminology used in the IOVA code is really confusing to me. iova_pfn()
+> shifts a virtual address (the "va" in "iova" to get a pfn, which is
+> completely different to how we think about this on the CPU side where
+> the pfn is the shifted _physical_ address (e.g. compare with virt_to_pfn()).
+> It would be good to remove iova_pfn() altogether, if we can.
+> 
+
+Agreed, the "pfn" naming is misleading. What the allocator stores in
+pfn_lo/pfn_hi is really a granule index into the IOVA space, not a
+page frame in the CPU sense.
+Removing iova_pfn() completely would also mean converting the other
+users that set up their own iova_domain: host1x, tegra-drm, amdxdna,
+ipu3, ipu6 and ipu7, etc. These sit in gpu, accel and media trees, so 
+I'd prefer to do that as a separate cleanup series instead of holding up 
+this stable fix.
+
+> Is there a good reason why IOVAs aren't dma_addr_t instead of unsigned
+> long? I suppose it doesn't help that iommu_map() takes an unsigned long,
+> so poor old dma-iommu.c gets caught in the middle a bit here.
+> 
+> Anyway, I think what you have here is fine, I just think that we could
+> probably do more.
+
+Thank you. I'll keep this patch as the minimal stable fix and take up 
+the iova_pfn() cleanup as a follow-up series. Would you be OK to give 
+your Acked-by/Reviewed-by on this one?
+
+Regards,
+Vikash
+
+> 
+> Will
 
