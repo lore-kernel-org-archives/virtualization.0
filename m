@@ -1,89 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796679219;
-	b=B9wOEd8KZym6NC+4L6BK33oB596ZlhaWC/1WgGcmkdPNE4xhGHXqSNsLi2jLkk83hqYA
-	 Jdikgq4VaBFn6JMpsUmDOQGWQPu/vH6Sn8FAqatKk6RkquI02ftGRoKYr79M/ZTvStIBI
-	 W9JPoOz4x9/LfNPWgy5KwyOJ0AwWCK9GOZZkqOYXdzbtjxglrkWcwDSwVvo1nlKCLfBe7
-	 7IweeNUajNurhoK9j7TR1a/iL8tpbqP71duPwxMCQWv3XFQapB9dXPlgWFwuLIcYs2DWw
-	 gvSHqq0erXa8rfSYpOWXLmY08YA7Px8Me7sMpbM1QpkXMypmjScTD/wV96ko3ZQ8iPA==
+	t=1796681221;
+	b=OqmAA77iqVAlcbjZNO8q0NavgyglfQBYr9j+TQk1+NcPfcxgMIBvJBIhbOvx9FOBK9uc
+	 NgeRy0xN+N9N6DnKhrsxDIwCMRCCDcAttHGBMQztf37wudpJe3HoeDvpC9Q0uVwoz7C0U
+	 zZO4DJh3PEE7aiNAi/uRL15jrH/FcmjQQG0szk6DVVqnzXmgnEfy42Ay8Ar1AVrlBr+dD
+	 K497qimhwoz6HnUfHqNQ3A9QTWyjKLgxN0fNZFv4Gwexlc2EX6JxOeUmCvBqUX9U2O9qf
+	 xx46J8+Lprk6bemDBrUJjxp/GbE5GBsdgNq+urSPz+ZgnKuy9GYJJ/4X7gtv4z9ymiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=jbpARixP/gYH1L8+5Fxz2VXNa55QYGJgdDU9YNMhNeQ=;
-	b=0MAKu6TEufAKz5iIVWqmQQmFOGnwU8G319bctQW/Glpv30tutjiMLnIcL4T0ospDJRjV
-	 6f1Ag1wo26KD+FRtt2HBhCxDvZrWWy3CoP5kVjfY2HHr6QebAAsjEtKQyjDnCQZ5UoZov
-	 U+2sRxtrA9ipEakrvaVeSh1qbQ1Mo1uKIHkyyXVZPAsolxPeRNMY5axhDY5LTKXP65gJI
-	 Ra+xt1JDUadzJd+OcvzNrjBtxsBrUhd9o9KwlGzqVqHa6dLCCnPO6OWW54q8Z5qLQ9TXj
-	 HKBn+QuWZZ0Rn8o8JPzQsaH8eH4o6ufN7oZhlqZu4KRzOBsu1ds5ZuOANS9AdK5xB1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681221;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=XTALrX+buruvoUwyClHNwnO4IRkbppIDmOPsbh+kn2g=;
+	b=Nu4UWcMXjO4NDmQqrM/cwpBXJdBgIQXqydgnvmjoz2dTCW4eJD8583JQpVI7FUwXOXLP
+	 spygYYi7KE4SRiH3OTq15PAkqYYA/G+++9mWGKXupbU+Gl6vRrtiXihFVif0UVqsIvDWR
+	 0uUUOe3RhWiJWSAFUW6mbYS2NDw1rzpQ/K3eCF71LQY4XXXyMWGaDE2JpI7KRRL/6F+0l
+	 MaeBPOOvg6iz5BhqlpPUJNDBfmDZkrZ83SmVwXel0IdAwrPJfRQO1kD53KycNNbXprJtQ
+	 8lYCAX6BByBD7p3WG+hkZQqEMbxJ02A6PA+P0Oqb8WjGRZspUfaAheBdkauo0T+cTYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Hx3oZjDJ;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ANfW0e1W;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A261606A680
-	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 21:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A261606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB126606A31D
+	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 22:07:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB126606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Hx3oZjDJ
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-18818daa3e7so182409c88.0
-        for <virtualization@lists.linux.dev>; Mon, 07 Dec 2026 13:33:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796679218; x=1797284018; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jbpARixP/gYH1L8+5Fxz2VXNa55QYGJgdDU9YNMhNeQ=;
-        b=Hx3oZjDJD8+kznQIK02DkmsDIjYOXz6Zs2+LEt7vRp9xfG1mMehw09rpfq1L05o6Yf
-         WzO3AdxdvPuI4hXGqOlW1kvbQ5INDoGHZeBVzgH87Ywnf4p+w1Zge0FszZSPZ6ukWthY
-         jCujWkek+1g/aPdvX7/9kQowDRFa4UoT88A5ftDfEEetL120slKIH+tqV/SQ/q51s215
-         d1XnIdj3mboVVLWd7kIlBS3SnBmJEdwN3Of7mVzhQladyLyFiGUq8cYhVjIdanJM5Bxv
-         pcSnE9oOqxjOsI0vd0Toypho/GBnJPAsfMKyowPYqhiVkAavfK9i+BCsxKw38J5MqTkP
-         NEWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679218; x=1797284018;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jbpARixP/gYH1L8+5Fxz2VXNa55QYGJgdDU9YNMhNeQ=;
-        b=zlBwTBiFgRIAYSy0p1lbKu0KGghFph+/oGklR3VHZpc4pED9eWUvKAWiJjF86gGvE0
-         JBcrqkSx9LnPMf4GLTCv+8Q60tGpfS8RhCVQXP0mAZf22rPvnQ+NJ2VLrAYnaJKQ+FJa
-         Lf+LBHNiPg97zgtQHZyrcgKMGYwL0mtSwSEpV1B422mZPK3WvDBJPg1xszgbFcHb1Zfy
-         kDTJ/IxriZEXtS86i0/sku8sAdcjxsAOCJfhjMEvN6F9FZKdAr+rTkF1UwLv2ZpssuP3
-         a5jlfyh90KYfLumFruk5zwjLUqGq2Nv3FjYd+0n/Z5HBHr/QdaT9fFv7t47x1H69uKUq
-         ZwoA==
-X-Forwarded-Encrypted: i=1; AL+hErEZY0MqWNKWy2JEgX+DOtzFq5dc4fl4Gb6x91/6b9wqv5CLy6esX6YYHBrGYKle1pY8tpDgOQszZ3zoEHTgig==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+TN5lI9Qftj2X8P3m8zfA++FlXz5+F1CyDLUzdA6RsWqBQ3W3m
-	MLtF5syGf/eX+jyl/XUrfKCXSP1P7vVSWXYdTYWJhFNXVJUp8zfewXc+aBC4jqCCxEfCA6pvTfQ
-	/D0yhfVE=
-X-Gm-Gg: AZFdTZe9IJE2eY2a1HYzEgPdJPiVOEpGAU5mjZOrwAHqFBciPap4vTp70GzvkCOEwNz
-	KsFS8Nsp/rEOl+OY9tvIYaxICi0ZFaxL8UDj0+64TJMFXOE/WfGOA4YbCi/y8PTjjAPRamNyKh9
-	inH/OxnIwtZTWoygeGvi4cTww0KliarSkoeOivpqWQGDe1XGKRoaMDs5EPkCt7qFhS6B5wd+dnv
-	Y44H4VZTRiAWhfeHZ5Avy/gVy8JiB/cDBhwQ6i9+SKBcOm+8jnIb37KKZ0TrxE7SPb+wm4r1qiT
-	FQjESyuc5ttTq/GF0XA47HFG0aa5IcL7mQ20oaRxTFCqbwjxBxpHi4ZcyCZm6ZOkQy0t5uteftO
-	BgAhaViv9fEEbaOVOUPwT4nOBF7C31bdVQaPDFaGQPLOiibfWHQooBNwltKUnxVfVQ+vK3FKj/p
-	DuF6Si/R2YBFdvWcTXSClcSamcaUSmKz9s2elYsv/ol8G30mDZUsHc0Rj+/DrZ2zmqW8fx+r2BW
-	hD53/TmguREcxkI98LMNwJIecru5yxZ5Zt4O7/fhf3vtT1uZ+3SCWFoNRWyxzO/BjeIknhK1e4G
-	7ONXsNRYynqf78ZEep1nYfXmkvs3Kw/cmdqRlntEYnUggidhis5Ps91ugn55gPLucDXIHSZWIs/
-	YUl4nK9NIQ8KLAlgNlQmBoFclbzIONsc99fMN1Y+8byWR2gMZ
-X-Received: by 2002:a05:701a:cc82:10b0:1b2:42db:8a5d with SMTP id a92af1059eb24-1b5f373d2cdmr723832c88.3.1796679218099;
-        Mon, 07 Dec 2026 13:33:38 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5f1e40452sm3541430c88.5.2026.12.07.13.33.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 13:33:37 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-Date: Mon, 07 Dec 2026 14:33:36 -0700
-Subject: [PATCH 1/3] vhost-net: honor IOCB_NOWAIT for IOTLB message reads
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=ANfW0e1W
+Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
+	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B7JVrcN2971633;
+	Mon, 7 Dec 2026 14:06:49 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=XTALrX+buru
+	voUwyClHNwnO4IRkbppIDmOPsbh+kn2g=; b=ANfW0e1WZ4xx/+zvULxTrUDg5+e
+	lAjGrMGJhrSohbgckWT8p5dXNRZOqY+EAyJ7aqLLDVBrJNMhc1u4vb3HhSq+S3GP
+	LDNep23kBMdpwL4sKDvYiFdPP3WKe1d7uOhzTvjXWO2gTlI93G1LNhNyqXVN2n8b
+	6Y64/YuFYMSy0C3dj8O3h+l0BdEp0EeJad862NSdJ0jvPmptUx9jl1ZjCe1twICD
+	ca69hmZkHJxpyyJP1cK7jo5egLQFGt0fPIcrfan3okMnKiwMJPSLgq4qkg0JfY8Z
+	xCdSSrgoBPBDWXAm9lA33emXoq8DcSraadxqVRpdX347QUbr5NjL8uwms8A==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by m0089730.ppops.net (PPS) with ESMTPS id 4jceysnf3d-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 07 Dec 2026 14:06:49 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
+ 2026 22:06:47 +0000
+Date: Mon, 7 Dec 2026 14:06:45 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+CC: <netdev-bot+sinfo@kernel.org>, <sgarzare@redhat.com>,
+        <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <arseny.krasnov@kaspersky.com>, <yudai@ikotaslabs.com>,
+        <satoki@ikotaslabs.com>
+Subject: Re: [PATCH net] vsock: avoid narrowing the receive queue length to
+ int
+Message-ID: <axct9QPCql78ef5C@devvm29614.prn0.facebook.com>
+References: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
+ <179640224249.3305.2809250812772533091@kernel.org>
+ <CAN2NGG5MQMDDwCmQRxLEwOCpjKHRPv6rhhnWFo+v0+4u9kJcjg@mail.gmail.com>
+ <axcF9lQeP3CMkhe6@devvm29614.prn0.facebook.com>
+ <CAN2NGG5VFcWfZ784KkdH8RRmzumwBVLWxs1by_Hs2FUEwUPbew@mail.gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -93,59 +81,53 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261207-nowait-vhost-v1-1-229d49a6e670@kernel.dk>
-References: <20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk>
-In-Reply-To: <20261207-nowait-vhost-v1-0-229d49a6e670@kernel.dk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, 
- Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Jens Axboe <axboe@kernel.dk>, kvm@vger.kernel.org, 
- virtualization@lists.linux.dev, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <CAN2NGG5VFcWfZ784KkdH8RRmzumwBVLWxs1by_Hs2FUEwUPbew@mail.gmail.com>
+X-Authority-Analysis: v=2.4 cv=CM2/zhrD c=1 sm=1 tr=0 ts=6b172df9 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22 a=efjCnv-hS_VpRUND10MA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX0Pg9bkPYrBC2
+ lCtE7OLtylQkX2V2F3LEn6YNZ8LV7XNmyFF7UcjZLLDyfBHw24oJfkT0EfsIL+Grz/xoJabfHk/
+ Pw1N66SOkYoNOSuDpzIdGvhMsJBEjok=
+X-Proofpoint-GUID: 5f8NbdEyTEfN42AWZOzAU_I6ZKXK1ZrH
+X-Proofpoint-ORIG-GUID: 5f8NbdEyTEfN42AWZOzAU_I6ZKXK1ZrH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA3NyBTYWx0ZWRfX8wBD0DV1Swpb
+ r8r+kT8bAakzzNP7ipgYHqV8JlNr0DdR8fls+jvpU8wX80ZowolqK2p1JYHEUnTOKj+IJ8HcaB0
+ 0j81OwP3Ql0tlf1H9EyhPAocrIV4Q881MPsYGMTxUy12SL4qCDxpzGy7GWvncU+jTe4IkOawTQg
+ gAJlVXr/XGfuGIrrXvsKZ0+SIkmI2pgi5rhgAQW0AJY4u/RXUDhlNxavB/47SwpEl8wazw2eT1t
+ eVYCBN+9sw8WXXSF8nEmAC3mrIWPHYOOudVv6zjehF0SIybW2+cWn0ufn09bBiIzZJJoI5EAVRd
+ oFX42g90vHVJvwjw34dzybpKwh366KcG8MGnRmuIYDG4Q1e7MOMw25F1TmHuhtGS/z+bOGsiKLy
+ oZyQOAO1Ti3di20/qBUUEE4wAItKuV6mK28GsCMWGVB9960oYgTAOhABtMKjPZpAvAfN56PERTD
+ eWAT2H0smaewTxRoAiw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
 
-Treat IOCB_NOWAIT like O_NONBLOCK when reading IOTLB messages, and set
-FMODE_NOWAIT on the device file so io_uring can attempt reads inline.
+On Mon, Dec 07, 2026 at 02:14:08PM -0600, Ryosuke Iwahashi wrote:
+> Hi Bobby,
+> 
+> > Would it be possible to add a test for this in vsock_test?
+> 
+> Yes. Since it needs ~2 GiB of memory, how about making it opt-in?
+> If that sounds good, I'll add it.
+> 
+> > Possibly an SIOCINQ test too?
+> 
+> Yes. I can add that too using the same setup to check that SIOCINQ
+> reports INT_MAX with the separate fix.
+> 
+> Thanks,
+> Ryosuke
 
-Cc: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>
-Cc: "Eugenio Pérez" <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org
-Cc: virtualization@lists.linux.dev
-Cc: netdev@vger.kernel.org
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- drivers/vhost/net.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Maybe if the test can check that there is sufficient memory and skip if
+not?
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 4b325e771645..4662cf89d119 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -1398,6 +1398,7 @@ static int vhost_net_open(struct inode *inode, struct file *f)
- 			vqs[VHOST_NET_VQ_RX]);
- 
- 	f->private_data = n;
-+	f->f_mode |= FMODE_NOWAIT;
- 	page_frag_cache_init(&n->pf_cache);
- 
- 	return 0;
-@@ -1852,7 +1853,8 @@ static ssize_t vhost_net_chr_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	struct file *file = iocb->ki_filp;
- 	struct vhost_net *n = file->private_data;
- 	struct vhost_dev *dev = &n->dev;
--	int noblock = file->f_flags & O_NONBLOCK;
-+	int noblock = file->f_flags & O_NONBLOCK ||
-+		      iocb->ki_flags & IOCB_NOWAIT;
- 
- 	return vhost_chr_read_iter(dev, to, noblock);
- }
+I'm afraid with opt-in, it won't ever get ran.
 
--- 
-2.55.0
+WDYT?
 
+Best,
+Bobby
