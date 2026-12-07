@@ -1,96 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663218;
-	b=oIiiEA6WtBlCX8m3S+F0WssA6sm4rbMYYYOekNkH6kfrH/NyNT43OA9QI5IOsnEz3dB4
-	 xqk0kNOfH3N+459LUqez0+Bs4HTuBHOz8XBYWynQSY1KXSY5QnHo60tAE08F+LLYTirRO
-	 SUcIjOybeUeKqYM9OfjV41qGlXptWUHHKYc4P8JTPSpzw4T7fy3qKQOGCP1133MYQs9kh
-	 J8Q6Bt7MXMl4i1s8pyhhTJ5llBbp681P7+lSZPj4HUPsCFa0VIvwAEqKEKwHpMDynkADz
-	 cAAL7K/vZNhMLayxVxfIXEhS1EzqiTyM6WvaO04wjOkh4cjlbHddV9WYmuIBfV2CHiw==
+	t=1796665853;
+	b=nwR1IDb3cZbMw7/9gxBO7RQlhn/icQxXO5afup+NbBMbOrgyqLT9TtsE8uisLEbNvlGv
+	 C4SBk7VJ2DURqtTo5Ae/ARVHs9DUd0b+oE4Qr7w5xLxiCRyrFzHRwOrScvzegXwNiqMSI
+	 MXmc/eJ+xP5Geh9RI75R9xoRsXnpyjmDoJLKZXXsKuzf1VYsmz0EFj+DDqdy9S8Tcc+SL
+	 H40TOSdud12BSeVQCcDj30dzLX++k3pFnYQiwuz4KPjgv4jfZ4PxFjON41nOa988mt8Jb
+	 dHF/WM6fzFgztcgbdsICNNQH64V2T8VSiAb+94gJGbenlOQrCjj4VYw9cY012Xc/V6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-	b=NefWzd5yRIRba8v/A2i13PFgbs9DO8TmatyctoxnNUVOFo+raV6ljjybR3zdlL1yukmA
-	 vhsUlds+gGgX7B+gqC1/eBnOl86JpwoDM2yC2JUwv795ZDomtqtWECzS6TXM2nvVK8yrS
-	 44ncWMqCRkuUGgJKQRxyVDB6w4EMtSLneUw7cslO0e25JMqLcuaag6vu18ctSOYovxdms
-	 UiE7o4UXY8yZ1iK4NoA3buNZDGKxzSDxpoAdKaDI77WD9pho6kJvStSr4JjGI91qOAea2
-	 mreL4ObI17pxrXqZvA8hO3tspMrzJpwiBnZQbyQZYxcNTQzqN+CDVkIktO3Z5CtLJiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665853;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3VWQs08KWleE0Am7m19NkdbR33V0YfqtK37y/9a0C+c=;
+	b=VRiwKBAWrw7/KZzL3rsEw40b4/3J1MXKuWrmWhVjiB6pmpd1jJhesUixmKhKX0nS3MAk
+	 bimKKZKWqej98W9/dCu2SgCSbGKO1mGrLL2zLkmeQ341CPSYBJ3NE0FT7dnDaI709JQLl
+	 8kthbA5MgkM3TAc8Lgp8Wm+9lxGpoOI7/WiahCKMoVAwM2mUC6OFtKlFdOkGbm7haUkqZ
+	 c16Jnpc7dIZyg7uhmOTolP+0vW/t6RPyv/1P5rVstS9sEPa9xJ2DYMafoaBgumNMjIBx4
+	 cI9cmLObCFSwgaEGYQldNPCx8/zplOQxWAX/0faMDYLm7pKiHfqfS6wTDw/kYZBAIGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMV2QR5a;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20915606A321
-	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 17:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20915606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMV2QR5a
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso1375505a12.3
-        for <virtualization@lists.linux.dev>; Mon, 07 Dec 2026 09:06:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663217; x=1797268017; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-        b=rMV2QR5a/F4JvFoeIUB5E3sroOrhHzME7X7MdzQ5k/UisW6Ch5i0T4EF0B6O/Y3oTN
-         6yidAZoHRR59LoESqShMEBSdSkXrx2M7YiLYQrHF/aI6BzEHRLSPwiW20duvFjNXxaNH
-         DWsOcZC7EWqOLTE1VHF7SJB2kzzLiIpK2cazWgCyiRYiMYrJlPkp4xV0Z+jcAnf7Hvli
-         FA6KEyJrqtojQgfmNtJUOVsED60nZ2pHORM/Qj4Slrpq8DBOsxzS2filuRtgOCIUSSIF
-         BwYCfs82LaK+0AtPW15bSd/ih6qdZeMikq8jcktp2Q94d2TokdHqtyR53kn9OmubIMz2
-         OKKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663217; x=1797268017;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-        b=m3I3lAjz+IrfJP0xM+PR4uD7ZGVpsWTcX1FZ206slGVQpXnUWoO/qu+zJ5NqPsI7Wk
-         ZbIWaUz+pOsG+DfgIdPbxEMu18YiXerHcyXu6kB2SoOa9z4CdZACVI9+2gEZdk6WAla8
-         n9xsHGf9zH7vF2n8gaHFIlRYNuCooztTYBrUgMLZHsJT+dVARGdnYKKcaEmw7cV9xyLK
-         EoW5nFbCeztqJ6S7qHOB0fpOWAoUKuvbn51eXAxaejDzyp+9njI7QJc6A7XYprS1kBDu
-         I0lFc15MCOWAE3Jz9nmHScqv4c4Q80MEkcHzgoqsIyn1PllEpOXo0JL2kXE4gi7BJez3
-         ZwuA==
-X-Forwarded-Encrypted: i=1; AL+hErFJKkEqlK32UTGnZHzK3l3zSPvn/o1UN/2EZ2uW8pmov7uM7rE9cQ+J0n2I8wBm1nJVcOw8KGLCIlczYbpzmQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/jQJqifbtfHhJhbJEkJLCTwE62i/qxWGMqzM5kAaK4/uyIZ7S2
-	rjV22cgwwzkyZ9ILnm76+5dlh3L2yEPm1Lx8Wasp0U3oXJ7uWezzXEF1
-X-Gm-Gg: AZFdTZcAPtJRb9YfhSab2BjsaleUOgaMJBYH8M0yviPXg7FLMWHRChwhsnKKxnQ8A7O
-	xlZ+iJgvV2zpb0sbnyZRiqogiEtsuoX0KYTQ36DppJ5HZYBZuUISO5/shnPS7ka/CmvfsdmhWEQ
-	CCv9NhANg1FhBOn18og2uAcd55pwP4KIJuRjPopVGehC6jJqP55O3FBdreKWaxy47ksBuZ6JUA6
-	+GpzSLVsc81L2PgDsOvbSeZR31vsjiqzJWjSGk5yUgQY4VNaFKAKC6yhGafiBMquMLFaezu+HEH
-	AWjT6qV23hxTXZK9eu6kIOJTAz3/Gw0w2jrAVAh63bRQMsAnM3ijdxj227jU7fC66IINQfbTBMI
-	X+rHM4A6IXGG+NHJIoQKIUCO9XHA/OhoEReKRlgBhfc/INlXFxBkBWDILmK2zSolVt98g20g3Ie
-	J1sHe7DSmr+h458ypXJKAlj987W1T3+YR5h6M2H6D9SV0z7vGIT9vC6tJDLLvIxFev5Ie1QqUTW
-	nB5VSAttUT9nGnPj1ozBxeqaXwcOns+jkMWYsLM5vD+cQixfBvJpjgubKN55ymubj6KvbRo0abu
-	GOPF5vIaq4cdWI9SKY/KWTGUUr8O7RzMslEqlKO4Ee16
-X-Received: by 2002:a05:6a21:4801:b0:3eb:a628:10ae with SMTP id adf61e73a8af0-4156174183amr10578601637.28.1796663217238;
-        Mon, 07 Dec 2026 09:06:57 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:8::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce15ab37929sm1046856a12.25.2026.12.07.09.06.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:06:56 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:06:55 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FFD2606A32F;
+	Mon,  7 Dec 2026 17:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FFD2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 64E37C92F3; Tue,  8 Dec 2026 02:50:45 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Stellman <bugs@stellman-greene.com>,
-	virtualization@lists.linux.dev, kvm@vger.kernel.org,
+Cc: virtualization@lists.linux.dev,
 	"Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET
- readable
-Message-ID: <axbnr+VfpaY1iolK@devvm29614.prn0.facebook.com>
-References: <20261205191532.24016-1-bugs@stellman-greene.com>
- <sashiko-outbox-252763@kernel.org>
+	Eugenio Pérez <eperezma@redhat.com>,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH RFC net v11 0/6] more virtio-net csum hardening
+Date: Tue, 08 Dec 2026 02:44:57 +0900
+Message-ID: <20261208.rfcv11-reply-sashiko.zakinko@snowrabbit.org>
+In-Reply-To: <sashiko-outbox-251044@kernel.org>
+References: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
+	<sashiko-outbox-251044@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -100,67 +49,77 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-252763@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 07:15:44PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] vsock: vsock_data_ready() misses wakeups for 0-byte SEQPACKET
->   EOM messages
-> --
-> 
-> commit 106a183aabbee899c69c3b97218d21d217c3c87e
-> Author: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> vsock: wait for EOM before reporting SEQPACKET readable
-> 
-> This commit changes virtio_transport_notify_poll_in() to check for a
-> complete message via virtio_transport_seqpacket_has_data() for
-> SOCK_SEQPACKET, and restricts the SO_RCVLOWAT check in vsock_data_ready()
-> to SOCK_STREAM sockets.
-> 
-> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> > index 1d7d53542724f..8f3daee52d45a 100644
-> > --- a/net/vmw_vsock/af_vsock.c
-> > +++ b/net/vmw_vsock/af_vsock.c
-> > @@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
-> >  void vsock_data_ready(struct sock *sk)
-> >  {
-> >  	struct vsock_sock *vsk = vsock_sk(sk);
-> > +	int target = 1;
-> >  
-> > -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-> > +	if (sk->sk_type == SOCK_STREAM)
-> > +		target = sk->sk_rcvlowat;
-> > +
-> > +	if (vsock_stream_has_data(vsk) >= target ||
-> >  	    sock_flag(sk, SOCK_DONE))
-> >  		sk->sk_data_ready(sk);
-> >  }
-> 
-> [Severity: Medium]
-> Can vsock_data_ready() miss wakeups for a zero-length SOCK_SEQPACKET
-> message?
-> 
-> A peer such as a guest over vhost-vsock can send a zero-length
-> VIRTIO_VSOCK_OP_RW packet with VIRTIO_VSOCK_SEQ_EOM on an empty receive
-> queue.  virtio_transport_recv_enqueue() queues the skb and increments
-> vvs->msg_count while leaving vvs->rx_bytes at 0.
-> 
-> virtio_transport_notify_poll_in() now reports readable because
-> vvs->msg_count is non-zero, while vsock_stream_has_data() returns 0.
-> vsock_data_ready() then skips sk->sk_data_ready(sk), leaving blocked
-> poll/epoll waiters asleep until another packet or disconnect arrives.
-> 
-> Also checking vsock_connectible_has_data(vsk) > 0 for SOCK_SEQPACKET in
-> vsock_data_ready() would wake waiters on zero-length EOM messages while
-> keeping per-fragment callbacks for packets that carry data.
+Thanks. I went through these on today's net (6902a2bb708c), with v11
+rebased on it and with what will be v12.
 
-Unfortunately, I think Sashiko is right here. I think a Linux guest
-won't send a zero-length message, but technically the spec does allow it
-AFAICT. Since it is a small change, I think its worth doing now.
+Patch 4
 
-Best,
-Bobby
+The link failure with CONFIG_PACKET=m is real; I had only built with
+PACKET=y. v12 compares header_ops->parse_protocol with
+eth_header_parse_protocol(), which is exported, and af_packet.ko builds.
+
+skb->protocol after a failed validation is real too, and my reply on
+v10 was wrong to say I saw no difference: I had not tried a packet info
+header with proto 0. On an IFF_TUN device such a frame, with a
+csum_offset that does not match, went on with skb->protocol ETH_P_IP,
+and 0 without the series. v12 puts the protocol back when validation
+fails.
+
+nsh_gso.sh passes on the base and sends nothing with the series. v12
+has a new patch that skips NSH headers the way nsh_gso_segment() does,
+and the five cases pass with it.
+
+The ipgre one is real. On an NBMA ipgre device the GRE protocol comes
+from skb->protocol, but the protocol of the outer IP header is taken
+from the template the sender wrote. With IPPROTO_UDP there, a frame
+whose inner packet validated left as a UDP packet, still
+CHECKSUM_PARTIAL. So did a frame under 64 bytes whose template read as
+a 24-byte IPv4 header carrying UDP. v12 does what you suggest: on a
+device with a link layer header that is not Ethernet, AF_PACKET does
+not validate, the checksum is completed and GSO is dropped.
+
+The helpers in netdevice.h read dev->header_ops the same way, but
+reading it once costs nothing, so v12 does, and dev->type too.
+
+The stale transport header is the one from v10, and what I measured
+then still holds. I did not change the pskb_may_pull() calls or where
+rx_csum_sw sits; both are Michael's, and neither changes what happens
+to a packet.
+
+Patch 2
+
+On today's net the condition is msg_len > vp->rx_header_size
+(7ea2308ccebc), and as far as I can see a slot without an skb only has
+the rx_header_size bytes of header to receive into, so pskb_trim() is
+not reached with a NULL skb.
+
+Patch 5
+
+The odd offset is real. With one or three bytes between the VXLAN
+header and the inner Ethernet header the outer checksum came out wrong.
+v12 completes the inner checksum in that case and sums the datagram in
+full.
+
+The routing header is real as well: with a type 2 or a segment routing
+header that has segments left, the outer checksum came out wrong. v12
+takes the final destination from those two; a packet with another
+routing type is dropped.
+
+For uh->len and padding, v12 checks the length on both paths, and
+uses local checksum offload only when the datagram ends where the frame
+ends. With non-zero padding the outer checksum came out wrong, and is
+right now; the inner one is wrong either way, as the device sums the
+padding into it.
+
+I left the second walk of the outer headers; it is not a bug, as you
+say.
+
+Patch 6
+
+v12 reads the netns under rcu_read_lock() with dev_net_rcu(). I did not
+try to trigger this one.
+
+Showta
