@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612396;
-	b=bVJOqN81sKEdDfQiBfZsod3lNyKvm0RnMnmmTiX90XSBd0hED6zs+cN/r4y8mV62yITj
-	 iimMbLIbdT4XQ+4547jNjxDV1fqNknCEnnKU7oOJWdNrPimfPTdggkr5y6IkqGBZHyJf7
-	 hTC55tmjJh9HitCIpEBiEZuUqqT9f0lmJcbQOm3u4b+6hXjJhtPvg/SjRQ1T98T0O4rQA
-	 6OLR9mHywLwbpZvblwd+k/oobvSoMjnckN4cPrkYGBNK1NwwJbue3fdu6uVpErr6puj3+
-	 87WiGgpaq3ZaCb+/j6uQX1kghsBCSzAqtOELnqGdrNYnsquMmZ7/YVIpT//juDGgVyw==
+	t=1796612430;
+	b=uIWuMttI7UDzDJgQ3damkEvibKnqoMwDYO86v4qDpl4gHKcepUXf30Sy/C/Zc40RrE/t
+	 9Zo0gAMtL8mkwNa4nOor8V+Fry3jINUThsMNbWVSoJC0IjsY/pIb/J5j1UXdeeG14LYMr
+	 T6cXmbMht3XGKkmtWtc4fkia2rBh4GRDA4bOysHM/teAi8BK/JrO/7ELJJZChA3QbWLkZ
+	 GSV3ciUfmJn69FiUt0IKk5BHF+Xn53qnk8Bd1v+99AVk7r2SOYNUJmQIAZiH2hZd15aP1
+	 nd+qIItCOyPi60fyB4f6yJGIoEvXN//QEvnafmWiH4CAygi7LNFcDAO6lX8UjhkSDdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612430;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=T9XiJRYeRLN2dt3bA6DqiDJO76yBCSGViu576vJ3sKk=;
-	b=hy8KHSE5wCMaTqXAV1FyeuzEtMbVh4s+9xflJfnDP9ePlYZHPUtpK3Ca5reDUSgMy/I0
-	 uh5xsM1K+DWnXxiRz0jWacGrc3/9557fXJp/roIwaTkBO4RM5esXp6eIZ6gEypjk+wCkI
-	 SaSCwEFk3e0QPvAN1TrDkCrkk2LhZgvO68CQvRvlrzs+VNjtkAIGsaRaHf1MDNn4JLwLr
-	 doL8E4pjUluZ9eP8wSMDmM3Bob4EsJD/kkl3BmXz1U3j55Ar0bonvue5w8HgpVxcrm5r+
-	 2iB5hnWp7q2EqjL1FQkIYd/ZbhvMAq3F82UsVTrNezXnd7+nA7T7zie7CVl6uP/Pz/Q==
+	bh=3xbxohtRx1czLDjnu2MJ+rCuK06UYb1s8I6OAosQYVI=;
+	b=Y2O8PfBh7fG0mYEDiK45y+XtF2OkRJQXyqquYAKXo0IA1agjzbQAqIYrJgppPhyOtpSY
+	 MF9zuyfRlj1z9ut5nVRSKA7ELKkYrWZEDdsCGKjfRli1UZqf0ces7JKS1wKEQ1NWdXbRl
+	 NREe+bZ5+T8C5YjHeAiHBhdUq0MdcUoXmQufedRGThgyA83An2cETF9UMOxUuwrGz+KfU
+	 iSwns0w2E6f2B6AC7TW++TW2ZoYBEHssMK4VHK9ELM3wi5Ikv6tWyF6pE2v6+wv39gxRO
+	 rVMI+otf4Q/h2PxtD66VQvCMRXuwSsVcYmIeoPN0ofU++7w21d/7+ZseL0y3CjNjRZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RM+F/Ekw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkxFb1lG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43411606A31F;
-	Mon,  7 Dec 2026 02:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C301606A31F;
+	Mon,  7 Dec 2026 03:00:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RM+F/Ekw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57AF1F0093B;
-	Mon,  7 Dec 2026 02:59:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkxFb1lG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2FE71F0093B;
+	Mon,  7 Dec 2026 03:00:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612396;
-	bh=T9XiJRYeRLN2dt3bA6DqiDJO76yBCSGViu576vJ3sKk=;
+	s=k20260515; t=1796612430;
+	bh=3xbxohtRx1czLDjnu2MJ+rCuK06UYb1s8I6OAosQYVI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RM+F/EkwCo9WMk9TWf8tcFcxOT6qcBBMwApi5JaU/M7y1Fq5vm9Z+SFDHTn1mVImZ
-	 mj5BUxkfkPLBgGFeQr4zyJ3sdVdQdLHLMyzQMAJrMuIiC+To+RvF1tSJYs7izlFBO8
-	 w/H4RkThXPW1+sPEqNv/lLvj/epeDtLlIrxU2cpDSkhr1Uej7CTsVbtB+rI/X1KXWx
-	 ay3IM7L6b6ENtZc/zQi+I++2pfbE2YKw+2uHTaKBgwYhe7wAr36FtzVmKPK7HiKKpE
-	 7JwnZoI0jvcKY2P5cf5koZd7poPoRf8FvjgbJ7QhQiGK/BbZsH2TcA6fjWEEBnfckC
-	 M0GskjAH8vdnA==
-Message-ID: <sashiko-outbox-253150@kernel.org>
+	b=HkxFb1lGZn4wX4ALgVS3YiLBwD3C/bFjS7MpL66U1jTmgiqvjs44fTswa2e9/cFhX
+	 Ypb0P76qqZdVQzWAgTA9tCcjBTE+ZPVqOKlEH5RoUMJmurRR6thI7BRniEPfqJddq/
+	 YbrICWCtp7G1IA09EP3i/Q0XuALlYXXFU1rbQWoJ2e4dXI77VoiTNKNLiv1bdExz45
+	 v1ZtZwrcvIE1GOEy3Uv9NRo7hI3U7OLQFKFgTuwSQymdSd8HXakTAhfm4G039ceR0r
+	 x7o4QygOIHoQ0SgaPUXZbPzRXnJH2wQ5aqZzfc/PeiAE63PixDyfucAoeg+DS25st5
+	 c30qJ1ypH95bg==
+Message-ID: <sashiko-outbox-253152@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v34 03/16] ALSA: pcm: add an optional reset operation
- under the stream lock
+Subject: Re: [PATCH v34 02/16] ALSA: pcm: report partial progress under the
+ stream lock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-3-819b5b30b259@gmail.com>
+In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-2-819b5b30b259@gmail.com>
 References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
- <20261207-fix-virtio-snd-recovery-final-v34-3-819b5b30b259@gmail.com>
+ <20261207-fix-virtio-snd-recovery-final-v34-2-819b5b30b259@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 02:59:55 +0000
+Date: Mon, 07 Dec 2026 03:00:29 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,146 +62,102 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ALSA: pcm: incomplete locking contract and kdoc in
-  snd_pcm_lib_reset()
-- [Low] ALSA: pcm: duplicated reset rebase logic in
-  snd_pcm_reset_substream()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: pcm: capture DRAINING progress races with
+  snd_pcm_prepare()
 --
 
-commit 44e671f7e98c57cfd515ece612333e57e5fb7db0
+commit 6b2a2e8b02d63c46c3616dac095fdc9cb8ea1bde
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-ALSA: pcm: add an optional reset operation under the stream lock
+ALSA: pcm: report partial progress under the stream lock
 
-This commit adds an optional reset callback to struct snd_pcm_ops invoked
-under the substream's PCM lock and exports snd_pcm_lib_reset() for drivers
-to reuse the common pointer update logic.
+This commit adds snd_pcm_progress_under_stream_lock() so drivers can
+publish subperiod progress under the PCM stream lock, including final
+tail updates for capture streams in SNDRV_PCM_STATE_DRAINING.  It also
+updates snd_pcm_update_state() and __snd_pcm_lib_xfer() to handle
+capture draining progress.
 
 > diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-> index 72259cd4b48fc..00a9b81bbea8e 100644
+> index 3d2db8a575a37..72259cd4b48fc 100644
 > --- a/sound/core/pcm_lib.c
 > +++ b/sound/core/pcm_lib.c
-> @@ -1766,14 +1766,25 @@ int snd_pcm_hw_params_bits(const struct snd_pcm_h=
-w_params *p)
->  }
->  EXPORT_SYMBOL(snd_pcm_hw_params_bits);
-> =20
-> -static int snd_pcm_lib_ioctl_reset(struct snd_pcm_substream *substream,
-> -				   void *arg)
-> +/**
-> + * snd_pcm_lib_reset - Reset the pointer while holding the PCM stream lo=
-ck
-> + * @substream: PCM substream
-> + *
-> + * Context: PCM stream lock held. The caller must not hold driver locks
-> + * acquired by the pointer or XRUN callbacks.
-> + *
-> + * Update a running stream through the ordinary pointer path. Other stat=
-es
-> + * start at zero. Pointer errors keep the existing RESET return semantic=
-s;
-> + * a zero return does not imply recovery from XRUN.
-> + * This helper does not update appl_ptr or acquire the stream lock.
-> + *
-> + * Return: zero.
-> + */
-> +int snd_pcm_lib_reset(struct snd_pcm_substream *substream)
->  {
->  	struct snd_pcm_runtime *runtime =3D substream->runtime;
-> =20
-> -	guard(pcm_stream_lock_irqsave)(substream);
-> -	if (snd_pcm_running(substream) &&
-> -	    snd_pcm_update_hw_ptr(substream) >=3D 0)
-> +	if (snd_pcm_running(substream) && snd_pcm_update_hw_ptr(substream) >=3D=
- 0)
-
-[Severity: Low]
-Does the documented locking contract for snd_pcm_lib_reset() and
-struct snd_pcm_ops.reset in include/sound/pcm.h hold for linked streams?
-
-On a running linked stream, snd_pcm_lib_reset() -> snd_pcm_update_hw_ptr()
--> __snd_pcm_xrun() -> snd_pcm_stop() -> snd_pcm_action() ->
-snd_pcm_stream_group_ref() can temporarily drop and reacquire the substream
-lock when a concurrent linked-peer action holds the group lock:
-
-sound/core/pcm_native.c:snd_pcm_stream_group_ref() {
-    ...
-		/* re-lock for avoiding ABBA deadlock */
-		snd_pcm_stream_unlock(substream);
-		snd_pcm_group_lock(group, nonatomic);
-		snd_pcm_stream_lock(substream);
-    ...
-}
-
-Because of that lock drop, holding any driver lock across
-snd_pcm_lib_reset() can trigger an ABBA deadlock (or sleep in atomic context
-on nonatomic streams if the driver lock is a spinlock), and any driver state
-read or updated before calling snd_pcm_lib_reset() is not atomic with the
-post-call state.
-
-In addition, snd_pcm_update_hw_ptr0() can also invoke ops->get_time_info,
-ops->fill_silence, ops->ack (via indirect PCM helpers), and
-ops->trigger(SNDRV_PCM_TRIGGER_STOP) on playback drain completion.
-
-Finally, placing Context: before the main description paragraph causes
-kernel-doc to fold the description into the Context section instead of
-Description.
 
 [ ... ]
 
-> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-> index c4d922b636333..70450439525c7 100644
-> --- a/sound/core/pcm_native.c
-> +++ b/sound/core/pcm_native.c
-> @@ -2005,11 +2005,35 @@ static int snd_pcm_pre_reset(struct snd_pcm_subst=
-ream *substream,
->  	}
+> @@ -1918,6 +1924,30 @@ void snd_pcm_period_elapsed_under_stream_lock(stru=
+ct snd_pcm_substream *substrea
 >  }
+>  EXPORT_SYMBOL(snd_pcm_period_elapsed_under_stream_lock);
 > =20
-> -static int snd_pcm_do_reset(struct snd_pcm_substream *substream,
-> -			    snd_pcm_state_t state)
-> +static int snd_pcm_reset_substream(struct snd_pcm_substream *substream,
-> +				   bool for_prepare)
->  {
->  	struct snd_pcm_runtime *runtime =3D substream->runtime;
-> -	int err =3D snd_pcm_ops_ioctl(substream, SNDRV_PCM_IOCTL1_RESET, NULL);
-> +	int err;
-> +
-> +	if (substream->ops->reset) {
-> +		/*
-> +		 * Complete this member before releasing its PCM lock. A later
-> +		 * linked member may fail; RESET has no group rollback operation.
-> +		 */
-> +		guard(pcm_stream_lock_irq)(substream);
-> +
-> +		err =3D substream->ops->reset(substream);
-> +		if (err < 0)
-> +			return err;
-> +		runtime->hw_ptr_base =3D 0;
-> +		runtime->hw_ptr_interrupt =3D runtime->status->hw_ptr -
-> +			runtime->status->hw_ptr % runtime->period_size;
-> +		runtime->silence_start =3D runtime->status->hw_ptr;
-> +		runtime->silence_filled =3D 0;
-> +		runtime->control->appl_ptr =3D runtime->status->hw_ptr;
-> +		if (!for_prepare && substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK=
- &&
-> +		    runtime->silence_size > 0)
-> +			snd_pcm_playback_silence(substream, ULONG_MAX);
-> +		return 0;
-> +	}
+> +/**
+> + * snd_pcm_progress_under_stream_lock - Report progress without a period=
+ IRQ
+> + * @substream: PCM substream
+> + *
+> + * Context: PCM stream lock held, with no driver pointer or trigger lock=
+s held.
+> + * Updates the pointer and wakes readers for partial-period transfers. C=
+apture
+> + * streams may report their final tail while DRAINING. Unlike a period
+> + * notification, this does not imply an elapsed period or tick the PCM t=
+imer.
+> + * The same pointer, trigger and timestamp callbacks may be invoked.
+> + */
+> +void snd_pcm_progress_under_stream_lock(struct snd_pcm_substream *substr=
+eam)
+> +{
+> +	if (PCM_RUNTIME_CHECK(substream))
+> +		return;
+> +	if (!snd_pcm_running(substream) &&
+> +	    !(substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE &&
+> +	      substream->runtime->state =3D=3D SNDRV_PCM_STATE_DRAINING))
+> +		return;
+> +	snd_pcm_update_hw_ptr(substream);
+> +	snd_kill_fasync(substream->runtime->fasync, SIGIO, POLL_IN);
+> +}
+> +EXPORT_SYMBOL_GPL(snd_pcm_progress_under_stream_lock);
 
-[Severity: Low]
-Can the locked pointer rebase and playback silence logic here be factored
-into a small static helper?
+[Severity: Medium]
+Can snd_pcm_progress_under_stream_lock() race with snd_pcm_prepare() on
+a capture stream in SNDRV_PCM_STATE_DRAINING?
 
-The hw_ptr_base/hw_ptr_interrupt/silence_start/silence_filled updates
-duplicate the legacy SNDRV_PCM_IOCTL1_RESET branch right below it in
-snd_pcm_reset_substream(), and the appl_ptr rebase plus
-snd_pcm_playback_silence() call duplicates snd_pcm_post_reset(), which makes
-the two paths easy to drift apart on future changes.
+Previously, capture draining was quiescent: no core path called
+snd_pcm_update_hw_ptr() or ops->pointer() in that state.  Because of
+that, snd_pcm_prepare() only stops PAUSED and SUSPENDED substreams to
+SNDRV_PCM_STATE_SETUP under pcm_stream_lock_irq, and
+snd_pcm_pre_prepare() lets capture SNDRV_PCM_STATE_DRAINING proceed
+directly into snd_pcm_do_prepare() and snd_pcm_post_prepare() without
+holding the PCM stream lock:
+
+CPU0                                  CPU1
+snd_pcm_prepare()
+  /* capture stays in DRAINING */
+  snd_pcm_action_nonatomic()
+    snd_pcm_pre_prepare() -> 0
+    snd_pcm_do_prepare()
+      ops->prepare()
+                                      snd_pcm_progress_under_stream_lock()
+                                        snd_pcm_update_hw_ptr()
+                                          ops->pointer()  <-- races
+                                          __snd_pcm_xrun()
+    snd_pcm_post_prepare()
+      appl_ptr =3D hw_ptr  <-- unlocked
+      snd_pcm_set_state(..., PREPARED)
+
+If a local user issues SNDRV_PCM_IOCTL_PREPARE while a draining tail
+completes, the concurrent progress notification can invoke
+ops->pointer() and __snd_pcm_xrun() during prepare.  That triggers
+spurious xruns, can force the substream and linked substreams into
+SNDRV_PCM_STATE_XRUN (which persists if prepare fails), and races with
+the unlocked appl_ptr =3D hw_ptr update in snd_pcm_post_prepare() for
+drivers without ops->reset.
+
+Should snd_pcm_prepare() also transition capture
+SNDRV_PCM_STATE_DRAINING to SNDRV_PCM_STATE_SETUP under
+pcm_stream_lock_irq before calling snd_pcm_action_nonatomic()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-virtio=
--snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D3
+-snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D2
