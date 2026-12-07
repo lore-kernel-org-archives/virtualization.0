@@ -1,78 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796610882;
-	b=uxxrPqAO+bDWGeJ0p/fDAYUrXRHJxsls3FCa9OUwpdbIV3q7OsmsLQf+LwT3k2OnlTz+
-	 EwyKoJf6qBKl3xfXnSUPJMdscikGhS7E8xcYl7LnrwDX3NN4QarFPruM3NsrJHUM2VjgS
-	 0MjJnI5w98sS4dq/ooEJsRheqDWB1sj/gTJ2jqGChcJjYgB+vLf+B85odXgwrPA3cpWog
-	 FIzuvvX8mfA2WQDSA8ZmlEuKsKl7C+rz66ns644O5L0XNuy8EBWZU8uuMJxE1RTjMRbjz
-	 OZvhMUN5sxtPiiZYyV+zdPyWFknGID+uy6+75VxXZDKzNr+OGrCtnKmvHD2vmORxItw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610882;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wgJkgsZDylkSBpHnZjAPi2GTGYinriH+zVdMyYIn3E0=;
-	b=xPFpK9hlUbMtIQfFePGCYDS407qGKjDZmEBq5hRPYtNDthrKGvgl5+UFQ6WmCwzkCn1r
-	 wBYS9d5CBLTGw7KSm2LVse5nUkWwj+KwZqiQKmcPSj9fLWzq7cLbHa1mYsC1UDLr4nbjl
-	 /PNsVk6S9829RHeJNUgyjwKOwqZ21KraW8RmV+iz8ECbDq1K+eu9f2hHjbNiAco81nbU/
-	 QhosbKq4HclXKg9rg+C2wuvN0Lvr1ru2Gbf0m5SVZm54o6mHzfquV0Nd+JxHgel2tHTVe
-	 /1ZKCw0bKNDzj8JVV9d3qNV0lhuT8b3L2epLchlgeLUkiCuZN+xrF/+Sj/aNiw1GCOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mu+/Tvk7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796612085;
+	b=1gFc2DF7xokQCXaMpX+wOYQm7tA2ucD07XJB4fM3YrK2xYXdBJUbWHJqc6Nn40MJbOjZ
+	 BZvMJcsv8vDnVsNQ1BIVm0J3zcmxggDj2EgWHEP8Hreg7+IITmnBM+0Cvxi67RSFQMA+c
+	 YySKQp70HwIQsGwwZnZ8aP4ILq1GyLAV3QIf8h+XuP1cYne00uoqRi35a++6zEmi+okCi
+	 7b8RuCAc0ImHV76W2GmFzdHCKAuKoThPsQwPRvSVdHByUnvLM0hSHc11dZeFN6gDX3ITA
+	 zC8y8EmXYawECR1QrQr4+eDkhB8lCpEAAFZ1CdehJJSZEqbsXB4halpkyKw+TuHifVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612085;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Pne1xz2yBAlEaESp6PBHEoQzz8uFdnnrgVYcC20vPQg=;
+	b=KvpiptoIb5wruChCSyXSjwxYVCsgj4oFSjMtAmpX275w3DLa8ciPwCWuPvMcw7V3JQLB
+	 oY5yh99cN++Zvs6TaY6Yd8DKkJHosCXE/vblVuYABSI+MccIw2e94NX7HleSTDkqig4YP
+	 C5Oj+n62p1IWy7oqf0iq5MuAajMphEVFPbEhpb699KexYVSJaWAx8yy6TjUNo5Wtu10U7
+	 5XeHsaNG3ndkTGjAfuGlaksquL1o9KwgXkQqTEjivMm0NdaHEfS6yQKoNASKnmwUaGBGh
+	 EnYN7szFxFNEu9q+i0MTv/FZLMh83RIPhVCd7TIkQUncs3IwfdAgNEfyDs530OKNKfA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR0ayngS;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46998606A699;
-	Mon,  7 Dec 2026 02:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC42606A334;
+	Mon,  7 Dec 2026 02:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mu+/Tvk7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796610881;
-	b=qcSZOCcHLJVQsVosaFHmgVCgdZ8wmGS/62aAWXKo14Jo8r8wCtSg5RKUfOBlqHF/Kk9Q
-	 9DHXCN7uAEjfoVF/ojXt1KMszqwfXir/fKIaNVaw77M97hM7YRTgXwA75XHKZAyTWphas
-	 aqBRp9IJPApdamL+imsCG9ugBN/cm3iJ0VLZZdcC3Mzf/g1fEPm7Cw6iIgUaVkE2xLS9k
-	 yxwT9Huwtkk3Z5jLWRd8SwAVzqZW1z0CXla7hsooPLApM58G5rEgyqW/91fcJDSjIiSVr
-	 OBaiBCJzhLdvFyB/RNatf6dEgBo8hywK9SahyHRHMNx/kJkoum4/TE4/HSCRRsQActw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796610881;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wgJkgsZDylkSBpHnZjAPi2GTGYinriH+zVdMyYIn3E0=;
-	b=m7UaCGUhIz6aEw9iEQsfNyR2Mz6fSrywWZaF+tSj9ECRwT/eBEYxTyLAeiuqgjXt+MhU
-	 eyMAmbAlkmSwWgx7VkIFEv7iDzFYxYMNQ5DN8r4461OZpWfk4MSAPCSRwlUlG9brM79Op
-	 9HIDTAhScrT4d83gZXozrAKX6jketpHAlizn3g6ZkkRKYc6mBvTGE1qWUNXyMhvn/vRJZ
-	 j309mM5ADpT8KWcmbZ0xY3Hdd9uR4zRITJ0vvi7+298Ad2hN9tCommVdZD2FiT7kwW4+A
-	 7KKI+SbEWeIgStBR2YXwG7miRuh2i3NIokU8n1vF6394Pxpgsw6Cgibx+7YJX4vEqxA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 646DA1F00A20;
-	Mon,  7 Dec 2026 02:34:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR0ayngS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275B71F0093B;
+	Mon,  7 Dec 2026 02:54:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796610881;
-	bh=wgJkgsZDylkSBpHnZjAPi2GTGYinriH+zVdMyYIn3E0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mu+/Tvk7iQxM1WM5qmIN6WhSLGVT4ustCZGz9wnU8oFOc7kJV3ur540oaVafhcce3
-	 Kvb33SFRy495ZFvi3euFSQhx6yW/CWkBJGdyexzjrl4cggXnm4YimVPsBy91/PqT3t
-	 Mos4X3IRptteg3fXNe4Z4kdXACeFHuWPoNbjGI8vqGbzcFbckD9k8TDKBBuqy7d9ai
-	 hqQOBcZ3m6cwAx3ZuSvux9c6R9vdojZm1fdwGR6tfLT0u6qU8LAgGRhj8T/eQaJam9
-	 HUeCYt7LV4knPXvm3071Sy0LoKc2gU2YsWZ9yPW3zBayxjOFJKmUc+fMtPysNgMRLf
-	 kYWPXUHPOXXGg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F5A850A82;
-	Mon,  7 Dec 2026 02:34:38 +0000 (UTC)
-From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 11:34:12 +0900
-Subject: [PATCH v34 12/16] docs: describe virtio-sound capture options
+	s=k20260515; t=1796612085;
+	bh=Pne1xz2yBAlEaESp6PBHEoQzz8uFdnnrgVYcC20vPQg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eR0ayngSyrD0Kh2+HMlwJM7s7WLCX9A9h5hjkZjY4BVqxeUX9YcveHhZhWVVV1ba4
+	 b3TlsIF0YOFtD2rT+0Dued/IhvFuKgsS+GbCwpAOVPGUUVhhri7Rf0UM8jDDqwgGeF
+	 gD03zIgC72ZhUYmfI16nBhsDfyhIlBaNgqfZ2XKUodu3osegFT6yHL/T8mR75sJ1rt
+	 AqCWMr9pOd94vTG/qEY6vbyZtiZoNiyhYd4FcXuvytAJyFQousloj/DOIz98r9c15X
+	 8ILha0i/+fOsMteT32L/ihm6QxsFq0yMSnmsTIHkko9mQetDLxUBDr5/ZXwtJC02yz
+	 aswj2C8XYjmTg==
+Message-ID: <sashiko-outbox-253142@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v34 01/16] ALSA: pcm: mark stop-threshold accesses for
+ capture policy sampling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-1-819b5b30b259@gmail.com>
+References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
+ <20261207-fix-virtio-snd-recovery-final-v34-1-819b5b30b259@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 02:54:44 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -81,116 +61,32 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-fix-virtio-snd-recovery-final-v34-12-819b5b30b259@gmail.com>
-References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
-In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
-To: linux-sound@vger.kernel.org, 
- Anton Yakovlev <anton.yakovlev@opensynergy.com>, 
- Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com, 
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
- linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
- Joonho Lee <mynameisjune111@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796610871; l=3400;
- i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=/4ZdkNBwSBzEDT1To/RPcL6rSmq5dRV9pBI/yYXwNdY=;
- b=jUZuNIGspGrWgqIwEsOziHrsa3vcKgBU8gh/fp7uNbfl0t0wJeMOKO6InlF6HM/Gaae3SUKgh
- kZqsNreYlUZBrGLyOECB866mGt/PGHlgZ8axWj2jK/mcKej1hOwxMP0
-X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
- pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
-X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
- auth_id=1508
-X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
-Reply-To: mynameisjune111@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Joonho Lee <mynameisjune111@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ALSA: pcm: commit message cites proc status instead of sw_params
+  read
+--
 
-Document request-owned capture in the ALSA configuration guide. Describe
-`capture_packed_status` as default-off, reading a packed trailer after
-returned data while the fixed status scatterlist remains the default.
-Describe default-off `capture_pause_restart`: pause uses STOP and
-RELEASE, then resume uses PREPARE and START; disabled mode uses STOP and
-START while retaining the prepared stream.
+commit 85a6460d3cf2178e001e98f0dc61f04574845513
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
-Note that on MMU systems request buffers are vmalloc-backed and
-page-rounded individually. They remain allocated from hw_params through
-hw_free, and capture data is copied into the ALSA ring.
+ALSA: pcm: mark stop-threshold accesses for capture policy sampling
 
-Assisted-by: LLM
-Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
----
- Documentation/admin-guide/kernel-parameters.txt | 14 ++++++++++++++
- Documentation/sound/alsa-configuration.rst      | 25 +++++++++++++++++++++++++
- 2 files changed, 39 insertions(+)
+This commit annotates runtime->stop_threshold writes in ALSA PCM core and
+OSS mmap with WRITE_ONCE(), and annotates its procfs sw_params read with
+READ_ONCE() to pair with completion-context sampling in virtio-snd.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd94..8414c45081ee9 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -8374,6 +8374,20 @@ Kernel parameters
- 
- 			Can be used multiple times for multiple devices.
- 
-+	virtio_snd.capture_packed_status= [HW,ALSA]
-+			Read an explicitly enabled packed status trailer after
-+			the returned capture data. The fixed status scatterlist is
-+			used by default.
-+			Format: <bool>
-+			Default: false.
-+
-+	virtio_snd.capture_pause_restart= [HW,ALSA]
-+			Stop and release the stream when pausing capture. On
-+			resume, send PREPARE and START. If disabled, pause uses
-+			STOP and START while retaining the prepared stream.
-+			Format: <bool>
-+			Default: false.
-+
- 	vga=		[BOOT,X86-32] Select a particular video mode
- 			See Documentation/arch/x86/boot.rst and
- 			Documentation/admin-guide/svga.rst.
-diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/sound/alsa-configuration.rst
-index 689eccf6a5921..0531a3e3129c3 100644
---- a/Documentation/sound/alsa-configuration.rst
-+++ b/Documentation/sound/alsa-configuration.rst
-@@ -2537,6 +2537,31 @@ midi_devs
- 
- This module supports multiple cards.
- 
-+Module virtio-snd
-+-----------------
-+
-+Virtio-sound capture receives data into a separate request buffer for each
-+PCM period. The driver validates the responses and appends frame-aligned audio
-+to the ALSA ring in request order. Valid short responses are retained. Empty
-+responses are accepted only during bounded startup or for requests already in
-+flight at STOP or PAUSE.
-+
-+capture_packed_status
-+    Read an explicitly enabled packed status trailer after returned capture
-+    data. The fixed status scatterlist is used by default.
-+    (default = false)
-+
-+capture_pause_restart
-+    Stop and release capture on pause. Resume with PREPARE and START. When
-+    disabled, pause uses STOP and START while retaining the prepared stream.
-+    (default = false)
-+
-+On MMU systems, the request buffers are vmalloc-backed and page-rounded
-+individually. Allocator rounding can make total additional memory exceed the
-+ALSA ring size, especially with small periods. The request buffers remain
-+allocated from hw_params until hw_free.
-+Captured audio is copied from each request buffer into the ALSA ring.
-+
- Module snd-virtuoso
- -------------------
- 
+> Mark the runtime stop-threshold assignments with WRITE_ONCE and the proc
+> status read with READ_ONCE.
 
--- 
-Git-157)
+[Severity: Low]
+Should this say "proc sw_params read" instead of "proc status read"?
 
+The patch modifies snd_pcm_substream_proc_sw_params_read() for the
+sw_params procfs entry, while snd_pcm_substream_proc_status_read() for the
+status entry is untouched.
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-virtio=
+-snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D1
