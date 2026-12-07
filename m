@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796614011;
-	b=LxDFn7ZPda3ESat3VjltOGL2vSvAvlApnxoRbyCV7r/rVR5KwphBiwvEeD/T4/4mrAs4
-	 SOq8SkqP1BIBoT8rlhqjk7mM2fnXyUvV/FCw6zpZfZaEvjG4IKuQqxzNCfMpJ62sE8KmJ
-	 o6jKlN4q8Xt43F6S633qjiIB/0bQvq8Ay4IMj5n81RZKAX0Uez/YoBagk7KXgMI4YFAHR
-	 LTDNI+bxt1qjb2F1xATDio5YS0Bw8bCD5bMkwFfhKPE/dqgqbkkhhj8QaB2VwHBMJP3w+
-	 axNoS/TpMwf4pfJ9HgWCAUtGSEkgX3Rw7qJFyFT8BuCFWBuL5XTqYNkO6Y4JJFNZb7A==
+	t=1796614021;
+	b=ywv4mYVfLHoiNoAS3blhfOAuD+TOidYNne3ufMkQxFe8DwKfqxKT1RP9yDgyoTR95BzQ
+	 HP7zsFw2C+GzN4F7+rrfmtCXog9gmAkBjf8cKX0+2gS2WCETJeGCTEph44U4xb1iNifdn
+	 e5TBkgORnwH/ph964oPLDc68lEFJRXwEly4SyOA95qTKEvNur+0+ZVrjY+Oa/2eN6cxZm
+	 sCYy2fpuOTIpLXWadJyYT+Sq3XdZip5dA9NMD/WrL/lxTgoDkel01YidsNBLJBv0QU6MU
+	 pRJKC0DfTYvrfrX5OcvnfX7VG4jQE9WoSWYozZxLG7J28TcMaoE+yoB8Wxe2pL/xDjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796614011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614021;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=PP3SZY6HmwztolQggIfTfRtOXXhdtzwi1JcJ3Q/UF5I=;
-	b=Xtecv0Gl/35KPt4zdbWF4qDT+BK4Zs8/GhjMDeVcXVLogazCVJ+iFEQqL7x76Nr0aIb8
-	 HuWmZ0/K9ozY73xgxA1ftcCSdhzgJg+ozMpccRuCQ28kZk07zY/HsuaaBt+PDgNJd3t1f
-	 JEFVxNwlZTOSRCa3BstBV7VacOdk8F7PRmKmA1mbipsrfipmtyOmgXpRkPKPsFTBZii7W
-	 GrOxN/lhOGCIQ+M9GNrVmi2QfI6Kc6qjCAgbKmDopEStsGiecbxCy66VgdB2Mv8EWA1LM
-	 3wnTLFoqIZ7gXwdI8hW1LVjxH+RUFKspwFp8mtS4GZLhPCYLXDtgyHyLYXa4E9v/KuA==
+	bh=byzGCmULDGqv6eQkt1lXCNNBwc9d0cdKj2sQtZeTDgo=;
+	b=sFPPy5f85yQkywqQUU1MTaNxnB9Ct0sU3NlabXDmub3lakxtREjjagKOFmfgpGIqxfcZ
+	 6TXzmlgzKTllyYFQR1d/tBaLWPr1N1d3Ua1UqBlSy6+fsp8EVwcY2njnVmkPg+P13WPqS
+	 H7yCaTIzXmxlsJgT3ewWFiK6uXDpVB2XrgwX3qpDJRuYUM8mT8toxXVuDVFaee14+0+Xp
+	 2k4AUehLAEnGpqV4eKbLoiX2OeikVKMTt9hJxRG8YuCu23vCE8s+Xsn2INJ0/FefMpUDL
+	 KRyUlDqHzh7YBf35pavpK/H3DolcXLHgXzIkxdsi9UVOGljn1VT8aaE3qH9nqmvnHUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjHE7BQc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeaBDVXV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C3A606A326;
-	Mon,  7 Dec 2026 03:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B4B606A322;
+	Mon,  7 Dec 2026 03:27:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjHE7BQc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 714ED1F00936;
-	Mon,  7 Dec 2026 03:26:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeaBDVXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224961F0093B;
+	Mon,  7 Dec 2026 03:27:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796614010;
-	bh=PP3SZY6HmwztolQggIfTfRtOXXhdtzwi1JcJ3Q/UF5I=;
+	s=k20260515; t=1796614021;
+	bh=byzGCmULDGqv6eQkt1lXCNNBwc9d0cdKj2sQtZeTDgo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MjHE7BQcecIWHunXCKJQfoUXg1H33nSU0vCw55lz00FeLABz/ka1ujKLR8epJr+tO
-	 1oghRWG91nDDVzLHpDzJudMpJA0B2fxMyQv7BCZprCUPsQyuURoMybc522DL7u2FuB
-	 Ekp6HJ9FPJyaJbefZ39qj51lgL4exCRZIjTJa/k/DuKMmHfMCX6+69ngiTKHJJJ3Mb
-	 8qF4LOUs6kv/AP7T53KNA+CpjiSyMdCfRUisN5Hlw8Cb5H+CymhBCBSKB6OutO6Fbf
-	 nYEcEClj/Zg990EHoOpg+JyDyDeq5EmW1nGIgDm9x+qK1wB1Bbz/ilke6SkACpQZPx
-	 OoSGvUi3VpDFQ==
-Message-ID: <sashiko-outbox-253210@kernel.org>
+	b=CeaBDVXVXNlFXlRaNSlRyUMFeO18stl1mEitEPnIvt21gBPRxkGnLEnD6FDEXULGX
+	 UyQl1JfTDdw9FDvIrq+Q9maRegu3Tjw/KNKnWscdFsl6b1bkYbg0QCa6RACdam7xLm
+	 ++IdRnVvLBfrdMcef+x/Qzoj+Mx+tYiDh1SAPdUHE7wZy2NBTWkxtH4AgKyXeKBfoJ
+	 N0X1KdPuzUBBoh68iozW7garjDxx9brHcI8a5y6J32StmtzZ4E5Yb/9E/SyR7VywZ7
+	 YZ6i4rUE1/ESYbGy8PVqiqV1zdLGThqIkujn8w6AqdhTxkNRXN2QNXRuCeKUM+J6fI
+	 S19L7Myb1tO8A==
+Message-ID: <sashiko-outbox-253211@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v34 16/16] ALSA: virtio: settle PCM control state from
- late replies
+Subject: Re: [PATCH v34 15/16] ALSA: virtio: preserve playback progress
+ across pause and buffer access
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-16-819b5b30b259@gmail.com>
+In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-15-819b5b30b259@gmail.com>
 References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
- <20261207-fix-virtio-snd-recovery-final-v34-16-819b5b30b259@gmail.com>
+ <20261207-fix-virtio-snd-recovery-final-v34-15-819b5b30b259@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 03:26:50 +0000
+Date: Mon, 07 Dec 2026 03:27:00 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,222 +62,151 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] ALSA: virtio: virtsnd_remove() stalls in control settle
-  before reset
-- [Medium] ALSA: virtio: 32-bit jiffies wraparound in
-  virtsnd_pcm_control_settle()
-- [Medium] ALSA: virtio: virtsnd_pcm_control_settle() blocks open_mutex
-  and remove
-- [Low] ALSA: virtio: docs omit open() from shared late-reply wait
-  window
-- [Low] ALSA: virtio: UINT_MAX clamp overflows signed msecs_to_jiffies()
+- [High] ALSA: virtio: hw_queue_size cap breaks 2-period TX
+  double-buffering
+- [Medium] ALSA: virtio: virtsnd_pcm_period_elapsed() drops playback
+  timer and SIGIO
+- [Medium] ALSA: virtio: PAUSE_RELEASE starts device before refilling
+  playback TX
+- [Low] ALSA: virtio: playback lacks periods >=3D 2 guard for
+  hw_queue_size
 --
 
-commit c6611dbaf973d1f961314f6356ee4a882db345f1
+commit 27d46cf3c1282544712c930abed773bb56307bca
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-ALSA: virtio: settle PCM control state from late replies
+ALSA: virtio: preserve playback progress across pause and buffer access
 
-This commit lets late replies to timed-out native PCM control requests
-settle the tracked device state instead of leaving the stream unusable
-until reset. Sleepable PCM callbacks wait within a shared four-timeout
-window for the reply before failing.
+This commit caches playback latency in stream state, lets pointer-context
+ACKs refill committed playback data while buffer access is closed, caps
+playback hw_queue_size to buffer_bytes - period_bytes, and checks for
+pending playback progress in the period worker and trigger paths.
 
-> diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/s=
-ound/alsa-configuration.rst
-> index 0531a3e3129c3..eeb92f0596919 100644
-> --- a/Documentation/sound/alsa-configuration.rst
-> +++ b/Documentation/sound/alsa-configuration.rst
-> @@ -2562,6 +2562,17 @@ ALSA ring size, especially with small periods. The=
- request buffers remain
->  allocated from hw_params until hw_free.
->  Captured audio is copied from each request buffer into the ALSA ring.
+> diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
+> index 5240e0a1c9ae6..03a5736fa8b2e 100644
+> --- a/sound/virtio/virtio_pcm.c
+> +++ b/sound/virtio/virtio_pcm.c
+> @@ -338,6 +338,9 @@ static void virtsnd_pcm_period_elapsed(struct work_st=
+ruct *work)
+>  	}
 > =20
-> +A PCM control request that is not answered within ``msg_timeout_ms`` rem=
-ains
-> +owned by the device. The driver sends no further PCM control request for=
- that
-> +stream until the reply arrives. Trigger operations fail meanwhile. A tim=
-ed-out
-> +request gets one additional wait window of four ``msg_timeout_ms`` inter=
-vals.
-> +The hw_params, hw_free and prepare callbacks share the remaining time in=
- this
-> +window; repeated callbacks do not restart it. If the reply arrives, oper=
-ations
-> +continue from the device state it reports.
-
-[Severity: Low]
-Should this paragraph also list the open callback? virtsnd_pcm_open()
-calls virtsnd_pcm_sync_stop() -> virtsnd_pcm_control_settle(), so open
-shares the same four-timeout wait window as noted in the commit message.
-
-> diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
-> index a86208c95068d..300be4f63c184 100644
-> --- a/sound/virtio/virtio_card.c
-> +++ b/sound/virtio/virtio_card.c
-> @@ -382,9 +382,12 @@ static void virtsnd_reset_vqs(struct virtio_snd *snd)
->  		vss->device_running =3D false;
->  		vss->release_required =3D false;
->  		vss->control_uncertain =3D false;
-> +		vss->control_late =3D 0;
->  		vss->capture_reset_observing =3D false;
->  		vss->xfer_enabled =3D false;
->  		vss->suspended =3D true;
-> +		/* Waiters observe resetting and return instead of timing out. */
-> +		wake_up_all(&vss->control_wait);
+>  	if (vss->direction !=3D SNDRV_PCM_STREAM_CAPTURE) {
+> +		/* Ignore stale work after RESET rebases the playback cursors. */
+> +		if (!virtsnd_pcm_playback_progress_pending(vss))
+> +			return;
+>  		snd_pcm_period_elapsed_under_stream_lock(substream);
+>  		return;
 >  	}
 
 [Severity: Medium]
-Can virtsnd_remove() stall in virtsnd_pcm_control_settle() before this
-wakeup ever runs?
+Can virtsnd_pcm_period_elapsed() drop ALSA PCM timer ticks and SIGIO
+notifications for playback?
 
-virtsnd_remove() calls snd_card_free() before virtsnd_reset_vqs():
+virtsnd_pcm_playback_progress_pending() only checks vss->xfer_xrun and
+vss->hw_ptr !=3D vss->pcm_indirect.hw_io.  If a userspace write() queries
+the pointer before the deferred worker runs, the non-interrupt update
+advances hw_io without delivering timer or fasync notifications:
 
-sound/virtio/virtio_card.c:virtsnd_remove() {
-	...
-	if (snd->card)
-		snd_card_free(snd->card);
+CPU0 (TX IRQ / kworker)           CPU1 (write())
+virtsnd_pcm_msg_complete()
+  vss->hw_ptr +=3D completed_bytes
+  schedule_work(elapsed_period)
+                                  __snd_pcm_lib_xfer()
+                                    snd_pcm_update_hw_ptr()
+                                      virtsnd_pcm_pb_pointer()
+                                        pcm_indirect.hw_io =3D hw_ptr
+virtsnd_pcm_period_elapsed()
+  virtsnd_pcm_playback_progress_pending() -> false
+  return;  <-- skips timer tick and SIGIO
 
-	virtsnd_ctl_msg_cancel_all(snd);
+Previously snd_pcm_period_elapsed_under_stream_lock() still ran and
+delivered snd_timer_interrupt() and snd_kill_fasync().  Tracking pending
+period notifications separately from hw_io, like capture_notified_periods,
+would avoid dropping them while still filtering stale work after reset.
 
-	virtsnd_reset_vqs(snd);
-	...
-}
-
-During unbind on a hung device, snd_card_free() -> snd_card_disconnect()
--> snd_pcm_dev_disconnect() holds ALSA's global register_mutex and
-pcm->open_mutex while calling snd_pcm_stop() and then
-snd_pcm_sync_stop() on each substream. Because vss->resetting is still
-false and virtsnd_pcm_control_settle() does not check card->shutdown,
-virtsnd_pcm_sync_stop_locked() sleeps for up to 4 * msg_timeout_ms per
-uncertain substream while holding register_mutex, stalling ALSA PCM
-registration and disconnect system-wide. Any open thread already
-sleeping in virtsnd_pcm_control_settle() also blocks snd_card_free()
-until its wait expires because virtsnd_reset_vqs() has not run yet.
+[ ... ]
 
 > diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index bc36c9717b1b8..00bd71b96b28e 100644
+> index f8a1af5a59f7e..bc36c9717b1b8 100644
 > --- a/sound/virtio/virtio_pcm_ops.c
 > +++ b/sound/virtio/virtio_pcm_ops.c
+> @@ -770,6 +770,13 @@ static int virtsnd_pcm_prepare_locked(struct snd_pcm=
+_substream *substream)
+>  		memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
+>  		vss->pcm_indirect.sw_buffer_size =3D vss->buffer_bytes;
+>  		vss->pcm_indirect.hw_buffer_size =3D vss->buffer_bytes;
+> +		if (vss->direction =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
+> +			/* Keep unobserved completions below one physical ring. */
+> +			vss->pcm_indirect.hw_queue_size =3D vss->buffer_bytes -
+> +				snd_pcm_lib_period_bytes(substream);
+> +			vss->playback_latency_bytes =3D 0;
+> +			substream->runtime->delay =3D 0;
+> +		}
+>  		if (vss->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE) {
+>  			vss->capture_boundary =3D substream->runtime->boundary;
+>  			rc =3D virtsnd_pcm_capture_refresh_mode_locked(vss,
 
-[ ... ]
+[Severity: High]
+Does capping hw_queue_size to buffer_bytes - period_bytes break
+double-buffering on two-period playback streams?
 
-> @@ -157,10 +158,92 @@ static bool virtsnd_pcm_pause_restart_transitioning=
-(enum virtio_pcm_pause_restar
->  	}
->  }
-> =20
-> +/* A late control reply gets one shared wait window across PCM callbacks=
-. */
-> +#define VIRTSND_PCM_SETTLE_TIMEOUTS	4
-> +
-> +static unsigned long virtsnd_pcm_settle_jiffies(void)
-> +{
-> +	u64 ms =3D (u64)virtsnd_msg_timeout_ms * VIRTSND_PCM_SETTLE_TIMEOUTS;
-> +
-> +	return msecs_to_jiffies(min_t(u64, ms, UINT_MAX));
-> +}
+virtsnd_pcm_build_hw() still advertises pcm_periods_min (default 2), so
+a two-period ring gets hw_queue_size =3D=3D period_bytes and
+snd_pcm_indirect_playback_transfer_appl_ptr() keeps at most one TX
+message in flight while holding the second period in sw_ready.
+
+Each time that single period completes, the host TX virtqueue drains to
+zero across the IRQ, elapsed_period workqueue scheduling, sleeping
+pcm_stream_lock acquisition, and refill path, causing host underruns or
+spurious XRUNs.
+
+Tracking monotonic completed playback bytes (like capture's
+capture_copied_total) would disambiguate full-ring wraps without
+sacrificing a period of TX queue depth.
 
 [Severity: Low]
-Does clamping to UINT_MAX overflow the signed check inside
-msecs_to_jiffies()?
+Is playback guarded against periods =3D=3D 1 when computing hw_queue_size?
 
-__msecs_to_jiffies() treats any unsigned int value with (int)m < 0 as
-infinite and returns MAX_JIFFY_OFFSET. If virtsnd_msg_timeout_ms is set
-above INT_MAX / 4, min_t(u64, ms, UINT_MAX) has bit 31 set, turning the
-bounded settle window into an effectively unbounded wait. Clamping to
-INT_MAX avoids hitting the negative sentinel.
+pcm_periods_min is a writable 0644 module parameter, so root can change
+it to 0 or 1 between virtsnd_pcm_validate() and virtsnd_pcm_build_hw().
+Unlike capture, which rejects periods < 2 in virtsnd_pcm_msg_alloc(),
+playback has no such check.
 
-[ ... ]
-
-> +static int virtsnd_pcm_control_settle(struct virtio_pcm_substream *vss)
-> +{
-> +	unsigned long now;
-> +	unsigned long timeout;
-> +	unsigned long deadline;
-> +	long rc;
-> +
-> +	lockdep_assert_held(&vss->lifecycle_lock);
-> +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		if (vss->resetting || !vss->control_uncertain)
-> +			return 0;
-> +		deadline =3D vss->control_deadline;
-> +		now =3D jiffies;
-> +	}
-> +	timeout =3D time_before(now, deadline) ? deadline - now : 0;
-> +
-> +	rc =3D wait_event_killable_timeout(vss->control_wait,
-> +					 virtsnd_pcm_control_settled(vss),
-> +					 timeout);
-
-[Severity: Medium]
-Can vss->control_deadline wrap around on 32-bit kernels when a reply
-never arrives?
-
-When the window expires, virtsnd_pcm_control_settle() returns -EIO but
-leaves control_uncertain true and control_deadline unlatched. After 2^31
-jiffies (~24.85 days at HZ=3D1000), time_before(now, deadline) wraps back
-to true on 32-bit unsigned long jiffies:
-
-- at deadline + 0x80000000UL, timeout becomes LONG_MIN and
-  schedule_timeout() logs an error and dumps a stack trace;
-- one tick later, timeout becomes MAX_SCHEDULE_TIMEOUT, so
-  schedule_timeout() arms no timer and sleeps until SIGKILL;
-- for the next ~24.85 days, callers sleep for up to weeks instead of
-  returning -EIO immediately.
-
-Because virtsnd_pcm_open() calls into this path under pcm->open_mutex, a
-wrapped wait blocks all substreams on the same struct snd_pcm. Latching
-an expired flag or using get_jiffies_64() with time_before64() would
-prevent the wraparound.
+With periods =3D=3D 1, hw_queue_size becomes 0, which pcm-indirect treats as
+hw_buffer_size.  A full-ring completion then wraps vss->hw_ptr back to
+pcm_indirect.hw_io, causing virtsnd_pcm_period_elapsed() to skip the
+notification and stall playback.
 
 [ ... ]
 
-> @@ -1563,12 +1757,21 @@ static int virtsnd_pcm_sync_stop_locked(struct sn=
-d_pcm_substream *substream)
->  	lockdep_assert_held(&vss->lifecycle_lock);
->  	scoped_guard(pcm_stream_lock_irqsave, substream) {
->  		guard(spinlock_irqsave)(&vss->lock);
-> +		if (vss->resetting) {
-> +			substream->runtime->stop_operating =3D true;
-> +			return -ECANCELED;
-> +		}
->  		preparing =3D vss->preparing;
->  		vss->preparing =3D true;
->  		vss->prepared =3D false;
->  		vss->xfer_enabled =3D false;
->  	}
-> -	rc =3D virtsnd_pcm_release_locked(substream);
-> +	virtsnd_pcm_quiesce_period_work(vss);
-> +	rc =3D virtsnd_pcm_control_settle(vss);
-> +	if (!rc)
-> +		rc =3D virtsnd_pcm_release_locked(substream);
-> +	if (rc)
-> +		substream->runtime->stop_operating =3D true;
+> @@ -1204,7 +1212,8 @@ static int virtsnd_pcm_trigger_inner(struct snd_pcm=
+_substream *substream,
+>  				return -ECANCELED;
+>  			vss->device_running =3D true;
+>  		}
+> -		if (!rc && (vss->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE))
+> +		if (!rc && (vss->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE ||
+> +			    virtsnd_pcm_playback_progress_pending(vss)))
+>  			virtsnd_pcm_schedule_period_elapsed(vss);
+>  		return rc;
+>  	case SNDRV_PCM_TRIGGER_SUSPEND:
 
 [Severity: Medium]
-Should virtsnd_pcm_sync_stop_locked() wait for the full settle window
-when called under pcm->open_mutex?
+Will SNDRV_PCM_TRIGGER_PAUSE_RELEASE start the device while the playback
+TX virtqueue is empty?
 
-Before this commit, virtsnd_pcm_sync_stop_locked() returned -EIO
-immediately once control_uncertain was set. Now:
+If in-flight TX messages complete while paused, vss->msg_count drops to
+zero with committed audio still in pcm_indirect.sw_ready.  Unlike capture,
+virtsnd_pcm_start_queue() submits no playback TX buffers, so
+VIRTIO_SND_R_PCM_START is sent before the deferred worker refills TX.
 
-- on close, snd_pcm_release() holds pcm->open_mutex across
-  snd_pcm_release_substream() -> snd_pcm_drop(), combining the
-  msg_timeout_ms STOP timeout with up to 4 * msg_timeout_ms here;
-- on open, snd_pcm_open() holds pcm->open_mutex across
-  virtsnd_pcm_open() -> virtsnd_pcm_sync_stop(), ignoring O_NONBLOCK and
-  SIGINT in wait_event_killable_timeout().
-
-Because virtsnd_pcm_build_devs() groups all playback and capture
-substreams sharing a nid under one struct snd_pcm and pcm->open_mutex,
-one timed-out substream head-of-line blocks open, close, and info ioctls
-for every healthy substream on that PCM device for up to
-5 * msg_timeout_ms.
+A strict or real-time backend can immediately underrun or report a
+spurious XRUN on resume before the worker runs.  Refilling committed
+playback buffers before sending VIRTIO_SND_R_PCM_START would avoid
+starting with an empty TX queue.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-virtio=
--snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D16
+-snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D15
