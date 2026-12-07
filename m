@@ -1,93 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796646928;
-	b=PJRnYTzO1X2OrkVAU0JvmZ7hJXxWvO5eX9XrrHmcMv9gd0jax4RoKU6oF7/uRrSkYKls
-	 l68W7p3mZq5WOU00dv7WbtwG9G9xEZr6GXa16ivlPi8mmdIbKTXLbjkflP6MBuIOL94CK
-	 IVyoxjfbjeBjTdR5SsvMXAlNE1j1eZg958W4lLrLiY79FB7Ls+bBNHuWPttOe3kM6iOEy
-	 dWBzuzC3XZfUJ8vJr1MVmqaPjGEyabGTii5exnjlHSex4tqLeZnCSRBmDbpBeM/ANEd5f
-	 syvV+/Edg71Wi3fwcJw9n7PNEnv79o181NvOIyUhp8MTKoWTCY3I1MrzgPz18LtjsEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646928;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
-	b=cpkxW39Hinpvk4dpGWsRj8bbwODa92WYSTeNohxYDqUD9toivYkEqRjfTss22nXFvZ2O
-	 o/CazeXWzYxcIQw9sDEvxwlq9ux6AxP9dljJDE5ja0Q++W10zM0nSmT0d81yHpU4WG1xl
-	 79LJFcohmkQ7aDinr6ncY9YStsCYT834kqQQP3QKxsRUUR1mijgPYKFh8ES5+9MH/ESm5
-	 zgdpcIQjIJ72I0q0DOyhWRLyE5f3wvaI5gIkPHrTA5oFTrKFWP5qEPUDdGjnetBj5T2IB
-	 YvJyMaJXJldEtL/wt1DTB8Z0A7pGgNr06EmYj4vrJ73Zuj7HQEYa9lLaARLHP+V2ECQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI6irsGw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1626606A68C;
-	Mon,  7 Dec 2026 12:35:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EI6irsGw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796646928;
-	b=MKMFrd7fs1w9yzC3ltJCdrp45sN97GH5uoAo+AZIHiRq/7GJleHSFa76KkTvo2eJOTXS
-	 SfiCE8mg/gruzbgBU3br4UQh6KoiMQ2q6juqTxl/3HkMJFwcpscnCcgGzx6QhvRl61kAb
-	 OdK09+Hy6C2T+WoYNLwZAOwTRtbKwLZUjPldRZK/WfabQqXXDoGCxm6cQYH6goJFpTiOg
-	 Uvi8K5hrsEp2kfSfFccw5TMMeiJO7kUuRLzk2aesTmLuUWAkHpvOryHr2xBH9Wy5K3g2v
-	 9VixJ2Aqdor9A4dtleD+5SuzF5H02BLXcxufKbTz6hBs47WqU5NinwJKhUzUGfBgOiA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796646928;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
-	b=zI2Qk3mBrHXS8wdQ15gRSTTW8w6ROuFlElAwnA1r7CGzs9w+SK7MpVrLcPJCckSvQCMH
-	 SJkMx6bjV5N9XRxalxxJIZHhOm4miNE3drWmzfbOtY+Py1fG8hkT+ntpmxmczrsg1YdtC
-	 jkEajUIqosNRHC+Zmxhx66ydDImBZsQv9YfJ8COStR/JwlQ7jQXk94YqUElYHJ7Bol0xd
-	 iB1QG7U8tVFBMtSs3wvyK7jFw6ExzJUvJ00OHGLiYc/tSBdDOJ/8M1ouShgYXfub5rY38
-	 +NgV7Lq+XvS+x0+R4Z5tpqVmwCfG0sksQIIL1n0Z5BZBLpYFuA8SnqRKHO/ZGpLuF9Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796647235;
+	b=ThCMpZz2Ntdxgjg0AguwZTlJLhvuk8cJ2Leer8LdzvHfMr9gqHZba4izHzXMzMBciFnj
+	 2oxxpSEhECLF2nWo/9a1H1IIMXHWQEnUpyto6dsWqTIk7PA2jtifkA+H+iVJsIbx4N5A1
+	 0OQzdpHfnhbEicDL3dXuMOQ6wk2/Zy85vf5xPwsuq18OgPlKjA6DvnrvRWcP6SdGj5y37
+	 hQODt9Z3hYMsbU0m4ItX7mkfJz102JSyvh43puSQYC1ZAd5b6Jxe8sbseSbSDkKUyFPbj
+	 sOnrEFIpXyvjkhyliyT7020ZoWjKIp07mXUAiTMTLQ0vjaC672Jicr+KBlrhJJMWwBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647235;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=H3m271QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=;
+	b=ogxAlvS9Uga6bohybHgZsB6Q7y8LfjDwEcEgfHPXmeiB7JHSB+zO2OU4dAXFzDyd8BOs
+	 tVSF8ISgDSW250wBjKzgcXi38JEvIm0+o6v/M/2kq/GS+IXHCMZ6WwU4JOYSl5rCmLvgf
+	 VTULnNc8MAn7BDdkVw8Nw6Fk6xkQy7zhO4wqEF5EvqTTzLaX+Bdn1J6nyBD7hyvOXqYX2
+	 Y1eWRcQ/Ev0y4mMi94P50dCNGhMLsKV+TlSv/vpZNyCPnQGqZsgMc64Kc/GiFXznuODn+
+	 iCDlj3AbgNYPkz91ZDdCCsrmUtFiyjKPy7H1nIvn/5RNRcKabN4K+WHb0G/umZ9rPdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAC491F00AD1;
-	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796646928;
-	bh=2Y3UC8C0weV8RR8MlRmZ4DtvmlrDjT2WkL0XwGKlzR0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=EI6irsGwKWfPyHrg4QyWlAByCK+0UNAEVRGz8oqwzGKFRgJHpL6PYexBl0jTkafI/
-	 HeEJx6FlyVlgLHDAkX90m1ClFE+ZTy/rWhpg8KHqa3Uzpri/jHG6UuDFry+utqav5a
-	 JwFg78QIwMTfGq4SI9PFDEaDTe4K2bTIRSa/muAPgyuLFVHm2/h3So5ZY9Ph9830XW
-	 yqEBfyyUiaqakkulj/CScVBgqXXgrC0Pftd+DhlDvKqork51X8ArZsTdXss8p9kaJn
-	 SakDCtxAHmnqbgJBWrE5BrP1LmM81VFpMECuEJX7Uy8DCcl9/oa+7QX4Il8OFoQCjx
-	 vc8ZtiDwQMuOQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5BB9C50CEB;
-	Mon,  7 Dec 2026 12:35:21 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v2 2/2] drm/virtio: release vbuf->objs on control queue
- submission failure
-Date: Mon, 07 Dec 2026 20:35:21 +0800
-Message-ID: <20261207123519.523-3-luob87709@gmail.com>
-In-Reply-To: <20261207123519.523-1-luob87709@gmail.com>
-References: <20261207123519.523-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B026A606A31D;
+	Mon,  7 Dec 2026 12:40:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B026A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qw4tbF8+
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUJjR1912651;
+	Mon, 7 Dec 2026 12:40:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=H3m271
+	QcgyCMqmQZnVyUbwv+MCyXBd4uMfCqcpy/Img=; b=qw4tbF8+5poKds49A1GQLn
+	Pha/seXE4DbtdRuFSIwXWlAS6ZJHqoKzuM/NPdFe4TqszR6Hv0OfrJX2u8KnPaAN
+	pYQ1tOHy4XpNMQqTvcN+PYb3IH0Z8Y7cRIJQ29YAxzhqJkrCS7NNS7lICkkTnuzN
+	mT+tmLA2U5EF2UfIOSL/0/iXp3lLUbvaG4gSKzkBKBr2FFjHjMQob4WC2igBMbF2
+	SPeZGFKSuzKOZrEUDQidSo8qszCPNE8sGE6sk4HrjqtwLNX5s4XSs7ejtPYIzhkH
+	UMdz+zxLs68UW0vEi3bVUwQLSqKpwCoiTk0Sgc7QZv0xh6Un1ds2XhfebvuqG+TA
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s0hqj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 12:40:30 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYIFN3471722;
+	Mon, 7 Dec 2026 12:40:29 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh50c1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 12:40:29 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7CeSOL12976726
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 12:40:28 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6235B58050;
+	Mon,  7 Dec 2026 12:40:28 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1E5D358045;
+	Mon,  7 Dec 2026 12:40:23 +0000 (GMT)
+Received: from dilbert6 (unknown [9.68.14.168])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 12:40:22 +0000 (GMT)
+Date: Mon, 7 Dec 2026 13:37:23 +0100
+From: Gerd Bayer <gbayer@linux.ibm.com>
+To: Niklas Schnelle <schnelle@linux.ibm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Huacai Chen
+ <chenhuacai@kernel.org>,
+        Jan Kiszka <jan.kiszka@siemens.com>, Rob Herring
+ <robh@kernel.org>,
+        Juergen Gross <jgross@suse.com>, Ajay Kaher
+ <ajay.kaher@broadcom.com>,
+        Alexey Makhalov <alexey.makhalov@broadcom.com>,
+        Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+        Thomas Gleixner <tglx@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        Krzysztof =?UTF-8?B?V2lsY3p5?=
+ =?UTF-8?B?xYRza2k=?= <kwilczynski@kernel.org>,
+        Manivannan Sadhasivam
+ <mani@kernel.org>,
+        Bibo Mao <maobibo@loongson.cn>,
+        linux-s390
+ <linux-s390@vger.kernel.org>, loongarch@lists.linux.dev,
+        Farhan Ali
+ <alifm@linux.ibm.com>,
+        Matthew Rosato <mjrosato@linux.ibm.com>,
+        Tianrui
+ Zhao <zhaotianrui@loongson.cn>,
+        Gerald Schaefer
+ <gerald.schaefer@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily
+ Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christian Borntraeger
+ <borntraeger@linux.ibm.com>,
+        linux-pci@vger.kernel.org, virtualization@lists.linux.dev,
+        x86@kernel.org
+Subject: Re: [PATCH v6 1/4] jailhouse: Fix leak of device node in
+ jailhouse_paravirt() on non-x86
+Message-ID: <20261207133621.55611453@dilbert6>
+In-Reply-To: <20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
+References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
+	<20261204-ari_no_bus_dev-v6-1-855e75237600@linux.ibm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -97,117 +126,78 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796646919; l=3586;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=0XT1t/sJARMBnjP1takPGT/Nki4ljsZ3+SQxx9gKcw0=;
- b=KTSI9NOBJBUlEIGdqGcT91teZM/dCNzK5ZydJp5fzZQgXUuSqqzkrQALi/JVMea5oGRk/4fdE
- 2Z14yhhgWD+DV+wxD3MTHTcSK/Ssem9GC0ubfK4tHlbnAOsvzawXcRR
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16a93e cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=tT89IBzrPtWtawqT7kAA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-GUID: CFNdJz5F7vWYu-0e7uiJ4sXYT1OeXS3v
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfXwPfbIQSKHqJ1
+ eX1HQrJpscFuxz4AKDocATYRUacBPhuZh1kmUKJabKavFxBjyncoMVtAo62/b22sDjHdyUXH1/5
+ qyxcGEDC7sFwA//u47Bl1Sg8LfQNnacWB7Lf6K64nv0mvQt3tJDlOCy4pwEkIiRr4q6IK/jG2Bd
+ yXRr6Pyx4guVOi5Y/L9WoMxtVdPNEkYy0g8L3CHGYMNV6g+eYZcAPsp4F3+6ZS6yQu579zYqPUR
+ qjnI86K+hrJ3gh4inWpBGplWZ1W/zpMbDUiKyRx2CjNpI1evqJfECYQYPITNga7gRGmA166XD5A
+ C1hsSGkz8QVnCEm7hXroLEqQCsoQrA6Kwu3ai0XJDJTd88mndWo0O5MYOkfPck3yolqFohRlHv5
+ A33aI/lGTjbbXsKlQ78vpInsx/7JLYuu3ghp37o2XnQ8t71O/j99XXhW3A0/k3ThDsuQuwGFd4r
+ s8cl05h3YmdqWA3dMbA==
+X-Proofpoint-ORIG-GUID: SaH8g3bCtkIJYFjrGCFadE_PTVvhOXhS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzOSBTYWx0ZWRfX6eKbDMeviNPs
+ 4DgjpO1xETN+YxIZDPulqGcXcFFoX+RIoUu0JlRK9G2BocsBxWn9RNqI1tLner2C4TYkhSaF0lO
+ nQlwc0IvP24okpEca3npTO6lYiu5T6Y=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1011 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070039
 
-From: Bin Luo <luob87709@gmail.com>
+On Fri, 04 Dec 2026 15:14:02 +0100, Niklas Schnelle wrote:
+> The device node returned by of_find_compatible_node() is reference
+> counted, so drop the reference after lookup.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 63338a38db95 ("jailhouse: Provide detection for non-x86 systems")
+> Signed-off-by: Niklas Schnelle <schnelle@linux.ibm.com>
+> ---
+>  include/linux/hypervisor.h | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/linux/hypervisor.h b/include/linux/hypervisor.h
+> index be5417303ecf..ce5a173bdefb 100644
+> --- a/include/linux/hypervisor.h
+> +++ b/include/linux/hypervisor.h
+> @@ -27,7 +27,9 @@ static inline void hypervisor_pin_vcpu(int cpu)
+>  
+>  static inline bool jailhouse_paravirt(void)
+>  {
+> -	return of_find_compatible_node(NULL, NULL, "jailhouse,cell");
+> +	struct device_node *np __free(device_node) =
 
-Callers of virtio_gpu_queue_ctrl_buffer() and
-virtio_gpu_queue_fenced_ctrl_buffer() that attach a GEM object array to
-vbuf->objs transfer ownership of that reference array to the submission
-path and do not free vbuf->objs on error.
+Hi Niklas,
 
-When virtio_gpu_queue_ctrl_sgs() aborts because drm_dev_enter() fails
-or vgdev->vqs_released is set during device unplug, it unlocks the
-reservation objects (if fenced) and calls free_vbuf(), but never calls
-virtio_gpu_array_put_free(vbuf->objs).  Similarly, when
-vmalloc_to_sgt() fails in virtio_gpu_queue_fenced_ctrl_buffer(), both
-vbuf and vbuf->objs are leaked.
+I had to familiarize myself with the __free(device_node) concept.
+Apparently, this expands to calling of_node_put() when np moves out of
+scope, as intended.
 
-Under concurrent userspace submissions (such as
-DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST) during PCI unbind, leaking
-vbuf->objs pins the GEM objects past device removal and triggers:
+> +		of_find_compatible_node(NULL, NULL, "jailhouse,cell");
+> +	return np;
+>  }
+>  
+>  #endif /* !CONFIG_X86 */
+> 
 
-  Memory manager not clean during takedown.
-  WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x40/0x60
-  Call Trace:
-   drm_managed_release+0x155/0x450
-   drm_dev_put.part.0+0x94/0xe0
-   virtio_dev_remove+0xbf/0x1f0
+With that feel free to accept my
+Reviewed-by: Gerd Bayer <gbayer@linux.ibm.com>
 
-Fix this by saving vbuf->objs before freeing vbuf and releasing it with
-virtio_gpu_array_put_free() (after drm_dev_exit() where applicable) on
-all three error paths, and freeing vbuf in the !sgt error path.
-
-Reproduced on v7.4-rc4 in QEMU KVM under concurrent
-DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST traffic and PCI driver unbind/bind
-(46/46 cycles triggered drm_mm_takedown() before the fix; 0/55 cycles
-after).
-
-Fixes: b1df3a2b24a9 ("drm/virtio: add drm_driver.release callback.")
-Fixes: e1218b8c0cc1 ("drm/virtio: Use vmalloc for command buffer allocations.")
-Fixes: a46991b334f6 ("drm/virtio: abort virtqueue wait on device removal to avoid hung task")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Add Fixes tag for a46991b334f6.
-
- drivers/gpu/drm/virtio/virtgpu_vq.c | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index 0a4b0d86e91d..292312589d65 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -437,9 +437,12 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	int ret, idx;
- 
- 	if (!drm_dev_enter(vgdev->ddev, &idx)) {
--		if (fence && vbuf->objs)
--			virtio_gpu_array_unlock_resv(vbuf->objs);
-+		struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+		if (fence && objs)
-+			virtio_gpu_array_unlock_resv(objs);
- 		free_vbuf(vgdev, vbuf);
-+		virtio_gpu_array_put_free(objs);
- 		return -ENODEV;
- 	}
- 
-@@ -459,10 +462,13 @@ again:
- 		 * synchronize_srcu() wait in drm_dev_unplug().
- 		 */
- 		if (vgdev->vqs_released) {
--			if (fence && vbuf->objs)
--				virtio_gpu_array_unlock_resv(vbuf->objs);
-+			struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+			if (fence && objs)
-+				virtio_gpu_array_unlock_resv(objs);
- 			free_vbuf(vgdev, vbuf);
- 			drm_dev_exit(idx);
-+			virtio_gpu_array_put_free(objs);
- 			return -ENODEV;
- 		}
- 		goto again;
-@@ -542,8 +548,12 @@ static int virtio_gpu_queue_fenced_ctrl_buffer(struct virtio_gpu_device *vgdev,
- 			sgt = vmalloc_to_sgt(vbuf->data_buf, vbuf->data_size,
- 					     &sg_ents);
- 			if (!sgt) {
--				if (fence && vbuf->objs)
--					virtio_gpu_array_unlock_resv(vbuf->objs);
-+				struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+				if (fence && objs)
-+					virtio_gpu_array_unlock_resv(objs);
-+				free_vbuf(vgdev, vbuf);
-+				virtio_gpu_array_put_free(objs);
- 				return -ENOMEM;
- 			}
- 
--- 
-2.43.0
-
-
+BTW, it struck me that there's a typo in the header guard of
+include/linux/hypervisor.h since this file's introduction with commit
+47ae4b05d0fa ("virt, sched: Add generic vCPU pinning support"). But
+it's probably not the right time to go after these types of issues.
 
