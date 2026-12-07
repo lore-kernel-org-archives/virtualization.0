@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612599;
-	b=cpjY3m9sBL4dlGcKi1vhA2Hw2zlk90eoshevbxOLtQ6VK5P0YXyrApl4ZyYNNcWAubZN
-	 bxZK5TzFRdzx05QlyprJcGs7O15WDACyBNInzTMQ4SD4qgnCWMWgd0LiyDqamgR4Dr14I
-	 Mbz6oiRsCjrWpqwlB7M3Kvh0wKW3vJ7CTlfZjjtgbHGnqV/mYMudpUBdNIxOXqjrTx24A
-	 amCgH/OLIezwBEKlewD9GIB+6iyCpVSmX6JZSNvadUHnHTNGNvh95BiwGXaXi6f24G28/
-	 ItCpJECxbBvD4z0SR1xNxuq2ScKBCKsaq2gZ9aggxAutbeDZGKFS7dqiJnILra4K/CA==
+	t=1796612601;
+	b=jrDBGezQvJPFLjnvhEXWObWPKcNPQ8OzVO3p36IaIdGDvO2RVWG2ISMDFPscgtn6efkr
+	 HmrauypgsvcBdViZk/+Fw2UHPl7G802s7Z8mSlFvZ5E0RuMIhcWQeSO1mtN5Bsm77Jw5+
+	 wRsZ75h1t139v9wLQ7zrmHwTdQKkjjUdLU/J1yO9Yu2NhgVa+Jgrl+DlJIrXplonpOYJr
+	 nsNbIVX5Ip1SNpOdEpJAYbJLdMsCesPf8wI8xeA84Ja6Gi9VgC8H7C8sjQRvR5romlTO1
+	 TO6g35I5RHuelKL26fK9g2NMknxcBzPhLwYmaTki0+kd/940sBa+5a7IykNXpo5Rb4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612601;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6ri+5y8vlMObmNJsEjVmi4UhYIyRG+rAjimAYu9JsoA=;
-	b=LfBlWy3lJw8PvQmt/fYRwYiZTgxji2eE2ibkZB5qLybsWhmNn2j2I7oJ8OzL2kr3NfZ0
-	 3R97Kgs7JBGSzb7aUw1gN9HwL90HOyzz8q3t2lE2Kl02pEWCOZ3CrhI7OCdKF7QAqsHkn
-	 a4nL48xZg5yqtYlJrokiMWXr6h6L9gxND0/qVop38+DLp/4+A9pOmzrin5Er2tjAa+fAI
-	 qK62Au8TrzENvWyATV0CynwQnBv+vCyx4s17yCEXNrsl5qi25Jj+IDONegda857n2byzk
-	 q6CmlEqMn7rZakbuJsLI6gaLVKLIk8309WCoU9EZr6yuXvdpE0tWO2eTFVVD+hq9VyQ==
+	bh=nMrxbdpUSSFLMZgOsvSLOfjCF0ro+ibT2ATcVd7Bafk=;
+	b=wNAdUcDpDOAJcVtjkWpcD8N3/Pj2hungB93brocSFyVNtLrnQrcL2K5Ix3UApuZReXW2
+	 TZ6Kyp2PAqYFC3nSEWvIcjoHTVkaF0Ak3jDiIM8wjIuXO8XaaogLBGPymyoSwIHTLt62F
+	 PhgybOwnznxQOFeEemAcgpJ/eTCnbyJAH3YYysWo5TVzMVhhGonLk/NvuTu8cvDn6zDmw
+	 OBA6wfOs9BTe7lOPxiENkA3Zl+b20YxkV5oYNyyCvRpd7D1N09kFGBCxowXl1JWaVxrnN
+	 MFEQ8Pns/OzD/DbJ9ZrcJEHWC/S8sI7v4Rud6NoIurtmxNN4zk/tsLJMQb1RCsmMoSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6cfhAzd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekM2rVpJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA4C606A31F;
-	Mon,  7 Dec 2026 03:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7B9606A31F;
+	Mon,  7 Dec 2026 03:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6cfhAzd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D33B1F0093B;
-	Mon,  7 Dec 2026 03:03:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekM2rVpJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A79B1F00936;
+	Mon,  7 Dec 2026 03:03:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796612599;
-	bh=6ri+5y8vlMObmNJsEjVmi4UhYIyRG+rAjimAYu9JsoA=;
+	s=k20260515; t=1796612601;
+	bh=nMrxbdpUSSFLMZgOsvSLOfjCF0ro+ibT2ATcVd7Bafk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=c6cfhAzdsVhoaFhFzgQckNQ1XxUHvBmhMrR+w0BLeaPUlGzMZbl7PuwmxE1wBnaNp
-	 DIwutj9lEHOAoZ/6xVsq53qQlpa7+BxOaMSuH+YTg4mz5fGyEKFttbEFDpSQC8wWgG
-	 0OsMzs7llzTIJs31QOltmnLV+6jSiIl0mXSLW+/ELBimILcGPEffBAPad0P47aDt0p
-	 Bd7YOU2eVWi4eaitVIIy9KGK7uRg8oMNyBOaCLg2umyB7gaZGkMir7iHGcUAgA31pD
-	 N94u+gOvp0Q3f/++aOWbd3keFvLBJC/sVd7uBMibHE/EIXOkzGHc+swomKmJU6Lk51
-	 iIdYRTeWR60dQ==
-Message-ID: <sashiko-outbox-253158@kernel.org>
+	b=ekM2rVpJZXs0m0WM+qFSvvJ6Vq7Dh4LRO8VoafdSoChQShZA8dchcY0rWBkQ9Plpl
+	 Qlueu8y5D0hSJmzF4BXNPf8HOmtL5q8WkQMAb96z6cuE4aHdSASkB1wRh7ih8hpeXh
+	 V9h26XjeE6V/oHGOT5WPPNA/lY8+JKH4hueHE+qDBCZSqiauwEeB9JpQGvwjcGxpki
+	 03m1uvVTkmPQk/Wt2qSYXb94EaLsL8YUFBrE1nxAuSf2qA58CEaZgu5hu2U7d6Bj7W
+	 kpWFIjLMYO9xJmwL+dMmTgWR/qYhaYG62VE4MQ+SSr4U2cYrL0+kubzg592J/A09yp
+	 A/JRcv0rZkoMQ==
+Message-ID: <sashiko-outbox-253159@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v34 05/16] ALSA: virtio: Recover PCM state after a
- failed start
+Subject: Re: [PATCH v34 06/16] ALSA: virtio: Retain queued messages through
+ device reset
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-5-819b5b30b259@gmail.com>
+In-Reply-To: <20261207-fix-virtio-snd-recovery-final-v34-6-819b5b30b259@gmail.com>
 References: <20261207-fix-virtio-snd-recovery-final-v34-0-819b5b30b259@gmail.com>
- <20261207-fix-virtio-snd-recovery-final-v34-5-819b5b30b259@gmail.com>
+ <20261207-fix-virtio-snd-recovery-final-v34-6-819b5b30b259@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 Date: Mon, 07 Dec 2026 03:03:19 +0000
@@ -62,148 +62,83 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: virtio: delayed virtsnd_pcm_sync_stop() races with
-  snd_pcm_prepare()
-- [Medium] ALSA: virtio: early START rejections in virtsnd_pcm_trigger()
-  stall drain
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ALSA: virtio: virtsnd_reset_vqs() detaches buffers under
+  IRQ-off spinlock
 --
 
-commit 113471bb311c21c1c5d6ac265002e8c722ed6c29
+commit 9d1a11d580a0b55689f0d27c74405589ceae04c2
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-ALSA: virtio: Recover PCM state after a failed start
+ALSA: virtio: Retain queued messages through device reset
 
-This commit marks a VirtIO PCM substream stopped and latches an XRUN with
-elapsed-period notification whenever a START trigger fails, and tracks
-whether a prepared stream still needs VIRTIO_SND_R_PCM_RELEASE in
-virtsnd_pcm_sync_stop().  It also protects vss->stopped accesses with
-vss->lock and re-arms runtime->stop_operating on release failures.
+This commit delays control message cancellation and virtqueue teardown until
+after snd_card_free(), detaches remaining virtqueue buffers after device
+reset, and gates event callbacks under the event queue lock.
 
-> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index 83dd7ca780f6f..b1d2c868063b3 100644
-> --- a/sound/virtio/virtio_pcm_ops.c
-> +++ b/sound/virtio/virtio_pcm_ops.c
+> diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
+> index 06eefe612f4d7..708ef56cd97a5 100644
+> --- a/sound/virtio/virtio_card.c
+> +++ b/sound/virtio/virtio_card.c
 
 [ ... ]
 
-> @@ -397,33 +433,40 @@ static int virtsnd_pcm_trigger(struct snd_pcm_subst=
-ream *substream, int command)
->  			guard(spinlock)(&vss->lock);
->  			if (vss->preparing || !vss->prepared)
->  				return -EBADFD;
-> +			if (vss->stopped) {
-> +				substream->runtime->stop_operating =3D true;
-> +				return -EBADFD;
-> +			}
->  			if (vss->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE)
->  				rc =3D virtsnd_pcm_msg_send(vss, 0, vss->buffer_bytes);
-> -			if (rc)
-> -				return rc;
-> -			vss->xfer_enabled =3D true;
-> +			if (!rc)
-> +				vss->xfer_enabled =3D true;
-> +		}
-> +		if (rc) {
-> +			virtsnd_pcm_start_failed(vss);
-> +			return rc;
->  		}
-
-[Severity: Medium]
-Can returning -EBADFD directly on vss->preparing, !vss->prepared, or
-vss->stopped leave a playback drain stalled in SNDRV_PCM_STATE_DRAINING?
-
-When userspace calls SNDRV_PCM_IOCTL_DRAIN on a prepared playback stream
-with buffered data, snd_pcm_do_drain_init() ignores the error from
-snd_pcm_do_start() and still transitions the stream to
-SNDRV_PCM_STATE_DRAINING:
-
-sound/core/pcm_native.c:snd_pcm_do_drain_init() {
-	...
-	if (! snd_pcm_playback_empty(substream)) {
-		snd_pcm_do_start(substream, SNDRV_PCM_STATE_DRAINING);
-		snd_pcm_post_start(substream, SNDRV_PCM_STATE_DRAINING);
-	} else {
-	...
-}
-
-Because these early exits skip virtsnd_pcm_start_failed(), vss->xfer_xrun
-is not latched and vss->elapsed_period is not scheduled.  Nothing wakes
-snd_pcm_drain(), so it hangs until the buffer timeout (-EIO), or
-indefinitely when runtime->no_period_wakeup is set.
-
-Follow-up commit "ALSA: virtio: use request-owned capture and serialize
-recovery" moves the vss->stopped check into the failure path, but still
-returns -EBADFD directly when vss->preparing is set.
-
-[ ... ]
-
-> @@ -454,26 +497,38 @@ static int virtsnd_pcm_sync_stop(struct snd_pcm_sub=
-stream *substream)
->  	struct virtio_snd *snd =3D vss->snd;
->  	struct virtio_snd_msg *msg;
->  	unsigned int js =3D msecs_to_jiffies(virtsnd_msg_timeout_ms);
-> -	bool stopped;
-> +	bool need_release;
->  	int rc;
+> @@ -337,6 +358,43 @@ static int virtsnd_probe(struct virtio_device *vdev)
+>  	return rc;
+>  }
 > =20
->  	virtsnd_pcm_block_ack(substream);
-> =20
-> +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		vss->xfer_enabled =3D false;
-> +		need_release =3D vss->release_required;
-> +		if (need_release)
-> +			vss->stopped =3D true;
+> +/**
+> + * virtsnd_reset_vqs() - Stop device access and unmap outstanding buffer=
+s.
+> + * @snd: VirtIO sound device.
+> + *
+> + * Context: Any context that permits to sleep.
+> + */
+> +static void virtsnd_reset_vqs(struct virtio_snd *snd)
+> +{
+> +	struct virtio_device *vdev =3D snd->vdev;
+> +	unsigned int i;
+> +
+> +	virtio_reset_device(vdev);
+> +
+> +	/* Deleting a virtqueue does not unmap its outstanding descriptors. */
+> +	for (i =3D 0; i < VIRTIO_SND_VQ_MAX; ++i) {
+> +		struct virtio_snd_queue *queue =3D &snd->queues[i];
+> +		unsigned long flags;
+> +		void *msg;
+> +
+> +		spin_lock_irqsave(&queue->lock, flags);
+> +		if (queue->vqueue)
+> +			while ((msg =3D virtqueue_detach_unused_buf(queue->vqueue)))
+> +				if (i =3D=3D VIRTIO_SND_VQ_TX || i =3D=3D VIRTIO_SND_VQ_RX)
+> +					virtsnd_pcm_msg_cancel(msg);
+> +		if (i =3D=3D VIRTIO_SND_VQ_EVENT)
+> +			snd->event_vq_enabled =3D false;
+> +		/* IRQ callbacks must never see a detached ring as live. */
+> +		queue->vqueue =3D NULL;
+> +		spin_unlock_irqrestore(&queue->lock, flags);
 > +	}
->  	cancel_work_sync(&vss->elapsed_period);
-> =20
-> -	scoped_guard(spinlock_irqsave, &vss->lock)
-> -		stopped =3D vss->stopped;
-> -	if (!stopped)
-> -		return 0;
-> +	if (need_release) {
-> +		msg =3D virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_RELEASE,
-> +						GFP_KERNEL);
 
 [Severity: Medium]
-Can a delayed virtsnd_pcm_sync_stop() from SNDRV_PCM_IOCTL_DROP race with
-SNDRV_PCM_IOCTL_PREPARE and release a freshly prepared stream?
+Does virtsnd_reset_vqs() need to hold queue->lock with interrupts disabled
+across the entire virtqueue_detach_unused_buf() loop?
 
-snd_pcm_drop() drops pcm_stream_lock_irq before calling snd_pcm_sync_stop()
-without holding runtime->buffer_mutex, and snd_pcm_sync_stop() clears
-runtime->stop_operating before invoking ops->sync_stop():
+virtsnd_find_vqs() fills VIRTIO_SND_VQ_EVENT to its full vring size, and
+virtqueue_detach_unused_buf() rescans desc_state[] from index 0 on every
+call while unmapping DMA.  That makes detaching a full ring O(n^2) in
+scans and O(n) in DMA unmaps, and PCM detaches also call wake_up_all().
 
-CPU0 (SNDRV_PCM_IOCTL_DROP)       CPU1 (SNDRV_PCM_IOCTL_PREPARE)
-snd_pcm_drop()
-  snd_pcm_do_stop()
-  unlock(stream_lock)
-  snd_pcm_sync_stop()
-    stop_operating =3D false
-                                  snd_pcm_do_prepare()
-                                    snd_pcm_sync_stop()  /* skipped */
-                                    virtsnd_pcm_prepare()
-                                      VIRTIO_SND_R_PCM_PREPARE
-                                      vss->release_required =3D true
-                                      vss->prepared =3D true
-    virtsnd_pcm_sync_stop()
-      virtsnd_pcm_block_ack()     <-- sets vss->preparing =3D true
-      need_release =3D true
-      VIRTIO_SND_R_PCM_RELEASE    <-- releases newly prepared stream
-                                    snd_pcm_post_prepare()
-                                      state =3D SNDRV_PCM_STATE_PREPARED
+Keeping interrupts disabled across that loop can cause long IRQ-off latency
+spikes and trigger hard-lockup or NMI watchdog warnings on devices with lar=
+ge
+rings or strict IOMMU unmapping.
 
-SNDRV_PCM_IOCTL_PREPARE then returns 0 with ALSA core in
-SNDRV_PCM_STATE_PREPARED while the VirtIO device has been released and
-vss->preparing remains stuck true, causing subsequent I/O and
-SNDRV_PCM_IOCTL_START to fail with -EBADFD.
-
-Even after follow-up commit "ALSA: virtio: use request-owned capture and
-serialize recovery" adds vss->lifecycle_lock and checks runtime->state in
-virtsnd_pcm_sync_stop(), runtime->state is still SNDRV_PCM_STATE_SETUP
-between ops->prepare() and snd_pcm_post_prepare(), so the delayed
-sync_stop still releases the newly prepared stream.
+Since virtio_reset_device() has already stopped DMA and flushed callbacks,
+could virtsnd_reset_vqs() snapshot queue->vqueue and clear it under
+queue->lock, then unlock before detaching buffers (switching
+virtsnd_pcm_msg_cancel() to spinlock_irqsave on vss->lock)?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-fix-virtio=
--snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D5
+-snd-recovery-final-v34-0-819b5b30b259@gmail.com?part=3D6
