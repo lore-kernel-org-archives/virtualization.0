@@ -1,180 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796668057;
-	b=LtkJeq7BIn05zIlzb8vsGbMnVOA1MNfCjexg20S5rhO+RpqpBCDMcRs0up/arPV79V1l
-	 MGmHv0lZADKye6irjYpsqI7b5PrwFa6ztvjD9Tmt1fVmBqlZN275FdATq8MbDapP5hIwI
-	 xXg+rJKvLTqniB1EEl9bCTBd2ag9yQj1iyzeP2Yv12hQuqYDqSl45AdTLL1zhfjyeJntB
-	 UAl+Y9R9rK/56x9cgF8WQS3UijHJ2Fip22fOq08LVNnrjkJli1HUEoSLGauJ1fOQMxSOk
-	 qux9xX36gwTh0xnGcasnjR6NxF9/CFxXdYVsoJhLECfj66GOy0zinSZcSyJj8/jpEVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668057;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=HQ2b1FvIZxDBCAuE+QUEremInA6eF8Z7b4jx+bctJcE=;
-	b=Jv1tNnVFihxHS6BqZhqRNnHs9+zFQygIuiZ7+T/5m8aFFSQuy/27F9iqGefhED14di5A
-	 QSG9Oe7LhfT8EQAqt5kqncRIj/KdJtXqOG2QnKWiIzqwnNAgyyv8tPvGUe+m6lghoUwPS
-	 oQtkNKxDbsq0wZwzlavkh5qP2Ah9xpAIvxkKUTH9dA68hdYPxuIKLeCISOp1/RMge0324
-	 XdxompVJEHt24GAQdK/HO7y56g7YODteZrPFwX/D3tnLmUz/2v+7TbvWIVZzKSc7jDC99
-	 qZ1I4Wtax7PvWZWQ6BYChcRehq1mIGDWjM7CyU6IMiFosR3V4QEwBS7+MgwAvfDHqJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lX7lue+4;
-	arc=fail smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796671011;
+	b=yUnwO1ZvRyboXFfxwGf7UYWVAzH0muJlOhBzU+/m4ngBA+JZLVy0Xhdd5CP4oci0WR0P
+	 zlIPf3SmbSy0XA3ILnmdZRJ2l1dJjOSnW2Oj2JAF/5PHliSm9UYNhVXDaPtsXWxiIF1Ql
+	 5ySSkojCioMuXsLq+z8LcjubaPBx7ce5q2LzLD6PltNDKhneYyynMzO4fFoj59xd/3qT7
+	 weQO+rpZQY2z9MxhykMbeBIZNMDvX1qAAbSgBK43PBcAEuDWtZx5nUqGPrSqBu0R71/Ps
+	 ZT9X41ClDRf7qirlKSjb29VrSzja7qygizPKIIdzXf3a1fXsxPQaNErG0rb+PP76FVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671011;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
+	bh=GORp6FiGFtFyTaho4SmCNVR3qMSSVDprEYulKGb2a7I=;
+	b=l71fCGA6bKuwl9V6eVnL3JrwZ6CIhQbMv/NVsnJYs+PfiM+RSvts51qvFcXSuniXoH34
+	 7LU/o2QQ7PqglPn/5VtYUgnD/V2TioY+OcHCcMTUFEGvTKx0fkzPaRXZ+IgrYZtlcZTkV
+	 QXYU9CvAfcc1R0VNGg0l81HuaZ9IXxJUsEvugxC9b6YW4VhmxeH9tvkd86vf8YW2S3HPe
+	 BBmNjzLkUqQ9ByohwFbd1/jRSKlOUzbJ9gJXVWdyuZKAip01tY8GB/n7X+XL7d94J0wJ/
+	 4zQZ0PyDEJiYAAg2ZNrzBFXjptcT+aLKZh/5xTGhob7BVj7pZSFWCxVFNfDgs5wSi7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dIY+lP4U;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6225D606A31D
-	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 18:27:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6225D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CF5606A31D
+	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 19:16:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CF5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lX7lue+4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796668057; x=1828204057;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=HQ2b1FvIZxDBCAuE+QUEremInA6eF8Z7b4jx+bctJcE=;
-  b=lX7lue+4KLtPHX/n+wJPxNKdIQLElKvqKgg/Iw2QYzBqQaMN0H1kwVyU
-   QmLOwZr5vHY+UAayIJsPyNVlpDPoenwXAv6toLg1OszTYlnpv1nCdSZCH
-   4io7rHVHxVz6i578WhZ5p68LV9YH6wXvA72RTSMzuJbz6A97Tt6B6anau
-   cb9At5OePDU2fY8BX1i1i4QYpADtuvu24Xw9KYYxKTNPmLEjzcSFRP9eb
-   YmAxJ0p3YrPMUWEVjYpyrjuKWElSF3jFWF13fq1KRTNlbsUAVse1Lv0Gp
-   CXL7CzMcBYVOGZFXvMyq6Dk3sUus/zoL0aagbleavOU5PpDR2yvwxPttD
-   w==;
-X-CSE-ConnectionGUID: oj832iWgTwq7m0IuFhCmkw==
-X-CSE-MsgGUID: bxgevLBtS+qYchd8c5iKUw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5454361"
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5454361"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:27:36 -0800
-X-CSE-ConnectionGUID: bSQLovu1QqeE4T704zN/3w==
-X-CSE-MsgGUID: DCVfDyUuTSuJzuCTWQKm+A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="14693249"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 10:27:35 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 10:27:34 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 10:27:34 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.45) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 10:27:34 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pMZoAB1HBmwYOVskhTu2I2kn+jy1k51LvX87Bq6bFyK7/RHEARun4c8MA3CO4CXg1HWdzgz982RakWWMuU6beWQ6eUXJsib53n+3+HcL0iaKjev7qy77XvFLjJcbKUU1HoieK42JZL7oK7HpFAeBpxs9yT54Qmqy8Uab/mWQuci84gcHwDEbWxHRDF3EOM5nv8HI1+pL1EjLyUu7ORc0EJ9XvjVaTfUN6imSEKeTKdcQsTh0RAavmBqWSj54bhUa8Ntlj/TP8MGrYPWKd2R/lPdiDY69YeAMkunKk6kJWQo7eTe6RzNeONI2oJ9ygEEJPSHuIriv3wpk7JtjgLZbwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HQ2b1FvIZxDBCAuE+QUEremInA6eF8Z7b4jx+bctJcE=;
- b=qT71CXhod0YcSGZCgxXf5/534bDupfArPJeoNKsfVcPlirpNg2QouMk4FKG8XPjpSYbX4rRP6eGTt9SifmPANltkA9bHjjKY9unJ3MoNh7B35BVSH+6Uxf5E78jn4FXUazcSUFgQOam1XmzTgeKj8GvsQZP/8dsTdlMRWrZzUkGOg+OQJnVlKLKPwHt57XHxmRwUvJ9IjnOS54TOb0YdyZraSuqaU2jdwdm5tHHZ76A8mR5u71Rwu+GQnmGIgObvc1SaACSH8dwblkPC6l+QZAnbNP5SXvGVRZyUmOPjp2H9Cs0rl+ZNtw1exbDleFLYMXCCb3kVUSAEbvyy9jEj1Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from SJ0PR11MB6717.namprd11.prod.outlook.com (2603:10b6:a03:44f::9)
- by IA4PR11MB9249.namprd11.prod.outlook.com (2603:10b6:208:55f::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 7 Dec
- 2026 18:27:24 +0000
-Received: from SJ0PR11MB6717.namprd11.prod.outlook.com
- ([fe80::a65b:3b6e:7831:54c4]) by SJ0PR11MB6717.namprd11.prod.outlook.com
- ([fe80::a65b:3b6e:7831:54c4%5]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 18:27:22 +0000
-From: "Kim, Dongwon" <dongwon.kim@intel.com>
-To: Thomas Huth <thuth@redhat.com>, David Airlie <airlied@redhat.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>, Dmitry Osipenko
-	<dmitry.osipenko@collabora.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, Simona Vetter <simona@ffwll.ch>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Gurchetan Singh
-	<gurchetansingh@chromium.org>, Chia-I Wu <olvaffe@gmail.com>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>
-Subject: RE: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not
- only hibernation
-Thread-Topic: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not
- only hibernation
-Thread-Index: AQHdhjyKrl/SVaXXFUeIaV655Z7BObdR49oA
-Date: Mon, 7 Dec 2026 18:27:22 +0000
-Message-ID: <SJ0PR11MB671733A05DCF2CF9728FC875FA572@SJ0PR11MB6717.namprd11.prod.outlook.com>
-References: <20261207111654.524381-1-thuth@redhat.com>
-In-Reply-To: <20261207111654.524381-1-thuth@redhat.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ0PR11MB6717:EE_|IA4PR11MB9249:EE_
-x-ms-office365-filtering-correlation-id: 45a0e646-377c-4c42-cab6-08df548fbc6c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|261022075727099003|38070700021|10067099003|56012099006|261102123227099003|11063799006|261009223027099003|261021123027099003|261026121527099003|261021121427099003|261026140227099003|261009221227099003|261022105027099003|261028144727099003|22082099003|18002099003;
-x-microsoft-antispam-message-info: OudoclM6otU6mGq9n9NKZlgmMX85YU8RiVZJAP2e4L0bfUsn3irye+R8HhfkBaeieoI9Tjmihj6io6wLqj0GQkFxnHL3Xtcg1Ct+Yllc3a552Txvsbod8Cdd26hwQWEbZx4f3w0v3hKgpL8W5eSU5GgkLcPM/Zb0X5NgbsLCsgXv2URILyu4jVRwbmq3t/+NUZGJAOD+Vbc8gQt45ToWbZviAaxrMXgHJp5E0FAt0VcCUvfFRAVZ7Hw5lkD2bbNNkcVp+aZIvUBzzs9QSjc8c0UZr3j1x8oxj2EfWPSP6946Kq2GqhaMfnphnoI4EXSBW0Xr3EP2VPSxqG2PwRcqWieAZCDzOLw8HWDFBwVBOMgdR+FIK47c4fy8LItuGag0QFe2fdUCRtqz53LRePcVOj3gBb4qBrFi7tbRfDy05s3J3559fAIKYTz/KyxO2IRnEPT6+6s7fX15uHWMJR2hvk74qWrPfw5XEtxP1qOVIJG62nqsGtjNZ2+W2WxqW/mTrkk9WuSAxW0BMVmeeNG0fwJ0NlbBzjIJFNjgvBNpOzQ6pu50C8IA2FHo682HGEriEotaUsM1qdZsFfVC9EYnAoIwPMRq0VfzSEavjKyaXsV+8r4DTS2pysb3zJlAMpdB5zd8EMT70UXJNLMDEpeus6EPEX3UDxrUpPv2QvDM0ZQ=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB6717.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(261022075727099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(11063799006)(261009223027099003)(261021123027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261009221227099003)(261022105027099003)(261028144727099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?mNZGAp4dE7p1W+hlaYUQh296VCBTNPFYEjW6AvahcZgd2nQb4zyvDzih8Wpm?=
- =?us-ascii?Q?DvBjWikigU9TTwJVl2V/8H9B7lIZ92EL0gLGGZ53hWUrOOdBACDxROhnIh/V?=
- =?us-ascii?Q?1vGJDwW+TzqBTKYAL/NW6txiyVECS6utitA6aIe8z1ZlGvUW+MHUjSz76rnG?=
- =?us-ascii?Q?Q0tUMvSX2ZBsvWaS2EK4pq5yYmSUjee9chFteTw/Y5DwjDyj17Vbrj2G+hQT?=
- =?us-ascii?Q?AfUCg/dbl76gt4dEE639LSCLSmo1HPITDdLArEyUDLXvigyXtq/xxlFduBDE?=
- =?us-ascii?Q?hkIEbLdfzq0Q5IqBK6/bfWxlhw1cZaXn8XxxP+apeWbz/nUm9kB21MfYyzmP?=
- =?us-ascii?Q?AWIYHqjQ5gmkY/cOn2MXe8y/34UCL725AmbAWZd0c0B9qFJ6gZDDffKPo+Xj?=
- =?us-ascii?Q?5wUec+lKnqqWMdlZp2k1nfCrqDPzCNYyTHkYP+Fa28Bilw+O8BjlxJC+no0Q?=
- =?us-ascii?Q?mWq+n3Css3WEfrTYadaquLrujA2UP1+N8m62qfchjAuJGDfXo2yeWY+1uGK5?=
- =?us-ascii?Q?qHC12K1q41KvbPj65JMcU9fYwT3EdQ9OK9hiDWwP6Q+OLD++zbjfjXYZViRf?=
- =?us-ascii?Q?FTuDwjSve2NDBVlzLtfECKaZ80gO6gKl76+m/1/rk5qsvj7NoAde5Jlgpe26?=
- =?us-ascii?Q?eX6ETtcrZg5Xgwgm3yN85n4K2MdvCxIIxW4nNwqNVC26EziGRRT9e0aOjicu?=
- =?us-ascii?Q?dcWsZKYX7sNMVYU2fL5mIaoRyS0Pra1LrIdFc1i4LjYx6Qrd8LirvhiSU6WQ?=
- =?us-ascii?Q?jVbTIo+mY8msn7ASNGcSrsldM3O0RokkAzOs6MRmIn2HKvVEe0UVh6sNZuLK?=
- =?us-ascii?Q?4muSCiHSHGtWnvU23q6jVch1NGaDnbE5rS3OW3qsVL8Wahxf2i8Z5RpzL4sJ?=
- =?us-ascii?Q?mDpCTWqJf4xnmAbwZsKm4qUbdfwT0vp+nUCWbV/LUD3/NyW9nosIhELC4fJm?=
- =?us-ascii?Q?NFr+RLFNfpowRcyJEsDTwrBL5umi/yYK+EbtFA0l6CwuPZTrscztBMuhXYSj?=
- =?us-ascii?Q?Ea7ne04Gz9F2UEfsWVwfFJ62I3i92Z+IZSsJwqjVutOjJaNdXJKmkCJA16Cx?=
- =?us-ascii?Q?Fzv03h4c7SOcR3Ive6VY4mwoNhRrzDXNg0dzorS7Aop3aAkmSBTSSQHeN2N9?=
- =?us-ascii?Q?0hlatHAse2PXQdip0X9ym6NpUhkA1weyKYh8HaQSUb7abzB8QC2o+k4SG3IF?=
- =?us-ascii?Q?4H/tLHUBzZAmLBuqG08U3z0QO+tzk5tNIF3hTc5HcIDMD53uWAUBwFEQ0Srg?=
- =?us-ascii?Q?qDSaqh7/9xjw3rJ2My2L44aXvDx8RBlMQNyR1qs3qkYShfZh5YvSIryDG/ep?=
- =?us-ascii?Q?cz57tpKPh74MP+W9fgJ0eGO5KsybGMQvB4jHw1XsumNp5px18ZLjG7d/1zXZ?=
- =?us-ascii?Q?uwSrG69E+ZBQUkFvQgqXXEc79hMmR9jX4ozMP8IWfaewvkY/eM56lHhtXDXC?=
- =?us-ascii?Q?OQcw86933jMAEfOkmMauExHgOlTJ72rAD7Jl8Dt3dyUgSmQZfp4+ZXdlEYe/?=
- =?us-ascii?Q?mhA/qmT4DViRFiRowxGAHp6It9z6QyBGy7qSA0plmcsVbCJtHRr5a4SWEsFM?=
- =?us-ascii?Q?ziAR6GeURTNSZG0i/2WSQI/bYcULSGyHaQ6hCqfZ1SjmPAzFqoxQfmtoPj0N?=
- =?us-ascii?Q?Ey7nH+3W4PULrvJQpDZ2gd8DrooCtalgwmAgr2hsYy0f+rJtSYO+6YkYMzWU?=
- =?us-ascii?Q?J3xhXaQ1ZhEDamH3M46XVIBSfpBsQvDVRsiGx7clTW7ju6GEn7izfDGqevHI?=
- =?us-ascii?Q?mY+Aa/4y8w=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=dIY+lP4U
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B7GTtBa1933700;
+	Mon, 7 Dec 2026 11:16:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=GORp6FiGFtF
+	yTaho4SmCNVR3qMSSVDprEYulKGb2a7I=; b=dIY+lP4UuuVVSthnLXAAF2hg514
+	dJfF/2KH7uCHlPOb/lIGDiPw8hEQ7dXqa1VnLt1WT72BQcVV4PgZYn7zMtye8ZjQ
+	StS4VhtQE8kYSWHuSAWqW6OtjHJdvF7w3diqiDDKxTlwGPLs3GjN1q568NhBPnUt
+	vM2vs/11CxFKCTtriAvG/RO49FS3kRXHdkcCsLNMWWgTiPv9msIKnEVwfHk/fv/+
+	ypUJHIMTY8D9YH+phh37tarBnD1yQbrXZcZg1Az5jZhmbf+fe/hU+LXn97vM6tKq
+	fUoEWeFgedncbKXW0Upugiu8i0QLgud5ToLxClFZ48ESZQNWZwlcaWdJtmg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jcf5dbywk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 07 Dec 2026 11:16:07 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 7 Dec
+ 2026 19:16:07 +0000
+Date: Mon, 7 Dec 2026 11:16:06 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+CC: <netdev-bot+sinfo@kernel.org>, <sgarzare@redhat.com>,
+        <davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+        <pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <arseny.krasnov@kaspersky.com>
+Subject: Re: [PATCH net] vsock: avoid narrowing the receive queue length to
+ int
+Message-ID: <axcF9lQeP3CMkhe6@devvm29614.prn0.facebook.com>
+References: <CAN2NGG68dKx9L5sezmDhBNizJVAMGUPEnY0S78---NLRa-frUA@mail.gmail.com>
+ <179640224249.3305.2809250812772533091@kernel.org>
+ <CAN2NGG5MQMDDwCmQRxLEwOCpjKHRPv6rhhnWFo+v0+4u9kJcjg@mail.gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -184,188 +78,42 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: HmESwTxJ5mml96jETUzY5IwjH2uLmwQEZcQCON/c96WTsbPUR4uig/9NzU8lFvfMdLNB9BUQT/p1flHCjMTjq2nr7q4Fam+fyo+vuwfskk+M6AeV/Ow48bWONs3n7/ljxP7GjyHgKcaceaUaSPlUAZnT/Ni80k78c5aPeT+jxdZBthEWd5mhU6xb/Ug+93L9OEt/5+q7DmDWDnlQfdCwqBoPjN1ju7hg8hOLtFmlyoD2Wxy7aoEGyk6HVdwCDMpy9L62NbOcPusTgPM2ANwUOGvK0fj/4dcNDPw346Cg27wugrQKFuFTHPO0kR+58PnYKoWHQEm1AiMzISdRIXjZvw==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB6717.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 45a0e646-377c-4c42-cab6-08df548fbc6c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 18:27:22.8119
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3cMp1CbNyvTYF2c6SOBfc9FibCeE/zyCexbQufM05crmvxqWcMNMMuWXNMb/PzmJdFy2PzYl7/jwIq2y9fMrpQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9249
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <CAN2NGG5MQMDDwCmQRxLEwOCpjKHRPv6rhhnWFo+v0+4u9kJcjg@mail.gmail.com>
+X-Authority-Analysis: v=2.4 cv=RotQvymK c=1 sm=1 tr=0 ts=6b1705f8 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=_78whYxrdx1mplLwxq1U:22 a=wotx2eH62JlsNQ5pKuYA:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2NiBTYWx0ZWRfX996x0s1S4z1d
+ vAqUKjQ0iDAY4IKs7jba0qSLPTBcW7vj3i/MAhPh7ZVBaXUN52d2AVoDNph0pz+ERC7vGSAHfit
+ CDNYBkG6h0DuKLXpsMtNHmmgyLBpomxZgH0mmK22A4B7gUvpY3EghZcp8ud8cvfaxvCoqX9N3zQ
+ HiQ/1FRZkPAGbjJC3URZ4RvavGyEwrEcfOikCJhbOELFgg/6Qo4QooFtD9e257ouVP2xE0gEPEZ
+ hElWl+Kf8ZydJQ0OUdsud+8+/HgwmO9evovTetsuopfAz+2MLDigWOfiCYC5KfbKABlaM/ERn+l
+ hJgmmfFzSRGawPeXW4aVKoN0qfQeGxYXTLocwQ/xmFoIdp9ZAm6ejk4QuVCckUcbU4JU6SQ8SZj
+ nmUic4B/SoTDNBIHUuY1MTp5CEWOBpHX3rHyvBEcLO32SB/7QXP2PaJFe7SpwMS0ebrwbEobkFC
+ ZIpgarvU48qpAfeqydQ==
+X-Proofpoint-ORIG-GUID: qwbS74ILdTZOlLFv6SMOqilD0nCL0JUB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2NiBTYWx0ZWRfX/asAIfe4g9xi
+ XXA1HE9UuGaOkcGxjnaX5+tKQTqZSHqI4GAb922Aja21p060Z5JoicG7EsTUaqjEApyIVTBIGf7
+ XHaoOfLeQBkpHBv0auTSseMSaiPhNjo=
+X-Proofpoint-GUID: qwbS74ILdTZOlLFv6SMOqilD0nCL0JUB
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
 
-Hi,
+On Sat, Dec 05, 2026 at 01:39:16AM +0900, Ryosuke Iwahashi wrote:
+> I found this during an LLM-assisted review of the VSOCK code for
+> kernelCTF. With 2,147,549,184 bytes queued, a one-byte MSG_PEEK
+> returned -2147418112 on the unpatched hardened-v1-7.2-rc5 build and 1
+> with the patch applied.
+> 
 
-> Subject: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not on=
-ly
-> hibernation
->=20
-> This patch fixes a problem that occurs when doing a S3 suspend of a VM th=
-at
-> has a virtio-gpu device:
->=20
-> The virtio-gpu device does not advertise PCI_PM_CTRL_NO_SOFT_RESET,
-> virtio_pci_suspend() handles suspend-to-RAM through the same
-> virtio_pci_freeze()/virtio_pci_restore() path as hibernation. That path c=
-alls
-> virtgpu_freeze(), which resets the device, and
-> virtio_device_restore() resets it again on resume. Such a reset destroys =
-all
-> resources on the host side.
->=20
-> However, the objects on obj_restore_list are only unreferenced and recrea=
-ted
-> when vgdev->hibernated is set, and that flag is only set from the
-> PM_HIBERNATION_PREPARE notifier. After an S3 cycle the guest keeps using
-> resource IDs the host no longer knows about, and the first use after resu=
-me
-> fails with VIRTIO_GPU_RESP_ERR_INVALID_RESOURCE_ID for SET_SCANOUT,
-> RESOURCE_FLUSH and TRANSFER_TO_HOST_2D:
->=20
->  [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203
-> (command 0x103)  [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]]
-> *ERROR* response 0x1203 (command 0x104)
-> [drm:virtio_gpu_dequeue_ctrl_func [virtio_gpu]] *ERROR* response 0x1203
-> (command 0x105)
->=20
-> Whether the objects have to be recreated depends on whether the device is
-> reset, not on the kind of system sleep. virtgpu_freeze() always resets it=
-, so
-> always unreference the objects before the reset and recreate them in
-> virtgpu_restore() and on the freeze error path.
->=20
-> This leaves vgdev->hibernated without users, so remove it and reduce the =
-PM
-> notifier to the check that refuses hibernation with virgl 3D.
->=20
-> Fixes: 78e434bdc0ab ("drm/virtio: Add PM notifier to restore objects afte=
-r
-> hibernation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Thomas Huth <thuth@redhat.com>
-> ---
->  drivers/gpu/drm/virtio/virtgpu_drv.c | 15 +++------------
-> drivers/gpu/drm/virtio/virtgpu_drv.h |  1 -
-> drivers/gpu/drm/virtio/virtgpu_kms.c | 16 +++-------------
->  3 files changed, 6 insertions(+), 26 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c
-> b/drivers/gpu/drm/virtio/virtgpu_drv.c
-> index 52c174f9bff7f..32d82da93bc1e 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-> @@ -185,14 +185,6 @@ static unsigned int features[] =3D {  };
->=20
->  #ifdef CONFIG_PM_SLEEP
-> -static void virtgpu_hibernation_restore(struct virtio_gpu_device *vgdev)=
- -{
-> -	if (vgdev->hibernated) {
-> -		vgdev->hibernated =3D false;
-> -		virtio_gpu_object_restore_all(vgdev);
-> -	}
-> -}
-> -
->  static int virtgpu_freeze(struct virtio_device *vdev)  {
->  	struct drm_device *dev =3D vdev->priv;
-> @@ -205,8 +197,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
->  		return error;
->  	}
->=20
-> -	if (vgdev->hibernated)
-> -		virtio_gpu_object_unref_all(vgdev);
-> +	virtio_gpu_object_unref_all(vgdev);
->=20
->  	flush_work(&vgdev->obj_free_work);
->  	flush_work(&vgdev->ctrlq.dequeue_work);
-> @@ -231,7 +222,7 @@ static int virtgpu_freeze(struct virtio_device *vdev)
->  	return 0;
->=20
->  err_resume:
-> -	virtgpu_hibernation_restore(vgdev);
-> +	virtio_gpu_object_restore_all(vgdev);
->=20
->  	drm_mode_config_helper_resume(dev);
->=20
-> @@ -252,7 +243,7 @@ static int virtgpu_restore(struct virtio_device *vdev=
-)
->=20
->  	virtio_device_ready(vdev);
->=20
-> -	virtgpu_hibernation_restore(vgdev);
-> +	virtio_gpu_object_restore_all(vgdev);
->=20
->  	error =3D drm_mode_config_helper_resume(dev);
->  	if (error) {
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h
-> b/drivers/gpu/drm/virtio/virtgpu_drv.h
-> index f3bbbe4468bf1..98c05ea49f389 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_drv.h
-> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
-> @@ -289,7 +289,6 @@ struct virtio_gpu_device {
->  	bool has_host_visible;
->  	bool has_context_init;
->  	bool has_blob_alignment;
-> -	bool hibernated;
->  	struct virtio_shm_region host_visible_region;
->  	struct drm_mm host_visible_mm;
->=20
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c
-> b/drivers/gpu/drm/virtio/virtgpu_kms.c
-> index 1d4d3bf46a202..b113c7a0f524c 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-> @@ -145,19 +145,9 @@ static int virtio_gpu_pm_notifier(struct
-> notifier_block *nb, unsigned long mode,
->  						struct virtio_gpu_device,
->  						pm_nb);
->=20
-> -	switch (mode) {
-> -	case PM_HIBERNATION_PREPARE:
-> -		if (vgdev->has_virgl_3d) {
-> -			DRM_ERROR("S4 not allowed when VIRGL is
-> enabled\n");
-> -			return notifier_from_errno(-EPERM);
-> -		}
-> -
-> -		vgdev->hibernated =3D true;
-> -		break;
-> -
-> -	case PM_POST_HIBERNATION:
-> -		vgdev->hibernated =3D false;
-> -		break;
-> +	if (mode =3D=3D PM_HIBERNATION_PREPARE && vgdev->has_virgl_3d) {
-> +		DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
-> +		return notifier_from_errno(-EPERM);
->  	}
->=20
->  	return NOTIFY_DONE;
-> --
-> 2.56.1
+Would it be possible to add a test for this in vsock_test?
+Possibly an SIOCINQ test too?
 
-The reason the restore was gated on hibernation only is that the
-original intent was for S3 not to reset the device at all, since the
-host resources should survive a suspend. Dmitry raised the same point
-when my old patch was posted:
+[...]
 
-  https://lists.freedesktop.org/archives/dri-devel/2025-July/514490.html
-
-QEMU can do this today with "x-pcie-pm-no-soft-reset=3Dtrue", but only
-when virtio-gpu is on a PCIe port, since QEMU only adds the PM
-capability there; on conventional PCI there is no PM cap, so the kernel
-cannot tell and always resets.
-
-I'm not against restoring the objects on S3 as well -- it's clearly
-needed for hosts that don't advertise NO_SOFT_RESET, and on hosts that
-do, this code is never reached. But shouldn't we also look at fixing
-this on the QEMU side, i.e. have QEMU advertise NO_SOFT_RESET for
-virtio-gpu regardless of the bus type, so that S3 doesn't destroy the
-host resources in the first place?
-
-Dmitry, you raised this originally -- could you chime in on which
-direction you'd prefer here?
-
-Regards,
-DW
+Best,
+Bobby
