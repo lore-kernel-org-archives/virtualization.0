@@ -1,93 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796626403;
-	b=tslV32cNmomxxHSbmkvHa+FEMp81BP6Q3Ih5KEYf6/dErmlpWNX8V1jlkQmYx4r0AZhW
-	 v4vi7RnKESSBpYSTAXfWjglfgA5XqUT+UVg1a3Wl84IgmiKdpVnYLnipJw0PrAQkf+lW6
-	 BR2zLB3e43RogA/G0DenJ6E0FshtsCX75kd9rbONvq5GTHqNs4kVY7hWMvjlg8ivz+PKz
-	 s/ssnqFMGUEs97+15595aA8VCKePSOfLKJSgpk99vvV/i3Bl7Kj4QkJk0mrP+rKPSwMbb
-	 /QL1Gh0MRT07e10YIEypUjTDbO3x64ZFeSozeYnU9pR9BEyraQbUMSykbQSv0GHH62Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626403;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=jTXh7LE7cqARKT+0au80BJgSOb+KqRxzFmJMa3C3ZOo=;
-	b=XhgEemNSNaccYFURFhdFfOBXBpytJj/P41jmG8drBP4/9Q+Fo06vT3t2RPy3sd71a7UJ
-	 6Dh66kCJouFC5F+820j4qwO2/Ag013G1JfyB3ECDu/QVSlGRxBDm/4GNfLZYbPBcIuN2M
-	 Codh/l4Wu+YPk0qYdW7AAWTpKtw29cZhCgQDtaNfKBxC7toIcmIIcOYyv0qUHix4YcM+5
-	 lMn9TW4eevm7IuZPlVfdQ0ngCFN7XhdfuaPEHcjbtCnmjnmI5YNd2C2cmHYzwk+Nrsipk
-	 i3f5Vh5z2IHLVw5oZ2u8O5Gsk26w1rS52E18G470ddgzNXW8raD56L8cDYBSIevRveg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFjZZBAE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796627649;
+	b=FHpSsrbUMpvyNyXydnFM3ZCOdgGQG5haT6fwLRfN+ifjMPwlk0jKcN4UsKl2LAS5pIDQ
+	 TzlWRH2UkIokCrcxaYHwL2ZcUYjc+5ODVoGr6PIJ44+D3b27+I+lFyq+cnDuBltqeIaBT
+	 K9ub6Ft7ekPk4exORiUw6vdPXc5Aj05MJq2UqIa7ZurK8jpZ8a4kQeSTZd8NHZIDNsbYq
+	 7qneusb2RpmQ/HpNU8iN4UvRd5szHIa+qy+0ZhbFZINSezllABk1zAKIUCC3+flCPMX29
+	 P5whpwWPU6GcrvJMSyWoee7GvbTYHgBZM1xIw6jvBogCSu0kJ9RkhrFKWNsEulEVz9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627649;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=nOqr+PZW4uKkRSfPKrzfae40nZm5fGFavNl9TZmnZyg=;
+	b=1jmvG7oJ4H8EVNPG5fgDQmiX0T/U6oM9G+roP6F44Np2iZPPITKceJKi1/m42CzXOwLt
+	 XZ6+YYfoQGLA/Oj4ILzoYBSI26Pkt4zcof/7hXWnIWel5hKE6XLVfv040+r+lvsELnYk8
+	 R5sAAffja1hUtU2IgYsSlixJs73+1w6u66aL+AZqze0Az4B6juoybTiSsH/jwi2jKRq6B
+	 6fF255G65Q2JHT3HAHEUJLORhw/pCyfvRbmSha0M+6dt/IpuLwKotO4biBBqL24hePErD
+	 cK9XmHfmUjB5HsImEi0JT66h4OETmVJ7+5Wg+0HBDA4jHsR2w8P8eefUpJJfeoGEaYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2382Snd;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BC5606A337;
-	Mon,  7 Dec 2026 06:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C423606A31F
+	for <virtualization@lists.linux.dev>; Mon,  7 Dec 2026 07:14:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PFjZZBAE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796626402;
-	b=0SgNCUYFcghuf+nCKBWrLcsVXTu3bIE8wc+X4aR+ppxnPpaxZxnVlJUv8IFQ8V37s+4p
-	 owAKjYhQ2DUaLpIYcp3RGyryBheQuR38x1TPaJ0y5HH/j2vIkA7JDR8t6O6QUxAWaCavo
-	 SSzIOUr7kt7LWvcL+ZBesIMcEktspH0ALkoOLTU2G5QAm9OZbkXRMeW4/poJMhXYsqcxi
-	 AkaTgI+zEnqFD/9gLhJbuSLqV2uOEaWisrJj+Vnb+enJYq0pZmzrdP9r29fkj/zOtMKb+
-	 EZSSPlrmhN9PQiq88z+bfCIiLIdLJOsHQpG9zSpk12If9LOJK9palSJhLYjbVhb45CA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796626402;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=jTXh7LE7cqARKT+0au80BJgSOb+KqRxzFmJMa3C3ZOo=;
-	b=yh2iwMjpwezkwfbvWs/oDzSBX894uX7fjTkpiFcnxipzKINRmCVYB9CJQ/yHUNOumV8m
-	 9EA39/LW6pLCbcpd7zYwXQ4Z93CDBAAyf6hbZWbySnlgw7jsVx877ypkzy+cFosfDdvbf
-	 yqRdiPsSEXicZGWVJgSPI1Aubv4R7AbdxsXqgU6V61dn4Tqh8hhbnQMMci3tsAkunvVI8
-	 YQdGOlY8XvqpI8dVdC0/BYaDmsuSBj3YxQawKrHZuNym36jrgAwKfOlnAyevQ28xfMyJA
-	 EmDcgokN1E66L5xJDIqCjtIWdILi9KPB1yEjIoEsckzo+YcVvExFUlKrQUaP/mS90Lg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B6A51F00A07;
-	Mon,  7 Dec 2026 06:53:22 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2382Snd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1151F0093B;
+	Mon,  7 Dec 2026 07:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796626402;
-	bh=jTXh7LE7cqARKT+0au80BJgSOb+KqRxzFmJMa3C3ZOo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=PFjZZBAEcKpGYrpO4+Zr1qcbsvnVUVyIto3LaGIPeqX307v5F73uQJEPPAU7lxdii
-	 iW0kvBU/LEU57gedv4f7lX0yCJkXdmUm+ePXEAUre92EA60IOuOyN2ZJHogeAjXSai
-	 ljFt4jF3UyuhVsDQwEh18gIdedxqUsF1kIQ95HWhDofS8DN/6noSWqobKzEnfn9boc
-	 rWY7pHbvtE4YtslFU+uyS6JfSLy39ec8win7pAKEkegUwO/swYY/vfLg8EitzmPZLt
-	 77HRZrAeC+Fe5vFrqcIHp0313Uw7DRwqIHSxhACSQzVYT0+idHM9Wiw9nkJ/eIAP6S
-	 sR1jZnv67arNA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D18D450B48;
-	Mon,  7 Dec 2026 06:53:21 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>, 
- Chia-I Wu <olvaffe@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH 2/2] drm/virtio: release vbuf->objs on control queue
+	s=k20260515; t=1796627648;
+	bh=nOqr+PZW4uKkRSfPKrzfae40nZm5fGFavNl9TZmnZyg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=d2382SndAAWTdW7VGZmRhYwwkNByQiFUimJ0SMC9iM6Rd9fK0dZEgUP2JyYCcPUck
+	 nQRRhKb/HyD3qZrryLOrUpSHgwvLfNlvRpIxO/wMGrCOWhf1zDHPKpBcEmiUN2oBHQ
+	 xSU1j5aQaHMpAUcR+GYfWww584T16Yk9d3fXraEMZ/+r4ptCD2jnn4uj1TnxfvwUBi
+	 2L+0zfHVNBfW5ZPp97ds6jqh/HmUKl5BKKDli1FFP//cW3FLI+SBFiL6Ojd8yfbMhB
+	 JZoL9/0CaW50v52axBdu2lT3Xai+499SNKeXo1SHJy2ZofD9JzzlaiDEd70AUd6FgI
+	 MC06hFqspaEaA==
+Message-ID: <sashiko-outbox-253459@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/virtio: release vbuf->objs on control queue
  submission failure
-Date: Mon, 07 Dec 2026 14:53:20 +0800
-Message-ID: <20261207065318.514-3-luob87709@gmail.com>
-In-Reply-To: <20261207065318.514-1-luob87709@gmail.com>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bin Luo" <luob87709@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261207065318.514-3-luob87709@gmail.com>
 References: <20261207065318.514-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+ <20261207065318.514-3-luob87709@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 07:14:07 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -96,113 +61,63 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626398; l=3441;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=5WE4QIcKr0NEFeX0g9qEep+fF043qyAvCHZkqAjlLbI=;
- b=s0eCyIELcWCcgAxXUYRlr3U9T/7sAiIJYQLnVsV19B5ILRLRp7HTbg7r2eCMRZUGyp14qkT+b
- zGFGUd/X/ZsAMajY0jiOWN6L4c6on7JyX5kvWtoMH2dDShficiOdj3D
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/virtio: missing Fixes trailer for commit a46991b334f6
+--
 
-Callers of virtio_gpu_queue_ctrl_buffer() and
-virtio_gpu_queue_fenced_ctrl_buffer() that attach a GEM object array to
-vbuf->objs transfer ownership of that reference array to the submission
-path and do not free vbuf->objs on error.
+commit 47fda7044f0a37b55cf4727dda04e875433bfea2
+Author: Bin Luo <luob87709@gmail.com>
 
-When virtio_gpu_queue_ctrl_sgs() aborts because drm_dev_enter() fails or
-vgdev->vqs_released is set during device unplug, it unlocks the
-reservation objects (if fenced) and calls free_vbuf(), but never calls
-virtio_gpu_array_put_free(vbuf->objs).  Similarly, when vmalloc_to_sgt()
-fails in virtio_gpu_queue_fenced_ctrl_buffer(), both vbuf and vbuf->objs
-are leaked.
+> drm/virtio: release vbuf->objs on control queue submission failure
+>
+> Callers of virtio_gpu_queue_ctrl_buffer() and
+> virtio_gpu_queue_fenced_ctrl_buffer() that attach a GEM object array to
+> vbuf->objs transfer ownership of that reference array to the submission
+> path and do not free vbuf->objs on error.
+>
+> When virtio_gpu_queue_ctrl_sgs() aborts because drm_dev_enter() fails or
+> vgdev->vqs_released is set during device unplug, it unlocks the
+> reservation objects (if fenced) and calls free_vbuf(), but never calls
+> virtio_gpu_array_put_free(vbuf->objs).  Similarly, when vmalloc_to_sgt()
+> fails in virtio_gpu_queue_fenced_ctrl_buffer(), both vbuf and vbuf->objs
+> are leaked.
+>
+> Under concurrent userspace submissions (such as
+> DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST) during PCI unbind, leaking
+> vbuf->objs pins the GEM objects past device removal and triggers:
+>
+>   Memory manager not clean during takedown.
+>   WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x40/0x60
+>   Call Trace:
+>    drm_managed_release+0x155/0x450
+>    drm_dev_put.part.0+0x94/0xe0
+>    virtio_dev_remove+0xbf/0x1f0
+>
+> Fix this by saving vbuf->objs before freeing vbuf and releasing it with
+> virtio_gpu_array_put_free() (after drm_dev_exit() where applicable) on
+> all three error paths, and freeing vbuf in the !sgt error path.
+>
+> Found and reproduced on v7.4-rc4 in QEMU KVM under concurrent
+> DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST traffic and PCI driver unbind/bind
+> (46/46 cycles triggered drm_mm_takedown() before the fix; 0/119 cycles
+> after).
+>
+> Fixes: b1df3a2b24a9 ("drm/virtio: add drm_driver.release callback.")
+> Fixes: e1218b8c0cc1 ("drm/virtio: Use vmalloc for command buffer allocati=
+ons.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 
-Under concurrent userspace submissions (such as
-DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST) during PCI unbind, leaking
-vbuf->objs pins the GEM objects past device removal and triggers:
+[Severity: Low]
+The vgdev->vqs_released abort path in virtio_gpu_queue_ctrl_sgs() was
+introduced separately without releasing vbuf->objs.  Should this also
+include:
 
-  Memory manager not clean during takedown.
-  WARNING: drivers/gpu/drm/drm_mm.c:965 at drm_mm_takedown+0x40/0x60
-  Call Trace:
-   drm_managed_release+0x155/0x450
-   drm_dev_put.part.0+0x94/0xe0
-   virtio_dev_remove+0xbf/0x1f0
+  Fixes: a46991b334f6 ("drm/virtio: abort virtqueue wait on device removal =
+to avoid hung task")
 
-Fix this by saving vbuf->objs before freeing vbuf and releasing it with
-virtio_gpu_array_put_free() (after drm_dev_exit() where applicable) on
-all three error paths, and freeing vbuf in the !sgt error path.
-
-Found and reproduced on v7.4-rc4 in QEMU KVM under concurrent
-DRM_IOCTL_VIRTGPU_TRANSFER_TO_HOST traffic and PCI driver unbind/bind
-(46/46 cycles triggered drm_mm_takedown() before the fix; 0/119 cycles
-after).
-
-Fixes: b1df3a2b24a9 ("drm/virtio: add drm_driver.release callback.")
-Fixes: e1218b8c0cc1 ("drm/virtio: Use vmalloc for command buffer allocations.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/gpu/drm/virtio/virtgpu_vq.c |   22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
-index 0a4b0d8..2923125 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-@@ -437,9 +437,12 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
- 	int ret, idx;
- 
- 	if (!drm_dev_enter(vgdev->ddev, &idx)) {
--		if (fence && vbuf->objs)
--			virtio_gpu_array_unlock_resv(vbuf->objs);
-+		struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+		if (fence && objs)
-+			virtio_gpu_array_unlock_resv(objs);
- 		free_vbuf(vgdev, vbuf);
-+		virtio_gpu_array_put_free(objs);
- 		return -ENODEV;
- 	}
- 
-@@ -459,10 +462,13 @@ again:
- 		 * synchronize_srcu() wait in drm_dev_unplug().
- 		 */
- 		if (vgdev->vqs_released) {
--			if (fence && vbuf->objs)
--				virtio_gpu_array_unlock_resv(vbuf->objs);
-+			struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+			if (fence && objs)
-+				virtio_gpu_array_unlock_resv(objs);
- 			free_vbuf(vgdev, vbuf);
- 			drm_dev_exit(idx);
-+			virtio_gpu_array_put_free(objs);
- 			return -ENODEV;
- 		}
- 		goto again;
-@@ -542,8 +548,12 @@ static int virtio_gpu_queue_fenced_ctrl_buffer(struct virtio_gpu_device *vgdev,
- 			sgt = vmalloc_to_sgt(vbuf->data_buf, vbuf->data_size,
- 					     &sg_ents);
- 			if (!sgt) {
--				if (fence && vbuf->objs)
--					virtio_gpu_array_unlock_resv(vbuf->objs);
-+				struct virtio_gpu_object_array *objs = vbuf->objs;
-+
-+				if (fence && objs)
-+					virtio_gpu_array_unlock_resv(objs);
-+				free_vbuf(vgdev, vbuf);
-+				virtio_gpu_array_put_free(objs);
- 				return -ENOMEM;
- 			}
- 
--- 
-2.43.0
-
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207065318.514-=
+1-luob87709@gmail.com?part=3D2
