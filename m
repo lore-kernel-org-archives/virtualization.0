@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757990;
-	b=3QRSISu/LccltWITYytDe8Y74DbIZyGvvq6PUG4pkF49RmCTFRTgW82xA27KUBIU9uwv
-	 TtsivxwqY0ItP37knD7xVWNsyhjn+0+kkysqZ8ux4uf3BheV4zw8BF/pypZWeNsAoUSUt
-	 Y5XUjSqYhB5ybIpb/UpVkG8MTdyp0Zp0Zr7VA28ToDAu9ktLTPBvsT22Is4xeewm4BBo8
-	 bZhmHgtL0mPByh34eskBFmEJ8FoS81dqkTSkwr/Wc6kyZHw6qjGCS25XorS/qPCxoopq2
-	 Ii0hy/qg8oVpZZoLIztD2RKuff9Y8GhBSqnr/cT2pI0Glu/8ZYyQZeMvHoukeN/0iYg==
+	t=1796758110;
+	b=S6f80YQZon8Q2l8Sf3Ba6FIJKIk8ZGtN46h4PsrTOp/H3IQOavax5SFY485cEATRYS8i
+	 8INfZ8i+rJkXRqTyXu6aScLovtJDwtoY2uX1G645OnFTnv+o6mcO0IgDqg0hZ3pUgJmCp
+	 sVlJ7gkItEEGhzVk8b846SMo9R8sjzv2UhbUyE70As9FG7drpdIMnW51W17WQ+P3sTCme
+	 YExwrXrKEfUcVx+aw2DW8LPCXS/wpGn0Bl+64FBVmSWQX5W4kRmiY/GNztQeYGGD1vuHU
+	 /+RuKdaPUbw2ZdzHrCkdjw1dZC54mLZJEeRbd4uriewtPmiTI1YrEQsBdbcE7wsl73A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758110;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=hWkdumRJt7GvN/47RYifzo200f2f+qR/E4HMXri7e2A=;
-	b=H4E43foPj/7R+0YOk/jeg/Uz4CR9cjYdmaQg2B/nd1q2iCmQS0ieArjwXVUvf2I35zoA
-	 aB80/MUIkYJ3azDsEGFMqntPTYk4hxp+HX2UfBk0udydRHrdkQnEdNvVNfGpcmRVXR882
-	 PgpuRSqhNv8FVNefDUl+Ls43kqoaqDIkxK/CI/zZ2VXfemAkdKwzwlGAI+qW4vdXRduWT
-	 JW8wmaH/oIl0cxk08SxwKDIZWHYATeaWJjE7l3heUJg+tZ+KbPXInARX/mrDcQMU/w3xk
-	 oAmVFmggWjlfd6VGAyKO7GBVD3+M3+CggOEdmfTC2diUzxl2bBX6lZLp5VBIPSYt8cw==
+	bh=X8BwFJk27hXy0sAAIH0G8vbK6vTw84XC1JAV8+zgKqM=;
+	b=rHfESKsJ6AD5XyCUq5ikG/+aaUtBgbbHcovlbmea7/wL70by1iyULly6oxUs4AFYo1GJ
+	 P3Z5+t+29CxDNmTxumiwkErhx52U5QZ+2MTeA3LR9g+aVwGQSxm0uboEGJ8Cb1EB5qANH
+	 +jdunS7wk25hXSSRNHhjjl18sSO+dPepld+omiu8PmmT/C6bdtwkuZwmyp85fmICgoVLq
+	 FM8UuVNovR6AbYOgshtxsCcCOQ6d6qqMPCrCds+rQtjS9YJLrQ38tGkVMQp5piU/NxDDf
+	 elhNZHYSYB7IwoXiHU1YIETp6RCwc6JS2245stqoQPbZ46TnRglSZO7w3VsqYKWZkFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9Z4JC6g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JohgtprA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66666606A31D;
-	Tue,  8 Dec 2026 19:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B406606A31D;
+	Tue,  8 Dec 2026 19:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9Z4JC6g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7D2B1F0092B;
-	Tue,  8 Dec 2026 19:26:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JohgtprA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CCEE1F0092B;
+	Tue,  8 Dec 2026 19:28:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757989;
-	bh=hWkdumRJt7GvN/47RYifzo200f2f+qR/E4HMXri7e2A=;
+	s=k20260515; t=1796758109;
+	bh=X8BwFJk27hXy0sAAIH0G8vbK6vTw84XC1JAV8+zgKqM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=O9Z4JC6gBNL3328j1XSoNauyMdJsoNwsqWRhx99gcGqcwvNJedetUEMCwZt5Dp7ZG
-	 knTSNPf/mKJR2uvRmBUlFR7D5ioxVgqYddW5kCxj4Nspt4wEhvtCFE+d5kuUfNzKbE
-	 /nldxjabOS93SDTTnkrV7pVuHcdq61+VDA62jMa7w3FXtVIuz7bOsRM9STvunQF3xk
-	 hhGhXCHUalrmtGSd9HOFF9t95dNMwmUDsKp0gH9ZSwWO/IftBQWIs8yd5CeG2ZgFO0
-	 BK/CGC2ARGr+4QCI41KTu5lISBkyWs6WGTR7my5Bg9AyeZhxO8RMQScO4YwybQVIFh
-	 ngP1hVP2WaK3A==
-Date: Tue, 8 Dec 2026 19:26:28 +0000
+	b=JohgtprAst0u8Zv4niN2QA5hHcmlc24cT6tHEUXzj0XS94gK3K9LJ1yLTh6MN/GoQ
+	 2U7+eo9sHxmRjToCGCNmAtwrl/9WunYqCHKw3DcE7VoqAwqevx3CuSu9pNpZQAwHs2
+	 WGcrZ0tRcvOK26AeMB1gsZcObz4tLRhkN0zRjXGDVJX261U1pSa/Xsl4uA13bsUGPn
+	 RrSgcFmzV2pJIzUapjOpCi8GU81wcsX1BiOh3tA3BcuwQBJWX2wAgssE5xUh0y+AL+
+	 nR0sl7SM0yElu7ORH/lPGwfMhMOY6Cpk2u15w3k1ycRO0qwckBvm45lwSwMa9TwkQw
+	 ksidBW9XoK++A==
+Date: Tue, 8 Dec 2026 19:28:25 +0000
 From: Jonathan Cameron <jic23@kernel.org>
-To: Yishai Hadas <yishaih@nvidia.com>
-Cc: <mhonap@nvidia.com>, <jgg@ziepe.ca>, <sumit.semwal@linaro.org>, "Alex
- Williamson" <alex@shazbot.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v2 1/9] vfio/virtio: Release vfio-pci-core state when
- legacy I/O setup fails
-Message-ID: <20261208192628.3057e8d0@jic23-hlaptop>
-In-Reply-To: <6955ea0e-fe3a-4618-bc1c-679f7bac03a0@nvidia.com>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
+ <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
+Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
+ vfio_pci_core_init_dev() fails
+Message-ID: <20261208192825.443ecdb4@jic23-hlaptop>
+In-Reply-To: <20261206123843.1727988-3-mhonap@nvidia.com>
 References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-2-mhonap@nvidia.com>
-	<6955ea0e-fe3a-4618-bc1c-679f7bac03a0@nvidia.com>
+	<20261206123843.1727988-3-mhonap@nvidia.com>
 X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -68,57 +66,54 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 8 Dec 2026 10:15:36 +0200
-Yishai Hadas <yishaih@nvidia.com> wrote:
+On Sun, 6 Dec 2026 18:08:36 +0530
+<mhonap@nvidia.com> wrote:
 
-> On 06/12/2026 14:38, mhonap@nvidia.com wrote:
-> > From: Manish Honap <mhonap@nvidia.com>
-> > 
-> > virtiovf_pci_init_device() returns the error of
-> > virtiovf_init_legacy_io() without undoing vfio_pci_core_init_dev(), and
-> > vfio_init_device() does not call .release when .init fails, so the
-> > mutexes vfio_pci_core_init_dev() initialized are never destroyed.
-> >   
+> From: Manish Honap <mhonap@nvidia.com>
 > 
-> Skipping mutex_destroy() here has no real effect, as the device is freed 
-> right after .init fails. vfio_pci_core_init_dev() itself doesn't destroy 
-> its mutexes on error either. So this is more of a cleanup, and we can 
-> consider dropping the Fixes tag.
+> vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
+> it has initialized igate and ioeventfds_lock. vfio_init_device() does
+> not call .release when .init fails, so the two mutexes are never
+> destroyed.
 > 
-> Reviewed-by: Yishai Hadas <yishaih@nvidia.com>
-Agree that Fixes tag not really appropriate for mutex_destroy() but
-good to call this anyway as maybe it'll do more than destroy the mutex in
-the future. If nothing else, saves us checking if there is anything else to
-clean up.
+> Destroy them before returning the error.
+> 
+> Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions by default")
+
+As with previous, to me not a fix given only helps with very
+specific type of debugging.
+
+With the tag dropped,
 
 Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> > Call vfio_pci_core_release_dev() on that error.
-> > 
-> > Fixes: eb61eca0e8c3 ("vfio/virtio: Introduce a vfio driver over virtio devices")
-> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> > ---
-> >   drivers/vfio/pci/virtio/main.c | 5 ++++-
-> >   1 file changed, 4 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/vfio/pci/virtio/main.c b/drivers/vfio/pci/virtio/main.c
-> > index 123ff5193812..f1ca774889f8 100644
-> > --- a/drivers/vfio/pci/virtio/main.c
-> > +++ b/drivers/vfio/pci/virtio/main.c
-> > @@ -69,7 +69,10 @@ static int virtiovf_pci_init_device(struct vfio_device *core_vdev)
-> >   	 * The vfio_device_ops.init() callback is set to virtiovf_pci_init_device()
-> >   	 * only when legacy I/O is supported. Now, let's initialize it.
-> >   	 */
-> > -	return virtiovf_init_legacy_io(virtvdev);
-> > +	ret = virtiovf_init_legacy_io(virtvdev);
-> > +	if (ret)
-> > +		vfio_pci_core_release_dev(core_vdev);
 
-I'd put a blank line here just to make it a tiny bit easier to read.
 
-> > +	return ret;
-> >   }
-> >   #endif
-> >    
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> ---
+>  drivers/vfio/pci/vfio_pci_core.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
 > 
+> diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> index fcbb2da860e2..92887de0c83c 100644
+> --- a/drivers/vfio/pci/vfio_pci_core.c
+> +++ b/drivers/vfio/pci/vfio_pci_core.c
+> @@ -2181,12 +2181,17 @@ int vfio_pci_core_init_dev(struct vfio_device *core_vdev)
+>  	INIT_LIST_HEAD(&vdev->sriov_pfs_item);
+>  	ret = pcim_p2pdma_init(vdev->pdev);
+>  	if (ret && ret != -EOPNOTSUPP)
+> -		return ret;
+> +		goto err_destroy;
+>  	INIT_LIST_HEAD(&vdev->dmabufs);
+>  	init_rwsem(&vdev->memory_lock);
+>  	xa_init(&vdev->ctx);
+>  
+>  	return 0;
+> +
+> +err_destroy:
+> +	mutex_destroy(&vdev->ioeventfds_lock);
+> +	mutex_destroy(&vdev->igate);
+> +	return ret;
+>  }
+>  EXPORT_SYMBOL_GPL(vfio_pci_core_init_dev);
+>  
 
