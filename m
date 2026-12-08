@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717358;
-	b=ahullaZ5rWl2OQpQkfjdrCOXFhaGmEq1vQFxTAW4PQy3I5JD37E6EowZW2BQd5Rb7Aow
-	 v0dUk8ydBE4NsHIdw0nHfGCEHYZQ4lFOllTo+doynhytrhF6nFiTcmDrZMeoCmiGMHj7f
-	 PMcZ7xgVXRyv6vw/YuKgNmEA845/xntEku13gDb9e4zZXvhwq79mZC7xOVljUrH0NGe/5
-	 53rTWXn8KIujC2LPlphZqRFTK3FnLzakX1alOIU+4FWImPlVvxLTPUDch+5W61KRHTfDG
-	 sfeol1LmXZUfkz++D69eLHHaiEETjNqKnBvZvl+psAN+C6XChXgFyUgP6hWgrvr3cyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717358;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=+MXjfHjTevP67XkEvhcasx3PegmajmX5kyc8h+2iUIw=;
-	b=tXEPgrFNYHW45GTqiqyz+QtEWplvj3jMYhB46ri3YEV6S5a4k0IxHZz6uc8we0STFhS+
-	 LQTaY1rH1F4rgJo7lyFHnYe5/Vx1SlnRdEg/+PVbt9kvQkWUevO1jS7Txhh12jxlLtguH
-	 8UQJSjR3P0NKK5Qx6EnYWRH+VK6+GFmyeYw6Z8OuNbUnmq4An6kI51dyC6SieRCO7Klii
-	 E6U1aGmjNILJX4+2e2eYQRRA9eUNYgVjYJzBpGlYSerfvd8vF7fGUE+5N54J1aotfrXoI
-	 lKmTVD5bQsZyvuwEBeICDXqLqxZIQpsMdMJIcBmzin1bP8CUbn8xJH2KqceSkaxcrTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=G4ZSKjBE;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aHFcEYtG;
-	arc=none smtp.remote-ip=103.168.172.159
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796717766;
+	b=opi8lJHJFZFSgFaQsGkI8tKv/FJ/3lrUJHFvtw4Q4BrKnC9gngIxKKArZX4vxq7s48X6
+	 CJC763vLdD7BYEHzBe9Z40IHND9yB4k3QL/TTNTwnk/Fk5o2vaK9eseua20Vh/qNy2hF+
+	 u0BU14FLUfVrg+vz78NDKj0mtvw5QyeiMCw3HmbngHeKt19sz/8+4zD86KxNjkRthNRRT
+	 6ma72QUCQe2kF9iEUXK9ddHA8porYIum3BnhgEJksD5uem2SMM36KMXn0K2pWMA7zM8JH
+	 3JY2v/ZPAvhXs2esJWqbjLjgsZ8jYZVAHoniuCyxu27/kbrEsbc8OulzxEuRFXMVG+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717766;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oednZDi5YBWtlmjSoK4nUfEI+H9dUS+cpDKML6wnVMA=;
+	b=tSgaiVbjybi2A3nnHYB+CoZxszgXBwdFvJkYmErn7jwI0az8xJNmj74av798eYU2YaHx
+	 iiK5v146OtTVzHSAw1Ff7pmXhWtUffZmcc5CI0ey0TVoui8xt6Oc9bX2W/5wnFEWDZHFn
+	 1j5exQtnxWfVxQ41hn1Lri9jqVH0TxVpyA6tTKSZHJiuukxoYLexDcEOYkbym0Mme5zrl
+	 DxluEDVRVBBTZxMwG4LtiF2Hw8RE+ZoxHcwXiGG7cjLFLHfhQj3UPx+tgmzaZMtes+t7B
+	 uYPXUq4LRJY97ZIWpjK+zW5MV36vhjGjOhoTTKS792iDX9dL6UKoaq/s1bAI3uN+JPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IQGi9hiu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.8
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012008.outbound.protection.outlook.com [52.101.48.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 798B0606A32D
-	for <virtualization@lists.linux.dev>; Tue,  8 Dec 2026 08:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 798B0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8BF606A32D
+	for <virtualization@lists.linux.dev>; Tue,  8 Dec 2026 08:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8BF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=G4ZSKjBE;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aHFcEYtG
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 636DE14000ED
-	for <virtualization@lists.linux.dev>; Tue,  8 Dec 2026 03:09:16 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Tue, 08 Dec 2026 03:09:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796717350;
-	 x=1796803750; bh=+MXjfHjTevP67XkEvhcasx3PegmajmX5kyc8h+2iUIw=; b=
-	G4ZSKjBELVJPKRFT7Qbti0oKSDzCkUiAe/c6BfnjZkCY0feinfX8KhhSyDSajRvM
-	DsgGPPVqaOPgrxPSRXVD+NQihrlVqdu/frDWiaQ0Zy8RD7UuASM2YYl4XbZ2UjCT
-	ebE2mWT2h7CiowVgDeXPVbeFOcP3Ur2W40kD7lmLjaxlyXQGgkBD5Xdhjz6q692V
-	FQT5hVTuE6ZL61XDIrK6mbSUmX/683vTakK6+JRqIpQogK5tnz2GGLxfn1TuSbmY
-	N7L/lGlU9sFxIQr7d6wccjz+0AzQEeTVkOZDxej6RgXuVXiDT1kuaeTLauGHpgKl
-	FlN+6bNUROQmR8u4oXhzag==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796717350; x=
-	1796803750; bh=+MXjfHjTevP67XkEvhcasx3PegmajmX5kyc8h+2iUIw=; b=a
-	HFcEYtG6Q+VKzP/UDJ+bZSgQT6rCr3LU8sWy2c5dqmu9gL92PwoltQGNQrtxVaH2
-	/J9g16vou8LsZO2DqA6aAu2wrzIzG2ypVtAOmoHapx64DhyuK54ZC9Nkqd6oruIu
-	+oXaGFOP6OCh1k9cD2ZpJ9ntS+5CqdJCb+usfCW0wVNKPAWK3vit3ITzvoE1rdKW
-	sRNRI5qUy++VayEbg1pa8gOU/54SLAy0YfkvFPr/Be+U7IPiPsJgdqIin1ZIwnX+
-	EW4wvlGwARqTNR0CCAdGEX5RI73hKWTTMxHJQ2YVjJeIRsPIi+aRpx0NQGVCRBgQ
-	NWIWXJkq/fuENHoBkcVoA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796717350; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PHZpcnR1YWxpemF0aW9uQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:tJG7UIqIg42Fulj7gx/8NybAaNzXKWKqSRT1nJZKBK1aAKj
-	eS2DlnuWJUDZUnChj2NKptcd+Ft9dK7MvnT3/g+tlqhOM6EPvw4ijQrerjIThZ/b
-	4XYFyENoNhSsN1fFXUuvlas9PRukFVGIcDx9tm7nVpTTuk54qQGEm5ua4xZI7uiD
-	QmXOKxpOYOerlSqXa2k9W8Oy1NUb+fb+YDOmtZjGyELDTLbaYxPjtokv3mPRF0je
-	1K4NIY+AjTfiuxfKfFGuggfjtcuUH0pANF+w7c6H1DjCAqyheLecfaJew2QJZI0t
-	Lhenb+t5XpiB+MzA9UXgY+iWwZY1LqSwKMV03pw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:GEQBFrIAMlQxhmcgQMkYYp492q8taL6iTjfwpAz8RFo=:Sj0nMshg6n9Sn53f4qRx/BfZS0uFAt9KZTHk7YLieFE=;
-X-ME-Sender: <xms:IbsXa8x4pxWgU9deZ7sPrn64B64Uv1uKMS9hLypwscWtlXIbhSBXCg>
-    <xme:IbsXa7GKdM5VZ_lSX6T-qyn0mwE9cVKTGbchGLUvTAH7-tEu34DahRBUEH-HqPfC-
-    G_ir1zmyCC4psB58-NrGv9Ant5FJJxOBXEoNT6GN6ZynvkhwU2AugML>
-X-ME-Proxy-Cause: dmFkZTFm+qZkoujYaEVBKd0I8OmFf3d/go7KI+tRsi9xCTZpULhltAxLnIMn89oAm4u+nN
-    xABbWgRDvEmls7QJKp4bXB3n5vr6q4507eGYaJUQG/IG3BQV+mqTRJv+K7vY9zO2oCl0FV
-    KN2v5MR7PZBcoFVlgVoB751jnGgMbb0LXdy31GK/vzs4RXvetALyrngo8Fjbc3D2wJOgOD
-    ilWO4oAhyP3kUcpfuXJx6+3WqtB4pjBZvhR/A08HcEP0rebIDovBGI1w5jUyt6BgIbGF+p
-    gTtjLa1OGE2NJ72h/oEcrmAWHtl7ZNvjL0nl5UABkd0A0xqp/Osv6AhjIZPVyV/Ti+zVdl
-    nqDbwKTcRt4h3abugTS0bqV21pNZ+vT2fHyIGcBjvLXm5RZ5Fzc8BT6eNIrIvd58WUjJq1
-    2bVwc3+ZaV5quvj3BKIrCrfqK8W4NZKV9mle2Mtxsu2TQlvlZLZWUPhuMcUIoY0azMvs2K
-    Ea6kkh7BF7WWabjbyJwzvUoKtPvkrJ44vcW9XBSUYrdL+N2AsxfBylLD6pBL1h6mBVpelB
-    sse077smfC7N2vNE9gtD9rGMmU/b1X06kCrpcsnH7qIg3/wB6L4qNdCXawETUdf9JyMSw6
-    SQ2OKHDytPkeIbkzgl/3XlI6DW43DvkhCeZnCcT0n1RMxlemrnYbjtdq4diw
-X-ME-Proxy: <xmx:I7sXa3DFk0VG2mqxKt6ht4Xg7GbR9_XkzZBOQaHilO9bfMPuZDqeGA>
-    <xmx:JLsXa54wbsc_bfuV3UX00ce8qxpYsI4SAEfqEpqFI41J5Cx7rg731g>
-    <xmx:JLsXa3A4_AGT8whdvjZnDdFt8yaAegoqjXT6r5nFYRn_6psBfilG8A>
-    <xmx:JLsXa368jSGlHWZAy02NwikSqg9Utgw35-nNi1_eng-U2-VVeTZx7g>
-    <xmx:JrsXaxl60SgAw163IcJHyU2EAmMU3GhQTgpmkW_IgyFaUSGj9xWIyQQr>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 95DFD32A0099; Tue,  8 Dec 2026 03:09:05 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IQGi9hiu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kLYXj+TVxW1GS6uvGFTDZHITTdC9gT5G2jY777W5IQcMm4AaKS0XrFEXy30l214FY8Jd1MNqnpduwl44XUvcaOismym6lsa02n4uhi9gcL5rw1Z/eYkE+UTt6zI1P/RE+wGjL20Jtxb6KtcstctRSahPC2SsjsQ+TJ6iVpoYoji2g9HNmLUozjkJ2sZ2Cz7U4YSaFnF1KA1gNX4yJgukdRuj78/jBuZwGIpByK0ObKTdsi1WJ+FjrDai0j8IS+bmxr7anz5mGPSp/nVznKAOOfhX76wmzSpFT3a31o7He3Nf7xtFjaTrCWGf80yJvSdl7+2vGiedEUTmeju5v/EMMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oednZDi5YBWtlmjSoK4nUfEI+H9dUS+cpDKML6wnVMA=;
+ b=HZZznsN44S7nJYkuA+Bsgqrpv2gxxRQCbx5qZR7EKaIOeT7XgDlujgiC9g3pjEQDdEs7CalNQ2dP1WqoRy/H4Wq+hS1m0TnjBV5yaqwYab6AEmci6ICRLrK6pO5lBnWOGjqYyPYDEg5Am11QNIGgOMGdCv5au9D+Xp1+Bc4gvluE19aHh9DGyzZf9pSr+89J3EIeiALbLik5y/Q3v5EsXmUGL0qzjG4zT8mbkf0/7fiVMWCifaP+6BUmcgepj3sfQJRJtGB+lP0tbGTPE8vkCMq8CGmjx1hhUQLxDmcqNDJEN515OrGtuoV4Q0p1jdPz7MhYqR8TXhfspPtPUJTImA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oednZDi5YBWtlmjSoK4nUfEI+H9dUS+cpDKML6wnVMA=;
+ b=IQGi9hiuN6eGRsQiVpY4npKeaV37mSjc/lL+dt7H2ijMHk/wEKsSepm0Cu0z1FzZSFZ68mKul639+r/pW3kPa/U3G//fkj9l3TelCwmULrcrMXzIt1jajwrBzULRLSNEmKMV8oSlF55gseSxHZtK6q5F4KDGdVcKu3qNWz8ExhnicmEIFVV5KKJzwaNQiLpTOgkHj3ZJ3q7Q9dHLKQ852/2McAlOYCQNeBwA1K2EBoMWXGGfixvVwjgPC2NlxtbqW3iwAmjbFi4Wya003ojYM7SJM1dduZ9dGRG6jtK5xFnqbHIH2hM2SfIet+WAzoC+DfQfgwzYAEpBh+OCpI3BnA==
+Received: from CH2PR07CA0038.namprd07.prod.outlook.com (2603:10b6:610:5b::12)
+ by SA3PR12MB203704.namprd12.prod.outlook.com (2603:10b6:806:517::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 08:16:02 +0000
+Received: from CH01EPF000BE942.namprd02.prod.outlook.com
+ (2603:10b6:610:5b:cafe::a1) by CH2PR07CA0038.outlook.office365.com
+ (2603:10b6:610:5b::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
+ Dec 2026 08:16:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ CH01EPF000BE942.mail.protection.outlook.com (10.167.244.134) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 08:16:01 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 00:15:43 -0800
+Received: from [10.125.206.238] (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 00:15:40 -0800
+Message-ID: <6955ea0e-fe3a-4618-bc1c-679f7bac03a0@nvidia.com>
+Date: Tue, 8 Dec 2026 10:15:36 +0200
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -115,72 +104,87 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AANdbBZs5zA-
-Date: Tue, 08 Dec 2026 09:08:35 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Jerrin Shaji George" <jerrin.shaji-george@broadcom.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>
-Cc: "Cyprien Laplace" <cyprien.laplace@broadcom.com>,
- "Keerthana K" <keerthana.kalyanasundaram@broadcom.com>,
- "Ajay Kaher" <ajay.kaher@broadcom.com>,
- "Alexey Makhalov" <alexey.makhalov@broadcom.com>,
- "Broadcom internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>,
- "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
- virtualization@lists.linux.dev, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org
-Message-Id: <43522704-a79e-42f4-a77f-f018bdbd8152@app.fastmail.com>
-In-Reply-To: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
-References: <20261208070013.24933-1-jerrin.shaji-george@broadcom.com>
-Subject: Re: [PATCH v2 0/2] vmw_balloon: Add arm64 support
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/9] vfio/virtio: Release vfio-pci-core state when
+ legacy I/O setup fails
+To: <mhonap@nvidia.com>, <jgg@ziepe.ca>, <sumit.semwal@linaro.org>, "Alex
+ Williamson" <alex@shazbot.org>
+CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
+References: <20261206123843.1727988-1-mhonap@nvidia.com>
+ <20261206123843.1727988-2-mhonap@nvidia.com>
+Content-Language: en-US
+From: Yishai Hadas <yishaih@nvidia.com>
+In-Reply-To: <20261206123843.1727988-2-mhonap@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE942:EE_|SA3PR12MB203704:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7b0d7239-8df2-4490-d2a9-08df55037f69
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261022105027099003|261022075727099003|261021123027099003|261102123227099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	MN/VirPGTqOfSy9dwHIgkYmObSiYKrHqz24WYpvdpXe4WM4wFMwlsLDcOtVsYUo55WLIH7D7bu9RyDmNyMNUIDNDjCVVURjvUJx0dmFCrSwMNPxYf5It2izMqjgllNjIrIMUnm25LU/5MzegWF1frgraQfIBRGXQjIteiEuzT9xQBCsG/UyDrsljCCe04T0J2MpJoYZ6r7OzwWP7oXsjqjOX282C5yaSyDvGNg0HyuMExqqqFdffMsxj9B95qH/XTmf9I8ThPdlxUDtkbkOwlGPOGHoJXjiFJxPFuictS+YBtm4cavoFLCuzbO/tUiLsMwa3dnA3zYW0Jic1odxugu81ovO+VgSlq9XvafnwDOvYvKvCnPrHKPn+HXUxCalosbCbfxsuBrISEwJNu4Z88LrTb8CvRpI9TtlWxJZiWI6V6COlgtRCtb/Kx8IRjk0IoAE55yfiP6KlFfGYzPVKXKBWUVu4CyhQ4Fy3KjRSgJGfpVPd7dla0Y0Pm88S07owlopVhAuynU2zzz4dqvrMu1XLpDrQeQv7c5FYM20dtnKYxhldY1jQUqGZ9VkSmXZclOlYZGDfHwgw8JTHrdfIV08vtxZ7bKsqy9tdzQaSWA7NmuK+UDceapVsLFKBvUJOIipMnwlRbqwXPiGt6Vnzw5oM7xlYE+HRv7URst4vgUaNCnp7L6zEupyIZQ2CxrLUKeZe+8j1ofk0gj9pp/cljA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261022075727099003)(261021123027099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	SUZEAS08+8YNRGt8H/robtm5XGccvtBFFiEfgfp3QTRq/JNMlYaH8spwQU51IN4fTDoXzLfMnqBMPfz2zolHeRuqchzO21h/3kz1tW4+6CfjdHOoQCko3rI/mj7q/VWQHoqZeCval8vrDQYPf+LHpbwD61csoWKZsTZKmeAWEDg9I85RE7nhxyknqzShjIDtQ7I9KL8gDjfmEPdi1gca11ADg+sFnaJv9b8SUaFGRnyKI6lKLlScc4iXcAPzgGvMQOyciEywoNbF3aG9imVBndS2Mg3pwNdjSjJjTa+9P2FbksknfyjUDMKxPKi2bO0W+FOUTA4aC+97IT5V31r8xdLbzeVsvZYtSWu8EVDmJtfUdE/BaspDY4DVZsdtRZ0QsKRq69HsRKneuSQ1mFHifOpsmY/1COTCL9atD6RJzmVOu2jRKiOkjST1T9UEBFa3
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 08:16:01.9384
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7b0d7239-8df2-4490-d2a9-08df55037f69
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH01EPF000BE942.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB203704
 
-On Tue, Dec 8, 2026, at 08:00, Jerrin Shaji George wrote:
-> Notes on the design:
->
->  - Detection: VMware's arm64 firmware does not describe a balloon
->    device in ACPI, but it identifies the hypervisor in the ACPI 6.0
->    FADT Hypervisor Vendor Identity field as "VMware", the same way
->    arm64 Hyper-V does. vmware_hypervisor_detected() checks that field,
->    and the driver returns -ENODEV unless it reports a VMware guest.
->    The hypervisor does not implement the SMCCC vendor hypervisor UID
->    call, so arm_smccc_hypervisor_has_uuid() cannot be used. If a future
->    version adds it, vmware_hypervisor_detected() can check it as well,
->    as Hyper-V does.
+On 06/12/2026 14:38, mhonap@nvidia.com wrote:
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> virtiovf_pci_init_device() returns the error of
+> virtiovf_init_legacy_io() without undoing vfio_pci_core_init_dev(), and
+> vfio_init_device() does not call .release when .init fails, so the
+> mutexes vfio_pci_core_init_dev() initialized are never destroyed.
+> 
 
-I think this is currently a show-stopper. As far as I can tell,
-the vmware on arm64 is only a technology preview, so I would hope
-that they eventually come up with a proper interface for this.
+Skipping mutex_destroy() here has no real effect, as the device is freed 
+right after .init fails. vfio_pci_core_init_dev() itself doesn't destroy 
+its mutexes on error either. So this is more of a cleanup, and we can 
+consider dropping the Fixes tag.
 
-The current host side makes it impossible to detect which interface is
-actually present. What I would suggest is to wait for a standard
-interface to show up first and make that work, and then we can
-add support for the technology preview with a check on the host
-version, to make sure the guest does not crash after the hack
-has been removed from the host.
+Reviewed-by: Yishai Hadas <yishaih@nvidia.com>
 
->  - The balloon protocol works in 4 KiB pages (each batch entry is a
->    4 KiB-aligned address with status in the low 12 bits), so on arm64
->    the driver depends on ARM64_4K_PAGES.
-
-I still don't understand this part. Why can't the driver just work
-on 4k units regardless of the page size if that is what the host
-interface requires?
-
->  - On x86 the driver keeps its existing "inl" sequence, moved into
->    __vmballoon_call() next to the arm64 variant. The x86 behavior is
->    unchanged.
-
-If I understand this right, the x86 host version has a PCIe device with
-an IORESOURCE_IO BAR for the register interface. Have you checked if that
-device is visible on arm64 as well? The legacy PCIe I/O port handling
-is a bit fragile, so maybe there is just a bug in the PCIe hostbridge
-driver that fails to map the legacy port range correctly.
-
-If that works, the driver can skip the nonstandard HVC port hack.
-If HVC #86 is the only way to access IORESOURCE_IO on this PCIe
-host bridge rather than the usual MMIO window, it would need to
-be addressed in the hostbridge driver.
-
-     Arnd
+> Call vfio_pci_core_release_dev() on that error.
+> 
+> Fixes: eb61eca0e8c3 ("vfio/virtio: Introduce a vfio driver over virtio devices")
+> Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> ---
+>   drivers/vfio/pci/virtio/main.c | 5 ++++-
+>   1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/vfio/pci/virtio/main.c b/drivers/vfio/pci/virtio/main.c
+> index 123ff5193812..f1ca774889f8 100644
+> --- a/drivers/vfio/pci/virtio/main.c
+> +++ b/drivers/vfio/pci/virtio/main.c
+> @@ -69,7 +69,10 @@ static int virtiovf_pci_init_device(struct vfio_device *core_vdev)
+>   	 * The vfio_device_ops.init() callback is set to virtiovf_pci_init_device()
+>   	 * only when legacy I/O is supported. Now, let's initialize it.
+>   	 */
+> -	return virtiovf_init_legacy_io(virtvdev);
+> +	ret = virtiovf_init_legacy_io(virtvdev);
+> +	if (ret)
+> +		vfio_pci_core_release_dev(core_vdev);
+> +	return ret;
+>   }
+>   #endif
+>  
