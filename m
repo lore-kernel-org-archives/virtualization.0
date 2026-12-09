@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776055;
-	b=r3tI1dAT/Azn/j4sbJiYt/gQAGQ/Oayet91kcx5KPBF1NOEdC26CLDzuvJ5wZFwpqgqK
-	 hY92S3PdNb5bcACAf9wyxRhhJyCN38ty518OJ9aTFuNbCLCvt+VDC9t0hdOTtWb0qfVdA
-	 qV6q07gNEFJwuTMzjVMefbgsRU/s547wQBXJzQRZs2u0YVMFb8t/cbeANz5CyKRruigOr
-	 NtCQw3fiTBC4t7e1ZcF9yxdisSZu0HJGYcomjAs5sW1IaD1pMCf6rfdn9CCnRw9VKOk0S
-	 qHxz/bIkIyiEH5kQv0wBg3nBaKP1twzAUaGi6YEZcLO3hOmPA+kVI8JxMXhjcXl2XQg==
+	t=1796779183;
+	b=eV8IaJlqsIQd/pQW6g7p3RXhRGM+4AqRQ1cmj8pNfqBIRhW1IGX5ZsZlfiAwD6fjPmMe
+	 sKC33q5m3KhK7XFb4cZFxCmzRCSyVQCLlYBqGLiie6prgWPtp0XKSeIQNAn+4YEPWtVPi
+	 rytXzXC+i0dZtipuQ/0XMLIODH+5CcXuiLFYIAc9d/vm8nipHJFFTdy6fwhhuF8Djo6pf
+	 qBBgI1Py2BF8Uq6X1TfvFWC7Y98JElvKSqlNc1VAYq1uzhO1W41TarJZin5/a7VpeTiND
+	 yRm+0TlUUku6CKwp2LkbNF9FwyOq+aJLEOAA8OCi+AcKtTFBt4Jp3VX4VUSqG8B3HCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776055;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CW/q9J+9gFSKVt909Wz0kdKvewXSBCZcaGUS13OzGUc=;
-	b=EI9puefm7dn07tDKG69h0VEnxD5PCPC/z22jJ3IBO3x1nCs8UTFLdXJo0zOXtuTbajlX
-	 8yxEsUIMOpPY/48p2LPyM0Mx8HHiFQpWO9XktPMckRlrGnmqPCtWIwFNy4Jgh5xqnLBae
-	 YOgCaky+hwqCPX+BQGjUhOCD0cdsnFAKZG8R6GQgVvrlt0HJcA1OockILV4ZCQfyiTe+M
-	 JCpNhOPlZ3I7clMlTtdSeEcRTJXWYcqD7gBNP8wYHIvPrvySqa1U2Sqq0vhUgfbDzzMmb
-	 yHSFC828raGtb6D46n7hOvye63BnRenvXFbZ6ydWnx60ayA0dj2cBsMfnnPF3zp2gOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796779183;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZAH4mNAkEaKEme6ySC6jcNmef1jIfF2YBL3MiLZmbcw=;
+	b=M7i/7cpY305M+/gG5rNkozpQC9Mr6uSKRN6Lgh74aE/LnCXM6AzGUa0cmVhLpWZ95UX5
+	 orj99yTfosOMcWIs9DuCm/TxLhWxdvkQ/tryQVGfmuqfv/ZQlqiMWI6zchpTqfM5S2Cvq
+	 aPEXfDN6vNlxAa85MGswag0RZtJYm6xjn2W78Rbcg3d+NNwDzXoh34PfTFrRjnQI6k4Lf
+	 iIBUJgbm9SkejRwKKBRWXxiUTo3KbUv5G95Qz001TZCyFNJTBXoR1l6IVZrY4PEvv89fp
+	 A0GRNAzxfTD1KbogPB4mFPgGOksgVMmVVHOlZENDKP/ZQUDlbXKD0n95FX/L0kaaiRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oc9FV+b6;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJd0O4RA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0089C606A32D
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 00:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0089C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA2C606A31D
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 01:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oc9FV+b6
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04fab527eso3611665ad.0
-        for <virtualization@lists.linux.dev>; Tue, 08 Dec 2026 16:27:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796776054; x=1797380854; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CW/q9J+9gFSKVt909Wz0kdKvewXSBCZcaGUS13OzGUc=;
-        b=Oc9FV+b6NDlncr5dg3Ir+ilISXUBc01Af5wtaMimAd2ZlkmO7LwEjicdIKM6BENxw3
-         x/pnEpSB5Wl8xk282Zjyvild6HcWWuFhrsjYT46QlFcsusDDZ0fITe4hKfxrLTCSmgnk
-         uN/rUnQbrO+eVUZVOp0bUu2JAIvFrzzFonXeEV30yvSAuz4ELoqiGzWiCx1j+iI5iPSJ
-         pRlKkBn+jGG+lz7HaHHeXdyww0DVrBU6gDsSwj/usNFbyiXzmixRaGUDiZtCyARJSChn
-         RL+Yef6k3hUuN58Ztl2yF9OA7ZDqWoyu2AyirVEEQpZDsxfV1/0iZaIZ1F/w1akuJ8lE
-         G3+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796776054; x=1797380854;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CW/q9J+9gFSKVt909Wz0kdKvewXSBCZcaGUS13OzGUc=;
-        b=I/nT1A5BW6YxPcz+NRjUbjLjJsxLY7oX95FWgYHhDZdVfLHY1a8iv+YFjLp/DEh3mU
-         3xRlPro2JHyRt4ey06tAD5y0Za4e9WwXYeZZWOlqH+AXTxUmMXP32HSOxH0+cIblCzXv
-         Cr3/ehuNn5IXY653CrBOHl4bYPa1y6l6M8cxOpPDuEvaFtZg7DB5FzQO4VBZwvxWoS2t
-         j1+r4OhmZuGjpKZc/2LB6PHPAN92Jfrrv097CN+3HgJh4APsEeaai6l8yWkiB7pJgRlr
-         FK4ZSRzfpv/w2tHGNFDgM4uoqklkk/5jEvjpa97Gb1opKIezAOBXvabp4Jhv8Hk5kQAg
-         iejQ==
-X-Forwarded-Encrypted: i=1; AL+hErGU5pX+i4FcYWM5D0nG4a6auoTuoAUgd/XM72oiaQ5ntwwiTzkNu7lh6rW3fL/lUa+XctTld9vKNmvCLywQ7g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHoSk+HE+ICC6iL59glAqV4DdApeSEwcfpoM1qRJyicrqzccUaa
-	oI5r+69NCASCboU/e2wZQbVvpFq0PhW/x2xSMvJrfCqc2o+dlnchy5mK
-X-Gm-Gg: AZFdTZcV/kJye4Wwe7DxHDzNoGHfA/Hlh/k7FiREp7vVLT5gcc/hZuYAWY468OpQA1S
-	lLgaBLNZAuLnRzI1GYhk1bi/58jtx91QPj7Zx5iHK+hMww9ROWYsRlkYISbPcbTWfo82ftqPtbo
-	6JLyPRiOWyGJzMAMq6YuhMGa07PnhH79i/5nzMPbREcGvRKAOmnO3nKJFTKON19SF7AKnfzVSHr
-	h2EdMdDimiNpRC29bLDE2woBI7Y8Ku62JgoyQtL7my/Afxm2lTIpTDZNKoYAQGU4H7lGYTWJAYP
-	19ai1FU43GjTda/kHO6IOtIZ438tihmJSYPI5lUbQotCdjv71DlAi7RQtsZzfGKlj7WvkFUfn22
-	HdX9PVK/+mRVZsZeGtyY82OTQo3LgUz6Cpz96mSVABa9hTU6ozbTkV5uwS95sepAuYQJeaTwNMi
-	XgNPme6oAXhEB4UIUz5PG4mV7aRFW+sbcmJ88XFwBeBER17660XTJNsvKs5cUgeeQCGfta9Qzs/
-	LZoqbbxGPW21NewqqVthjGdtW5JYewZ/SLHAapDYgXjPRP8FJ5MaBdppKPMM6meSpajuWne1Yjx
-	2Ya6G3t3L096czQjDjuDvthD
-X-Received: by 2002:a17:903:468d:b0:2ed:130f:869d with SMTP id d9443c01a7336-2f42c438bffmr10533885ad.43.1796776054122;
-        Tue, 08 Dec 2026 16:27:34 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:52::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c331a4dsm4160965ad.6.2026.12.08.16.27.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 16:27:32 -0800 (PST)
-Date: Tue, 8 Dec 2026 16:27:32 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: Jia Jia <physicalmtea@gmail.com>
-Cc: Stefano Garzarella <sgarzare@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v7 2/2] vsock/virtio: amortize RX socket locking
- for stream packets
-Message-ID: <axigdEXS9MBxHx0j@devvm29614.prn0.facebook.com>
-References: <20261204151103.113676-1-physicalmtea@gmail.com>
- <20261204151103.113676-3-physicalmtea@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJd0O4RA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850461F0092B;
+	Wed,  9 Dec 2026 01:19:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796779183;
+	bh=ZAH4mNAkEaKEme6ySC6jcNmef1jIfF2YBL3MiLZmbcw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=GJd0O4RAAmGjzJKONNV05P+GBekRNdPszjjvOxyaD7zM+LRMh8pCHRqofanRELg3a
+	 bxibs3MarjejJGfRFJ1nFXrfEpwlstytHzdeMylGn2PtL5iFwakzWpFnuxpCq9vCxR
+	 vu2YBe1bC6DRMnC1nYQhFQSmeAgoVunF81+lgmOiMLk0mciJGp2wl2sTrWhT3nwpmN
+	 pFU5thaCd6LJ6qaDqISz5HgzYUJlq58ETPGmr6DiHYxhulnFUYOBpJaqtWBsbF0CcY
+	 gRJPBB14F7qyiGvSmwPpSTDhGzojhHlahM555dXRmGOVDOov/I3vkMmbT/QJYvrqYZ
+	 UbvLXz4mCrlvQ==
+Message-ID: <sashiko-outbox-257784@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 2/3] selftests/vsock: use virtme-ng's ssh
+ server on virtme-ng >= 1.41
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bobby Eshleman" <bobbyeshleman@meta.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261207-vsock-vmtest-vng-v1-2-8eea9c753c97@meta.com>
+References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
+ <20261207-vsock-vmtest-vng-v1-2-8eea9c753c97@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -108,582 +62,61 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204151103.113676-3-physicalmtea@gmail.com>
+Date: Wed, 09 Dec 2026 01:19:43 +0000
 
-On Fri, Dec 04, 2026 at 03:11:03PM +0000, Jia Jia wrote:
-> The virtio-vsock RX worker looks up a socket and takes its lock for every
-> packet. Retain the connected lookup reference and socket lock across a
-> bounded run of STREAM/RW packets for one established socket.
-> 
-> Reuse the locked socket while packets match the same flow. Finish the
-> batch on a malformed packet, flow change, non-RW traffic, or a change to
-> the socket state or transport. A connected lookup miss falls back to the
-> existing receive path, which can still find a bound socket.
-> 
-> Limit an uninterrupted socket-lock ownership interval to 64 packets. The
-> limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
-> than a protocol limit.
-> 
-> Beyond this limit, a larger batch would only further amortize socket
-> lookup and lock/unlock operations, while virtqueue work, validation,
-> tracing, skb ownership, credit update, and queueing remain per-packet. I
-> therefore expect diminishing returns while the uninterrupted socket-lock
-> interval continues to grow, but I have not measured larger limits yet.
-> 
-> Only the guest virtio RX worker is changed. The benchmark exercises the
-> host-sender-to-guest-receiver direction, where this worker is on the
-> receive path. I have not measured the corresponding worker and socket-lock
-> overhead in vhost-vsock or vsock_loopback, and they use different worker
-> and locking models. Leave those paths unchanged pending separate policy
-> and validation. I plan to evaluate vhost-vsock separately as follow-up
-> work.
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/vsock: overriding HOME in vm_start() breaks
+  user-installed vng
+--
 
-[...]
+commit e78f93151921c4c72e8907d190c9a4259996c128
+Author: Bobby Eshleman <bobbyeshleman@meta.com>
 
-> 
-> diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-> index f91704731057e..6eb3167c7ec8b 100644
-> --- a/include/linux/virtio_vsock.h
-> +++ b/include/linux/virtio_vsock.h
-> @@ -282,6 +282,28 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
->  
->  void virtio_transport_recv_pkt(struct virtio_transport *t,
->  			       struct sk_buff *skb, struct net *net);
-> +
-> +/*
-> + * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
-> + * lock and the reference returned by vsock_find_connected_socket_net(). The
-> + * caller retains both until it calls virtio_transport_rx_batch_finish(). An
-> + * empty batch owns neither.
-> + */
-> +struct virtio_transport_rx_batch {
-> +	struct sock *sk;
-> +	unsigned int pkts;
-> +};
+selftests/vsock: use virtme-ng's ssh server on virtme-ng >=3D 1.41
 
-Now that this is only two fields, I think we should just use plain
-variables.
+This commit switches vmtest.sh to use virtme-ng's built-in "--ssh --ssh-tcp"
+support on virtme-ng 1.41 and later, placing the vsock_test control port on
+a separate slirp network and overriding HOME to TEST_HOME when launching
+vng.
 
-> +
-> +static inline bool
-> +virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
-> +{
-> +	return !batch->sk;
-> +}
-> +
-> +void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> +				     struct sk_buff *skb, struct net *net,
-> +				     struct virtio_transport_rx_batch *batch);
-> +void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
->  void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
->  u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
->  void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> index 4f9aa9c4c3aa5..9af85712bd387 100644
-> --- a/net/vmw_vsock/virtio_transport.c
-> +++ b/net/vmw_vsock/virtio_transport.c
-> @@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
->  {
->  	struct virtio_vsock *vsock =
->  		container_of(work, struct virtio_vsock, rx_work);
-> +	struct virtio_transport_rx_batch batch = {};
->  	struct virtqueue *vq;
->  
->  	mutex_lock(&vsock->rx_lock);
-> @@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
->  			/* Drop short/long packets */
->  			if (unlikely(len < sizeof(*hdr) ||
->  				     len > virtio_vsock_skb_len(skb))) {
-> +				virtio_transport_rx_batch_finish(&batch);
->  				kfree_skb(skb);
->  				continue;
->  			}
-> @@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
->  			hdr = virtio_vsock_hdr(skb);
->  			payload_len = le32_to_cpu(hdr->len);
->  			if (unlikely(payload_len > len - sizeof(*hdr))) {
-> +				virtio_transport_rx_batch_finish(&batch);
->  				kfree_skb(skb);
->  				continue;
->  			}
-> @@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
->  			/* Force virtio-transport into global mode since it
->  			 * does not yet support local-mode namespacing.
->  			 */
-> -			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-> +			virtio_transport_recv_pkt_batch(&virtio_transport, skb,
-> +							NULL, &batch);
->  		}
->  	} while (!virtqueue_enable_cb(vq));
->  
->  out:
-> +	virtio_transport_rx_batch_finish(&batch);
->  	if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
->  		virtio_vsock_rx_fill(vsock);
->  out_nofill:
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index bebf63115b263..66ba3d0acc249 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -33,6 +33,12 @@
->  #define MAX_COLLAPSE_LEN \
->  	SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
->  
-> +/*
-> + * Bound the number of packets processed while an RX worker owns a socket
-> + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
-> + */
-> +#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS	64
-> +
->  static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
->  					       bool cancel_timeout);
->  static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
-> @@ -1787,10 +1793,46 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
->  	return sk;
->  }
->  
-> +static bool
-> +virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
-> +{
-> +	if (skb_set_owner_sk_safe(skb, sk))
-> +		return true;
-> +
-> +	WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-> +	return false;
-> +}
-> +
-> +/* The caller holds sk's socket lock. */
-> +static bool
-> +virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
-> +				       struct sock *sk)
-> +{
-> +	struct virtio_vsock_sock *vvs;
-> +	struct vsock_sock *vsk;
-> +
-> +	vsk = vsock_sk(sk);
-> +	vvs = vsk->trans;
-> +
-> +	/*
-> +	 * Keep a connected lookup reference only for the established
-> +	 * STREAM path. Sockets outside ESTABLISHED can change table membership;
-> +	 * a completed or reassigned socket must resume the per-packet path.
-> +	 */
-> +	if (sk->sk_state != TCP_ESTABLISHED ||
-> +	    sk->sk_type != SOCK_STREAM ||
-> +	    sock_flag(sk, SOCK_DONE) ||
-> +	    vsk->transport != &t->transport || !vvs)
-> +		return false;
-> +
-> +	return true;
-> +}
-> +
->  /*
-> - * The caller holds sk's socket lock.
-> + * The caller holds sk's socket lock. Return false if socket/source validation
-> + * rejects the packet.
->   */
-> -static void
-> +static bool
->  virtio_transport_recv_pkt_locked(struct virtio_transport *t,
->  				 struct sk_buff *skb, struct sock *sk,
->  				 struct net *net)
-> @@ -1813,7 +1855,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
->  	     !vsock_check_source(vsk, &t->transport, &src))) {
->  		(void)virtio_transport_reset_no_sock(t, skb, net);
->  		kfree_skb(skb);
-> -		return;
-> +		return false;
->  	}
->  
->  	space_available = virtio_transport_space_update(sk, skb);
-> @@ -1846,6 +1888,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
->  		kfree_skb(skb);
->  		break;
->  	}
-> +
-> +	return true;
->  }
->  
->  /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
-> @@ -1892,10 +1936,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
->  		goto free_pkt;
->  	}
->  
-> -	if (!skb_set_owner_sk_safe(skb, sk)) {
-> -		WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
-> +	if (!virtio_transport_recv_pkt_set_owner(skb, sk))
->  		goto free_pkt;
-> -	}
->  
->  	lock_sock(sk);
->  	virtio_transport_recv_pkt_locked(t, skb, sk, net);
-> @@ -1912,6 +1954,144 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
->  }
->  EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
->  
-> +/*
-> + * Release an active RX batch. A non-empty batch holds the socket lock and the
-> + * reference returned by vsock_find_connected_socket_net(). An empty batch
-> + * holds neither.
-> + */
-> +void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
-> +{
-> +	struct sock *sk = batch->sk;
-> +
-> +	batch->sk = NULL;
-> +	batch->pkts = 0;
-> +
-> +	if (!sk)
-> +		return;
-> +
-> +	release_sock(sk);
-> +	sock_put(sk);
-> +}
-> +EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
-> +
-> +static bool
-> +virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
-> +				  const struct sockaddr_vm *src,
-> +				  const struct sockaddr_vm *dst,
-> +				  struct net *net)
-> +{
-> +	struct vsock_sock *vsk = vsock_sk(batch->sk);
-> +
-> +	/* The connected table is keyed by peer address and local port. */
-> +	return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-> +	       dst->svm_port == vsk->local_addr.svm_port &&
-> +	       vsock_net_check_mode(sock_net(batch->sk), net);
-> +}
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/self=
+tests/vsock/vmtest.sh
+> index 46232c883f439..ecc1206608615 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
 
-Since this is the same expression as used by
-__vsock_find_connected_socket_net(), maybe rename this to
-`vsock_connected_match()` and reuse in both places (w/ a refactor patch
-preceding this one)?
+[ ... ]
 
-> +
-> +static void
-> +virtio_transport_rx_batch_process(struct virtio_transport *t,
-> +				  struct sk_buff *skb, struct net *net,
-> +				  struct virtio_transport_rx_batch *batch,
-> +				  const struct sockaddr_vm *src,
-> +				  const struct sockaddr_vm *dst)
-> +{
-> +	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-> +
-> +	trace_virtio_transport_recv_pkt(src->svm_cid, src->svm_port,
-> +					dst->svm_cid, dst->svm_port,
-> +					le32_to_cpu(hdr->len),
-> +					le16_to_cpu(hdr->type),
-> +					le16_to_cpu(hdr->op),
-> +					le32_to_cpu(hdr->flags),
-> +					le32_to_cpu(hdr->buf_alloc),
-> +					le32_to_cpu(hdr->fwd_cnt));
-> +
-> +	if (!virtio_transport_recv_pkt_set_owner(skb, batch->sk)) {
-> +		virtio_transport_rx_batch_finish(batch);
-> +		kfree_skb(skb);
-> +		return;
-> +	}
-> +
-> +	if (!virtio_transport_recv_pkt_locked(t, skb, batch->sk, net) ||
-> +	    !virtio_transport_rx_batch_can_continue(t, batch->sk)) {
-> +		virtio_transport_rx_batch_finish(batch);
-> +		return;
-> +	}
-> +
-> +	if (++batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS)
-> +		virtio_transport_rx_batch_finish(batch);
-> +}
-> +
-> +void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-> +				     struct sk_buff *skb, struct net *net,
-> +				     struct virtio_transport_rx_batch *batch)
-> +{
-> +	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-> +	struct sockaddr_vm src, dst;
-> +	struct sock *sk;
-> +
-> +	/*
-> +	 * Batch only STREAM data packets. Control packets can change connection
-> +	 * state or send a reply. Keep SEQPACKET on its existing path: its EOM/EOR
-> +	 * record-boundary semantics have not been separately evaluated for batching.
-> +	 */
-> +	if (le16_to_cpu(hdr->type) != VIRTIO_VSOCK_TYPE_STREAM ||
-> +	    le16_to_cpu(hdr->op) != VIRTIO_VSOCK_OP_RW) {
-> +		virtio_transport_rx_batch_finish(batch);
-> +		goto recv_pkt;
-> +	}
-> +
-> +	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-> +			le32_to_cpu(hdr->src_port));
-> +	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-> +			le32_to_cpu(hdr->dst_port));
-> +
-> +	if (!virtio_transport_rx_batch_empty(batch)) {
-> +		if (!virtio_transport_rx_batch_matches(batch, &src, &dst, net)) {
-> +			virtio_transport_rx_batch_finish(batch);
-> +		} else if (!virtio_transport_rx_batch_can_continue(t, batch->sk)) {
-> +			virtio_transport_rx_batch_finish(batch);
-> +			goto recv_pkt;
-> +		}
-> +	}
-> +
-> +	if (!virtio_transport_rx_batch_empty(batch)) {
-> +		virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
-> +		return;
-> +	}
-> +
-> +	sk = vsock_find_connected_socket_net(&src, &dst, net);
-> +	if (!sk) {
-> +		/*
-> +		 * A connected lookup miss can still match a bound socket in
-> +		 * virtio_transport_recv_pkt().
-> +		 */
-> +		goto recv_pkt;
-> +	}
-> +
-> +	if (virtio_transport_get_type(sk) != le16_to_cpu(hdr->type)) {
-> +		/* Let the regular receive path send the type-mismatch reset. */
-> +		sock_put(sk);
-> +		goto recv_pkt;
-> +	}
-> +
-> +	lock_sock(sk);
-> +	if (!virtio_transport_rx_batch_can_continue(t, sk)) {
-> +		/* State or transport changes keep the regular lookup path. */
-> +		release_sock(sk);
-> +		sock_put(sk);
-> +		goto recv_pkt;
-> +	}
-> +
-> +	batch->sk = sk;
-> +	virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
-> +	return;
-> +
-> +recv_pkt:
-> +	virtio_transport_recv_pkt(t, skb, net);
-> +}
-> +EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
-> +
->  /* Remove skbs found in a queue that have a vsk that matches.
->   *
->   * Each skb is freed.
+> @@ -476,9 +486,27 @@ vm_start() {
+>  		logfile=3D/dev/stdout
+>  	fi
+> =20
+> +	if use_vng_ssh; then
+> +		# Let virtme-ng set up ssh and its 10.0.2.0/24 netdev, and give
+> +		# the vsock_test control port a separate slirp network.
+> +		vng_home=3D"${TEST_HOME}"
+> +		vng_opts=3D(--network user --ssh "${SSH_HOST_PORT}" --ssh-tcp
+> +			  --rwdir=3D"${TEST_HOME}")
 
-I find all of the new helpers really hard to reason about... I'd much
-rather see clearly that a non-NULL sk means that batch processing is
-active, and NULL sk means we're restarting (for example), rather than
-having to scroll back up and remind myself what the function actually
-means.
+[ ... ]
 
-Here's a refactoring (untested, and I think missing the skb owner helper
-definition) closer to what I have in mind and that I think reflects the
-pre-existing code style better, and consequently comes out easier to
-read IMHO. Feel free to use/borrow if inclined:
+> -	${ns_exec} vng \
+> +	HOME=3D"${vng_home}" ${ns_exec} vng \
+>  		--run \
 
+[Severity: Medium]
+Can overriding HOME to TEST_HOME break vng when virtme-ng is installed via
+pip install --user?
 
----- 1/3: vsock: factor out connected socket matching ----
+When PYTHONUSERBASE is unset, Python derives its user site-packages path
+from HOME (~/.local).  Pointing HOME at the temporary TEST_HOME directory
+drops ~/.local/lib/pythonX.Y/site-packages from sys.path, so vng fails to
+import virtme_ng and vm_start() times out waiting for the QEMU pidfile.
 
-diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
-index 5549298c1ec6..ec7c2e9e465a 100644
---- a/include/net/af_vsock.h
-+++ b/include/net/af_vsock.h
-@@ -330,4 +330,14 @@ static inline bool vsock_net_check_mode(struct net *ns0, struct net *ns1)
- 	 */
- 	return mode0 == VSOCK_NET_MODE_GLOBAL && mode0 == mode1;
- }
-+
-+static inline bool vsock_connected_match(struct vsock_sock *vsk,
-+					 struct sockaddr_vm *src,
-+					 struct sockaddr_vm *dst,
-+					 struct net *net)
-+{
-+	return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
-+	       dst->svm_port == vsk->local_addr.svm_port &&
-+	       vsock_net_check_mode(sock_net(sk_vsock(vsk)), net);
-+}
- #endif /* __AF_VSOCK_H__ */
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 44cee7451955..52640f7e1556 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -324,13 +324,8 @@ __vsock_find_connected_socket_net(struct sockaddr_vm *src,
+Passing PYTHONUSERBASE=3D"${PYTHONUSERBASE:-${HOME}/.local}" alongside the
+HOME override would keep user-installed virtme-ng working.
 
- 	list_for_each_entry(vsk, vsock_connected_sockets(src, dst),
- 			    connected_table) {
--		struct sock *sk = sk_vsock(vsk);
--
--		if (vsock_addr_equals_addr(src, &vsk->remote_addr) &&
--		    dst->svm_port == vsk->local_addr.svm_port &&
--		    vsock_net_check_mode(sock_net(sk), net)) {
--			return sk;
--		}
-+		if (vsock_connected_match(vsk, src, dst, net))
-+			return sk_vsock(vsk);
- 	}
-
- 	return NULL;
-
----- 3/3: vsock/virtio: amortize RX socket locking for stream packets ----
-
-diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
-index f91704731057..214cee9cabbf 100644
---- a/include/linux/virtio_vsock.h
-+++ b/include/linux/virtio_vsock.h
-@@ -282,6 +282,9 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
- 
- void virtio_transport_recv_pkt(struct virtio_transport *t,
- 			       struct sk_buff *skb, struct net *net);
-+bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-+				     struct sk_buff *skb, struct net *net,
-+				     struct sock **batch_sk);
- void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
- u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
- void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
-diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-index 4f9aa9c4c3aa..9c9b1f24da9e 100644
---- a/net/vmw_vsock/virtio_transport.c
-+++ b/net/vmw_vsock/virtio_transport.c
-@@ -22,6 +22,8 @@
- #include <linux/mutex.h>
- #include <net/af_vsock.h>
- 
-+#define VIRTIO_VSOCK_RX_BATCH_MAX	64
-+
- static struct workqueue_struct *virtio_vsock_workqueue;
- static struct virtio_vsock __rcu *the_virtio_vsock;
- static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
-@@ -633,6 +635,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
- {
- 	struct virtio_vsock *vsock =
- 		container_of(work, struct virtio_vsock, rx_work);
-+	struct sock *batch_sk = NULL;
-+	unsigned int batch_pkts = 0;
- 	struct virtqueue *vq;
- 
- 	mutex_lock(&vsock->rx_lock);
-@@ -685,11 +689,42 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 			/* Force virtio-transport into global mode since it
- 			 * does not yet support local-mode namespacing.
- 			 */
--			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-+			if (hdr->op != cpu_to_le16(VIRTIO_VSOCK_OP_RW) ||
-+			    hdr->type !=
-+			    cpu_to_le16(VIRTIO_VSOCK_TYPE_STREAM)) {
-+				if (batch_sk) {
-+					release_sock(batch_sk);
-+					sock_put(batch_sk);
-+					batch_sk = NULL;
-+					batch_pkts = 0;
-+				}
-+
-+				virtio_transport_recv_pkt(&virtio_transport,
-+							  skb, NULL);
-+				continue;
-+			}
-+
-+			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
-+							     skb, NULL,
-+							     &batch_sk)) {
-+				batch_pkts = 0;
-+				continue;
-+			}
-+
-+			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
-+				release_sock(batch_sk);
-+				sock_put(batch_sk);
-+				batch_sk = NULL;
-+				batch_pkts = 0;
-+			}
- 		}
- 	} while (!virtqueue_enable_cb(vq));
- 
- out:
-+	if (batch_sk) {
-+		release_sock(batch_sk);
-+		sock_put(batch_sk);
-+	}
- 	if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
- 		virtio_vsock_rx_fill(vsock);
- out_nofill:
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 7fa0ee93d364..8f7ed22ca849 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1910,6 +1910,70 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- }
- EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
- 
-+bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
-+				     struct sk_buff *skb, struct net *net,
-+				     struct sock **batch_sk)
-+{
-+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-+	struct sockaddr_vm src, dst;
-+	struct sock *sk = *batch_sk;
-+
-+	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-+			le32_to_cpu(hdr->src_port));
-+	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-+			le32_to_cpu(hdr->dst_port));
-+
-+	if (sk && !vsock_connected_match(vsock_sk(sk), &src, &dst, net)) {
-+		release_sock(sk);
-+		sock_put(sk);
-+		*batch_sk = NULL;
-+		sk = NULL;
-+	}
-+
-+	if (!sk) {
-+		sk = vsock_find_connected_socket_net(&src, &dst, net);
-+		if (!sk)
-+			goto recv_pkt;
-+
-+		if (sk->sk_type != SOCK_STREAM) {
-+			sock_put(sk);
-+			goto recv_pkt;
-+		}
-+
-+		lock_sock(sk);
-+		*batch_sk = sk;
-+	}
-+
-+	trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
-+					dst.svm_cid, dst.svm_port,
-+					le32_to_cpu(hdr->len),
-+					le16_to_cpu(hdr->type),
-+					le16_to_cpu(hdr->op),
-+					le32_to_cpu(hdr->flags),
-+					le32_to_cpu(hdr->buf_alloc),
-+					le32_to_cpu(hdr->fwd_cnt));
-+
-+	if (!virtio_transport_recv_pkt_set_owner(skb, sk)) {
-+		kfree_skb(skb);
-+		goto release;
-+	}
-+
-+	virtio_transport_recv_pkt_locked(t, skb, sk, net);
-+
-+	return true;
-+
-+release:
-+	release_sock(sk);
-+	sock_put(sk);
-+	*batch_sk = NULL;
-+	return false;
-+
-+recv_pkt:
-+	virtio_transport_recv_pkt(t, skb, net);
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
-+
- /* Remove skbs found in a queue that have a vsk that matches.
-  *
-  * Each skb is freed.
-
-
-Best,
-Bobby
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-vsock-vmte=
+st-vng-v1-0-8eea9c753c97@meta.com?part=3D2
