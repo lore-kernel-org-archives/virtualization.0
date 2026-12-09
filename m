@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810964;
-	b=g+WNTIRVPM9vMKJT3jz+J4yM1nOuOw2O0lexxMBYEJfCkvVTCFw6eovTsi31UhzOr0oL
-	 8ZJxKW4r8hNKBG3iRK7STMzjDcSzXyDgBHZft/9WZoTPWcJxQF5wOtbBRTIbxh/QYt/iD
-	 67LrzXVBps6oJ3dkPpFa3S7/j4iT5URgzsqGFS0/OMuxxuO3Djd/XfaKcrTchyquWZNB6
-	 2NxNbOQWA1gQ8sIRdai5bWXsZt8SiqRxNY35pUQvXGPPvf6pC/Rg+6Bb5pbA/Bd6W16r9
-	 YtL/u4Nb1rbMUS17i3vZB80lahgAiMV5YM+OjqzEIB9N2XhpOSKb2hIVntOl/8iiYZw==
+	t=1796810966;
+	b=sMPyD+eB3KM1Aoih+0fHqhbICRnBVXRT6g/9oMgpOwpHg7Xl/lfDHqMkRQkBA/udOwVd
+	 9qZbdr7qBb6iJskOqYqSyaUNvPd1NJXj31L9LYilpH34XIK+4YPcbu+PTQNYzGHu5VF83
+	 tyXqM8Rd/m1Syu7ooCKzaoey65mw2GMwfjWc9YvhbFW4zpCzguOyjDXUXX/1tgBYcoWr2
+	 k2PMMLw99SAUlwjKZxAnBoQdVOa6GgDRcBWhoEhlxwkjsRKBKA4fbskMEMsFcQCA9+/JC
+	 HhEnk7LwxgOSP2meAwHxJfl8zhzkrkRLWblhCyGJToZ979a3R6JgdmnS4w8HxrFABiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810966;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=22+ooJ6YQP/z3PBz6a6UvFSjkfMMd05aPoblIC/6lD8=;
-	b=X9vP4VTtoL35DVKC5M9H71ZnCwUelaPh1iAG/WOScPe2ixYfTwEGDxxuVCqmv5H5GxGA
-	 T6mxtQUaUujUF/5ZSbzWGJx2AYhO0liZzDPO0F+dVDy6PguJaBkH+xOmHqAeTNcGMt0kg
-	 SFNB/yVwylyCd7H+YdwWptzBA9mblB/vOrUpMJiNPlCaUeO8OaEhav/igRgiYCFTINyJR
-	 kgOEMlNmOca0L41DLHzSVH9ZbAh6I+GiZ8ahQoncy5eCLbjHvPXjXBs6WABZm0SiDzLY/
-	 8/8iXbosy0JjoBWwUYWq0SF8dmjsIKrO6R9KSbyZETzwYoksXl8hwI0PJryMiSIWzZA==
+	bh=UhVQd4802s0PggaJf0WPdsE2OlWUcGcRuKRhJki0Cr4=;
+	b=Q/iiRXSaGn461IcH4VVfKzNbd1MZc91yjxkyZIr/URmUpqxkV41RzGiPYHpW7SOBSW0n
+	 PGLt9NQrVXQfT8w72HLTH4sZLborPtUVd/tif8aBcHVF0RVFfJIbE2rx2RNIAPT19HgDb
+	 XgIT6UeYa35f2AcoYUgJN/r/+VuGLw90SsO+trIv4qj5tnsLYqy4NWboP6DbpzU1O/NHa
+	 rfExIzLhVNmLBRYoAzgWuIp7UYBD4mTcQxDxiHIDK6NmvoS4URc+YlxXHd2uhyUHo4XnO
+	 W0vJKIP9s8E5h7hxWWZcy+Z+ODKnRc1WrSTxcA2lSHQmL0PFx2u2eEuA+yqlT0Fv8Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 690BF606A31D;
-	Wed,  9 Dec 2026 10:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690BF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3977606A31D
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 10:09:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3977606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id A2C1CC92FC; Wed,  9 Dec 2026 19:09:16 +0900 (JST)
+	id B84BBC92FE; Wed,  9 Dec 2026 19:09:18 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+To: Michael S. Tsirkin <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
 	Eugenio Pérez <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	Björn Töpel <bjorn@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
 Subject: Re: [PATCH RFC net v12 0/7] more virtio-net csum hardening
 Date: Wed, 09 Dec 2026 19:09:05 +0900
-Message-ID: <20261209.rfcv12-reply-sashiko.zakinko@snowrabbit.org>
-In-Reply-To: <sashiko-outbox-257200@kernel.org>
+Message-ID: <20261209.rfcv12-plain-encap.zakinko@snowrabbit.org>
+In-Reply-To: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
 References: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
-	<sashiko-outbox-257200@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -52,82 +71,34 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I went through these on net 6902a2bb708c, with v12 and with what
-will be v13, in an arm64 VM.
+While testing v12 I found a case it gets wrong, so I wanted to report it
+before anyone runs into it.
 
-Patch 7
+A guest whose virtio_net has NETIF_F_HW_CSUM but no UDP tunnel offload
+sends IPIP, GRE, VXLAN and GENEVE packets with the inner TCP or UDP
+checksum left partial: no tunnel GSO type, and csum_start at the inner
+transport header. virtio_net_csum_partial_ok() only compares csum_start
+with the outer transport header, so these well-formed packets are taken
+as a mismatch and their checksum is completed at ingress. Nothing is
+corrupted, but an overlay network inside such a guest then pays a
+software checksum for every packet. I checked this on an arm64 VM with a
+tap and a bridge: the base kernel keeps them CHECKSUM_PARTIAL, while v12
+completes all of them.
 
-NSH in front of the outer IP header of a UDP tunnel GSO packet is
-accepted by v12: virtio_net_l3_start() skips it for the tunnel checks
-too. In the VM the packet was dropped somewhere on the way out and I did
-not see skb_under_panic, so I could not confirm the double push, but the
-stack has no business accepting it. v13 skips NSH in
-virtio_net_csum_partial_ok() only, and the write fails with EINVAL.
+I have a patch for v13. For packets that are not GSO, when the outer
+header does not match, it looks one encapsulation deep: IPIP,
+IPv6-in-IP, GRE (parsed the way gre_parse_header() does), and VXLAN and
+GENEVE on their IANA ports. The inner header is worked out from the
+headers in the packet, so csum_start is still matched against a header
+the packet really has. VXLAN on other ports, such as 8472, stays
+completed as in v12.
 
-Patch 1
+The same tunnel-header parsing could also address the first open item in
+Michael's v7 cover letter, where an inner packet with a valid-looking L3
+header at inner_nh_offset passes the checks. For the IANA ports of VXLAN
+and GENEVE, the patch checks inner_nh_offset against the tunnel header.
+In my tests, packets with a fake inner_nh were completed when small and
+rejected when GSO, while honest ones went through unchanged. Other ports
+cannot be told apart this way, so they are left as they are.
 
-The double free in vector_legacy_rx() is real; it was there before, and
-patch 1 is what makes it reachable. v13 drops the second
-dev_kfree_skb_irq(). I read this one; I did not run um.
-
-rx_csum_sw is a per-CPU counter in v13, summed in
-tun_get_ethtool_stats(), the way dev->core_stats counts drops.
-
-Patch 4
-
-The two bytes are real: hdr_len and the pull in
-__virtio_net_hdr_to_skb() both stop at the checksum field. v13 compares
-skb->len instead of pulling.
-
-The transport header: v13 unsets it when validation fails, instead of
-putting back the old value. For a fresh skb that is the same thing.
-
-bond or team over an IFF_TUN device, and ppp or teql with SOCK_RAW, are
-real as far as I can read; I did not set either up. v13 requires
-hard_header_len >= ETH_HLEN for has_eth, and without header_ops
-validates only when the network header is at offset 0. Otherwise the
-checksum is completed as before.
-
-For team changing its type under a sender, v13 has a new patch.
-team_setup_by_port() writes the fields with WRITE_ONCE(), and
-team_dev_type_check_change() calls synchronize_net() after the change,
-before the port is enabled. af_packet holds the RCU read lock from
-validation until the frame is queued, so no sender that saw the old type
-transmits through the new port. A bond closes the device across the
-change, which waits already. I could not hit the race itself. I changed
-the type of a team 100 times, alternating a GRE and a dummy port, while
-sending frames with a virtio net header through it, and saw no failures
-and no warnings.
-
-The VLAN one cannot happen: PACKET_VNET_HDR is refused with EINVAL on
-anything but SOCK_RAW, and only SOCK_DGRAM goes through
-dev_hard_header(). I found that when the test failed at setsockopt.
-
-Patch 5
-
-Both Medium ones are real. v13 returns 1 when
-virtio_net_tnl_set_outer_csum() had to complete the inner checksum, and
-clears skb->encapsulation then.
-
-Two Routing headers with segments left: v12 let the packet through, and
-v13 drops it. RFC 8200 4.1 allows a Routing header once at most. A first
-header with no segments left is skipped, and the checksum then comes out
-right.
-
-virtio_net_tnl_offsets_ok() now hands the outer network header it found
-to virtio_net_tnl_set_outer_csum(), which no longer walks the outer
-headers again.
-
-Patch 6
-
-This one is real. With v12, root in a user namespace opened the sysctl
-for writing and passed the fd to root in the initial user namespace,
-whose write turned validation off for that network namespace. In v13 it
-is read-only in a network namespace owned by another user namespace, and
-the open fails.
-
-virtio_net_hdr_validate_disabled() is now checked once, at
-virtio_net_hdr_to_skb_checked() and virtio_net_hdr_tnl_to_skb(); the
-helpers below them no longer check it.
-
-Showta
+Both will be in v13, as separate patches.
