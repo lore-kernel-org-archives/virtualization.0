@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811536;
-	b=KWSBpl4PZdZRC7rJSJLcIaL8sTEDq1sEhxyxm9UPEx0JCd4vA57JLNrqTB2DDEt9KXLz
-	 rw4lZfSyHXG/GOA1wnUt9hINJZeDWUiIlEpd6ncAE0SNMliwm611U2Af06SHePqfgsElc
-	 /k7VmMRY2KN2ZdYWSbyYbkGMKBMuZu4gI/bSRliR40nz56wfY1+oN+kwdbdvOSs6Wb6dO
-	 VInNY7KoNBIROgH2McaxWD+uayP63kVZ7gT8HuzWCkXbvubu7TyCcae+xpmMzrQT3wmwm
-	 bsp55Pfu67mHE/LplF+LJL6iakBElWNCx07qCvWMr/haiT9tagwuRPY2hX7OR56EHfA==
+	t=1796811541;
+	b=PGvNAeSCYX7zx84pPBK6ZlYZ2t0EGNpNlObV2AFM3fcRm4szp9bfOzeuWjTfSdCjyhCu
+	 gqNCPzfSrcWCUeWWOYZHot0LXsHE+Rk8R2N2qtIpS7/lhcO7W/BhVDPcQf5dw4IoBVH2T
+	 TQ3IMOSnpgomiN5Ib84bDi+BW93OYmJ1bdHXyXNXrhDc3DT/8YmPm45pO2vZdz/8rmDZX
+	 Cb5zDirz/hBrr9nm3qJMPpgAXtlZZhRwuXnfqr5pa7MR+1Ax/yClBSNJXD/RSTkMNnjHc
+	 szhyMRRtY67EkMj1AuLN1HcarHSNhyiD3Kys3nSTzCRynRswc4c/E4doFNyHGwgw+Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811536;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ozHpYUpADPfJXWkWDtZg8CJ8xD61uH5ptWONf0Ajxq4=;
-	b=WwocpQSCpV1xgh5HbkfuAob+ztjoSXVg58xK77MVtbTHSpUrKCQqbTafdWZo+JS9Fl62
-	 QhforMrmzfv3si8Q7eVxLtElugqjHJw1ky4/AqaIGx04lSDZh9D/UPwrZ/zwdPhxy3q3g
-	 n8UOrlA2bfRt37UTr0HYKkcL5hvzpyOPwtcez/Z5lkP+/sxP2O+RKAdgVQZJ3k1ijLBUR
-	 pWmzvaVxPPf2E+r84NrLphtjnhjNrIXB0JeKNXwvdInYZF+Q1578nFvCpFJr1qnXcyipl
-	 T+as0DbVnqqsiJw0q/Bt2WtCFFeB97zLj/AE+UX90N9sh7/xs7mIYV/SGEASjhpJJZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811541;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8kg2K19l6CON+JqTH5N4W9EowssFB03NyKHRQwBT88E=;
+	b=XSL5vRbvdVTwzl9rzh+WWLOY3lIiMN9x+CPHpYuI58Pq82mhspGl60F81izt9+Sf4wpY
+	 QsFkbOEj1KhgUTVOAQ1cTlQRKnWoraO25VPgZCsDHCuqQSWcsfx4UTTE9QrVG3NShHNaB
+	 flmfDJC66keGEyMna0aOx8u92voRg4ovwqNgKX/joVWgALxaB5dY1gMprI3QQxvpo9cVV
+	 BIp0HV98crBKI4TQfZX7sr2KCfS7B/M2OThJHrldHHJIdQEEdsRfoijpLsQxE8VUVqNGh
+	 zT/U+WNwIel4TCKQ17f1tSPiAPxGtSm6J7Y4iphYQc668y3RJY96UeKTalLcDZBIiWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4C8A4606A335
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 10:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C8A4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98CBF606A336
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 10:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98CBF606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id CFD2DC92FC; Wed,  9 Dec 2026 19:18:53 +0900 (JST)
+	id 1B400C9331; Wed,  9 Dec 2026 19:19:00 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Michael S. Tsirkin <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -55,9 +55,12 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-um@lists.infradead.org,
 	linux-doc@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v13 00/10] more virtio-net csum hardening
+Subject: [PATCH RFC net v13 03/10] virtio_net: parse tunnel csum_start
+ little-endian
 Date: Wed, 09 Dec 2026 19:12:35 +0900
-Message-ID: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+Message-ID: <20261209.rfcv13.71530.3.zakinko@snowrabbit.org>
+In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -70,89 +73,47 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Michael's series again, now v13. Patches 1-4 and 7 are his; the others
-are mine. The changes come from Sashiko's review of v12, and from one
-mistake of mine in v12.
+From: Michael S. Tsirkin <mst@redhat.com>
 
-Changes since v12:
-- Patch 1: vector_legacy_rx() no longer frees the skb a second time.
-- Patch 4: the length check compares skb->len rather than pulling two
-  bytes past the checksum field. The transport header is unset when
-  validation fails. has_eth also needs hard_header_len >= ETH_HLEN, and
-  a device without header_ops is validated only when the network header
-  is at offset 0, so bond or team over an IFF_TUN device and SOCK_RAW on
-  ppp or teql get their checksum completed as before. tun counts
-  rx_csum_sw per CPU.
-- Patch 5 is new. A team device takes the type of its first port while
-  it is up; it now waits for senders before the port is enabled, and
-  af_packet holds the RCU read lock from validation until the frame is
-  queued.
-- Patch 6: when the inner checksum has to be completed, the helper says
-  so and skb->encapsulation is cleared. The outer headers are walked
-  once. A packet with two Routing headers that both have segments left
-  is dropped (RFC 8200, 4.1).
-- Patch 7: the sysctl is read-only in a network namespace owned by
-  another user namespace. With v12, root in a user namespace could open
-  it for writing and pass the fd to root in the initial namespace.
-  Whether validation is off is checked once, at the entry points.
-- Patch 8: NSH is skipped only for the checksum check, no longer for the
-  tunnel GSO checks.
-- Patch 9 is new and is a proposal for the first issue Michael listed as
-  open: on the IANA ports of VXLAN and GENEVE, inner_nh_offset is
-  checked against the tunnel header in the packet. Other ports are left
-  as they are.
-- Patch 10 is new and fixes my mistake. A guest with HW_CSUM but no
-  tunnel offload sends IPIP, GRE, VXLAN or GENEVE packets with
-  csum_start at the inner transport header. v12 took these for a
-  mismatch and completed every such checksum at ingress. For packets
-  that are not GSO, one level of encapsulation is now followed.
+All tunnel related virtio features are > 32, so none of this
+functionality can be enabled on legacy mixed-endian device.
 
-Patches 9 and 10 are separate so that either can be dropped. Without
-patch 10, overlay traffic from such guests costs a software checksum per
-packet on the host.
+Accordingly, all tunnel header fields, csum_start included, are
+little-endian.
 
-The second open issue, completing the checksum at input under nf/BPF
-programs that rely on CHECKSUM_PARTIAL, is still open, hence the RFC.
+The nested virtio net header import parses csum_start that way, but the
+inner transport offset is parsed with the endianness specified by the
+interface.
 
-I ran the checks from v9 to v12 and the new ones on the base, on v12 and
-on v13, in an arm64 VM. The only differences are the ones listed above.
-For the team change, I changed the type of a team 100 times while
-sending frames through it, and saw no failures and no warnings. Each
-patch builds with W=1 and no new warnings; the um vector driver I built
-but did not run.
+If tun is misconfigured to legacy big-endian mode while the tunnel
+features are enabled, the two parses of this field disagree, and the
+value stored in skb->inner_transport_header - which is only
+bounds-checked from below - can point past the end of the packet, where
+GSO segmentation later dereferences it.
 
-Michael S. Tsirkin (5):
-  net: account for ingress-resolved virtio net hdr state
-  um: vector: trim skbs before verifying the header
-  virtio_net: parse tunnel csum_start little-endian
-  net: resolve uncommon partial checksums at ingress
-  net: add a sysctl to opt out of virtio net hdr checksum validation
+To fix, parse the field little-endian in both places.
 
-Showta Ishizaki (5):
-  team: wait for senders when the device type changes
-  net: virtio: compute the outer checksum of non-GSO tunnel packets
-  virtio_net: validate checksum metadata behind NSH headers
-  virtio_net: check inner_nh_offset against VXLAN and GENEVE headers
-  virtio_net: accept the inner checksum of plain encapsulated packets
+Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tunneling.")
+Cc: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ include/linux/virtio_net.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- Documentation/admin-guide/sysctl/net.rst |  19 +
- arch/um/drivers/vector_kern.c            |   7 +-
- arch/um/drivers/vector_transports.c      |   4 +-
- drivers/net/tap.c                        |   4 +-
- drivers/net/team/team_core.c             |  18 +-
- drivers/net/tun.c                        |  57 ++-
- drivers/net/tun_vnet.h                   |   4 +-
- drivers/net/virtio_net.c                 |   2 +-
- include/linux/virtio_net.h               | 615 ++++++++++++++++++++++-
- include/net/netns/core.h                 |   1 +
- net/core/dev.c                           |   7 +
- net/core/net_namespace.c                 |   1 +
- net/core/sysctl_net_core.c               |  60 +++
- net/packet/af_packet.c                   |  80 ++-
- 14 files changed, 838 insertions(+), 41 deletions(-)
-
-
-base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index fc9667176f23..3135dae031a4 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	inner_l3min = virtio_l3min(inner_isv6);
+ 	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+ 
+-	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
++	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
+ 	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+ 	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+ 	if (outer_th < outer_l3min ||
 -- 
 2.54.0 (Apple Git-157)
 
