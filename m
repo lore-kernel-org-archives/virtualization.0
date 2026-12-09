@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834479;
-	b=PNLPsqkdTEtNH5YOKfkuk+gyrmXGZhsmSvH/X/Fixv4zxtVrdBsxwsJQH2kdrxfnwLT/
-	 JF6dMxSRVrvjX1R9NEIvsKVq8pHcYOYsSnp+eeZ9WxJ31fLQL5OECbJvwVhUXp0j+hivn
-	 KcTgKKMHSKl2z7efHMQHKe9vTkfWWvzTe5QJjcbcQker05ZI5CIBja2gMIdFo/BfG6F+v
-	 koAP4LT/yF3QCHdvv5p34ay2zSU2YwMWVX8DfVQ1XQI0YdX4QyJd1ZCo+vXFEiV+rmJtn
-	 PzZ3Snt94T0UmahpTfMoC30aeMDCx8pcIjeL6qNwsw5gBYJIqO/V7BkOM5ps93qKLEg==
+	t=1796834484;
+	b=Xb4B7c1R1md9nLHqko6cQdfbxSExnoTC0Ayt6A3K4OUFKWc+uI9r20uc7Dben8hqQ/Yo
+	 7ecH0oqV2a1+U0wLyH7XUJhk9xf7ngmG0Ub7YEPTeb4AaWf+uF77BUGRdWrvOu/pr/lPz
+	 Ub01jfigaaPK6L7DSI1/tkaXii0UKHxKMMlV4HUarLU3YVYeP+evN6i+XISuEPk5ClqvG
+	 B1nuJGZHnTWuNMHTPwbyUcjDXkZmf6DU4gkY+Kpq/L4puXSjmwg5tcTAD/6zPAa+DbAJ3
+	 SVuZhIMsTQZJVEqRYFtss5WlBt9d2CqToPX0mOjExwMLLLFeZZOeoB5JF7K9DsaJMVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834484;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
 	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=C5WMlRGxf4Wkfpuld0dF6gm5pOy0ALtdosgbPFh1oqo=;
-	b=kjL6KTqxTOPMj+yRFCrbz7emlZN3BD5qH6+t6eOZGLpN8enHJI14cHLJwvxvkolGR+Wz
-	 awynyuTScynuHmT6mUEkvBm3tzNpqtX3eTDam6d7kjnkEaLzpWo2K+GOXbQlCrCTWIIBX
-	 vN6ugnBGpJuWbQwm42CTmUDRQgNiGONm3fNGKQKVW5Yvn7lnK/YqUp0fZnM8NQTlXeEFy
-	 RPpAOXxPG2AuzdF5VNPKMpRCAohYS/0gwZG7QMqSMQEr8MzUsf3BjlIKvI+ELf66dCi4l
-	 KS3fNmimtsdMTPLJ7/1k9OupKuh42Ok+15WijMKeOcMsAu3XB9hP7zDiK3DMR5MhClg==
+	bh=4FSMK8Vgq/Eqwv5xpGgoT2fXcm/huAJ7qXeqmgwF2pQ=;
+	b=D/ocPVrOfhLiF0OWEMYx3HDFeM8/FHO289tQZWaCDnGwrsklyrKG+2eEwyvVK84Pd8gv
+	 npRZDNkuDS9QLnlQKqIwgP4gfEo2o/MFTtDmBBs4K95Bdbt7oTgzUEVg5DSzcGuco5qaV
+	 8mtV51PDODCRpBKRD9OHGylQBn+gI8nOQzYJbnI6nk6Ui92IAVjtdisZXVD3kHS4BGhit
+	 d0y6rctEwh2K6yAnDsy4t7/343p3tGKGdb+BcUHW09zeXXTJh1ATeyAEyShAdcPAzx+oX
+	 hbRut1I4pSOrSoIDRof6yFYPufZDDmT8yFQH0wSj5P3JsaD0bObsd6VrYusy7slD2BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="TfsE2/DT";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fNFx0Ms0;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F8B606A686
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 16:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F8B606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B7F60A261D
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 16:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55B7F60A261D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TfsE2/DT
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fNFx0Ms0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796834478;
+	s=mimecast20190719; t=1796834484;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C5WMlRGxf4Wkfpuld0dF6gm5pOy0ALtdosgbPFh1oqo=;
-	b=TfsE2/DTMQ7h3twBeYM7pho3W/kwTpDP7jnaGqsWkbzd3GT65fi1jOXMHca/VREQ6bwqAi
-	pK16Vb30WZt711d1sPM52OHYeBsujj2lY1I3JIAE103L0DukLeJV9DdHvHtlnCAyQEzKXA
-	kpu6pXjZZZkSOMnLE2LZCh4Os2Dp3Dg=
+	bh=4FSMK8Vgq/Eqwv5xpGgoT2fXcm/huAJ7qXeqmgwF2pQ=;
+	b=fNFx0Ms0a8TlE4dkgT+vFU+voDnIb2oqIiBNmB2OVXLEQTs+QF/xzPacpBs7fk1g5fzHQj
+	HiG+tsFbKoxlZPOZHtchgih3EI5+TdN6CqxgefJUyblAiobzV8sOPQshF9R3yzJtouhLNq
+	jGOCuLeHTLyNQMr8sgMAF9p064R8zls=
 X-MC-Rep: binary re single
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-149-5Qf_JM6iN92leo6vmbVKpg-1; Wed,
- 9 Dec 2026 16:41:13 +0000
-X-MC-Unique: 5Qf_JM6iN92leo6vmbVKpg-1
-X-Mimecast-MFC-AGG-ID: 5Qf_JM6iN92leo6vmbVKpg_1796834472
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-633-Jf2HvaxQOnCdklhwIyEJbw-1; Wed,
+ 9 Dec 2026 16:41:17 +0000
+X-MC-Unique: Jf2HvaxQOnCdklhwIyEJbw-1
+X-Mimecast-MFC-AGG-ID: Jf2HvaxQOnCdklhwIyEJbw_1796834475
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 55667184B80B;
-	Wed,  9 Dec 2026 16:41:12 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B506A1977033;
+	Wed,  9 Dec 2026 16:41:15 +0000 (UTC)
 Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9568D1803AC6;
-	Wed,  9 Dec 2026 16:41:09 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B769F1803AC5;
+	Wed,  9 Dec 2026 16:41:12 +0000 (UTC)
 From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
 To: mst@redhat.com
 Cc: Dragos Tatulea DE <dtatulea@nvidia.com>,
@@ -73,9 +73,9 @@ Cc: Dragos Tatulea DE <dtatulea@nvidia.com>,
 	Jason Wang <jasowangio@gmail.com>,
 	Maxime Coquelin <mcoqueli@redhat.com>,
 	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Subject: [RFC 1/4] virtio_net: convert to ndo_set_rx_mode_async
-Date: Wed,  9 Dec 2026 17:41:01 +0100
-Message-ID: <20261209164104.205631-2-eperezma@redhat.com>
+Subject: [RFC 2/4] net: protect DIM profiles with the netdev ops lock
+Date: Wed,  9 Dec 2026 17:41:02 +0100
+Message-ID: <20261209164104.205631-3-eperezma@redhat.com>
 In-Reply-To: <20261209164104.205631-1-eperezma@redhat.com>
 References: <20261209164104.205631-1-eperezma@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
@@ -88,61 +88,86 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
-X-Mimecast-MFC-PROC-ID: xqlTXLo5L8joX18kXtnqs5OgVHf5nWLlHh9L-olWb1A_1796834472
+X-Mimecast-MFC-PROC-ID: dfAWnJaMcfvm-xOaaIVtLm7U96JQg6zvyJXHrjlsV2A_1796834475
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ops locked drivers must implement ndo_set_rx_mode_async instead of
-ndo_set_rx_mode, or register_netdevice() fails. Convert virtio_net so
-it can be opted into the netdev instance lock.
+The DIM moderation profiles in dev->irq_moder are replaced by
+ethnl_update_profile() and freed by net_dim_free_irq_moder(), both
+expecting rtnl_lock to be held. Ethtool skips rtnl_lock for SET
+commands on ops locked devices unless the driver opts back in, so an
+ops locked driver using DIM profiles would have to keep rtnl_lock for
+every ETHTOOL_MSG_COALESCE_SET just because of the profiles.
 
-Follow the IPoIB conversion in commit cfd08f09723c ("IB/IPoIB:
-ndo_set_rx_mode_async conversion"): virtio_net already defers the rx
-mode update to rx_mode_work, so the callback only schedules it and
-ignores the address list snapshots provided by the core.
+Use netdev_ops_lock_dereference() instead, which checks for the
+instance lock on ops locked devices and for rtnl_lock otherwise.
+Readers keep using RCU.
 
-That is safe because rx_mode_work reads the address lists itself,
-under the same netif_addr_lock_bh the core takes for the snapshots,
-so it always sends the latest state. The core only writes back the
-changes a driver makes to the snapshots, and an untouched snapshot
-leaves the address lists unchanged. rx_mode_work is not modified, and
-returning 0 keeps the current behaviour of not retrying.
+No functional change: the only user of net_dim_init_irq_moder(),
+virtio_net, is not ops locked, so rtnl_lock is still the lock being
+checked.
 
 Signed-off-by: Eugenio Pérez <eperezma@redhat.com>
 ---
- drivers/net/virtio_net.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ lib/dim/net_dim.c      | 8 ++++----
+ net/ethtool/coalesce.c | 3 ++-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index dd2c41ef6fbe..cbf88284a116 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -3940,11 +3940,14 @@ static void virtnet_rx_mode_work(struct work_struct *work)
- 	kfree(buf);
- }
+diff --git a/lib/dim/net_dim.c b/lib/dim/net_dim.c
+index d8d4f6553559..c92cfb40730c 100644
+--- a/lib/dim/net_dim.c
++++ b/lib/dim/net_dim.c
+@@ -4,7 +4,7 @@
+  */
  
--static void virtnet_set_rx_mode(struct net_device *dev)
-+static int virtnet_set_rx_mode(struct net_device *dev,
-+			       struct netdev_hw_addr_list *uc,
-+			       struct netdev_hw_addr_list *mc)
+ #include <linux/dim.h>
+-#include <linux/rtnetlink.h>
++#include <net/netdev_lock.h>
+ 
+ /*
+  * Net DIM profiles:
+@@ -145,7 +145,7 @@ int net_dim_init_irq_moder(struct net_device *dev, u8 profile_flags,
+ }
+ EXPORT_SYMBOL(net_dim_init_irq_moder);
+ 
+-/* RTNL lock is held. */
++/* RTNL lock, or the instance lock for ops locked devices, is held. */
+ void net_dim_free_irq_moder(struct net_device *dev)
  {
- 	struct virtnet_info *vi = netdev_priv(dev);
+ 	struct dim_cq_moder *rxp, *txp;
+@@ -153,8 +153,8 @@ void net_dim_free_irq_moder(struct net_device *dev)
+ 	if (!dev->irq_moder)
+ 		return;
  
- 	schedule_work(&vi->rx_mode_work);
-+	return 0;
- }
+-	rxp = rtnl_dereference(dev->irq_moder->rx_profile);
+-	txp = rtnl_dereference(dev->irq_moder->tx_profile);
++	rxp = netdev_ops_lock_dereference(dev->irq_moder->rx_profile, dev);
++	txp = netdev_ops_lock_dereference(dev->irq_moder->tx_profile, dev);
  
- static int virtnet_vlan_rx_add_vid(struct net_device *dev,
-@@ -6290,7 +6293,7 @@ static const struct net_device_ops virtnet_netdev = {
- 	.ndo_start_xmit      = start_xmit,
- 	.ndo_validate_addr   = eth_validate_addr,
- 	.ndo_set_mac_address = virtnet_set_mac_address,
--	.ndo_set_rx_mode     = virtnet_set_rx_mode,
-+	.ndo_set_rx_mode_async = virtnet_set_rx_mode,
- 	.ndo_get_stats64     = virtnet_stats,
- 	.ndo_vlan_rx_add_vid = virtnet_vlan_rx_add_vid,
- 	.ndo_vlan_rx_kill_vid = virtnet_vlan_rx_kill_vid,
+ 	rcu_assign_pointer(dev->irq_moder->rx_profile, NULL);
+ 	rcu_assign_pointer(dev->irq_moder->tx_profile, NULL);
+diff --git a/net/ethtool/coalesce.c b/net/ethtool/coalesce.c
+index e73fc3e5a02b..27764eea0f8c 100644
+--- a/net/ethtool/coalesce.c
++++ b/net/ethtool/coalesce.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ 
+ #include <linux/dim.h>
++#include <net/netdev_lock.h>
+ 
+ #include "common.h"
+ #include "netlink.h"
+@@ -464,7 +465,7 @@ static int ethnl_update_profile(struct net_device *dev,
+ 	if (!*dst)
+ 		return -EOPNOTSUPP;
+ 
+-	old_profile = rtnl_dereference(*dst);
++	old_profile = netdev_ops_lock_dereference(*dst, dev);
+ 	len = NET_DIM_PARAMS_NUM_PROFILES * sizeof(*old_profile);
+ 	new_profile = kmemdup(old_profile, len, GFP_KERNEL);
+ 	if (!new_profile)
 -- 
 2.56.1
 
