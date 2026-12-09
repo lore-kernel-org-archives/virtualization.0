@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827722;
-	b=kNpO53NBFW6087aTmIjAEtffc+6gQnKKr88Rd3Zg4nIX/SurYqWCrUrB5I7uRoDdHUvU
-	 UJkT7yNTLQgDxU0Bvrh5Dx13L5nF3Dzt52eInNyuXI/oAbkk024xCE6gAbXhEYhpSfFhP
-	 euubZXbGrHLP3N6k8yhyJq+40G40s5Rolu2SDcab3q6A8GOcNR9AxT6MOTvDFItji6j6y
-	 rCcHOElV7t86ARSgRJJ9dXfYLxzoMjp5rC0v15S/lhqGiOsYyOkOKJzeSUOkENAyrxDAX
-	 ki5Ou0Jox9Jj3Lm58XDnvPN57oTvQ0pPvEye1d44wgfYUyCiRHaxEPwgG9CbL+SuHsg==
+	t=1796827977;
+	b=FTUoBiGeGpc0l5LhQKUVGrrQv18s/tr7vCKuXMAsBnj3Xwwc0WpUa+jEagiEXM7xKGnc
+	 3sPHQrdlfpnxASSM0oJl/S8Eqfxk/F014ZpHlggcDRylnjCM0AfS10pafFJp/dAaCc7QG
+	 SZaDXKro7fB6ZvC55GkdGP1Wy8vB3GKFVGOJCFjnQhzNDrLchQzBK3DSLtED9z4CjS2/I
+	 /cXZXFX8LHMOQJGL+C0lqKRh/qLLbkUTvmUS0wc+lpnLBkZFvEmUPVkBP6ZDGRrO81XbX
+	 RK7816h2QQc8LNiNN8KheEXrBvBqjjpGc22zHLC/zyPAYZaH3jSfYDMmSyuSsL0R9qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827722;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
-	b=jHrrR85I6AL23oyWM5qRojAIDgxQ288ecUS79tAFXw0/icBau7weo7rlOioTgXk74vht
-	 HWXOtJmamEEh6UOUysUqmrhM0zCsNKyniWlSWZGtHUi2Q1GNiE6SmeTkAz6fDPLwVcbNf
-	 9DMf6eHmbelAuHrLyl5k4SQYjH96CPLV4pED4fWiRRYlUcM33+M6jeN4EhsIxUYyhrtPX
-	 8IVQ44CXgAwkFuUcRLL5fRAGJVBvsfxOAofxWtSPoJhw1TO1w4ZdIyCQUneB0QC5Cu4Ca
-	 8LigiDsGXqpVlGN9BuxiQeB0DfQmnw5Ru0Zx9PA4I4WtN7P1kKXeU0XsBSgs21X+7fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827977;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+	b=iOV35S8LmWt1DJxkzQ/aZgR7fUikHGE0cba/GJihssifX3NKv40UFJETzogkOB2loAnu
+	 g6AMlWZz7ZriLd31/crcSwwOt8OKt9saiUBQmhBhJrw3EtFcGwWEodtUWWR3MLO7PIKzC
+	 G8GnRPa3LCVVUpYONcaLSFW8iQVzXRdpnt76vYb8UyhnJqfw/EDZZNoqe/HPGqQBEBOtQ
+	 o4FDV/28K5cLP5BtPpSfBptec8te48ZTU7yY3mZAqd5MWj4H+8ThFxo4MNft3jw0cx+ay
+	 ZlOheSCQf8uW2nGzwVrjKnmEpPTR1R6/S1s0XVFyt11F/rylQ3Mv8i17ozNgJY0dneQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xn1hDtUW;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qIY0QgeU;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FFFF606A33A
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 14:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FFFF606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D980C606A685
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 14:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D980C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xn1hDtUW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796827721;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
-	b=Xn1hDtUWDZlH+QKCtybM+essn2by7EA7shUNyswSc1tpzlLju3DsXmzS2yqJcT/GbCj2YV
-	ygE+Re4EnKNcXzSgHexU0vp99qTmn/JVVRWZ2mYQLogaNwwTiTsdHOTk5GR4z9fijl79uE
-	j05YglvIs++4qrHl3HHEMkY9ooSyFHQ=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-346-PwtpIR2GP5eVNMUNJpxM0Q-1; Wed, 9 Dec 2026 14:48:36 +0000
-X-MC-Unique: PwtpIR2GP5eVNMUNJpxM0Q-1
-X-Mimecast-MFC-AGG-ID: PwtpIR2GP5eVNMUNJpxM0Q_1796827716
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb67b2c00cso15052805e9.1
-        for <virtualization@lists.linux.dev>; Wed, 09 Dec 2026 06:48:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qIY0QgeU
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f04fab527eso9653295ad.0
+        for <virtualization@lists.linux.dev>; Wed, 09 Dec 2026 06:52:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796827976; x=1797432776; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+        b=qIY0QgeU4vVC/ygrHgOvsFxjzU7fzQolMnlp/exWKwNyB0Th4rrA3ENVXPdi1F3qV/
+         49Zwoy34i6A4f4XMnxNlQH2DR/rcPZJJCE6v7FsCHES07mvFBJ0j8I8oUhHDE/voXnz2
+         ie4Od1XCn/yJP0GMOcsLu4aZaefqLRfpB+kGqjTRAULwVpQAiJzYG7rS5j+xFA6PAXa+
+         vndso8goC5uZhDKQTM8DgX18bVRdBZnBZLxnxAf5X3vY4YvPRiVoxAJy20femC833AIH
+         MyvyrpO/shd0yDRagYzgkRMQ0eVm4w+zASUmhak3d6lhQ3J76adhPtqVi8eTauCsNcMZ
+         1iLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827715; x=1797432515;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UZ5RvGbjUM6PxYAR+q5uAuF6e3VkWHnjUNXxD8bqask=;
-        b=AHtA3GGb9Tmy9q6Sjp949XqTpF03jtGetfNSvu1RIqxj/wgBb6uOfMdzG03fsf9pGk
-         h13bpp2tbwdUO0/hiY/ibrPGR/Lq2B4SW2+bWiyRP5aT9RUiVVIBT54MSTc6rbxojYhc
-         41z5JygNJODbKjLiIOSOU3ErELm6oeNpl+JzfheZQUjXB/2U/yNMGYsagvJz3dYQiDyE
-         ylgWeduz5MLool/OP3dyX8bf4UZMYrrGqI0BppSeVHfYYvc3U8KMA1POkm6fxW0sx/RS
-         YKJAabrO7EiWT6G8/du0E6SxypteGOSNEB0ie0Pi5UtFkO9an3HnxOEscyTvXxxMexlx
-         DnYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiMo6qamm01IDEdn4wXIanVzRdn7NRLsk+uGwa03Pi50PArN0zNnWvm9uJNQeSoWH0St4jPnHfVXzsuF9Wdg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/SKvOqdCsi/1Mi+a/m2X/2QpzBlFOkKkz0jM4rdc+wFKYJNPwN
-	oC1saTtJk0Z4guoce9hsg3LYTHo4OdnGORv05QzwUYvoMO4KBkcy0k9WtvpfyKi23wC3wYiPUBX
-	+gUR7FpvfELiGYBNRrOWWZ/yIH4aREkn8sz71pgKpwjbhVHE2j+UKOT9zB0bqM0k8v1CM
-X-Gm-Gg: AZFdTZcmkDpGVJ9th4j/IfbvTEttBs408FHok1bS1cCbkL1hv2jjKdJ0YZnxW25nODF
-	gPZEtYp6acs3MseEb2GyzwSQhuP23JWbTFqnp0+kB2bHD7GAccVIn8HEXyRWHHuauNk6AW2fqlU
-	Cu0fVcCSEZx4DcvgECaC4DJhflOOjGw8wiGleAG7FzE4PeQCpeh6Wbk7ZijwGs6p9Dkee+wD5ya
-	62CD+SEypTSKQp+O8yVzU0zUoIglKcSd009uMYHYxFQbLkA2xxDyBUmpHzWO+pIqw2wGaWG1QGT
-	TEk2pDNjq6T8omo78JBYHwfSDUYkZgh8fuDmq510vtu2Qhx7axJ4YDCELSF7C3E8Zb8AE3RU47G
-	BTyARR/d04h7ij4EF8atVojqycFhm956DMrAEG2xl
-X-Received: by 2002:a05:600c:354c:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc0ed1c1d4mr58569175e9.8.1796827715334;
-        Wed, 09 Dec 2026 06:48:35 -0800 (PST)
-X-Received: by 2002:a05:600c:354c:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc0ed1c1d4mr58568815e9.8.1796827714738;
-        Wed, 09 Dec 2026 06:48:34 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11c83dacsm35585895e9.2.2026.12.09.06.48.33
+        d=1e100.net; s=20260707; t=1796827976; x=1797432776;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+        b=tX4ssW6ioCXVvqWzVZvUqwPil6fe/L7QUb1wLdsCcJ/AeUXYBFnwgUefv2ja7Juonn
+         zztULl03suLE9IZrDAaqbGRoZSmZZW/y99d+n3aTvKj3zrBmeFUShXYQymZxmAEibCQF
+         UiB2pdgBYln7jg7zWEtsLjwvwzIgAEv2M+0E2YoFUgLvU/q/77s7+pQIJNQW8bJ+L3pM
+         SbqfZ1jmH6p+B2R1PX09xGaOhuZN2Jfl8pQz1rNKmn6W4P87BxAgk75lhwuj8rCaSvia
+         udWu60I6wDOK1968fPj3aWbasqZlciNVn9vy1bGWH1SLLEnVRucndixwJP/l0klSfdpi
+         Klqg==
+X-Forwarded-Encrypted: i=1; AL+hErGi6SAqbjQ2vn0ItmqCcO4m06zoXMmQ3XLSBusylTwNFoRF28xv9MHvQOHx/Ix3Ys+cAnfXQiqHJ1ApZfw2yg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG7stGbU/16Ye3FQdfAYdm6Z2+SNgAYtnbL2e8rROFMoLS+X1NO
+	BCtSIZayQADBEY+7pINYY8hVNn/2pUQOXLZuEd2X+L84j1rPu7SnFwJK
+X-Gm-Gg: AZFdTZct+86hZgcbNQ2QxY7I29H+xEqESETQ/zrf0YuxOQYz13VXzVuIHPUkkoHHJEe
+	rS24O+FAUr1TYjPprBuRuzitKBPnOhjZYrU1lTENg3oRnKIfBF3qvrJg5ob9Ng7SpXni3OsS6b6
+	x6BjViq88Vk5yJTwTN1uatEHTHMF+5t/jXwiCEudrb6RP3+lXtybRRYSP/LY+Qoll6q7/TI8msr
+	PO8md6ISwvmBQEdscCQZvSoc8VP9ihTK7/r7wFUmZkxJdZRMzLAGBKUGKtCz96bfzxZktQwMkpg
+	RwWB2q/WTKYp04zId7UIGEaZ9khsm2ueZSrdlmwo+YbbBzl1kxM/WyYQKHESdcv9Dz724q6PFTl
+	Jtu+K8YPdGfxyuZytbLXrdCD1Q1cLAnma6vClInmcJZ3Hkok0ne9jtcYKu5yjuYx6yYFD1ZJaAL
+	xh0WauTGf5kHFhNUXhLTca5AOLEjIiSNmYgSqSF2a9ys3Xw44+fQnakYN0jTRUoUKPQ+bQORt7S
+	U8hgGlCnknazedrOkio3YAYD5oyih32/ksFfvRb0irhRM5Q4DTRTVCFUpG18+a1DhIzEKK+ayoo
+	wJ1sG3yabUHZqUkn/4tDg8JzTZEa
+X-Received: by 2002:a17:902:d511:b0:2f0:2361:6da6 with SMTP id d9443c01a7336-2f42c41b49amr33366615ad.26.1796827975559;
+        Wed, 09 Dec 2026 06:52:55 -0800 (PST)
+Received: from dbg-srv ([111.194.74.218])
+        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f42c3f6b08sm18220715ad.64.2026.12.09.06.52.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:48:34 -0800 (PST)
-Date: Wed, 9 Dec 2026 09:48:31 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Cc: amit@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org,
-	rusty@rustcorp.com.au, virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] virtio_console: don't leave dangling virtqueues after a
- failed restore
-Message-ID: <20261209094812-mutt-send-email-mst@kernel.org>
-References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
+        Wed, 09 Dec 2026 06:52:55 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	virtualization@lists.linux.dev
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Bobby Eshleman <bobbyeshleman@gmail.com>,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jia Jia <physicalmtea@gmail.com>
+Subject: [PATCH net-next v8 0/3] vsock/virtio: reduce RX per-packet socket overhead
+Date: Wed,  9 Dec 2026 14:52:46 +0000
+Message-ID: <20261209145249.143330-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -104,140 +108,137 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: tfJe_X6IDJyHsO86ZuBIsxlOXvdqeLAg5zDIlrEKHis_1796827716
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:10:29PM +0800, Mingbing Zhai wrote:
-> virtcons_freeze() tears down the virtqueues with remove_vqs(), but the
-> ports and the portdev keep their queue pointers.  When
-> virtcons_restore() then fails in init_vqs(), the driver stays bound and
-> the pointers keep referencing the freed queues: closing a port sends a
-> control message through portdev->c_ovq, unbinding the device drains the
-> queues again through get_inbuf() and reclaim_consumed_buffers(), and
-> remove_vqs() itself is called a second time, freeing portdev->in_vqs and
-> portdev->out_vqs again.
-> 
-> Clear the queue pointers along with the teardown, make remove_vqs() a
-> no-op once the queues are gone, and let the buffer paths return empty
-> instead of touching a freed queue.
-> 
-> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+This series reduces per-packet socket overhead in the virtio-vsock RX
+worker.
 
-Quite intrusive.  A simpler way to handle this?
+Patch 1 separates socket lookup from processing under the socket lock.
 
-> ---
->  drivers/char/virtio_console.c | 32 +++++++++++++++++++++++++++-----
->  1 file changed, 27 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index b1b1aaf43e07e..4c3aba0b82b3b 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
-> @@ -478,6 +478,8 @@ static struct port_buffer *get_inbuf(struct port *port)
->  	if (port->inbuf)
->  		return port->inbuf;
->  
-> +	if (!port->in_vq)
-> +		return NULL;
->  	buf = virtqueue_get_buf(port->in_vq, &len);
->  	if (buf) {
->  		buf->len = min_t(size_t, len, buf->size);
-> @@ -559,6 +561,9 @@ static ssize_t __send_control_msg(struct ports_device *portdev, u32 port_id,
->  	if (!use_multiport(portdev))
->  		return 0;
->  
-> +	if (!portdev->c_ovq)
-> +		return 0;
-> +
->  	vq = portdev->c_ovq;
->  
->  	spin_lock(&portdev->c_ovq_lock);
-> @@ -600,6 +605,8 @@ static void reclaim_consumed_buffers(struct port *port)
->  		/* Device has been unplugged.  vqs are already gone. */
->  		return;
->  	}
-> +	if (!port->out_vq)
-> +		return;
->  	while ((buf = virtqueue_get_buf(port->out_vq, &len))) {
->  		free_buf(buf, false);
->  		port->outvq_full = false;
-> @@ -1193,7 +1200,8 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size_t count)
->  		return -EPIPE;
->  
->  	/* If we don't have an input queue yet, we can't get input. */
-> -	BUG_ON(!port->in_vq);
-> +	if (!port->in_vq)
-> +		return -EPIPE;
->  
->  	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
->  }
-> @@ -1955,6 +1963,9 @@ static void remove_vqs(struct ports_device *portdev)
->  	struct virtqueue *vq;
->  	bool multiport = use_multiport(portdev);
->  
-> +	if (!portdev->in_vqs)
-> +		return;
-> +
->  	virtio_device_for_each_vq(portdev->vdev, vq) {
->  		struct port_buffer *buf;
->  		unsigned int len;
-> @@ -1980,6 +1991,8 @@ static void remove_vqs(struct ports_device *portdev)
->  	portdev->vdev->config->del_vqs(portdev->vdev);
->  	kfree(portdev->in_vqs);
->  	kfree(portdev->out_vqs);
-> +	portdev->in_vqs = NULL;
-> +	portdev->out_vqs = NULL;
->  }
->  
->  static void virtcons_remove(struct virtio_device *vdev)
-> @@ -2203,7 +2216,7 @@ static int virtcons_freeze(struct virtio_device *vdev)
->  
->  	virtio_reset_device(vdev);
->  
-> -	if (use_multiport(portdev))
-> +	if (portdev->c_ivq && use_multiport(portdev))
->  		virtqueue_disable_cb(portdev->c_ivq);
->  	cancel_work_sync(&portdev->control_work);
->  	cancel_work_sync(&portdev->config_work);
-> @@ -2211,12 +2224,14 @@ static int virtcons_freeze(struct virtio_device *vdev)
->  	 * Once more: if control_work_handler() was running, it would
->  	 * enable the cb as the last step.
->  	 */
-> -	if (use_multiport(portdev))
-> +	if (portdev->c_ivq && use_multiport(portdev))
->  		virtqueue_disable_cb(portdev->c_ivq);
->  
->  	list_for_each_entry(port, &portdev->ports, list) {
-> -		virtqueue_disable_cb(port->in_vq);
-> -		virtqueue_disable_cb(port->out_vq);
-> +		if (port->in_vq) {
-> +			virtqueue_disable_cb(port->in_vq);
-> +			virtqueue_disable_cb(port->out_vq);
-> +		}
->  		/*
->  		 * We'll ask the host later if the new invocation has
->  		 * the port opened or closed.
-> @@ -2226,6 +2241,13 @@ static int virtcons_freeze(struct virtio_device *vdev)
->  	}
->  	remove_vqs(portdev);
->  
-> +	list_for_each_entry(port, &portdev->ports, list) {
-> +		port->in_vq = NULL;
-> +		port->out_vq = NULL;
-> +	}
-> +	portdev->c_ivq = NULL;
-> +	portdev->c_ovq = NULL;
-> +
->  	return 0;
->  }
->  
-> -- 
-> 2.43.0
-> 
-> 
+Patch 2 factors out connected socket matching for reuse by the batching
+path.
+
+Patch 3 retains one socket lookup reference and socket lock across a
+bounded run of established STREAM/RW packets for the same socket.
+
+Performance:
+
+The measurements below cover both patches in v7. Throughput uses vsock_perf
+as the host sender and a custom single-threaded blocking receiver in the
+Guest, with the receiver on CPU0 and the virtio-vsock IRQ/RX worker on
+CPU1. Each row has 16 accepted, balanced AB/BA pairs and a fresh Guest per
+state. The fixed-syscall campaign was collected separately; each table
+compares paired baseline and series runs from its own campaign. The host
+uses vhost-vsock.
+
+Accepted runs also passed byte-integrity, CPU-affinity/migration,
+IRQ-activity, host/Guest steal, I/O-wait and swap, sentinel,
+kernel-diagnostic, and applicable perf-validity checks.
+
+End-to-end RX throughput
+(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+  4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+  8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+  16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+  64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+
+Fixed-syscall stress test
+(receiver recv() size = sender write size; Gbit/s):
+
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+       recv() calls (baseline/series): 1048577/1048577
+  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+       recv() calls (baseline/series): 1048577/1048577
+  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+       recv() calls (baseline/series): 1048577/1048577
+  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+       recv() calls (baseline/series): 1048577/1048577
+  4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+       recv() calls (baseline/series): 537756/525298
+  8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+       recv() calls (baseline/series): 276505/263947
+  16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+       recv() calls (baseline/series): 147233/132504
+  64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+       recv() calls (baseline/series): 50990/33103
+
+Request-response latency
+(ping-pong RTT, 10,000 requests per state):
+
+  payload  baseline mean RTT  series mean RTT  change (95% CI)
+           (us)               (us)
+  64B               121.067           120.977  -0.07% [-2.45%, +2.36%]
+  256B              120.733           120.809  +0.06% [-1.69%, +1.85%]
+  4K                123.161           121.525  -1.33% [-2.87%, +0.24%]
+
+---
+Compared with v5, the performance suite was rerun with stricter validity
+gates, including host/Guest scheduling, steal, I/O-wait and swap
+monitoring, plus QEMU affinity and migration checks. Runs affected by these
+sources of noise were rejected, so the current results better isolate the
+RX batching improvement.
+
+v8:
+  - keep patch 1 unchanged, including Stefano's Reviewed-by
+  - extract vsock_connected_match() in a separate preparation patch, as
+    suggested by Bobby
+  - use plain socket and packet-count variables and inline the batch
+    helpers, following Bobby's draft; move STREAM/RW selection and the
+    64-packet limit into the guest RX worker
+  - retain the post-processing state check and validation result handling;
+    keep packet counting in the guest RX worker
+  - rerun I/O throughput and vsock_test on v8; no functional or throughput
+    regression observed
+v7:
+  - remove the redundant buf_used + len batch eligibility check and the
+    now-unused len arguments
+  - drop the 64K byte cap and virtio_transport_rx_batch_can_add();
+    the packet count advances by one per packet, so the post-processing
+    check ends the batch at 64
+  - remove the sk_prot and psock eligibility checks left over from the
+    notification-deferral patches, along with the associated single-packet
+    fallback branch
+  - restore the original trace_virtio_transport_recv_pkt() signature now
+    that the batching path adds only one call site
+  - rerun 4K, 8K, 16K and 64K throughput tests after dropping the byte cap;
+    end-to-end RX exceeded the v6 byte-capped results at every size, while
+    fixed-syscall RX exceeded them at 8K-64K and was 0.34% lower at 4K
+v6: https://lore.kernel.org/netdev/20261127062700.29387-1-physicalmtea@gmail.com/
+  - keep patch 1 unchanged apart from Stefano's blank-line nit, and add his
+    Reviewed-by tag
+  - drop the metadata-budget helper and the rx_buf_full() batch boundary
+  - apply Bobby's receive tracepoint refactor in the batching patch
+  - remove the locked helper's batch-specific parameters; return packet
+    validation status and keep the continuation check in the batch caller
+  - keep sockmap eligibility checks at packet boundaries without taking
+    sk_callback_lock
+  - move notification coalescing and deferral to a separate follow-up
+    series
+  - update the performance measurements and add fixed-syscall stress results
+v5: https://lore.kernel.org/netdev/20261103041134.33310-1-physicalmtea@gmail.com/
+
+Jia Jia (3):
+  vsock/virtio: split socket lookup from locked RX processing
+  vsock: factor out connected socket matching
+  vsock/virtio: amortize RX socket locking for stream packets
+
+ include/linux/virtio_vsock.h            |   8 +
+ include/net/af_vsock.h                  |  10 ++
+ net/vmw_vsock/af_vsock.c                |   9 +-
+ net/vmw_vsock/virtio_transport.c        |  40 +++++-
+ net/vmw_vsock/virtio_transport_common.c | 207 ++++++++++++++++++------
+ 5 files changed, 213 insertions(+), 61 deletions(-)
+
+
+base-commit: 8df0638138d3e0344fd1fb36cf2d1ca1cf5028f0
+-- 
+2.53.0
