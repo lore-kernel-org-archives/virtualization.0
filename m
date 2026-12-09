@@ -1,101 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834058;
-	b=CDKx6yvAPC7fB0aoBU9rmknLcEPPWqwq1uYF2bgqBK/ptFORTpjs5zQTZLmW0d8Z3vlB
-	 XgHgn0iEKUOrkvmlS7F9f7UOkDpqFf1fj7cf67GXNu+iQC/GuYcVS01T9sjEpwtvf3oN2
-	 FNqiiswBwmmy4kKoDfFse9Bv+eTDjifuWujZZwNmAQl4Dmi9Nqoakg9VazoO8FifyHRZ5
-	 heDG1eQJMF7ryoSwBVMIDvbnoNYc0BywbilfIdUq2aA3/J4yE+syEVXndzkAzSPSHtVk5
-	 3AzL+F5q7mddm4AxI6hHrKZuQhu7r3SOOSnB/G2uypR18Ek4mGU+1cuj3t0jOFh3rhw==
+	t=1796834474;
+	b=G0cR72vLcCQWrEehql6DxbI33jgLKi9SvFGd9kSkHeiZsXDiXBoZ2FsF46op1Lk5Zz5c
+	 r/phhGLzbme/vaeAZkPe3zVsSDNzRFGyOumxrDsLiwavwbz0j5A18e78P95FUUcRkMJ3H
+	 O1iaEi64HcIkkQH5c1nPQLT6SPzC2/hXACmUj8wL3FMvhuWC37yuL84lx+QEYRmMZUgfG
+	 o3u91l0yE8Yg9VqHJpyocbBexTIFckfHfBogD+1lvjEnDyKdsL/Ct6dnptUghb8v+9jG4
+	 yCJFPT/gYqEQ2Jr36rocEHWODOqFR05tw0iwRerV51T+Zvvf2EWoBa+AZghG2GmCeRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834058;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lv0B0kzWojVShZklQ0ixHTmJqDC8x3jyMFKHbPV10Tw=;
-	b=olFKyWde7KlJvUUyS24WMk/fh8sRMx5vMpJyw3cRHHBRVn03AiV+1w8gQOESaMjqdFIT
-	 MnfjJigVgdN2CgSji92fnRChrYUFni78i1r5FJqn2m5fCAKzz8JvZ3eDKgOv6LVemVGpo
-	 TD5HNLckazHb0b4TyIhTNYy1PCiR7mhi2df9an5YQrqSJCuvM48OG/C0m1epWTsj8onog
-	 8IypY4XRVlrVQGFuBGNe1NQ3T7GEJqApOamqd9+ldT8a6n86EzK2s6exIvTebPzM8s5ZI
-	 B6FFSLs6dy9nnroa8YF8tf4Qd6skqxcmonfFZ1eaS9FxXTxSRIJTrr43D4FV3Q/XfIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834474;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Transfer-Encoding;
+	bh=R+XDtMtPcmFzMQoRXWUudf0u/k1VnAmB2fNhI6/ji1o=;
+	b=VD6lA9cXLjxP1QDLwyQKC8uioQbJGMchQrlOc5eMTA7viUHIl+2WbpJcW+OT0ja6SOwl
+	 wHDx1EH0J+mKH/zxVIU/iUx3oNruf9t2GEusSLs0JORR8yfAqKCufEMiYIBoMozEdeF9A
+	 ceW6vgyxR/KOZeo8ZgF/ugzxAdskD0MEwOIPVGy/0VIQiEFj9s7gHTd/TJrYXk+NrJ0uS
+	 V0nYObsWk5+08lwcwAlKgMlp0YWL2luLMwsLd/Vjcs1B5jz7Ryj3qz7rq2oOBPN2GCGd/
+	 OcogVPdF6a3CNjFtx/c7oslT7mWlOIDBoAl9n4KSvj3n8u6YwSloWV/eroa8gNtgUag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pzWVvgg5;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GSqNqwRl;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB74606A31D
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 16:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB74606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DA4606A31D
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 16:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38DA4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pzWVvgg5
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso10050025e9.3
-        for <virtualization@lists.linux.dev>; Wed, 09 Dec 2026 08:34:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796834055; x=1797438855; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lv0B0kzWojVShZklQ0ixHTmJqDC8x3jyMFKHbPV10Tw=;
-        b=pzWVvgg54Fy8N+smlSh7WNrn3VPMfmxHxBj5v0nemfDIs9sshZzZ5/HsIFEUR3htlD
-         nHx5FY2UVvUC0aJ3ap6EbfLJoqmT4W6PDZuKEDc51i8384QdUqTkk2bjhCZPIshN3Kqw
-         b9iurhNOIQwbM9nO/XISB3hEzDe6QTNIfT1yV4st18b+yRnkUA2QaSNOWxxMCDgwf4br
-         v5ya+wCxBpuyxq0v0x5w2IRhYSTn6mim6ONF2vMQnbL5oTUuFU4xhYEJIhZpM5v9raw/
-         iNvUiY1eOrKBRRbzm5I+OQB56QHQ5wjA4YZnhmJz8JsoW+L+u+Ald4aPFoPGIlgk/H25
-         kC3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834055; x=1797438855;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lv0B0kzWojVShZklQ0ixHTmJqDC8x3jyMFKHbPV10Tw=;
-        b=W4q/Wmo+SQrE3EJeZrJVEZC0/l5wcHIf0EyYA6RS474qhNr2Spnn/xKJ1ZBFnOgDK/
-         t26cqX8Xxbk5DmDKY3eb/XiRwJ3d0Ub3Y/j2eSrOpGD441aWOtVrr6PevUF2qf/ZUwmD
-         WwNuuqjJkVsLGLvRn3WGSfKf8YvDRzW5k4LSgzoaUmFc0PTq00hhDWNhNSUWt8UxrK53
-         jJBifG3NrBtbvcRNjOvUSP2TGU9aWlHz32jUKson25tq/IkwnSEj65vdB/z5iXUVRG5y
-         rJkrdT1+1YBxlxJlSBtw6r9SJ7aOdPQf7WVFfNO7kwJx1P5ui8Bewc8Fc205JrbR6D4+
-         Vy+g==
-X-Forwarded-Encrypted: i=1; AL+hErF1j3k5yRzdOq67QW3pKIdg9sSkEuWk1xip6bCAoEP4RNMW5Vz7AmvRfagL0in9rxQQqqPOKKsSDAiZePD/AA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/0NEHZHx2mE9KsOm1Nxi6VszhjhgWCF7/tsRt/vpDzv9Ym3Fus
-	W4skNwGsK3kfJc+75TqitmYjTO/JBtHjte0wTxnF/ueVqxNPXb8qTTPNST6KuEIJZPM=
-X-Gm-Gg: AZFdTZdW1V2q3cNnJYJq8+M6EcWB35GrAtxaMszyvtLE2rpYkX2lJlsDA4iQtvg+eEU
-	jpL/dmQJI67Jflt+03iy3D03gwfzks/G88PqV0te2S7JEbpXWdr1Afv+gJ7+Z3x0sAyoXN8N2qv
-	nrEQXjIN+gnQIEGWz1nEGskigGoRaS3nYNK1GrCNM78l8AXu6mRw31DsFhP0gPfyFseH8eGj3Og
-	+JA2g4rNyeHw5aHlKQGhQR+uniuPwcrvu+JgQCU68OmNC6Dhl/UOH7/SVMOpKlgRkFDPPXnXzEk
-	qfjRHnRZslcOilWfgkN+9R4jSMyB0doiwFV3FlUzgJGFDrxsm0u6+EneOypY+UWTwbjp94An7Wi
-	FqHhPTyz1lkW6NAnyiWuIdgVv3nLdsf5jy/ci0FtdZv+3g5iVKMEHatRj5mVCw3WGmerF6mpfsC
-	u1TvbX3WmJiYojooNitw8qItzMfH8jdftiAPXdMpnBjZ7pg5J6T3AjbiRk2n/yFssTMQaejajgt
-	wv/aOtGDsqyfOlVWAOrgr/mKNZ3SbMemyplcacFL+elg47lXS7DRX10HqoX4bqlFrKI3xR8AvnV
-	mNT57ivk632lWsE7/0El2OnfDlW817QvDZy3Bt6QpDGAotg=
-X-Received: by 2002:a05:600c:4e55:b0:4b8:4af2:88b3 with SMTP id 5b1f17b1804b1-4bc0ed3d200mr64819195e9.22.1796834054876;
-        Wed, 09 Dec 2026 08:34:14 -0800 (PST)
-Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm7866027f8f.46.2026.12.09.08.34.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:34:14 -0800 (PST)
-From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
-To: Gonglei <arei.gonglei@huawei.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	lei he <helei.sig11@bytedance.com>,
-	zhenwei pi <pizhenwei@bytedance.com>,
-	virtualization@lists.linux.dev,
-	linux-crypto@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GSqNqwRl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796834474;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=R+XDtMtPcmFzMQoRXWUudf0u/k1VnAmB2fNhI6/ji1o=;
+	b=GSqNqwRlOvfJmey0oWdYwP56U5DGEfv3gMW4KeLus0VfyWWRZzV1ykoU7ehS5idCzWJWvM
+	W/b7oAbYKWxMveomRh40X0P1wBF1+aYRh8FV/zb4xaZTePnpLnzpzcq+jK0HQiKqojrn+F
+	kZjIN9vAh1TlHoBDCOieEvRytdU+rCs=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-532-TfbComjCOBW_2va0JngVgw-1; Wed,
+ 9 Dec 2026 16:41:11 +0000
+X-MC-Unique: TfbComjCOBW_2va0JngVgw-1
+X-Mimecast-MFC-AGG-ID: TfbComjCOBW_2va0JngVgw_1796834469
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 31DC919DDBFF;
+	Wed,  9 Dec 2026 16:41:09 +0000 (UTC)
+Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3E2511803AC6;
+	Wed,  9 Dec 2026 16:41:05 +0000 (UTC)
+From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+To: mst@redhat.com
+Cc: Dragos Tatulea DE <dtatulea@nvidia.com>,
 	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] crypto: virtio - restore the IV of a request the virtqueue refused
-Date: Wed,  9 Dec 2026 17:34:00 +0100
-Message-ID: <20261209163359.601162-2-jmhautbois@baylibre.com>
-X-Mailer: git-send-email 2.47.3
+	Paolo Abeni <pabeni@redhat.com>,
+	Yongji Xie <xieyongji@bytedance.com>,
+	netdev <netdev@vger.kernel.org>,
+	virtualization@lists.linux.dev,
+	Jason Wang <jasowangio@gmail.com>,
+	Maxime Coquelin <mcoqueli@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Subject: [RFC 0/4] virtio_net: send coalescing CVQ commands without rtnl and allow them in VDUSE
+Date: Wed,  9 Dec 2026 17:41:00 +0100
+Message-ID: <20261209164104.205631-1-eperezma@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,41 +83,96 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-MFC-PROC-ID: hQzv554WQ-YiWzqMy1BDYT7cBZV4njtj6tYfRvaZXlA_1796834469
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-__virtio_crypto_skcipher_do_req() replaces req->iv with the output IV of
-a decryption, its last ciphertext block, before queueing the request.
-When the virtqueue is full, crypto_engine retries the request (-ENOSPC),
-and the retry decrypts the first block with that wrong IV.
+VDUSE does not accept VIRTIO_NET_F_CTRL_VQ since commit 56e71885b034
+("vduse: Temporarily fail if control queue feature requested").
+virtio-net waits forever for the device to answer a control virtqueue
+command, often while holding rtnl_lock, so a userspace device that never
+answers could block rtnl_lock forever.
 
-Restore the input IV when the request is not queued. Updating req->iv
-only once queued would race with the device on an in-place request.
+This series stops holding rtnl_lock while virtio-net sends the
+notification coalescing commands, by moving virtio-net to the netdev
+instance lock, and allows VDUSE devices with VIRTIO_NET_F_CTRL_VQ when
+they only use control virtqueue features whose commands are never sent
+with rtnl_lock held.
 
-With a virtio-crypto device throttled by QEMU, 4432 to 6522 of 8192
-concurrent cbc(aes) decryptions came out wrong, none with this patch.
+- Patch 1 converts virtio-net to ndo_set_rx_mode_async, which the core
+  requires before a driver can use the instance lock. It follows the
+  IPoIB conversion: the callback only schedules the existing rx mode
+  work.
 
-Fixes: 4e0d352af04c ("virtio-crypto: enable retry for virtio-crypto-dev")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
----
- drivers/crypto/virtio/virtio_crypto_skcipher_algs.c | 2 ++
- 1 file changed, 2 insertions(+)
+- Patch 2 protects the DIM profiles that ethtool updates with the
+  instance lock instead of rtnl_lock for drivers that use it, so
+  coalescing can run without rtnl_lock.
 
-diff --git a/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c b/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c
-index 3ca441ae2759..53995b400834 100644
---- a/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c
-+++ b/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c
-@@ -455,6 +455,8 @@ __virtio_crypto_skcipher_do_req(struct virtio_crypto_sym_request *vc_sym_req,
- 	return 0;
- 
- free_iv:
-+	/* Not queued: undo the req->iv update above, the engine may retry */
-+	memcpy(req->iv, iv, ivsize);
- 	kfree_sensitive(iv);
- free:
- 	kfree_sensitive(req_data);
+- Patch 3 moves virtio-net to the instance lock. Interrupt coalescing,
+  ring resizing, RSS and link settings, and the ethtool GET operations,
+  no longer hold rtnl_lock. set_channels keeps it, and so do XDP,
+  features and MAC address changes, as the core still calls them with
+  rtnl_lock held.
 
-base-commit: e1ec0b1e859b0f2261d64b3db95991c2da627af4
--- 
-2.47.3
+- Patch 4 allows VDUSE devices with VIRTIO_NET_F_CTRL_VQ together with
+  VIRTIO_NET_F_NOTF_COAL, VIRTIO_NET_F_VQ_NOTF_COAL and
+  VIRTIO_NET_F_GUEST_ANNOUNCE, using an allowlist so new features are
+  not allowed by mistake.
+
+The check uses an allowlist: when a device asks for
+VIRTIO_NET_F_CTRL_VQ, every feature it offers must be in the list.
+Unknown features, including future ones, are rejected, so a new
+feature that sends commands with rtnl_lock held is not allowed by
+mistake. Devices without VIRTIO_NET_F_CTRL_VQ are not affected, as
+virtio-net sends them no control virtqueue command. The check can
+become a denylist once virtio-net keeps a reliable list of the
+features that need rtnl_lock.
+
+The next step is to allow VIRTIO_NET_F_CTRL_MAC_ADDR and
+VIRTIO_NET_F_MQ. Coalescing goes first because it needs fewer changes.
+
+RFC:
+===
+A VDUSE device offering VIRTIO_NET_F_CTRL_VQ, VIRTIO_NET_F_NOTF_COAL,
+VIRTIO_NET_F_GUEST_ANNOUNCE and VIRTIO_NET_F_STATUS can still make
+virtio-net hold rtnl_lock forever, blocking the network configuration of
+the whole system. The net core takes rtnl lock or vdpa lock and wait for
+the workqueue to finish:
+
+- ethtool -C keeps the netdev instance lock while its command is stuck.
+  Closing the device, and unregistering it when the device is removed,
+  take rtnl_lock and then the instance lock, so they wait for it with
+  rtnl_lock held.
+
+- The link announce acknowledgment is sent from the config work, and
+  the DIM work sends per queue coalescing commands. virtnet_close() waits
+  for both works with cancel_work_sync() while holding rtnl_lock, and
+  virtnet_remove() waits for the config work with flush_work() while
+  holding the global vdpa_dev_lock.
+
+These steps reproduce the issue with a VDUSE device that does not reply
+to those commands:
+- ethtool -C eth1 rx-usecs 50 & # VDUSE never replies
+- ip link set eth1 down &       # waits for the instance lock, rtnl held
+- ip link show                  # hangs
+
+Maybe we can break the device after a timeout only in these teardown
+paths?
+
+Eugenio Pérez (4):
+  virtio_net: convert to ndo_set_rx_mode_async
+  net: protect DIM profiles with the netdev ops lock
+  virtio_net: request ops lock
+  vduse: allow the virtio-net control virtqueue for coalescing
+
+ drivers/net/virtio_net.c           | 37 ++++++++++++++++++++-------
+ drivers/vdpa/vdpa_user/vduse_dev.c | 41 +++++++++++++++++++++++++++++-
+ lib/dim/net_dim.c                  |  8 +++---
+ net/ethtool/coalesce.c             |  3 ++-
+ 4 files changed, 74 insertions(+), 15 deletions(-)
+
+--
+2.56.1
 
