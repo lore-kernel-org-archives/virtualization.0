@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796800384;
-	b=ti2S1GY6jK1Rs8D0Ao4lqNM1Ak7q2BUYkmLJ5bqDiNqk6glAYzo1s2WW0TIDmULLHdIG
-	 u2Gx9bONz2JsGNOqRwZuXR922D42bw6xIhzo90JMZkTjey6e5F6nv49TDDadBdY/ZmK/L
-	 a2e+3AruGxQnYsTvBPYYKScCKQgvreZWTpOBcQ7MGSZvrRK4LfFcb3wwne8iBu3wWnvQ1
-	 IB+NQk11Tq9PKfIzFJvepDkJ0+iiychWuFscAAr98Y5uc4TXAaXso6k9FmBM82KGBEDBz
-	 lgDYcAbwUrNsAEmZvuFgq/c7Mm3hqPlaTEGZnZBqsMbteB7aLrxebb7Ox48bQW/zGsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800384;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ElLjBWgqXzv7Xr3nttpH5poZ/MUaxXJK+K7CJyAlFq4=;
-	b=eUvwUtKIHK2sZdOXFFFdOCL5bIj88dUKCX43qg0roZOaYDti3Yfjn3L//4lBJ5J5dUM7
-	 3zdetsA+ZZ48b2KRmGkfub3F/n/x5ktYsDqzk1bPj9umFufr+RnR3COUDkjDotS/0Uwuj
-	 r75o0t7OvEFgAfDFUPWr/1ufGPAllAAsueUQyJVGlBy2dtVfHhv//LJx+eG9QHUoj0jVC
-	 bt+7Vxrf26NXiX/oL5As1f87W5rhgq+KJ8eIqezefC3I/eDj06jddaGX1l8VWiGiKOfpu
-	 zgM9lwb819kC+sfFXM7RZ1Q4cQy6Rxu//wO4NFGAOekGDXRyXe1Sr8Kp8VRtD1gfFhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="afgnG/8H";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.4
-Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010004.outbound.protection.outlook.com [52.101.193.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796801265;
+	b=47vEwiQwFLATRuPPTLEPUvGw/ke0MNLTQazPiw/jpTXuVT4SE1aMsPKxUnOPZDakRxH6
+	 HlNoVBQOLfDecZo3VflYzY9Rp+RWw5ZapBHX+l0OX8JTzhz+iAD9hj+DVB57qJCjF1Jnf
+	 rmxvW5BiWRS5M47ybEouTWVxR0+FitNhge1LnyicD8na924svO4WJvREPa4bhoTc7NPgT
+	 k9S6NPG7qWjCLPnLedWiY7HgIdBm8SaHwMjcuj2GOTZ3J5sl3u82iIe9HQs/zQJzqpqFa
+	 mCaAjusex3cgDYeQqV2SKpj5MxAIyOUp2MkezYdKt4kTP/Am5S6WhRcCJOuC2UY3Bog==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801265;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ChgizF8rRKB18DY2xO+kUOiEGi7M3R3UQw3uV1XqEfI=;
+	b=NQE2dQPLhi6L3BghBtNC1ViPgDndIHEEaMbcYTmuUh4f4FQy8u+thCF+0WXmvr1PFiUi
+	 GXRzzumULQH0York5qBKFViq235A803VAv7139c94JveRpLtnYyPdnaIlyZp246eKDogV
+	 fTFyphPDcw2K53urGpEvbzLxhsTIYArvtTOPlpgxZ9lWAiSFo8k4PTBZCNbjXg5O8qlR6
+	 QDqADpET1l/sKh/FEaunQa0Zha04VII6W/Ggv27OaUrJLYGZRqpI0YMROjKdwtsH79e+K
+	 5SIQSiW4PEY9yPfXo1uta3Jnd3x70/oVfkwZeKaynAf0ROnwVSiubnzKD4GqWTm5eSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4f1CsJn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BB8606A334
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 07:13:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09BB8606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4C1606A31D
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 07:27:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=afgnG/8H
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SEpL8W0kV3d1NBe5ETyaBHSLAbY4mN8l9w66SkARpVnLp59StVhRJnlWSGAKe4p43Rsmm1gt7sKX6A8oxuZrRQye30jYhxnuTfhCX2wJGBNDX/srM90PskbaTcYXcE/jPm/YzphEQbzXFmnMHHJWkHcaAdoy/o0sgSY0DsnX5oJmZWUR6nF+n2vcjjImhkvZvMt0ptbJYbq60/ko+rxiR5CiZFKTUuWtQV/YqcEan0it6p19QIrJ9YPko2R6UEtkRMC/nXNbszP3gM6EP4F60lvg3AbUVJah6TkcKs9iOshFfQJoT01GvIzvk9vhfDPC1VPVhkOHJsynJp8LGVWehQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ElLjBWgqXzv7Xr3nttpH5poZ/MUaxXJK+K7CJyAlFq4=;
- b=W59zuAfhODdrXhJbPhLPnCG6G7cpNh1mO/jlgYWkEKbMwAz15RDxiVgATmPSVznnty4GpdqKY5kSPv4mQh0ehfPiIfeFtIN953cqageKg/xYBDDYcFdxznLBQ85zGdgdPUWghyPzqePzj9/nhO+gGluI8Ys4vWErR01xzufffYgxlyxtc7QwnrTdf/i91Vs86pvAHUofgk61Mg24ZejuXrBkZw5TaWvj0uJB0mYOwNDkkK1th2OmfUmrCXqOZnbrMu/vrCzh/hd/Qjj02wSIDNRBRyvcK7OWC380zwp8X9+vFFsTK8jHXNOIR2Ye5VAzr9P5A+hyvL1mQ7F+lPJV7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ElLjBWgqXzv7Xr3nttpH5poZ/MUaxXJK+K7CJyAlFq4=;
- b=afgnG/8HXw4AoscnLvjYQatSFYQmSJ9LJSiVjqqB4+kUxM7He8feLj+uH30CAesSP5udYh7mYYavq5lQLSyfuFULovuALsfELAFxfN7kglGufVLENsslJul1KuwWxiASCdCQyFmv05tqLV/Tq5IEJkqCCHCOnqxQdtCxv3zg3GOby9UqdR2PMpphOz0HWpr0Fi3ZPtvwQs0eeqpaT9a7oRrrg4cbi60YI0UkV5iLk2KMavWuY5ypZGDriGA4Cf3GF7cusQZWxuj1F2z1zBYOA+wcAg5bml6w48X6GMrm5bpU7KwRmCkZus1K1iXchhuXvQzA63xoPXDjG5pCfere8Q==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by BL3PR12MB6595.namprd12.prod.outlook.com
- (2603:10b6:208:38e::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 07:13:00 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 07:13:00 +0000
-Date: Wed, 9 Dec 2026 15:12:53 +0800
-From: Richard Cheng <icheng@nvidia.com>
-To: mhonap@nvidia.com
-Cc: jgg@ziepe.ca, yishaih@nvidia.com, sumit.semwal@linaro.org, 
-	kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-cxl@vger.kernel.org
-Subject: Re: [PATCH v2 4/9] vfio/pci: Refuse ioeventfds at an unaligned BAR
- offset
-Message-ID: <axj-8ISeZ4AIReMA@MWDK4CY14F>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
- <20261206123843.1727988-5-mhonap@nvidia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206123843.1727988-5-mhonap@nvidia.com>
-X-ClientProxiedBy: SG2PR06CA0246.apcprd06.prod.outlook.com
- (2603:1096:4:c8::25) To LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4f1CsJn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4431F00936;
+	Wed,  9 Dec 2026 07:27:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796801265;
+	bh=ChgizF8rRKB18DY2xO+kUOiEGi7M3R3UQw3uV1XqEfI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=G4f1CsJn3SjGINAgf/uRazIgHq2aSZjxahw/hrdSwPmxFeD94hs9c8KmFKnDu2prp
+	 C51LE2JB6a+YkPcB6plyCMxkFe7a2yPiUzf7+Ul9GR1kZoaH6KiXQSfQs4kKFJQDYA
+	 /nSUlyfqV0nZDh3HgD0iOcskNtj5v55uQrqpa7TkUj7UnQnqWGIy1MEYSwvtWhpAOH
+	 t27vxP3aT0FKPJESFCuw4WJ4OiWZvmhO2jsPoS+6TZ5FgU/VcqhZVIeEqBPHH6wRgs
+	 A9YEVAyLedQyPLYQoOdQlfwncbD8JoQh0NfQ0iGHYZynI/IKFX3C1hSCnwEuBh4gYE
+	 KEIJU3smLtxWg==
+Message-ID: <sashiko-outbox-258246@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] virtio_console: don't leave dangling virtqueues after a
+ failed restore
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mingbing Zhai" <zhaimingbing@cmss.chinamobile.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
+References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -98,100 +61,144 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BL3PR12MB6595:EE_
-X-MS-Office365-Filtering-Correlation-Id: e983a5df-ed53-4a70-63ca-08df55c3db57
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|260925021311599003|260925021911599003|56012099006|260925022911599003|261009223027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|22082099003|18002099003|11063799006|4143699003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	QdQ+BJnE5rw7LTDLk1OmbM+2BvuA8NZu/mpdsYg1eVJWgihX58P0XQ9naiNXRCgd49PnL4KYuz6E+WuSDQzl0qS4pjDBpIgcTH7uaNgXMk0gFYzwIY7o3Ul3qHWDofO7rkzsUJqTip/HyyCZs7JpfDS8XwsPxXNZ3Bh3xeJw/n+F+nuhwjb4vbRxjMwxk1SDA9DeRNf8vrDBTqbS+BeM21nkJlKV18BKEPv0H1CAGN74br2LdQE7+HqEjOFsmeqSY5KUVMWXZEWIUXSWWj3mqnbhyBvhfQzRUMNucpVsQat+V0dN7aJKRuGDgy0ifDuOGo0j9d9GJ0VPybtUV8xi0DzYGOD13HlphPPPvZEc859I48J8ae/8lmfd9UkSN7jfrTtAaVFTbW36ZxbzItgdwbzIfyR0N6uN0sXqusNgqAMxeQWz0WlucxvcZ4PlfhySV380BU9ictoPVmIwc9jsGjyy38/c+8EghKABfhmGM0gQEMeKR2a91L7HL0p9fZedMwRd26LDyd1eFbNaOIsC7khGr+t4mXJi5JuGGSDlsSoR2SiPYHYWgYyU0+Bvs55NNXv/G6id1N9anK7zh4iMAHjio4R/JrVqVOVpSpMcQvfFVc0wRjudgjVzf8w032ADGPkv1eLBUUfwyM+CVLFKhCOtFykfd5klQ1b2n8GiJHc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(260925021311599003)(260925021911599003)(56012099006)(260925022911599003)(261009223027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(4143699003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xZarESO9doaxkmRrWYh2Hw5kgn56ShVsuivKX2IkhehOmlJ02ompQOEFHYGe?=
- =?us-ascii?Q?7AKBK4Wv0uMPw2C7TpACYglz6Vg+TOyfnDVAkIp8nfTE7GZXZ7azRbrLUa3s?=
- =?us-ascii?Q?FwA/E2hLlMfzOiX+fh9WDSvG5vb72fxFKuyFduz0md65xi8qiqxTcWJLCNxC?=
- =?us-ascii?Q?/WTYq6nfrquUkYCO0vL6x0kCYH/g5thmV3VPPfTsSezYF78gTMP38OBrj5e5?=
- =?us-ascii?Q?qTaNd9ntCdwos0vZxqwTjqvtH7icS6ri97puRXwOdhysEZ02vpzwBmP+2XA6?=
- =?us-ascii?Q?dO9cMm478Xq4V+41M5O24g0f+/G9WgxIG0oVkCd6lF0USM26WbrxojcE9WAB?=
- =?us-ascii?Q?RmeL/d6GpeyXd6aOJABJEN1IqzI9NPZUq7K6KwqEiT6M6zTvtV2tbtVGWX9R?=
- =?us-ascii?Q?PIQ80wRFwrCOe+3OnQIdtUW5Sscq+7sUA6fjVfC+sRW4yqnll+1CR5Mjoger?=
- =?us-ascii?Q?ShoJBW9k5uvAHwqUjKO4/5kpGhJ/48cHay4KmopLx7RMtlGnwVfMgKkfyW+l?=
- =?us-ascii?Q?nDCnq5s3bkLD169/r5NQl8YcSWcBEC21v7V/LiIJS2Z8LHj7DQEVPB5J9Rn1?=
- =?us-ascii?Q?NpPGZMwSSw9hz4DvUBgFgxTtidfY7WRCcd3At7bVb4ujlt9S+LS1uSndvy7R?=
- =?us-ascii?Q?YKnTdQfp7wUHv/qxH+UQoqSY9kaLiOgiWc1kEUfCJZoVtmvyR94i9el1SS++?=
- =?us-ascii?Q?vDQehWczqh1m+jumRMgsIQTlwbBge2KMDZ0epyvxR4h0tPxXa04GJj+6VSDn?=
- =?us-ascii?Q?40oI+xpt57NofW90YQrChZkoU5huMN1jn0nmHcAzc5T1Tkvwq+khBJ6YZAjw?=
- =?us-ascii?Q?b7PG7cKzScfCHAb2vskjhrIH+luG+LT8Me3igA9rlkIcC/xkjwr8lx+FGHRh?=
- =?us-ascii?Q?BboboguY7QX/FbmS0V2PeFPdZ4pQmJ+pYsvxIhcm2x8m3aVIWJud1NJhjQXO?=
- =?us-ascii?Q?Qc9tg84ozkvEQ6KszcsKzBQSrwBALBPQFrrvY0hRsYJ/+O+EQf9MYhffHFOF?=
- =?us-ascii?Q?Fv0m4aGIKYMctYsO9sE6ZIvXUalFIHrIefyijas+4z2wKw7RPpLL7+rAIdaW?=
- =?us-ascii?Q?pU+ckBzxdOFyj1883QBaSvmnTjRZXvHlXvseiZgxoECXqZai7BRRsyryu1ZD?=
- =?us-ascii?Q?UFsNWRGo8ohXMTSIBHbH78k0lmV0lxq1/8xS+9FZvqLISJ/Hj21xJqxGrEZv?=
- =?us-ascii?Q?JiG3eDZ1FW0wKvle4JdE75F4q4VCfCnQT5KPoma8Y4SeF7Yy8Ng8YuwJjUcr?=
- =?us-ascii?Q?hFNjfF3zjiJDy2qtJr5ZZJCFPcN81kR1sobX/RpostgzZU4Z/eubAsVPfZgd?=
- =?us-ascii?Q?wfWmSRC/yZZlge+Ho+fs7EH29MWSioBCuVDzGST11dDQl46IVF7XgaVKWjc1?=
- =?us-ascii?Q?fLqoQ8tG3uV41+2zSiCzboM2m2k6nb6CKdAJO68Zc8yYJkLVuRkArg2m2wWP?=
- =?us-ascii?Q?t5qOwHPkl5mgwTq86yC3ulwvISGOigIrvf8QSRPBSlXA+imQipJzX8yEj2oD?=
- =?us-ascii?Q?hJd1Uli3VlSm47z04yCbfojKiCwVrPxBNVfCJdlPjOLS+qNbvD1w6YNM6MJd?=
- =?us-ascii?Q?xpdzQFkKgiQrNiZmsbIgO9sFMS8eiphTaYhfYYuYLo7BO7gpIsCpP8ashZ7O?=
- =?us-ascii?Q?ZKYUBmwzbVYndbgRdnesEDd1NyRFwXJ5O+D0Z9medmkM+0FBLGhvNFSjDBxf?=
- =?us-ascii?Q?68ZXYQ9K8CrUQ+hc6OLZ93281SXJEy9jEgNhtRisfPY5loESBJ564groIl2L?=
- =?us-ascii?Q?mTqRAxIPUg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e983a5df-ed53-4a70-63ca-08df55c3db57
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:12:59.9685
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: T9UYl+BBc96/uLpgqVvbSF4aUJccXucw8ieJdKtPX9XXUbiWltbZ33YSpJQEjKYedqg8Awr6F5w0C3eazSFO3g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6595
+Date: Wed, 09 Dec 2026 07:27:44 +0000
 
-On Sun, Dec 06, 2026 at 06:08:38PM +0800, mhonap@nvidia.com wrote:
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio_pci_ioeventfd() does not check that the offset is aligned to the
-> write size, so an ioeventfd can make an unaligned BAR access, which
-> vfio_pci_core_do_io_rw() never does. On arm64 an unaligned access to
-> Device memory raises an alignment fault.
-> 
-> Refuse an unaligned offset with -EINVAL.
-> 
-> Fixes: 30656177c408 ("vfio/pci: Add ioeventfd support")
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/vfio_pci_rdwr.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index df8848087681..5cd033b78093 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -414,6 +414,9 @@ int vfio_pci_ioeventfd(struct vfio_pci_core_device *vdev, loff_t offset,
->  	if (bar > VFIO_PCI_BAR5_REGION_INDEX)
->  		return -EINVAL;
->  
-> +	if (!IS_ALIGNED(pos, count))
-> +		return -EINVAL;
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] virtio_console: init_vqs() error leaves dangling vq arrays,
+  double free
+- [High] virtio_console: NULL dereference of port->out_vq in
+  port_fops_splice_write()
+- [Low] virtio_console: uninitialized portdev->c_ivq read in
+  virtcons_freeze()
+--
+
+commit 6835c9d82cf79eefdc3a24b92e64ba5fe907ba7b
+Author: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+
+virtio_console: don't leave dangling virtqueues after a failed restore
+
+This commit clears the port and portdev virtqueue pointers during
+virtcons_freeze(), makes remove_vqs() return early when portdev->in_vqs is
+NULL, and adds NULL queue checks in buffer and control-message paths so a
+failed virtcons_restore() does not leave dangling virtqueue pointers.
+
+> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+> index 69046ae583ba0..44c931f4b5a35 100644
+> --- a/drivers/char/virtio_console.c
+> +++ b/drivers/char/virtio_console.c
+
+[ ... ]
+
+> @@ -1962,6 +1970,9 @@ static void remove_vqs(struct ports_device *portdev)
+>  	struct virtqueue *vq;
+>  	bool multiport =3D use_multiport(portdev);
+> =20
+> +	if (!portdev->in_vqs)
+> +		return;
 > +
->  	if (pos + count > pci_resource_len(pdev, bar))
->  		return -EINVAL;
->  
-> -- 
-> 2.53.0
-> 
->
+>  	virtio_device_for_each_vq(portdev->vdev, vq) {
+>  		struct port_buffer *buf;
+>  		unsigned int len;
 
-So we can make sure arm64 alignment issue is good here, but I think this
-applies to all architecture and to I/O port BARs too.
-Where in the spec or any architecture says that unaligned ioeventfd
-that was accepted before should now gets -EINVAL ?
+[Severity: High]
+Can this guard still be bypassed after a failed virtcons_restore(), causing=
+ a
+double free of portdev->in_vqs and portdev->out_vqs?
 
-Best regards,
-Richard Cheng.
+When init_vqs() fails (for example in virtio_find_vqs()), its free: path fr=
+ees
+portdev->in_vqs and portdev->out_vqs without clearing either pointer:
+
+drivers/char/virtio_console.c:init_vqs() {
+	...
+	portdev->in_vqs =3D kmalloc_objs(struct virtqueue *, nr_ports);
+	portdev->out_vqs =3D kmalloc_objs(struct virtqueue *, nr_ports);
+	...
+free:
+	kfree(portdev->out_vqs);
+	kfree(portdev->in_vqs);
+	...
+}
+
+Because portdev->in_vqs remains non-NULL, a later virtcons_remove() or
+virtcons_freeze() will enter remove_vqs(), call del_vqs() a second time
+(freeing an already-freed IRQ in vm_del_vqs() on virtio-mmio), and double f=
+ree
+both arrays.  Clearing portdev->in_vqs and portdev->out_vqs to NULL on the
+init_vqs() error path would make the guard work as intended.
+
+[ ... ]
+
+> @@ -2210,7 +2223,7 @@ static int virtcons_freeze(struct virtio_device *vd=
+ev)
+> =20
+>  	virtio_reset_device(vdev);
+> =20
+> -	if (use_multiport(portdev))
+> +	if (portdev->c_ivq && use_multiport(portdev))
+>  		virtqueue_disable_cb(portdev->c_ivq);
+>  	cancel_work_sync(&portdev->control_work);
+>  	cancel_work_sync(&portdev->config_work);
+> @@ -2218,12 +2231,14 @@ static int virtcons_freeze(struct virtio_device *=
+vdev)
+>  	 * Once more: if control_work_handler() was running, it would
+>  	 * enable the cb as the last step.
+>  	 */
+> -	if (use_multiport(portdev))
+> +	if (portdev->c_ivq && use_multiport(portdev))
+>  		virtqueue_disable_cb(portdev->c_ivq);
+
+[Severity: Low]
+Does checking portdev->c_ivq before use_multiport(portdev) read uninitializ=
+ed
+memory on non-multiport devices?
+
+virtcons_probe() allocates portdev with kmalloc_obj(), and init_vqs() only
+assigns portdev->c_ivq when use_multiport(portdev) is true.  Freezing a
+non-multiport device will read uninitialized slab memory at both checks,
+triggering KMSAN reports.  Reversing the operands to check
+use_multiport(portdev) first avoids the uninitialized read.
+
+[ ... ]
+
+> @@ -2233,6 +2248,13 @@ static int virtcons_freeze(struct virtio_device *v=
+dev)
+>  	}
+>  	remove_vqs(portdev);
+> =20
+> +	list_for_each_entry(port, &portdev->ports, list) {
+> +		port->in_vq =3D NULL;
+> +		port->out_vq =3D NULL;
+> +	}
+> +	portdev->c_ivq =3D NULL;
+> +	portdev->c_ovq =3D NULL;
+> +
+>  	return 0;
+>  }
+
+[Severity: High]
+Can clearing port->out_vq here lead to a NULL pointer dereference in
+port_fops_splice_write()?
+
+If virtcons_restore() fails, open port file descriptors remain usable (and =
+new
+opens still succeed), while port->out_vq stays NULL.  When userspace calls
+splice() into such a descriptor with CONFIG_REMOTEPROC enabled,
+port_fops_splice_write() dereferences port->out_vq->vdev before checking
+port->out_vq or wait_port_writable():
+
+drivers/char/virtio_console.c:port_fops_splice_write() {
+	...
+	if (is_rproc_serial(port->out_vq->vdev))
+		return -EINVAL;
+	...
+}
+
+That immediately crashes the kernel.  Checking port->out_vq (or checking
+port->portdev and passing port->portdev->vdev) before dereferencing it would
+avoid the crash.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209071029.1626=
+-1-zhaimingbing@cmss.chinamobile.com?part=3D1
