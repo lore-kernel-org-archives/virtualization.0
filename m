@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841364;
-	b=0bDNaRehB495mqIXPp564kicjKPVT+vmvThB/Ev6OxZcpzLPKKYDgg8rOtrkMeHj/Mnu
-	 87uiMx7aLwETro5FhC3jcFYIKXeUCZFDQvni/onw9TNyQ8Pgu7CRGpW/sdQJYkKSvRWMr
-	 UQP9N6Fa/gW4ZXNmzUKI/D6cLkxun5Dzfjy3PADT8B0/rWaVRxgTcpkzXF/ZtkYIVIlW7
-	 aEkcqlvdBC64e9XqcAAIfrOGhN1NLid6sKDBBgWYpI6UwA5PgYkMS2mra/sInLI4scaVR
-	 5KKqnXcu5CK7hSjxetprXdBhIuipqYiaA8ckKc11UIUCcL567anYmGKHQ6KDanRWGqw==
+	t=1796844285;
+	b=d52DGcLaf7ANX64JkVMLcePX6TD45eAKpN0sw/T151XjkND5VDEdQmfm5MYOwlt1gmZc
+	 /bxDW8gqdi3qfegW+vplaDjjqP7WIlTbOZS7M5iWoUwHeFiKZsIOK6sqrUef3usE+er6P
+	 OH2W3d006kLaHcn7OZjmvTstYJ4ql3NfFRN8+fRhdTgvAgmPZ3DSzl63V7yQYOVPffBLS
+	 O4NgI9xserPMdIMVP6ydAWaqObS8hYgILVYOfoR/ikI8kgPYsboyxaMXR43nesdue2iyE
+	 dybEYGV0ZWoGvNr5Eq41V5P48O1lGnjtJCRsMFt3xYU1mgISGbStQL2m23IghfRcLuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841364;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=FEOAvm3SLb9Wc7NTMtxo1troSgxlwcVyAdVt7zRJn5A=;
-	b=XeH51iSMlC2ZrSPtBSC/vGdnaIQWdGX8rQ/fuB8WiWKUkM1Dh4GBcrISUAHui8lJGwqg
-	 iTamDHVKPky8VKRtyR8++Q26IvUvDQtM7r9Ari8weR8AHOppBN5pyNqGbtcwJFuzknOD1
-	 WeYg22WiidGEG+pACf5/gdPNKKhiTtUhgmJQnu2bFdvRV7VFRhs9UjHXK0wu9OGyerbTy
-	 hvfv0HtgbK5I+ddszH7y+xiYZIEW3Hb7PZSQzd/LeVhtykt/xmJNdA7fPJIG28Wfr7Hra
-	 k+k1xdCHfSR2dYYIRubgN6OcWqLqGZxkjlwBZQO5wUPIFUHl118uZ5Y7i01O7z80mlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844285;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aUlYcV2yHa/2nG9K0EVxUG/TNquuxpZSVLo5EGf8l0w=;
+	b=VzGgfAaBW/4U70djZ014uiLmFg2KgRWByoqsR6uZDBI8jwC/cSiab3ZqMkB5otRlN5oV
+	 E5CFuz4l9yNPHO5WxgbMBu962+PvjFoW9X1NOTHzsmJubgxo3MVfNyIntS0HBzHNxquW6
+	 /q4FhC+a5sV6A2SMkePIYiQxjs65DnOCStk9Dx0SyPCpu3PPfjw0ss441NHLEl/QGKwLx
+	 8AuiyY49qYb5V3cLh0/JQYgb+AGbnR5HmvUcq8n4pb/Jc9rrfCEbLgh76CVbtgv4S611G
+	 zI1I9de7CQgHyA+oEHnhf5gmLWtlqFSnYqIqMfywbui7NnLD1gNaa4qyJWXjA6l6UVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ndVpsSqd;
-	arc=none smtp.remote-ip=209.85.167.181
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=QGKX5qVM;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B49E606A32E
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 18:36:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B49E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EEC606A31A
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 19:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EEC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ndVpsSqd
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-57e47de950fso610009b6e.0
-        for <virtualization@lists.linux.dev>; Wed, 09 Dec 2026 10:36:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796841363; x=1797446163; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FEOAvm3SLb9Wc7NTMtxo1troSgxlwcVyAdVt7zRJn5A=;
-        b=ndVpsSqdFKjQ6G7Jk21jvIZQ2AsDNlgEi5nwg+EJC1Ayn554qxAeAnyry00nOV/S9t
-         inLRC9lyxFGVuI2uVQUqcNln15rp5iCFBe+R/m4qWMtg1nzKyvgI5e/ShdKFmls2b7+f
-         AadPpe2k/E86UEu2+HTAvCO8U+PfCORgYD2qtLZVo0ApTajDC4virqpXvB/5ZcSCYWyZ
-         bHPYr3+L6ZRy6xCmfumkSQV1PBWyhS/O7ialT/VS/1JXURFl39XF4eKY3FVStPHMAlh7
-         fdrleY82jv+J7iVJQ31chNQkeR+mQdu/1UxcVmjThC4vClOOopvCXY7747Bu/oKs4Msw
-         snZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841363; x=1797446163;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FEOAvm3SLb9Wc7NTMtxo1troSgxlwcVyAdVt7zRJn5A=;
-        b=zHuDsC489uvUKOJayfOvLofffeA06kZoNuj9Pn6XbgHP6B3h7tfBN6yNRfi7mSsrJs
-         TBQymGedmOw9wgYFVi5atfZ2X6eJg9yDmao5Q42im9v4/CZgD7jVwuiJaNSQ3IdDwk32
-         oi3+7YPU+A7OpvWABvdIWuqWXzCbZj2MsbRRRudJz1u3n7E0+3wjFruefvRw0DMJ0O+U
-         LyAWoYc+mh1kRSLHryWRCaQYFKHK51f8ilspkYhXu1YfHaceSUKCWu7Exz78q6OKPohs
-         QsBea6wiytni+TxmXRmFeIPibmxoaMw6Gfu9rw2TOZ2w0R2w8d/ZcGkwQ76LQUxgRe6D
-         SbOw==
-X-Forwarded-Encrypted: i=1; AL+hErHFYWUOUWOcnh1kH2viAe7t7zbXnWsamgGCgNNPkcl0cCRGZCYEsK/fUFTZJwUIMAs1Q5GeoPP7mHtfscRwiw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHoyQWKiBYunpJd1N8AsF0Gzg46KK52zCBDVM/53IW+rQDwrOFA
-	c29yZK2Ckl65l29YE/iTnNsPOXzwqpLdeagisjUG0lMrGJioYv0/t5CBUCmiDaFIDHiqIk2q3B6
-	p/s8nx3I=
-X-Gm-Gg: AZFdTZfd8q9VIA+Euc2g25FJPku6Flt9Yt2OnZzyanBYt7bKBCXG5BoAq46ZvIiqjpn
-	PEbKizxJRTHi7lO0BNVPd42+78xLvZ0aU1xYUXT/J/G8gwHRLEOCNDte2pfi4OzNv5FV3zBj7o7
-	y86R9kdQ0w+bRZdU6WYqDPUDXdEOe1D7qfqE1awdeRIMenvhr6RA/buviEshZgRqomJqOXHrQAJ
-	FDB0EhEYHMlyJSZOXZx8ZTY+38gjlBPL1nAvpf3yjtAhUhX8Giu8IPzv4e+SPgCIICfxvbHddoW
-	0ntVRXj5C0R8a5StlJB5BW0U/CDBx851Tg8SsGmymhXOGauzIT5y2lyPdDf9URVxXq8Qwp6FhJX
-	ydEXirgIewG5NAkgzPbk1Mlkivy+X8sYiT2M/VGYwUm2jhAWpbd+i/faUUGkBMtyRTZBdMHgFgq
-	KhUoLgppYYnIvjv6S0PFLiLIS3ZVehvUlzueHBUGHH2sAWrPVkTqhEoA4rF8oV3zEUXiuMKj80a
-	0hx+ZE3mD8P5P4cJDYIFu3sJ4VXgxcDiCBAG23sWGpq9fIrRSWQXBopIAkntRV57JRKr6exuZ/n
-	Df5JuFazvLvVhBPWwoQNw9JjkyWlCVh0qDFREY0kCNrv0S6vY4oGtgdi90W6YuNmVDMbxa1WKwI
-	dQV/ni4h12WY53dYHKhd44HehLt5tEtXjmADLbvZvPba2ctc=
-X-Received: by 2002:a05:6808:1507:b0:573:6545:91c4 with SMTP id 5614622812f47-57f93eb06bamr3141616b6e.24.1796841363488;
-        Wed, 09 Dec 2026 10:36:03 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9609a09bsm2136306b6e.14.2026.12.09.10.36.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:36:02 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-Date: Wed, 09 Dec 2026 11:35:53 -0700
-Subject: [PATCH v2 5/5] vduse: honor IOCB_NOWAIT when reading requests
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=QGKX5qVM
+Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xbNHH-002NrG-Nu; Wed, 09 Dec 2026 20:24:35 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=aUlYcV2yHa/2nG9K0EVxUG/TNquuxpZSVLo5EGf8l0w=; b=QGKX5qVMh0/TkfUmivq8ssa1KA
+	C+9EqQu4qBvertECMpI8+p2xfphqi4NadIOTlX0khO+fpB6X0akmawY7JCmAcTdWvQRgk3aJMGCEH
+	7gYaO2DwyzrUEnX9KQhk53SZ50JU3CGsVm1twR/0IazGAijff5mYpgGfNGYfb6CUVjnrwtTLGbfhv
+	lsfVJFOvFyJl7uhERH/mvz9e61KXcpaa94lN5J3e586sCF0wLrWBBgNb3TtNInu52WtZtqepdYXEZ
+	pkUbvqmEZAv35e0zVKxtA7fpk7aHByDNlNJ8KqBo5zGIWNeGXYUiBCKcIInrE1wI29E9SuoHH9V5u
+	TmAREU2A==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xbNHA-0001a3-NQ; Wed, 09 Dec 2026 20:24:28 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xbNH9-001aQy-FZ;
+	Wed, 09 Dec 2026 20:24:27 +0100
+Message-ID: <68572056-505f-4f8c-85af-1c1030206f28@rbox.co>
+Date: Wed, 9 Dec 2026 20:24:26 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -93,57 +66,43 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-nowait-vhost-v2-5-4fdb58124b3c@kernel.dk>
-References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
-In-Reply-To: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, 
- Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>, 
- Stefano Garzarella <sgarzare@redhat.com>, 
- Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev
-X-Mailer: b4 0.15.2
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net 1/2] vsock: clamp SIOCINQ count to INT_MAX
+To: ryosuke@ikotaslabs.com, sgarzare@redhat.com
+Cc: bobbyeshleman@meta.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
+References: <cover.1796693971.git.ryosuke@ikotaslabs.com>
+ <d3c53e7f6bab7d0c42d2874da22d2a9bd1407bbf.1796693971.git.ryosuke@ikotaslabs.com>
+ <d7e3373f-6ac4-4b86-9c7d-c34c75cd1a47@rbox.co>
+ <CAN2NGG7PPMH_9K2K-MJtVmEee_dgCPFT9FA+PwMhrPHeM5nbUQ@mail.gmail.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <CAN2NGG7PPMH_9K2K-MJtVmEee_dgCPFT9FA+PwMhrPHeM5nbUQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Treat IOCB_NOWAIT like O_NONBLOCK when waiting for a request, and set
-FMODE_NOWAIT on the device file so io_uring can attempt reads inline.
+On 12/9/26 19:18, ryosuke@ikotaslabs.com wrote:
+> Hi Michal,
+> 
+>> Hi, are you sure you're fixing the root cause? This seems related to [1]
+>> which remains unfixed, as pointed out by Stefano [2].
+> 
+> They are related in that vsock still allows buffer sizes above INT_MAX
+> (up to U32_MAX on virtio), and the global cap question from [1]/[2] is
+> still open.
+>
+> I'm not trying to fix [1] here, though; I see the SIOCINQ wrap as a
+> separate bug at the ioctl boundary. Today a socket can queue over INT_MAX
+> bytes with valid buffer settings, and writing that count to the userspace
+> int narrows it to a negative value. A global cap of INT_MAX or less would
+> prevent hitting this path, but clamping the output fixes SIOCINQ today
+> without relying on transport or policy limits staying within INT_MAX.
 
-Cc: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>
-Cc: "Eugenio Pérez" <eperezma@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Cc: virtualization@lists.linux.dev
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- drivers/vdpa/vdpa_user/vduse_dev.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Okie dokie. My argument was that having > INT_MAX buffer does not make
+sense in the first place (since we're integer-overflowing sk_wmem_alloc),
+but maybe such clamping is legitimate for non-virtio transports.
 
-diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
-index f953353b50b4..69eac26a84ca 100644
---- a/drivers/vdpa/vdpa_user/vduse_dev.c
-+++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -389,7 +389,8 @@ static ssize_t vduse_dev_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 			break;
- 		spin_unlock(&dev->msg_lock);
- 
--		if (file->f_flags & O_NONBLOCK)
-+		if (file->f_flags & O_NONBLOCK ||
-+		    iocb->ki_flags & IOCB_NOWAIT)
- 			return -EAGAIN;
- 
- 		ret = wait_event_interruptible_exclusive(dev->waitq,
-@@ -1929,6 +1930,7 @@ static int vduse_dev_open(struct inode *inode, struct file *file)
- 	ret = 0;
- 	dev->connected = true;
- 	file->private_data = dev;
-+	file->f_mode |= FMODE_NOWAIT;
- unlock:
- 	mutex_unlock(&dev->lock);
- 	mutex_unlock(&vduse_lock);
-
--- 
-2.55.0
-
+thanks,
+Michal
