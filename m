@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827982;
-	b=Wp849iy8Sw7uhWrwIP6JVryyz7XwTd+s0D8dw8Q+BEq4IzcRn8L9cQijDnHnu+prnLNh
-	 DUZLouVt+CeEbtj7F/dwuPAtftKY4Ch4kHipnc7b2+3hVaW7WFi96xTKrWNlJ5Ni459tI
-	 nEWMEe7wgvIiScHsRTnQRqltgzzUSC1tQdyEjMDiqdzkKUqer3V6tlWtcD4/9oMA5SIHG
-	 dkm8fyJsejY2pbB6xvnVoiImxdSF4GXqwOXNw7e0yca5FN2T4dN+PzhE5eNSZba06QC7X
-	 jK0c4t2s1FgGPhe23o+BNOCue4j/9FvwSfdY9MoED2G67msjNGDImKh/qPbbVBfNu2w==
+	t=1796827988;
+	b=jD5kwzDs35pRWlTZuYhCGwoR189wzq6bu6a2q9GUsTRUgItKt2sjZ93YQP/WFnSPUXzH
+	 YLudnu3Bv23bstiGXOY2yqkvtZupzD9Wb9+PKW876G17QAqQ6SRnMbMoySuZiQhG0Gto2
+	 l78PRypPfP2w3ECxTahu3f7GZrxwIIazdacHrNlj3XYy99Q0nd9JOBEnUkaZWRZstv+Pw
+	 5VuG1x6Rcb+T1O9ke5eJigyEU+6InkAlQ5Kao3nRksZFRYDcg8TWwv/QQcT6RzrQZwM8o
+	 urQhO+w4IfuwLieEVMnAVmOhQLM3n/ngHzEFFhugQFLi+rCGxrkTuFTBoXCCSbtLC3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=maKflaiPp/YK1JfzITWg8f5N71eYZK+7tr9+lBawIHo=;
-	b=eA/iqlIefXOmr4k5VXWc7itEPf2WB31EHGBq5IZ6bgNJ0FrS5q33dvQsnFWfmhKLrziF
-	 AGTEVPf8MLO9IPkNLSIlLA1r3XeS1+n6BOftopTuRpZ4hu3hahNP8VjeU8139qKXbNGVT
-	 VgutnndHpxT0o3jLNqwnQgbqeUtxbTP8TwfSTcCn13lkCSnvtmvXzWXVM4iZ8trGods/U
-	 kdxWkw7ojI4rzsj8JRDZ4Er6eU07qzjk9MV0jP5av1FtVbycZdqtujiaItZymKyJMp8Ny
-	 0eI/0UKgha+PFuMtTeeUykkCdIcU7MclRMCnZARLSJB0IQQZJ/NpI+HU52XBL1eqhfA==
+	bh=y5mQzqONS8kudk721Od5JCcwuMojc1CHRdVhhXitCso=;
+	b=f5tQKjRzNUe0Ux0O4CuoCDtFUcpvSXzOHUPTEjkwJWocCi0iDQ/8hwIcGzpHB3MGA0+v
+	 V44VRrxRb5rhkNQEMaw+o+8b6XWDvVE6njYNL56winoRgUhBfzq99uvsuAYNGHSzLJLUr
+	 nKbCaC79+ikBKbk0/EC6bTmaSPfbx8An1ZSuicHsQDMk94HFOlw5+yxi7S/+S6yaD837l
+	 ITSHlJFH4F2lonVkoax1RV/CcTAa7seOt3dQxwKPW3a7eGxJIr0xdpNtXHAn/dmOD0Ry/
+	 Bugo8eoLXGWZRwIno7uS6QujpIZyG5+V3VpqFiU/xxD7GltKymjyxGkdVLXXHC5fcxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVC0tCsT;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJJ8RKHF;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7729560A260B
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 14:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7729560A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC05360A263F
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 14:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC05360A263F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zVC0tCsT
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so1245475a91.0
-        for <virtualization@lists.linux.dev>; Wed, 09 Dec 2026 06:53:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJJ8RKHF
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f02ee04378so9407205ad.1
+        for <virtualization@lists.linux.dev>; Wed, 09 Dec 2026 06:53:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796827981; x=1797432781; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796827986; x=1797432786; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=maKflaiPp/YK1JfzITWg8f5N71eYZK+7tr9+lBawIHo=;
-        b=zVC0tCsToVS2WmWcRj2Yz+iEL1DN3Jq6Bsd13qab8mCBLtZsQdTX8QsccQQTD2M1c2
-         DshH15JwGLV2vdGPDTNWhKzZkGLWaYxmC2qViQVZ3rP4GGt4OKQPVfhs75i2r6I+cL3I
-         RKxLK4IX7tKXYZ7F+tA1O7fXCTU+wud+JWJgdZI2sK4Gnb5OJtNajw4rXLFu7p3f3MwT
-         vGRjuexzGBfJoT1C4HEfq8ywOAXIS1N+1nDbdfqcsr8sB08EuEtFBB5/1LrcMBzzVyaE
-         EAwtCaPHNx1VpMqyVzxZ3KO5NFsLd1BjOItn0c/PfwDUA360I8W4wXM/zbhr2BC99KBm
-         XcKA==
+        bh=y5mQzqONS8kudk721Od5JCcwuMojc1CHRdVhhXitCso=;
+        b=gJJ8RKHFbedcXQb8EuSRdLLqqrLDBRj4Cb52QTBwtzOjfgxSiPNnkNn7gx6sppgyY5
+         NVyDY3VONu/CPemTi9jlyWQH4O22kBK3wh3qCW1HGGOMUusrlfgV9VnkdJ+ik/5EnPh7
+         sfdjX7mMq4/2pMbSqcNh0Xfa50MKue7joxZjNZggYFZtw08OJtwXjumT7F43xoFKQ1VD
+         v3/qKtsfq4iHydhcGvvt3hCxQLVa5lrarHt2+RY4O9XxMYE+VQkq5qbDkbmErwbbOiBM
+         /ryNt52vLZJS80NoqAEO4w3XUySfhO/BsMe/m4hkd10blAOit33ewQUnteSA2zsRub+I
+         ReTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827981; x=1797432781;
+        d=1e100.net; s=20260707; t=1796827986; x=1797432786;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=maKflaiPp/YK1JfzITWg8f5N71eYZK+7tr9+lBawIHo=;
-        b=gHXBeDjJWP8B1ywgAUItaT7gVSbPgrs+39V1+eL6hwIo6MzlvgCo2HMbEsjs5anSz3
-         tkB60u9G+8yov3mqxfW17qpM+ORb2ERRDc5fxOZViM6LofNVr3Defh0bJeQpFnoaMsT/
-         7SHHUQ5E2/j7kMqFImeI+6ivZskfq6BsEdo97RLW8Pl+x6euTZOSG9BTpsCCgVeTcWS7
-         6luKvxcORT68CMc7TR6P8++UVYrN76nId8jRu91l0eYX8f2TX871uGmxXJCOPM03XOE9
-         AnsF/k5Gy3EsZbMJcJtF/+PlVV1bvV6kEzjmx+Nx9wDm+E2uK8FrOV4bVybJdg0gGUCL
-         PJNw==
-X-Forwarded-Encrypted: i=1; AL+hErGRuXE8+SjxEIgl/Q0/F2XOTdP8aisZCWladZtNiKGXi4rtfIqmC89VRyWrip/9ldq4HYgBSe/6hrt1koK7wA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHIJX5DkYKP7xP/SeKxIuXqdZHmlY5VB2HoPohkpzSdTuwweha+
-	Etz8txi+1a98XZ+NnnOGbmPOpTzVmJouiE+4Q01ahaf6jWG2QQWCJeYQ
-X-Gm-Gg: AZFdTZenHITeqg96mBPsz03hgKpiXJqDMuUOrg+9+MNLNnFvzczGBww3dbaS8tBLJ4e
-	3oO5d/ieGwW7DXWY1vX2R/x1WHk8aBv4P7pcBAp2UlCNGHO6LcJKPyCedKkRSw4JgJjKTYcjWLJ
-	4Id79cT9SBEg63m0bbA8sa4uG4Nc8fOVezic52KjZYqtjt78ovRq4YxqCG9GM7OoKynInZ7LLZO
-	Vrex33LC645SAyidWNi7CtwrTc046D3mE0135egWNKv5jtoMsR0DDkslHcroUWUZSeKeK1pgFjh
-	Fu9CTG39AEyA1qM9kfNSPTTBMDGowPogQXkRIS3MHCHeX4sBTt3PYAq/oZHwRU0B6HKrZesY82B
-	jB1DHnkEEA+bQNrq6CQN275wyDQNtX7X4WbXYD64nofJ2/uCGLGUBmrHhezDXR7qR6sBjHhJ6Bm
-	bWDIR6u4nq7to10PDXVgpfOTdFcW9X+W31CZjO+daGMA67Rho93fyL4vyQAiNCw9nBb02q3hdYV
-	fiR8UrJu0DCAmSbzRipojuzv6Rt8BC0+lPFh5KoRaezKWs0WLEowWMaQkUDDnKcFCHjlLiyp5Oj
-	K/SgJNnk0xJnhWEEoPQJBtDx7J/B
-X-Received: by 2002:a17:90b:2d85:b0:39e:6c68:fd91 with SMTP id 98e67ed59e1d1-3b86f3a3b5fmr1984044a91.38.1796827980426;
-        Wed, 09 Dec 2026 06:53:00 -0800 (PST)
+        bh=y5mQzqONS8kudk721Od5JCcwuMojc1CHRdVhhXitCso=;
+        b=Lk+lpkuYczNgZyt0zW2eI7M+sj2g7+GMyOJRjJqTP+0d1oHA4usGJAogmPIkqN9YHM
+         8ilpxeHKPs1XQmcJMnzWDZh2uEbkZJlCI5NwpJXCsIWR67FZC9zlVSN+ahGwJfLyWyCK
+         mdJzRTdQs72Rwkj+c24rcomS3r+GTgU18YvkVX/9VF4haGJCy2xxzQ9Pjmqf1xEGCktf
+         ME3ssa1pPDzeOHPW3+aTCq+m2tSigzvlf7CdZAhRvleVzd7Fq2Ckfp8T38Uel6ZvNEh9
+         utGIVnFKxsVm0YhmQO8heGkZOJpB08zni9AKvnnC/9yjb1AT6x9t5QQPRVdBbTXWORTe
+         TiVw==
+X-Forwarded-Encrypted: i=1; AL+hErHVkGhnf9FHR3BvgjYQoM17WDV1fW3I9+f2OXv64f8R4sevmtLUqs/iVePNGuO9515JQRpnW+66TMVJaVM3lg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFspqpFZnhuTRWBPy/xm85KkSFObPPI2pC6y5q88uWUYx3m917P
+	V7sx5xmiRUCy7TyRKu0B+jeJKObnNRW1xl3LAKEr2CMIV2D0uNr7sMpV
+X-Gm-Gg: AZFdTZdb4dT50192sxMgiwIK5DzyMDe1KZ/zZ04PNN+E844xGCm1vPR3Uj4NBAJ9sbc
+	itppgZ9hQPkvXprMU7HKdBJcKw66xfvt05Z5AmyGdFiksVcE+5/N0xHXwludMgzNUGQw/q5k/+d
+	jpCqbLIoibg9OEY45iXiKhzQL5XfVAFttkj1ka9IAgOa+fNDXbUPNuyVo6ExMfK1QYC5Z1V2bZJ
+	vdgQztlEOBeT4H1ZlcbCvtmK9D/THUrwQwNeVt1LPBgF82kZu86THdwPopZ1p5z8A04XFUV8+8X
+	ZC071Z7lLYLDHAUVufMEjjszfo+t+dbFByyt+Zd/NQWKxYn5GwHe8wkedYLk7zkEgPRkFHiE+xm
+	d5KmQ3lDmtsabLY7GbyfX3lc2yR087Yw2EO8fN1m7Cjpdt7PPfZRZBR9/TfyDHe8lippUg6PCDG
+	jddOEp8X1ETE1VNDjyjLcilpTS8ZoIyJ1A9SnJp8GxIJ5JqYB3yYhgRadoQghtsyyNLgpjKJekK
+	ycHpm13F7/o3hCvXT7dz1Pbs43fF61GndB9fYB+P8E5sH4AbUSpXgV05zP6O3beSBQMKJjIRVR6
+	4izuluzjjSNAsi/t6z/ceKddQ0au
+X-Received: by 2002:a17:903:985:b0:2e2:d77b:e587 with SMTP id d9443c01a7336-2f42c3f9a66mr32900565ad.18.1796827985666;
+        Wed, 09 Dec 2026 06:53:05 -0800 (PST)
 Received: from dbg-srv ([111.194.74.218])
-        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f42c3f6b08sm18220715ad.64.2026.12.09.06.52.55
+        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f42c3f6b08sm18220715ad.64.2026.12.09.06.53.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:53:00 -0800 (PST)
+        Wed, 09 Dec 2026 06:53:05 -0800 (PST)
 From: Jia Jia <physicalmtea@gmail.com>
 To: Stefan Hajnoczi <stefanha@redhat.com>,
 	Stefano Garzarella <sgarzare@redhat.com>,
@@ -96,9 +96,9 @@ Cc: "Michael S . Tsirkin" <mst@redhat.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jia Jia <physicalmtea@gmail.com>
-Subject: [PATCH net-next v8 1/3] vsock/virtio: split socket lookup from locked RX processing
-Date: Wed,  9 Dec 2026 14:52:47 +0000
-Message-ID: <20261209145249.143330-2-physicalmtea@gmail.com>
+Subject: [PATCH net-next v8 2/3] vsock: factor out connected socket matching
+Date: Wed,  9 Dec 2026 14:52:48 +0000
+Message-ID: <20261209145249.143330-3-physicalmtea@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209145249.143330-1-physicalmtea@gmail.com>
 References: <20261209145249.143330-1-physicalmtea@gmail.com>
@@ -113,189 +113,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Split virtio_transport_recv_pkt() so socket lookup is separate from
-processing that occurs while holding the socket lock. This prepares the
-receive path to retain a looked-up socket across multiple packets in a
-later change.
+Extract the connected socket lookup predicate into vsock_connected_match()
+so the virtio RX batching path can reuse the same matching rules.
 
-Keep virtio_transport_recv_pkt() on its existing per-packet locking path.
-Pass the caller-provided network namespace to the locked helper so reset
-handling retains its existing semantics. Preserve source validation and
-failure handling.
+Keep the peer address, local port and network namespace checks unchanged.
 
+Suggested-by: Bobby Eshleman <bobbyeshleman@gmail.com>
 Signed-off-by: Jia Jia <physicalmtea@gmail.com>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 ---
- net/vmw_vsock/virtio_transport_common.c | 132 ++++++++++++++----------
- 1 file changed, 78 insertions(+), 54 deletions(-)
+ include/net/af_vsock.h   | 10 ++++++++++
+ net/vmw_vsock/af_vsock.c |  9 ++-------
+ 2 files changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index f225f53ed4bab..bebf63115b263 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1774,6 +1774,80 @@ static bool virtio_transport_valid_type(u16 type)
- 	       (type == VIRTIO_VSOCK_TYPE_SEQPACKET);
- }
- 
-+static struct sock *
-+virtio_transport_find_socket(struct sockaddr_vm *src,
-+			     struct sockaddr_vm *dst, struct net *net)
-+{
-+	struct sock *sk;
-+
-+	sk = vsock_find_connected_socket_net(src, dst, net);
-+	if (!sk)
-+		sk = vsock_find_bound_socket_net(dst, net);
-+
-+	return sk;
-+}
-+
-+/*
-+ * The caller holds sk's socket lock.
-+ */
-+static void
-+virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-+				 struct sk_buff *skb, struct sock *sk,
-+				 struct net *net)
-+{
-+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
-+	struct vsock_sock *vsk = vsock_sk(sk);
-+	struct sockaddr_vm src;
-+	bool space_available;
-+
-+	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
-+			le32_to_cpu(hdr->src_port));
-+
-+	/*
-+	 * The socket may have been closed or reassigned after lookup but before
-+	 * its socket lock was acquired. Listener sockets have no assigned
-+	 * transport.
-+	 */
-+	if (sock_flag(sk, SOCK_DONE) ||
-+	    (sk->sk_state != TCP_LISTEN &&
-+	     !vsock_check_source(vsk, &t->transport, &src))) {
-+		(void)virtio_transport_reset_no_sock(t, skb, net);
-+		kfree_skb(skb);
-+		return;
-+	}
-+
-+	space_available = virtio_transport_space_update(sk, skb);
-+
-+	/* Update CID in case it has changed after a transport reset event */
-+	if (vsk->local_addr.svm_cid != VMADDR_CID_ANY)
-+		vsk->local_addr.svm_cid = le64_to_cpu(hdr->dst_cid);
-+
-+	if (space_available)
-+		sk->sk_write_space(sk);
-+
-+	switch (sk->sk_state) {
-+	case TCP_LISTEN:
-+		virtio_transport_recv_listen(sk, skb, t);
-+		kfree_skb(skb);
-+		break;
-+	case TCP_SYN_SENT:
-+		virtio_transport_recv_connecting(sk, skb);
-+		kfree_skb(skb);
-+		break;
-+	case TCP_ESTABLISHED:
-+		virtio_transport_recv_connected(sk, skb);
-+		break;
-+	case TCP_CLOSING:
-+		virtio_transport_recv_disconnecting(sk, skb);
-+		kfree_skb(skb);
-+		break;
-+	default:
-+		(void)virtio_transport_reset_no_sock(t, skb, net);
-+		kfree_skb(skb);
-+		break;
-+	}
-+}
-+
- /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
-  * lock.
-  */
-@@ -1782,9 +1856,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- {
- 	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
- 	struct sockaddr_vm src, dst;
--	struct vsock_sock *vsk;
- 	struct sock *sk;
--	bool space_available;
- 
- 	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
- 			le32_to_cpu(hdr->src_port));
-@@ -1808,13 +1880,10 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- 	/* The socket must be in connected or bound table
- 	 * otherwise send reset back
+diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
+index 5549298c1ec6b..e2fe5c0390dae 100644
+--- a/include/net/af_vsock.h
++++ b/include/net/af_vsock.h
+@@ -330,4 +330,14 @@ static inline bool vsock_net_check_mode(struct net *ns0, struct net *ns1)
  	 */
--	sk = vsock_find_connected_socket_net(&src, &dst, net);
-+	sk = virtio_transport_find_socket(&src, &dst, net);
- 	if (!sk) {
--		sk = vsock_find_bound_socket_net(&dst, net);
--		if (!sk) {
--			(void)virtio_transport_reset_no_sock(t, skb, net);
--			goto free_pkt;
+ 	return mode0 == VSOCK_NET_MODE_GLOBAL && mode0 == mode1;
+ }
++
++static inline bool vsock_connected_match(struct vsock_sock *vsk,
++					 const struct sockaddr_vm *src,
++					 const struct sockaddr_vm *dst,
++					 struct net *net)
++{
++	return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
++	       dst->svm_port == vsk->local_addr.svm_port &&
++	       vsock_net_check_mode(sock_net(sk_vsock(vsk)), net);
++}
+ #endif /* __AF_VSOCK_H__ */
+diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+index 44cee74519555..52640f7e15565 100644
+--- a/net/vmw_vsock/af_vsock.c
++++ b/net/vmw_vsock/af_vsock.c
+@@ -324,13 +324,8 @@ __vsock_find_connected_socket_net(struct sockaddr_vm *src,
+ 
+ 	list_for_each_entry(vsk, vsock_connected_sockets(src, dst),
+ 			    connected_table) {
+-		struct sock *sk = sk_vsock(vsk);
+-
+-		if (vsock_addr_equals_addr(src, &vsk->remote_addr) &&
+-		    dst->svm_port == vsk->local_addr.svm_port &&
+-		    vsock_net_check_mode(sock_net(sk), net)) {
+-			return sk;
 -		}
-+		(void)virtio_transport_reset_no_sock(t, skb, net);
-+		goto free_pkt;
++		if (vsock_connected_match(vsk, src, dst, net))
++			return sk_vsock(vsk);
  	}
  
- 	if (virtio_transport_get_type(sk) != le16_to_cpu(hdr->type)) {
-@@ -1828,53 +1897,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- 		goto free_pkt;
- 	}
- 
--	vsk = vsock_sk(sk);
--
- 	lock_sock(sk);
--
--	/* Check if sk has been closed or assigned to another transport before
--	 * lock_sock (note: listener sockets are not assigned to any transport)
--	 */
--	if (sock_flag(sk, SOCK_DONE) ||
--	    (sk->sk_state != TCP_LISTEN &&
--	     !vsock_check_source(vsk, &t->transport, &src))) {
--		(void)virtio_transport_reset_no_sock(t, skb, net);
--		release_sock(sk);
--		sock_put(sk);
--		goto free_pkt;
--	}
--
--	space_available = virtio_transport_space_update(sk, skb);
--
--	/* Update CID in case it has changed after a transport reset event */
--	if (vsk->local_addr.svm_cid != VMADDR_CID_ANY)
--		vsk->local_addr.svm_cid = dst.svm_cid;
--
--	if (space_available)
--		sk->sk_write_space(sk);
--
--	switch (sk->sk_state) {
--	case TCP_LISTEN:
--		virtio_transport_recv_listen(sk, skb, t);
--		kfree_skb(skb);
--		break;
--	case TCP_SYN_SENT:
--		virtio_transport_recv_connecting(sk, skb);
--		kfree_skb(skb);
--		break;
--	case TCP_ESTABLISHED:
--		virtio_transport_recv_connected(sk, skb);
--		break;
--	case TCP_CLOSING:
--		virtio_transport_recv_disconnecting(sk, skb);
--		kfree_skb(skb);
--		break;
--	default:
--		(void)virtio_transport_reset_no_sock(t, skb, net);
--		kfree_skb(skb);
--		break;
--	}
--
-+	virtio_transport_recv_pkt_locked(t, skb, sk, net);
- 	release_sock(sk);
- 
- 	/* Release refcnt obtained when we fetched this socket out of the
+ 	return NULL;
 -- 
 2.53.0
 
