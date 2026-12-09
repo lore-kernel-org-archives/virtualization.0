@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801265;
-	b=47vEwiQwFLATRuPPTLEPUvGw/ke0MNLTQazPiw/jpTXuVT4SE1aMsPKxUnOPZDakRxH6
-	 HlNoVBQOLfDecZo3VflYzY9Rp+RWw5ZapBHX+l0OX8JTzhz+iAD9hj+DVB57qJCjF1Jnf
-	 rmxvW5BiWRS5M47ybEouTWVxR0+FitNhge1LnyicD8na924svO4WJvREPa4bhoTc7NPgT
-	 k9S6NPG7qWjCLPnLedWiY7HgIdBm8SaHwMjcuj2GOTZ3J5sl3u82iIe9HQs/zQJzqpqFa
-	 mCaAjusex3cgDYeQqV2SKpj5MxAIyOUp2MkezYdKt4kTP/Am5S6WhRcCJOuC2UY3Bog==
+	t=1796801977;
+	b=MQPPqaHINIxXphSlq0wyzspJSgWHa/z3s2dhhQjalR7oCESb0wDjYFkkxXckhbNAD3jI
+	 frtg7zLwkW760UF95I3ZN9LpUHjjlHDnpUCrxN3xiTLJ5yJ/CFjurv42nm520woC07mTz
+	 vZy7+MGkH33lsYGQ33BlHl9iEWcmJQxFnmahAwaIMeA7A/F12WgIB/f6kQ30QoHwddJEA
+	 168lsOpSsTH8DIXckDFsId6JmDFxkDMGrva9mdBPLa5AVpnrxWMqpOYdBoOzWIEPGaMgr
+	 +ekck1a/WFrmTy8xuJulrjdJEdjMefRpEFo8DO2C0UPzBR7E0G/UyHqCv05hCgYSbcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801265;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ChgizF8rRKB18DY2xO+kUOiEGi7M3R3UQw3uV1XqEfI=;
-	b=NQE2dQPLhi6L3BghBtNC1ViPgDndIHEEaMbcYTmuUh4f4FQy8u+thCF+0WXmvr1PFiUi
-	 GXRzzumULQH0York5qBKFViq235A803VAv7139c94JveRpLtnYyPdnaIlyZp246eKDogV
-	 fTFyphPDcw2K53urGpEvbzLxhsTIYArvtTOPlpgxZ9lWAiSFo8k4PTBZCNbjXg5O8qlR6
-	 QDqADpET1l/sKh/FEaunQa0Zha04VII6W/Ggv27OaUrJLYGZRqpI0YMROjKdwtsH79e+K
-	 5SIQSiW4PEY9yPfXo1uta3Jnd3x70/oVfkwZeKaynAf0ROnwVSiubnzKD4GqWTm5eSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801977;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nPwWTAjs6Hyr3s8qe6XJXiDx7R3A8wSUUzdkBI461kA=;
+	b=Ee356Grykx6imlfAD8PHitYNrfTtricXpWd8+ma7ZcyMjEHLmLo/tlUB4osinz/k/6SC
+	 P6bO1GkhJ16KLHwoWj/n1ohSZ9rxu2P364q3snEfJZNepXLgzi97XWJC56SU/705UXPLk
+	 w8DPwYZD1OzsgbcD8xCWvkGsZdUQPx/Azi68x/iy+d2l6QB7Z497nURG1itdpSkXb9fPt
+	 DPLGIzp2sDZeFegNMOPb5DOVEg2V/N/9c2PMKkpXuHhvCNZeVAc0ovFkYK9rBifPZmeqB
+	 kE6j8RtD2eYTpAxxCWStqeHmJYuEOPsEDbacTnGY7OxhRUGwy5eujDeq1jOm3SgZKFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4f1CsJn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rIyQnis4;
+	arc=none smtp.remote-ip=95.215.58.24
+Received: from mta1.migadu.com (out-24.mta1.migadu.com [95.215.58.24])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4C1606A31D
-	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 07:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28715606A338
+	for <virtualization@lists.linux.dev>; Wed,  9 Dec 2026 07:39:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28715606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4f1CsJn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4431F00936;
-	Wed,  9 Dec 2026 07:27:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801265;
-	bh=ChgizF8rRKB18DY2xO+kUOiEGi7M3R3UQw3uV1XqEfI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G4f1CsJn3SjGINAgf/uRazIgHq2aSZjxahw/hrdSwPmxFeD94hs9c8KmFKnDu2prp
-	 C51LE2JB6a+YkPcB6plyCMxkFe7a2yPiUzf7+Ul9GR1kZoaH6KiXQSfQs4kKFJQDYA
-	 /nSUlyfqV0nZDh3HgD0iOcskNtj5v55uQrqpa7TkUj7UnQnqWGIy1MEYSwvtWhpAOH
-	 t27vxP3aT0FKPJESFCuw4WJ4OiWZvmhO2jsPoS+6TZ5FgU/VcqhZVIeEqBPHH6wRgs
-	 A9YEVAyLedQyPLYQoOdQlfwncbD8JoQh0NfQ0iGHYZynI/IKFX3C1hSCnwEuBh4gYE
-	 KEIJU3smLtxWg==
-Message-ID: <sashiko-outbox-258246@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] virtio_console: don't leave dangling virtqueues after a
- failed restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mingbing Zhai" <zhaimingbing@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rIyQnis4
+X-Envelope-To: virtualization@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=sl2quLZISh5AmZNuxKgH8lQWaGhepYWUYZkEJfMgt+U=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796801974; v=1; x=1797406774;
+ b=rIyQnis4trWgEMV3/M+vFUT80ylPobjdNAAP+XTMSnt2QQ2lijWwtm6JN+O1r6t9RcNjWgK2
+ ix6jNaqjkoGnyjs/iSBLF0YKWIWLvdjhbgts6S8YULN0dfV1Rs07/GJBE00K8l0Bx1AzesL9hcV
+ ASP5lRgQMwtI2DDNY27sOml0=
+X-Envelope-To: virtualization@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 4b27f78ec0f5d158;
+	Wed, 09 Dec 2026 07:39:34 +0000
+X-Mizu-Trace-ID: 4b27f78ec0f5d158
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 09 Dec 2026 07:39:29 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: k.prabhakarr84@gmail.com
+CC: eperezma@redhat.com, jasowang@gmail.com, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mst@redhat.com, netdev@vger.kernel.org,
+ syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com,
+ virtualization@lists.linux.dev
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_vhost=5Ftask=3A_don=27t_wait_?=
+ =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
+In-Reply-To: <20261209062621.899997-1-K.Prabhakarr84@gmail.com>
+Message-ID: <7731AE53-4B9D-48DA-B969-C34EE5BD9393@linux.dev>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,144 +66,235 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:27:44 +0000
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] virtio_console: init_vqs() error leaves dangling vq arrays,
-  double free
-- [High] virtio_console: NULL dereference of port->out_vq in
-  port_fops_splice_write()
-- [Low] virtio_console: uninitialized portdev->c_ivq read in
-  virtcons_freeze()
---
+On 9 December 2026 06:26:21 GMT, Prabhakar Reddy K
+<k.prabhakarr84@gmail.com> wrote:
+>vhost_task_stop() currently waits for the worker thread to exit by calling
+>wait_for_completion(&vtsk->exited). However, vhost_task workers run as
+>PF_USER_WORKER threads and call get_signal() when a signal or freeze
+>request is pending.
+>
+>This causes an indefinite hang in the following scenario:
+>1. A process holding a vhost_task worker (for example, KVM's
+>   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+>   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+>2. Another unfrozen process closes the last reference to the VM/device and
+>   calls vhost_task_stop().
+>3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+>   get_signal() immediately loops back into the freeze/stop trap without
+>   returning to vhost_task_fn().
+>4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+>   forever in D state.
+>
+>Fix this strictly in the signal_pending() slow path by adding
+>VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
+>reference-counting struct vhost_task with refcount_t:
+>
+>- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
+>  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
+>  and freeing vtsk via vhost_task_put() only when the last reference is
+>  dropped.
+>- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
+>  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
+>  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
+>- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
+>  vhost_task_fn() re-acquires exit_mutex, clears
+>  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
+>  fatal signal was received and STOP is not set, it marks
+>  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
+>  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
+>  reference via vhost_task_put(), and calls do_exit(0) without touching
+>  vtsk->data again.
+>- In vhost_task_stop(), while holding exit_mutex, check
+>  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
+>  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
+>  via vhost_task_put() after unlocking exit_mutex.
+>
+>Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
+>and complete()/wait_for_completion() prevents a use-after-free if the
+>worker wakes from get_signal(), contends on exit_mutex, and exits while
+>vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
+>!signal_pending() hot path remains completely untouched.
+>
+>Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+>Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+>Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+>Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+>---
+>Changes in v3:
+>- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
+>  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
+>  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
+>  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
+>- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
+>  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
+>  reproducer.
+>
+>Changes in v2:
+>- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
+>  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
+> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
+> 1 file changed, 50 insertions(+), 18 deletions(-)
+>
+>diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+>index 3717885a5..622de71af 100644
+>--- a/kernel/vhost_task.c
+>+++ b/kernel/vhost_task.c
+>@@ -4,6 +4,7 @@
+>  */
+> #include <linux/slab.h>
+> #include <linux/completion.h>
+>+#include <linux/refcount.h>
+> #include <linux/sched/task.h>
+> #include <linux/sched/vhost_task.h>
+> #include <linux/sched/signal.h>
+>@@ -11,6 +12,7 @@
+> enum vhost_task_flags {
+> 	VHOST_TASK_FLAGS_STOP,
+> 	VHOST_TASK_FLAGS_KILLED,
+>+	VHOST_TASK_FLAGS_IN_SIGNAL,
+> };
+> 
+> struct vhost_task {
+>@@ -20,10 +22,19 @@ struct vhost_task {
+> 	struct completion exited;
+> 	unsigned long flags;
+> 	struct task_struct *task;
+>-	/* serialize SIGKILL and vhost_task_stop calls */
+>+	/* serialize SIGKILL, IN_SIGNAL, and vhost_task_stop calls */
 
-commit 6835c9d82cf79eefdc3a24b92e64ba5fe907ba7b
-Author: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+???
 
-virtio_console: don't leave dangling virtqueues after a failed restore
+IN_SIGNAL isnt a call! its a state. e.g. serialize SIGKILL and
+stop, and guard IN_SIGNAL
 
-This commit clears the port and portdev virtqueue pointers during
-virtcons_freeze(), makes remove_vqs() return early when portdev->in_vqs is
-NULL, and adds NULL queue checks in buffer and control-message paths so a
-failed virtcons_restore() does not leave dangling virtqueue pointers.
+> 	struct mutex exit_mutex;
+>+	refcount_t refcnt;
+> };
+> 
+>+static void vhost_task_put(struct vhost_task *vtsk)
+>+{
+>+	if (refcount_dec_and_test(&vtsk->refcnt)) {
+>+		put_task_struct(vtsk->task);
+>+		kfree(vtsk);
+>+	}
+>+}
+>+
+> static int vhost_task_fn(void *data)
+> {
+> 	struct vhost_task *vtsk = data;
+>@@ -33,8 +44,33 @@ static int vhost_task_fn(void *data)
+> 
+> 		if (signal_pending(current)) {
+> 			struct ksignal ksig;
+>+			bool stopped, fatal;
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (!stopped)
+>+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (stopped)
+>+				break;
+> 
+>-			if (get_signal(&ksig))
+>+			fatal = get_signal(&ksig);
+>+
+>+			mutex_lock(&vtsk->exit_mutex);
+>+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+>+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>+			if (fatal && !stopped) {
+>+				/*
+>+				 * If a vhost_task_stop and SIGKILL race, we
+>+				 * can ignore the SIGKILL. When the vhost layer
+>+				 * has called vhost_task_stop it's already
+>+				 * stopped new work and flushed.
+>+				 */
+>+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 69046ae583ba0..44c931f4b5a35 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
+You would be wondering why that !stopped matters, its not just
+the old race comment any more. If stop already set STOP and
+returned, worker is already freed, so handle_sigkill must not
+run, or it touches freed data. The changelog says do_exit
+without touching data again, but the code does not say why.
+Can you put that in a comment, e.g.
 
-[ ... ]
+		/*
+		 * STOP wins over SIGKILL here, and it has to.
+		 * stop may already have returned and freed
+		 * the worker, so data must not be touched
+		 * after this point.
+		 */
 
-> @@ -1962,6 +1970,9 @@ static void remove_vqs(struct ports_device *portdev)
->  	struct virtqueue *vq;
->  	bool multiport =3D use_multiport(portdev);
-> =20
-> +	if (!portdev->in_vqs)
-> +		return;
-> +
->  	virtio_device_for_each_vq(portdev->vdev, vq) {
->  		struct port_buffer *buf;
->  		unsigned int len;
+>+				vtsk->handle_sigkill(vtsk->data);
+>+			}
+>+			mutex_unlock(&vtsk->exit_mutex);
+>+			if (fatal || stopped)
+> 				break;
+> 		}
+> 
+>@@ -51,18 +87,8 @@ static int vhost_task_fn(void *data)
+> 			schedule();
+> 	}
+> 
+>-	mutex_lock(&vtsk->exit_mutex);
+>-	/*
+>-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
+>-	 * When the vhost layer has called vhost_task_stop it's already stopped
+>-	 * new work and flushed.
+>-	 */
+>-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+>-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
+>-		vtsk->handle_sigkill(vtsk->data);
+>-	}
+>-	mutex_unlock(&vtsk->exit_mutex);
+> 	complete(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> 
+> 	do_exit(0);
+> }
+>@@ -88,20 +114,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+>  */
+> void vhost_task_stop(struct vhost_task *vtsk)
+> {
+>+	bool in_signal;
+>+
+> 	mutex_lock(&vtsk->exit_mutex);
+>+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
+> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
+>-		vhost_task_wake(vtsk);
+>+		if (!in_signal)
+>+			vhost_task_wake(vtsk);
+> 	}
+> 	mutex_unlock(&vtsk->exit_mutex);
+> 
+> 	/*
+> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+>-	 * freeing it below.
+>+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
+>+	 * stopped), in which case it will drop its ref and exit upon resuming.
+> 	 */
+>-	wait_for_completion(&vtsk->exited);
+>-	put_task_struct(vtsk->task);
+>-	kfree(vtsk);
+>+	if (!in_signal)
+>+		wait_for_completion(&vtsk->exited);
+>+	vhost_task_put(vtsk);
+> }
+> EXPORT_SYMBOL_GPL(vhost_task_stop);
+> 
+>@@ -136,6 +167,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+> 		return ERR_PTR(-ENOMEM);
+> 	init_completion(&vtsk->exited);
+> 	mutex_init(&vtsk->exit_mutex);
+>+	refcount_set(&vtsk->refcnt, 2);
+> 	vtsk->data = arg;
+> 	vtsk->fn = fn;
+> 	vtsk->handle_sigkill = handle_sigkill;
+>
 
-[Severity: High]
-Can this guard still be bypassed after a failed virtcons_restore(), causing=
- a
-double free of portdev->in_vqs and portdev->out_vqs?
-
-When init_vqs() fails (for example in virtio_find_vqs()), its free: path fr=
-ees
-portdev->in_vqs and portdev->out_vqs without clearing either pointer:
-
-drivers/char/virtio_console.c:init_vqs() {
-	...
-	portdev->in_vqs =3D kmalloc_objs(struct virtqueue *, nr_ports);
-	portdev->out_vqs =3D kmalloc_objs(struct virtqueue *, nr_ports);
-	...
-free:
-	kfree(portdev->out_vqs);
-	kfree(portdev->in_vqs);
-	...
-}
-
-Because portdev->in_vqs remains non-NULL, a later virtcons_remove() or
-virtcons_freeze() will enter remove_vqs(), call del_vqs() a second time
-(freeing an already-freed IRQ in vm_del_vqs() on virtio-mmio), and double f=
-ree
-both arrays.  Clearing portdev->in_vqs and portdev->out_vqs to NULL on the
-init_vqs() error path would make the guard work as intended.
-
-[ ... ]
-
-> @@ -2210,7 +2223,7 @@ static int virtcons_freeze(struct virtio_device *vd=
-ev)
-> =20
->  	virtio_reset_device(vdev);
-> =20
-> -	if (use_multiport(portdev))
-> +	if (portdev->c_ivq && use_multiport(portdev))
->  		virtqueue_disable_cb(portdev->c_ivq);
->  	cancel_work_sync(&portdev->control_work);
->  	cancel_work_sync(&portdev->config_work);
-> @@ -2218,12 +2231,14 @@ static int virtcons_freeze(struct virtio_device *=
-vdev)
->  	 * Once more: if control_work_handler() was running, it would
->  	 * enable the cb as the last step.
->  	 */
-> -	if (use_multiport(portdev))
-> +	if (portdev->c_ivq && use_multiport(portdev))
->  		virtqueue_disable_cb(portdev->c_ivq);
-
-[Severity: Low]
-Does checking portdev->c_ivq before use_multiport(portdev) read uninitializ=
-ed
-memory on non-multiport devices?
-
-virtcons_probe() allocates portdev with kmalloc_obj(), and init_vqs() only
-assigns portdev->c_ivq when use_multiport(portdev) is true.  Freezing a
-non-multiport device will read uninitialized slab memory at both checks,
-triggering KMSAN reports.  Reversing the operands to check
-use_multiport(portdev) first avoids the uninitialized read.
-
-[ ... ]
-
-> @@ -2233,6 +2248,13 @@ static int virtcons_freeze(struct virtio_device *v=
-dev)
->  	}
->  	remove_vqs(portdev);
-> =20
-> +	list_for_each_entry(port, &portdev->ports, list) {
-> +		port->in_vq =3D NULL;
-> +		port->out_vq =3D NULL;
-> +	}
-> +	portdev->c_ivq =3D NULL;
-> +	portdev->c_ovq =3D NULL;
-> +
->  	return 0;
->  }
-
-[Severity: High]
-Can clearing port->out_vq here lead to a NULL pointer dereference in
-port_fops_splice_write()?
-
-If virtcons_restore() fails, open port file descriptors remain usable (and =
-new
-opens still succeed), while port->out_vq stays NULL.  When userspace calls
-splice() into such a descriptor with CONFIG_REMOTEPROC enabled,
-port_fops_splice_write() dereferences port->out_vq->vdev before checking
-port->out_vq or wait_port_writable():
-
-drivers/char/virtio_console.c:port_fops_splice_write() {
-	...
-	if (is_rproc_serial(port->out_vq->vdev))
-		return -EINVAL;
-	...
-}
-
-That immediately crashes the kernel.  Checking port->out_vq (or checking
-port->portdev and passing port->portdev->vdev) before dereferencing it would
-avoid the crash.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209071029.1626=
--1-zhaimingbing@cmss.chinamobile.com?part=3D1
+--- Thanks!
