@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899583;
-	b=rSbDWNulzJJksW7B4ETxp7QuetQrvXNfDZVz+VX4tG/Z/6mLBsA7TWjjl7/t2jfEdTzr
-	 u/gQXfAk5jGQy4KeaUnKwktAefhh/H7WeJKx1fxTSQZ85JnQz+yvwa1WnIrRzB040y5yp
-	 HI9Z1UcGbgRSn064z6L2tkWWyJwyedZ/K/UojByA8uoVXrwTpqmCu8jZyFGbS56zhPCsK
-	 XCoqdnZ+LX8yxu6boZBFy/owvmZMCXZpJOFQwSjVZjXpc7s+LBbH+93y91giHIPgr3pSz
-	 iNrnqPWttFNB6xm+U/AyPJqlK606C65QOg8proOPNnSKXjelxsVFmFqCDFw750XcpWg==
+	t=1796902652;
+	b=vN8tMau0etHZvFfu5fE94PPqBes8dkJEI5hjlVhE8TnGcZRoNmoGNrWvn2SsxCagWCSV
+	 ufaXn2giwno/M3b1xeHKxl8qQrw822+LEbnl5YwvGhP7AlmsnQptlBM8dUtSiSjw9BR8I
+	 1sxxxuhIm03/CNaIbEZ2JbNlGtX6PkRe4sJME7AhcwRZFgZUo6hIhhnMMBxQ57yfe4IGw
+	 ZAza5bROzvPdnYzg7dwiBow6Pc8YLhpFpr9n6BbNv/ybiHjwLB7mTwMPCCoHS9k3OrxbW
+	 +OeLgCevZm/mGh+fCVIkK5D2XL2vCwQ1al3CUj1WDWo4w3dAy60iGrqgdGVdlboMnrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902652;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zE6z3AmVxTsp8QUmTN8KCtaVRRcKq+P51CLkxFhboko=;
-	b=JqPFlfV7qyY+P9ConXYAgtPuLU/O/biEU66pnkOcy/QRvXnGS4ooCvSSz3Ag2wQV1A7h
-	 LB0cP0Uv8kRihR3IhcbiFsqIwUIQs5aAINHvOknmQ7ka+bBgyqZtY0QjcDJY33M9yYVWk
-	 AuGtTALjwjE3ctWga/+3VakPEYqCWyt4SbmIPGb7gMEpj1fydsxjHFpTE+pmj4eyVXkrl
-	 ALOApaCih6ZSuUO8d6uStDL5yqOXG9hZt/0uIDeGHDz94bd33FHpwaisvWFYkdHqv/eQM
-	 TFx3Jd6A+7uq134NVh8Ucs61ezMvmf8EVd13KJx620/E598r6lJ2hNXEH4DXzT+XbJw==
+	bh=hCCx9coVzbMtGtLAI0+ifVi7VIZEkIHup5aGEEJPtpk=;
+	b=0FYK9wySHpyGfmilLly4SKSaM6DBdYkOpMc30c0x7PaqBqmS+mAruAdPPs9YRmQUinzB
+	 /Df3hb8+kpGaeyOal9ak7y86jm1QZjYmQfVpv2gnkvbW7ZjsJ9eONuf1310YjJQvG32fr
+	 n3nbRJtkpDNtfgKcAyPNo1D4yhbiRTISKxN2mMEjXXUkFr8gW9m/cbVNIc7sRanI5lx/9
+	 fzCyEnXT73l3lf4ebqWIHxA+vaCEEpAO2JgrZq3t6rdqPuzbb3xO+kgXkbHBB4rHCYOvx
+	 tgOr9oL0jXpkUGN03eF+jUbuqeTNsTG2BqAPpe+NyfzF3nVkxV/sFYh2reojCjSPZ6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdsLy45V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkixYbKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A9C606A31A
-	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 10:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1D6606A32D;
+	Thu, 10 Dec 2026 11:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdsLy45V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87FD71F0092B;
-	Thu, 10 Dec 2026 10:46:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkixYbKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFEB41F0092B;
+	Thu, 10 Dec 2026 11:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796899582;
-	bh=zE6z3AmVxTsp8QUmTN8KCtaVRRcKq+P51CLkxFhboko=;
+	s=k20260515; t=1796902652;
+	bh=hCCx9coVzbMtGtLAI0+ifVi7VIZEkIHup5aGEEJPtpk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WdsLy45VwH7o//s12E6N0HgDKEpdmnxaazV1u5x47iIwHUpg8pmSwPOo1uXc/8xFM
-	 O9tkjObb8o4x0tPupMGg4DyYuFLQehKL0ba+Lvzh2zM0lyoIa+qyQlZFTinqAEBLWg
-	 c2JSqhZlOYAP77YsTgiH14dSLQZCPFIFAYBR20izvCZiSEOu75ghaNgg8gib26fOHo
-	 Cq3H5tVAKR1GOPWyY7pQQWVJGjWf2T8a079L+RXnMlcpWT+yzA3Qx4jn696N3NJyiW
-	 vEZ3JS62QKmZIl3+DApt3Xp8vCJprRji8EKxVrzB++3ylHbM6cMyUgiQVtb/2Ttquf
-	 hLPNyTP1ogJgQ==
-Message-ID: <sashiko-outbox-260839@kernel.org>
+	b=hkixYbKmskD7zzoAQQi122V3+0eXXAOt3bYDpEJnHeCx2ZpfYxgUOQ5HCPVvWmCwD
+	 PVitKhGsh5u6li33ZMarmhGwTVkFtx0BenYzfjl8Vy4mgEEQBwvpUV/awkMmrqD9s/
+	 9/d8AI9urMVjwBPuCSreKNoMwdAhGwHyFoA2IbF7Wpe4kQti22JZFORzBy/JmeDuiS
+	 IXBT79shGqEFyYiyKVdwHxSeLyVQxSpm9q+EVebEA5qT6EngEfSuo2qmg2ySNpvKUA
+	 XLcloPe8tdjYzWzRB10CAU1ipkY7r3cORY0ZSJBfXO7K3aMUYNA8CbntSIroBrIF7c
+	 w+OxvbVFnfD0w==
+Message-ID: <sashiko-outbox-260920@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] virtio_blk: restore the cache mode after a device reset
+Subject: Re: [PATCH net-next] vsockmon: require CAP_NET_ADMIN in the initial
+ user namespace
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+To: "James Sawyer" <james@jamessawyer.co.uk>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+In-Reply-To: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
+References: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -60,88 +61,115 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:46:21 +0000
+Date: Thu, 10 Dec 2026 11:37:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] virtio_blk: race between virtblk_restore_priv() and
-  cache_type_store()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] vsockmon: missing mandatory Signed-off-by trailer in commit
+  message
+- [Medium] vsockmon: vsockmon_newlink() uses capable() instead of
+  netlink_capable()
+- [Low] vsockmon: commit message contradicts netns_immutable impact on
+  init_user_ns
 --
 
-commit 2e5c09ce2582be2db5f48468ce5d64d8e23a9fcb
-Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+commit 0a2d58f2bd623148b3a821051ee1e69f1eeba8be
+Author: James Sawyer <james@jamessawyer.co.uk>
 
-virtio_blk: restore the cache mode after a device reset
+> vsockmon: require CAP_NET_ADMIN in the initial user namespace
+>
+> vsock taps copy every packet the virtio, vhost and loopback transports
+> send or receive to the vsockmon devices of every namespace that can reach
+> it, which by default is every namespace. Creating a vsockmon only needs
+> CAP_NET_ADMIN in the caller's network namespace, which RTM_NEWLINK checks
+> against the namespace's owning user namespace. Any user gets that by
+> creating a user namespace, so an unprivileged user can capture vsock
+> traffic, payload included: host agents talking to guests over vhost-vsock,
+> a guest's channel to its host, and other users' loopback streams.
+>
+> This predates vsock namespace support. Taps were global before it, and
+> creating the device never required more than namespace-local
+> CAP_NET_ADMIN, so the check that "CAP_NET_ADMIN is needed to sniff"
+> appeared to give has not held since vsockmon was added.
+>
+> Commit 2388bb763e32 ("vsock: only deliver taps to namespaces that can
+> reach the device") filters taps by vsock namespace mode, which protects
+> local-mode namespaces. A new namespace is in global mode unless an
+> administrator opts in to local mode, and global namespaces reach each
+> other, so the default configuration stays open after that commit.
+>
+> Require CAP_NET_ADMIN in the initial user namespace to create a vsockmon,
+> and mark the device netns-immutable so a tap created by a privileged user
+> cannot be moved into a less privileged namespace afterwards.
+>
+> The only behaviour change is for a vsockmon created from a non-initial
+> user namespace, which now fails with an extack message. Root in the
+> initial user namespace, including privileged containers that share it,
+> is unaffected.
 
-This commit writes the write-cache mode from q->limits.features back to
-the device's wce config field during virtblk_restore_priv() when
-VIRTIO_BLK_F_CONFIG_WCE is negotiated.
+[Severity: Low]
+Is this statement accurate when dev->netns_immutable is set to true?
 
-> diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-> index 2b462005cdb68..8468c3f55f521 100644
-> --- a/drivers/block/virtio_blk.c
-> +++ b/drivers/block/virtio_blk.c
-> @@ -1688,14 +1688,20 @@ static int virtblk_freeze_priv(struct virtio_devi=
-ce *vdev)
->  static int virtblk_restore_priv(struct virtio_device *vdev)
->  {
->  	struct virtio_blk *vblk =3D vdev->priv;
-> +	struct request_queue *q =3D vblk->disk->queue;
->  	int ret;
-> =20
->  	ret =3D init_vq(vdev->priv);
->  	if (ret)
->  		return ret;
-> =20
-> +	/* The reset reverted the cache mode set through cache_type. */
-> +	if (virtio_has_feature(vdev, VIRTIO_BLK_F_CONFIG_WCE))
-> +		virtio_cwrite8(vdev, offsetof(struct virtio_blk_config, wce),
-> +			       !!(q->limits.features & BLK_FEAT_WRITE_CACHE));
+In __dev_change_net_namespace(), dev->netns_immutable unconditionally
+rejects netns moves with -EINVAL, regardless of caller capabilities.
+Moving a vsockmon device between network namespaces owned by
+init_user_ns previously succeeded for root and will now fail.
+
+>
+> This issue was found and the fix written with AI assistance.
+>
+> Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
+
+[Severity: High]
+This commit is missing a mandatory Signed-off-by trailer certifying the
+Developer's Certificate of Origin.
+
+> diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
+> index 53fb76d574c6e..d7d3754ac3e7a 100644
+> --- a/drivers/net/vsockmon.c
+> +++ b/drivers/net/vsockmon.c
+> @@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
+
+[ ... ]
+
+> +static int vsockmon_newlink(struct net_device *dev,
+> +			    struct rtnl_newlink_params *params,
+> +			    struct netlink_ext_ack *extack)
+> +{
+> +	/* vsock taps receive packets from every network namespace that can
+> +	 * reach the sender, and on kernels or configurations without vsock
+> +	 * namespace isolation that is all of them. Namespace-local
+> +	 * CAP_NET_ADMIN, which any user gets from a user namespace, must
+> +	 * not be enough to watch other namespaces' traffic.
+> +	 */
+> +	if (!capable(CAP_NET_ADMIN)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace=
+");
+> +		return -EPERM;
+> +	}
 > +
->  	virtio_device_ready(vdev);
-> -	blk_mq_unquiesce_queue(vblk->disk->queue);
-> +	blk_mq_unquiesce_queue(q);
+> +	return register_netdevice(dev);
+>  }
 
 [Severity: Medium]
-Can virtblk_restore_priv() race with cache_type_store() during a PCI
-function reset and leave the device cache mode out of sync with
-q->limits.features?
+Can bare capable(CAP_NET_ADMIN) here be bypassed via a confused-deputy
+write() on a NETLINK_ROUTE socket?
 
-During a PCI function reset, userspace stays active and can write
-cache_type concurrently without sharing a lock with virtblk_freeze_priv()
-or virtblk_restore_priv().  Because virtblk_freeze_priv() unfreezes q
-while leaving it quiesced, queued I/O can block cache_type_store():
+rtnetlink_rcv_msg() and rtnl_link_get_net_capable() only validate the
+socket opener against the target netns's owning user namespace.  An
+unprivileged user can open a NETLINK_ROUTE socket in a new user and net
+namespace and pass that fd to a privileged binary in init_user_ns.
 
-CPU0 (PCI reset)                  CPU1 (cache_type_store)
-virtblk_freeze_priv()
-  blk_mq_quiesce_queue(q)
-  blk_mq_unfreeze_queue(q)
-                                  virtio_cwrite8(..., wce, 0)
-                                  queue_limits_start_update(q)
-                                    mutex_lock(&q->limits_lock)
-                                  lim.features &=3D ~BLK_FEAT_WRITE_CACHE
-                                  queue_limits_commit_update_frozen()
-                                    blk_mq_freeze_queue(q) <-- waits for I/O
-virtblk_restore_priv()
-  read q->limits.features <-- still has BLK_FEAT_WRITE_CACHE
-  virtio_cwrite8(..., wce, 1)
-  blk_mq_unquiesce_queue(q)
-                                    q->limits =3D *lim <-- clears write cac=
-he
+When the deputy calls write() with a crafted RTM_NEWLINK message,
+NETLINK_SKB_DST stays unset.  netlink_capable() would reject it via
+file_ns_capable() on the opener, whereas capable() checks only current
+and registers a vsockmon in the attacker's netns to sniff global traffic.
 
-This leaves the device in writeback mode (wce =3D 1) while the block layer
-has BLK_FEAT_WRITE_CACHE cleared and sends no flushes on fsync(),
-reintroducing the same data-loss hazard this patch aims to fix.
-
-Separately, reading q->limits.features without q->limits_lock or
-READ_ONCE() is a data race with q->limits =3D *lim in
-queue_limits_commit_update().
-
-Taking q->limits_lock in virtblk_restore_priv() before
-blk_mq_unquiesce_queue(q) would ABBA deadlock with the scenario above, so
-cache_type_store() and reset/restore need serialization ordered outside
-q->limits_lock.
+Enforcing netlink_capable(skb, CAP_NET_ADMIN) instead, for example via a
+flag on struct rtnl_link_ops in rtnl_newlink() or by exposing skb in
+struct rtnl_newlink_params, would prevent this bypass.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210103241.9473=
-9-1-yanhaishuang@cmss.chinamobile.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-vsockmon-i=
+nit-cap-v1-1-42571eebe844@jamessawyer.co.uk?part=3D1
