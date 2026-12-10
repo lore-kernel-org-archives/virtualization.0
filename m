@@ -1,45 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796932093;
-	b=XOM7lp5tpasU8UyotBrwvl9wVwL5LXNtSxh44dJGbL4OpdkVmqGqvyt4uRiWeCONnEY9
-	 Avt2AtxU+WeSG1JxdesXeD7Jh1zHRlo6lcbmVsGW7BtfUcxwAvDdGMqYsJRSWo0smaoHJ
-	 cY/pcyiGSmouHr45F24+4L04dZstpw0FFPZxOH1UnD1dXUssESCdtFKz+LBWVTdHMWdpR
-	 g5Y79Owh24Yq5ZgFi0CwOSWGu+JJUfePUV5I+0qkMNTcclnGaCfBQWcPNksF5tri9mUZW
-	 wl9/i2r8r4GCsOd8rNYicpzMm5ZTBLrs/2OJEsIp6JZRZevDPB+iqLmpqsieDaBIDHg==
+	t=1796934851;
+	b=cktrkKUTpgxad9KzEOIrtdX8PHEZwSKTlULLdJf6v9n7KYDXbjbtRzJ3UplvFRiREp3F
+	 ZoB5/h+BGIOLMeyGW1JmVdSR8+OoYY1bdDO8J/jZGshaOXXIx/khYOdbvSaDYEotVCLVk
+	 vvpKwDQw9ZffqTwDu+m2nEPem4LtOWpC/YGFdPhowFnTz7PSr1ywQMh6NLJZvKVJ8nNy6
+	 LNmaKuIVsAfvfLiGwpUMNfPmpsdilGXKxK2MXVNuVGW5zJebnpcRY/1No5pJwHB/AIMR1
+	 DtCL31kqpxKdNsIYvSm2VFUEjheEI8mOAAAWSK9NXV3bGg9xfe36IqCAw4xnBOl41wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796932093;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=/1UH7EslroMZYHdO9Nix//qY8qAPSi/6zmPVUf6g+k0=;
-	b=GupcCQKit5WgsumJCFhOC3dgQsDwEduhC7RzFpAST/54q2bloY/MvjIqYb9HG/imusVE
-	 h1WvYWZ/onUhkRj5yf2f6INFeAdlPxNcAzcUXMhMqLDtr118Q2nqZWFMi9R0uMydbLGGh
-	 iDJNDKyBXk2CEjuLN9xmn5zxxpNnSANO8uNeagE4z5N8iUAIXcIM6qBmVBbJeQgaszwCM
-	 bcmiH+/QOWbCs2ajpa5pl4wttrGTfnGWiWBs6ix/W3Ht9XBE8ycuzgxdmv0sUXcRP2wSF
-	 k3e3MyhIqQ5Lj1lRbtYMx8f6bp7xZ2tAMKx5GFBzmDsuB/Hd7iGJx/lX2d5GwTzVZLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934851;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding;
+	bh=rc6++e/YJ5I86kkXN9dlm+c58WKi/0p57uMjwuIuIlw=;
+	b=UqlXPXXWVzvbW+UhI3UjqvM8VmybL9wdmOKPFwJQYcvVO7yachEGHzUvaPlfR5XwOlr7
+	 FBzePc2kKrWYi7AW+uZ++sOZl9RMb1KRhzeOEyOwDpfNcNqSvDUCZu2PMr6R1rzgnhSVo
+	 F6NnWMyeZ1C4hH66I9bvOMXaAAOJaFe/hUu+5ErHKK/xtyqNnZmwMQt7yWRWyL58V6SuY
+	 ySChT+Sjfi4ztsCNM4j2dzpCQjKVZZ3jgo1MlFuX6JXdni1vFovahx5yG+r2frFl60T2T
+	 eRYpqSRNgHXcMREnFm2qtwQKBUo2zgg6Af5zuqa8nQALgzuF346Rxi+vYSOn0J65Ybw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/jK7wwc";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="goT8R/O2";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B3A9606A31A;
-	Thu, 10 Dec 2026 19:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FBF606A31D
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 20:34:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37FBF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/jK7wwc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFEC61F00936;
-	Thu, 10 Dec 2026 19:48:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796932092;
-	bh=/1UH7EslroMZYHdO9Nix//qY8qAPSi/6zmPVUf6g+k0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=O/jK7wwcxyHeNrfF8rcvOrDpyQjko/sL+BETvEgbxKeQOekmf+lnJaiIB58BNUy5s
-	 Llpb/p0CkwkJ8Z43FGgVk/tjBO6NTktiguEOKhueg/kq3G0wfds4KJVd7i4mnISeaX
-	 rgatnst+HPMxFdUrnUy1wRyN54bHyhdzttsO/kmWkFOQ2pA/1VwDPqT9Z72PP4tQKC
-	 Zo/Eh6KHhyE+AP4cHmxeieihBAGPzVIGebkH3JpkTToaDfzmxa7vYvZkxenxfGX2Qq
-	 O7rd+yvFz98R9aWZpZtuLWbSeEojloNHNMUX1nZmLw8XitTrGgW5yB/o/OXcMOxGcB
-	 /RL2JYqRuTxYQ==
-Content-Type: multipart/mixed; boundary="===============6769736720014774599=="
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=goT8R/O2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796934851;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rc6++e/YJ5I86kkXN9dlm+c58WKi/0p57uMjwuIuIlw=;
+	b=goT8R/O2pWkzD8Ctr8IVU7XZh7SKbrg3Lu7hZb0w9H9O/b7FbZdi18CANY3euSFbdlWiW6
+	7pyhpNvUETxv0B4jO4VU4Cl5jankxy9gMc/dfMODjdIHns8pvg9btS3ECwhcbqf6n1ekCi
+	HdJEXk17+6oKQ0GUPdxblSW8cBmSbE4=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-193-rB-Rx3l-MCusT-xf98uEHw-1; Thu,
+ 10 Dec 2026 20:34:06 +0000
+X-MC-Unique: rB-Rx3l-MCusT-xf98uEHw-1
+X-Mimecast-MFC-AGG-ID: rB-Rx3l-MCusT-xf98uEHw_1796934844
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1B6F3180047A;
+	Thu, 10 Dec 2026 20:34:04 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id F29381956086;
+	Thu, 10 Dec 2026 20:34:02 +0000 (UTC)
+Date: Thu, 10 Dec 2026 15:34:01 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Keiichi Watanabe <keiichiw@google.com>
+Cc: virtio-dev@lists.linux.dev, virtualization@lists.linux.dev,
+	qemu-devel@nongnu.org, Joe Hattori <hattorij@google.com>,
+	Jonathan Protzenko <protz@google.com>,
+	Andrew Walbran <qwandor@google.com>,
+	Dmitry Torokhov <dtor@google.com>, Will Deacon <will@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Cornelia Huck <cohuck@redhat.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	Jason Wang <jasowang@redhat.com>,
+	Anatol Belski <anbelski@linux.microsoft.com>,
+	Dylan Reid <dgreid@gmail.com>, Daniel Verkamp <drv@meta.com>,
+	siddharth.priya@uwaterloo.ca
+Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
+ VIRTIO 1.4
+Message-ID: <20261210203401.GA401640@shajnocz.csb>
+References: <20261209164510.4145983-1-keiichiw@google.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -49,84 +90,82 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <d704a32aabdbfd8a9c9a6fbc301be0ea9310d421020dfa56e02ddecf36fad354@mail.kernel.org>
-In-Reply-To: <20261210185254.555018-3-stjepan.poljak@gmail.com>
-References: <20261210185254.555018-3-stjepan.poljak@gmail.com>
-Subject: Re: [RFC PATCH 2/2] vsock: Add an experimental BPF loader for the host
-From: bot+bpf-ci@kernel.org
-To: stjepan.poljak@gmail.com,sgarzare@redhat.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org
-Cc: eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,john.fastabend@gmail.com,bobbyeshleman@meta.com,stefanha@redhat.com,mst@redhat.com,joelagnelf@nvidia.com,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,horms@kernel.org,bpf@vger.kernel.org,netdev@vger.kernel.org,virtualization@lists.linux.dev,kvm@vger.kernel.org,linux-doc@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Thu, 10 Dec 2026 19:48:09 +0000 (UTC)
+In-Reply-To: <20261209164510.4145983-1-keiichiw@google.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: 79h33cyoVaMpXqzC4tHDYCTNwJOytORUs8X2ulL-kBU_1796934844
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
---===============6769736720014774599==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Wed, Dec 09, 2026 at 10:45:10AM -0600, Keiichi Watanabe wrote:
+> Hi everyone,
+> 
+> We are announcing lean-virtio [1], an open-source, executable Lean 4
+> specification of OASIS VIRTIO 1.4 CS01. It currently covers
+> Split/Packed virtqueues, Modern PCI/MMIO transports, and
+> Console/Entropy devices, and we plan to expand coverage going forward.
+> We also publish a side-by-side HTML viewer [2] mapping the OASIS text
+> to Lean (no Lean installation required):
+> 
+> Repo:   https://github.com/google/lean-virtio
+> Viewer: https://google.github.io/lean-virtio/
+> 
+> We see three main benefits to this approach:
+> 
+> 1. Improving spec clarity and correctness through formalization
+>    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
 
-> vsock: Add an experimental BPF loader for the host
+Does "surfaced" mean they became apparent to the author while writing
+Lean or is there some formalization that detected the missing read
+barrier?
 
-TL;DR:
-- New vsock_bpf.h uapi header has no MAINTAINERS F: entry, so changes won't
-  reach vsock maintainers
-- Initcall comment cites a stale x86 JIT reason; init_trampolines() is the
-  real dependency (code works)
+>    omissions, and spec bugs [3] -- for example, a missing read barrier
+>    in the Split used-ring consumer pseudocode (§2.7.8.3 / §2.7.14). We
+>    are happy to discuss them here and also plan to upstream
+>    clarification proposals to virtio-comment@. Proving theorems and
+>    witnesses over the formalization further shows that, at the spec
+>    level, the rules are mutually consistent once those issues are
+>    resolved.
+> 
+> 2. Formal verification of implementations (WIP)
+>    Using Aeneas [4] to translate Rust to Lean 4, we are verifying both
+>    a guest driver (virtio-drivers [5]) and a VMM (crosvm [6]). Beyond
+>    spec conformance, we aim to prove safety under adversarial peers:
+>    e.g., that a VMM stays safe against a malicious guest (such as
+>    panic-freedom and termination, depending on the VMM and verifier),
+>    as well as driver safety under an untrusted host.
+> 
+> 3. Using the spec as an executable oracle
+>    Because the Lean spec is executable, it compiles into a standalone
+>    oracle for differential testing. The repo includes a lightweight C99
+>    trace recorder and offline auditor (with a QEMU walkthrough [7], and
+>    no Lean linkage in the VMM/device under test). While existing
+>    fuzzing mostly targets crashes, this also catches subtler spec
+>    violations. It complements frameworks like virtio-villain [8];
+>    running its in-scope tests against lean-virtio helped cross-validate
+>    both the spec and a few edge-case test assumptions.
+> 
+> We have also run preliminary tests against several open-source VMMs and
+> guest drivers. We have started reporting the issues we found and will
+> continue reporting the rest to each project as we go.
+> 
+> Feedback is very welcome!
 
-> diff --git a/include/uapi/linux/vsock_bpf.h b/include/uapi/linux/vsock_bpf.h
-> new file mode 100644
-> index 000000000000..f0dd87ef824b
-> --- /dev/null
-> +++ b/include/uapi/linux/vsock_bpf.h
-> @@ -0,0 +1,78 @@
-> +/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-> +#ifndef _UAPI_LINUX_VSOCK_BPF_H
-> +#define _UAPI_LINUX_VSOCK_BPF_H
+Thanks for sharing this!
 
-The "VM SOCKETS (AF_VSOCK)" entry in MAINTAINERS lists each vsock uapi
-header by name (include/uapi/linux/vm_sockets.h, vm_sockets_diag.h,
-vsockmon.h), and only net/vmw_vsock/ by directory.
+Stefan
 
-The new include/uapi/linux/vsock_bpf.h matches no F: pattern, so
-get_maintainer.pl will not route later changes to this ABI to the vsock
-maintainers or lists.
+> Best regards,
+> Keiichi Watanabe and Joe Hattori
+> 
+> [1] https://github.com/google/lean-virtio
+> [2] https://google.github.io/lean-virtio/
+> [3] https://google.github.io/lean-virtio/?view=ambs
+> [4] https://github.com/AeneasVerif/aeneas
+> [5] https://github.com/rcore-os/virtio-drivers
+> [6] https://github.com/google/crosvm
+> [7] https://github.com/google/lean-virtio/blob/main/conformance/auditor/QEMU_GUIDE.md
+> [8] https://github.com/weltling/virtio-villain
+> 
 
-Should an F: line be added for it?
-
-[ ... ]
-
-> diff --git a/net/vmw_vsock/bpf_loader.c b/net/vmw_vsock/bpf_loader.c
-> new file mode 100644
-
-[ ... ]
-
-> +/*
-> + * After the late initcalls: fentry and fexit programs attach through a
-> + * BPF trampoline, and the x86 JIT sizes trampolines in a page it
-> + * allocates in a late initcall.
-> + */
-> +static int __init vsock_bpf_init(void)
-
-This comment gives a reason that does not hold in this tree.
-arch_bpf_trampoline_size() in arch/x86/net/bpf_jit_comp.c allocates nothing
-("No image: emit_code() counts."), and arch/x86/net/ has no initcall.
-
-Commit 71531b583c94 ("bpf, x86: Count the size of a trampoline, do not emit
-it") removed the scratch page that commit 29fcf9ce4bbd had added.
-
-The late-initcall dependency that fentry/fexit actually have is
-init_trampolines() in kernel/bpf/trampoline.c:
-
-    late_initcall(init_trampolines);
-
-It initialises trampoline_key_table, trampoline_ip_table and the
-trampoline_locks mutexes.  late_initcall_sync still runs after it, so the
-code works, but the comment names an x86-only cause.
-
-Could the comment name init_trampolines() instead?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48625462219
---===============6769736720014774599==--
