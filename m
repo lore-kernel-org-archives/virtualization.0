@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897965;
-	b=Ojv5HMTJ1Oo8r4ZVHiVqK3D9cEMfSHx5LBpWkeqwWqPpdsZxYHaQnHymysTvLMaaD9wg
-	 NmQXJHcLyTCNvqV7aAOPix1q65EoUu5ZcRPSqBnpVqH21mLDNKUmRzBFBqZRkGbpcIY+A
-	 li8YVRZ04vJFlp8fIw7E9vvyNIerts0i60x6c+Ree7nYSsnE0YznS+Od+t/TwCjiwu4wX
-	 lEyAVkmEtLN9NvPiEQ4CuzEaJNE0tZzMtSKf6OVnnzjnaYJHYrk61U00kVME2bsNUgIyh
-	 3mW9N+Jn/7cv+6li+BWq7usbTdXWiGJpdwwExmvNHneVyPOz3upwcjlJSOxj4Mfz+wA==
+	t=1796898786;
+	b=WfIOtZGYya3ZncbiI2MPg3YLLLdd1vaK8Jfo0eXRhqfD+UPQleT9Zi+2Bra6o7bzudvS
+	 44ajUIqsPRAJF+YT31fHQdFd80ox6vJCCl0ZqG2WzIRWns+uSIbHN/Fi/vBSXd+DdNp+R
+	 AbM9Dh/SARphNjGPpDb27cSCA9zQpMw476bpe1KDbDJw3zQrinRWKZfa/blKyuS8cgF6k
+	 LuSJiEqnjjzGSF2NobLRAm6p6jie036UD4SE2zjCFEKSdKtRw1Al/q27t0YOZ8Xb/fuwd
+	 DoxTvK1wSMByDMErxcdGIWlr7N3P8JKZXyunJ8uK55Uwwruz89Yr3U3XbxpA2zsj4vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897965;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D9zNYLa/sshss340IkmXFYmGyKgjJ64JZFb0+56LSRU=;
-	b=WhX1DBBDnr5Q06mMpMWesximoSTgyHfwf6C6ynd0D8e705gsWOkktQXP4s8/Fnkp93gx
-	 SYYItZfjAxrcKTks5J5aN2L+rMCWvU+EEeFj3VqKTkW932mr/KksU4loKvES8jPef7A9u
-	 ogKPwSaI2pJf/ne8Sx9c+R3KtUsux9AEiWtc0H3qotRHQLGfvpijJeGRmH68Y4tPB9jPq
-	 WcKAVJmtHudpJPh/B7ulAnlXK8gc/If+ecKlcfYcdmQKypUmXFUjCF8tHiIArcZSayYOq
-	 P2sz0GvQMYpU50evMqBi1WYa8l7oQjsgXcHIsY0flE3HYWkjmNQLIGbAQtcPFq3TEvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898786;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Dnn1WQqjIRG9nQIBFUfKUh65SMcDvMSJXs2vLbisM5Y=;
+	b=ZrLEe6AmTzhdVbvA0YkyTcDl7vUWGme5zb4D/qn6QMoxCBQEb8uVBtM2LX+KryBqyaQM
+	 dGzW/5Sn6a3CKgagSWdNmJSIGq25a0cdWx1LTBAKlZISDx78Vm73GT6uWZr0sDY8GJLCw
+	 FD9eesi3HVsIQ82bdmDRKsdj8Z/D14DfNoXmoFdvWjEYIEAULlUjHxSIaARfhmaJC7KeK
+	 IarO7YDMagJvNhvITRq5OiL2vMuMEhg3LwSjjszFtEr6+4NxI0j+TkTuhd1rMu9ZsGfNG
+	 92IQEx+GjcdDYF064Ds20IKF0g8SELoAJX3DatCxDK17RxImsvFnwUSTfo8MhfhMuqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYdRcDP4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8408E606A336
-	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 10:19:25 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="bOiLFdr/";
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C0215606A327
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 10:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0215606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYdRcDP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3306F1F0092B;
-	Thu, 10 Dec 2026 10:19:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796897965;
-	bh=D9zNYLa/sshss340IkmXFYmGyKgjJ64JZFb0+56LSRU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LYdRcDP47OmCyp9fxxPBFwyC0bduDn1sAiDF9py4Y3gBLKO3Gl65if1QoxPkgRZNu
-	 bYAX3wxYNVyuzaOIAOo79nGWRzw4MnTQPq8nWv02y0/UGgZS5hmqZx7Z+P3pLGEmxR
-	 0CCxIogz5LUj9IlNnJy1rA6VL4n/Y4pqH7NMl1xWrBXNU4VTE14+U3jgjmJNrjw5Hp
-	 D9ItZScQJQdt0eendSY8wxb0ZRflxeanwJuyg93t+i/4wnUBymQZeTmAdYJ6f5v4NY
-	 1Fp2IeIenD1PyxKorhgD6dDrYh6q/WfFbFdwb/mvrqaPXfvkW9VZoOLKhkzFrAirx1
-	 LXzXUpOKUDmlQ==
-Message-ID: <sashiko-outbox-260785@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net v13 00/10] more virtio-net csum hardening
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Showta Ishizaki" <zakinko@snowrabbit.org>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=bOiLFdr/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=bOiLFdr/kQvckcEF+vMQ0J+n/c6Azrm4u32aT7xmNSgxdDeYeY6sFAw7dJlfEFvVkHy+eHmyoXCv1
+	 z73QgMyVPpZ0/xvj7Csdr/Q0dDj5wtOCSmNlxeljdO/1ag27xYfU9KnPhwq2epk9XQ/8AYPW4ULm0R
+	 Nh/X/gIcvFmWQtJI=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1a7fd6194-a7f09;
+	Thu, 10 Dec 2026 18:32:55 +0800 (CST)
+X-RM-TRANSID:2ee36b1a7fd6194-a7f09
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b1a7fcae25-0a920;
+	Thu, 10 Dec 2026 18:32:54 +0800 (CST)
+X-RM-TRANSID:2eea6b1a7fcae25-0a920
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] virtio_blk: restore the cache mode after a device reset
+Date: Thu, 10 Dec 2026 02:32:39 -0800
+Message-ID: <20261210103241.94739-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,27 +75,63 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 10:19:24 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 10-patch series:
+Writing to cache_type changes the wce config field of the device. The
+reset on suspend or PCI function reset reverts it, but the queue limits
+keep the mode the user set. After "write through" is set on a device that
+defaults to writeback, the device is back in writeback mode on resume
+while the block layer still sends no flushes, so fsync() returns success
+for data that may only be in the host cache.
 
-- Patches 2, 3, 6, and 7: no issues found.
-- Patch 1 ("net: account for ingress-resolved virtio net hdr state"): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 4 ("net: resolve uncommon partial checksums at ingress"): 6
-  potential issues (6 Medium)
-- Patch 5 ("team: wait for senders when the device type changes"): 6
-  potential issues (3 High, 3 Medium)
-- Patch 8 ("virtio_net: validate checksum metadata behind NSH he..."): 1
-  potential issue (1 Medium)
-- Patch 9 ("virtio_net: check inner_nh_offset against VXLAN and..."): 3
-  potential issues (2 High, 1 Medium)
-- Patch 10 ("virtio_net: accept the inner checksum of plain encap..."):
-  2 potential issues (2 Medium)
+Write the mode from the queue limits back to the device before the queue
+is restarted.
 
-Detailed reviews have been sent as separate replies to patches 1, 4, 5,
-and 8-10.
+Found by code review. Tested in QEMU with s2idle and function reset:
+before, a write and fsync() after resume reached a writeback device with
+no flush; after, the device is in the mode set through cache_type.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209.rfcv13.715=
-30.0.zakinko@snowrabbit.org
+Fixes: cd5d503862b0 ("virtio-blk: allow toggling host cache between writeback and writethrough")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+Tested on arm64 (TCG) only. Hibernation was not tested.
+
+The issue was found with the help of an AI coding assistant.
+
+ drivers/block/virtio_blk.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 2b462005cdb6..8468c3f55f52 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -1688,14 +1688,20 @@ static int virtblk_freeze_priv(struct virtio_device *vdev)
+ static int virtblk_restore_priv(struct virtio_device *vdev)
+ {
+ 	struct virtio_blk *vblk = vdev->priv;
++	struct request_queue *q = vblk->disk->queue;
+ 	int ret;
+ 
+ 	ret = init_vq(vdev->priv);
+ 	if (ret)
+ 		return ret;
+ 
++	/* The reset reverted the cache mode set through cache_type. */
++	if (virtio_has_feature(vdev, VIRTIO_BLK_F_CONFIG_WCE))
++		virtio_cwrite8(vdev, offsetof(struct virtio_blk_config, wce),
++			       !!(q->limits.features & BLK_FEAT_WRITE_CACHE));
++
+ 	virtio_device_ready(vdev);
+-	blk_mq_unquiesce_queue(vblk->disk->queue);
++	blk_mq_unquiesce_queue(q);
+ 
+ 	return 0;
+ }
+
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+-- 
+2.43.0
+
+
+
