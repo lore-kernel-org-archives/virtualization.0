@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920904;
-	b=J3JxYfR8lw9fJQPBmYu69ieZ/IkVE9HmUFeoNh5mvl4k8ofWyz2tm5PESbNsCFoSWOF2
-	 NuyX/goz0VCswzgbUKvQFzyYUw4rl55NCrF42pwQwX2dkAv77DNyP9hiS04hJvtvWugcE
-	 bvoW+11+dBHySx750J4vjfCXy6XDCSnTeKBM4ue1Gf8BpO4cC0DJx9rIMasg7W8nnvt4W
-	 4UY5BfahNL1M5r33OdFty9es4xKUQfxGFPD9WC9m+W8guZFVBzCR7+lu920qom0CRLOZ3
-	 O7mw1nHxQjm0FiMGRxQJEQawZ4jsrF5q1i5ktZnEw1InETWF9D+4NKiAB3xM7g5LMKg==
+	t=1796921324;
+	b=nZAQmtlHTge/raSalRRS+IFwiJRws41fq4hw1/Le6qBbAT40ukFMQEsxpdMuu07sjDZb
+	 HJqBViW/ozBpubSEgVoxGITbUoVSdgkGd2X3L02IvvTvvlHCJCuM+dQPIjV2cEkl5PFTD
+	 T3cPxBpqkIz1ZQRQ29LLPtAr868ANv/OweuuyadkYOawboHBMDGBt46Vng5J9Ed29M32i
+	 pRM8dZeKGHVxgx6KmpIHbNCTox8DeVmqiSQkVDHz4/Rl33ZZMWArElbUJi55IA3f+uxn9
+	 DQR6mImy98hyv0yq9wDxwPODpGy30liTxUs9jYsFTKBxDLaE4vf0QT5z0htEPNphRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921324;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=69vkA/6u2aDxIkvCB/1r4HyDqsFVcinAt1klYLFlAD0=;
-	b=aANkzYsXvxhAXTMkylCafYJPltPuOUm2q/v0xOqUzCTQL2trR1gnIkBfUa/4N312mHRG
-	 9F4mqDMqngoTqlDOAXZAidEO0NuHdAiuPHXLfjYFPM5SeTKWzga352iRRlWales+acvz/
-	 OEfFqLQhWujNJaX5/O/7s51tSLNPDUZ8RGVt/F6bDghhR2sTqpWc7cENV26EZpu7VNpXt
-	 23FvPlX+mnLcuyhpIlSPUtTJGNmI+gAwlpEzM3ogUcZQi/XrML3CQN7OEARLFF42CWWb9
-	 y06urOxgKVKYmE+O2UWAbhmMW43TLqpVRqsoECKWJN0OrGbGOyzkVj7eucank3gb4iQ==
+	bh=K36f1G0bXR4UHFNGCoeCsQEo4iS3zNZcOYczJWRWW2I=;
+	b=UdxppZTuOA9PW0Ogk4DxxepOoiOoanYvmdk3Ns//mfa/AFxgla8CrNWeKU7nHWrhml+m
+	 KOLNlQ0EtcOtkp1BMlqji/ciPBkF+n4x4KoRn7wMB2P0YP6tq+zBZR0kIxahUKHD2sZwN
+	 vXv1npmQSqCN+qr8CUTeYGgF77H1j2cKiX8X8GAHYbGtsBhJAoF+NqYc9cqttsBXsQMXr
+	 7GbyrCv7ueeHwM21LNk5c+aahxqzSho8L3u7648V6m0C/z9ib6CyMAYvcCBaMYrYhU/vv
+	 gV3UT0ITjoNIMAsZK7JnLohHVDJaj7KK/7VG/Ad/rDOe7LCnncS0+8dDQhBcCbsOySw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWDTgwtu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWm/TNZ8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0660B606A6B1
-	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 16:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97804606A6AE
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 16:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWDTgwtu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C68E1F00A04;
-	Thu, 10 Dec 2026 16:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWm/TNZ8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCAFD1F00A10;
+	Thu, 10 Dec 2026 16:48:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920903;
-	bh=69vkA/6u2aDxIkvCB/1r4HyDqsFVcinAt1klYLFlAD0=;
+	s=k20260515; t=1796921324;
+	bh=K36f1G0bXR4UHFNGCoeCsQEo4iS3zNZcOYczJWRWW2I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BWDTgwtubv8aMtmOzm2BLBJINHvbb7tr2fDqWmSxoLHZ17KDyH/hbXQ5lfDof0gOH
-	 +wdOyRr+2l9iOfMisNwOQ0CzOkfs1fdKDHSUcPqWkuH9tBYaDrX/9Z3zSb9S8FYRRK
-	 PLG7GwhJ0u1/kexoXOmlCbtQMV8nh2pc3+7pbqcNYoHad6X/1fV9hbZE7dl/I8o/4t
-	 iNmsqC29Lyy3WJ2sfnbiYkYnXx9o/3Nzpqu7rBtf90p1q9iwVQE7I5FX04wchLlV4D
-	 xWGvtm4YMI6sSr+/O+FpiLd6lpa6329MPbZE4G6owbLoTzORsLjmWVNXy4A4K4Le6Y
-	 E71Bu1M33KIaQ==
-Message-ID: <sashiko-outbox-261636@kernel.org>
+	b=WWm/TNZ8Iq/NDkDXoWFSLLZYVRIa2G6qWNhW/WwejydtjZwMxv2oT8kWC4APXq0Yz
+	 fUR8Ztxrmhn6wBmgbqkKO6pKXGNfrVN3VYiHCyVJvNuYTRpb6PbmrqRo4zfYk2v3t0
+	 nmKAGfO/qGVRWlyewVOj6B6kYFfScDMykKimtBFSi70MZisXQJDnt5EFXUcPLgxX12
+	 zhtswg0wcjzChnU8Lp+4/JMnKi/IytuLFdw+iY4IcKBsfOcKfuOAgPJbk+D4Lr63pQ
+	 PUmBvO7s/u9WYzuCTrqpM8sdMhHgtLvcZ6BtaoQyDHp3Er8pemNYvhdIJOtvJWXPNh
+	 8RG8FVht3Cqdg==
+Message-ID: <sashiko-outbox-261661@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC 0/4] virtio_net: send coalescing CVQ commands without rtnl
- and allow them in VDUSE
+Subject: Re: [PATCH] virtio_net: announce the link from its own work
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>
-In-Reply-To: <20261209164104.205631-1-eperezma@redhat.com>
-References: <20261209164104.205631-1-eperezma@redhat.com>
+In-Reply-To: <20261210162851.743693-1-eperezma@redhat.com>
+References: <20261210162851.743693-1-eperezma@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -60,18 +59,41 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:41:43 +0000
+Date: Thu, 10 Dec 2026 16:48:43 +0000
 
-Sashiko has finished reviewing this 4-patch series:
+> virtnet_config_changed_work() calls netdev_notify_peers(), which takes
+> rtnl_lock. Since commit df28de7b0050 ("virtio-net: synchronize operstate
+> with admin state on up/down"), virtnet_close() calls cancel_work_sync()
+> on that work with rtnl_lock held. If the device raises
+> VIRTIO_NET_S_ANNOUNCE right before the interface goes down, close waits
+> for the work and the work waits for rtnl_lock. Both hang, together with
+> every other task that needs rtnl_lock.
+>=20
+> This can be reproduced with a QEMU virtio-net device. Start QEMU with
+> "-monitor unix:/tmp/mon.sock,server,nowait" and run in the host:
+>=20
+>   while true; do echo announce_self | \
+>     socat - unix-connect:/tmp/mon.sock; done
+>=20
+> while running in the guest:
+>=20
+>   while true; do ip link set eth0 down; ip link set eth0 up; done
+>=20
+> Move the announcement and its acknowledgment to a new work, and make the
+> config work only queue it. The config work no longer takes rtnl_lock, so
+> close can still wait for it. Nothing waits for the announce work with
+> rtnl_lock held: virtnet_remove() and virtnet_freeze_down() flush it
+> before taking rtnl_lock. They flush it after the config work, so an
+> announcement queued by the config work still runs before the control
+> virtqueue is freed, avoiding dangling pointers.
+>=20
+> Fixes: df28de7b0050 ("virtio-net: synchronize operstate with admin state =
+on up/down")
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
 
-- Patches 1 and 2: no issues found.
-- Patch 3 ("virtio_net: request ops lock"): 3 potential issues (2 High,
-  1 Low)
-- Patch 4 ("vduse: allow the virtio-net control virtqueue for co..."): 4
-  potential issues (3 High, 1 Low)
-
-Detailed reviews have been sent as separate replies to patches 3 and 4.
+Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209164104.2056=
-31-1-eperezma@redhat.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210162851.7436=
+93-1-eperezma@redhat.com?part=3D1
