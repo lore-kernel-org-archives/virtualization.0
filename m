@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894323;
-	b=hkxHL4poEzaTdG6MB/EZFWysjkXq/Moz2KH9ZgrNcnXUkDbb6tkebkUEiwky9Qjdi7/B
-	 QECW6eqGzx2oN0NuxU7sbeh8zjZqDSXNBc2VEloBbnmcd7rzhumFOB4plljUkI52Sg00N
-	 T2mgMOrM9CQdvo7HC+ppupju4Mj3GAO73j5mTh+UH51HJ2gcEZOeSHYhW4/P8ZirsHCSl
-	 4HhnRst3bKq8xjbWv1X3d/tPD1DoB8eCUfxH+KO6jTOFRjYdkYloi68UlzbxPnXap5rZG
-	 iCGTIB3pU7r0d4XD+fIG+PBJ0VH42tleY4U4AKOD9bwkkixqROy+JwXmp1BPSFjddbw==
+	t=1796897961;
+	b=4ebXrZ696aOrBD2rtX/Fipq22Jj9m90InByO6kUZg6/wfvTZNisPDS6bOsU6GdjinT4W
+	 HYYeC6V18P0ncBcs1u2roozvdX/OzL75T9dNswQ7lCRhiDS8+05HXuwOArOENp4v+/1y6
+	 C/Vvi1Hf9ZFiw4Bb/uIQ5ZU6V/MiL1hRVzBAiIKQqxY92x/0m0ANVsRxNFP6AKnFxXBHG
+	 qoIqr0AAXAqfQU3pEJzdyK51UxJj86BbB9Z7gkK2/ZhTIA7ALdKZoFZQhtizt3cV7u2TY
+	 MBjT/tibylVsSofJzAeRO9Dz/E5yeg/gg6rDq56bofAAxNJtOqTyOys48DcO8OU6v/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894323;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
-	b=QpXTOqNbzOex9M/7XZ1QsJp64z9zgyMf6xZGkw9KagJW+gq40AuGlGRVNcgrJR5SXFFy
-	 UPNpLuwekMPjLfnuIK/Thk6VR1yDpGAnkoRiNJ1ijQDTkDDU0bjOS4LcETb2vMCEYpqvp
-	 FhjQNbNcOY8jec8Blwkln/l6dhixnhz+FO+ak6e1EUgr8JG49CugMV3Pl07IZpf+P99U2
-	 VMM/pGuf5WhpbgKqxY7+n/ZCFzrLsmjWeRjvQgMBtvOP2B3GMfmAhcAyYpcVXsUV/5m3F
-	 bkanMGHTtuGbGPd28WkDgajLjiumLQxcwJfm2lGrJY0gt/hC7PD+tKC3+7K2f6n4dkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897961;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uylV1d2kxG54fzrKarvrQ4DabFf1kk6kzKKlzkSNeE8=;
+	b=xdepwIM6A6hYqulz17ti9BVTJPP7WqMzYLumLAYXo8jcF5E14Or7aoDtRKy1xj3XuNI1
+	 aSTb57g8vsvavGlSZ3LVo/jUXjJldrtcSt1PNmJVsQppcYC6779o4FdHWOvPNQKI3re3h
+	 976qA+b5+wMHNIoKlm25rYlP0SPa3x8IozBdJpWmEYOXuA6qVaRzVodKRNyiL2+sI5807
+	 ei1ioidHDdku8QLtxCCDeWz0GpgW9Hj1Iu0ypqDMo8YK6zLKxsKTNryA+bTkkPbhGFShF
+	 OxHvwZgVsFKEDX/lgeTadPK18u37eS1Nlzc3xab1weFGXUIx9oYTpg/IkQm0djvCeyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gM2p/Yzo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670C6606A31D;
-	Thu, 10 Dec 2026 09:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA55F606A33F
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 10:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k17qC2QV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2181B1F00A10;
-	Thu, 10 Dec 2026 09:18:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gM2p/Yzo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AD571F00A04;
+	Thu, 10 Dec 2026 10:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894323;
-	bh=JtWTi4tDvunwHy4SrzJEq4vIGtevxf9UPwV+MNP8P/U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=k17qC2QVtZ0jpAR9EXqgXAc5bFhJ/KcWWOmM8OGEnRXa1a8FxURO19XswGtei98HR
-	 oOffw1vfxAOeC4I7atpCceK9bLI5pFxGwJWl3Dvvy07h1j/cCPZgIt1pfbn4u3bkF9
-	 ZUVe7mMfm6Y8+bhLvFIA63si7+4dNwc/zkXw8mlL0Wu4WEl+1yr6FJO5tHjlIMObZg
-	 nEvke1CmMF4Wz7VfEpuKV8iJk0b/pewPE2kJo6Sm1a+2ccQdBG282dWMGBKFfAOfll
-	 Fya1RyuYavKS/7Do1DbakWaSpg/4oDILZETO7ZjbYxd+6sgmQrkccqP6T/qvqwov6U
-	 +mXe/1weECVMQ==
-Message-ID: <3d18b632-d634-4923-8831-63c062e5c11b@kernel.org>
-Date: Thu, 10 Dec 2026 10:18:35 +0100
+	s=k20260515; t=1796897961;
+	bh=uylV1d2kxG54fzrKarvrQ4DabFf1kk6kzKKlzkSNeE8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gM2p/YzoqBzRX4OMzFU8pBBLZTezKbu8SVi9CjtiTJZnEW744VX30ci2u1k9F7rE2
+	 ACB438hByE8OMuCQlRmrStC321cqAOYzoNrhesyCJE2Ft6V1JJd+ylwuPflP0062Pg
+	 gSuDbSmtqrrJ7vv76U6Itnoz1wZRcl5/YUc/9kqV403boyz/2j40w3fW6Urh5uyXUu
+	 w6JxsQSbxayxxxoYqbu43Q8FNlF5aMS6Beb9Za9Mc0wDRQkXAfr0ICUo7zxTFm+BJX
+	 3ZVtcmS67RrGXqbSp+UjfUY2lLZUoxqOrTkcrApx89HbFRe4rIeMcIepbAfzGjhuOE
+	 BPGiH7L9R8myw==
+Message-ID: <sashiko-outbox-260775@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net v13 01/10] net: account for ingress-resolved
+ virtio net hdr state
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Showta Ishizaki" <zakinko@snowrabbit.org>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261209.rfcv13.71530.1.zakinko@snowrabbit.org>
+References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
+ <20261209.rfcv13.71530.1.zakinko@snowrabbit.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -51,136 +62,93 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH 6/6] selftests: net: test who waits for a close with
- SO_LINGER
-Content-Language: fr
-To: Christian Brauner <brauner@kernel.org>
-Cc: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
- linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Al Viro <viro@zeniv.linux.org.uk>,
- netdev@vger.kernel.org, linux-bluetooth@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
- virtualization@lists.linux.dev, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
- <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 10:19:21 +0000
 
-Hi Christian,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tun: unmarked concurrent read and 32-bit wrap of rx_csum_sw
+- [Low] um: vector: undisclosed skb double-free fix in
+  vector_legacy_rx()
+--
 
-On 09/12/2026 23:47, Christian Brauner wrote:
-> Add tests for TCP, MPTCP and SCTP sockets that have queued more data
-> than the peer takes:
-> 
-> - a socket that a kernel thread releases doesn't hold up other files
-> - the queued data still arrives then (TCP only)
-> - a linger time of zero aborts the connection, from a kernel thread too
-> - close() waits for the peer (TCP only), the linger time or a signal
-> - an exiting task doesn't wait
-> 
-> A kernel thread gets to release the socket by leaving it in a cycle of
-> SCM_RIGHTS references that the AF_UNIX garbage collector has to purge.
+commit a89f5c8687fd4da4db41c43982bbbd1a900b4348
+Author: Michael S. Tsirkin <mst@redhat.com>
 
-Thank you for working on that!
+net: account for ingress-resolved virtio net hdr state
 
-(...)
+This commit updates virtio_net_hdr_to_skb() and virtio_net_hdr_tnl_to_skb()
+callers to treat only negative return values as errors, checks the return
+value in the UML vector raw transport, and counts positive return values in
+tun as a per-device rx_csum_sw ethtool statistic.
 
-> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
-> new file mode 100644
-> index 000000000000..36f3dc1b3538
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/so_linger.c
-> @@ -0,0 +1,557 @@
+> diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+> index 021f14780b45d..232e0006a1f78 100644
+> --- a/arch/um/drivers/vector_kern.c
+> +++ b/arch/um/drivers/vector_kern.c
+> @@ -879,7 +879,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+>  				header_check =3D vp->verify_header(
+>  					vp->header_rxbuffer, skb, vp);
+>  				if (header_check < 0) {
+> -					dev_kfree_skb_irq(skb);
+>  					vp->dev->stats.rx_dropped++;
+>  					dev_kfree_skb_irq(skb);
+>  					return 0;
 
-(...)
+[Severity: Low]
+Should this double free fix in vector_legacy_rx() be split into a
+standalone patch with a Fixes: tag for 49da7e64f33e ("High Performance UML
+Vector Network Driver"), or at least documented in the commit message?
 
-> +/* MPTCP and SCTP need seconds to get the data through the small window. */
+The duplicate dev_kfree_skb_irq() on the header_check < 0 path is a
+pre-existing bug that was already reachable on GRE and L2TPv3 transports.
+Silently bundling it with the new tun ethtool -S counter prevents it from
+being backported independently to stable kernels.
 
-(For MPTCP, that's strange, I thought I fixed that.)
+[ ... ]
 
-> +static bool slow_transfer(int protocol)
+> diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+> index ae05b1e58abaa..529022aa6e874 100644
+> --- a/drivers/net/tun.c
+> +++ b/drivers/net/tun.c
+> @@ -211,6 +211,8 @@ struct tun_struct {
+>  	u32 flow_count;
+>  	u32 rx_batched;
+>  	atomic_long_t rx_frame_errors;
+> +	/* Per CPU: bumped on the receive path of every queue. */
+> +	unsigned long __percpu *rx_csum_sw;
+>  	struct bpf_prog __rcu *xdp_prog;
+>  	struct tun_prog __rcu *steering_prog;
+>  	struct tun_prog __rcu *filter_prog;
+
+[ ... ]
+
+> +static void tun_get_ethtool_stats(struct net_device *dev,
+> +				  struct ethtool_stats *stats, u64 *data)
 > +{
-> +	return protocol != IPPROTO_TCP;
+> +	struct tun_struct *tun =3D netdev_priv(dev);
+> +	u64 sum =3D 0;
+> +	int cpu;
+> +
+> +	for_each_possible_cpu(cpu)
+> +		sum +=3D *per_cpu_ptr(tun->rx_csum_sw, cpu);
+> +	data[0] =3D sum;
 > +}
 
-(...)
+[Severity: Medium]
+Does reading *per_cpu_ptr(tun->rx_csum_sw, cpu) without READ_ONCE() or
+u64_stats_sync create a data race with concurrent receive-path updates?
 
-> +/* The data that was queued still arrives when nobody waits for the close. */
-> +TEST_F(so_linger, kthread_close_data)
-> +{
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
+tun_get_user() and tun_xdp_one() increment *tun->rx_csum_sw via
+this_cpu_inc() without holding any lock shared with
+tun_get_ethtool_stats().  A plain dereference of remote per-CPU slots
+triggers KCSAN and allows load tearing when ethtool -S runs concurrently
+with packet reception.
 
-(...)
+In addition, because rx_csum_sw is an unsigned long, each per-CPU slot
+wraps at 2^32 on 32-bit architectures, causing the exported 64-bit counter
+to jump backwards by 2^32.  Using u64_stats_t with u64_stats_sync would
+avoid both the data race and the 32-bit wrap.
 
-> +/* close() waits until the peer has taken the data. */
-> +TEST_F(so_linger, close_waits_for_peer)
-> +{
-> +	pid_t pid;
-> +	int done;
-> +
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
-
-FYI, the Netdev CI rejects new tests introducing new SKIP: this "skip"
-status is usually used when the kernel doesn't support a feature or a
-(new) dependence is missing. When validating net-next, the CIs should
-have all required dependences, and testing a kernel supporting all
-required features.
-
-Is it possible not to use "SKIP" here (nor printing "SKIP"), please?
-
-Maybe printing something like: "Not tested, too slow"
-
-Cheers,
-Matt
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209.rfcv13.715=
+30.0.zakinko@snowrabbit.org?part=3D1
