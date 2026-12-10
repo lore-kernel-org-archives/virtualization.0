@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920902;
-	b=amg7eP06XGI+qwUiVqK96IPv9E3bxGZCCRkNzz7yD9Torj+1egzvhXORAC/aDQWrf/gH
-	 HZeC22vZb5nauhFwCloKuo48Ir+8P25ONXfMvE5qk4xmsAbXhygo8Z8urajnk1j23dIFp
-	 T2nIsG4xefUTF+IzDgSNjRkkcdnwr9F47FjTxO7AcPhrek1MGCRcR88Iok7n5H4VKzMHx
-	 Snn3VkY3uKz8qsYdyRkAAc4qdLF4Be2QmgYN6Jdvzwg1kJloDMP/oSSgre9t6PucaU4Ul
-	 H+SViX6WODGC/ulVLYpEk4BzGs9fw7CsabprF3K87kZfxYJf9w37Ru3VtzZTuncVznQ==
+	t=1796920903;
+	b=bS2H082UUO6BPlEidn+mRJ0PnCovOdBdWsOJaBMNIlnxRQDvE7rMKbF1YlU6pV200JtE
+	 AyDvynMzcPJDgN6OSi8thFSPHlQN3FPH1nSaIDlvaCIGw7089wE3g/GeFLQ5ULBbe0gUp
+	 rX1LRpbPdyzRlEYDvtbFrryNwO07Pv4rYSiqETqbvy0gOAjc3ued571W3H1f9aFvGIEdc
+	 rqa8qXvwrbrKHnxOnwOv3Oy8MV8NZpdxOm8qrc4orENsct/NoEBpOJ+nfbGfXlSaJ9Mp5
+	 ATGDpZvzPIJ98eFe91nRXg8EszUbkEfsDWotWHsRHLR4smjIQU7ulfQ4wnS9qDg+NJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920903;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EG23LVEK+ezgilOKfMY7CYMG6RVRITxyJcfUKQNxqwo=;
-	b=T3JLBQPeGjEVc3SfUUasNRa0NytxR0p/iAPNpOntRlH3v/hE0uETwLcHDXzCyDmzYux7
-	 C93H2hkSexMeERQLgW5TJxcpnI/Q29A8tbu7DN9zH68xUKMTESBMTqbhjHjJRA0lvlFjs
-	 vWAnQ5pfw14yCkoAgg3mUyHGhSpOlvvBAf/JnHEoAiSbbvc2EZ2ts5k99DQbrF10WrZ9o
-	 63FsoRGCuzfJS4AcuYzaEBlXmfYDS+Xe5v88tyijrPPQAuPFa3dSLIlbljsdiDneik/9A
-	 ojdGFrvtF1+wKJ6qJCSg1lQ0agGFDH3oqLIAbD3Imes7NkgHcqjwGJhqNHFOF5DhaJA==
+	bh=EH7y571iQrxSfMLExv4rGWuHGnpr6VWwgiltyqj00OQ=;
+	b=PgXmzv6EezJeVWi0gjFgv0WMRlFwUHC3xmBbhm7RYXLGUWZyqSft7JxpP/lr8RJMfOx4
+	 d49V5X6a/QqMW4TrQmcxSPk4aX5YcRBo5BJwj1boyskcoM0yffpF5NT9vt+NVvSKkXqK6
+	 +RqjChJ0JDFGUQDtz+e1T6cs+FgSiXQWDAoNT2eqN/uhfsSzV3f3rqLgdXCk142Ny3YRQ
+	 RM0Y6mMMphrDZwOpfCdDhEATKe6ryVKaZGq/RtwxKjJi6aO0MfY3Dk9bFurpMD6MgFEaN
+	 3H9lviifGQn082OnqKEEMmsSiJjOBEyehUKYoUhU3EWweoQVl33ZMyQ+4ZnJ7jeDxSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlGUdcDP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O/Wks7Xo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D88606A684
-	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 16:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A700606A681
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 16:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlGUdcDP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE9C1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/Wks7Xo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3921F0092B;
 	Thu, 10 Dec 2026 16:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796920902;
-	bh=EG23LVEK+ezgilOKfMY7CYMG6RVRITxyJcfUKQNxqwo=;
+	s=k20260515; t=1796920903;
+	bh=EH7y571iQrxSfMLExv4rGWuHGnpr6VWwgiltyqj00OQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KlGUdcDPneM35Cu/GGOKpBBT6Vi2U5Lf3LKJWldj4rmmxjl5va/F8vKYmCDmw7WRx
-	 ykiMeowxLY28HJE9TMX658fSZzLBIrWIVS8T3NJ+1dS4XYyCP5avjYCcuIE/UakNUr
-	 aUiYe5DAlHkPpS8ZyvHJtmiQ5Is8IEuUwYVk1xoCuf3NKOtnQX0t4GcxkeuywIPDLD
-	 NjF1xevUQj5lVBob9RjetUk40op/FJnaaNclwsRG8ExKsW8PtIFFc9ZRyRu8l3N8YM
-	 404evBTQ9B/5CwBaE536VF4UFib6YtZWpVnUOIqqkCnIBzaPyi8pcRYib9FUKM49PB
-	 N0WE6T1/KHgAA==
-Message-ID: <sashiko-outbox-261634@kernel.org>
+	b=O/Wks7XobpvCOAsH8xMazP1mzmwgcKJkTH4NNMx9235c98XlSQKQKCuizW/Lv4Fjd
+	 v4YNAvS7Y50tDfuWybKZT1gantfq9lZgOMztDVMPWq6uM7Q1LV9VP1jL0dn2fliUOc
+	 k9FFgMlH1tWMPXep/5Ue5eE20lmE18eKa5qfuPVgwupzIDVrhSE5vO7Yj5mEWnMbge
+	 Y8s7NyzKcGHBOPAcTjlZb4la76Td8tlCqim5lZXKmrPXK8dbKI1J1dY1DZEbQC21HJ
+	 UMYjoAVVlAaclgIYMYV/cawUnGXpirBICI3O4IQv7lXQRxLyBOaA186VlQR4u0jQ/p
+	 P9BwFzALB6BPw==
+Message-ID: <sashiko-outbox-261635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC 3/4] virtio_net: request ops lock
+Subject: Re: [RFC 4/4] vduse: allow the virtio-net control virtqueue for
+ coalescing
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>
-In-Reply-To: <20261209164104.205631-4-eperezma@redhat.com>
+In-Reply-To: <20261209164104.205631-5-eperezma@redhat.com>
 References: <20261209164104.205631-1-eperezma@redhat.com>
- <20261209164104.205631-4-eperezma@redhat.com>
+ <20261209164104.205631-5-eperezma@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -60,119 +61,157 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 16:41:41 +0000
+Date: Thu, 10 Dec 2026 16:41:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] virtio_net: probe race before virtio_device_ready() deadlocks
-  netdev_lock
-- [High] virtio_net: missing ETHTOOL_OP_NEEDS_RTNL_GLINK for
-  ethtool_op_get_link()
-- [Low] virtio_net: commit message misstates locking for vi->speed and
-  vi->duplex
+- [High] vduse: allowing CVQ still deadlocks rtnl_lock and vdpa_dev_lock
+- [High] vduse: coalescing CVQ wait under netdev_lock() still wedges
+  rtnl_lock
+- [High] vduse: allowing VIRTIO_NET_F_GUEST_HDRLEN sends CVQ under
+  rtnl_lock
+- [Low] vduse: CVQ allowlist includes offload-mapped indices 46 and 47
 --
 
-commit 1c1b7c194d8e472909cb781db8d44b54d35dccdf
+commit 764e2f042ae50c0d54256598ecfecc72a97fc7f6
 Author: Eugenio P=C3=A9rez <eperezma@redhat.com>
 
-virtio_net: request ops lock
+vduse: allow the virtio-net control virtqueue for coalescing
 
-This patch opts virtio_net into the netdev instance lock so that most
-ethtool operations and queue stats queries can run without rtnl_lock.
+This commit replaces the blanket rejection of VIRTIO_NET_F_CTRL_VQ in
+features_is_valid() with an allowlist of virtio-net features so VDUSE
+network devices can use the control virtqueue for notification coalescing
+and guest announce.
 
-> These stop holding rtnl_lock, as every writer of the state they use
-> now holds the instance lock, and the control virtqueue is serialized
-> by cvq_lock:
+> diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/=
+vduse_dev.c
+> index f953353b50b4a..a1cc637f880b2 100644
+> --- a/drivers/vdpa/vdpa_user/vduse_dev.c
+> +++ b/drivers/vdpa/vdpa_user/vduse_dev.c
+> @@ -2187,6 +2187,44 @@ static bool device_is_allowed(u32 device_id)
+>  	return false;
+>  }
+> =20
+> +/*
+> + * Features allowed with VIRTIO_NET_F_CTRL_VQ. The control virtqueue
+> + * commands of the allowed CVQ features are never sent with rtnl_lock
+> + * held, so a device that does not answer them cannot block rtnl_lock.
+> + */
+
+[Severity: High]
+Can an unresponsive VDUSE device still wedge rtnl_lock through
+netdev_lock_ops(dev) when handling coalescing commands?
+
+Although ethnl_default_set_doit() and __dev_ethtool() skip rtnl_lock for
+coalescing updates, they still hold netdev_lock_ops(dev) across
+virtnet_set_coalesce() -> virtnet_send_command_reply().  That helper spins
+indefinitely without a timeout, and neither VDUSE nor virtio_vdpa ever
+calls virtio_break_device().
+
+CPU0                              CPU1
+ethnl_default_set_doit()
+  netdev_lock_ops(dev)
+  virtnet_set_coalesce()
+    virtnet_send_command_reply()  <-- spins forever
+                                  do_setlink()
+                                    rtnl_lock()
+                                    netdev_lock_ops(dev) <-- blocks forever
+
+Once dev->lock is pinned, any subsequent caller that takes rtnl_lock()
+before netdev_lock_ops(dev) -- such as ip link set, unregister_netdev(),
+or call_netdevice_register_net_notifiers() -- deadlocks global rtnl_lock
+permanently.  Deleting the device with vdpa dev del also wedges
+vdpa_dev_lock in virtnet_remove() -> virtnet_free_irq_moder() ->
+netdev_lock(vi->dev) before remove_vq_common() can reset the device.
+
+> +#define VDUSE_NET_CVQ_ALLOWED_FEATURES					\
+> +	(GENMASK_ULL(VIRTIO_TRANSPORT_F_END - 1, VIRTIO_TRANSPORT_F_START) | \
+> +	 BIT_ULL(VIRTIO_F_NOTIFY_ON_EMPTY)				|	\
+
 [ ... ]
-> - Link settings (ETHTOOL_OP_NEEDS_RTNL_LINKSETTINGS): they only store
->   and read vi->speed and vi->duplex.
+
+> +	 BIT_ULL(VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_MAPPED)		|	\
+> +	 BIT_ULL(VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM_MAPPED)	|	\
 
 [Severity: Low]
-Is the commit message accurate about the locking for vi->speed and
-vi->duplex?
+Should VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_MAPPED and
+VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM_MAPPED be in this device feature
+allowlist?
 
-virtnet_config_changed_work() calls virtnet_update_settings(), which
-writes both fields without holding netdev_lock(vi->dev) (just as it did
-not hold rtnl_lock() before this patch).
+In include/uapi/linux/virtio_net.h, 46 and 47 are remapped indices for the
+VIRTIO_NET_CTRL_GUEST_OFFLOADS_SET command payload (representing feature
+bits 65 and 66), not virtio device feature bits.  Putting them here permits
+currently unassigned feature bits 46 and 47 in config->features, which
+breaks the guarantee that unknown future features are rejected.
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index d84b23381c409..a265a2d5043ab 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -5676,6 +5676,7 @@ static u32 virtnet_get_rx_ring_count(struct net_dev=
-ice *dev)
->  static const struct ethtool_ops virtnet_ethtool_ops =3D {
->  	.supported_coalesce_params =3D ETHTOOL_COALESCE_MAX_FRAMES |
->  		ETHTOOL_COALESCE_USECS | ETHTOOL_COALESCE_USE_ADAPTIVE_RX,
-> +	.op_needs_rtnl =3D ETHTOOL_OP_NEEDS_RTNL_SCHANNELS,
->  	.get_drvinfo =3D virtnet_get_drvinfo,
->  	.get_link =3D ethtool_op_get_link,
-
-[Severity: High]
-Does op_needs_rtnl also need ETHTOOL_OP_NEEDS_RTNL_GLINK?
-
-ethtool_op_get_link() does not only read the carrier; it calls
-__linkwatch_sync_dev(dev).  When a linkwatch event is pending on an up
-interface, that runs linkwatch_do_dev(), which calls dev_activate() or
-dev_deactivate() and netif_state_change() ->
-call_netdevice_notifiers_info(NETDEV_CHANGE, ...) without rtnl_lock(),
-hitting ASSERT_RTNL() and accessing qdiscs and raw notifier chains
-unsynchronized.
-
-struct ethtool_ops in include/linux/ethtool.h documents that ops-locked
-drivers using ethtool_op_get_link() must set ETHTOOL_OP_NEEDS_RTNL_GLINK.
+Similarly, GENMASK_ULL(VIRTIO_TRANSPORT_F_END - 1,
+VIRTIO_TRANSPORT_F_START) opens unassigned transport bits and currently
+unsupported features such as VIRTIO_F_RING_RESET and VIRTIO_F_ADMIN_VQ;
+listing only the supported transport bits explicitly avoids silently
+permitting them later.
 
 [ ... ]
 
-> @@ -7140,6 +7146,9 @@ static int virtnet_probe(struct virtio_device *vdev)
->  		goto free_failover;
->  	}
-> =20
-> +	/* The device is visible now, serialize with ops that skip rtnl */
-> +	netdev_lock(dev);
-> +
->  	/* Disable config change notification until ndo_open. */
->  	virtio_config_driver_disable(vi->vdev);
+> +	 BIT_ULL(VIRTIO_NET_F_GUEST_HDRLEN)				|	\
 
 [Severity: High]
-Can an RTNL-free ethtool or qstats callback race into the window between
-register_netdevice() and netdev_lock(dev) before virtio_device_ready()
-runs?
+Does allowing VIRTIO_NET_F_GUEST_HDRLEN here let virtio-net send a control
+virtqueue command directly under rtnl_lock?
 
-register_netdevice() publishes dev, drops dev->lock, and notifies
-userspace before returning.  Because ops skipping rtnl_lock() now
-serialize only on netdev_lock(dev), a racing callback (for example
-udev/systemd-networkd reacting to the uevent) can acquire dev->lock and
-issue a control virtqueue command before DRIVER_OK is set:
+virtnet_probe() records VIRTIO_NET_F_GUEST_HDRLEN in vi->guest_offloads
+even when VIRTIO_NET_F_CTRL_GUEST_OFFLOADS is not negotiated, and the
+!VIRTIO_NET_F_CTRL_GUEST_OFFLOADS guard in virtnet_xdp_set() omits
+VIRTIO_NET_F_GUEST_HDRLEN.
 
-CPU0                               CPU1
-virtnet_probe()
-  rtnl_lock()
-  register_netdevice(dev)
-    list_netdevice(dev)
-    netdev_uevent_add(dev)
-                                   ethnl_default_set_doit()
-                                     netdev_lock_ops(dev)
-                                     virtnet_set_coalesce()
-                                       virtnet_send_command()
-                                         kick vi->cvq (no DRIVER_OK)
-                                         while (!virtqueue_get_buf())
-                                           <-- spins forever
-  netdev_lock(dev)  <-- blocks forever (holding rtnl_lock)
+When an XDP program is attached or detached under rtnl_lock via
+dev_change_xdp_fd(), virtnet_xdp_set() calls
+virtnet_clear_guest_offloads() -> virtnet_send_command() directly with
+rtnl_lock held.  If the VDUSE backend does not reply to that unexpected
+command, virtnet_send_command_reply() spins forever and deadlocks
+rtnl_lock.
 
-A spec-compliant device does not consume virtqueue buffers before
-DRIVER_OK, so CPU1 spins forever holding netdev_lock(dev) while CPU0
-blocks forever holding rtnl_lock(), deadlocking both locks.
+[ ... ]
 
-On devices negotiating VIRTIO_NET_F_DEVICE_STATS, an unprivileged
-ETHTOOL_GSTATS or NETDEV_CMD_QSTATS_GET call winning the same window
-also sees vi->device_stats_cap =3D=3D 0 and passes ZERO_SIZE_PTR buffers to
-sg_init_one() in virtnet_get_hw_stats(), hitting
-BUG_ON(!virt_addr_valid(buf)) under CONFIG_DEBUG_SG.
+> @@ -2197,7 +2235,8 @@ static bool features_is_valid(struct vduse_dev_conf=
+ig *config)
+>  			(config->features & BIT_ULL(VIRTIO_BLK_F_CONFIG_WCE)))
+>  		return false;
+>  	else if ((config->device_id =3D=3D VIRTIO_ID_NET) &&
+> -			(config->features & BIT_ULL(VIRTIO_NET_F_CTRL_VQ)))
+> +			(config->features & BIT_ULL(VIRTIO_NET_F_CTRL_VQ)) &&
+> +			(config->features & ~VDUSE_NET_CVQ_ALLOWED_FEATURES))
+>  		return false;
+
+[Severity: High]
+Does lifting the VIRTIO_NET_F_CTRL_VQ restriction here still allow an
+unresponsive VDUSE backend to deadlock rtnl_lock and vdpa_dev_lock via
+workqueue-driven control commands?
+
+A VDUSE backend can set VIRTIO_NET_S_ANNOUNCE and inject a config
+interrupt on its own (even with only VIRTIO_NET_F_STATUS and
+VIRTIO_NET_F_CTRL_VQ, since virtnet_config_changed_work() does not check
+VIRTIO_NET_F_GUEST_ANNOUNCE), stalling vi->config_work forever in
+virtnet_send_command_reply().
+
+kworker                           CPU1
+virtnet_config_changed_work()
+  virtnet_ack_link_announce()
+    virtnet_send_command_reply()  <-- spins forever
+                                  __dev_close_many() (holds rtnl_lock)
+                                    virtnet_close()
+                                      cancel_work_sync(&vi->config_work)
+                                        <-- blocks forever
+
+Any subsequent interface down or netns teardown then blocks permanently
+while holding rtnl_lock, and vdpa dev del blocks permanently while holding
+vdpa_dev_lock in virtnet_remove() -> flush_work(&vi->config_work) before
+remove_vq_common() can reset the device.
+
+The same deadlock happens with VIRTIO_NET_F_VQ_NOTF_COAL when
+virtnet_rx_dim_work() stalls in virtnet_send_rx_ctrl_coal_vq_cmd() and
+virtnet_close() calls virtnet_cancel_dim() -> cancel_work_sync(&dim->work)
+under rtnl_lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209164104.2056=
-31-1-eperezma@redhat.com?part=3D3
+31-1-eperezma@redhat.com?part=3D4
