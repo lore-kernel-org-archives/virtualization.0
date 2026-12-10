@@ -1,104 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922170;
-	b=c8V2QVscZCwu5HZVhJ56cPLzJFttrGrfpHg7+QjNCyG6RrwY1SC0Odnu8HbHH2uVY8D7
-	 NDRba14xsvYoaLDFY+MydVkUAawd6J9N2nF9Z75VM0Hyw3zOGcR25MpdGomkUeS4+mCSB
-	 sW1Z914AWZTfyhhspZrPMd1PiC5ZHSBNvhnX1TMivrmhR6ftyoecJ9+klCgKKJ+jWKPtE
-	 iazezbyFcH9nThfdqOohVdLlUKMhqmuSsMhxDH9gmTauh5qLLmL8OFWEiKLY7FM2hziBQ
-	 FxypPw7ZE9EkHJToczn8NElkNpJkwwF+vDQl7Ul5md9K0r6P4w+t+GwNVtWEKMb8NxQ==
+	t=1796923458;
+	b=hyv5adKhRmCMNV91wMTtEg3KCwZI49p7SWo5qf3RmdX7xFgQXaOFEhLIWTKqLAtjt4og
+	 bOccijOEvxHc5qM8sePKQdleBjWEquANrYRdBY+Ba0cmFoBsn3VPFB4ia35T8GfHMV7fM
+	 2YBktEG4lekYiwpkbqz97qpmUv52fOAv1e1dhPlXKp0yYL3WF8aEz5qIQByOW3OrLWLNE
+	 rLa94QIl44jfHKr9mz1VLxAab/6doJshJLSTa26tsmgUKpTAonTW94p06SfgwInkt61fp
+	 Fw3XVDASO9Men5LhF8pjb35ec/SPIisbrhTrgR86uutxnx8BYUQ3rYtLUIMMHbiODiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922170;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=PqURHcOvXkC8AfhKDc9wW31CKvr/dVhMWoY9gvsBJZU=;
-	b=mvQYWZGtt/72Uo0bta3qM+J/OJUO5qNdSU//gxs67QNzE5AMLa4MzISWynj+4MX0g3Yt
-	 MN3uYXxT6AZeUSgKCO10/xzkye0yebIDkrRk4ELj23TlNlxykolsScBKDepCcjuKfhtYx
-	 cAWA49QThoTwz+HAoDGpD87zH4r/5J2fSN6w219hyWuRtEK9sYJcnb6ZsXSYfZ49llXxj
-	 XcfNTSnd4WxhQTVoTwbKfCW6c2ykLESXUnECCrh+zSg9c3UCDEKy3bm/rQ+71SEpFAQXS
-	 zUaI7k5tPdOWT++y1N0RDj861oSKYNyFul9cZJkpjJSV/xcqHbRBNFInGTmNZD578BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796923458;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vgGyn8VebRsQKaeaLldS7fH4+tGCb5lJ3NHiQKKWbUU=;
+	b=XXnr5FPqCLj+8ZWPpogg1YDTgzCTGJ/R/8KMBQrzLxKbuPvnE5FtRp/JPefa9H9ZIwjE
+	 FgpRZ4JgvX4Wr4iQGkm3KO9xSepkCfuVY8JJv/aFhlTgfyro26hByR+qZsExriT7rnYkY
+	 K/Qhcqov8fJWs//yxPiZhwwjY4HkIwfTJsEZTrgj0cO4QZm9y+OH+VfXAK0NIc0HmwFvA
+	 Hi5VCCZehlujMaI+5SBQd63PwbeOaccTyMsDOAZnU4ZdKKcGkT3suaM9m+gG8OyqXtVTL
+	 AupVQAmISs+1eGk0qGuJNEbyUBK6JpyOJPur0yY8ZzoBWNapHKMWkjyR/ICfIrVNjlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Po1fp4qA;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doK6Ylur;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14EA606A31D
-	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 17:02:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FCBC606A31D
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 17:24:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Po1fp4qA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796922170;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=PqURHcOvXkC8AfhKDc9wW31CKvr/dVhMWoY9gvsBJZU=;
-	b=Po1fp4qA15nvW6qpNUb19wjvlzq25CQ3xOe1CLWnn/5/ot/JRxFqU41d6KcR4VsnVC4Jxh
-	YIogGtXBp86sDdgRyZ3XugM82o8QxVEwUJslJ8eRH6OUykZmS2s/W8HpJUxG/GnBi/rt1a
-	3uT/d48mcmD5O0kFWusd1MSdp76IMGA=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-391-hJzSYemNNE2szB2MizAT0g-1; Thu, 10 Dec 2026 17:02:45 +0000
-X-MC-Unique: hJzSYemNNE2szB2MizAT0g-1
-X-Mimecast-MFC-AGG-ID: hJzSYemNNE2szB2MizAT0g_1796922164
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bc1be418c4so145405e9.3
-        for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 09:02:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922164; x=1797526964;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PqURHcOvXkC8AfhKDc9wW31CKvr/dVhMWoY9gvsBJZU=;
-        b=vRXImqb1SSNpknKqNzlnMhs5JI+99DmAgL8GtEeESbQ/3RBt+95BaxpCBAPDDm7eLE
-         MBmetBT1Fcp7pOYVvsZUWAK9NEpVUa4W2O9DikczLg1Yv6DpjSAcESg3b6GjP7yjrM69
-         lrFKZKGBlKbwPgjlH1IMVNhejgxpCuUDE7MZKWFNDZk1r4TTgnOHo4bCD7eNrW57FvKH
-         zE2gKBCp09LS0mUTMAxOzxb1YhFPByEatdRtw77IowX5t5TG700WLAwT8Z1Xn5h/uQl5
-         IVfKhqKsccigZzmTIXfhywwf/G5SIh//b0tmrAjkZzyOspQTZiWSCaybD5FvGsDhSYBt
-         VnHQ==
-X-Gm-Message-State: APuU4Z/ezgxI1q+NxR38OyUbI7iDH9L5GNbScPLEVYecfF/mVtsQOyCg
-	amwah4ZuhytrElcjEwPmP1eGe5hihN+xg9IQiw5xsAFC0mLxNIz3zdTovetu1SPmbHMTUUFFykp
-	Pcje8UTBzr4AQXKqKYgAxmQdGA580hSAPTNwJh09asdBA6x3LWAr6Gps1w8TCWC2P47VD
-X-Gm-Gg: AZFdTZdKBrzCvaQu6pAW1RXo0fm4Jf0Z6lZUsqmdHhBgNBN/cHdC5urm7ZmGj/iTTIJ
-	eI4ZvRa/ucsjbIodk0gk51jbVzVIDj5n1Adjo1I7dxVOZlv6jcd4QGvfbqWQAQaphWJ9eRbEl9X
-	sR+mrMI+fqV4Siy8Kf3npHSnfwrm0cwxxsL51+4dk9WxBVjb54w6JmUtLBCxDd7r7tBLkdRlxbL
-	HIWBQEa9Wutim4ZHxFllMnS5houdQvhPHEQ1F7SjdkNea5WIp8jdxqIt+2hL/25F0X5hEa0t37a
-	edTX5428YJZACoqZvLFxzZA99SHi8eZrp++02WdLpNCiiJvfZJ3leA9R4PtVVzH4hrmt4t4LK4M
-	3AZN0fGgyUdqH8PPQARaNDoOvVtqxQ52CH7B/+bCHKR0vm/MYfrFQrv25q+lOQ3pzjucrmFrMdL
-	osNVUu583dXdOQEdHP/xvgezjrStLMcN4C1/wUoU6zZzEFjpbZkwCID24ZUohqdrPzOl4JikC7N
-	hNWcg6zM+kSlwG3C3t43HI=
-X-Received: by 2002:a05:600c:a107:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bc277f0442mr440385e9.0.1796922163941;
-        Thu, 10 Dec 2026 09:02:43 -0800 (PST)
-X-Received: by 2002:a05:600c:a107:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bc277f0442mr440015e9.0.1796922163515;
-        Thu, 10 Dec 2026 09:02:43 -0800 (PST)
-Received: from dbassey-thinkpadp16vgen1.tpbc.csb (185-219-167-200-static.vivo.cz. [185.219.167.200])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27319405sm1779715e9.13.2026.12.10.09.02.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:02:42 -0800 (PST)
-From: Dorinda Bassey <dbassey@redhat.com>
-To: dri-devel@lists.freedesktop.org
-Cc: virtualization@lists.linux.dev,
-	airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com,
-	gurchetansingh@chromium.org,
-	slp@redhat.com,
-	mripard@kernel.org,
-	Dorinda Bassey <dbassey@redhat.com>
-Subject: [PATCH] drm/virtio: Add DMEM cgroup support
-Date: Thu, 10 Dec 2026 18:00:02 +0100
-Message-ID: <20261210170002.2046098-1-dbassey@redhat.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doK6Ylur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07EC21F00A11;
+	Thu, 10 Dec 2026 17:24:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796923458;
+	bh=vgGyn8VebRsQKaeaLldS7fH4+tGCb5lJ3NHiQKKWbUU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=doK6YlurFH2FAalHGoH2UTJTVhCnDGmbJr3FMC+wKyqYOxJD+w/h1PfgP/tsJNP9g
+	 pmzd5uExxYJASjeWOF6V8rHd2JnqsWPpK7/1eNfj6w/SGhDMa14KWUc6yJt7F8onjx
+	 VafcEDUsrrq+9jf4Zg1JcPEMa57yEnKjEPngUs416PY3xh16Pfz+uFgiEGEj36P6rM
+	 PMr1ZZGlMxzWPUP93TcCYGBZ+kQbmJlImwYofXPVcVC4nlM0qyF6v1//0uMHmUU5bz
+	 KHfMLXSxQRMAkVsfAFxqClCiXg5BwiN/No/vjr1P56JwuMaLGsE4X+0zZF9tDXg+wZ
+	 yyPibFZxGfwAQ==
+Message-ID: <sashiko-outbox-261743@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/virtio: Add DMEM cgroup support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dorinda Bassey" <dbassey@redhat.com>, dri-devel@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261210170002.2046098-1-dbassey@redhat.com>
+References: <20261210170002.2046098-1-dbassey@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -108,217 +60,351 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: Hs52HLyl0dFQS7-3t07tGwkRplgQYlinPC0NaCiL9G0_1796922164
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Date: Thu, 10 Dec 2026 17:24:17 +0000
 
-Add DMEM cgroup integration to virtio-gpu to enable per-cgroup VRAM
-accounting and limits.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Critical] drm/virtio: double dmem_cgroup_uncharge() on
+  virtio_gpu_vram_map() error
+- [Critical] drm/virtio: virtio_gpu_vram_evict() frees BAR with active
+  mmaps/dma-buf
+- [Critical] drm/virtio: virtio_gpu_vram_evict() skips host sync and
+  leaves map_state OK
+- [High] drm/virtio: no alloc reclaim and -EAGAIN return in
+  virtio_gpu_vram_map()
+- [High] drm/virtio: virtio_gpu_dmem_reclaim() ignores target cgroup
+  pool
+- [High] drm/virtio: sub-page target_bytes causes infinite loop in dmem
+  reclaim
+- [High] drm/virtio: eviction races with virtio_gpu_vram_map_deferred()
+- [High] drm/virtio: missing drm_dev_enter() in
+  virtio_gpu_dmem_reclaim()
+- [Medium] drm/virtio: vram dmem cgroup only charges host_visible BAR
+  mappings
+--
 
-Register the host_visible region with drmm_cgroup_register_region()
-and add charge/uncharge calls in the allocation and free paths. When
-allocations would exceed a cgroup's dmem.max limit, the reclaim
-callback uses drm_gem_lru_scan() to evict idle buffers, following
-the pattern used by msm and panthor drivers.
+commit fa3dfee3810a370dc094212319bdffe50bed328d
+Author: Dorinda Bassey <dbassey@redhat.com>
 
-If sufficient VRAM cannot be freed through eviction, allocations
-fail with -ENOSPC.
+drm/virtio: Add DMEM cgroup support
 
-Signed-off-by: Dorinda Bassey <dbassey@redhat.com>
----
- drivers/gpu/drm/virtio/virtgpu_drv.h  |  6 +++
- drivers/gpu/drm/virtio/virtgpu_kms.c  | 14 ++++++
- drivers/gpu/drm/virtio/virtgpu_vram.c | 68 ++++++++++++++++++++++++++-
- 3 files changed, 87 insertions(+), 1 deletion(-)
+This commit registers the virtio-gpu host_visible memory region with the
+DMEM cgroup controller, tracks mapped VRAM objects on a DRM GEM LRU, and
+charges/uncharges them with a reclaim callback.
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.h b/drivers/gpu/drm/virtio/virtgpu_drv.h
-index f3bbbe4468bf..cfd9bf6e1059 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.h
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.h
-@@ -138,6 +138,7 @@ struct virtio_gpu_object_vram {
- 	uint32_t map_state;
- 	uint32_t map_info;
- 	struct drm_mm_node vram_node;
-+	struct dmem_cgroup_pool_state *cgroup_pool;
- };
- 
- #define to_virtio_gpu_shmem(virtio_gpu_object) \
-@@ -309,6 +310,9 @@ struct virtio_gpu_device {
- 
- 	struct notifier_block pm_nb;
- 
-+	struct dmem_cgroup_region *cg_region;
-+	struct drm_gem_lru vram_lru;
-+
- 	/* protects uuid state when exporting */
- 	spinlock_t resource_export_lock;
- 	/* protects map state and host_visible_mm */
-@@ -551,6 +555,8 @@ int virtgpu_dma_buf_obj_resubmit(struct virtio_gpu_device *vgdev,
- void virtio_gpu_debugfs_init(struct drm_minor *minor);
- 
- /* virtgpu_vram.c */
-+extern const struct dmem_cgroup_ops virtio_gpu_dmem_ops;
-+
- bool virtio_gpu_is_vram(struct virtio_gpu_object *bo);
- int virtio_gpu_vram_create(struct virtio_gpu_device *vgdev,
- 			   struct virtio_gpu_object_params *params,
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a20..03b58906af9c 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -27,6 +27,7 @@
- #include <linux/virtio.h>
- #include <linux/virtio_config.h>
- #include <linux/virtio_ring.h>
-+#include <linux/cgroup_dmem.h>
- 
- #include <drm/drm_file.h>
- #include <drm/drm_managed.h>
-@@ -237,6 +238,19 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- 		drm_mm_init(&vgdev->host_visible_mm,
- 			    (unsigned long)vgdev->host_visible_region.addr,
- 			    (unsigned long)vgdev->host_visible_region.len);
-+		drm_gem_lru_init(&vgdev->vram_lru);
-+
-+		vgdev->cg_region = drmm_cgroup_register_region(dev, "vram",
-+					 &(struct dmem_cgroup_init){
-+						.size = vgdev->host_visible_region.len,
-+						.ops = &virtio_gpu_dmem_ops,
-+						.reclaim_priv = vgdev,
-+					 });
-+		if (IS_ERR(vgdev->cg_region)) {
-+			DRM_WARN("Failed to register dmem cgroup region: %ld\n",
-+				 PTR_ERR(vgdev->cg_region));
-+			vgdev->cg_region = NULL;
-+		}
- 	}
- 
- 	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_CONTEXT_INIT))
-diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virtio/virtgpu_vram.c
-index 01241ce4d07c..67b33b98dc06 100644
---- a/drivers/gpu/drm/virtio/virtgpu_vram.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0
- #include "virtgpu_drv.h"
- 
-+#include <linux/cgroup_dmem.h>
- #include <linux/dma-mapping.h>
- 
- static DEFINE_MUTEX(map_lock);
-@@ -20,6 +21,11 @@ static void virtio_gpu_vram_free(struct drm_gem_object *obj)
- 		if (unmap)
- 			virtio_gpu_cmd_unmap(vgdev, bo);
- 
-+		if (vram->cgroup_pool) {
-+			dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
-+			vram->cgroup_pool = NULL;
-+		}
-+
- 		virtio_gpu_remove_from_restore_list(bo);
- 		virtio_gpu_cmd_unref_resource(vgdev, bo, false);
- 		virtio_gpu_notify(vgdev);
-@@ -149,6 +155,51 @@ bool virtio_gpu_is_vram(struct virtio_gpu_object *bo)
- 	return bo->base.base.funcs == &virtio_gpu_vram_funcs;
- }
- 
-+static bool virtio_gpu_vram_evict(struct drm_gem_object *obj)
-+{
-+	struct virtio_gpu_object *bo = gem_to_virtio_gpu_obj(obj);
-+	struct virtio_gpu_object_vram *vram = to_virtio_gpu_vram(bo);
-+	struct virtio_gpu_device *vgdev = obj->dev->dev_private;
-+
-+	if (dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP,
-+				   false, 10) <= 0)
-+		return false;
-+
-+	virtio_gpu_cmd_unmap(vgdev, bo);
-+
-+	spin_lock(&vgdev->host_visible_lock);
-+	drm_mm_remove_node(&vram->vram_node);
-+	spin_unlock(&vgdev->host_visible_lock);
-+
-+	if (vram->cgroup_pool) {
-+		dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
-+		vram->cgroup_pool = NULL;
-+	}
-+
-+	drm_gem_lru_remove(obj);
-+
-+	return true;
-+}
-+
-+static int virtio_gpu_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
-+				   u64 target_bytes, void *priv)
-+{
-+	struct virtio_gpu_device *vgdev = priv;
-+	unsigned long nr_pages = target_bytes >> PAGE_SHIFT;
-+	unsigned long remaining = 0;
-+	unsigned long freed;
-+
-+	freed = drm_gem_lru_scan(vgdev->ddev, &vgdev->vram_lru,
-+				 nr_pages, &remaining,
-+				 virtio_gpu_vram_evict);
-+
-+	return (freed >= nr_pages) ? 0 : -ENOSPC;
-+}
-+
-+const struct dmem_cgroup_ops virtio_gpu_dmem_ops = {
-+	.reclaim = virtio_gpu_dmem_reclaim,
-+};
-+
- static int virtio_gpu_vram_map(struct virtio_gpu_object *bo)
- {
- 	int ret;
-@@ -156,17 +207,27 @@ static int virtio_gpu_vram_map(struct virtio_gpu_object *bo)
- 	struct virtio_gpu_object_array *objs;
- 	struct virtio_gpu_device *vgdev = bo->base.base.dev->dev_private;
- 	struct virtio_gpu_object_vram *vram = to_virtio_gpu_vram(bo);
-+	struct dmem_cgroup_pool_state *pool = NULL;
- 
- 	if (!vgdev->has_host_visible)
- 		return -EINVAL;
- 
-+	if (vgdev->cg_region) {
-+		ret = dmem_cgroup_try_charge(vgdev->cg_region,
-+					     bo->base.base.size,
-+					     &pool, NULL);
-+		if (ret)
-+			return ret;
-+		vram->cgroup_pool = pool;
-+	}
-+
- 	spin_lock(&vgdev->host_visible_lock);
- 	ret = drm_mm_insert_node(&vgdev->host_visible_mm, &vram->vram_node,
- 				 bo->base.base.size);
- 	spin_unlock(&vgdev->host_visible_lock);
- 
- 	if (ret)
--		return ret;
-+		goto err_uncharge;
- 
- 	objs = virtio_gpu_array_alloc(1);
- 	if (!objs) {
-@@ -184,12 +245,17 @@ static int virtio_gpu_vram_map(struct virtio_gpu_object *bo)
- 		goto err_remove_node;
- 	}
- 
-+	drm_gem_lru_move_tail(&vgdev->vram_lru, &bo->base.base);
-+
- 	return 0;
- 
- err_remove_node:
- 	spin_lock(&vgdev->host_visible_lock);
- 	drm_mm_remove_node(&vram->vram_node);
- 	spin_unlock(&vgdev->host_visible_lock);
-+err_uncharge:
-+	if (pool)
-+		dmem_cgroup_uncharge(pool, bo->base.base.size);
- 	return ret;
- }
- 
--- 
-2.55.0
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virti=
+o/virtgpu_kms.c
+> index 1d4d3bf46a202..03b58906af9c2 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
 
+[ ... ]
+
+> @@ -237,6 +238,19 @@ int virtio_gpu_init(struct virtio_device *vdev, stru=
+ct drm_device *dev)
+>  		drm_mm_init(&vgdev->host_visible_mm,
+>  			    (unsigned long)vgdev->host_visible_region.addr,
+>  			    (unsigned long)vgdev->host_visible_region.len);
+> +		drm_gem_lru_init(&vgdev->vram_lru);
+> +
+> +		vgdev->cg_region =3D drmm_cgroup_register_region(dev, "vram",
+> +					 &(struct dmem_cgroup_init){
+> +						.size =3D vgdev->host_visible_region.len,
+> +						.ops =3D &virtio_gpu_dmem_ops,
+> +						.reclaim_priv =3D vgdev,
+> +					 });
+> +		if (IS_ERR(vgdev->cg_region)) {
+> +			DRM_WARN("Failed to register dmem cgroup region: %ld\n",
+> +				 PTR_ERR(vgdev->cg_region));
+> +			vgdev->cg_region =3D NULL;
+> +		}
+>  	}
+
+[Severity: Medium]
+Should this region be exposed under the cgroupfs name "vram" when it only
+accounts for guest host_visible PCI BAR mappings?
+
+dmem_cgroup_try_charge() is called only in virtio_gpu_vram_map(), so
+non-mappable VIRTGPU_BLOB_MEM_HOST3D blobs never get charged and bypass
+dmem.max completely.  Blobs created with
+DRM_VIRTGPU_BLOB_FLAG_HINT_DEFER_MAPPING are charged lazily in
+virtio_gpu_vram_mmap() to whichever task maps them (potentially a
+different cgroup after DMA-BUF export), and virtio_gpu_vram_evict()
+uncharges dmem after VIRTIO_GPU_CMD_RESOURCE_UNMAP_BLOB even though the
+host3d allocation remains live on the host until
+VIRTIO_GPU_CMD_RESOURCE_UNREF.
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virt=
+io/virtgpu_vram.c
+> index 01241ce4d07cd..67b33b98dc064 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_vram.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
+
+[ ... ]
+
+> @@ -149,6 +155,51 @@ bool virtio_gpu_is_vram(struct virtio_gpu_object *bo)
+>  	return bo->base.base.funcs =3D=3D &virtio_gpu_vram_funcs;
+>  }
+> =20
+> +static bool virtio_gpu_vram_evict(struct drm_gem_object *obj)
+> +{
+> +	struct virtio_gpu_object *bo =3D gem_to_virtio_gpu_obj(obj);
+> +	struct virtio_gpu_object_vram *vram =3D to_virtio_gpu_vram(bo);
+> +	struct virtio_gpu_device *vgdev =3D obj->dev->dev_private;
+> +
+> +	if (dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP,
+> +				   false, 10) <=3D 0)
+> +		return false;
+> +
+> +	virtio_gpu_cmd_unmap(vgdev, bo);
+> +
+> +	spin_lock(&vgdev->host_visible_lock);
+> +	drm_mm_remove_node(&vram->vram_node);
+> +	spin_unlock(&vgdev->host_visible_lock);
+
+[Severity: Critical]
+Can virtio_gpu_vram_evict() free vram->vram_node while userspace CPU mmaps
+or DMA-BUF mappings still point at that PCI BAR range?
+
+virtio_gpu_vram_mmap() installs direct PFN entries with
+io_remap_pfn_range() and has no .fault handler, and
+virtio_gpu_vram_map_dma_buf() maps vram->vram_node.start via
+dma_map_resource() without pinning against eviction.  Once
+drm_mm_remove_node() returns that range to vgdev->host_visible_mm, another
+user's allocation can reuse the same BAR address while the evicted process
+keeps live writable PTEs (and DMA-BUF importers keep stale DMA addresses),
+allowing cross-user VRAM read/write corruption and memory disclosure.
+
+[Severity: Critical]
+Does virtio_gpu_vram_evict() leave vram->map_state at STATE_OK and free
+vram->vram_node before the host finishes unmapping?
+
+virtio_gpu_cmd_unmap() only queues VIRTIO_GPU_CMD_RESOURCE_UNMAP_BLOB
+without calling virtio_gpu_notify() or waiting for host completion, so a
+subsequent MAP_BLOB can reuse the same BAR offset before the host unmaps
+it.
+
+Neither virtio_gpu_vram_evict() nor virtio_gpu_vram_map() resets
+vram->map_state from STATE_OK, and drm_mm_remove_node() leaves the old
+vram_node.start and size intact.  On a later mmap(),
+virtio_gpu_vram_mmap() calls virtio_gpu_vram_map_deferred(), which ignores
+map errors: if remapping fails, vram->map_state =3D=3D STATE_OK still passes
+and io_remap_pfn_range() maps the stale, potentially reallocated BAR
+range; if remapping succeeds, virtio_gpu_vram_mmap() skips
+virtio_gpu_notify() and wait_event(), mapping the new BAR range before the
+host processes MAP_BLOB.
+
+Additionally, virtio_gpu_vram_map() inserts the BO into vgdev->vram_lru
+while the initial async MAP_BLOB is still in flight with no dma_resv
+fence, so eviction can race with it and have
+virtio_gpu_cmd_resource_map_cb() overwrite vram->map_state to STATE_OK on
+an already-evicted object.
+
+> +	if (vram->cgroup_pool) {
+> +		dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
+> +		vram->cgroup_pool =3D NULL;
+> +	}
+> +
+> +	drm_gem_lru_remove(obj);
+> +
+> +	return true;
+> +}
+
+[Severity: High]
+Can virtio_gpu_vram_evict() race with virtio_gpu_vram_map_deferred() on
+vram->vram_node and vram->cgroup_pool?
+
+drm_gem_lru_scan() calls virtio_gpu_vram_evict() holding obj->resv->lock
+without map_lock, while virtio_gpu_vram_map_deferred() holds map_lock
+without obj->resv->lock and virtio_gpu_vram_mmap() holds neither:
+
+CPU0 (dmem reclaim)           CPU1 (mmap)
+virtio_gpu_vram_evict()
+  drm_mm_remove_node(...)
+  spin_unlock(...)
+                              virtio_gpu_vram_map_deferred()
+                                mutex_lock(&map_lock)
+                                !drm_mm_node_allocated(...)
+                                virtio_gpu_vram_map()
+                                  dmem_cgroup_try_charge(..., &pool2)
+                                  vram->cgroup_pool =3D pool2 <-- leaks poo=
+l1
+                                  drm_mm_insert_node(...)
+                                  drm_gem_lru_move_tail(...)
+  dmem_cgroup_uncharge(pool2) <-- uncharges new mapping
+  vram->cgroup_pool =3D NULL
+  drm_gem_lru_remove(obj)     <-- drops new mapping from LRU
+
+If CPU1 fails in virtio_gpu_vram_map() after storing pool2 and jumps to
+err_uncharge without clearing vram->cgroup_pool, CPU0 uncharges pool2 a
+second time, underflowing its CSS and pool refcounts.
+virtio_gpu_vram_evict() also calls drm_mm_remove_node() without checking
+drm_mm_node_allocated(), and can evict the BO between
+virtio_gpu_vram_map_deferred() and io_remap_pfn_range() in
+virtio_gpu_vram_mmap().
+
+> +static int virtio_gpu_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
+> +				   u64 target_bytes, void *priv)
+> +{
+> +	struct virtio_gpu_device *vgdev =3D priv;
+> +	unsigned long nr_pages =3D target_bytes >> PAGE_SHIFT;
+> +	unsigned long remaining =3D 0;
+> +	unsigned long freed;
+> +
+> +	freed =3D drm_gem_lru_scan(vgdev->ddev, &vgdev->vram_lru,
+> +				 nr_pages, &remaining,
+> +				 virtio_gpu_vram_evict);
+> +
+> +	return (freed >=3D nr_pages) ? 0 : -ENOSPC;
+> +}
+
+[Severity: High]
+Does virtio_gpu_dmem_reclaim() ignore its pool argument and evict buffers
+belonging to unrelated cgroups?
+
+Because it scans the global vgdev->vram_lru without checking pool ancestry
+or dmem_cgroup_state_evict_valuable(), lowering dmem.max in one cgroup
+evicts buffers from other cgroups (including ones protected by dmem.min or
+dmem.low).  Those evictions are counted in freed, so
+virtio_gpu_dmem_reclaim() returns 0 even though pool->cnt did not drop;
+set_resource_max() then loops without decrementing retries until all other
+cgroups' evictable VRAM buffers on the GPU are drained.
+
+In addition, virtio_gpu_vram_evict() waits uninterruptibly for up to 10
+jiffies per busy buffer from any cgroup on the global LRU while
+dmemcg_srcu is held.
+
+[Severity: High]
+Can a sub-page target_bytes cause set_resource_max() to spin forever?
+
+dmem.max accepts byte-granular limits.  When 0 < target_bytes < PAGE_SIZE,
+target_bytes >> PAGE_SHIFT truncates nr_pages to 0, drm_gem_lru_scan()
+scans nothing and returns 0, and (freed >=3D nr_pages) returns 0.
+set_resource_max() treats 0 as forward progress and never decrements
+retries, spinning infinitely under srcu_read_lock(&dmemcg_srcu) until
+signalled (and blocking dmem_cgroup_unregister_region()).
+
+Two related issues here: returning -ENOSPC when 0 < freed < nr_pages
+violates the dmem_cgroup_ops.reclaim contract (which expects 0 on any
+progress and -ENOSPC only when nothing was freed) and burns retries early,
+and passing unsigned long nr_pages to drm_gem_lru_scan()'s unsigned int
+nr_to_scan parameter can truncate large values.  Rounding up with
+DIV_ROUND_UP() and capping to UINT_MAX would avoid the zero-page case.
+
+[Severity: High]
+Does virtio_gpu_dmem_reclaim() need drm_dev_enter()/drm_dev_exit() to
+prevent use-after-free on vgdev->vbufs during device unplug?
+
+drm_dev_release() runs virtio_gpu_release() before drm_managed_release()
+unregisters vgdev->cg_region and calls synchronize_srcu(&dmemcg_srcu).
+Because struct drm_gem_object does not hold a drm_device reference, a
+reclaim racing with hot-unplug and the last fd close can proceed after
+vgdev->vbufs is destroyed:
+
+CPU0 (dmem.max write)          CPU1 (unplug / last fd close)
+                               virtio_gpu_remove()
+                                 drm_dev_unplug()
+                                 drm_dev_put(dev)  /* ref: 2 -> 1 */
+set_resource_max()
+  srcu_read_lock(&dmemcg_srcu)
+  virtio_gpu_dmem_reclaim()
+    drm_gem_lru_scan()
+      kref_get_unless_zero(obj)
+      virtio_gpu_vram_evict()
+        dma_resv_wait_timeout()
+                               drm_release()
+                                 drm_gem_release() /* obj ref: 2 -> 1 */
+                                 drm_dev_put(dev)  /* ref: 1 -> 0 */
+                                 drm_dev_release()
+                                   virtio_gpu_release()
+                                     kmem_cache_destroy(vgdev->vbufs)
+                                     vgdev->vbufs =3D NULL
+                                     drm_mm_takedown(&host_visible_mm)
+                                   drm_managed_release()
+                                     synchronize_srcu(&dmemcg_srcu)
+        virtio_gpu_cmd_unmap()
+          virtio_gpu_get_vbuf()
+            kmem_cache_zalloc(vgdev->vbufs, ...)  <-- NULL deref
+
+Even if eviction bails out early, the final drm_gem_object_put() in
+drm_gem_lru_scan() invokes virtio_gpu_vram_free(), which hits the same
+NULL vgdev->vbufs in virtio_gpu_get_vbuf().  Guarding
+virtio_gpu_dmem_reclaim() with drm_dev_enter()/drm_dev_exit() and
+returning -ENODEV when unplugged serializes against drm_dev_unplug() and
+also avoids 16 wasted retries in set_resource_max().
+
+[ ... ]
+
+> @@ -156,17 +207,27 @@ static int virtio_gpu_vram_map(struct virtio_gpu_ob=
+ject *bo)
+>  	struct virtio_gpu_object_array *objs;
+>  	struct virtio_gpu_device *vgdev =3D bo->base.base.dev->dev_private;
+>  	struct virtio_gpu_object_vram *vram =3D to_virtio_gpu_vram(bo);
+> +	struct dmem_cgroup_pool_state *pool =3D NULL;
+> =20
+>  	if (!vgdev->has_host_visible)
+>  		return -EINVAL;
+> =20
+> +	if (vgdev->cg_region) {
+> +		ret =3D dmem_cgroup_try_charge(vgdev->cg_region,
+> +					     bo->base.base.size,
+> +					     &pool, NULL);
+> +		if (ret)
+> +			return ret;
+> +		vram->cgroup_pool =3D pool;
+> +	}
+
+[Severity: High]
+Does dmem_cgroup_try_charge() actually trigger eviction here, or does this
+return -EAGAIN directly when dmem.max is exceeded?
+
+dmem_cgroup_try_charge() never invokes ops->reclaim (which is only called
+from set_resource_max() when userspace lowers dmem.max); on limit
+exhaustion it populates ret_limit_pool and returns -EAGAIN so the driver
+can evict and retry.  Passing NULL here skips eviction and propagates
+-EAGAIN instead of -ENOSPC.
+
+On the immediate-mapping path, standard userspace drmIoctl() wrappers
+retry -EAGAIN in a tight loop, flooding the host with CREATE_BLOB and
+RESOURCE_UNREF commands.  On the deferred-mapping path,
+virtio_gpu_vram_map_deferred() discards the -EAGAIN error while leaving
+vram->map_state =3D=3D STATE_INITIALIZING, so wait_event() in
+virtio_gpu_vram_mmap() hangs forever in uninterruptible sleep.
+
+[ ... ]
+
+> @@ -184,12 +245,17 @@ static int virtio_gpu_vram_map(struct virtio_gpu_ob=
+ject *bo)
+>  		goto err_remove_node;
+>  	}
+> =20
+> +	drm_gem_lru_move_tail(&vgdev->vram_lru, &bo->base.base);
+> +
+>  	return 0;
+> =20
+>  err_remove_node:
+>  	spin_lock(&vgdev->host_visible_lock);
+>  	drm_mm_remove_node(&vram->vram_node);
+>  	spin_unlock(&vgdev->host_visible_lock);
+> +err_uncharge:
+> +	if (pool)
+> +		dmem_cgroup_uncharge(pool, bo->base.base.size);
+>  	return ret;
+>  }
+
+[Severity: Critical]
+Does err_uncharge leave a stale pointer in vram->cgroup_pool and cause a
+double dmem_cgroup_uncharge()?
+
+vram->cgroup_pool is assigned before drm_mm_insert_node(),
+virtio_gpu_array_alloc(), and virtio_gpu_cmd_map().  If any of those fail,
+err_uncharge uncharges pool without clearing vram->cgroup_pool =3D NULL.
+virtio_gpu_vram_create() (with bo->created already true) then calls
+virtio_gpu_vram_free(), which sees vram->cgroup_pool !=3D NULL and calls
+dmem_cgroup_uncharge() a second time on the already-released pool,
+underflowing page_counter and the CSS/pool refcounts and causing a
+use-after-free.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210170002.2046=
+098-1-dbassey@redhat.com?part=3D1
