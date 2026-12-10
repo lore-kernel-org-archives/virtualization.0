@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927775;
-	b=xoyCBoTqAQF+M8d9MqZG3sVufKP/4XlqT71h9XXDIeSb9zjDyXU4OY/POI14M/2xOH1F
-	 U7DakqKm8D1wJKWtPJMu/ooBtNr96SoyX6lPvg1WEgGoB0fRqV9v3wgw5kKCViAprdjEg
-	 SABzNjxjUZZabK9u5yZTa1/TlBtxFJMhnCsv/RmVe+OTTwMAo+Mqr2dqR5J1joOGCJ2+o
-	 SvGYbHVeUUm7fJ93v2LDEY+TFP5Oqn4y3dgmuQMeU73RiTRAp4uV10mRwspQboGyilRkR
-	 JX/kHaTBo4EhBFWc+atkEAhDNk9U480bKK/ueN7wP97f6zHH//yg9Ibv8b5KwtVTY8Q==
+	t=1796927776;
+	b=BpZPuqQVAk86liYNpTGa0OV5re1XJRegYPQJQgHPkY0woRDMxOW9wbAvsGNANraM82Hl
+	 LqKyrsUgm6TE0u6NcUBiughxZ+NVnysK+QY+sAP6+4YW658I0tQjSLUKkt0/RpeeP2uiL
+	 bUnQjUatSJKN2Rj5brSFJtefr1XOOG87cuHTN8dCBug2Sn1eDZ5eOlkHjYHw+FHoE4Idl
+	 rL7bqmXQajmTHjY2TqC0iykve52BnaHL8B6w2UJevIK1y2/+9B940paWM9iALd99lzNkR
+	 cRe1Aw15I/IkhCYGJ1+FJTkUibmwuKKuG2P97eAKSYsoyiN+/cIn8BykuJv+0j91z2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927776;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=es+WfTe28jYDc9rWaEIzaGhsrOmxIDDgN41ivRGsDNw=;
-	b=octnxeIVn6QhMlaW6bzqOFTkpY17l8ESHdotNFmw1MNgc8ZiB5uu7Z11dnE/fzkb1+aQ
-	 AInEuR800P4Yl78JC4p1QwLFxd1o7vKX8SytD4BFB/NtErhp9YMHwDEqj3p/3/sar4Lpr
-	 sgR3Vy40hsHx1rj7YtmI0777hzL90O/p+EGkNX3pI5AKEQeSmyo5TNob0JRBWK3Erz0n2
-	 3k03J+TcZj9NAUnqfYaMDk8clRZNaSjo3O93677287tZaDz70Y6s6bLNORkscw3vUd9Zj
-	 NzQfL6GOpKqBudt/BqelA0xOdTYmDEs9ISwSM6FMQOv3JICfDdo4pn+RZV+nIB1k4/g==
+	bh=XyDf/z24kJmbee3aT6tb2eIjUJ3GKOUs7A6Zrurw2zw=;
+	b=Jhwltt3a1bt5ftXDXuDh3LpQ+3qBrHVO31z8X6qXGVzZD5jfh9IqyfRbmIauwrLPriwg
+	 rgYrqXh/UiawGeQOJhCCJk1mWlYkbYM0s3xMPySHqbn4EI6v4GZN813qhXnW1RWDKyL2U
+	 k/kLq2T+1CX2Fyig6QtIlphTC7AS2jQLyvhsNELEiP9MbVXu3zoJ5HKWXCNzUXIWjuxrc
+	 B9cGv6wTpnnJrd7XnkseODLLkqMnAJUMsQk8kOeGKbvVz2k9jGgTUrQyTSRGkV1CSPxXH
+	 +kpHGRxgPGkoZRD+qJ/0huccuuRliBalai8f7JeB3xKHFvM6Q8ca2Z4xGqurQXKN4uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnujSBs+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ftvM/QTn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F5A606A32D;
-	Thu, 10 Dec 2026 18:36:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6DD606A33B
+	for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 18:36:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RnujSBs+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0753E1F00A10;
-	Thu, 10 Dec 2026 18:36:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftvM/QTn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A878E1F0092B;
+	Thu, 10 Dec 2026 18:36:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796927775;
-	bh=es+WfTe28jYDc9rWaEIzaGhsrOmxIDDgN41ivRGsDNw=;
+	bh=XyDf/z24kJmbee3aT6tb2eIjUJ3GKOUs7A6Zrurw2zw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RnujSBs+74rSd9qUg0CRy+sh9GApVeEdjIzgogSDEd7oZJdJbgpjEXyGzIc+z5FK7
-	 Sd/IsKv211ToffocTcZ4fpfEIe5DTRaySDNHhEq/tlBvVHnabdwk7qIyvLLNBuE9vr
-	 pHaCiOvt+gMgRHdkkHheRnE8peCApHsBC8Nk5eVnREuPKGYCYYTJQ9wZsLIfZZ4eEO
-	 GnnAIs9/RhluoNTTzJt53tCgXKhBtHc/ThhJsWqOvihe8D6cet/J3hu32ZINdQvXmU
-	 1GCPxZd1ajDywXkWy30Pp5aauIj3to7EzPdTsStVXETKLqFGsh7IyE4PoFMBWmycV7
-	 7aUZPj2++PANg==
-Message-ID: <sashiko-outbox-261860@kernel.org>
+	b=ftvM/QTnnuEqDK+EE3FbmGZBR//Dl9J0AfQoHtEMdxvo8NLkj4Iy+up84Hg+FIuem
+	 bhtYnXIRT+5wix2jEerQ38LIyho7Se6u5yj2i8jSMQ/LumXVNsPhnRbUK3VkRjggyl
+	 6l7sn27fSYt7VbJ9gsLOkqN2ufJ5l/KaTbpMLssTohcJuzPtlpaFBb7G9s105OGuGv
+	 kI2LNOtLmZNuCHp2VuvRHWQzWzA3/CFSd0hDWxEEUSpQ8NHUPaH+iIDpCVxkQSr0Y/
+	 de0NwTw5G+bg6cgm3K9aMUd1P3Na/nlb0o3oH8WGxIfX8+o2RAETSasSjMbjk7OYmi
+	 lSTf1qqxJSY/Q==
+Message-ID: <sashiko-outbox-261862@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/5] vhost/vsock: honor IOCB_NOWAIT for IOTLB
- messages
+Subject: Re: [PATCH v2 0/5] vhost, vduse: honor IOCB_NOWAIT
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jens Axboe" <axboe@kernel.dk>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261209-nowait-vhost-v2-4-4fdb58124b3c@kernel.dk>
+In-Reply-To: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
 References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
- <20261209-nowait-vhost-v2-4-4fdb58124b3c@kernel.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,67 +60,22 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:36:14 +0000
+Date: Thu, 10 Dec 2026 18:36:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] vhost/vsock: nowait write -EAGAIN spins io_uring against
-  always-EPOLLOUT poll
---
+Sashiko has finished reviewing this 5-patch series:
 
-commit 7dc6892e11669d07de328a0f94a9a242388f31ee
-Author: Jens Axboe <axboe@kernel.dk>
+- Patch 5: no issues found.
+- Patch 1 ("vhost: report the IOTLB file as writable in poll"): 1
+  potential issue (1 Low)
+- Patch 2 ("vhost: let an IOTLB message write be done without wa..."): 1
+  potential issue (1 Medium)
+- Patch 3 ("vhost-net: honor IOCB_NOWAIT for IOTLB messages"): 1
+  potential issue (1 Medium)
+- Patch 4 ("vhost/vsock: honor IOCB_NOWAIT for IOTLB messages"): 1
+  potential issue (1 Medium)
 
-vhost/vsock: honor IOCB_NOWAIT for IOTLB messages
-
-This commit sets FMODE_NOWAIT on /dev/vhost-vsock and passes IOCB_NOWAIT
-through to vhost_chr_read_iter() and vhost_chr_write_iter() so io_uring
-can attempt IOTLB reads and writes inline.
-
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 0a8dc5c6ca2c5..641fedcfbc547 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -748,6 +748,7 @@ static int vhost_vsock_dev_open(struct inode *inode, =
-struct file *file)
->  		       VHOST_VSOCK_WEIGHT, true, NULL);
-> =20
->  	file->private_data =3D vsock;
-> +	file->f_mode |=3D FMODE_NOWAIT;
->  	skb_queue_head_init(&vsock->send_pkt_queue);
->  	vhost_work_init(&vsock->send_pkt_work, vhost_transport_send_pkt_work);
->  	return 0;
-
-[ ... ]
-
-> @@ -1007,7 +1009,7 @@ static ssize_t vhost_vsock_chr_write_iter(struct ki=
-ocb *iocb,
->  	struct vhost_vsock *vsock =3D file->private_data;
->  	struct vhost_dev *dev =3D &vsock->dev;
-> =20
-> -	return vhost_chr_write_iter(dev, from, false);
-> +	return vhost_chr_write_iter(dev, from, iocb->ki_flags & IOCB_NOWAIT);
->  }
-
-[Severity: Medium]
-Will contended io_uring IOTLB writes spin through APOLL_MAX_RETRY poll
-retries before falling back to io-wq?
-
-When a vhost worker holds a virtqueue mutex (for example in
-vhost_transport_do_send_pkt() or vhost_vsock_handle_tx_kick()),
-vhost_chr_write_iter() -> vhost_dev_lock_iotlb() fails mutex_trylock()
-and returns -EAGAIN for IOCB_NOWAIT writes.
-
-Because vhost_chr_poll() unconditionally reports EPOLLOUT | EPOLLWRNORM
-(from commit "vhost: report the IOTLB file as writable in poll") and is
-never woken on mutex unlock, io_queue_async() -> io_arm_poll_handler()
-sees IO_APOLL_READY and requeues the write as nonblocking task_work.
-
-While the mutex remains held, io_uring repeats copy_from_iter(),
-mutex_trylock() (bouncing dev->mutex and earlier vq->mutex locks), and
-dev->wait poll registration 128 times until io_req_alloc_apoll()
-exhausts APOLL_MAX_RETRY and finally offloads to io_queue_iowq().
+Detailed reviews have been sent as separate replies to patches 1-4.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-nowait-vho=
-st-v2-0-4fdb58124b3c@kernel.dk?part=3D4
+st-v2-0-4fdb58124b3c@kernel.dk
