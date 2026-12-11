@@ -1,103 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986529;
-	b=rFmqstkrFMmf7re+rYPhc7SKLeNWH7dyRe7L+kF2xnNY3hs6QfrWv7ID9MZqD7SzGyDu
-	 v68437h+LlilmM2mytFrrsTeHcNT0Uqoa1ASylFGcAlGlaEuPyEUqlzYhW1iKHU3cACsH
-	 Trd/Lx/FfvAhD2wgBREdw/7gj3CFU2aHC6k7k6ZSOI5v7Ch0BeQ9HhvEDcaoCiQ2JTrV3
-	 6/EltR4GH1BpnrLwuUraEHp64vGrtHjVhiV8AB4Mryhy5t8IMXkNICd7wmm3jXv0RgEl+
-	 nI07YxzAll3cw6W5EMprgRGMoOQffIhmru8AyagkO0tB2z7Q9WhQ8Yvaxr81+uGPltg==
+	t=1796986725;
+	b=VkNu13Wq+iisAL4W/YtAuk9CtOPxN+70iaZsCc3PqaX5Lk8H02jyH3qaf10PyW/1IOQr
+	 Eu3TNo2i3cb9CvTvFAN69PMqGTejaRtT7VRpZuA/5GuBGXTOrG9TAD8+3nB1xkF9pG/oI
+	 Vl35hMBsGqeVOWKMzllTwjYmNP1V1C+aVmrixzZEdEd+QKgp3IDyNUJhsmvD0k3iBslUQ
+	 PSV512JlutORhmV80NHCM85an4aIMrokWNEIVRonk6W0hq5tEw2cjrQ2lM53wm6XUHxV7
+	 wfKa17PpOQvFtGiwJiycLBIuDgShqb0Iz1Jn0lpwO4kvp95YqJWiA0ps/2WP5CrtL4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986725;
 	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=b67UDZzYCtsUNjRgpdBM1JjJBkFvvQ5WD1b2yVU0mIk=;
-	b=o0Uedj6TzdeeDfFgkaIjtC+pIS4jRPTZ4GgdtESol4dR3Mi1qjKk2G0tVn1uy39AgEMx
-	 v5MtyFX2zMZyGnAxmWPTzphy/u+dknYo+a38Q+RBlnD09XfN1z/9fwJttbCEoe+/f9X47
-	 e6Brg5lmFHCWWdjHbXqI7I6RbD10wTkpFIKw5vEWGferlw5elGhxqFSZEXBQdUnC4CePb
-	 wSTCsfSYN5+591NZUvLafPF7BnG0unOlscxeMxLPSTXK43quB4GvjMEx58JgGAmVx/wUl
-	 LGNZhIu9fKELH2OW0y1BFQSy+1tFIVQVPWXt1iVpwMWIyxEICTxBe3IdiZ6mPIetV2A==
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=aKHWLHnkUnWmJjErna7blF1yxBy05X2qeED6ADcVuF0=;
+	b=X3KwzPCXeQNFoMjRCFbD6CEYpaq6z5lD7CPjc9wLsFdS80ugMy0Fh/vGS0uAufmhynYv
+	 vpIISjXW1L7oN0rdWDs5/XunM/nEkUctNVpOJczONwdhcdmUYzAgPiL5yEh9TsZRbFhjP
+	 5nTP90eSObUpp9113YK0HBzwteHCIv5uaMlVeM23jOee+5UGay6CooiFiTuZcWkg5c4x0
+	 kZEP+5ra+WU53DyOdBN0D4hdOvfkCUFRks8qRRqofHlYjp32eKpkNGKe5atXNwlM25XQy
+	 9PEJRWiR9nfPXBisJ0yordwkrYSkW4BDqr9Lyg3LsANCuezZfuQ6HXC3XWXBbaXrZgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dz44mnKU;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LOeNIoTQ;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335C1606A331
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 10:55:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 335C1606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E08606A325
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 10:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E08606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dz44mnKU
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=LOeNIoTQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796986529;
+	s=mimecast20190719; t=1796986724;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=b67UDZzYCtsUNjRgpdBM1JjJBkFvvQ5WD1b2yVU0mIk=;
-	b=dz44mnKUH5YHzpdnr7umxAAh5f/vTK+PtYKTUktIYzphjts65qlBTHgMT1h8f+YzSMQV1K
-	uZz7S3jO/gbGiMDhOYtTGTwUD6lpWdectwDgS62nZS70TaRtCwdezZYTkh+kYJsukaOScN
-	wY2MmYGeH2o8T1nUeLR6yyNj1ZUbDwE=
+	bh=aKHWLHnkUnWmJjErna7blF1yxBy05X2qeED6ADcVuF0=;
+	b=LOeNIoTQYA/mXeNACk1IFRVTd5OLuqDPD3JKGpr8VRhEFYmDLN7ybs5igI5VnHKTRyz04n
+	xufWRG6iPyIGXVCALDn+x0EHuGPmw0v4qxNLI+LWplQzLP38kpWPyvk0unnrzERGcgNszh
+	Iy5RceAix39NC9KMlWkwiF8nqvyHd3A=
 X-MC-Rep: binary re single
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-99--aAG7es3PeqH5pz2b3l21A-1; Fri, 11 Dec 2026 10:55:26 +0000
-X-MC-Unique: -aAG7es3PeqH5pz2b3l21A-1
-X-Mimecast-MFC-AGG-ID: -aAG7es3PeqH5pz2b3l21A_1796986525
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso4976555e9.3
-        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 02:55:26 -0800 (PST)
+ us-mta-519-jDf97KsmOSO8wYBzwedhVw-1; Fri, 11 Dec 2026 10:58:42 +0000
+X-MC-Unique: jDf97KsmOSO8wYBzwedhVw-1
+X-Mimecast-MFC-AGG-ID: jDf97KsmOSO8wYBzwedhVw_1796986721
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc07bcb7ebso3794555e9.0
+        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 02:58:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986525; x=1797591325;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=b67UDZzYCtsUNjRgpdBM1JjJBkFvvQ5WD1b2yVU0mIk=;
-        b=t9DwOFcFPF0rvBFPWVvp7QCCt0K3Je6gUiiTQH3iK6ORt8EoyLetsxNzCnxS/o4o0O
-         +oFzvqeut7nB1gMencxfrySUPPM1ZHkbXWMLIRg6kTFsw+YgHf42HOS9kYYyqMKMneKN
-         WihdsKa9qPICBlZUu8OX/zcURG9iYkqZ95H8NFdKwDCixgs5pfxKu1ksgKIiggFiKOSt
-         O3cGtCgAm+ucumK3A5uOLHiEKoHPz+eX0BwSWHUro2GACPKOF8kvJ8kLU9GF+Yzb3OwT
-         oTabtePpTh5KooMUhjE9gCYBdSClR+iyarsQSxVaI12fkClYzls/TD5FNLpWvdAMnslx
-         6oAA==
-X-Forwarded-Encrypted: i=1; AL+hErFRmJw/ayZQVTCmE5kz7BtyP7p4bX+JQ/xANIfhht7xpY6NDjQUCOyjTz4FXJL/Hok6L8U6E81wtRg/elZf/g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8DgvJJdg7Qf9hJmDqlWjeacItGZRiUHIZxB/t0S8NYZO+0i/YU
-	pRNsjv61mzy7qO//Zg80oFaJiBOqNq8cUUdPUCGlOAzGpCuHc/g/2V4216d/MogHt44usxVBvnQ
-	hX3EXIAr2IlRE2TxDNTxEfYQWSECw9e25Oo5RvFKbrJTI9XsVc+5LGLZ5CyoRRMWitloT
-X-Gm-Gg: AZFdTZeUq12I5zPOnvmSd9ffqzbHULaojdfK0Ljxu0ggnL5AAZrumDqKT3UcP9e/wJ9
-	suxjIYeouJvJfBblIy8EgINOKJ0NQOvCaBrTh/SScdOtxTCnu9pwO8J5aG9jnlDybX0BmsSjCTq
-	n74vDXH4sqHLYvTg1x3RSOJLJYffiisJKmwpjIlXlPNPd2EP8Z8PTTi/UCfGrwYhuofuDjjmgBq
-	NiUCPTmpKIQwg+LVECpjj7AEyCulK6CoibkeKBcCbfzybbk9YRdMq6rUOy65kMcqwP8K03Z7L6S
-	KAVDTDyNpMCAXBHJF1uLT0qa9tpo2xYz4pQLFby4ZTuH5Pun1s1uRDYYu8PVdPz8rQAukO82ZrP
-	M5Si/N9Wv82KwjU9mn2vQ1bBKAgVMf0uc8vJgl3DABkJZJnoIKZSGtA==
-X-Received: by 2002:a05:600c:470a:b0:4bc:29f5:f2d3 with SMTP id 5b1f17b1804b1-4bc29f604b1mr28797105e9.11.1796986525459;
-        Fri, 11 Dec 2026 02:55:25 -0800 (PST)
-X-Received: by 2002:a05:600c:470a:b0:4bc:29f5:f2d3 with SMTP id 5b1f17b1804b1-4bc29f604b1mr28796765e9.11.1796986524887;
-        Fri, 11 Dec 2026 02:55:24 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796986721; x=1797591521;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aKHWLHnkUnWmJjErna7blF1yxBy05X2qeED6ADcVuF0=;
+        b=GqheT/dwgydNhv4WSarJidqB512OoyskpBz0hi+WN6lN4U5h8oobU0CmSgCuDA/BdB
+         HHFUkie6VpF4ANN1mBfobfJrSI6SbwuSr427dUamePoKPbea8tM5UdO7I/keBO5E9Pqt
+         aoRecgFwGsnwxF2Hdey92R711ddnP0ZX25Ctj0rqbgUEh6bvI3jV7UcmO4Mf9wMxyVEP
+         O+4DWHuyezKKOQP84DaxmD27O7we85nDALRVs6IOS9CmRKcWxdah3HZnNTwmyXVqqKGR
+         suRQ4+EBwbeCo/eL1QsMZCkoYbdy4HiUHlEOv974Zp/rQ2Z0xaKJrIHtEUiBb/dYvg36
+         Q8pw==
+X-Forwarded-Encrypted: i=1; AL+hErHv/62EIPE3Iuqs3cwXeqct9HlD0kXOXvWOZvVT2pAb2jQTjS6XXSbFa2FeOAkQjxM/dk5Y1B5+jSDYPc61dg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8U44UKC+rzCjiMrsQvx0DJVqYmt5sNb6Ub03vYuQmBi5aoaCek
+	SMWyAlF+z9UaE7v7q/jES8wFTz4L9H8RlQ061hp02AclE1wTzP00vrTh9cJfP+U1TdYjDnEOYlf
+	ano6gLcYy9YqOKGAthD1eOuPLDPl1btIM6nIvpe3Oan0v1i3tX1mT2c+wrv6L6pQMCLin
+X-Gm-Gg: AZFdTZfMD1WYcHYt9CdJ2OaHUkfSHUnW3xKMVC478bkDmNLpOd5Wh3IRqat2cO454A9
+	gwhn6BVnQap/JjHZOFRBnXGVbStNljNza/ds3j1agdz3dFkfPHcCLKWEvf/8IABMi9Gx5WmmCNl
+	MK9tYm0nnNX5cq5CNAJGvTTobtZ/n7FJs7uKbDbAbQbf3QyKFcpv+K/fo4pO/fOIVNQLuZvkecD
+	ES3sj2JKCwfvOeoqkiZBVc4qVktbEPubDM1eS/iAEqkm7i7GOFvEtSKrFZiHMiNIyofllQ6hCxJ
+	U/RlG/t/t/R2jyT1jpsqtFLkxYStX/G4kIbwvsLFMzPF8V/40No8nQjCNePn+/sZZw7AzolxMJk
+	PBMhK6AjF7947iMu82W/yc1b91JfCB39OW+yLxWkq7wNsaxtfw/Xkmg==
+X-Received: by 2002:a05:600c:4ec9:b0:4bc:2b5d:d371 with SMTP id 5b1f17b1804b1-4bc2c948419mr22428165e9.15.1796986721490;
+        Fri, 11 Dec 2026 02:58:41 -0800 (PST)
+X-Received: by 2002:a05:600c:4ec9:b0:4bc:2b5d:d371 with SMTP id 5b1f17b1804b1-4bc2c948419mr22427715e9.15.1796986720985;
+        Fri, 11 Dec 2026 02:58:40 -0800 (PST)
 Received: from sgarzare-redhat ([80.116.143.202])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm5025641f8f.28.2026.12.11.02.55.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a3ca90sm38437615e9.0.2026.12.11.02.58.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:55:24 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:55:17 +0100
+        Fri, 11 Dec 2026 02:58:40 -0800 (PST)
+Date: Fri, 11 Dec 2026 11:58:33 +0100
 From: Stefano Garzarella <sgarzare@redhat.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+To: Michal Luczaj <mhal@rbox.co>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
+	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
 	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, virtualization@lists.linux.dev
-Subject: Re: [PATCH v2 5/5] vduse: honor IOCB_NOWAIT when reading requests
-Message-ID: <axvWjR3DLqaDURrA@sgarzare-redhat>
-References: <20261209-nowait-vhost-v2-0-4fdb58124b3c@kernel.dk>
- <20261209-nowait-vhost-v2-5-4fdb58124b3c@kernel.dk>
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Bryan Tan <bryan-bt.tan@broadcom.com>, 
+	Vishnu Dasa <vishnu.dasa@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Haiyang Zhang <haiyangz@microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>, virtualization@lists.linux.dev, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-hyperv@vger.kernel.org
+Subject: Re: [PATCH net-next RFC 0/5] vsock: constify transports
+Message-ID: <axvXL9RvixeF1Y3Q@sgarzare-redhat>
+References: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
+ <axLn6cRuGGSMBisR@devvm29614.prn0.facebook.com>
+ <a9af3137-008b-4f84-ac77-776b03bc38ba@rbox.co>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,26 +114,45 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261209-nowait-vhost-v2-5-4fdb58124b3c@kernel.dk>
+In-Reply-To: <a9af3137-008b-4f84-ac77-776b03bc38ba@rbox.co>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: krOInGR8RC77kzzfNcFCNvyiTxJrbKjLcaBRUf3bWkQ_1796986525
+X-Mimecast-MFC-PROC-ID: bBkRQmDqt4Asb6lRXjVMzFOhTigl_NsvdCZiv5YNpSw_1796986721
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 11:35:53AM -0700, Jens Axboe wrote:
->Treat IOCB_NOWAIT like O_NONBLOCK when waiting for a request, and set
->FMODE_NOWAIT on the device file so io_uring can attempt reads inline.
+On Fri, Dec 04, 2026 at 08:06:19PM +0100, Michal Luczaj wrote:
+>On 12/4/26 17:18, Bobby Eshleman wrote:
+>> On Thu, Dec 03, 2026 at 05:32:16PM +0100, Michal Luczaj wrote:
+>>> Hardening in the spirit of commit 56130915bbe3 ("VSOCK: constify
+>>> vsock_transport structure"), which constified the only vsock transport of
+>>> its time, but then effectively got reverted in commit c0cfa2d8a788 ("vsock:
+>>> add multi-transports support").
+>>>
+>>> virtio_transport structs are immutable, move them to RO memory. No
+>>> functional change. Value added: less .data, fewer options to take over
+>>> function pointers [1].
+>>>
+>>> File sizes are essentially unchanged (deltas -8 to +64 bytes, <= +0.01%).
+>>> Sizes of .text and .bss are unchanged, only movement being few hundred
+>>> bytes of the transport structs relocating from .data to .rodata:
+>>>
+>>>                                       .rodata  .data
+>>> vsock.ko                              0        0
+>>> vsock_loopback.ko                     +384     -384
+>>> vmw_vsock_virtio_transport.ko         +384     -384
+>>> vmw_vsock_virtio_transport_common.ko  0        0
+>>> vmw_vsock_vmci_transport.ko           +352     -352
+>>> hv_sock.ko                            +352     -352
+>>> vhost_vsock.ko                        +384     -384
+>>>
+>>> [1] https://www.kernel.org/doc/html/v7.4-rc5/security/self-protection.html#function-pointers-and-sensitive-variables-must-not-be-writable
+>>
+>> Thanks for following up on this. All LGTM. Sorry for letting it slip
+>> through the cracks in my series.
 >
->Cc: "Michael S. Tsirkin" <mst@redhat.com>
->Cc: Jason Wang <jasowangio@gmail.com>
->Cc: "Eugenio Pérez" <eperezma@redhat.com>
->Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
->Cc: virtualization@lists.linux.dev
->Signed-off-by: Jens Axboe <axboe@kernel.dk>
->---
-> drivers/vdpa/vdpa_user/vduse_dev.c | 4 +++-
-> 1 file changed, 3 insertions(+), 1 deletion(-)
+>Great, I'll wait for your series to land and adapt this accordingly.
 
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
++1 in thanking you on this ;-)
+
+Stefano
