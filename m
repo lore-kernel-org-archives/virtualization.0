@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029538;
-	b=aufuBlZEncM7U2hOMu27W2G7dqCsGCalEQAaB7ejodOqUUhqKcaAxx8EBMrfNW5LcCpM
-	 kn6WsMGdW4tQWo8KvpjfCrfClAeqQArydEKVCaU7m4xZAAalqEczqetwOnqO9fRSAuzab
-	 BZkYXcD4co+jihPdK5AJhxMHyA4AXVqh96MhLBLw9/yasvs3qWJNMu2ErvVmnZNUWPaAl
-	 1c/4hzsdrCRxCGCTEl2lfNDjEYNuWtcNVAg9Mh2iokVS7WWZHbjtyZDKuARBnuimxmMHz
-	 8973mwmLs5zbcN0KK1fw13m/39+M1k8/eo6D2c2Mn7RbkfeVG66zCqXs8K94WPRXH1A==
+	t=1797029929;
+	b=3BBbXDIhN+c6aU8wcSF5asPMOLvK0rboC3UXfyIeOK7wjHeTw9Ba16fwf1G9sUgnO27p
+	 7vYYw/33DmGJIGuaxRutPesibyHsYDu/SLeRtn3hX4bCQYAtCwh3sMq+SdmFdwwCSoUOV
+	 ArDYUKVSPax+m9xQjS6Ejy5LlQLwaYo26m00xiotp0XC1036PBOA1nR2E0CeelFDLhXwr
+	 QYHmujIaoCLjvDGADRpHs6Jy4fnzO2eX58f/Z7w+UrEonD9WPAid0Dv5EBzk5l9hPD9Mg
+	 P0t8rA2xwRN+LuSnFpmRz7GmNxrK79qzsER5NxD2T51YPmSFM1pbPiokCBPHf9IEcJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029538;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=euqe9nDlXMuFyfI1DvxLRyXqr8cTaTKzMgo9bC4ecLE=;
-	b=Aa4lkT4CTiT3b7vP91FNhoSsM34mxVCLPRTAN5fTNmw8b5yqrn1j+Q/v+ZBJ2Bp3Lx/q
-	 UdmX4kJAaCj7MinnhKzjesg5+UuF8/vwZm/O2VVHJRVEccqgq1Xyiql4dpIo74TVnDfCy
-	 MOGXngxK82+Oc49MRiaLCdpINMnyawEqZTqvMHitvlPFC3uqgJ5LKpHTppyLhn2oxd10s
-	 gpJ0ipGFQIdT+Ni7CeW4rWAYmL/fRlEG2LKFmZx2JfkAIOuUirIT7c3k3lRBsLscJd81S
-	 PpmCf4R0+lj+UPDfFCoMxyiaBb0e2XgzO7atUxelMFbCXfWlxaFBavUGox14GYjKz8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029929;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=CqQh1OjXBawzkAws9r9QtsSNoU3Nn3iw1+pfyDuHPy4=;
+	b=F1ByboQlxfFb2TMEZjgJP+1Bc2mC4d12UYQAaID4cXelFRlzCUXUD8SMSbbfmfP8E/G1
+	 oF47tpJEXmoO6MOHHO38+m6Z+gBbeIu9BDK6qsAts4yOtdNuL/vk7ZYhVf1yNaNj7CXFS
+	 bcQ/QBwC/ixUsjPM8u7z5mEGPEHpPVY+5OXeqE+nMBYMdjieaGAlAfjteMqJBqpHYBhZ5
+	 Etl9IbCdmsUVEjW7Bb+q52jaAMikiEJ4tc/wqeyAbvcjMJUm3BN6KX1bzBiuep1/GhHBN
+	 cRWmef+xc9pQ5mudrvMbzR1cFsdCY1idc5UvArw+2E42dYrQkgT65+leQ+Si4t0ureQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvMwUyV1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdR1vihJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130E8606A329;
-	Fri, 11 Dec 2026 22:52:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA30606A31A;
+	Fri, 11 Dec 2026 22:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvMwUyV1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 743A01F01563;
-	Fri, 11 Dec 2026 22:52:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdR1vihJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF541F01562;
+	Fri, 11 Dec 2026 22:58:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029537;
-	bh=euqe9nDlXMuFyfI1DvxLRyXqr8cTaTKzMgo9bC4ecLE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=KvMwUyV1NeyZ+5BYNd3C9PQvLVrdqxYp7T3MJj9Kw5dH1DUNV/uUmYZR4RgA0W0Sa
-	 3HU4UX//Oo3qIN0URXg56y5GiY2EWcHTyAch9pWnMm7HFijGcwLbs+BZclmk7/F0VM
-	 886pYqGCNwi73umljNEpADazNHSWHgSDkU1ijrfxcdPsVRNcNHTgJtWqCIcxYevSxZ
-	 h2Yj7UZjlz4gk8xTDNSoh9q0pG+JMsga1NeDSzdnKrZ6hH7yUZeHDM7RCeKBG3nncG
-	 2RlcxZN+4Z3KAGiW0APBkBU6qu/Nfgm00QpUBxRakb7OsKmzOLgybUAAscuXK3oiTa
-	 dhlgwQvOUfofg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id AFF3A369EBEF;
-	Fri, 11 Dec 2026 22:52:12 +0000 (GMT)
+	s=k20260515; t=1797029929;
+	bh=CqQh1OjXBawzkAws9r9QtsSNoU3Nn3iw1+pfyDuHPy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AdR1vihJ94ULUPC0NHlfBc8scgJnYb0v36BvuacHxcFMMJQu2lmUfEyeYMeKy+x1J
+	 0PCgqIptXQS1LbgPsyz8koyGJxNdwTvgbKk0JQ9c0daNsmmm5XF2vA8ickp+BpZ/gn
+	 3+7R4JCfUqAvB4egNJ9Y5T4Z27ewqcJf+Ksdg1XyEnoA0JHAdaWYw/upLTYcw+owF7
+	 1PeFCZ3C3NV3qYdH66Kbmm//m9KDdgx3ES2CetfRf11Tw5oSkhIzN0PMC+7PFvrSWf
+	 RwSkE6guU+Fn9XR+duwACbWyHYnJOQyJHBDmmOYzkJ8DfQvYYE4APv3gECVX0ItK1z
+	 tsPYw1yQWVB6Q==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id D6D2236B9391; Fri, 11 Dec 2026 22:58:43 +0000 (GMT)
+Date: Fri, 11 Dec 2026 22:58:43 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Haixu Cui <quic_haixcui@quicinc.com>, 
- Francesco Valla <francesco@valla.it>
-Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org
-In-Reply-To: <20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it>
-References: <20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it>
-Subject: Re: [PATCH] spi: virtio: fix DMA alignment
-Message-Id: <179701171500.1909172.815639459519456900.b4-ty@b4>
-Date: Fri, 11 Dec 2026 17:55:15 +0000
+To: Francesco Valla <francesco@valla.it>
+Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Subject: Re: [PATCH 0/9] spi: virtio: cleanup and small reworks
+Message-ID: <db6545a3-7298-48c0-89c9-6a353b5cbdd5@sirena.org.uk>
+References: <20261211-b4-spi-virtio-cleanup-v1-0-5b7c0a4d6e0e@valla.it>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,46 +59,36 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1077; i=broonie@kernel.org;
- h=from:subject:message-id; bh=1CC0DZfbAfCQ1MZ5UX3s/b9VJp5p5kurzMVvpp/hxSU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJl6uaouc16V57+3XyLY4pWFevtDiEel3nezRNfeiww5
- ZBsNV7aUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgImkf2X4Kzr/trXMhU9Rzy9P
- uFzWtK/ySYuyQnvmz7rr9Rev/oy3eszIsHLNrx3M7rWP1/Wa7T8m2yrOxL+8osJDuMIkwjVX9+Q
- cFgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zlFzKs/F2+sp4c3A"
+Content-Disposition: inline
+In-Reply-To: <20261211-b4-spi-virtio-cleanup-v1-0-5b7c0a4d6e0e@valla.it>
+X-Cookie: A watched clock never boils.
 
-On Fri, 11 Dec 2026 13:23:37 +0100, Francesco Valla wrote:
-> spi: virtio: fix DMA alignment
 
-Applied to
+--zlFzKs/F2+sp4c3A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.4
+On Fri, Dec 11, 2026 at 10:19:55PM +0100, Francesco Valla wrote:
 
-Thanks!
+> the series contains scattered cleanups and small reworks for the
+> spi-virtio driver. Except for the error messages harmonization,
+> there should be no visible functional change from the outside, as it
+> focuses on removal of unnecessary or redundant parts, simple rework
+> and reordering.
 
-[1/1] spi: virtio: fix DMA alignment
-      https://git.kernel.org/broonie/spi/c/d59338d3f934
+This doesn't apply against current code, please check and resend.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+--zlFzKs/F2+sp4c3A
+Content-Type: application/pgp-signature; name="signature.asc"
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+-----BEGIN PGP SIGNATURE-----
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCaxyAIwAKCRAv73Ows9A4
+ibpBAQD04wF/S/85PbI/t3RbYUo8BRG7kpBdDm/r0qigc0KTIQD/djJoupR63812
+YBNR+HQZztnTcS6Y4XOtm5ysq8C8zQA=
+=sUCQ
+-----END PGP SIGNATURE-----
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+--zlFzKs/F2+sp4c3A--
