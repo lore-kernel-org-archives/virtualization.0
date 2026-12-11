@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797019338;
-	b=mP7nRNbpELcJekh9IY5FLFM2i1ByXidbO1dUeuUDMXd4vudn4NLL73egtQ2udynyfOYP
-	 Uthc/veWCVOiXC/OAOQ5hI8pK9H3FUdC9OGVTex9fynMMle+dpyHqf+vw2MRu38TqVzjL
-	 zj5iCDkC1W0SBKh7G7X30/y4g1A8xswz+Si6C1VU9Cvou0260UjQH2UFN4fHB5UiNlDLu
-	 5IQMBXbMcS5vjFNA3Cq59gpz8cS8dgUTFM2gt2yPUB4V8MZqtdXLRi29ZqxmL9XMnVn+M
-	 r6xAUVm2EzBPvex4QJZgn0OLappK6UTCNsgqzeyfhKfsrWWhMepjO19K4oNqLtA1ajA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797019338;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yERJHYtuzSwQLflgPHlXQ/OmEQYKmcm+ZgH/+wHQJoA=;
-	b=bI1Wu0vvKhzussqvwahOkPu44cDrgwONPgOrGdxwQ1NNTVCvIKhasmRqW4TfEMxQ0G3K
-	 kfnogdttN8RAwJOvq+6Mhfcs0XJICp1/FyV+cZGzIi5lcbtZNpDoRtq5qEfbcLwWEhM69
-	 jMN1Rr0d3Nm1lTMaDE81urjvQMG3y404iZVrCE214+jRUAosA1+ppGZUJHYAVuIPZlVnl
-	 LF+iobP5x/7qGOHXyOYhmkq356aM0CNC8zZhcmaviMEEFpMM9eH2mR/F92yBhYI4T8eYN
-	 U6vD18/kL4+NIyqRlhzCzYhyK+oF2adCG49+n3DUyNm57GwJQQi6yOL/zexwp23J6tg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkTnK8L5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797024027;
+	b=TAH+7XZeGNYEiVX8zuppmLyVvbdlNgbsISy7S2vXH9NwVw7HAMnWjQfNtDKUG81OIUiu
+	 WWs9Q1m6skv/OhD3PO1XXIq+zM68CikATxyBe6yA5dF3RKONDOz7E84Rxq9jSWvFcLMKy
+	 7puhUbn5RUTPFc4DL4cRrdEVQOESTsQmYCRy4u8p/DJErdYYlmyoxBrlAonZv6nzQM8fh
+	 GvzA6MPakXufuLiCMDml5gtw82LA1EQyVoU2eKtp9qK6PPYZCIAV/iJ2jQ4XVrPSEU6UP
+	 Ajjio0RZ2t+OhvLm/vAWa1yO9IJ7BDv0RsOWy+/W9yXGIjRuK78Cs/qoAmp134D1eZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024027;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
+	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
+	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
+	bh=pBqbnqWckOB5aL55/KnCQHeAtCpBcmmKQPXUKHtZhm0=;
+	b=w9Z9NAUDw16vQXsNn77pq0Wfog/V+LPBV/EuQ3P1qwaVfmZFyg+jHDwwN6e9eB9on+n8
+	 /3TcrssIkozSXd6DtfJWE1PdlcLtzs/a1zJ+/KueyEjs8Ji0Hv7RAXD/7yOKWQz/2Et7L
+	 z+QdJfDEzWRTgPCd2inZ/kc5LngiaH/73NXyyX4CJDrZHlYMC6y3/7a3uCp7xbDa2WZyt
+	 7sgM+HbxBkZcgUoN4X08LOqJe9gLq25oPv6DcB2mm6tdVBniB/FKgSScDEYqQgVwV+cyi
+	 TYD6xSZ9tyqz8PzaP9v9ylGvTaA7Q0gdt5DMk+3tisLDf9zqtXiwRF0KgWgoRc9yNjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valla.it;
+	spf=pass smtp.mailfrom=valla.it;
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b="X3e/sQhd";
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=JYl76271;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.13
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26050606A31D
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 20:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A21A0606A31A
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 21:20:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A21A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkTnK8L5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFA4D1F01562;
-	Fri, 11 Dec 2026 20:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797019338;
-	bh=yERJHYtuzSwQLflgPHlXQ/OmEQYKmcm+ZgH/+wHQJoA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NkTnK8L5imJNFjP+SjGdnAukcbcTQBkluKI9avbJJvhWz+jAGBVo39m7fkXaeD0x/
-	 pVxrBAkBCRrDjZvS+it4xApcriRxt3wRTp+iWc3QjrzLhPZyCYAIe/MKaP4r+II0RQ
-	 wuQZtDqAfx5bZiUz6venyQQmEm+njkMD3JJYFngtXOy95gkvTk1sVaZW/klGrd13Zc
-	 U1Y2HGvBtbh1OtTNMZGM7LldrsdEIIGb/GQdC6LhdrvAHDmBUTBmgl3Cuvir7QW544
-	 lT38PRoJr9lggqbfMF+A3ZIQafEmiEnaiaUHOYlP15fRKxGRSop7D/KDAnJPt+v8yq
-	 Nlz/8dkv1E7Kw==
-Message-ID: <sashiko-outbox-264490@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/3] virtiofs: expose an inode budget for the
- mounted connection
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lachlan MacKenzie" <lachlanmackenzie1234@gmail.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261211-inode-budget-send-v1-2-9558180a3c8e@gmail.com>
-References: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
- <20261211-inode-budget-send-v1-2-9558180a3c8e@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=X3e/sQhd;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=JYl76271
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797024026;
+	 b=YSCTIXSJviIGFcaDkdJ9WTJYsD2qmqU41gH0UvENaK8C/wo2SJ2UNRNKPeY2Sn7Ycb7U34On7X
+	  4EONALW2j4wO0UGg+q8rlZOAB9sVBHLAzOqgfvGQ8HuqsLtWnlLlNDUQQJ/HwvpoxhmKKZYYet
+	  PfzoeDRi++2VUN1Jak1uVEUiybRtNNbWUWYyX+0m6Zb0heosc9upkeOPVGEeP5GvxoYA+6OIfn
+	  AXhDF0uH3Q1JfS3PSkN6nvk2oV6v1Wjf2gu2hioS/JR6sD6GhL4iMbscXtyEzQbdohB6agKjbK
+	  efPrwYnBPWS1d70PMdOb4JTtHEx7NRgtWmSUCpxMPpg59Q==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797024026;
+	bh=7MhImJLUhiRtPr4mDz9bPtOeZZgD5/1+78n51oT3ud4=;
+	h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:
+	  Subject:From:DKIM-Signature:DKIM-Signature;
+	b=OVFWuJg7d8GOVAvr0lySSnk9G6t6KPxeC6sK49uru6cJsmvs36W3XcSS2MzMvCFiVGUwqQgJIl
+	  WAngwjPfOHNm3pFPC29gZZ9kvnLE6RPzTYR04RuHw8EsggP8fuwb275DS6duAJ5O8edTha7rG0
+	  yDtQqEQy+8yvqLd0C/AGHYBPiow4//kPOgRGhM69rK41vmeORwapn7fKd93dB6vsdWttnu3Ypk
+	  t0t9e1bAk9QoB86S0YLLidFMaTRoDbG6/BX5wu8xIa01qlemhKzK4SpCMhKLvRidiQg0O7pdeH
+	  b1KjovgPTfylg/v0aaO9CvbhG0mNttum6I89gA6EFNAgnA==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:
+	Subject:From:Reply-To:List-Unsubscribe;
+	bh=pBqbnqWckOB5aL55/KnCQHeAtCpBcmmKQPXUKHtZhm0=; b=X3e/sQhduXL66RqxE0ZSawjChN
+	20Xp3gmJoeM654JZFfI7C9TjyijhCpSV/JQdwBFu8WCEMHsQjWQe2elO1vZ2nhJnU9bfLfvtOLSJt
+	tuPW8XgoA+T83ql+1WJRfcSWeBxGM2Suo2TvnsVVu47jhIGQ/pPaYzCdBF8uZUefuCfY=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
+	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xc82M-00000005qxc-3oc6
+	for virtualization@lists.linux.dev;
+	Fri, 11 Dec 2026 21:20:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+	s=default; h=Cc:To:Date:Subject:From:list-help:list-unsubscribe:
+	list-subscribe:list-post:list-owner:list-archive;
+	bh=pBqbnqWckOB5aL55/KnCQHeAtCpBcmmKQPXUKHtZhm0=; b=JYl7627165TBNsYAoXIkiQ5Jbw
+	HhEJsa7djnB1PmPLvuSuC35bNbl9Cye/7+MZaM1GReoceOJ0rlJW09InSaNqTIA9DisBHK942v6nz
+	OTt0Hc7pWYE9cIx/jVIVINSys/OhmZbBQQpf+N3H90Km1WWqtwALxJG9VJdQ263ktKsU=;
+Received: from [79.28.115.6] (port=62438 helo=[192.168.178.175])
+	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xc82I-00000000AG6-1OaG;
+	Fri, 11 Dec 2026 21:20:14 +0000
+From: Francesco Valla <francesco@valla.it>
+Subject: [PATCH 0/9] spi: virtio: cleanup and small reworks
+Date: Fri, 11 Dec 2026 22:19:55 +0100
+Message-Id: <20261211-b4-spi-virtio-cleanup-v1-0-5b7c0a4d6e0e@valla.it>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,166 +98,95 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:02:17 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBAF0KuEv3ZAU1MlVykuYjq2U0oMGZWCe
+ PfSunybt0O5CCu82VF4E5U5wZumMojPkB5Mcoc3sLW9NrbuaWxJs9AmZZGZ4ptDWjM557q2sy7
+ 24YLKIBee5PN/b8NpXccXx+WX4Ti+hSHyYnkAAAA=
+X-Change-ID: 20261208-b4-spi-virtio-cleanup-55574725c8a3
+To: Mark Brown <broonie@kernel.org>
+Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Francesco Valla <francesco@valla.it>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1957; i=francesco@valla.it;
+ h=from:subject:message-id; bh=7MhImJLUhiRtPr4mDz9bPtOeZZgD5/1+78n51oT3ud4=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkymWwvft61sYkKMfn1N7Hr1JuA+9aG6Q7lR24kXZzNu
+ VfnsMejjlIWBjEuBlkxRZaQdTfu7Zlr/i1tA+MjmDmsTCBDGLg4BWAiNX2MDPOdL/U8XcDwMeGq
+ U98TP77317NqepmEC7asL2yXujy37iTD/1yekmh1Q8tna1VrbFT+tLo5LFBQ++oRn7FUqDRWbvU
+ SZgA=
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: b19f0f4bb6716d91aad3ada8dca0a08c
+X-AntiAbuse: ID - b19f0f4bb6716d91aad3ada8dca0a08c
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xc82M-00000005qxc-3oc6-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] virtiofs: conn_mutex placement splits hot pointers and causes
-  false sharing
-- [Medium] virtiofs: small inode_budget 1..7 defeats backoff and
-  triggers shrinker storm
-- [Low] virtiofs: mix of scoped_guard() and goto unwind in
-  virtio_fs_fill_super()
-- [Low] virtiofs: virtio_fs_reconfigure() rejects fstab inode_budget on
-  remount
---
+Hello,
 
-commit 146f9c927412000891f272cbabe1292be3d060d0
-Author: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+the series contains scattered cleanups and small reworks for the
+spi-virtio driver. Except for the error messages harmonization,
+there should be no visible functional change from the outside, as it
+focuses on removal of unnecessary or redundant parts, simple rework
+and reordering.
 
-virtiofs: expose an inode budget for the mounted connection
+The only thing that may seem off / strange is the addition of the
+virtio_spi_translate_nbits() helper in patch 1, that replaces a simple
+direct assignment with a switch case in a function; while it slightly
+increases the execution time (we're talking mere instructions, not
+seconds), I strongly believe in clear separation of namespaces and thus
+decided to add it.
 
-This commit adds the inode_budget=3D mount option, module parameter, and
-sysfs attributes (inodes and inode_budget) for virtiofs connections,
-publishing mounted_fc under a per-device conn_mutex and validating
-explicit budgets on repeated mounts and reconfiguration.
+A couple of issues / open points emerged while working on this cleanup
+(delay management and cs_change behavior), but they will be addressed
+later.
 
-> diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-> index d247a02cdca93..a7cd6afe86a6b 100644
-> --- a/fs/fuse/virtio_fs.c
-> +++ b/fs/fuse/virtio_fs.c
-> @@ -72,6 +72,10 @@ struct virtio_fs {
->  	unsigned int num_request_queues; /* number of request queues */
->  	struct dax_device *dax_dev;
-> =20
-> +	/* Borrowed until the last mount releases the connection. */
-> +	struct mutex conn_mutex;
-> +	struct fuse_conn *mounted_fc;
-> +
->  	unsigned int *mq_map; /* index =3D cpu id, value =3D request vq id */
-> =20
->  	/* DAX memory window where file contents are mapped */
+Note that this does not apply cleanly on top of [1], which I sent
+earlier today; in case that one gets applied first I'll rebase this one.
 
-[Severity: Medium]
-Does placing conn_mutex and mounted_fc between dax_dev and mq_map split
-the hot read-only pointers across cachelines and introduce false sharing?
+Thank you!
 
-Previously vqs and mq_map sat in the same 64-byte cacheline, both read
-on every virtio_fs_send_req(), with vqs also read in vq_to_fsvq() on
-every virtqueue completion interrupt.  Inserting conn_mutex here pushes
-mq_map onto the next cacheline and puts conn_mutex.owner on the same
-cacheline as vqs, so reads of the world-readable inodes or inode_budget
-sysfs files bounce that cacheline across CPUs handling I/O.
+Regards,
+Francesco
 
-Moving conn_mutex and mounted_fc to the end of struct virtio_fs in their
-own cacheline (with ____cacheline_aligned_in_smp) would keep vqs and
-mq_map together and avoid the false sharing.
+[1] https://lore.kernel.org/linux-spi/20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it/
 
-[ ... ]
+Signed-off-by: Francesco Valla <francesco@valla.it>
+---
+Francesco Valla (9):
+      spi: virtio: rework transfer setup
+      spi: virtio: mark virtio_device_id array as const
+      spi: virtio: cleanup includes
+      spi: virtio: drop redundant buffer pointers
+      spi: virtio: convert to cread_le accessors
+      spi: virtio: simplify transfer_one return path
+      spi: virtio: use variable instead of type for sizeof()
+      spi: virtio: harmonize freeze/restore error messages
+      spi: virtio: rework private data management
 
-> +static ssize_t inode_budget_store(struct kobject *kobj, struct kobj_attr=
-ibute *attr,
-> +				  const char *buf, size_t count)
-> +{
-> +	struct virtio_fs *fs =3D container_of(kobj, struct virtio_fs, kobj);
-> +	struct fuse_conn *fc;
-> +	u32 budget;
-> +	int err =3D kstrtou32(buf, 0, &budget);
-> +
-> +	if (err)
-> +		return err;
-> +	guard(mutex)(&fs->conn_mutex);
-> +	fc =3D fs->mounted_fc;
-> +	if (!fc)
-> +		return -ENODEV;
-> +	fuse_set_inode_budget(fc, budget);
-> +	return count;
-> +}
+ drivers/spi/spi-virtio.c | 166 +++++++++++++++++++++++------------------------
+ 1 file changed, 82 insertions(+), 84 deletions(-)
+---
+base-commit: 10eb184050eeae1661a69eb59b8094633d1a9e94
+change-id: 20261208-b4-spi-virtio-cleanup-55574725c8a3
 
-[Severity: Medium]
-Can setting inode_budget to a small non-zero value (1..7) cause a
-shrinker storm?
+Best regards,
+-- 
+Francesco Valla <francesco@valla.it>
 
-All three inputs (inode_budget_store(), inode_budget=3D, and the module
-parameter) pass any u32 to fuse_set_inode_budget().  For values 1..7,
-budget / 8 truncates to 0 in fs/fuse/inode.c:
-
-fs/fuse/inode.c:fuse_budget_count() {
-	...
-	floor =3D atomic_long_read(&fc->budget_floor);
-	if (n > floor && n - floor > budget / 8)
-		queue_work(system_dfl_wq, &fc->budget_work);
-}
-
-The same budget / 8 term in fuse_budget_remaining() eliminates the
-hysteresis below the watermark.  Once more than budget inodes are in
-use, every subsequent inode allocation exceeds budget_floor by 1 and
-queues fuse_budget_work() to run full shrinker scans with no backoff.
-
-Clamping the step to max(budget / 8, 1U) in fs/fuse/inode.c or rejecting
-small non-zero budgets on input would avoid this.
-
-[ ... ]
-
-> @@ -1665,6 +1730,10 @@ static int virtio_fs_fill_super(struct super_block=
- *sb, struct fs_context *fsc)
->  	/* Previous unmount will stop all queues. Start these again */
->  	virtio_fs_start_all_queues(fs);
->  	fuse_send_init(fm);
-> +	fuse_set_inode_budget(fc, ctx->inode_budget_present ? ctx->inode_budget=
- :
-> +			      READ_ONCE(inode_budget));
-> +	scoped_guard(mutex, &fs->conn_mutex)
-> +		fs->mounted_fc =3D fc;
->  	mutex_unlock(&virtio_fs_mutex);
->  	return 0;
-
-[Severity: Low]
-This isn't a bug, but virtio_fs_fill_super() mixes scoped_guard() with
-manual mutex_lock()/mutex_unlock() and goto-based error unwinding.
-Using plain mutex_lock()/mutex_unlock() around fs->mounted_fc =3D fc (or
-converting the whole function to scope-based cleanup) would keep the
-cleanup style consistent.
-
-[ ... ]
-
-> @@ -1729,6 +1805,21 @@ static int virtio_fs_test_super(struct super_block=
- *sb,
->  	return fsc_fm->fc->chan->iq.priv =3D=3D sb_fm->fc->chan->iq.priv;
->  }
-> =20
-> +static int virtio_fs_validate_budget(struct fs_context *fsc, struct supe=
-r_block *sb)
-> +{
-> +	struct fuse_fs_context *ctx =3D fsc->fs_private;
-> +	struct fuse_conn *fc =3D get_fuse_conn_super(sb);
-> +
-> +	if (ctx->inode_budget_present && ctx->inode_budget !=3D READ_ONCE(fc->i=
-node_budget))
-> +		return invalf(fsc, "Use sysfs to change the mounted inode budget");
-> +	return 0;
-> +}
-> +
-> +static int virtio_fs_reconfigure(struct fs_context *fsc)
-> +{
-> +	return virtio_fs_validate_budget(fsc, fsc->root->d_sb);
-> +}
-
-[Severity: Low]
-Will virtio_fs_reconfigure() break fstab-based remounts after the live
-budget is changed through sysfs?
-
-If /etc/fstab specifies inode_budget=3DN and the administrator later
-changes /sys/fs/virtiofs/<n>/inode_budget (for example to 0, which
-fuse_show_options() omits from /proc/mounts), a subsequent
-"mount -o remount,ro /mnt" passing fstab options fails with -EINVAL.
-Unlike fuse_parse_param(), virtio_fs_parse_param() does not ignore
-options when fsc->purpose =3D=3D FS_CONTEXT_FOR_RECONFIGURE && fsc->oldapi.
-
-Ignoring fsc->oldapi options during reconfigure (as fuse_parse_param()
-does) or applying the new budget in virtio_fs_reconfigure() would avoid
-rejecting unrelated remounts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-inode-budg=
-et-send-v1-0-9558180a3c8e@gmail.com?part=3D2
