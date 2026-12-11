@@ -1,66 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797029161;
-	b=mOI2rcFyjsg+ck7QcO6rS1IgVDr/vWTZ6uL8h5HSNDtBuLHgtpeydD6B5LUOhQh5QQ7x
-	 yliI+CGrgq2dzyaD2xdbnmNqfkpWkB26//7Rczxv7N5f6rE2B8SmHCPXhu4mtUQeqYSJ2
-	 K3mOjI86GL7f5vPM4k6fAhW2YY7zinM+93/6yVRv9nE2O1+MWLday7x6o27dKScycTSu6
-	 aDwIZErstRR7kF3+jw8p5I3+Hwdv4xMFRE+66SlpkHGmw9rRZtPqOE0coyXbZbA4YkOHS
-	 jiF3QzZxNQ3b0nv01ezQmzqpHYpHdA92VOTAUGQWw4fInTE0AIGsyg0/4mwMedXG5qA==
+	t=1797029538;
+	b=aufuBlZEncM7U2hOMu27W2G7dqCsGCalEQAaB7ejodOqUUhqKcaAxx8EBMrfNW5LcCpM
+	 kn6WsMGdW4tQWo8KvpjfCrfClAeqQArydEKVCaU7m4xZAAalqEczqetwOnqO9fRSAuzab
+	 BZkYXcD4co+jihPdK5AJhxMHyA4AXVqh96MhLBLw9/yasvs3qWJNMu2ErvVmnZNUWPaAl
+	 1c/4hzsdrCRxCGCTEl2lfNDjEYNuWtcNVAg9Mh2iokVS7WWZHbjtyZDKuARBnuimxmMHz
+	 8973mwmLs5zbcN0KK1fw13m/39+M1k8/eo6D2c2Mn7RbkfeVG66zCqXs8K94WPRXH1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797029161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
-	b=JO1WXvsp35Vams36BmdkW4hqTlYPr4aGwiOVjIATHeYt6dW6IrkaD/YtzNr+7cer5GFH
-	 Q3CtkBbsdI2TIT00YznQ9oazViY3U4ouazPoQF1O16goBEIO01RRmT1sUiuuxm3iHkSo7
-	 EMNGuvJb0GzW62C0Zh0hmuV97wsS7DRdUmyFXf8qY8HtlfkpduxAGTskfHUAyd4yCi5la
-	 6YHx1Q1iBJS8eYunaaUfw5n6SAVWQAgRu3qOudd4Spldjdh7bzz5kUbeMxumimHRt5l8c
-	 wr9T9kHjYXTVLwzle+wHRTFpDp6IHOzc+/61MUUw4F5gU+TY8IZw2NzmGlOGZhe83iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029538;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=euqe9nDlXMuFyfI1DvxLRyXqr8cTaTKzMgo9bC4ecLE=;
+	b=Aa4lkT4CTiT3b7vP91FNhoSsM34mxVCLPRTAN5fTNmw8b5yqrn1j+Q/v+ZBJ2Bp3Lx/q
+	 UdmX4kJAaCj7MinnhKzjesg5+UuF8/vwZm/O2VVHJRVEccqgq1Xyiql4dpIo74TVnDfCy
+	 MOGXngxK82+Oc49MRiaLCdpINMnyawEqZTqvMHitvlPFC3uqgJ5LKpHTppyLhn2oxd10s
+	 gpJ0ipGFQIdT+Ni7CeW4rWAYmL/fRlEG2LKFmZx2JfkAIOuUirIT7c3k3lRBsLscJd81S
+	 PpmCf4R0+lj+UPDfFCoMxyiaBb0e2XgzO7atUxelMFbCXfWlxaFBavUGox14GYjKz8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvMwUyV1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EA20606A31A;
-	Fri, 11 Dec 2026 22:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130E8606A329;
+	Fri, 11 Dec 2026 22:52:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyU4cQ0T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40EE51F01563;
-	Fri, 11 Dec 2026 22:45:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvMwUyV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 743A01F01563;
+	Fri, 11 Dec 2026 22:52:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797029160;
-	bh=8w0ItNCut+EeJeKTjXCYnRKLfBI5oeaSHlmYg2o7q+s=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UyU4cQ0T1po6PMp+IA6XVfFDM5HgXBVvdt0svdW46daXFBUU03pOwQumJz1/QEXna
-	 dAsnhwXlWjL2fDyiFhFvAjWpsy3y/M2SoxH48yZdJq3lCsV8ofta2oNtpY9oa+0lr1
-	 F/ku+SugfHhOdWf1ft4ygC2uTC9p9CJEigWH0aTlik7KDUC1rPLoyOK/93UUEo5xJI
-	 O/307WmEYLPRmW4qnnEbWOZHavUgc9r2sCPy42bwTSP3YQ2JhO8hTAsFfxAKQX1az6
-	 bQmNzw3K9CHS7xEOlVDa3qVhVwe/lBooCPXemwd50a1MSg2cr0CoG1QG4Rv4Xp0CRV
-	 YDqTK+rLaqusg==
-Date: Fri, 11 Dec 2026 22:45:54 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Manish Honap <mhonap@nvidia.com>
-Cc: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
- "sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
- <kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
- <virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
- <linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
- <linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
- <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
- vfio_pci_core_init_dev() fails
-Message-ID: <20261211224554.6819bee6@jic23-hlaptop>
-In-Reply-To: <20261211215921.6187b0d6@jic23-hlaptop>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-3-mhonap@nvidia.com>
-	<20261208192825.443ecdb4@jic23-hlaptop>
-	<IA1PR12MB90307B8187FF0C9372400F9ABD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-	<20261211215921.6187b0d6@jic23-hlaptop>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797029537;
+	bh=euqe9nDlXMuFyfI1DvxLRyXqr8cTaTKzMgo9bC4ecLE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=KvMwUyV1NeyZ+5BYNd3C9PQvLVrdqxYp7T3MJj9Kw5dH1DUNV/uUmYZR4RgA0W0Sa
+	 3HU4UX//Oo3qIN0URXg56y5GiY2EWcHTyAch9pWnMm7HFijGcwLbs+BZclmk7/F0VM
+	 886pYqGCNwi73umljNEpADazNHSWHgSDkU1ijrfxcdPsVRNcNHTgJtWqCIcxYevSxZ
+	 h2Yj7UZjlz4gk8xTDNSoh9q0pG+JMsga1NeDSzdnKrZ6hH7yUZeHDM7RCeKBG3nncG
+	 2RlcxZN+4Z3KAGiW0APBkBU6qu/Nfgm00QpUBxRakb7OsKmzOLgybUAAscuXK3oiTa
+	 dhlgwQvOUfofg==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id AFF3A369EBEF;
+	Fri, 11 Dec 2026 22:52:12 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Haixu Cui <quic_haixcui@quicinc.com>, 
+ Francesco Valla <francesco@valla.it>
+Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org
+In-Reply-To: <20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it>
+References: <20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it>
+Subject: Re: [PATCH] spi: virtio: fix DMA alignment
+Message-Id: <179701171500.1909172.815639459519456900.b4-ty@b4>
+Date: Fri, 11 Dec 2026 17:55:15 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -70,69 +62,46 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1077; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=1CC0DZfbAfCQ1MZ5UX3s/b9VJp5p5kurzMVvpp/hxSU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJl6uaouc16V57+3XyLY4pWFevtDiEel3nezRNfeiww5
+ ZBsNV7aUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgImkf2X4Kzr/trXMhU9Rzy9P
+ uFzWtK/ySYuyQnvmz7rr9Rev/oy3eszIsHLNrx3M7rWP1/Wa7T8m2yrOxL+8osJDuMIkwjVX9+Q
+ cFgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 11 Dec 2026 21:59:21 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+On Fri, 11 Dec 2026 13:23:37 +0100, Francesco Valla wrote:
+> spi: virtio: fix DMA alignment
 
-> On Fri, 11 Dec 2026 09:30:34 +0000
-> Manish Honap <mhonap@nvidia.com> wrote:
-> 
-> > > -----Original Message-----
-> > > From: Jonathan Cameron <jic23@kernel.org>
-> > > Sent: Wednesday, December 9, 2026 12:58 AM
-> > > To: Manish Honap <mhonap@nvidia.com>
-> > > Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
-> > > sumit.semwal@linaro.org; kvm@vger.kernel.org; virtualization@lists.linux.dev;
-> > > linux-media@vger.kernel.org; dri-devel@lists.freedesktop.org; linaro-mm-
-> > > sig@lists.linaro.org; linux-cxl@vger.kernel.org
-> > > Subject: Re: [PATCH v2 2/9] vfio/pci: Destroy the mutexes when
-> > > vfio_pci_core_init_dev() fails
-> > > 
-> > > External email: Use caution opening links or attachments
-> > > 
-> > > 
-> > > On Sun, 6 Dec 2026 18:08:36 +0530
-> > > <mhonap@nvidia.com> wrote:
-> > >     
-> > > > From: Manish Honap <mhonap@nvidia.com>
-> > > >
-> > > > vfio_pci_core_init_dev() returns the error of pcim_p2pdma_init() after
-> > > > it has initialized igate and ioeventfds_lock. vfio_init_device() does
-> > > > not call .release when .init fails, so the two mutexes are never
-> > > > destroyed.
-> > > >
-> > > > Destroy them before returning the error.
-> > > >
-> > > > Fixes: 35c3503908d3 ("vfio/pci: Enable peer-to-peer DMA transactions
-> > > > by default")    
-> > > 
-> > > As with previous, to me not a fix given only helps with very specific type of
-> > > debugging.
-> > > 
-> > > With the tag dropped,
-> > > 
-> > > Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>    
-> > 
-> > Thanks,
-> > I will drop the tag in v3.
-> >   
-> Hi Manish, small process thing.
-> 
-> Generally don't reply to say you'll adopt a suggested change.
-> It's nice and polite, but it adds noise to already busy inboxes.
-> Keep that info for the change log of v3.
-> 
-> (I send this message about once a week on average!)
-> 
-Ah. From another thread where Alison specifically asked the
-opposite, seems we have differing views on linux-cxl at least.
-So feel free to go on replying.
+Applied to
 
-I'll just scroll through a few more emails.  At least this list
-isn't particularly high volume!
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.4
 
-> Jonathan
-> 
+Thanks!
+
+[1/1] spi: virtio: fix DMA alignment
+      https://git.kernel.org/broonie/spi/c/d59338d3f934
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
