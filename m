@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796944583;
-	b=ELGZk7uNy57FzRZF96pd8WOTk4lsie/uuEHbeKrp7KdfhU3meOzxTZUWxo4tUgorgEyR
-	 T1W/g5EbUdfy9sQiUy6JS/rc8EdWTeHjEc/M2T1ckkZqA9ZsSJ4tmAuQhq16eIcq5rF1i
-	 uvt9Cj/ruiocEj2PDZArv3xch/nXiqQSptYAUCtDE/9N3sHnTiKO59ukB0zQA3ZpfihXh
-	 Y2XGbIVxsPMiZmG8kqvliyM2sPDQ3ghdbsS07iHKl8a4lq/Vs+Yz7Xv3a3GuLHkFsTkJN
-	 3tG89Ybfye/7ndd3BTSC8a8d9omS9YflVCuvMhfUoefHD1XzwgB4P/XdCbELZIgSgsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796944583;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZH8/Ginsv5ZQdPEtSUg6FVetFkSm/Y2bTb0X4O++1zE=;
-	b=mZc3n0xuZh1yUWrjv8jnJD8++HNyHmNqKfHnHhG64FUMq8UqF3taZ8W8GhqHUPT8qN1s
-	 qzfz1/+wgnE0Q8cUZDZKIz2air96nVCueOzkl5RChssH1O4xZ6NoaJcVuAy5+IxEQbzU3
-	 54po3CzYGKSH1mhyowbcbCkgikbJs8VCQOu8aXeP6KRKUagAMEbabHvYhm3HUL7QAz92v
-	 C/SxoetqkWf3bom/odzzw2Pyl3G1hDx4Ej4dBdw3BwoIpHzXx5JzGHAw3HvzJfgOcBHnI
-	 DYOpLFU4jveGLC3CnVz1NgeXh0J2XNZv2FH1q9T9eurx99OB5LSAdCpIVjf5PaGGHhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFBksanr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796956446;
+	b=N17QMPoBig73aGvdOMdGgPj2hysP33aen9Xm6ssqInFj3wdn1Allwa0c4dqE6fgcdpJb
+	 uUD8ck6hHvLG2Rqc1T268YZghyhbObEdaDgFXEpB2EPGB/Vpiy/tmrw0OV/h/GoV2M3JN
+	 k7lsj5y22c9etJsJQ69xTiiRU9fZsIsn7umaePSLeEdEkNgVZ0ZnYU6rZCfqQ3qvdKGpz
+	 xbuKJWfKfFhCNxzL6hArSrPvSlvpjlHNZetzt66lbKrGaJhGzYcWM0pBQM9HKMug7TOWP
+	 3f2YymP7zF5WL/yFJ6EcJmfw1VDDUpvwafRIVEOwMNuX6pSu1eVzhT7zoI5j+sOxKOg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796956446;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+	b=xnICyZwpGNwbT7RFmkaeCVZWAOj9YNIKNiBzdXYE8+L2QjLs0Ns4ij7AzbHehGrXN/qj
+	 w+hbU3gtf+x98UasvUtXnWAqTMFUcNsZdQVH7nnmNZfN02mW1iVad021FSnQaFnojpYpg
+	 o7RiwY85c+zAmCT0UZVyiGd407vqt/hgQyXuwC8MnW6X9oVe1Yqu/on8okV3R6Czx1p1m
+	 pugiBjzQagYRN5WwQO5ITO4rgaivV3KyOik1k1A6otgAnJU6fF3d4H3A83HuTBrBJUI5k
+	 wPaRT7sBgZDPuu7n5QXsyZoTeYct6if91+Yw94I5j84RMXe7+0lt2okr3jdYsiEvscw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LslqRxny;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C39606A338;
-	Thu, 10 Dec 2026 23:16:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9494B606A331
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 02:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9494B606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFBksanr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E6EB1F00A12;
-	Thu, 10 Dec 2026 23:16:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796944583;
-	bh=ZH8/Ginsv5ZQdPEtSUg6FVetFkSm/Y2bTb0X4O++1zE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dFBksanrVtnoYOY1KT17BH/O99VTXrtwpvj9Y/fAGCR7Hmi86S3mUvtHVmZ8mn5Ik
-	 7N68UCmhXMlVeX94uEATVgwjYjTNbuMfUMN8KKcsGQdPYXaehgclIpuMWEyxtTMJKg
-	 j5J6zRJq5qixoPY/Ca28CUE+VHm5cjkYZZbzXRxUaDPCrYIewf1Mo+FRfrqbwo35FQ
-	 NN2x4r5NbV59Mzau7lKFjnJO3V2mJ80Ni3ynhxM+Qqqa9S0SdryEaK/KOuF7/P929k
-	 L4NYIiXEU+9Plwee0fOSuDRh0NcXdk657QSWd5L6b20notHoaD/9pWNL4GHb7YHqcc
-	 7UP4RXmQIAWwA==
-Subject:
- Re: [PATCH 6/6] selftests: net: test who waits for a close with SO_LINGER
-From: netdev-bot+sashiko@kernel.org
-To: brauner@kernel.org
-Cc: edumazet@kernel.org, pabeni@redhat.com, kuba@kernel.org, horms@kernel.org,
- linux-fsdevel@vger.kernel.org, mason@kernel.org, kuniyu@google.com,
- davem@davemloft.net, viro@zeniv.linux.org.uk, netdev@vger.kernel.org,
- linux-bluetooth@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-s390@vger.kernel.org, virtualization@lists.linux.dev,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 23:16:21 +0000
-Message-ID: <179694458160.3148.15982123836460128420@kernel.org>
-In-Reply-To: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-References: <20261209-work-net-linger-v1-6-d45eef1440b2@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LslqRxny
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949589c1495so38032685a.3
+        for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 18:34:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796956444; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bhDPWXnh7lg/xG6uRR38XADC5v+IlaU6MwxWo2CfSNZyTwQBfOEIsnKX6R2uMfQmbj
+         ub7+KGC2W97+8r3Q0ch8cpj2oVHqaaQomSVkfGzvzStYxa1oWZxfH6gFYH8L29//VHHi
+         9lSeTZloGCr7yI6pdPUT2xRGC8SxvpwK0uhGIWQl5VLUqX3d3BtXjIuYg5g4Hkji1bMc
+         TaRPKnkLuSyQ3gicIa7EGFVKkGTbdNElJ5cry77hFzIkVugsPMW5oo5U+Wbmh02eKhNr
+         cbMs68XYErTDUUOW+OEkjeUs/JmMu156TOVPpE7Knnw8vbSNY0HryKtaapc4IktMlcB3
+         pz9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+        fh=bkaRD9MELQ8BmC8ZFrYnGJ7rvT36zzS6Z01/hR2oxnA=;
+        b=SdMIMa6QX2sr8el+Tv1LTgjPbendkAkv9Gjz05t1s7qaGQaic8KFHN9VDa6nEA/pri
+         19CQRmEOHf/u9FBV1jgkKHG3wP5kKBmmCFCugXxT+jF3jk7BL7iONecV0/GgA4+FCGZI
+         /JUIc3SOyoRaGcLzdM3+vKBZivTUpyPX213KLK8jqyI7VIlV6NkLHWJLsL8OUXkazJLc
+         1HdahuVD+kmNNqhiF+cVuf5OGeKhQBu7x441bvRieF+XXT7tkb7kfi4v+sBpS+tZrua3
+         PDeIluzhD70ZkFGrfD/1zN3AxBy7G0Nl0PlFLYokIrBbRvzY9S8b4umAXGoidPTLmQSk
+         RLwA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796956444; x=1797561244; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+        b=LslqRxnyYLbFGVZwsvO6aXmab6F/VqQ2uH76H8rDdbOAKm70ZvJftTVEjHYdpSFw4q
+         Tlj44TQxVlvWRoG7iSDRbwtScAxGlCvLes7ZLoNYHyfpTVlHDW2WY3/r1EKpiSrqZuFL
+         C+FoPTziRl/WzpZYXr7Blxx3rFdxsG68D7yQXjbm+H919W4V5O88xMJ79DcrmRb7rdSn
+         zi5zy9JdUTof+YQHPZOwNHAf5/Yd6FXAXM5AY/9NL5RhLSyhSVAguWnhV5Xf+vmSWri/
+         z6RxuCgwIne0f5TnaG8Tbfy2YXyZElFRxu7+N3zWpbt02V5Bja1O02Lozi4pAkPw1/QI
+         B2Cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796956444; x=1797561244;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EFhasztJLSES17eSxQn3vt5RX4s4r0NkQzxcjU35+LI=;
+        b=kP28IP+uPWb3D6WhQYU3YIFCr6XA7KFaRimHakjQo8OpfalrsBAeavr4cOOIvW8LHq
+         9seOxmQxZbT9LgOmderlYREiCidg2ZP+4vxK5M4Nxmt7zD/v6h8n6w4Ru7OZau3kOzaN
+         NCzw4/ttDFyyAgrL0APYbI6Tk59Ntm7mRaJTVVhP1zwoTAY1nsTyfPB6E/oL/7dfedQL
+         xrudvcZqRBEnsb02216EdoXAtSqGSkkQ2fmnqHbhGets/s97Zg2c9GHYsxzzT1czCy2J
+         XcfmCsDLsywybiFnwDBnDynyOwmVulAXjfwU0To67cVSXkEHCPujXq3r+lHoOpjalUuM
+         6f6Q==
+X-Forwarded-Encrypted: i=1; AL+hErF1xiTtakNDRGVBspr9W+fdH8YOnnkowTQLW5O8V59JFIR+UncNxvjk81h1/a1ghjxc8TOhBRa3/zdvMDnb9g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/sHouSLCyLe8pYi7JaT4lpLdThaSOhn4YL8Z1Ox8milYtXuNXL
+	0/Y4wAfd6gdCrmLDWWCA1Vu8xq+JQT6pvoNqpqZce4nAWWZsqcN8d7lKfj3jIrh5vR1stZIJaWq
+	eOBsLP4FIh3ZyAgo+junxpDWFtiivisE=
+X-Gm-Gg: AZFdTZfYDBokluhfOIT1UVpsHFK1YaurDUebru6T1qHU0ziQuYlbTw3mIkwMYm/XdRu
+	yGDirXydwI/8sCw81RVt6iZwq11JeJaDfutK/NZpyjR/vmrQc70z3negxb8+JgCF8JBFiqE0qEm
+	O9ecFbveYGhE1m2hb9mizpOScWm2u3sWS1gFe5eXGdgDLCBiV1PNGf4ykIROea5eyDuVTaFIVHl
+	lyeUCoo1U5TVRVDym5wmu8auPxN9yPJdKDvAgLUHI1zqNpHvvrkNAyF9zfJIx8MP1xeTeDQGUMg
+	fKi9trjYRcR+b33TzeavrEF+q9J2UKgU53COWqI9e2tj3B+EVcWt5+hU73a8IzjGuWU7UMmQ50x
+	DJahDUUqc9+2mynLacT1J7SYcIg6Hbk46koZ1ID0sAW1oZauaxuMmuBHSfKs8QLEXS/AU
+X-Received: by 2002:a05:620a:28d3:b0:946:f22d:1efc with SMTP id
+ af79cd13be357-94ae6e3d083mr164891185a.67.1796956443414; Thu, 10 Dec 2026
+ 18:34:03 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,668 +103,345 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261209145249.143330-1-physicalmtea@gmail.com>
+ <20261209145249.143330-4-physicalmtea@gmail.com> <axsaBFVFrgXN/PQr@devvm29614.prn0.facebook.com>
+In-Reply-To: <axsaBFVFrgXN/PQr@devvm29614.prn0.facebook.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Fri, 11 Dec 2026 10:33:26 +0800
+X-Gm-Features: Aa3M54ofIwb-EwxpaUwhJk5VLyAXa2eRBAN6N1nV-eov8hFIthedLtV6FlHpnN8
+Message-ID: <CAJwVaMLbTg8A7wa+2vQzGoUr9EXMQwwrXhrTzQ5+=AmLyEOVTg@mail.gmail.com>
+Subject: Re: [PATCH net-next v8 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
+To: Bobby Eshleman <bobbyeshleman@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>, Stefano Garzarella <sgarzare@redhat.com>, 
+	virtualization@lists.linux.dev, "Michael S . Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, kvm@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] The comment above kick_gc() in
-  tools/testing/selftests/net/so_linger.c (line 92) says "Closing any…
-- [Low] selftests: net: wait_exit() does not kill or reap child on
-  timeout
-
---
-
-selftests: net: test who waits for a close with SO_LINGER
-
-This adds a selftest for TCP, MPTCP and SCTP sockets with SO_LINGER set
-that have queued more data than the peer takes. It checks how close()
-behaves for a kernel thread, a normal task, a signalled task and an
-exiting task. To get a kernel thread to release the socket, the test
-leaves it in an SCM_RIGHTS reference cycle that the AF_UNIX garbage
-collector has to purge.
-
-> diff --git a/tools/testing/selftests/net/so_linger.c b/tools/testing/selftests/net/so_linger.c
-> new file mode 100644
-> index 0000000000000..36f3dc1b35380
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/so_linger.c
-
-[ ... ]
-
-> +/* Closing any AF_UNIX socket schedules the garbage collector. */
-> +static void kick_gc(void)
-> +{
-> +	int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
-> +
-> +	if (fd >= 0)
-> +		close(fd);
-> +}
-
-[Severity: Low]
-This isn't a bug, but is this comment accurate? unix_release_sock() ends
-with unix_schedule_gc(NULL), and unix_schedule_gc() does not always queue
-the work:
-
-net/unix/garbage.c:unix_schedule_gc() {
-	if (READ_ONCE(unix_graph_state) == UNIX_GRAPH_NOT_CYCLIC)
-		return;
-    ...
-	if (!READ_ONCE(gc_in_progress))
-		queue_work(system_dfl_wq, &unix_gc_work);
-    ...
-}
-
-So a close queues the collector only when the inflight graph may hold a
-cycle and no GC pass is already running.
-
-The test still works. bury() has just added a self-referencing
-SCM_RIGHTS edge, which makes the graph cyclic. Also, wait_released() and
-drain() call kick_gc() in a polling loop, so a skipped kick is retried.
-
-In tests that bury nothing (close_abort, close_waits_for_peer,
-close_waits_for_signal), the kick_gc() calls from drain() do nothing,
-because the graph is UNIX_GRAPH_NOT_CYCLIC.
-
-Could the comment mention both conditions? Someone who reuses this helper
-with a single kick and no retry loop could be misled by the current
-wording.
-
-[ ... ]
-
-> @@ -0,0 +1,557 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * With SO_LINGER close() waits for the peer on behalf of the task that closes
-> + * the socket. Test who waits for the close and who doesn't.
-> + */
-> +#define _GNU_SOURCE
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <poll.h>
-> +#include <sched.h>
-> +#include <signal.h>
-> +#include <stdbool.h>
-> +#include <stdio.h>
-> +#include <string.h>
-> +#include <time.h>
-> +#include <unistd.h>
-> +#include <arpa/inet.h>
-> +#include <netinet/in.h>
-> +#include <sys/socket.h>
-> +#include <sys/types.h>
-> +#include <sys/wait.h>
-> +
-> +#include "kselftest_harness.h"
-> +
-> +#ifndef IPPROTO_MPTCP
-> +#define IPPROTO_MPTCP 262
-> +#endif
-> +
-> +#define LINGER_LONG	60		/* seconds, longer than any test runs */
-> +#define LINGER_SHORT	1		/* seconds */
-> +#define PEER_RCVBUF	4096
-> +#define SENDER_SNDBUF	131072
-> +#define CHUNK		1024
-> +#define WAIT_MS		10000
-> +#define POLL_MS		50
-> +#define SLACK_MS	100
-> +#define MAX_BURIED	2
-> +
-> +FIXTURE(so_linger)
-> +{
-> +	int cfd;	/* queued data that the peer hasn't taken yet */
-> +	int sfd;	/* the peer */
-> +	long queued;
-> +};
-> +
-> +FIXTURE_VARIANT(so_linger)
-> +{
-> +	int family;
-> +	int protocol;
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(so_linger, tcp)
-> +{
-> +	.family = AF_INET,
-> +	.protocol = IPPROTO_TCP,
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(so_linger, tcp6)
-> +{
-> +	.family = AF_INET6,
-> +	.protocol = IPPROTO_TCP,
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(so_linger, mptcp)
-> +{
-> +	.family = AF_INET,
-> +	.protocol = IPPROTO_MPTCP,
-> +};
-> +
-> +FIXTURE_VARIANT_ADD(so_linger, sctp)
-> +{
-> +	.family = AF_INET,
-> +	.protocol = IPPROTO_SCTP,
-> +};
-> +
-> +static long elapsed_ms(const struct timespec *since)
-> +{
-> +	struct timespec now;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &now);
-> +	return (now.tv_sec - since->tv_sec) * 1000 +
-> +	       (now.tv_nsec - since->tv_nsec) / 1000000;
-> +}
-> +
-> +static int set_linger(int fd, int secs)
-> +{
-> +	struct linger ling = { .l_onoff = 1, .l_linger = secs };
-> +
-> +	return setsockopt(fd, SOL_SOCKET, SO_LINGER, &ling, sizeof(ling));
-> +}
-> +
-> +/* Closing any AF_UNIX socket schedules the garbage collector. */
-> +static void kick_gc(void)
-> +{
-> +	int fd = socket(AF_UNIX, SOCK_DGRAM, 0);
-> +
-> +	if (fd >= 0)
-> +		close(fd);
-> +}
-> +
-> +/*
-> + * Queue @fds together with the receiving socket on that socket's own receive
-> + * queue and close them all. Only the AF_UNIX garbage collector can drop them
-> + * now and it does that from a kernel thread. It drops the last descriptor
-> + * first and a batch of deferred files is released in the reverse order. So
-> + * the first descriptor is released first.
-> + */
-> +static int bury(const int *fds, int nr)
-> +{
-> +	union {
-> +		char buf[CMSG_SPACE(sizeof(int) * (MAX_BURIED + 1))];
-> +		struct cmsghdr align;
-> +	} control = {};
-> +	struct iovec iov = { .iov_base = "x", .iov_len = 1 };
-> +	struct msghdr msg = {
-> +		.msg_iov = &iov,
-> +		.msg_iovlen = 1,
-> +		.msg_control = control.buf,
-> +		.msg_controllen = CMSG_SPACE(sizeof(int) * (nr + 1)),
-> +	};
-> +	struct cmsghdr *cmsg = CMSG_FIRSTHDR(&msg);
-> +	int all[MAX_BURIED + 1], u[2], i;
-> +	ssize_t ret;
-> +
-> +	if (nr > MAX_BURIED || socketpair(AF_UNIX, SOCK_DGRAM, 0, u))
-> +		return -1;
-> +
-> +	memcpy(all, fds, sizeof(int) * nr);
-> +	all[nr] = u[1];
-> +	cmsg->cmsg_level = SOL_SOCKET;
-> +	cmsg->cmsg_type = SCM_RIGHTS;
-> +	cmsg->cmsg_len = CMSG_LEN(sizeof(int) * (nr + 1));
-> +	memcpy(CMSG_DATA(cmsg), all, sizeof(int) * (nr + 1));
-> +	ret = sendmsg(u[0], &msg, 0);
-> +
-> +	/*
-> +	 * Close them before the socket pair. Otherwise the garbage collector
-> +	 * could run in between and the last reference would be dropped here.
-> +	 */
-> +	if (ret == 1) {
-> +		for (i = 0; i < nr; i++)
-> +			close(fds[i]);
-> +	}
-> +	close(u[1]);
-> +	close(u[0]);
-> +	return ret == 1 ? 0 : -1;
-> +}
-> +
-> +/* Wait until every writer of the pipe @fd is gone. */
-> +static bool wait_released(int fd)
-> +{
-> +	struct pollfd pfd = { .fd = fd };
-> +	struct timespec start;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	while (elapsed_ms(&start) < WAIT_MS) {
-> +		kick_gc();
-> +		if (poll(&pfd, 1, POLL_MS) > 0 && (pfd.revents & POLLHUP))
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
-> +/* Put the write end of a pipe into the ground, return the read end. */
-> +static int bury_pipe(void)
-> +{
-> +	int p[2];
-> +
-> +	if (pipe(p))
-> +		return -1;
-> +	if (bury(&p[1], 1)) {
-> +		close(p[0]);
-> +		close(p[1]);
-> +		return -1;
-> +	}
-> +	return p[0];
-> +}
-> +
-> +/*
-> + * Read at the peer until the connection ends. Return the number of bytes or
-> + * a negative errno.
-> + */
-> +static long drain(int fd)
-> +{
-> +	struct pollfd pfd = { .fd = fd, .events = POLLIN };
-> +	struct timespec start;
-> +	char buf[CHUNK];
-> +	long total = 0;
-> +	ssize_t ret;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	while (elapsed_ms(&start) < WAIT_MS) {
-> +		if (poll(&pfd, 1, POLL_MS) <= 0) {
-> +			kick_gc();
-> +			continue;
-> +		}
-> +		ret = recv(fd, buf, sizeof(buf), MSG_DONTWAIT);
-> +		if (ret > 0) {
-> +			total += ret;
-> +			continue;
-> +		}
-> +		if (!ret)
-> +			return total;
-> +		if (errno != EAGAIN && errno != EINTR)
-> +			return -errno;
-> +	}
-> +	return -ETIMEDOUT;
-> +}
-> +
-> +/* 'S' once the task sleeps, 'Z' once it is gone, 0 if it can't be told. */
-> +static char task_state(pid_t pid)
-> +{
-> +	char path[64], buf[256], *p;
-> +	ssize_t ret;
-> +	int fd;
-> +
-> +	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-> +	fd = open(path, O_RDONLY);
-> +	if (fd < 0)
-> +		return 0;
-> +	ret = read(fd, buf, sizeof(buf) - 1);
-> +	close(fd);
-> +	if (ret <= 0)
-> +		return 0;
-> +	buf[ret] = '\0';
-> +	p = strrchr(buf, ')');
-> +	if (!p || p[1] != ' ')
-> +		return 0;
-> +	return p[2];
-> +}
-> +
-> +/* Wait until @pid sleeps. False if it exits instead or never sleeps. */
-> +static bool wait_sleeping(pid_t pid)
-> +{
-> +	const struct timespec ts = { .tv_nsec = 1000000 };
-> +	struct timespec start;
-> +	char state;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	while (elapsed_ms(&start) < WAIT_MS) {
-> +		state = task_state(pid);
-> +		if (state == 'S')
-> +			return true;
-> +		if (state == 'Z' || !state)
-> +			return false;
-> +		nanosleep(&ts, NULL);
-> +	}
-> +	return false;
-> +}
-> +
-> +/* Wait for @pid to exit. Return its exit code or -1. */
-> +static int wait_exit(pid_t pid)
-> +{
-> +	const struct timespec ts = { .tv_nsec = 1000000 };
-> +	struct timespec start;
-> +	int status;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	while (elapsed_ms(&start) < WAIT_MS) {
-> +		if (waitpid(pid, &status, WNOHANG) == pid)
-> +			return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
-> +		nanosleep(&ts, NULL);
-> +	}
-> +	return -1;
-> +}
-> +
-> +static void nop_handler(int sig)
-> +{
-> +}
-> +
-> +/*
-> + * Fork a child that closes the socket once it holds the last reference to
-> + * it. The child spins until then so that it only ever sleeps in close(). It
-> + * writes to @done once close() has returned.
-> + */
-> +static pid_t fork_closer(FIXTURE_DATA(so_linger) *self, int *done, bool catch)
-> +{
-> +	struct sigaction sa = { .sa_handler = nop_handler };
-> +	int go[2], p[2];
-> +	pid_t pid;
-> +	char c;
-> +
-> +	if (pipe2(go, O_NONBLOCK))
-> +		return -1;
-> +	if (pipe(p)) {
-> +		close(go[0]);
-> +		close(go[1]);
-> +		return -1;
-> +	}
-> +	pid = fork();
-> +	if (pid < 0) {
-> +		close(go[0]);
-> +		close(go[1]);
-> +		close(p[0]);
-> +		close(p[1]);
-> +		return -1;
-> +	}
-> +	if (!pid) {
-> +		close(go[1]);
-> +		close(p[0]);
-> +		close(self->sfd);
-> +		if (catch && sigaction(SIGUSR1, &sa, NULL))
-> +			_exit(2);
-> +		while (read(go[0], &c, 1) < 0)
-> +			sched_yield();
-> +		if (close(self->cfd))
-> +			_exit(3);
-> +		if (write(p[1], "x", 1) != 1)
-> +			_exit(4);
-> +		_exit(0);
-> +	}
-> +	close(go[0]);
-> +	close(p[1]);
-> +	close(self->cfd);
-> +	self->cfd = -1;
-> +	close(go[1]);
-> +	*done = p[0];
-> +	return pid;
-> +}
-> +
-> +/* MPTCP and SCTP need seconds to get the data through the small window. */
-> +static bool slow_transfer(int protocol)
-> +{
-> +	return protocol != IPPROTO_TCP;
-> +}
-> +
-> +static bool pipe_readable(int fd, int timeout_ms)
-> +{
-> +	struct pollfd pfd = { .fd = fd, .events = POLLIN };
-> +
-> +	return poll(&pfd, 1, timeout_ms) > 0 && (pfd.revents & POLLIN);
-> +}
-> +
-> +FIXTURE_SETUP(so_linger)
-> +{
-> +	struct sockaddr_storage ss = {};
-> +	socklen_t alen, optlen = sizeof(int);
-> +	int lfd, rcvbuf, val, flags;
-> +	char buf[CHUNK] = {};
-> +	ssize_t ret;
-> +
-> +	self->cfd = -1;
-> +	self->sfd = -1;
-> +
-> +	lfd = socket(variant->family, SOCK_STREAM, variant->protocol);
-> +	if (lfd < 0 && (errno == EPROTONOSUPPORT || errno == ESOCKTNOSUPPORT ||
-> +			errno == ENOPROTOOPT || errno == EAFNOSUPPORT))
-> +		SKIP(return, "no support for protocol %d", variant->protocol);
-> +	ASSERT_LE(0, lfd);
-> +
-> +	/* The accepted socket inherits the small receive buffer. */
-> +	val = PEER_RCVBUF;
-> +	ASSERT_EQ(0, setsockopt(lfd, SOL_SOCKET, SO_RCVBUF, &val, sizeof(val)));
-> +
-> +	if (variant->family == AF_INET) {
-> +		struct sockaddr_in *sin = (struct sockaddr_in *)&ss;
-> +
-> +		sin->sin_family = AF_INET;
-> +		sin->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-> +		alen = sizeof(*sin);
-> +	} else {
-> +		struct sockaddr_in6 *sin6 = (struct sockaddr_in6 *)&ss;
-> +
-> +		sin6->sin6_family = AF_INET6;
-> +		sin6->sin6_addr = in6addr_loopback;
-> +		alen = sizeof(*sin6);
-> +	}
-> +	ret = bind(lfd, (struct sockaddr *)&ss, alen);
-> +	if (ret && errno == EADDRNOTAVAIL)
-> +		SKIP(return, "no loopback address");
-> +	ASSERT_EQ(0, ret);
-> +	ASSERT_EQ(0, getsockname(lfd, (struct sockaddr *)&ss, &alen));
-> +	ASSERT_EQ(0, listen(lfd, 1));
-> +
-> +	self->cfd = socket(variant->family, SOCK_STREAM, variant->protocol);
-> +	ASSERT_LE(0, self->cfd);
-> +	val = SENDER_SNDBUF;
-> +	ASSERT_EQ(0, setsockopt(self->cfd, SOL_SOCKET, SO_SNDBUF, &val,
-> +				sizeof(val)));
-> +	ASSERT_EQ(0, connect(self->cfd, (struct sockaddr *)&ss, alen));
-> +	self->sfd = accept(lfd, NULL, NULL);
-> +	ASSERT_LE(0, self->sfd);
-> +	close(lfd);
-> +
-> +	/* The peer doesn't read. Queue data until the sender would block. */
-> +	flags = fcntl(self->cfd, F_GETFL);
-> +	ASSERT_EQ(0, fcntl(self->cfd, F_SETFL, flags | O_NONBLOCK));
-> +	for (;;) {
-> +		ret = send(self->cfd, buf, sizeof(buf), 0);
-> +		if (ret < 0)
-> +			break;
-> +		self->queued += ret;
-> +	}
-> +	ASSERT_EQ(EAGAIN, errno);
-> +	ASSERT_EQ(0, fcntl(self->cfd, F_SETFL, flags));
-> +
-> +	/* More must be queued than the peer can take without reading. */
-> +	ASSERT_EQ(0, getsockopt(self->sfd, SOL_SOCKET, SO_RCVBUF, &rcvbuf,
-> +				&optlen));
-> +	if (self->queued <= 4 * rcvbuf)
-> +		SKIP(return, "can't queue enough data");
-> +}
-> +
-> +FIXTURE_TEARDOWN(so_linger)
-> +{
-> +	/* Closing the peer ends any wait for it. */
-> +	if (self->sfd >= 0)
-> +		close(self->sfd);
-> +	if (self->cfd >= 0)
-> +		close(self->cfd);
-> +}
-> +
-> +/* A kernel thread that drops the last reference doesn't wait for the peer. */
-> +TEST_F(so_linger, kthread_close)
-> +{
-> +	int marker[2], fds[2], canary;
-> +
-> +	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-> +
-> +	/*
-> +	 * The marker is released right before the socket. Once it is gone
-> +	 * the socket is next in line or has been released already.
-> +	 */
-> +	ASSERT_EQ(0, pipe(marker));
-> +	fds[0] = marker[1];
-> +	fds[1] = self->cfd;
-> +	ASSERT_EQ(0, bury(fds, 2));
-> +	self->cfd = -1;
-> +	ASSERT_TRUE(wait_released(marker[0])) {
-> +		TH_LOG("the marker isn't released");
-> +	}
-> +	close(marker[0]);
-> +
-> +	/* Files that are dropped later must not wait for the socket. */
-> +	canary = bury_pipe();
-> +	ASSERT_LE(0, canary);
-> +	EXPECT_TRUE(wait_released(canary)) {
-> +		TH_LOG("a kernel thread lingers and holds up other files");
-> +	}
-> +	close(canary);
-> +}
-> +
-> +/* The data that was queued still arrives when nobody waits for the close. */
-> +TEST_F(so_linger, kthread_close_data)
-> +{
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
-> +
-> +	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-> +	ASSERT_EQ(0, bury(&self->cfd, 1));
-> +	self->cfd = -1;
-> +
-> +	ASSERT_EQ(self->queued, drain(self->sfd));
-> +}
-> +
-> +/* A linger time of zero aborts the connection, from a kernel thread too. */
-> +TEST_F(so_linger, kthread_close_abort)
-> +{
-> +	ASSERT_EQ(0, set_linger(self->cfd, 0));
-> +	ASSERT_EQ(0, bury(&self->cfd, 1));
-> +	self->cfd = -1;
-> +
-> +	ASSERT_EQ(-ECONNRESET, drain(self->sfd));
-> +}
-> +
-> +TEST_F(so_linger, close_abort)
-> +{
-> +	ASSERT_EQ(0, set_linger(self->cfd, 0));
-> +	ASSERT_EQ(0, close(self->cfd));
-> +	self->cfd = -1;
-> +
-> +	ASSERT_EQ(-ECONNRESET, drain(self->sfd));
-> +}
-> +
-> +/* close() waits until the peer has taken the data. */
-> +TEST_F(so_linger, close_waits_for_peer)
-> +{
-> +	pid_t pid;
-> +	int done;
-> +
-> +	if (slow_transfer(variant->protocol))
-> +		SKIP(return, "slow transfer");
-> +
-> +	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-> +	pid = fork_closer(self, &done, false);
-> +	ASSERT_LT(0, pid);
-> +
-> +	EXPECT_TRUE(wait_sleeping(pid));
-> +	EXPECT_FALSE(pipe_readable(done, 0));
-> +
-> +	EXPECT_EQ(self->queued, drain(self->sfd));
-> +	EXPECT_TRUE(pipe_readable(done, WAIT_MS));
-> +	EXPECT_EQ(0, wait_exit(pid));
-> +	close(done);
-> +}
-> +
-> +/* close() gives up when the linger time is over. */
-> +TEST_F(so_linger, close_waits_for_timeout)
-> +{
-> +	struct timespec start;
-> +
-> +	ASSERT_EQ(0, set_linger(self->cfd, LINGER_SHORT));
-> +	clock_gettime(CLOCK_MONOTONIC, &start);
-> +	ASSERT_EQ(0, close(self->cfd));
-> +	self->cfd = -1;
-> +
-> +	/* The timeout is in jiffies and a tick can be long. */
-> +	EXPECT_LE(LINGER_SHORT * 1000 - SLACK_MS, elapsed_ms(&start));
-> +}
-> +
-> +/* A signal ends the wait. */
-> +TEST_F(so_linger, close_waits_for_signal)
-> +{
-> +	pid_t pid;
-> +	int done;
-> +
-> +	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-> +	pid = fork_closer(self, &done, true);
-> +	ASSERT_LT(0, pid);
-> +
-> +	EXPECT_TRUE(wait_sleeping(pid));
-> +	EXPECT_FALSE(pipe_readable(done, 0));
-> +
-> +	EXPECT_EQ(0, kill(pid, SIGUSR1));
-> +	EXPECT_TRUE(pipe_readable(done, WAIT_MS));
-> +	EXPECT_EQ(0, wait_exit(pid));
-> +	close(done);
-> +}
-> +
-> +/* An exiting task doesn't wait. */
-> +TEST_F(so_linger, exit_does_not_wait)
-> +{
-> +	int go[2];
-> +	pid_t pid;
-> +	char c;
-> +
-> +	ASSERT_EQ(0, set_linger(self->cfd, LINGER_LONG));
-> +	ASSERT_EQ(0, pipe(go));
-> +	pid = fork();
-> +	ASSERT_LE(0, pid);
-> +	if (!pid) {
-> +		/* Exit once this is the last reference to the socket. */
-> +		close(go[1]);
-> +		close(self->sfd);
-> +		if (read(go[0], &c, 1))
-> +			_exit(1);
-> +		_exit(0);
-> +	}
-> +	close(go[0]);
-> +	close(self->cfd);
-> +	self->cfd = -1;
-> +	close(go[1]);
-> +
-> +	EXPECT_EQ(0, wait_exit(pid));
-> +}
-> +
-> +TEST_HARNESS_MAIN
+>
+> On Wed, Dec 09, 2026 at 02:52:49PM +0000, Jia Jia wrote:
+> > The virtio-vsock RX worker looks up a socket and takes its lock for every
+> > packet. Retain the connected lookup reference and socket lock across a
+> > bounded run of STREAM/RW packets for one established socket.
+> >
+> > Reuse the locked socket while packets match the same flow. Finish the
+> > batch on a flow change, non-RW traffic, or a change to
+> > the socket state or transport. A connected lookup miss falls back to the
+>
+> nit: I think this transport check is gone now?
 >
 
-[Severity: Low]
-If the child hasn't exited within WAIT_MS, wait_exit() returns -1
-without signalling or reaping it. The callers in close_waits_for_peer,
-close_waits_for_signal and exit_does_not_wait check the result with
-EXPECT_EQ(), so the test records a failure and returns normally.
+Thanks for catching that, I'll drop that part in v9.
 
-FIXTURE_TEARDOWN(so_linger) only closes self->sfd and self->cfd. It
-doesn't know about the pid. __wait_for_test() in kselftest_harness.h
-only sends SIGKILL to the test's process group when the harness
-timeout fires, not when a test exits with KSFT_FAIL.
+> > existing receive path, which can still find a bound socket.
+> >
+> > Limit an uninterrupted socket-lock ownership interval to 64 packets. The
+> > limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
+> > than a protocol limit.
+> >
+> > Beyond this limit, a larger batch would only further amortize socket
+> > lookup and lock/unlock operations, while virtqueue work, validation,
+> > tracing, skb ownership, credit update, and queueing remain per-packet. I
+> > therefore expect diminishing returns while the uninterrupted socket-lock
+> > interval continues to grow, but I have not measured larger limits yet.
+> >
+> > Only the guest virtio RX worker is changed. The benchmark exercises the
+> > host-sender-to-guest-receiver direction, where this worker is on the
+> > receive path. I have not measured the corresponding worker and socket-lock
+> > overhead in vhost-vsock or vsock_loopback, and they use different worker
+> > and locking models. Leave those paths unchanged pending separate policy
+> > and validation. I plan to evaluate vhost-vsock separately as follow-up
+> > work.
+> >
+> > Performance:
+> >
+> > Tested on a single-stream vsock connection (one Guest receiver thread on
+> > CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
+> > accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
+> >
+> > For throughput, vsock_perf runs on the host as the
+> > sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
+> > using blocking recv(). The table uses a 64K buffer. The virtio-vsock
+> > IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
+> > payloads into a bounded, deterministic window and avoid long runs being
+> > skewed by host background noise or virtualization scheduling jitter,
+> > transfer sizes scale proportionally with the request size (64B/64M,
+> > 256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
+> > recv() size and count explicit; vsock_perf's receiver uses poll()+read().
+> >
+> > End-to-end RX throughput
+> > (64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+> >
+> >   payload  baseline RX  series RX  throughput change (95% CI)
+> >            (Gbit/s)     (Gbit/s)
+> >   64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+> >   256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+> >   512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+> >   1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+> >   4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+> >   8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+> >   16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+> >   64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+> >
+> > Fixed-syscall stress test
+> > (receiver recv() size = sender write size; Gbit/s):
+> >
+> >   payload  baseline RX  series RX  throughput change (95% CI)
+> >            (Gbit/s)     (Gbit/s)
+> >   64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+> >        recv() calls (baseline/series): 1048577/1048577
+> >   4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+> >        recv() calls (baseline/series): 537756/525298
+> >   8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+> >        recv() calls (baseline/series): 276505/263947
+> >   16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+> >        recv() calls (baseline/series): 147233/132504
+> >   64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+> >        recv() calls (baseline/series): 50990/33103
+> >
+> > Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+> > ---
+> >  include/linux/virtio_vsock.h            |  8 +++
+> >  net/vmw_vsock/virtio_transport.c        | 40 ++++++++++-
+> >  net/vmw_vsock/virtio_transport_common.c | 89 +++++++++++++++++++++++--
+> >  3 files changed, 130 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
+> > index f91704731057e..fff7580fc543e 100644
+> > --- a/include/linux/virtio_vsock.h
+> > +++ b/include/linux/virtio_vsock.h
+> > @@ -282,6 +282,14 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
+> >
+> >  void virtio_transport_recv_pkt(struct virtio_transport *t,
+> >                              struct sk_buff *skb, struct net *net);
+> > +
+> > +/*
+> > + * For length-validated STREAM/RW packets. A non-NULL *batch_sk owns a socket
+> > + * lock and a connected lookup reference that the caller must release.
+> > + */
+> > +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > +                                  struct sk_buff *skb, struct net *net,
+> > +                                  struct sock **batch_sk);
+> >  void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
+> >  u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
+> >  void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > index 4f9aa9c4c3aa5..1e6215b95ab78 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -22,6 +22,12 @@
+> >  #include <linux/mutex.h>
+> >  #include <net/af_vsock.h>
+> >
+> > +/*
+> > + * Bound the number of packets processed while an RX worker owns a socket
+> > + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> > + */
+> > +#define VIRTIO_VSOCK_RX_BATCH_MAX    64
+> > +
+> >  static struct workqueue_struct *virtio_vsock_workqueue;
+> >  static struct virtio_vsock __rcu *the_virtio_vsock;
+> >  static DEFINE_MUTEX(the_virtio_vsock_mutex); /* protects the_virtio_vsock */
+> > @@ -633,6 +639,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> >  {
+> >       struct virtio_vsock *vsock =
+> >               container_of(work, struct virtio_vsock, rx_work);
+> > +     struct sock *batch_sk = NULL;
+> > +     unsigned int batch_pkts = 0;
+> >       struct virtqueue *vq;
+> >
+> >       mutex_lock(&vsock->rx_lock);
+> > @@ -685,11 +693,41 @@ static void virtio_transport_rx_work(struct work_struct *work)
+> >                       /* Force virtio-transport into global mode since it
+> >                        * does not yet support local-mode namespacing.
+> >                        */
+> > -                     virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
+> > +                     if (hdr->op != cpu_to_le16(VIRTIO_VSOCK_OP_RW) ||
+> > +                         hdr->type != cpu_to_le16(VIRTIO_VSOCK_TYPE_STREAM)) {
+> > +                             if (batch_sk) {
+> > +                                     release_sock(batch_sk);
+> > +                                     sock_put(batch_sk);
+> > +                                     batch_sk = NULL;
+> > +                                     batch_pkts = 0;
+> > +                             }
+> > +
+> > +                             virtio_transport_recv_pkt(&virtio_transport,
+> > +                                                       skb, NULL);
+> > +                             continue;
+> > +                     }
+> > +
+> > +                     if (!virtio_transport_recv_pkt_batch(&virtio_transport,
+> > +                                                          skb, NULL,
+> > +                                                          &batch_sk)) {
+> > +                             batch_pkts = 0;
+> > +                             continue;
+> > +                     }
+> > +
+> > +                     if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
+> > +                             release_sock(batch_sk);
+> > +                             sock_put(batch_sk);
+> > +                             batch_sk = NULL;
+> > +                             batch_pkts = 0;
+> > +                     }
+> >               }
+> >       } while (!virtqueue_enable_cb(vq));
+> >
+> >  out:
+> > +     if (batch_sk) {
+> > +             release_sock(batch_sk);
+> > +             sock_put(batch_sk);
+> > +     }
+> >       if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
+> >               virtio_vsock_rx_fill(vsock);
+> >  out_nofill:
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index bebf63115b263..8764405c07c4b 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> > @@ -1787,10 +1787,21 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
+> >       return sk;
+> >  }
+> >
+> > +static bool
+> > +virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
+> > +{
+> > +     if (skb_set_owner_sk_safe(skb, sk))
+> > +             return true;
+> > +
+> > +     WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > +     return false;
+> > +}
+> > +
+> >  /*
+> > - * The caller holds sk's socket lock.
+> > + * The caller holds sk's socket lock. Return false if socket/source validation
+> > + * rejects the packet.
+> >   */
+> > -static void
+> > +static bool
+> >  virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> >                                struct sk_buff *skb, struct sock *sk,
+> >                                struct net *net)
+> > @@ -1813,7 +1824,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> >            !vsock_check_source(vsk, &t->transport, &src))) {
+> >               (void)virtio_transport_reset_no_sock(t, skb, net);
+> >               kfree_skb(skb);
+> > -             return;
+> > +             return false;
+> >       }
+> >
+> >       space_available = virtio_transport_space_update(sk, skb);
+> > @@ -1846,6 +1857,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
+> >               kfree_skb(skb);
+> >               break;
+> >       }
+> > +
+> > +     return true;
+> >  }
+> >
+> >  /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
+> > @@ -1892,10 +1905,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> >               goto free_pkt;
+> >       }
+> >
+> > -     if (!skb_set_owner_sk_safe(skb, sk)) {
+> > -             WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
+> > +     if (!virtio_transport_recv_pkt_set_owner(skb, sk))
+> >               goto free_pkt;
+> > -     }
+> >
+> >       lock_sock(sk);
+> >       virtio_transport_recv_pkt_locked(t, skb, sk, net);
+> > @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
+> >  }
+> >  EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
+> >
+> > +bool virtio_transport_recv_pkt_batch(struct virtio_transport *t,
+> > +                                  struct sk_buff *skb, struct net *net,
+> > +                                  struct sock **batch_sk)
+> > +{
+> > +     struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
+> > +     struct sock *sk = *batch_sk;
+> > +     struct sockaddr_vm src, dst;
+> > +
+> > +     vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
+> > +                     le32_to_cpu(hdr->src_port));
+> > +     vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
+> > +                     le32_to_cpu(hdr->dst_port));
+> > +
+> > +     if (sk && !vsock_connected_match(vsock_sk(sk), &src, &dst, net)) {
+> > +             release_sock(sk);
+> > +             sock_put(sk);
+> > +             *batch_sk = NULL;
+> > +             sk = NULL;
+> > +     }
+> > +
+> > +     if (!sk) {
+> > +             sk = vsock_find_connected_socket_net(&src, &dst, net);
+> > +             if (!sk)
+> > +                     goto recv_pkt;
+> > +
+> > +             if (sk->sk_type != SOCK_STREAM) {
+> > +                     sock_put(sk);
+> > +                     goto recv_pkt;
+> > +             }
+> > +
+> > +             lock_sock(sk);
+> > +             *batch_sk = sk;
+> > +     }
+> > +
+> > +     trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
+> > +                                     dst.svm_cid, dst.svm_port,
+> > +                                     le32_to_cpu(hdr->len),
+> > +                                     le16_to_cpu(hdr->type),
+> > +                                     le16_to_cpu(hdr->op),
+> > +                                     le32_to_cpu(hdr->flags),
+> > +                                     le32_to_cpu(hdr->buf_alloc),
+> > +                                     le32_to_cpu(hdr->fwd_cnt));
+> > +
+> > +     if (!virtio_transport_recv_pkt_set_owner(skb, sk)) {
+> > +             kfree_skb(skb);
+> > +             goto release;
+> > +     }
+> > +
+> > +     if (!virtio_transport_recv_pkt_locked(t, skb, sk, net) ||
+> > +         sk->sk_state != TCP_ESTABLISHED || sock_flag(sk, SOCK_DONE))
+> > +             goto release;
+> > +
+> > +     return true;
+> > +
+> > +release:
+> > +     release_sock(sk);
+> > +     sock_put(sk);
+> > +     *batch_sk = NULL;
+> > +     return false;
+> > +
+> > +recv_pkt:
+> > +     virtio_transport_recv_pkt(t, skb, net);
+> > +     return false;
+> > +}
+> > +EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
+> > +
+> >  /* Remove skbs found in a queue that have a vsk that matches.
+> >   *
+> >   * Each skb is freed.
+> > --
+> > 2.53.0
+>
+> This all LGTM, though I do think Sashiko's item is worth resending.
+>
 
-So on these failure paths the child is left running as an orphan. It
-is still sleeping in close() or exit with LINGER_LONG set, and it can
-outlive the test and the test binary.
+Sounds good, I'll add a check to avoid the extra lookup and resend v9.
 
-These are the paths the test is meant to hit on a kernel that lingers
-where it shouldn't. close_waits_for_signal can get there too. If
-wait_sleeping() gives up early, SIGUSR1 may reach the nop handler
-before the child is in close(). close() then sleeps for the full
-linger time.
-
-Closing self->sfd in teardown may end the wait for TCP, when unread
-data makes the peer send a reset. But in close_waits_for_peer, drain()
-has already emptied self->sfd. MPTCP and SCTP also tear down
-asynchronously. Either way, nothing waits for the child to go away.
-
-Could wait_exit() kill and reap the child when it times out? Or could
-the fixture remember the pid, so that teardown can close self->sfd
-first and then reap it? For exit_does_not_wait a SIGKILL probably
-won't end the wait, since the child has already called _exit(). A
-blocking waitpid() after closing the peer may be needed there.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-work-net-linger-v1-0-d45eef1440b2%40kernel.org
+> Best,
+> Bobby
