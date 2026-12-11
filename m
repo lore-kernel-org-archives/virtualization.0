@@ -1,66 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004218;
-	b=svqZ70XEOwkrjs3WWag+1Abf1cG7yiRf4B3rMasQOCvNI0lI7nr7mHWMYBmkPdS7ChsC
-	 VvPFdD7PAMQEoXuRDD/nrFZTCp2fVcj1ExPBpA8fHCHDBv4c6gwmmLMBLMGZyAFrhLYTP
-	 ex57MfrT/Sa8yvAQTotWu+U2ubPnExVBQnCnqRFgF1N/v7bCndfh4bGzFcHrHP0w+QK0R
-	 kGOq3PXR9F9u//TmB/ub+cbUJctNdOgjvVOl+h/cSaU0AJUrpbJT63Ei7wNbh7kDZPpnf
-	 yOclAE8wEwTrh2FXNXucRptn+vOH+SLLoEp3S11M1r/DP0QW4BV7G1SorJv4pU6JPoQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004218;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=n0yajvXgRn4IP0MHIyMvTr+0NJ2ScwJZxGhXf0wHS+0=;
-	b=154447+FWmEECL7iiExFt3WjI+KpKhHaqaLyO1L639V+UOeEJTyU9k0BI7MDj3TSAtIB
-	 qbJ4nPyAa9/r2w8nAt4BNkSduVWRFLuhlzVchleuZNyNwut301lnwYuUdHzTrhM4U2fQy
-	 DRD6WKp4Cko4Ria/q3dvji7VjNYCmzL9kSVk7LX/fg7eIO3JJFMG1bMjAdhltTwwj7u8X
-	 ahDpI8XW23O1+5z2kKU2I9c6825j2VcWn/Els6ZufUNNcMTtK/Kg4NzcDdFh0W/xGFv4j
-	 98T6/cYlR29ONTBdpo7e8VGKIWURAYBxrLVdjS68kqApqkyGOJEmYYDRCSTJ+jQXnXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek;
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797009549;
+	b=4QlSii9QXfA4pArda6CtKlxmWq4ndC6xPdidmjZ3keOzLmTawjG3TN+Y5KmPF0csnEBC
+	 OcG8Gtz3it/pY8hKwgG8qotiDcKy7NiLn7ZX8g+5zjP48rtu10YiQ+nbNuuvChxhgl0jg
+	 bF/RHnLtVg1h2wDAei+9wFM1NhqWyxqpBV2ACX74Z9UMHC4uJLZAod2CgRsNDeMCs7l0W
+	 ghOJrrmFbBSTm+DlN0dTvlL2sgMQqcjuhOodIbdhHOurvQBV1fvm+2Ue2r+w/PTbTjWZC
+	 iB90JEfDJmkIA+UFIceSNs5XPkRyaNDGBVxxhfRvFks1h/aZagJSOC/PLTzEvM6MUWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009549;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:Date:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=v45T8safBydKD1aKsPGS9Bwe0+OWcsurlIEl6pdouFQ=;
+	b=tfim8VvQYUto6BvO2dM8/MnUkYzBAs10poUB1Eo+QU0ellCHiL8KU+ySbV6YbIRUdW9g
+	 K6heIrJcDZHgf+OtjVeYTbz/7hzsqjY4NLCQuQayZlFtR8MuEy5MMJeL947QxFez/tGJZ
+	 sKBx3g7kmOruJhx5umVi85inxtp3JjvJw32PVyCLh3YcSpjDsJeZ9Lz6hR/D0YuTYs0g8
+	 dzhdEGP6qi2wRdE0601NkPv9ShDmApkcEaT4MBhffgXmstXr/bCHdiKglg1OHgy4fySpc
+	 jlWTlG2+x6SbNRfii+lMZABvmFt1EHpwnX+9itx7mx77GTJFnqVAFiUq8xkoC7/9rMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=SfPMBgdR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.15
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011015.outbound.protection.outlook.com [52.103.66.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8AE606A31A
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 15:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD10606A325
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 17:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD10606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kv0dKnek
-X-Envelope-To: virtualization@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=XlbBiZAMSqzKDmTjfeYHlQHQTu4mNlCK974j+OyiqMs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797004215; v=1; x=1797609015;
- b=kv0dKnekWCqSiiS3HyBBDj/GfLRsNw7y6ZUrNNQbLkq0EnkLZ5Hlb0Zdi4baYH19jOK4NQCr
- JjMcnwUbHeLxupW6GUUkb8SwnwkoYKaA5YCcq5lBwGaVkbPRCZn1OMOGZDUQrOZ6Cngk188eztZ
- TzhQ2mKIr3G+EE1LHJnMGMGw=
-X-Envelope-To: virtualization@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 99af0f483c3f7c93;
-	Fri, 11 Dec 2026 15:50:14 +0000
-X-Mizu-Trace-ID: 99af0f483c3f7c93
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 15:50:14 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>,
- "Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@gmail.com>,
- =?ISO-8859-1?Q?Eugenio_P=E9rez?= <eperezma@redhat.com>
-CC: Jiaming Fan <fan.jiaming@hotmail.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
- syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v4=5D_vhost=5Ftask=3A_don=27t_wait_?=
- =?US-ASCII?Q?for_frozen_worker_in_vhost=5Ftask=5Fstop=28=29?=
-In-Reply-To: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
-References: <20261211093639.74817-1-K.Prabhakarr84@gmail.com>
-Message-ID: <450319E0-E927-4883-A01F-125079C407DF@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=SfPMBgdR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hhVcsbtzXU1PtMZvb0QHeO0unQOOW8mZwS3GflC0/0CDRcNP604PUigBwBgwWEUoRSbHsbqOOzYFgS2JU8RPPRmMFh4eJT31bM+3rtNcI0JbyxcpOODVfhxst7Sj0xxumo0IhkRv1M8sWUs8UwmHlPwSfi3twQYa7Gw4p+7WTJiz5nKqneRSBN9ln7ZI3yUJCkEq95PhXRFvwraaXqBKxNu2yMYLBIhw3R15Xh/GsmpoPQE9EjRYvCh3spmx9vJMBvkB624jLw1Y8DseYRDrhCRVXnse5fO5yGK46OueTOp4lc0gnKl6eVDxrofCq4z/B72HXO3wq5U6fP6+aLlfkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=v45T8safBydKD1aKsPGS9Bwe0+OWcsurlIEl6pdouFQ=;
+ b=GNTVIwdULLwFRze9s0UipYiPK8dfh8Iykb4K099kvbhuJMVll/AGQIG0yZlfZbHotOT2dSTnykRkQWd6gqbTr8NOhnKE3FWgwmBGzlp15cQVS2dPdcDqsEsmjzpbBUYlzL9PjpcSq77wObjoXZq93HbAf8vEGmG/aY9xd8ojs/BQtyqGcbRHn0xnPmA2ciX4x3JqdwSotzHlk6sCuUFYNFcjkHGHcBXy+AuLtvUN9igng5LQ5XzqH3f3KBTykDvMEPmYlIcS0PYFDWoc98OOe9tuHzWWnOZqrNX8/YDj53oRu4VEAOMKrEomhmsLmm3XzTIoBDz6EQ5mjZ8//VUGjw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=v45T8safBydKD1aKsPGS9Bwe0+OWcsurlIEl6pdouFQ=;
+ b=SfPMBgdRcWezMTxSqoGhtvZaYxitWR+SCG5PeCBae685gesCJ73HFdDz1V7wqd+x4ldF7Q7SBuEwyHuH5O7DxH+JaArItjp1OkbVGtKND6XEI/57mRdJPJqY7KcJWDLr7Bgrl3suSMIFExLpFtZyWrhWQez/DnaNjhoW6o/ebYx92kiMcvs0d+FesbzcGzhkvMSE8FdbS9mS7qDr9Zwi1jDSrgpNkSEWdLk13U5nGaBuscaw9mOXyT2kOLjCbUALiwqzgHoPtNzqMr002iny9XqVKC1j/9VwX3+jzVrtdo8nmg1twMM5H51BonTaksQT0Kaw6ORDoydD2l+e5icc9A==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TYRPR01MB14093.jpnprd01.prod.outlook.com (2603:1096:405:223::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 17:19:03 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 17:19:03 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: [PATCH net] virtio_net: fix teardown and queue access after a failed
+	 restore
+Message-ID:
+ <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+	"Jason Wang" <jasowangio@gmail.com>
+Cc: "Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
+	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	<netdev@vger.kernel.org>, <virtualization@lists.linux.dev>
+Date: Fri, 11 Dec 2026 17:18:35 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TP0P295CA0043.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:4::18) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <908b0f58-4711-4dcb-832f-501beb1cac58@milk.local>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -70,232 +96,303 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYRPR01MB14093:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9084bc13-0d91-416d-abf8-08df57aada9c
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|23021999003|5072599009|22091999003|24121999003|55001999006|24021099003|25031999004|15080799012|12121999013|5062599005|41001999006|6090799003|25010399006|51005399006|8060799015|19110799012|3412199025|4302099013|440099028|1602099012|40105399003|12091999003|10035399007;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?MjNFb0FhdXlaNWZmNy9yb0tNQ1dtOUpZR05uTUdMUnlncW54SEtFdUVGVG80?=
+ =?utf-8?B?VjZkeDZRa0JnK1dnd1ZxY0xEblVVZlFMSjMvVVZmR1ROY3ljR3hsc1ljR04v?=
+ =?utf-8?B?d0xFS0Rnd3gwNk4xdU4vbVFEZUNjbXVva1FVYlZ3bENNaTRLZnBsVHpzTXZX?=
+ =?utf-8?B?QW5SSkNsd1RZUWxmZGpBWWVXbE9EbUlEcjhTT3h6cCtRSWpSNzJhVHJrOWMw?=
+ =?utf-8?B?QkJNcVY1czZSNFhtL05QbVRrQnROTXo1M0IybmFaMkEvZE5UTEM5N0dneXlM?=
+ =?utf-8?B?d2RWYlJMK0F6eXp1K0hSRkd0emZtVlM1RlJLQTJ6aFdFNVJuK1JRUFdZUDd5?=
+ =?utf-8?B?Vk11SDE2SGxyWU9UYjBjeXFIV3ArRnVyb0pOOWIwcVZmdWk3RVFGakxmL3B6?=
+ =?utf-8?B?dDFZZjNtM2w3K1hIYzRXVHk2V0l5dkJhQmwxMkEzWjY3ZnBiL1dRQTlSdDBi?=
+ =?utf-8?B?S2gwdmdGUkN4cEtKd1BiNjBWNUpBWTNXZ0Nia0tlR1JZalVVU0FBT3h4ZlU0?=
+ =?utf-8?B?ODVFL29rRVdHa29nczBKaDJHd0wwZkhPbUJZL1o1cFBJL1BPMTY0c1Y5UmdB?=
+ =?utf-8?B?cS9EQUFDRHl6U3gxVzZNY1F1cTI0TVNSNXNTTmZBMnNDaE1uNmVYSlNOZjJ1?=
+ =?utf-8?B?YmpLSnBxNVo3cGR6U1BuOENOV0wzWDhSOW1VdGRVZ1dTa0ZtYTQ0MjM2dTRR?=
+ =?utf-8?B?d0dSQ3RiaG1oTnM0VGlGV08ybGVJakRXdURCRk5CV2RMaERTYlErWkg1OWlQ?=
+ =?utf-8?B?dUc4dmZzdDB5cHpQQ2pmQVAwYXpJdENIYWt0ZkZKcW5CelFMUGdxSFdjTFo2?=
+ =?utf-8?B?cHV3MCtjV21qWXNnVFQ3MVNxdG1nRkZlMTVDclFUQ1ljZW9sem1TK1EvVUJs?=
+ =?utf-8?B?VFpOWHV0NW42cjZGS2xqbmE5QTlzUmVvSlpmbzlSY0pQWmpiRGl0VGJTWGkw?=
+ =?utf-8?B?TDFpa1N5aWZxVjVxVjQ1TDk1ZktUSjZra0hOb2M0THYycFdWUStxYTgwWkN3?=
+ =?utf-8?B?WE1QTlJvc2pJRTFHWGk3aDFKVm11VHlSN0h1QmF3ZDB2SDN1WnBJb2RVc3Jh?=
+ =?utf-8?B?eHh0ZWJGK1ZmZ2x3T3pCblR3RVgxbHhMUW56SHEwVk9MUjltcWI3WFJvaTJ1?=
+ =?utf-8?B?YnFCYU5LSDhKSDFKZnkzMHhibUdGTlpaVThMbzVURFdPbTZUM2pGSWtSUW9l?=
+ =?utf-8?B?SDVpd0htSjY4VUQ4Y29wZ002Q0lZR2lqTUo3YkoraTN5WG1DRmJ4d1FORXBB?=
+ =?utf-8?B?ZFBUQWtCN1RDNlRGM3BJcHFnbWo2QjVTbzREa0JLc0EzTU5JNTVyK09Zbi9E?=
+ =?utf-8?B?VkdQbWxsTjBhUnJzTXhNRHEyakZ1U2plUTJyL0xpdGJkRW0vSk4rSzlZdHNC?=
+ =?utf-8?B?NFZ3bnpFM1FsYUJpRVBFOGhVZjJlMHJrY2cwa0c3WXJHTUlpbXB2YldQWUtB?=
+ =?utf-8?B?RUY1L3J0VnVYQ1hYNUh0SElpWnBqaHJpZ1ZTR3BXWksvNEtMbUVjanBjZlR1?=
+ =?utf-8?B?aWxWRnhMSnRaTG9uZHBoY1VOZmkyTFFPcUdEczVueEs2YWRGdEZNTkVJRzlk?=
+ =?utf-8?B?Rk1JN3I1UmEvZWx5WXg1YWxSa2gzMS9wRlFBYk1Qb3FBcHAzNjhkdmdJR29E?=
+ =?utf-8?B?UnJ4cHh2NGM1MTVQZVlMcXVXeXBrVWpBTVllUVd4bzFlbCtHK3Raa3ppSmx4?=
+ =?utf-8?Q?Lvifn0aAcqKyTpjSNo9S?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VHpUamFlSFNRQXozSm9XRDRoRi92QnQ1MFQwQlFWTjJJRXdFNCs1a2Iwa3Qy?=
+ =?utf-8?B?L0lmWjEzOE5kL1RpQk1NWjNqYVAzWGlPdEF5K2JZVzdSbHpyeUFKRWYzU2pI?=
+ =?utf-8?B?ZFFVekhVTnZUNnJ6elRCYkUwVGVMZTdMZlVlTGRlQ3lhc1R0OE5MSHFQVklt?=
+ =?utf-8?B?ZXFnR3VVckVRODcwWUx4ZEZ3KzdxTWpRMHloQlFlQTB5ekpMVEJUY2U2VENY?=
+ =?utf-8?B?OGduQ3Vua0U3cU52ZExxR2l0cG1rQmdDZG5GUzBHOGNSNFhJd3pKMklZSnBP?=
+ =?utf-8?B?UlNSZk5taW1HK2NpYUZHclFKUUd1Y2FCYjN6a2EzeFVuc3RhTC9Ubk5DNzJq?=
+ =?utf-8?B?ZFBIOTloUGlGWjJVaitGTmdMellDQmQzd3hBRjF4Uit0dTlLNmhjSWFvN0xY?=
+ =?utf-8?B?WDQrWWhzemZ3clV5V3huem8zNElxay9XNUUwOWEwQzBFQTFINGpndVRqcEZF?=
+ =?utf-8?B?Nnh5YkVNdWNUZnAzdUczWTg0djNLbU1ha3NCNi9yd1oyUjdKa3JOR1gzemIv?=
+ =?utf-8?B?T3JMaEFqOGtveDFEUUQyVnJCcmlMaXZlNVpkY0R0OEtlQnFtMncyU3c5TmJx?=
+ =?utf-8?B?TVNwcTEwanFKeGRNaExkMXBqL3BVZDJmbWZjano3UFBCZ3BaaGJBR2dsYmNI?=
+ =?utf-8?B?aFl3ZDlvcWU1S3NBVG1rYU55cUR5S1lUUkRuRmZFQW1xVHJ1aVpudmIvcTMr?=
+ =?utf-8?B?b0dVNGwzTmFDV3hVMU4xazlUWUZ6Nkh4K1UwclVxaFpKTGpmdG54elVKUitP?=
+ =?utf-8?B?VG44amw3RUJmajRiVXdncE9lYmU2ckN3SU9OY2lkajkyY29aYWNQWkV4eDBu?=
+ =?utf-8?B?TXhYMjJTUVRoU09YSGdwcFFFaTJWK0FnamtHamp0S2hSLytFNGR6WThHZWg0?=
+ =?utf-8?B?TGVDRHVnT1RQQjJnUTIxTWhnc2dNVmRPUnZHd1hSdmxxQ0ZNN09YOC9sOURR?=
+ =?utf-8?B?bWtKTUtpWEExbDZxN2JwK3dlV1U2WkNVdW1jemtSOERLQzJCSkM0dEQzN3lQ?=
+ =?utf-8?B?M0xQeS9DZzFPT21HVTg0TmVVNUlLalhEVVRSb3FsZDk0YVRkTU53aDVSWDdK?=
+ =?utf-8?B?TCttMmRTcWRUaW5jdFJqV0wzUno2L293VTRxQzRBUTB2Tkc1S214UEdFTnNB?=
+ =?utf-8?B?ZlpqZ2hZWCtPNXo0Tm0zZGFubXhhMS9NczRIUjlScmN4dzZxeGZxbWtKSXpW?=
+ =?utf-8?B?clZJY2dHQytwcUxiUnJiUFduNmFrdVlReE5XdmlqN2N2T0xmMDdiU0tsaGpR?=
+ =?utf-8?B?bkpVNWoybHRKbkdTeTE0N2ZBTXpaRkdwSVBFRWJIUXoyVUU1OTVZTFBDY2ZW?=
+ =?utf-8?B?WGxLcGZYS2NHcnc0QjM0N0h2ZVhOOVcvSlFCQ2tiSkRZQzkvcElCNFRBVDg1?=
+ =?utf-8?B?QTZFTnNtZGRTVDhUVk56SkpLdXJiTEhCMW5OWndFUndxc2F5V1dNRmVWclNO?=
+ =?utf-8?B?eU4yYVRrSEZ5Y0p0YUd6SGZma2xxTkZmdGlUaXRXcFFCa2xzWE1Dd2luZE9k?=
+ =?utf-8?B?czBhTWxtSngyN3YxOUtaY2J2d0sxa2ljU3lYd05Oa2p3Vnliek1xclpvTFph?=
+ =?utf-8?B?RHEzQjUxc1REcGQ0WFdPdldkcTRLWG9lWnVFVExLS0kzOThVWlBwaW5WNGR2?=
+ =?utf-8?B?cXROcHQ4Yms4KzhrUWUwcUh6ZWc4RTRlb3FqNERXMXhZZkhMbldjWlUybzBD?=
+ =?utf-8?B?Wm5FdkFlYnUwNi85S24yRzdic0ZESlFEMjB6SlBRV08xTHZmNy9COExVY1ox?=
+ =?utf-8?B?d1NUQVloNzRkN2NXY1BRc3RTcGZRSmxxVmtFRmlzUkNIa2czN0ZpQmk4T1Ri?=
+ =?utf-8?B?b1JWcURRYXhOM3BGQXAxY1NCNlpJS21QaVFMWDFZM3JROC9hQ1JJa1pQRy9I?=
+ =?utf-8?B?U0RIc3d4ZjJ5WndLNW9tbjMwSE1KbW1BTXp6NDR2Z1dNSFE9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9084bc13-0d91-416d-abf8-08df57aada9c
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:19:03.5305
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB14093
 
-On 11 December 2026 09:36:39 GMT, Prabhakar Reddy K
-<k.prabhakarr84@gmail.com> wrote:
->vhost_task_stop() currently waits for the worker thread to exit by calling
->wait_for_completion(&vtsk->exited). However, vhost_task workers run as
->PF_USER_WORKER threads and call get_signal() when a signal or freeze
->request is pending.
->
->This causes an indefinite hang in the following scenario:
->1. A process holding a vhost_task worker (for example, KVM's
->   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
->   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
->2. Another unfrozen process closes the last reference to the VM/device and
->   calls vhost_task_stop().
->3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
->   get_signal() immediately loops back into the freeze/stop trap without
->   returning to vhost_task_fn().
->4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
->   forever in D state.
->
->Fix this strictly in the signal_pending() slow path by adding
->VHOST_TASK_FLAGS_IN_SIGNAL (serialized under the existing exit_mutex) and
->reference-counting struct vhost_task with refcount_t (similar to commit
->360395e8dbf9 ("io_uring/sqpoll: don't wait for the thread to exit")):
->
->- Initialize vtsk->refcnt to 2 in vhost_task_create() (one reference for
->  vhost_task_stop() and one for vhost_task_fn()), releasing vtsk->task
->  and freeing vtsk via vhost_task_put() only when the last reference is
->  dropped.
->- Before entering get_signal(), vhost_task_fn() acquires exit_mutex. If
->  VHOST_TASK_FLAGS_STOP is already set, it breaks out without entering
->  get_signal(); otherwise it sets VHOST_TASK_FLAGS_IN_SIGNAL and unlocks.
->- When get_signal() returns (after thaw, SIGCONT, or SIGKILL),
->  vhost_task_fn() re-acquires exit_mutex, clears
->  VHOST_TASK_FLAGS_IN_SIGNAL, and checks VHOST_TASK_FLAGS_STOP. If a
->  fatal signal was received and STOP is not set, it marks
->  VHOST_TASK_FLAGS_KILLED and invokes handle_sigkill(). If either fatal
->  or STOP is set, it breaks out, calls complete(&vtsk->exited), drops its
->  reference via vhost_task_put(), and calls do_exit(0) without touching
->  vtsk->data again.
->- In vhost_task_stop(), while holding exit_mutex, check
->  VHOST_TASK_FLAGS_IN_SIGNAL. If set, set VHOST_TASK_FLAGS_STOP, skip
->  wake-up and wait_for_completion(&vtsk->exited), and drop its reference
->  via vhost_task_put() after unlocking exit_mutex.
->
->Keeping a reference on both sides across mutex_unlock(&vtsk->exit_mutex)
->and complete()/wait_for_completion() prevents a use-after-free if the
->worker wakes from get_signal(), contends on exit_mutex, and exits while
->vhost_task_stop() is still finishing __mutex_unlock_slowpath(). The
->!signal_pending() hot path remains completely untouched.
->
->Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
->Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
->Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
->Suggested-by: Jiaming Fan <fan.jiaming@hotmail.com>
+If restore fails, the netdev stays registered, but freeze has already
+freed the queue arrays and removed the CPU hotplug instances. Reading
+/proc/net/dev then reads the freed rq/sq, and unbinding the driver
+removes the hotplug instances again and oopses.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+The netdev is only detached in virtnet_freeze_down(), so treat a
+detached netdev as already torn down in freeze, remove and close.
+remove still resets the device.
+
+Clear rq, sq and ctrl when freed, and check them in the callbacks a
+detached netdev can still get. Refuse XDP TX and XSK wakeup while
+detached.
+
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support =
+S4")
+Fixes: 8017c279196a ("net/virtio-net: Convert to hotplug state machine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
+---
+Found while looking at the virtio_console fix for the same failure:
+https://lore.kernel.org/all/20261211042721.28865-1-physicalmtea@gmail.com/
+
+Reproduced with failslab during a hibernation test cycle
+(pm_test=3Ddevices) on QEMU virtio-net-pci with KASAN. After a failed
+restore, stats reads, ip link up/down, unbind and a second hibernation
+cycle run without warnings.
+
+Not covered: readers racing with freeze, and XDP/XSK across
+hibernation.
+
+ drivers/net/virtio_net.c | 50 +++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..5372e226070b 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -1508,7 +1508,7 @@ static int virtnet_xsk_wakeup(struct net_device *dev,=
+ u32 qid, u32 flag)
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+=20
+-	if (!netif_running(dev))
++	if (!netif_running(dev) || !netif_device_present(dev))
+ 		return -ENETDOWN;
+=20
+ 	if (qid >=3D vi->curr_queue_pairs)
+@@ -1638,6 +1638,9 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+ 	int ret;
+ 	int i;
+=20
++	if (!netif_device_present(dev))
++		return -ENXIO;
++
+ 	/* Only allow ndo_xdp_xmit if XDP is loaded on dev, as this
+ 	 * indicate XDP resources have been successfully allocated.
+ 	 */
+@@ -3616,6 +3619,9 @@ static bool virtnet_send_command_reply(struct virtnet=
+_info *vi, u8 class, u8 cmd
+ 	/* Caller should know better */
+ 	BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
+=20
++	if (!vi->ctrl)
++		return false;
++
+ 	mutex_lock(&vi->cvq_lock);
+ 	vi->ctrl->status =3D ~0;
+ 	vi->ctrl->hdr.class =3D class;
+@@ -3721,7 +3727,7 @@ static void virtnet_stats(struct net_device *dev,
+ 	unsigned int start;
+ 	int i;
+=20
+-	for (i =3D 0; i < vi->max_queue_pairs; i++) {
++	for (i =3D 0; vi->rq && i < vi->max_queue_pairs; i++) {
+ 		u64 tpackets, tbytes, terrors, rpackets, rbytes, rdrops;
+ 		struct receive_queue *rq =3D &vi->rq[i];
+ 		struct send_queue *sq =3D &vi->sq[i];
+@@ -3855,6 +3861,9 @@ static int virtnet_close(struct net_device *dev)
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+ 	int i;
+=20
++	if (!netif_device_present(dev))
++		return 0;
++
+ 	/* Prevent the config change callback from changing carrier
+ 	 * after close
+ 	 */
+@@ -5685,26 +5694,30 @@ static void virtnet_get_queue_stats_rx(struct net_d=
+evice *dev, int i,
+ 				       struct netdev_queue_stats_rx *stats)
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+-	struct receive_queue *rq =3D &vi->rq[i];
+ 	struct virtnet_stats_ctx ctx =3D {0};
+=20
++	if (!vi->rq)
++		return;
++
+ 	virtnet_stats_ctx_init(vi, &ctx, (void *)stats, true);
+=20
+ 	virtnet_get_hw_stats(vi, &ctx, i * 2);
+-	virtnet_fill_stats(vi, i * 2, &ctx, (void *)&rq->stats, true, 0);
++	virtnet_fill_stats(vi, i * 2, &ctx, (void *)&vi->rq[i].stats, true, 0);
+ }
+=20
+ static void virtnet_get_queue_stats_tx(struct net_device *dev, int i,
+ 				       struct netdev_queue_stats_tx *stats)
+ {
+ 	struct virtnet_info *vi =3D netdev_priv(dev);
+-	struct send_queue *sq =3D &vi->sq[i];
+ 	struct virtnet_stats_ctx ctx =3D {0};
+=20
++	if (!vi->sq)
++		return;
++
+ 	virtnet_stats_ctx_init(vi, &ctx, (void *)stats, true);
+=20
+ 	virtnet_get_hw_stats(vi, &ctx, i * 2 + 1);
+-	virtnet_fill_stats(vi, i * 2 + 1, &ctx, (void *)&sq->stats, true, 0);
++	virtnet_fill_stats(vi, i * 2 + 1, &ctx, (void *)&vi->sq[i].stats, true, 0=
+);
+ }
+=20
+ static void virtnet_get_base_stats(struct net_device *dev,
+@@ -6188,10 +6201,16 @@ static int virtnet_xdp_set(struct net_device *dev, =
+struct bpf_prog *prog,
+=20
+ static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+ {
++	struct virtnet_info *vi =3D netdev_priv(dev);
++
+ 	switch (xdp->command) {
+ 	case XDP_SETUP_PROG:
++		if (!vi->rq)
++			return xdp->prog ? -ENODEV : 0;
+ 		return virtnet_xdp_set(dev, xdp->prog, xdp->extack);
+ 	case XDP_SETUP_XSK_POOL:
++		if (!vi->rq)
++			return xdp->xsk.pool ? -ENODEV : 0;
+ 		return virtnet_xsk_pool_setup(dev, xdp);
+ 	default:
+ 		return -EINVAL;
+@@ -6384,6 +6403,9 @@ static void virtnet_free_queues(struct virtnet_info *=
+vi)
+ 	kfree(vi->rq);
+ 	kfree(vi->sq);
+ 	kfree(vi->ctrl);
++	vi->rq =3D NULL;
++	vi->sq =3D NULL;
++	vi->ctrl =3D NULL;
+ }
+=20
+ static void _free_receive_bufs(struct virtnet_info *vi)
+@@ -6604,8 +6626,10 @@ static int virtnet_alloc_queues(struct virtnet_info =
+*vi)
+=20
+ err_rq:
+ 	kfree(vi->sq);
++	vi->sq =3D NULL;
+ err_sq:
+ 	kfree(vi->ctrl);
++	vi->ctrl =3D NULL;
+ err_ctrl:
+ 	return -ENOMEM;
+ }
+@@ -6646,6 +6670,8 @@ static ssize_t mergeable_rx_buffer_size_show(struct n=
+etdev_rx_queue *queue,
+ 	struct ewma_pkt_len *avg;
+=20
+ 	BUG_ON(queue_index >=3D vi->max_queue_pairs);
++	if (!vi->rq)
++		return -ENODEV;
+ 	avg =3D &vi->rq[queue_index].mrg_avg_pkt_len;
+ 	return sprintf(buf, "%u\n",
+ 		       get_mergeable_buf_len(&vi->rq[queue_index], avg,
+@@ -7233,8 +7259,10 @@ static void remove_vq_common(struct virtnet_info *vi=
+)
+ static void virtnet_remove(struct virtio_device *vdev)
+ {
+ 	struct virtnet_info *vi =3D vdev->priv;
++	bool frozen =3D !netif_device_present(vi->dev);
+=20
+-	virtnet_cpu_notif_remove(vi);
++	if (!frozen)
++		virtnet_cpu_notif_remove(vi);
+=20
+ 	/* Make sure no work handler is accessing the device. */
+ 	flush_work(&vi->config_work);
+@@ -7246,7 +7274,10 @@ static void virtnet_remove(struct virtio_device *vde=
+v)
+=20
+ 	net_failover_destroy(vi->failover);
+=20
+-	remove_vq_common(vi);
++	if (frozen)
++		virtio_reset_device(vdev);
++	else
++		remove_vq_common(vi);
+=20
+ 	free_netdev(vi->dev);
+ }
+@@ -7255,6 +7286,9 @@ static __maybe_unused int virtnet_freeze(struct virti=
+o_device *vdev)
+ {
+ 	struct virtnet_info *vi =3D vdev->priv;
+=20
++	if (!netif_device_present(vi->dev))
++		return 0;
++
+ 	virtnet_cpu_notif_remove(vi);
+ 	virtnet_freeze_down(vdev);
+ 	remove_vq_common(vi);
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+--=20
+2.56.1
 
 
->Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
->---
->Changes in v4:
->- Rebase onto latest master (resolving context conflict with
->  resume_user_mode_work()).
->- Clarify exit_mutex comment to describe IN_SIGNAL as a state rather
->  than a call (Bradley Morgan).
->- Update comment in if (fatal && !stopped) to explain that !stopped
->  prevents touching freed vtsk->data after an early vhost_task_stop()
->  return (Bradley Morgan).
->- Add Suggested-by tag for Jiaming Fan and reference commit 360395e8dbf9.
->
->Changes in v3:
->- Add refcount_t refcnt (initialized to 2) and vhost_task_put() so struct
->  vhost_task stays alive until both vhost_task_stop() and vhost_task_fn()
->  finish mutex_unlock(&vtsk->exit_mutex), fixing a use-after-free in
->  __mutex_unlock_slowpath() when the resuming worker contends on exit_mutex.
->- Verified with KASAN + Lockdep across cgroup v1/v2 freezer, SIGSTOP/SIGCONT,
->  SIGSTOP/SIGKILL, ptrace, multi-CPU unlock contention races, and the syzbot
->  reproducer.
->
->Changes in v2:
->- Avoid locking exit_mutex on the !signal_pending() hot path by tracking
->  VHOST_TASK_FLAGS_IN_SIGNAL strictly around get_signal().
-> kernel/vhost_task.c | 68 +++++++++++++++++++++++++++++++++------------
-> 1 file changed, 50 insertions(+), 18 deletions(-)
->
->diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
->index f63ac0052..83748a429 100644
->--- a/kernel/vhost_task.c
->+++ b/kernel/vhost_task.c
->@@ -4,6 +4,7 @@
->  */
-> #include <linux/slab.h>
-> #include <linux/completion.h>
->+#include <linux/refcount.h>
-> #include <linux/sched/task.h>
-> #include <linux/sched/vhost_task.h>
-> #include <linux/resume_user_mode.h>
->@@ -12,6 +13,7 @@
-> enum vhost_task_flags {
-> 	VHOST_TASK_FLAGS_STOP,
-> 	VHOST_TASK_FLAGS_KILLED,
->+	VHOST_TASK_FLAGS_IN_SIGNAL,
-> };
-> 
-> struct vhost_task {
->@@ -21,10 +23,19 @@ struct vhost_task {
-> 	struct completion exited;
-> 	unsigned long flags;
-> 	struct task_struct *task;
->-	/* serialize SIGKILL and vhost_task_stop calls */
->+	/* serialize SIGKILL and vhost_task_stop, and guard IN_SIGNAL */
-> 	struct mutex exit_mutex;
->+	refcount_t refcnt;
-> };
-> 
->+static void vhost_task_put(struct vhost_task *vtsk)
->+{
->+	if (refcount_dec_and_test(&vtsk->refcnt)) {
->+		put_task_struct(vtsk->task);
->+		kfree(vtsk);
->+	}
->+}
->+
-> static int vhost_task_fn(void *data)
-> {
-> 	struct vhost_task *vtsk = data;
->@@ -42,8 +53,33 @@ static int vhost_task_fn(void *data)
-> 
-> 		if (signal_pending(current)) {
-> 			struct ksignal ksig;
->+			bool stopped, fatal;
->+
->+			mutex_lock(&vtsk->exit_mutex);
->+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
->+			if (!stopped)
->+				set_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
->+			mutex_unlock(&vtsk->exit_mutex);
->+			if (stopped)
->+				break;
-> 
->-			if (get_signal(&ksig))
->+			fatal = get_signal(&ksig);
->+
->+			mutex_lock(&vtsk->exit_mutex);
->+			clear_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
->+			stopped = test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
->+			if (fatal && !stopped) {
->+				/*
->+				 * STOP wins over SIGKILL here, and it has to.
->+				 * vhost_task_stop() may already have returned
->+				 * and the caller may have freed vtsk->data, so
->+				 * it must not be touched after this point.
->+				 */
->+				set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
->+				vtsk->handle_sigkill(vtsk->data);
->+			}
->+			mutex_unlock(&vtsk->exit_mutex);
->+			if (fatal || stopped)
-> 				break;
-> 		}
-> 
->@@ -60,18 +96,8 @@ static int vhost_task_fn(void *data)
-> 			schedule();
-> 	}
-> 
->-	mutex_lock(&vtsk->exit_mutex);
->-	/*
->-	 * If a vhost_task_stop and SIGKILL race, we can ignore the SIGKILL.
->-	 * When the vhost layer has called vhost_task_stop it's already stopped
->-	 * new work and flushed.
->-	 */
->-	if (!test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
->-		set_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags);
->-		vtsk->handle_sigkill(vtsk->data);
->-	}
->-	mutex_unlock(&vtsk->exit_mutex);
-> 	complete(&vtsk->exited);
->+	vhost_task_put(vtsk);
-> 
-> 	do_exit(0);
-> }
->@@ -97,20 +123,25 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
->  */
-> void vhost_task_stop(struct vhost_task *vtsk)
-> {
->+	bool in_signal;
->+
-> 	mutex_lock(&vtsk->exit_mutex);
->+	in_signal = test_bit(VHOST_TASK_FLAGS_IN_SIGNAL, &vtsk->flags);
-> 	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
-> 		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
->-		vhost_task_wake(vtsk);
->+		if (!in_signal)
->+			vhost_task_wake(vtsk);
-> 	}
-> 	mutex_unlock(&vtsk->exit_mutex);
-> 
-> 	/*
-> 	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
->-	 * freeing it below.
->+	 * returning, unless it is blocked in get_signal() (e.g. frozen or
->+	 * stopped), in which case it will drop its ref and exit upon resuming.
-> 	 */
->-	wait_for_completion(&vtsk->exited);
->-	put_task_struct(vtsk->task);
->-	kfree(vtsk);
->+	if (!in_signal)
->+		wait_for_completion(&vtsk->exited);
->+	vhost_task_put(vtsk);
-> }
-> EXPORT_SYMBOL_GPL(vhost_task_stop);
-> 
->@@ -145,6 +176,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
-> 		return ERR_PTR(-ENOMEM);
-> 	init_completion(&vtsk->exited);
-> 	mutex_init(&vtsk->exit_mutex);
->+	refcount_set(&vtsk->refcnt, 2);
-> 	vtsk->data = arg;
-> 	vtsk->fn = fn;
-> 	vtsk->handle_sigkill = handle_sigkill;
->
->base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
->
-
---- Thanks!
