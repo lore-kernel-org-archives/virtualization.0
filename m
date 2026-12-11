@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796970424;
-	b=A12F6heiSStlj3g7T4Ur0kef03yHpWy7DVdBQ8IENz/C2himBvLjZEqe9JpqS6nY848B
-	 dKSWLYLONYVfmC/RoB1tB6f6T5KBEnDX4cme/JFVbY3yhYf3ysnrMaUlN4uXZHzEo5S59
-	 CCI67BUZJULf9H0+7FpQpg3IHWGz+rrsJFXOj+r9xx25w8skKQwJkyKXY+TfGEPhXt7Lz
-	 yAeheng6cVRBcKRmUVOTh2iwyYN3G/cmMbikFjiF/nzhyReBGVbQuDHvo3xKI3vQQRNIt
-	 LDH/nJ0YuN5UaCxNkvPt6zp/YGkz/2Vnde6Rd0exe/L3PuKKSoA7i6SZaXCNYJ7C8mQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796970424;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796971970;
+	b=TnlH4CZVtyMrDlgFx2LzW149VQ6m4focRfJYIzuJSYDhWyaJyD8Lb1ou6q5o3KmixQOf
+	 R2DvPTJPcEwgLgyn+QihTbkqESP84l0fFKGr0vODEvu+UgdyExF9L2u0cHrt330AA4YCx
+	 qmJNEV2Iecdpc7XjQcz8G0KO7aQ8QAL7MsV+LPVPojY/KUltPs9PnGINJdFt8qAon5RlF
+	 aSXmW4J1F/n77NYt//dK4axezZGV84vk4f8iFIksABBL90DwqhzKxRLOxJ4GtK5j7gu6W
+	 6zujGE/bQMbhJt+VnMV6zzFzm0euSUdGgIC93W6O5zAXFkJql/Q1aS6Os/cdasg7gTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796971970;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
-	b=mVTeRhnPd+b2itpOYA1UWtXyIHPEG3BwtM9/6Fs9HXk+TaHAnUAHhzuUTWaT5ttbA9D0
-	 NZXLJ2jEcQlUDuGMlmXbFW48+V3FkIaP7LJSn9H28eeJDh4yhHIpTiTpPe9lg+/dWLeeX
-	 kakCp+49x28TdM8AFfVjaAB3Z78e/+QlDiP2tQDISQT+4l1i5zjrksyATxzgdwbpoXR7q
-	 FuCQLe72d38jF4BBO3/PWN0sEfbFxjrVTuOLWXLlGRDqtEhI08Dc/WvLKoXAEG0Lvvp7o
-	 KMHRm71wN3zivM2rLx897wlM7JXj8R0xewjjUbKMpe9Hr84DUQ1rj6twYoJYZAwMVDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bTAo4AAZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+	b=ywGpesWggy6sSbxfCLuexzB4a96czxhdA+DYwbimdXpC5HOX+9N+6vQoGmNhGbv5wh5a
+	 fXnACy0yqK/CUUr/oE+SqjEmzL30Al85GqvaXtFUqd1dqEr5/CWlwuwXUtv06PfAI5EIB
+	 AmWNyup2IZ8iAS6PA5glVYqGQ6v0y1l/+G0D9x03B0Wf81ZJ348jvswd2a89qwuKNNDFQ
+	 qJQ/MtPFxxeAVoatVN7YY2l47PHQFjuafMdhZSjWgo4fe88tMVbGEtGlHm5xBFvRI8jg4
+	 CH4c8Oj3CwbcYN1nXMjj2B4M6fsY6Ya7ocKQ7mR7cKjyC75FPEOuVXy5N7F7q17SEkw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UTlkZlTy;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48B7606A681
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 06:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48B7606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5E2606A31A
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 06:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE5E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bTAo4AAZ
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6ba2a448540so7826a12.0
-        for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 22:27:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796970421; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VlceuyXXenvW9A3qNyS3sh/1dpYB5MovR6DcguIVatDKa0BKCxauG3vo4OHjkkltA0
-         LHeQd0ZQs0XzElbI7lWPt2lVIhj6+jVfjOdH6wRJ7smZO5muhpxWsYqMWiMbg9E63mvo
-         CUM3CyRT+yig5aikwZm0mm6OJBFSIuJsTw6/XAqlNOGukXquZdKe7kzxCFeA7z8FRd4G
-         XdV4WW9H/qrmg1Nl3gKfkp4z2hEe2dZYSYW+zarOwaPWW/zhWhGFHKhpqrw1ibR+81yW
-         ZOZsC7rwjDTbsNtcTzT5YsbHWpvUhdLX/lq8SnhQhq3WyX3SRoTIjsk7lehw8rza8o8K
-         aHoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
-        fh=s7fDtkek9zwOBjMJktO6BufaorIfzpJFUtIjH2hdb3o=;
-        b=OouE4kN4K2rNywQdvEMqCvuo11+XW+nKBColAV/f/KvMhwCxW6LkXVlaPkoGOOroQ2
-         C4dn+5GHymzPQL0qYnQ14tWFxDz69NBzqIPqbSv4SK/1uebsgvjidnqOWDa/mHoAPgbO
-         m88P/+FIDJ5htBA2la4BdVj+8tILTNcMmK78SsL/vwql3yFRKfOkwoXuSEx6LF3HLZij
-         jDmMYKc45CMgRbKGS5BUq3Dk7pZ7xXD4TN6MH6JW6cI7keIGKjnFpqONBwVv51n+byJs
-         7bIwwlrqcvXsWRTEJCpNnoFouhNyzt+sIigVGfGfoLxUEcC36D79fuYSQrwn9uGnN4ih
-         tLnQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796970421; x=1797575221; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
-        b=bTAo4AAZGafAnPmFsU0IU9u9rk9yjBqbKr9V0vThQd/p7dOfeABwedYPnq5r5oR7Qn
-         0ufcCi3AcdGOvbBwJnLCw/lFn6B0//+y9XmjlHqS0vmGiuv1I5I+hyzpVaXrkffbIwAX
-         zS1FU4b0wfkwQ71RkWTXH6FLWHxwI3Dmmr+Ye38CxRNhC/jg4tc9K/SGM8HBkrJ2eKhW
-         Dyl8p2fZVv7y9bZfF38roCGcYR8KzLNEV9zpIoy6NbYPr1G7L1MI6EVhypLO+2NC4yMt
-         7QjuDlyPxcNXe+bIYdBlKWZbQt+1qaNAbn7ngKda3mlWW1s3RyFFtlvAJye/jKqp43Nz
-         dfWA==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UTlkZlTy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796971968;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+	b=UTlkZlTyY2CMIG6d61tBMU38aUJuY4G7gxUu+uzupoPf6vQNid1OiC47OU/z8yqps58Y3y
+	3/l18Iz7evlKJwJBjMxf7gXTwr4TpNhkPHRwndh62m82KWIj73BcMdvvaGshheyAB7dD9i
+	puJ5jXe08w1ndY05Znghjb1dMlbs0+g=
+X-MC-Rep: binary re single
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com
+ [209.85.167.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-596-WsS9ZeXkPh6ITpHKTTHX7A-1; Fri, 11 Dec 2026 06:52:46 +0000
+X-MC-Unique: WsS9ZeXkPh6ITpHKTTHX7A-1
+X-Mimecast-MFC-AGG-ID: WsS9ZeXkPh6ITpHKTTHX7A_1796971966
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57e3f40cc16so537769b6e.3
+        for <virtualization@lists.linux.dev>; Thu, 10 Dec 2026 22:52:46 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796970421; x=1797575221;
+        d=1e100.net; s=20260707; t=1796971966; x=1797576766;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=o6txRzjlLBNHnHycGdeLk3JEYvemJn3r8cCoo3ey4VA=;
-        b=uWjXK9PzvpxQ8Y8Seqw6FnXMvj5GgJnaQdP9F+JaudHMTLTz/hgfdzEtyr5QV4jgAp
-         5OCX2FdaGCTsT8RsC75Z3WcE9VYcveeTBlCLYRpg9RAJSvdkGtVHIJdMmcdeBbb8TYJk
-         +qR70C7i/oEz4xxGd77ktr4DXX9wHbcvH/iVZjp6+7jUloMTDzVRWujJOZ3u5ZPoAS4y
-         TEE1hU/655GVomfvg6eUewtmtjv8dMl4fzPII4X/n1mFEa9yF5xD8VFOj0n9dNb1JXji
-         rq7/mwj6aQD2SIvNRWD7xhX5e7W4P+5pgwCq3PojgTUaq/ikuoXJUg66dGqXmjxiDQwG
-         PQ6A==
-X-Forwarded-Encrypted: i=1; AL+hErHfrbEXwyAEqaihApo/qXVh78V2m4zLiwN1Vdzrj5q8btjVKqIkzJpIjUFwg4BQ4s7h3LstK+Rd1KDe25VSrw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE/aC6x3F+M+6vmf/iUM/guC0m/R8q+IxcRYQPBdQ2AEVaSMDXv
-	juifakqyUyA2C5VDdMmq6dM/+cqNy8FUVKuMdZ30iVdmlXmRIAsePcLW0QfFf6JELBfuRxCl9v+
-	f6Dtgs+aU2j1jOFrh+61x6nE7YxgBHgIN/Ynn2FN6
-X-Gm-Gg: AZFdTZe2tAT+QYoeMBYvBgPVHMQ0tN7GdBdXHP1d5/lZHdnLj7h2okQlsrvHfl3QFwQ
-	wP+mup5ZuevFFzo0vxlu1dTSDSmua5RU9HxMXh3vJleGKKm54scuFqI/ZiJ3KpSzlrQs+C5nO0C
-	GyJSmr2uQk3kgjYbDJvG5zhhR8SDtjAVmO3jsBYYUN/vm+QSM7pON4EKu/gTkbl4k7zA4OEWC9R
-	o/Dy9dG8ksKFpVAMDRNlekgp0sxx1ebaCttTaNYMKLFMfE2zouR9gCpogbJQQYSWEoCHt75m0FK
-	ip8ql4VX0kWZCWpdEiZ4L+vgoX/2NVCcy24HKhMdp5UzlotUA4pYyhicB4DYQFxbv1Uvs+5pqwb
-	QGHdm4s1ZTgY1hM3Ptb5yfoFAMf/xEsK4FjiKsRyoHE5RtFJWYDLF3HIi0fmPZ6XPb3Dwugov7C
-	UDs4Df9ZLHbxQ=
-X-Received: by 2002:aa7:cf8f:0:b0:6bc:c273:996b with SMTP id
- 4fb4d7f45d1cf-6c2307a98afmr3815a12.31.1796970420858; Thu, 10 Dec 2026
- 22:27:00 -0800 (PST)
+        bh=HBfxKyCjlqMBhgavACwafXwePRnrBX/NL4bGKbD4Fsk=;
+        b=Fxr4TBjBET1D6ynaI0llEbhvAciD+d9Tt2Y06jom/M7jSAieZjSb7So2vWGDzAKi8S
+         EPw/iFWAnF9oaLtM6PIhHF3VfsNWvyuXeKQCygFsHGSRT0hKMi6eUNeLu8bZRaZisjxA
+         Lx/ToATO1y/JJIPK8/lOEWu5lCcSpfd5qDH2XbLNZ28/uZZO+pJ1RHZ53fEmJ5FzvONt
+         K7lieK6szFRsaJLsY9WTZI5B2qQE6BzeR2Ht9ATzOVSzA5r4wHiQgurp8rPg8l/9To1h
+         apH3vQjCLybrwBNORUVZ1lMeO3GpBFiOzO1SHSSDhghrinT7rTQsM9Slx2GB6YYtJOxu
+         Prpg==
+X-Forwarded-Encrypted: i=1; AL+hErE3RgpuGC7yvcxX62sOsHLfDAzCL2w90Dvan3oXJ2CsGJalL8gqOQ0zJhVrdP7eDYgFD2J5t6dTcpMmx8XY+A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/ZwdNcz2392QOvFkMOyQH5S4nRpfRv1I8OkAhWlPaMoO64cP7Z
+	90aB8jz62Ea5/vgf22UUknOSbjqk7nFJ6FJLqMAfyjZZ1KDkQ9HinlhifZ/zPDfgW3KuEXOt6kE
+	bjULjYMNrHYx3vZYwgh7cyYT2z+gqZ/+a0E1vVk13CTKgeAgCgRtj3L7aSpr0U7jmX9wKaZ+CHw
+	q6iF8zLJe5vIPlmfiYyBv9f0dmPBkMLYMR8Ja2yoqCXbs=
+X-Gm-Gg: AZFdTZejkC5phezixuon5nHP8kw2KR8Zp54shdm7RQJilZ++NNq0Y/7CvsZqUgg42Qe
+	7b9ZmeqdaN5pEk2jprfxYUF91LPFf3A+5RfaRfa/LYTMs3+Ql77CdnYtE+t6zFp4mIpIRBa89S4
+	QJ03fjn7/gSkHBPfrpMt/bX9DOAfSjFwpi9WRb/4+gyE3/0j3G3Olb/AfZldoXuq0GVNRFkwDll
+	lXJoiJioL2loDQE
+X-Received: by 2002:a05:6808:6717:b0:573:4ad5:7e4d with SMTP id 5614622812f47-57fc6321094mr1806738b6e.35.1796971965777;
+        Thu, 10 Dec 2026 22:52:45 -0800 (PST)
+X-Received: by 2002:a05:6808:6717:b0:573:4ad5:7e4d with SMTP id
+ 5614622812f47-57fc6321094mr1806723b6e.35.1796971965370; Thu, 10 Dec 2026
+ 22:52:45 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,68 +92,67 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209164510.4145983-1-keiichiw@google.com> <20261210203401.GA401640@shajnocz.csb>
-In-Reply-To: <20261210203401.GA401640@shajnocz.csb>
-From: Joe Hattori <hattorij@google.com>
-Date: Fri, 11 Dec 2026 15:26:48 +0900
-X-Gm-Features: Aa3M54pww9aZ35rLwi6PKsX8FS-vTF3fC2J8gK_rgL0ha4QH0L1QKxN5nTTJcc0
-Message-ID: <CAFD4b0jy3KOe-OTaFTaVJbhH4Jo7iyJ-dDV-2wruEcb5023Ajg@mail.gmail.com>
-Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
- VIRTIO 1.4
-To: Stefan Hajnoczi <stefanha@redhat.com>
-Cc: Keiichi Watanabe <keiichiw@google.com>, virtio-dev@lists.linux.dev, 
-	virtualization@lists.linux.dev, qemu-devel@nongnu.org, 
-	Jonathan Protzenko <protz@google.com>, Andrew Walbran <qwandor@google.com>, Dmitry Torokhov <dtor@google.com>, 
-	Will Deacon <will@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>, 
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Jason Wang <jasowang@redhat.com>, 
-	Anatol Belski <anbelski@linux.microsoft.com>, Dylan Reid <dgreid@gmail.com>, 
-	Daniel Verkamp <drv@meta.com>, siddharth.priya@uwaterloo.ca
+References: <20261125083947.263216-1-afaria@redhat.com> <20261125083947.263216-2-afaria@redhat.com>
+ <ad36d8e4-27af-4c6a-b3af-984118434797@wdc.com> <CAELaAXwH8-gn+nuD96gDSeKZMgKZjX22Q-hVywXbQL8si6S1Pw@mail.gmail.com>
+ <6c33dae1-2f63-4583-b322-bc4c4139e25c@kernel.org>
+In-Reply-To: <6c33dae1-2f63-4583-b322-bc4c4139e25c@kernel.org>
+From: Alberto Faria <afaria@redhat.com>
+Date: Fri, 11 Dec 2026 06:52:09 +0000
+X-Gm-Features: Aa3M54pEVOoyxXrZof9GfBwMhH3zS4UOYrXzh2AxfZixL1YiLqUWJ5roZ4VjbpQ
+Message-ID: <CAELaAXwVLR98E=YrpBpcgcyhb3-PGw6V7zrkJnf98sztHLR6fQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] virtio_blk: add fua write support
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: Johannes Thumshirn <johannes.thumshirn@wdc.com>, linux-block@vger.kernel.org, 
+	virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jens Axboe <axboe@kernel.dk>, =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jason Wang <jasowangio@gmail.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: eCuSrxIxe3OZb1MtIE2EGSNXxdiDb4F0zsuG-3HjR94_1796971966
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 5:34=E2=80=AFAM Stefan Hajnoczi <stefanha@redhat.co=
-m> wrote:
+On Wed, Nov 25, 2026 at 10:03=E2=80=AFPM Damien Le Moal <dlemoal@kernel.org=
+> wrote:
+> On 11/25/26 18:16, Alberto Faria wrote:
+> > On Wed, Nov 25, 2026 at 9:07=E2=80=AFAM Johannes Thumshirn
+> > <johannes.thumshirn@wdc.com> wrote:
+> >> On 11/25/26 9:39 AM, Alberto Faria wrote:
+> >>> +     /*
+> >>> +      * Do not advertise FUA when the device is zoned, since we
+> >>> +      * would not be able to handle it on REQ_OP_ZONE_APPEND.
+> >>> +      */
+> >>> +     if (virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS) &&
+> >>> +         virtio_has_feature(vdev, VIRTIO_BLK_F_REQ_FLAGS_OUT_FUA) &&
+> >>> +         !(lim.features & BLK_FEAT_ZONED))
+> >>> +             lim.features |=3D BLK_FEAT_FUA;
+> >>> +
+> >>
+> >> Can you elaborate why?
+> >
+> > The virtio spec currently only defines FUA for OUT requests, so there
+> > would be no way to pass on the REQ_FUA to the device on a zone append.
 >
-> On Wed, Dec 09, 2026 at 10:45:10AM -0600, Keiichi Watanabe wrote:
-> > Hi everyone,
-> >
-> > We are announcing lean-virtio [1], an open-source, executable Lean 4
-> > specification of OASIS VIRTIO 1.4 CS01. It currently covers
-> > Split/Packed virtqueues, Modern PCI/MMIO transports, and
-> > Console/Entropy devices, and we plan to expand coverage going forward.
-> > We also publish a side-by-side HTML viewer [2] mapping the OASIS text
-> > to Lean (no Lean installation required):
-> >
-> > Repo:   https://github.com/google/lean-virtio
-> > Viewer: https://google.github.io/lean-virtio/
-> >
-> > We see three main benefits to this approach:
-> >
-> > 1. Improving spec clarity and correctness through formalization
-> >    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
->
-> Does "surfaced" mean they became apparent to the author while writing
-> Lean or is there some formalization that detected the missing read
-> barrier?
+> Still very confused. What does OUT requests mean ? Is it the data transfe=
+r
+> direction (device to host)? If yes and an OUT request indicates a "read",=
+ then
+> why single out zone append? Why not all write commands?
 
-It is a mix of both. Some items became clear while writing the Lean
-model, and others came from the formalization itself: failed proofs,
-counterexamples, or testing against the executable spec.
-
-The missing read barrier is one of the latter. We modeled the
-virtqueue memory ordering under RC11 and tried to prove that the driver
-never reads a stale used ring entry or buffer. The proof only goes
-through with a driver barrier between reading used idx and reading the
-entry, and the spec does not require one. Without it, Lean gives a
-concrete execution where the driver sees the new used idx but reads the
-old buffer contents [1].
-
-For reference, I sent a patch that adds the requirement [2].
-
-[1] https://github.com/google/lean-virtio/blob/2436f70e7bc29f81b7d1dbba15a5=
-162a71c9fdfe/LeanVirtio/Proofs/Virtqueue/Ordering/Split.lean#L259
-[2] https://lore.kernel.org/virtio-comment/20261211055004.115165-1-hattorij=
-@google.com/
+I meant VIRTIO_BLK_T_OUT reqs as defined in the virtio spec, i.e.
+regular writes. I'll improve the comment.
 
 Thanks,
-Joe
+Alberto
+
+> If on the other hand this flags indicates that the command cdb is one way=
+ only
+> and cannot return data (e.g. the written location that zone append return=
+s),
+> then OK, I understand. But the comment should clarify that.
+>
+> --
+> Damien Le Moal
+> Western Digital Research
+>
