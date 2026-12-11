@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797032071;
-	b=qitkWZOUh+ibU1e4GaLrXHj2kWiCLGgvMrIoeKTg7Lm2BCusZYMA66YJpICBf698NLqn
-	 tf8pCiumfX8B3bZIP9fVzoQ1GbSgE4Lf54jwANyMZWkOf6+DXbee8Wm9gj1a8CSAx1Ncm
-	 63o1JWw3xrkdkZVZ/B/dvEEhDZSBjSVJ0sry2wfMyQSdBmMZizJ3v1l1Mf6XZzP8n5wqM
-	 N6jOJY3WEpXDDBv7OZ/8sB0wTq3W0Zn47gIxErQ1Pn1AWOwdPHn1X1U8Xna17DeA4TGgB
-	 K1Asd5TLc5XZEi6mQN5RdAYxFydG8/8WdkTtjfAsV3Ry/fWffrtHC0SwwhDk08TqwgA==
+	t=1797032072;
+	b=cDKsqHRaPVgLcB+7XSGfhoOtE/ZDmNgz3ixfk9kArjTYUEQdiBksGHBATYAOWaANIWlw
+	 TT0gvRg2eqXqlvSCS/19bWCzdfPicHLajp0DZrluQUAuSXIQX7dkTAsxfkRrOmJ+tJvq1
+	 caKQWtiDuqdQWG0dMixNvjJCV8kPNqqG87ZMXF3dERJLEKQLkP7NIrNbUbq/jSxFmpvnR
+	 DUufNc/e4sDLl57d5Q2rMLiV9Lv7KhA4Ff+XgXA/+OD+fRphdsuqOWSe29kdGLVyDKUlj
+	 c98YW4BlQooeySeTE1N9V13ykTe0sImB7UVbZ95AYIndAmAUONWfV4Ysl8xelKImEfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032072;
 	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:From:
 	 Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
@@ -15,80 +15,80 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
 	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
 	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=9GB5mrQvOlJtT4REAaIAvjRW1saX4r4dB1iJKKe9vbg=;
-	b=fv9msXtAh7KR/doiWJ4oxybeRkmPBXjocQ1Ylp50aMqr0TfAhI0bjRtqHfKnkOSpuPgR
-	 facgCTRlr0mWU2fwJNocQDwZLrEAZyAGEhB9zxq2DDaLLyFwjVpA2e1noJRRhKUZ0TZaP
-	 dsjTWJkXcgdZTEfnEjOVZm7ewNu6nCyvr3ZFNHpufzM8HxiyrGqFNBPLUiEJ1yZl8B5rK
-	 LArdSZRCrUCb6p96m7gp0Zh8OUny5Ws1bQJOqW4c7caCIBn3xeFBwfIRMwL29TRDmaDiL
-	 oOIx7V2Lmia1apudV6nAig4Iu77hMLyfUJYstkf7PKCn2jS/NiTvLB874Sm/c7MPxxg==
+	bh=P6zGrNbUIRM0y9pjfJ7AyuCOmwp+4wZttTfQ2Qh8ovQ=;
+	b=R7sI543kYXxnfp2/tiFkiKioXIzPyCqgChIATmgKi9M6itXrfEZX9vGttwSuHC0EQ0vv
+	 xfhPlfHooKnnggIuJRicJKm+33gybyf88S2BLon+yuGA+Bsfu4PNlYYCLOWO+x/jHFVpA
+	 IS69rpmUvc53GNmWhVsYBjEYmPxl99e3Bkn+5A8hLFtrvLuWF/Kgc2vBARltwe+IPE72R
+	 xyLEblQbFX2yZINaeRMla6emENqZ0XIVHJxm8riGxpPjqoNDPzZ41J51Bsw8vXSfA45Tn
+	 7y/uz9Is6kH20JKdAGs3RMnC4Vd2Ptr7nfxTTrO4/WP6rDwRTanhjq4ahhL/eetj2kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valla.it;
 	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b="l/5g/4NH";
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=TKSAG0Wd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.13
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.13])
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=TwAHlqWn;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b="oZOGQ/IA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.4
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A930606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81C6606A32D
 	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 23:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A930606A32E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E81C6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=l/5g/4NH;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=TKSAG0Wd
+	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=TwAHlqWn;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=oZOGQ/IA
 ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797032071;
-	 b=NqrKHp0CbjL4OqD2yKI4Xq3kxo7spVf6l946Uq/08rmVW37fSTW1lTf6Tfog+Qq4m3WsJSLPxJ
-	  nejQMU37Za9iHxaxRxdFc64MDiDfWg9hv5pR+IK4G33EgoDMFnDICikUT0iIcWyCotQS2RRdd/
-	  BBfJbJBJSpooApeDolYuZqPJTKrvEEbGI18mOdqlU1WFrmS/GEMoKm9Iw0WeSrcbTFh8Eimdm2
-	  WiIg+bg/byVVy6Y6CtYwX37JJb38plK7Fq3aadS+f9igT4yCQ2aJDc5z/DUFrVq+DZrXwbbEVT
-	  JBFdWt1+qqg4offwxFMGByvwZlOpjcvkC6/8tDaJvqNMFg==;
+	 b=b/PqqWOVmS0GYQsqe3URslsKlhrVegw/Hn3NJ0WhlC+EPj9rrAYZCjuQZ1vjXPl5BlnjAs3Uop
+	  FnK5qiYa3hmcB24r3YKX0n4ZBZEfGvPe+Bb/mhifnERax5qhh3cAfqufRF0tKlHjgJKjxYjQpL
+	  u4Gto1qLILU3JWzdA7TRfE7FVAQMr2IGP+ByfKpdI80QAUnDpC8NsVmFkgl0UX8105bpVvbFUT
+	  EMF9tN2xKzw6NoHcv0gAgRnqes+Wf3hwshKEEs3C8CEMLBxKz7anR4aDv+DChARTB6fslNrmgr
+	  xlXmoFbDFVbplyJsE8WF43wLh1ec/UvJJ8117+1fJ+Qesg==;
 ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1797032071;
-	bh=u3i1nC7qyMji1HtqgQJklCTJE1Whe994Kf2s5lr/Jx8=;
+	bh=8IfReJhKwiu1Dz0BMrqLUkiYdZkSsU0DwCSXyOlj9J0=;
 	h=Cc:To:In-Reply-To:References:Message-ID:Content-Transfer-Encoding:
 	  Content-Type:MIME-Version:Subject:Date:From:DKIM-Signature:DKIM-Signature;
-	b=c7yOB+QD0zX2CgEVWTWUxrEcIz/D34bEicyAkWUlrrCgaPYgaPdvom9tDzaDkDGF0i1xIHvmpl
-	  BFTHY+jQmAsad9Gef2VvrSGjLnI6k6Llcoox6Hk5ZdnWUQe1RM7EbqQTK31SjjqFlR9GW0RNIM
-	  FM09eA/iw/KsanfefYXvMumTwlVKgJc+cYdV/WIfl0lNWHY8PiGD8OcJlVsbhQB1Bfo1L4i91K
-	  /9h15KF27t3Rcdk/dwSrzFyhWyvum7OLJHQnCVsuit8h63wUyccJcSXdCeAiq4YlGdZuO2c3CO
-	  tIfTPeBSpY4sZ8p2bQr8gF22UwJ46E68DPq96461Uxn0JQ==;
+	b=Rg+w3Pzo0ZNJyrLVrEwiZI10oduolJopaQLPT/BHqRcHzKtV60hyWuijKwpn30HbsnOKDXN7n6
+	  QBwMIeHcPX2DspM0RAKNWes657cIBt0Xicx+qPNA8TVQbcgDd4V/2hACQSrDzOAZil0+mqWVzJ
+	  G/fMBfb7hX1I4nUJcoXNH3GqG4VbVg3Ny2DiR8TioigGUYfYvB7K6a4/DrikPcZMfsEVLLcI2L
+	  pUVo/26A0p8Dcadwd6CatNzz80k1W9sCwwCtb14TFt8cA9hrbGCmr/esZybh0CxdMnIAunBcbK
+	  Z/jIm5h6exT2TarqzNMZ+DdSKNiQ/mF0n8b3cVsujAMitA==;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
 	:Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject
 	:Date:From:Reply-To:List-Unsubscribe;
-	bh=9GB5mrQvOlJtT4REAaIAvjRW1saX4r4dB1iJKKe9vbg=; b=l/5g/4NHxpR5h8rjJon37BHrmV
-	8QbJVr0wv1FC/tpJVNUzAk/GOzvoEeXdAa/KT83wDcLHTATsKvSCF8VIJEHEnB2Mi13/lVyCcF5fG
-	2ksQwTvANbwIgs+0oX/trNBnYKk0rLe1H8YvMw+u3Y5TJodKYd8tglaRfxkzB/Rb/2nk=;
+	bh=P6zGrNbUIRM0y9pjfJ7AyuCOmwp+4wZttTfQ2Qh8ovQ=; b=TwAHlqWnCf+PWPJuHcUAkVJVAl
+	dOhh5Ngo1YaUr2Nb2uwZwvTGiZNjTiOQuQEl6xlJm9TJ4OD9aOgYzmPU4T5Z8t8B3IAZQEfGbqnoU
+	JTGOYNmbJhjDcUmbbjSN4FHLsvHwk/Qu80QTqbW1MJpaF+RGXiaMpVI8of6UmAEh7Rzo=;
 Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
 	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xcA8D-00000007I2I-0hBP
+	id 1xcA8E-00000007I2a-00Y1
 	for virtualization@lists.linux.dev;
-	Fri, 11 Dec 2026 23:34:29 +0000
+	Fri, 11 Dec 2026 23:34:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
 	s=default; h=Cc:To:Subject:Date:From:list-help:list-unsubscribe:
 	list-subscribe:list-post:list-owner:list-archive;
-	bh=9GB5mrQvOlJtT4REAaIAvjRW1saX4r4dB1iJKKe9vbg=; b=TKSAG0Wd5BY6BpKPLbd/Eq6yKo
-	mT4EdxOU+TwxIIL3+1wIcrGUdtnrxua8vh9rIElG20f7nIe2f5rD2i8UjvON0ftKCzGL/sQ++dEyy
-	RUpdz3mRWAkJDrkxWcCLWTtf75A2RjbKqqzLmvw0cMvS9MBizj3+VCABniKracIUvdQ8=;
+	bh=P6zGrNbUIRM0y9pjfJ7AyuCOmwp+4wZttTfQ2Qh8ovQ=; b=oZOGQ/IAipuUl2nk4hAFp2dEFv
+	4WnwvMnLg+FLa37ry7S+SgfRzNBxe+ddTIVepGQoDPrtV3vC0frYgYV9xAgefalL3P3xf2yAY4dx0
+	zDUTzQyOwytkgomjGwU59DQ9Obe+mdZuRe8eHCEYg5REm3abObaYnXobkmsHeKO83B2U=;
 Received: from [79.28.115.6] (port=65129 helo=[192.168.178.175])
 	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xcA89-000000001nt-1LtN;
+	id 1xcA89-000000001nt-2zI3;
 	Fri, 11 Dec 2026 23:34:25 +0000
 From: Francesco Valla <francesco@valla.it>
-Date: Sat, 12 Dec 2026 00:34:05 +0100
-Subject: [PATCH v2 7/9] spi: virtio: use variable instead of type for
- sizeof()
+Date: Sat, 12 Dec 2026 00:34:06 +0100
+Subject: [PATCH v2 8/9] spi: virtio: harmonize freeze/restore error
+ messages
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -100,19 +100,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-b4-spi-virtio-cleanup-v2-7-4c0cf8ad5a94@valla.it>
+Message-Id: <20261212-b4-spi-virtio-cleanup-v2-8-4c0cf8ad5a94@valla.it>
 References: <20261212-b4-spi-virtio-cleanup-v2-0-4c0cf8ad5a94@valla.it>
 In-Reply-To: <20261212-b4-spi-virtio-cleanup-v2-0-4c0cf8ad5a94@valla.it>
 To: Mark Brown <broonie@kernel.org>
 Cc: virtualization@lists.linux.dev, linux-spi@vger.kernel.org, 
  "Michael S. Tsirkin" <mst@redhat.com>, Francesco Valla <francesco@valla.it>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=830; i=francesco@valla.it;
- h=from:subject:message-id; bh=u3i1nC7qyMji1HtqgQJklCTJE1Whe994Kf2s5lr/Jx8=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkyHdXiOasilHfymtb63e81k9p9XoHfbkaemvmLar0fm
- zS5enw7SlkYxLgYZMUUWULW3bi3Z675t7QNjI9g5rAygQxh4OIUgIkEXGVkmNKrXMbY8bjAdJPR
- tNUV399UtzeqcbfOdchZufW5opT7Cob/mdJ9i9ien9u87NAtj5CzEYx76/IClRdtjNpgXb/i49I
- 5jAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1475; i=francesco@valla.it;
+ h=from:subject:message-id; bh=8IfReJhKwiu1Dz0BMrqLUkiYdZkSsU0DwCSXyOlj9J0=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNkyHdU+y/zmyXP/m3hk5ivHpBxD1wKXSSIPa7ap6r9dp
+ VuqOLeno5SFQYyLQVZMkSVk3Y17e+aaf0vbwPgIZg4rE8gQBi5OAZjI09cM/6NtHTveRzvZLc57
+ ru/VuISH/fjFZa+OB7EVCxV5rtQ6Wc7wP7hRuGUW46nAW7PmLbQN+PXZ1kTiltHvKJNpyreLZI7
+ dZgAA
 X-Developer-Key: i=francesco@valla.it; a=openpgp;
  fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -123,43 +123,61 @@ X-AntiAbuse: Sender Address Domain - valla.it
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-SGantispam-id: 1c5415fdf7e83c1acfffa404a06293d9
-X-AntiAbuse: ID - 1c5415fdf7e83c1acfffa404a06293d9
+X-SGantispam-id: c2121bb55ec0229c983c90ff9f19fcac
+X-AntiAbuse: ID - c2121bb55ec0229c983c90ff9f19fcac
 AntiSpam-DLS: false
 AntiSpam-DLSP: 
 AntiSpam-DLSRS: 
 AntiSpam-TS: 1.0
 CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xcA8D-00000007I2I-0hBP-feedback@antispam.mailspamprotection.com
+CFBL-Feedback-ID: 1xcA8E-00000007I2a-00Y1-feedback@antispam.mailspamprotection.com
 Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
 
-Use the variable itself instead of its type as argument of sizeof(),
-just like it's done for the only other sg_init_one() invocation that
-uses a sizeof() as argument.
+The error messages in the freeze() and restore() callbacks are different
+from the other ones in style and capitalization, harmonize them to the
+rest. Raise the warn in freeze() to an error, as the originating
+condition is indeed a failure.
 
 Signed-off-by: Francesco Valla <francesco@valla.it>
 ---
- drivers/spi/spi-virtio.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/spi/spi-virtio.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
-index a41ba66cdd4a..d2d8681a61a0 100644
+index d2d8681a61a0..f5c3ad802b0c 100644
 --- a/drivers/spi/spi-virtio.c
 +++ b/drivers/spi/spi-virtio.c
-@@ -233,8 +233,7 @@ static int virtio_spi_transfer_one(struct spi_controller *ctrl,
- 		incnt++;
+@@ -382,7 +382,7 @@ static int virtio_spi_freeze(struct virtio_device *vdev)
+ 
+ 	ret = spi_controller_suspend(ctrl);
+ 	if (ret) {
+-		dev_warn(&vdev->dev, "cannot suspend controller (%d)\n", ret);
++		dev_err(&vdev->dev, "Cannot suspend controller: %pe\n", ERR_PTR(ret));
+ 		return ret;
  	}
  
--	sg_init_one(&sg_in_result, &spi_req->result,
--		    sizeof(struct spi_transfer_result));
-+	sg_init_one(&sg_in_result, &spi_req->result, sizeof(spi_req->result));
- 	sgs[outcnt + incnt] = &sg_in_result;
- 	incnt++;
+@@ -398,7 +398,7 @@ static int virtio_spi_restore(struct virtio_device *vdev)
  
+ 	ret = virtio_spi_find_vqs(vdev->priv);
+ 	if (ret) {
+-		dev_err(&vdev->dev, "problem starting vqueue (%d)\n", ret);
++		dev_err(&vdev->dev, "Cannot setup virtqueues: %pe\n", ERR_PTR(ret));
+ 		return ret;
+ 	}
+ 
+@@ -406,7 +406,7 @@ static int virtio_spi_restore(struct virtio_device *vdev)
+ 
+ 	ret = spi_controller_resume(ctrl);
+ 	if (ret)
+-		dev_err(&vdev->dev, "problem resuming controller (%d)\n", ret);
++		dev_err(&vdev->dev, "Cannot resume controller: %pe\n", ERR_PTR(ret));
+ 
+ 	return ret;
+ }
 
 -- 
 2.56.1
