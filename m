@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988460;
-	b=tbpjswFDKJ3g2d31gnrlBUtI+/lKXsn+g67pe7WbMu2wfLrAKb1FOzhCYF4HZdH1JbQH
-	 0Iwn522D3n6KciNIjQXrONDpx+cCKuHCwkyUSXfCO8frkNpEmBGzIl9npSEBiOfo4RMqn
-	 QcjJH/YLxDgRGQeJWyxCgPUMW4piQymctlXPuzvWxL2Vbd6sxA/djkYUoM3dGFJ9iAO0Q
-	 Q6Mnxi95k5ffMRA3J8zgKZaCpnV8nl6jYHg27TXG85Fb687HL/jQ4u0+6+8AO2ti5avAT
-	 bm2UAIC2MjowLfi6udqVSkVXtr/Tee4cHLlgX6gG6UtBr+aA17diUqWLcMY0wJNjO/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988460;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
-	b=zPwr7Wo8Okr3ALcfpCIt44VLNMprlbMxOLAZvQBho8hnyiu7rb1+0nnzHr4oThfZjTDj
-	 VkapxjWE2PwqOsA5eMHMbQ1QFw2neBRpCBi32ZKXqtFMSecorvvhx4jfVgnXI8KwljYD0
-	 pdw1rIAogO7CAvs7mGNS7+YZte4CFXNHmGBzRSyNivrQe/wTVnck5FoL3+bYoIiJYDl20
-	 kqKDGbjfgVYa7eM3UeyYMn2llPuh61MdPr06KMSgD274DrLZTViT8mhbB9xU2wEypIgEn
-	 AkxYLvbWYopUZcP8BLSL/87zXBAycdCHvb2Fm/0GqMG9uqMSwctWP8RhpXPCvtZQAZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="h2T/3foX";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796988511;
+	b=1ioomihAXCMmCBSftv6lsacpVRE1c/Z9u3EpvpGPUXvh8QsAf6cxTm/R9tXM7CtpndZS
+	 ag9Uf3VWOLWahWZt4zpnR90i20gMHDC6f7cP2qsD5bVJoYXgbfGRuAJndlnfr3BUp6MM4
+	 h68UqZWfmv+72dYDQhxGgji4Sw7/7ca5VOROWQq2irTx6n5bW6Tv1J+gS2/yEZa+Plges
+	 dVJlHltkzc//G23/iYn65azNuwxR7hI21j1sRSxIciKizXCn+uEV75++fT4kS78yeyf2I
+	 lYW/JgrZOjq0y5wCWdcIxPvXF+zkmY6nIigZ5B+9b0z0VrHf23B7pDIY4De53gYA9PA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988511;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=tHK18VAsGHa6BzM+lg9R7v4grPC3KDTM/b3kEh349+Y=;
+	b=bAzuGdB3HK3TKX5rQ/8tZCAg1kIb7obx17EsfixR3RkKr5DLps0qXaYHL0RCZcOQE8xq
+	 sd+GINJvrgZ25HXcQqYeOZtHLN/RSRtBgCQt9A64a7pVTxlpX5H+KvuTD6QV1ruIoP9y5
+	 l2pH/IL1ax3FYGvHtkMPa8pj2NakNhUlMZU9dOS9OEPAxo0z5fKKzVhcvY7WAqUDC9yF4
+	 7x3yQAxtqaRmldwPfebcQLuL8MyEi67cvvX0yvK9gQ4c5r691wR4bK7try4Lh4f8Axf6w
+	 mpE4La756MP4hspsV7ofDk8QbkiOZLC8APUYMYHAitILS8x1PM7+or6NdqWhqNRUv/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=eldare.de;
+	spf=pass smtp.mailfrom=eldare.de;
+	dkim=pass header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=pYnYhlgk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.169
+Received: from mail-200169.simplelogin.co (mail-200169.simplelogin.co [176.119.200.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D095A606A325
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 11:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D095A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AE4606A31D
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 11:28:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8AE4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=eldare.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eldare.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=h2T/3foX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796988459;
+	dkim=pass (1024-bit key, unprotected) header.d=eldare.de header.i=@eldare.de header.a=rsa-sha256 header.s=dkim header.b=pYnYhlgk
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796988508;
+	cv=none; b=AioSfET96VOWNx7+ThRx9joBMZkjLwKm4MoxL1GXYSmJ0OQUyL0JJOosTpdMJIgRqz7XWPK+tsFwqIHLs2Tx6z9qYdSODrtjc6lPsX365eVT3wPBKmW3+q53k/BtMTSRCPtXiXzuhXW4F1glWO82EHoJilx/a7YngnJn4Pl/H4nwIIktxpNto0WhvT51C0D+r5wRF9etXGuztF6+Q/dFiA7OZOUJBhpk5aqowVz9mrJeWtksbN2sYLUlZQzYuLD/pRRysiyNS/EiqpMGDb0b1Pn4/74AtsYYXRvFyHYr4AWrrUJuzKtNkzDdmG25IK5NMaiz5jZbdbPvg8Z7PXArzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1796988508; c=relaxed/simple;
+	bh=tHK18VAsGHa6BzM+lg9R7v4grPC3KDTM/b3kEh349+Y=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=PVfV4EoZUAPo/ibA5CQlUk8t5uhLqMUwTp/lNf+XxCxFVLreybtRrBtSHLh6mHdgkMlXpaF0Yvf87rmv5XFLeHHTxBt/s/yJ7MwCAVHvbTXHQXQQEwg6ugEQFF8Ma30KRGX5jU2VC1rHJQAT5Ko7D9BWAKse31Knr63vlTec2ftHFoPXj6po03N6cxq//kXc1FTlwvNKkR/RAdT9crHe2iOsOg0pwDcbsPsV1nykdiqn8yDaJbjbrZPg3SiMdkRI+JHt1lcM49uMsTnpHnNaDf9/kxSVfn9d9a7FAA5N1ln/EUHZWLIePLYrCwyUMl4klqC3mObXzo0dQvxfqhbIUg==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eldare.de; s=dkim;
+	t=1796988508;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
-	b=h2T/3foX/Mj5B5FnlYQdhhpaW/GtIBHJRvrLJz6sFjZOgmBp/5qRAjwfKhKKtqvLvzgAtx
-	BAJpu3FgphCTJ803Os7CV4rxl85ElXs3nYcXHU52z3wUQp1/JLLRUqCzX+kBq/t6m1vbPs
-	P/JjMEsWAqM2pQ6SnPy9zTWMv78hTtI=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-402-SECTwtCuPgOXNKd2X7Q1Vw-1; Fri, 11 Dec 2026 11:27:37 +0000
-X-MC-Unique: SECTwtCuPgOXNKd2X7Q1Vw-1
-X-Mimecast-MFC-AGG-ID: SECTwtCuPgOXNKd2X7Q1Vw_1796988456
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4d9d71cae48so464046f8f.2
-        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 03:27:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796988456; x=1797593256;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=93Aoq5TkVHrzFWTbvDhbLr5HcPDop3pV9t6ECSy8Bww=;
-        b=2TCLz7tJ2BZHdbS1a0kPDlD7n1N+6poEBl/+FabwOjrZqpBKTN1v2idQDV4EQjUPAR
-         QfMYJAtkBSjrS743Be0N8znFljkeNJiMOch4Ng0Ldc96He+KNP69v06ymYbxhjTItZgO
-         UHGgJ4TGTpcls2Qxm5PyuRtWBrf55jY72UuZ8F5a0AzCRV8MvJ1/PhCpcSYKHbWh/aXe
-         MlhGeIuMR2If7VGrMcnpXFlGIV+70rQC0n2tt+7XIsgva6T6WfgM2AnnDTlw8S2L5MaF
-         1o48GpvyQKCarSMDU4hEVc2qrFVVA2yk0k9qyMS0ZncMAiPwMV6JnjdeX+zs0vdvY4PL
-         /3JA==
-X-Forwarded-Encrypted: i=1; AL+hErHRaUgPhJTffuBPd3ooEPSS6Xe7YVSOWxZQNDTiAJ5QbGyQ0CIVHGCvy2OvbQv1b6cLhvCevNMgazKIi+KJpQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+jXJb2lJsLu7L7mQzYuJk1Uzwku+0r0jm1Qo8hkEqTkpGyyrAK
-	/lgupMln0VW6o8BQX4Li30el/lEbBQeWcaaqJuWii2COiC5oZJT0Onds/fLtUYSsav8cS9LVyHC
-	3GX5maia9CcPXrNJnC4g/FUU/biEpRp/iN1Ykcm3KEdIzzN7hjqNBE0NiY2xu90oRlTuH
-X-Gm-Gg: AZFdTZcT4cRlYKoV49SaOiEwM1vNbB6QWDVzLSu/DztMIH/tPhwH+KCdXzoFcZYJHin
-	zYDdZPK63QCtMlOQ96Ou/TRbbjePY3QZNZ+agSlRFE4kuoSCB9h1083ItX6QUfWQ7Z3c9ET0Pm/
-	K7BR2JeKJv4CFw14d6ZrN3qlCLyvgEoQcrjwSoikrB9yCBHsxUep2Y2/H8hFQCanEUu/pFBkIYE
-	US7MbEBCjLfU9CSA6nsXlZWMt4O7ER82nHl0GY5D7TW5+CvHSG7RYZLg5As2xsvyWwb2Qz8uhRd
-	yH1DhkXN6NCZCIU2+f4ygN6KIrb142d9XSJEk35HMPqxHoF5Pkfia7oAYYX6WBDy2cBBtiQco0o
-	pMeFsMdkzNp/AGpm/ZBaxula0tPc284cZxcBfSKgWzKe3uFBk22HtSg==
-X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr43073455e9.32.1796988455953;
-        Fri, 11 Dec 2026 03:27:35 -0800 (PST)
-X-Received: by 2002:a05:600c:46c6:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bc27baadd5mr43072715e9.32.1796988455422;
-        Fri, 11 Dec 2026 03:27:35 -0800 (PST)
-Received: from sgarzare-redhat ([80.116.143.202])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm43091955e9.6.2026.12.11.03.27.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:27:33 -0800 (PST)
-Date: Fri, 11 Dec 2026 12:27:27 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>
-Cc: Stjepan Poljak <stjepan.poljak@gmail.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, John Fastabend <john.fastabend@gmail.com>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Joel Fernandes <joelagnelf@nvidia.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, bpf@vger.kernel.org, 
-	netdev@vger.kernel.org, virtualization@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the
- guest
-Message-ID: <axvdNjKUA4alMj0l@sgarzare-redhat>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com>
- <20261210213738.GC401640@shajnocz.csb>
+	bh=tHK18VAsGHa6BzM+lg9R7v4grPC3KDTM/b3kEh349+Y=;
+	b=pYnYhlgkYW2inx4T7uc6gJ5inji4NsNrVZz+Ce67XcEHkBfvUBAP+Y5ZC+T7zsByq3AP3G
+	HlkWQFoKXM6YkbmENSyF3/NZIIizmbfYwl1//Px0dAyBSZaSRULNKnUHQxyNXI1oWtXv9Y
+	KyTU/6M1homPQunriD5rxt2U2vwksJI=
+Date: Fri, 11 Dec 2026 11:28:22 +0000
+Subject: Re: [PATCH net v6 2/2] vsock/bpf: release sock lock while waiting for
+ data in recvmsg
+In-Reply-To: <awRnkbbxYUw-ihGb@sgarzare-redhat>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -115,137 +64,48 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261210213738.GC401640@shajnocz.csb>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: CJBcmZQPFXthVWd5aau9_PMGoGmxuoAdj46QAR3G54s_1796988456
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: jrmmhm.kernel@eldare.de
+To: Stefano Garzarella <sgarzare@redhat.com>,Michal Luczaj
+ <mhal@rbox.co>,Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: virtualization@lists.linux.dev,netdev@vger.kernel.org,bpf@vger.kernel.org
+Message-ID: <179698850856.7.5057621115579806184.1852399732@eldare.de>
+References: <20261114-kbh3-1-022-fix-v2-v6-0-96b6029bbffa@eldare.de>
+ <20261114-kbh3-1-022-fix-v2-v6-2-96b6029bbffa@eldare.de>
+ <awRnkbbxYUw-ihGb@sgarzare-redhat>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1852399747
+X-SimpleLogin-Want-Signing: yes
 
-On Thu, Dec 10, 2026 at 04:37:38PM -0500, Stefan Hajnoczi wrote:
->On Thu, Dec 10, 2026 at 07:52:52PM +0100, Stjepan Poljak wrote:
->> This series lets a VMM trace a guest kernel with BPF from the host. The
->> host sends bpf() commands over vsock, a loader built into the guest
->> kernel runs them, and the host reads the programs' ring buffers
->> straight from guest memory. Nothing runs in guest userspace, and events
->> cost the guest no exits and no copies.
->>
->> At boot, after the late initcalls, and if the command line has
->> bpf_loader.enable=1, a kernel thread connects to the host on vsock port
->> 191 and answers requests in turn: run a bpf() command through
->> kern_sys_bpf(), as the light skeletons do; give a ring buffer's pages;
->> or close an fd a command returned. The protocol is in
->> include/uapi/linux/vsock_bpf.h.
->>
->> For example, to load an empty fentry program, Hearth sends a le32
->> length of 164, then this request:
->>
->>    off  field                     value
->>      0  op                        1    VSOCK_BPF_OP_BPF
->>      4  arg                       5    BPF_PROG_LOAD
->>      8  attr_size                 112
->>     12  nr_bufs                   2
->>     16  bufs[0].attr_off, .len    8, 16    insns
->>     24  bufs[1].attr_off, .len    16, 4    license
->>     32  attr: prog_type           26   BPF_PROG_TYPE_TRACING
->>           insn_cnt                2
->>           insns, license          0    filled in by the guest
->>           expected_attach_type    24   BPF_TRACE_FENTRY
->>           attach_btf_id           the BTF ID of the traced function
->>    144  buffer 0                  r0 = 0; exit
->>    160  buffer 1                  "GPL"
->>
->> The loader copies the attr into a zeroed union bpf_attr, points insns
->> and license at the buffers, and calls kern_sys_bpf(). A shorter attr
->> reads as zeroes, and a longer one is taken if its tail is zero, as with
->> bpf().
->>
->> A whole session, for one tp_btf program that writes each exec's comm
->> to a ring buffer:
->>
->>   host (VMM)                              guest
->>                                           kthread: connect(2, 191)
->>             <---- vsock REQUEST ---------
->>             ----- vsock RESPONSE ------->
->>   BPF_MAP_CREATE, RINGBUF 64 KiB  ------>  kern_sys_bpf()
->>             <---- map_fd ----------------
->>   OP_RINGBUF map_fd  ------------------->  bpf_map_get_pages(),
->>                                            keeps a map reference
->>             <---- 18 page addresses -----
->>   BPF_PROG_LOAD, insns + "GPL"  -------->  kern_sys_bpf()
->>             <---- prog_fd ---------------
->>   BPF_RAW_TRACEPOINT_OPEN prog_fd  ----->  kern_sys_bpf()
->>             <---- link_fd ---------------
->>
->>                     events: no messages, no exits
->>                                           exec -> program runs,
->>                                           record in the ring buffer
->>   reads the producer position,
->>   the record, and writes the
->>   consumer position, all in
->>   guest memory
->>
->>   OP_CLOSE link_fd  -------------------->  close_fd(): detached
->>             <---- 0 ---------------------
->>   OP_CLOSE prog_fd  -------------------->  close_fd(): freed
->>             <---- 0 ---------------------
->>
->> Each request and reply is a le32 length and the struct, one at a time.
->> The ring buffer's pages stay allocated, for later programs too, until
->> the host closes map_fd.
->>
->> Patch 1 adds map_get_pages, a map operation that gives the struct pages
->> mmap() would map, in the same order; ring buffers implement it. Patch 2
->> is the loader.
->>
->> Tested on x86-64 under KVM with Hearth [1], a small Rust VMM whose
->> vsock device is the host end:
->>
->>  - tp_btf, fentry and fexit programs, several at once, sharing a ring
->>    buffer;
->>  - ring buffers of 64 KiB, 4 MiB and 64 MiB;
->>  - loading, attaching, detaching and unloading programs while the
->>    guest runs, from Hearth's QMP monitor; a reload is the new programs
->>    loaded and attached, then the old ones unloaded, and a load the
->>    verifier rejects leaves the running ones as they were;
->>  - cost per event in the guest, against a 671 ns getppid(): an empty
->>    fentry program adds 27 ns, fexit 45 ns, tp_btf/sys_enter 57 ns.
->>
->> Prior work: Leonardi et al. [3] inject BPF programs from the host
->> through a guest agent on virtio-serial, which forwards their events;
->> virtio-trace [4] spliced ftrace pages to the host through a guest
->> agent too; and Joel Fernandes suggested the VMM pass BPF programs to
->> the guest for paravirtualised scheduling [5]. I found no loader in the
->> guest kernel.
->>
->> Why not an agent, then? It needs no kernel change, but needs a working
->> guest userspace, starts only after init, can be killed, and copies
->> every event out. Nor is the guest's userspace always the host's to
->> change, as Joel Fernandes noted for Android guests [6]. Here the guest
->> kernel cooperates once, by building the loader in.
->
->Someone who can use this feature has a great deal of knowledge and
->control over the guest. I think this should be done in guest userspace.
->Production kernels probably won't build in this feature for security
->reasons either way.
+Stefano, Michal, Bobby,
 
-I agree on this. If you really want to avoid a guest agent, then maybe 
-it's better to have a dedicated virtio device where the guest owner has 
-more control to load it or not...
+I have less time for kernel work than I hoped, so I'm stopping here and
+won't send the follow-ups I announced.
 
->
->> Questions:
->>
->>  1. vsock, or a dedicated virtio device? I wrote that first [2]; it
->>     works the same, but needs a device ID and VMMs that implement it.
->
->A protocol that runs over vsock makes sense to me since it is much
->simpler than adding a new virtio device type and there is no need to
->interface with a kernel driver subsystem here (e.g. net, audio, block,
->etc).
+Michal, Bobby: the READ_ONCE()/WRITE_ONCE() patch for the lockless
+accesses that my v3 to v6 covers left for later probably fits best with
+the work on the lockless transport resets you are discussing [1].
 
-... but yes, this is the price to be payed. So, I agree the vsock + 
-userspace agent sounds the best approach also to me.
+Stefano: the two comments you asked for on v6 won't come from me
+either. The one at the wait loop would have said that a failed second
+connect() can leave vsk->transport NULL. Michal wrote that Bobby's
+connect() fix [2] makes that case moot [3], and I read it the same way,
+so I don't think that one is needed any more.
 
-Thanks,
-Stefano
+Bobby: I offered a patch for the unix case I described under the
+ingress_skb patch [4] and won't get to it after all. I have a draft fix
+and a reproducer; both are available if someone wants to pick this up.
+
+Thanks for the reviews,
+Jerome
+
+[1] https://lore.kernel.org/all/dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.c=
+o/
+[2] https://lore.kernel.org/netdev/20261130-vsock-connect-close-v3-1-7a9abc=
+4e3474@meta.com/
+[3] https://lore.kernel.org/all/6bdfe6f7-aba8-4fb8-ac24-62fe020e1422@rbox.c=
+o/
+[4] https://lore.kernel.org/all/179628461880.7.9850109758188110811.18292544=
+61@eldare.de/
+
