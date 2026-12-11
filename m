@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796964547;
-	b=NSs1/LMBBU1TtVikdBnW55QmRa056V3sxztzYE6ITJarzSFFbLknxG8b8WDVzOmfy2s+
-	 Wv2ERiZkc9p5VMNDaFoOwyKi31dkErr6ox2oXougBL7Q34xiJrXqf/kJyWzYJR2iqK40J
-	 gmbBDhUFSa/iNDmINIOATgTCsQoptpiAE89xw7HZ0oJsN71TTFudG04DE4bszsO9/r3YP
-	 u/xrKoyEudgQWpaD3U1ldDVs+YimFDORvC3MovQIHM6W805iztCEOq9wVfLWjyQoZvNYN
-	 6UcBsLmKR6v8v8+eXJsKkBIChgyMX3jgNNjDDmMv+mADaXy5WVQyoN7x0kGv7E2fRkQ==
+	t=1796965198;
+	b=TTC67jI//rbAaU4bAdZRr4CcgEqUGVK1bZ/yy26qZ+/LPcn890cJsNy00Pxv8TPDyXpx
+	 t94+KBm2BF9Dg/wMWZEt32zDmKklW+86Ifeej5W80boBEY487GnoUikVInd6X6u8zjMLm
+	 wEyhsumA5QUTRPg2N9uH/Iqm9uCXBx3yHAOcSWX0MgJMmdD67aG/OxG6PmbMk00x6/UA2
+	 tKaPs1mhTkdphLNjmjYUV1rkJzfh8qtdXi4KmNJknvw7OyKhm104Q5bVbafmCsMBdzXKj
+	 QWlN7i4oR8W4Ho1VnVRNNGCip64W/dWVhLGec+l9TMUDjaAFFH0vfX+SlY7MCjjMA0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796964547;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=urz/i1bPmC3ymGQIfpOvj/WFVLRWz3ZexOPRyUeVX/s=;
-	b=HwJr2esSLXGNpZ852vOoIygIwh/1hdlnLJ4z4Rf9IxQVWSZD4g19yYOjgPp2gh3PKheQ
-	 nkgzSEl1orwpjjS1ajBDBZCGDwHBf/z5gJ4h2pjnEJG4/eZEvPJ3PbIYuPpwJoSeh9wwA
-	 WlnP1UXO4IDv0Hbm5UYa877JDhGmOXLWBxFAjFT+uQQrYAu3nsaRCEfOuK6dmXnwO/wUV
-	 yGvjttkRQPJPFHPXzB7/JYZhk+maopxDnv3Lio89rww52yofXduoDWZbZZfVxpY0N40cX
-	 YkqpgvLHvwfLTkeDrXhTpkSw0B0RJiiTP2rL9M8skAOqBqlUsxfjp9cN4XorU2r74+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965198;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=63RMAzDrWp7YKBpZjuiFusdsHXPzKP98rgnJpwkoEio=;
+	b=xaWxiI/fugUQWj4wcTiyg5ZG9ksrT2kcrFRrnlrJ6XyMI5ZfIpAc+FT/G7X1x46HRTrn
+	 LHQdNsEb11avKry5iFsLUkoc4KGSscNWebopNuqDN4pbKyW6CbfItj0iVPpnK9BAlK6Bm
+	 rPoPMpEErFwqQ3W0SRuNIVc6kPypCvZ0ctEc1mh/RkZzwNTBhRUGMUI6nwkvqORPu2NBS
+	 w6bFrwuBN4Vq0kdf5F5UIFKDOufnTZacowFkwjf07NA3UBfDbYBk7p+hxS8opmvnujYmS
+	 v5TJBUKDtGyJ7bn5ha8LM6Xp7NARvmoRAPBM0Ip9TCHrdFD1+t0YInM1O9X57tGWwlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kx0e+kUr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99369606A31A
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 04:49:07 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=gvbGhNg4;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1D86C606A31A
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 04:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D86C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kx0e+kUr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F691F0093B;
-	Fri, 11 Dec 2026 04:49:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796964547;
-	bh=urz/i1bPmC3ymGQIfpOvj/WFVLRWz3ZexOPRyUeVX/s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kx0e+kUrvBqBub+GfmbPMj6osxxsp3oI8DEljp3cgM1H9Zp45xM0OlF41wUfb0j5U
-	 OQzCJDzPI6MLCn6eJuJgziEdsBBu7i9W+pAE1xshzlCyEOM9ejkIQTnM0qLMYvnonw
-	 39HUfbxp3vt7vdG9PhfPQNfoZj3/Ikk8gLHRJ1sfn6B6IBDiY2heO2rk3X2vSMYqmy
-	 DGRExit2rGg0a0pffvnshsB0+7VNJdrOuPnC/DXIZZ6wv8qSXtsaQbLSVJcORVTDB0
-	 QSsWq7xgiOjCEpE4YlBry023gY6wIkFIHt0UXOAdFDM8dfZUZPM7qMA0BH4aRAlwUo
-	 4hgI+CGJlB1kA==
-Message-ID: <sashiko-outbox-262583@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] virtio: console: fix use-after-free after failed
- restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jia Jia" <physicalmtea@gmail.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261211042721.28865-1-physicalmtea@gmail.com>
-References: <20261211042721.28865-1-physicalmtea@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=gvbGhNg4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=gvbGhNg4yhEUB1p6fIuJZZgTC8aM51FUdfNJ3FBj1OL7BOkL1Oweg3IW8nehpFixJY+xopnBYFnHs
+	 Te3YfdeB+eCiQ8/tI5A/9HEeAAtWt3SiTSnhia5MnB8TAcOIsPG43TuG6glTYT/V8amVZ/fjQf316Y
+	 Yc69C2g5Epr8Ct8Y=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b1b83493a0-ae434;
+	Fri, 11 Dec 2026 12:59:53 +0800 (CST)
+X-RM-TRANSID:2ee66b1b83493a0-ae434
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1b8337814-a4151;
+	Fri, 11 Dec 2026 12:59:53 +0800 (CST)
+X-RM-TRANSID:2ee76b1b8337814-a4151
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 0/2] virtio_net: restore the receive filters on resume
+Date: Thu, 10 Dec 2026 20:59:30 -0800
+Message-ID: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,35 +76,38 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 04:49:06 +0000
+Content-Transfer-Encoding: 8bit
 
-> virtcons_freeze() tears down all virtqueues via remove_vqs(), which
-> deletes the virtqueues and frees portdev->in_vqs and portdev->out_vqs,
-> but leaves port->in_vq, port->out_vq, portdev->c_ivq, portdev->c_ovq,
-> portdev->in_vqs, and portdev->out_vqs dangling.
->=20
-> If resume/thaw fails -- either in virtcons_restore() when init_vqs()
-> fails, or earlier before virtcons_restore() is called -- the device
-> remains bound with pm_freezing still set and no virtqueues. Subsequent
-> virtcons_freeze() or virtcons_remove() calls then dereference the freed
-> virtqueues, double-free in_vqs/out_vqs, or call del_vqs() again. After
-> tasks thaw, char-device file operations and HVC get_chars() can also reach
-> the stale queue pointers.
->=20
-> Reuse the existing pm_freezing state to skip repeated teardown in
-> virtcons_freeze() and remove_vqs() in virtcons_remove(). Clear the
-> cached queue pointers under their respective locks in remove_vqs() (and
-> on init_vqs() failure), guard the low-level queue accessors
-> (get_inbuf(), reclaim_consumed_buffers(), __send_control_msg()), use
-> portdev->vdev instead of port->out_vq->vdev in port_fops_splice_write(),
-> and drop the stale BUG_ON(!port->in_vq) in get_chars().
->=20
-> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to=
- support S4")
-> Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+A virtio_net interface can lose traffic after suspend/resume: the reset
+puts the MAC address back to the default and empties the VLAN filter
+table, and the driver doesn't set them again. Patch 1 restores the MAC
+address, patch 2 the VLAN table.
 
-Sashiko has reviewed this patch and found no issues.
+Tested with s2idle on arm64 (TCG) and with S3 and hibernation on x86
+(KVM), KASAN and lockdep on. Unicast ARP replies after resume, the same
+in all three:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211042721.2886=
-5-1-physicalmtea@gmail.com?part=3D1
+                            before   after
+  new MAC, untagged          0/5      5/5
+  default MAC, VLAN 100      0/5      5/5
+  new MAC, VLAN 100          0/5      5/5
+
+With vhost-net the device state is lost too, but packets bypass QEMU's
+filter, so none are dropped. The virtio_net selftest passes.
+
+The issues were found with the help of an AI coding assistant.
+
+Haishuang Yan (2):
+  virtio_net: restore the MAC address on resume
+  virtio_net: restore the VLAN filter table on resume
+
+ drivers/net/virtio_net.c | 76 ++++++++++++++++++++++++++--------------
+ 1 file changed, 50 insertions(+), 26 deletions(-)
+
+
+base-commit: acd9eeed81f734009a5ef96724962f300a8ec525
+-- 
+2.43.0
+
+
+
