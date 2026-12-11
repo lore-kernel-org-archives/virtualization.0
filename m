@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796997624;
-	b=thinvEU2VAv/ZYYWLcZS8FeBcZ/svg9UvtyMP6FOp3uRZ6nvdalPS8gVuEQdl0QYAACQ
-	 hS2Td9IOPKHDLiF+s4/gzTzwBwXemLcWNZIe1yCsCvrLrzH/Y8Emx3f18m8hYR5sDs7T2
-	 OB+HMq0iMUVPOJkGwQqrmmnKw2lC8/SwSzeG0WaytwVzNWJZlJg7YGjXPXeFkP6ROG27n
-	 RVO+9LmUWgOcJT0q+kPAvVq6eY2H4LxSCwGHx9hiv1ixvKea7yhvFqdZ/W1PTzHOXnirq
-	 9jr/OrpYthyCCutMeNfPmbNBO1WrQ2RS47Xmtk1/GNpEuicVMZ1F/91/UEF5Za7vHtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997624;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tczgVpZnlYZxApj2S+rFmIKtgL6/zhp70CdZTOzoUHE=;
-	b=5XtxMVhlwVaVS5MgZXiV8wI2UVvpxIhal9+PvB0agX4ZGk2IzvZM9GvT2IINYAvvEK89
-	 7ydRSghck2b6z3zw343hu/qbD/hC6cYECVt0O2j3GQULpn+DFDK2KCQ3L/iFTGF8KLnmU
-	 7e4o+Y9PSl1WZjd1BIomKlKWRoLk5pPhs0llc+PDUpb1exjTMvbJC+gn1Hm8q+T/OrYqz
-	 wjaWMpdTKS1cZCQjIb7xkbZQrJLbF3N5oqUSBzqjCiNJH7+eCeHdsD43XBhseIQAPyr3g
-	 Tm3CzG3AlVnVAKZnjCnJi3urCWUt5GXwfjhQ78I2z9mH2Iz9LB0J0MbZQB5f2UQjeBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=TYcb60I3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.19
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazolkn19010019.outbound.protection.outlook.com [52.103.66.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796999120;
+	b=Qrn0hfKcuMrqNgyJX9AtEdUf0NzkLXnejgm38k9MCLBw8TprqPt6VVys3GiQSpSiCKGJ
+	 j6CjZDs8AEZJgpd/2CTIz/HbS5Qz6ftaRpiMkdmIG7CfEJ97/ui8yJ7F+4JnX6zBUa+GW
+	 +KjedaqNiaj4ET3EMHS1NhICKOhOhx49Oy26VytdhxnSRfAMfz/S4EzYggFvpZCW3ghiK
+	 Zx2loQj8f1Blr1E5fThPIfajJUqChSV5eutzSc0YyKac+AJXTpAgfckf5sGtT0uFVwAzx
+	 yrsUTnDkk7NAVkl6GCHOoSwDu1g0R6BVw/xkuy38B62xqv9+rFqH6ekTQ1Y7kO3QNZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xKuCveXrwjaRWCJ18K9wiBtracEx1Sp6JQupwqKAPP0=;
+	b=40xb2KJ5sqiStjWPme2bqclQldrbTch/ENlfzpiIL66g0cfPyThNKiL5f3cUNIM/aUZq
+	 36p2D27PFnhxmc4FkH3MboNWMvaoYj1JRhtMk/kQtrpMRNt7yeBT4ueLsPo9Z21qjZrgZ
+	 GCy8eyxKRY7uFCzdJ1EjIdQRsFdrQUMDjaMof7fnN7qz2MeUxk7gk8f7zbQh1wkpFfqMi
+	 IMCz1yX5uQAI4San+SkbA6YuycyCJOwGYt1bRObziIF5D++qArOhu5SVzp9igINzoEHes
+	 7QeUXjuPTvH5UUkC2QXGf6eqxJeg+HiPfnvtyGt8fljDUXsOSql4D4YbS98r+dG52Jw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PGtQhg0q;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAB7606A330
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 14:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EAB7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0926D606A32E
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 14:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0926D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=TYcb60I3
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=t8oPvluBJJoT89rtzGHkhsOWq/HUDQsQ+yd1WkqhCU/UBN3Ox4Irw336YGZoJehZpvBwbduDthzg0WBAQRPCB42LwXduflRw5OF9hfiWVwXN/MlNtpuITZj60Wocgj3gPXNWD/bmlv/IvMlF6rW3RO7/L/ou+aHs6tzEcrCmooHjo2aYtMKGP0ENZIb2hvMMF0oHYXY92b8FNn16g9t8l5veKpo94JeXSwgMEGf02xJtocRzyYJe6ByTIe89QXon6RJXEQarHAEiJ1fdU4ud9NWxHIffEULhIZPDnCM49WggWczIasdAiPu/9hQGMQcLqhBS+MP/qmpXjLqGM7NS1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tczgVpZnlYZxApj2S+rFmIKtgL6/zhp70CdZTOzoUHE=;
- b=aYc3kWKZyCHnHIE7l65OtvM9HOTh/ncU/q3f4idALhuaJGvOu8K4LC+QIuqumtpJk1UTquWR/LrhagsgI9Y5d/rVPqcNjOL4kLwLmii3xFArW53O8x1PsIW5vewzFI6f7vx/qzwyTHBKUO3VTm5huRuX0AwxxHF7ibVbf6S2cP/EZaqehtP1ZWi1f4sd6xswOAOpvSJHUnAwUrJnZZISbteMtN3dNhJ0HNY1iREzTzGEZsAPssBkgcroqVFE47hXC1kcTdQrmX+ytlpUlvf8tUAkYjbN0eJN9wb/WdjFBDZrcnpWVoPGo5NOfp9fo5NmQwMR+NXPA6ALz3undHdBsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tczgVpZnlYZxApj2S+rFmIKtgL6/zhp70CdZTOzoUHE=;
- b=TYcb60I3VwGA3uXLcRKjDbsaXACpIxgv4G8HRWZytAkL4SdOKQ+96C39DHV2ZbG9svlGPbBu6gHtbJ1tjWXfmAqWDeHkeARZTJbss4+KyU/twylcrbun0BS1Q4pMLNPttVTKvLp56PwCq0LDoB6hJ5VjV4AGBqGEXJLT6ePAmVNp2Xb2l+r9p+0pY6vX7yqii1miFyVeCGGQc8y8sXC6yUdgff3gYF9kGpDoUg8s/MeHUVUTWQOEBa4FwdFt2zuFkacqsgBkY4wZrHD6xU9Vm4rA4vZEqaGYBSLBdR3vtMK1IZELm7PxHASXcckJX4p5kbfko+yAdm0nnmotRKYbsg==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TYCPR01MB7026.jpnprd01.prod.outlook.com (2603:1096:400:bd::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 14:00:18 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 14:00:18 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: =?us-ascii?Q?Re:_[PATCH]_virtio=5Fconsole:_don't_leave_dangling?=
-	=?us-ascii?Q?_virtqueues_after_a_failed_restore?=
-Message-ID:
- <OS3PR01MB102517434B688EF535CD88021E7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <zhaimingbing@cmss.chinamobile.com>
-Cc: <amit@kernel.org>, <mst@redhat.com>, 
-	<arnd@arndb.de>, <gregkh@linuxfoundation.org>, 
-	<rusty@rustcorp.com.au>, <virtualization@lists.linux.dev>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-In-Reply-To: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
-Date: Fri, 11 Dec 2026 14:00:08 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0057.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:3::16) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <79cf04c3-da97-4f1b-a3da-214bb503a349@milk.local>
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PGtQhg0q
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921365696d9so6826036d6.1
+        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 06:25:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796999118; x=1797603918; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xKuCveXrwjaRWCJ18K9wiBtracEx1Sp6JQupwqKAPP0=;
+        b=PGtQhg0qmuED/8XjsNmyl0yaUK1f1//iBEcSgUI6iLx8/PEKz+jqruOvwFPa2nqH8f
+         qDwbK2LjmKeHXuMezS98jb/LosOGXWk340K+UfLwPdLaJNNXqfgdENm5ECbC+lQsvVSW
+         0VgfEH1CihrPCJDNqoyhqHA3gn1GJlFvIdp34OWTlTddHdFUXo2M2t9HUNliEcvNIxuC
+         cnkhL+wy5F7FFvpa62A2S1jIYQ6mYymT3pr2uEHtzpeTC+v6pWQXXxhpeXFPAokRDtd8
+         KzjbNulTCzUwrFak3ZcDX+seG5Mp32UtwpQdHcMLdaSpUk3lcbmg2nVBt3mqoZ1YCQzG
+         /icg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999118; x=1797603918;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xKuCveXrwjaRWCJ18K9wiBtracEx1Sp6JQupwqKAPP0=;
+        b=M83Mjdd571ilwATuEfqI9kWWtxnN1oYcA76BO0vwChlzrJAIZDI9isdlI/9OlvyhTE
+         Ii8Wfg42UIMvQResp2eUzX1WJTF3JVhoahqYWhdqVHfcpYAzZf1X1us4BstluULXlDFZ
+         ICQVTEBciHc0yJe4AIPaQTJYvx839zv/xXi1V6guS/x9yvb4EoGmVj3rdCyjlaTrWalc
+         4LyWTLL8dTz7Apd+reyYrTQh9FtsHuIbfCuoaUm2nBlfCcQtr0QMszFUbO2jK8b4bPu8
+         LayF2XBaandr8pUOAOfWOytUQOf4UH25ar/qyshLe6IB71U5u4UzzOZZYanMiqOk16ik
+         FUmA==
+X-Forwarded-Encrypted: i=1; AL+hErErA7QdphIAe5+xgSVvKpridq5EGdMFPxBGthMp91XQ8xOd5m1yaTOJ1w+wC879msyJAJtJgCI8zYUuwFVQrg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9FyV2v+wIjGCH7Usi0iQhnjEPSen++/AxsMvoQSkQ8htIfB+dS
+	nmoL+liPyQN07wTrhv97oQHnbtdYA19CBRUnmwvVIrYLSNfmqNK+KboPHpmEK34FQI8=
+X-Gm-Gg: AZFdTZdQhlaKAECuOotvHRxlj2Glb3fShri5VMwF0n0VRhmuT0RkokgT60up4bWnxKB
+	r0XL9FqHB/lYh6B28L4Z9CjDD5EulwMC7qWddGqjzRs9UysCn9bSibTupmOEqKHd4w8mRlnQVNV
+	ePHt7D43TypFxqDHb9Ijuwe74WZ3QorQ3rLQvXZpS4pwH3B0woegbMJ3dMRiIZY03kwZtIWd695
+	8zJ08qGFRgyN6ebwoTSqhcDsCHQ+DjgzwUK/xRXSeZhH0iu1kAx9O4JMR5NGLrDcDK6nEQMkf5K
+	5ctvXx/jMj51QflJlRUTGMqAyAcYNgCoFFYxiSSY9tEzKNbR81mBRYosLYAxUGtSrNJPMy7LY2N
+	YDg8J8ARmb9gUso6O6J2XL40xNQ29XINVyWDqOJBMbLUzwxFITyNbOKlLvQ5LtgJiIDCv3O0Zrk
+	T4Thzi0L9lOFuhAEjElVhdf7860Sa35BGCikCLI7/+frl0CgQsD1WnVharIcvFDEtrSOyqePvNx
+	NQwjICPeVx34SW7P7L5kNm1wh0/YDHUwnSE5Noj1tPBHHIhnFA6MWrrMYy7hbKhXJs9yjGNLXUh
+	0EtJyoh//5IamYlQ8KiEfizndlSazOWEUVHUaxmItDrdNujAL+cTQUVYMt5skfBiB9XEnuH6uRn
+	EJVSP8SrOiuK1Eq8njg==
+X-Received: by 2002:a05:620a:390a:b0:949:3066:5563 with SMTP id af79cd13be357-94ae6f6ce7cmr450571485a.74.1796999117904;
+        Fri, 11 Dec 2026 06:25:17 -0800 (PST)
+Received: from localhost.localdomain ([2600:4041:5c28:200:c579:420e:c171:2146])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c01c7bsm246017585a.23.2026.12.11.06.25.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 06:25:17 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] vhost: limit indirect descriptors walked per chain
+Date: Fri, 11 Dec 2026 09:25:16 -0500
+Message-ID: <20261211142516.94046-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -98,230 +99,82 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYCPR01MB7026:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a451a1f-ad44-4c0a-5b96-08df578f16c5
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|55001999006|24021099003|25010399006|41001999006|23021999003|24121999003|22091999003|25031999004|19110799012|51005399006|6090799003|5072599009|8060799015|15080799012|12091999003|40105399003|3412199025|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?WTFKbHlKYkFsa245V0x0MVpUTXIxY01kNlJrQncyQk9RcXdWdnBKbWZuSExL?=
- =?utf-8?B?UTJjdTZFVzVGeTZZWVBBcUxhR1ZIT2I1UndJTkhLTGdCK1hXOFIrN3V0eHc5?=
- =?utf-8?B?eHRMQUQ2bkNRbUpKWkNaY0ZERDRsYmthMTdVZm5ueEZWcGdrZGZkK3R3TjJK?=
- =?utf-8?B?c3RjNElhNFZ0Mm5pb2ZPNFg2b2FyYnNsQlo4QU1hcURxWFBzRDBKYjVvaTZB?=
- =?utf-8?B?WTBsMTU1eFh0UzFKZWhld1daQ25wVFJ5Q0tjanlLUjYxYm9jZ2JjbUZxWXRn?=
- =?utf-8?B?OHRSOGR1Rmw0bks0V3BQNHBiYXIxbWlaZkZOSFhwTkpQU0VzcExhaHFtMzhW?=
- =?utf-8?B?MGs0YVpNODVxTWhKaVNuY0xIL2xoTTVJOTVyZ1UrNGd2NzJDc3NDY284NE1j?=
- =?utf-8?B?YjlKb09qbnFDQ0R1bXQ3NXk1d1Rxa1U4czYxZ1ZjemlBR1p6NkZqbjc2eit0?=
- =?utf-8?B?SHd6SFRBd01zQ0hiSFBTbWp1MUJ6bGtYdnhXT29lM0VIZk15UDg2Y3RkQlZ1?=
- =?utf-8?B?cFpWRlB3OTcrYURyWWVHSmlCbm5VYTFyV1R4dEI3R3Z2eDJEUzBwbEJXYUlS?=
- =?utf-8?B?TlFXNis3dWMxSWVNVjhLOXBWQ1dyc2hIeWJuVmY5MDhjZEFncXZoNzJKU01p?=
- =?utf-8?B?ajdvZ2VFZ1lEb0FkT2U2ZXRsd0VMWXROdlZURzNWbWxPTWE5bkJVeXBXbmxQ?=
- =?utf-8?B?WkRZSVBPeE5oblYwazQ0QU9vSEZkanpHcUR1VXUwaVFzZG1GK0dOYjE2aEV6?=
- =?utf-8?B?bGVrWHJOSmtQK3JFTjlqY1JpcGZueEt2Tm1UamQvejlUSXR0WHlsd29MaHVR?=
- =?utf-8?B?eVhTRXhaeDJtdUcvWnVhamxZTUJaN1hQczdXajFNdVhXbjZkN25BbHBiYlFE?=
- =?utf-8?B?SzBNWjA3SHJ3bUVxTnlJcFhHOWdkZHhnUU8yMTIrMGl3RDdGbDRpeVFyZmRq?=
- =?utf-8?B?RGxrNWtITFdaTmM1aGZoMkZHcGVOQTFacHhsZXFhM2pnRWdoVmFwN012MlpB?=
- =?utf-8?B?Nm9lck5WT2d6V2dOS0hRS2lNcGs0SE51VGdzYjlzWkcyaTJkV1dRVVd6SVdK?=
- =?utf-8?B?aG1XWldIbEhFK2k2SXU3S3hYS1hndGdxNEk1M0Q3cWJMdjNYOC9RUUVPZW9R?=
- =?utf-8?B?T0hZNzJ0ZUZWb0xqOElRNGJpVnFLZUdrRTNIVUdIOGE4QjlVNXp3b25RUHF3?=
- =?utf-8?B?VGRTeUYvS0R5OENvNlc4SlZOWTNaazh3U21QcElyb3B2ZFY5RjM1S0pyclo1?=
- =?utf-8?B?R2trRE5tM1IvUEovdFpQWmNUNi9DbWxlY242UDl6SWZhNjhTVjZLbVZIMmRm?=
- =?utf-8?B?cVg5MWt2bUdGK1E0dHl1SnVPemppTWRyQWR4YmRCS29NWXhvb1NGT25KUmdk?=
- =?utf-8?B?ZHkwNHVqWjJqbnNXbGlpbkxvdDZtMnRXdmw2SlZwT1NlVGdjOWpqRXphZXhQ?=
- =?utf-8?B?SGpYS2t1bHhHWlVhSGNMbXpreEtUcjFVMlQwWjFHT1FHZEQ4WWRYU3B1eFlZ?=
- =?utf-8?B?KytMNElWS3VsamM2bFI5cTRPeXpTWmlRaktPTGNEa1MrSXhCb3AwMlliclhM?=
- =?utf-8?Q?oC0QzhjFdTGBAFqEZEZixD4Y0=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Y2UxdnBKMDRXZVlsNzQrSktDSE1mdmhEaTJKbmtRRTlNK1laenl0MjEwdWdv?=
- =?utf-8?B?S0hhL3NUU2l5eHUvd1lUWEM2ekRXMUd4NUZMWEY0S1pHeEV1Mk1iZGpjWEVS?=
- =?utf-8?B?UnRCS0ZMRjdCTjVqaDJkUUhqcmRuRzVpTzVtYkhBb1Q4eUZtZmJzT01iQUdH?=
- =?utf-8?B?bzdSd3UwalYvN3R4eXZINGM1aTdVa0VBaU84UWpZSHFYcHVBVmJTM3lwdHFJ?=
- =?utf-8?B?MS93dWFBdGVtNGdoTzFXWVBuMVNOQzlrR2N3T3JGL3RBOTlnb3cyUmJ0d3BM?=
- =?utf-8?B?ejlIN0FYbGhVcU9HNkVzek1HRWp4cUhMZmphVGI1bjc3ckNha252N1Y1K0ps?=
- =?utf-8?B?ZVBBb0w2SWtnbzViSWg1ZUl1dXgzaGo0RlRlMXVZWXpTcTRXME5TMUNiTmtL?=
- =?utf-8?B?QW1WNm5IMC9ubjhOU2QvOXVxUU5nWjYzYmppcmRBL1lqTW13elp3akxwL0tU?=
- =?utf-8?B?OUNFNHlwL2VvNXVUT3h3YTJOUlVLa2ZFcU1HWXYwS3c3Y09uYnpqR3E4OFdV?=
- =?utf-8?B?aUZvQ0o2eHI2NkIxZGFYYXpPWFhiWmtGdERGL1hvQ245cjB5a2FOM3hhK0xR?=
- =?utf-8?B?Z3plV1VWL1liVjI0UkVVdVk4bzN6ME4wZVo0bmlGSGFod0E0VEFhNk9CSUhE?=
- =?utf-8?B?cGxuZHJXRlo0cUFnQUtCZ1JZWElvaWI5SC9MWnpGTU5pWGxHQlI5aEhncmNo?=
- =?utf-8?B?dmdSSWJyc3hKMCtEZ1ArUENOdnE4VVI0QXhNbHBRL1FNMlVicUs5cE9WZktV?=
- =?utf-8?B?LytmbHR5a3RaVUNIbkxEZ2FxdllEZml6Y0lWbnFjQVdoM3l0M3BsRXE2aDMw?=
- =?utf-8?B?akUrSEJQSUhESUFiSDBOd28wSzRzQmZMNFBaaS9rd1NuWWM0eWJpNFRzMlFy?=
- =?utf-8?B?a25CQXo4Nlc3aDhYc0NIVC8yYlRudEtHcFFvTHpQQVRBL2dUWTBsWGl1S1Ju?=
- =?utf-8?B?bk0vY1VFVzhWWmdBSENWRWUySHQ0VDR4czRwRC9GZ2h0eC8rb1VOdzZUY2Qr?=
- =?utf-8?B?NEZESWVyeGlKWEJNMXZOMng4OGZ3aFMvRjdTVm9XN2NQL3E4dlFiK21SK2h4?=
- =?utf-8?B?aXIzUnp6ekVhZEVEYXJVWGl4dXFkVnF2TC9ablAyWjQweTc1eWFPdUNrZTFQ?=
- =?utf-8?B?UGV5UitXQWRDVXFTWmh5UWJGbUE4MDdpTDRaU3dLTkkxcWdqTDVySzBBdlc2?=
- =?utf-8?B?a2M0Yi9qQm9MMmV3N1VQZncwWDRERUVDb2htRG5DQmlrbzBjc2EvODVBN2Rx?=
- =?utf-8?B?alQ4dW5qUFNKTUh4M1ZJaGFTaWhlUG1lbVlYcGZkQjVPOXdSRjFnbTlsdTc5?=
- =?utf-8?B?dlJVaDJjcFlXV2lVcUVOT3lXaTdqMWsvM0ExK0w5VjNtNXp0QVliYWxvaVht?=
- =?utf-8?B?UTRlRE52TGh2VnJvYVArczFySUQvaExMZVVZQ3oyVFZkbk9YdFlrSDZXa2ZT?=
- =?utf-8?B?LzBhTVBkcE14Q0pTQUVYM3gzMW9ndGhyZ0VEVXg5OGh0V0JzRTJMOThKdnVW?=
- =?utf-8?B?TloxZzgvcVB5SkdHOXF3R2pVV2s0b1J4cytPb0ZhODRySEJNSkI0R08rdTlj?=
- =?utf-8?B?WURRc3VRZC9VVm1QQTdtUmVOMmszWHVrbHVWeVBpRWRORllQSS93OTlpVDJU?=
- =?utf-8?B?VVJFRTF1Y1g5R0xSUHEwa1JHdFJrRGdHMzZxNG4rY2dPL29OVGd6SXFKbWNq?=
- =?utf-8?B?RndVK0Z5ajZhdUNpWGRYdEZXTGpxQVZNVytCbkhvOXBYYzFKL3Y5NTdtdnp6?=
- =?utf-8?B?aFZpaGZQeWl4cXdtaDh6cGMvaWF4SDF2NFVrVkpoWSsxYm5USGREZHRTRTgr?=
- =?utf-8?B?YThER3FIQW5xNkZIVlJ5QXRPbmRIWXhLKzYyUjhlcHRveWlHeHk3a0RlWTZx?=
- =?utf-8?Q?NwozBw7e2yGiW?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a451a1f-ad44-4c0a-5b96-08df578f16c5
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 14:00:18.5725
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB7026
+Content-Transfer-Encoding: 8bit
 
-> virtcons_freeze() tears down the virtqueues with remove_vqs(), but the
-> ports and the portdev keep their queue pointers.  When
-> virtcons_restore() then fails in init_vqs(), the driver stays bound and
-> the pointers keep referencing the freed queues: closing a port sends a
-> control message through portdev->c_ovq, unbinding the device drains the
-> queues again through get_inbuf() and reclaim_consumed_buffers(), and
-> remove_vqs() itself is called a second time, freeing portdev->in_vqs and
-> portdev->out_vqs again.
->
-> Clear the queue pointers along with the teardown, make remove_vqs() a
-> no-op once the queues are gone, and let the buffer paths return empty
-> instead of touching a freed queue.
->
-> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to=
- support S4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-We already use pm_freezing to protect TX from virtqueue teardown.
+vhost_get_vq_desc_n() follows NEXT on a descriptor that also has
+VRING_DESC_F_INDIRECT set, and get_indirect() applies its 65536-entry
+limit to each table separately. A guest can chain up to vq->num
+indirect tables in one request and make the worker walk all of them.
 
-It also stays true if restore fails.
+Count the indirect descriptors walked for the whole chain and fail the
+request with -E2BIG above 65536. A chain that walks more than 65536
+indirect descriptors in total is now rejected; VIRTIO 1.3 2.7.5.3.1
+forbids setting INDIRECT and NEXT together, so a conforming chain has
+one table.
 
-maybe we can extend it to cover RX and other I/O paths, rather than adding =
-one-off NULL checks all over the path?
+The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me.
 
-> ---
->  drivers/char/virtio_console.c | 32 +++++++++++++++++++++++++++-----
->  1 file changed, 27 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.=
-c
-> index b1b1aaf43e07e..4c3aba0b82b3b 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
-> @@ -478,6 +478,8 @@ static struct port_buffer *get_inbuf(struct port *por=
-t)
->  	if (port->inbuf)
->  		return port->inbuf;
->=20
-> +	if (!port->in_vq)
-> +		return NULL;
->  	buf =3D virtqueue_get_buf(port->in_vq, &len);
->  	if (buf) {
->  		buf->len =3D min_t(size_t, len, buf->size);
-> @@ -559,6 +561,9 @@ static ssize_t __send_control_msg(struct ports_device=
- *portdev, u32 port_id,
->  	if (!use_multiport(portdev))
->  		return 0;
->=20
-> +	if (!portdev->c_ovq)
-> +		return 0;
-> +
->  	vq =3D portdev->c_ovq;
->=20
->  	spin_lock(&portdev->c_ovq_lock);
-> @@ -600,6 +605,8 @@ static void reclaim_consumed_buffers(struct port *por=
-t)
->  		/* Device has been unplugged.  vqs are already gone. */
->  		return;
->  	}
-> +	if (!port->out_vq)
-> +		return;
->  	while ((buf =3D virtqueue_get_buf(port->out_vq, &len))) {
->  		free_buf(buf, false);
->  		port->outvq_full =3D false;
-> @@ -1193,7 +1200,8 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size=
-_t count)
->  		return -EPIPE;
->=20
->  	/* If we don't have an input queue yet, we can't get input. */
-> -	BUG_ON(!port->in_vq);
-> +	if (!port->in_vq)
-> +		return -EPIPE;
->=20
->  	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
->  }
-> @@ -1955,6 +1963,9 @@ static void remove_vqs(struct ports_device *portdev=
-)
->  	struct virtqueue *vq;
->  	bool multiport =3D use_multiport(portdev);
->=20
-> +	if (!portdev->in_vqs)
-> +		return;
-> +
->  	virtio_device_for_each_vq(portdev->vdev, vq) {
->  		struct port_buffer *buf;
->  		unsigned int len;
-> @@ -1980,6 +1991,8 @@ static void remove_vqs(struct ports_device *portdev=
-)
->  	portdev->vdev->config->del_vqs(portdev->vdev);
->  	kfree(portdev->in_vqs);
->  	kfree(portdev->out_vqs);
-> +	portdev->in_vqs =3D NULL;
-> +	portdev->out_vqs =3D NULL;
->  }
->=20
->  static void virtcons_remove(struct virtio_device *vdev)
-> @@ -2203,7 +2216,7 @@ static int virtcons_freeze(struct virtio_device *vd=
-ev)
->=20
->  	virtio_reset_device(vdev);
->=20
-> -	if (use_multiport(portdev))
-> +	if (portdev->c_ivq && use_multiport(portdev))
->  		virtqueue_disable_cb(portdev->c_ivq);
->  	cancel_work_sync(&portdev->control_work);
->  	cancel_work_sync(&portdev->config_work);
-> @@ -2211,12 +2224,14 @@ static int virtcons_freeze(struct virtio_device *=
-vdev)
->  	 * Once more: if control_work_handler() was running, it would
->  	 * enable the cb as the last step.
->  	 */
-> -	if (use_multiport(portdev))
-> +	if (portdev->c_ivq && use_multiport(portdev))
->  		virtqueue_disable_cb(portdev->c_ivq);
->=20
->  	list_for_each_entry(port, &portdev->ports, list) {
-> -		virtqueue_disable_cb(port->in_vq);
-> -		virtqueue_disable_cb(port->out_vq);
-> +		if (port->in_vq) {
-> +			virtqueue_disable_cb(port->in_vq);
-> +			virtqueue_disable_cb(port->out_vq);
-> +		}
->  		/*
->  		 * We'll ask the host later if the new invocation has
->  		 * the port opened or closed.
-> @@ -2226,6 +2241,13 @@ static int virtcons_freeze(struct virtio_device *v=
-dev)
->  	}
->  	remove_vqs(portdev);
->=20
-> +	list_for_each_entry(port, &portdev->ports, list) {
-> +		port->in_vq =3D NULL;
-> +		port->out_vq =3D NULL;
-> +	}
-> +	portdev->c_ivq =3D NULL;
-> +	portdev->c_ovq =3D NULL;
-> +
->  	return 0;
->  }
->=20
-> --
-> 2.43.0
->
->
->
->
+Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+Tested on mainline b3b75d4f18c4 in arm64 QEMU/HVF with KASAN and
+preempt=none: before the patch, a request chaining 256 tables on a
+256-entry ring took 0.376 s and one chaining 1024 tables on a
+1024-entry ring took 1.484 s; with the patch the request was rejected.
+
+A reproducer is available on request.
+
+ drivers/vhost/vhost.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 241a2e2a6e24..c71f20e6c607 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -2829,7 +2829,7 @@ static int get_indirect(struct vhost_virtqueue *vq,
+ 			struct iovec iov[], unsigned int iov_size,
+ 			unsigned int *out_num, unsigned int *in_num,
+ 			struct vhost_log *log, unsigned int *log_num,
+-			struct vring_desc *indirect)
++			struct vring_desc *indirect, unsigned int *indirect_total)
+ {
+ 	struct vring_desc desc;
+ 	unsigned int i = 0, count, found = 0;
+@@ -2871,6 +2871,10 @@ static int get_indirect(struct vhost_virtqueue *vq,
+ 			       i, count);
+ 			return -EINVAL;
+ 		}
++		if (unlikely(++*indirect_total > USHRT_MAX + 1)) {
++			vq_err(vq, "Too many indirect descriptors in one chain\n");
++			return -E2BIG;
++		}
+ 		if (unlikely(!copy_from_iter_full(&desc, sizeof(desc), &from))) {
+ 			vq_err(vq, "Failed indirect descriptor: idx %d, %zx\n",
+ 			       i, (size_t)vhost64_to_cpu(vq, indirect->addr) + i * sizeof desc);
+@@ -2949,7 +2953,7 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
+ {
+ 	bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
+ 	struct vring_desc desc;
+-	unsigned int i, head, found = 0;
++	unsigned int i, head, found = 0, indirect_total = 0;
+ 	u16 last_avail_idx = vq->last_avail_idx;
+ 	__virtio16 ring_head;
+ 	int ret, access, c = 0;
+@@ -3013,7 +3017,7 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
+ 		if (desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_INDIRECT)) {
+ 			ret = get_indirect(vq, iov, iov_size,
+ 					   out_num, in_num,
+-					   log, log_num, &desc);
++					   log, log_num, &desc, &indirect_total);
+ 			if (unlikely(ret < 0)) {
+ 				if (ret != -EAGAIN)
+ 					vq_err(vq, "Failure detected "
+-- 
+2.53.0
+
