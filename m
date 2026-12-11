@@ -1,16 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.15
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.23
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797009549;
-	b=4QlSii9QXfA4pArda6CtKlxmWq4ndC6xPdidmjZ3keOzLmTawjG3TN+Y5KmPF0csnEBC
-	 OcG8Gtz3it/pY8hKwgG8qotiDcKy7NiLn7ZX8g+5zjP48rtu10YiQ+nbNuuvChxhgl0jg
-	 bF/RHnLtVg1h2wDAei+9wFM1NhqWyxqpBV2ACX74Z9UMHC4uJLZAod2CgRsNDeMCs7l0W
-	 ghOJrrmFbBSTm+DlN0dTvlL2sgMQqcjuhOodIbdhHOurvQBV1fvm+2Ue2r+w/PTbTjWZC
-	 iB90JEfDJmkIA+UFIceSNs5XPkRyaNDGBVxxhfRvFks1h/aZagJSOC/PLTzEvM6MUWg==
+	t=1797010044;
+	b=3Wb/7bgWxf3TZb6q6+/diFVejZiA7zOqFMp8Ih5Jpoq9UhfN9bjLf4NVa0brrLPKKIdp
+	 f9lkFyvxjFq1gtIHiNkja9a5uBWv9r2f0KGTstbeDGPhowDy/M9HTd55Tk92sv4RFImPi
+	 QNIFn2naDTdd2r9kJKJdHtOkAHKnwPWQprp1oyed4CdNvzvrVcZlFR+r6QIDuYK7l4Gkw
+	 Q0EASexlGkEQ+Yz9Y1JIIbbDnE18Hla57BlmwOAwpX2xj4vHtwCHZr1PMsfRiJBMBSGN+
+	 F3V1N+3ME6LEeYF+HTM+mU5NWOQF8Vy07uM7UmIfJXUqvrkbdy9pGL+1Rtm3JJVj7IA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010044;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:Date:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
 	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -23,70 +24,69 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=v45T8safBydKD1aKsPGS9Bwe0+OWcsurlIEl6pdouFQ=;
-	b=tfim8VvQYUto6BvO2dM8/MnUkYzBAs10poUB1Eo+QU0ellCHiL8KU+ySbV6YbIRUdW9g
-	 K6heIrJcDZHgf+OtjVeYTbz/7hzsqjY4NLCQuQayZlFtR8MuEy5MMJeL947QxFez/tGJZ
-	 sKBx3g7kmOruJhx5umVi85inxtp3JjvJw32PVyCLh3YcSpjDsJeZ9Lz6hR/D0YuTYs0g8
-	 dzhdEGP6qi2wRdE0601NkPv9ShDmApkcEaT4MBhffgXmstXr/bCHdiKglg1OHgy4fySpc
-	 jlWTlG2+x6SbNRfii+lMZABvmFt1EHpwnX+9itx7mx77GTJFnqVAFiUq8xkoC7/9rMQ==
+	bh=krqyeYsGXubrytVxtx92RsVYYfUkVwROFcI+o+J7wb0=;
+	b=EB0YTOdTUz9KwKwlxDE3+6f7VPOgr1JXNS9SWQU3Fj5YZD0rPmQOn9ZduH4EmXZU36lJ
+	 V3JsTdlH064zsHppNi5uLcZ+LmEjbVvIBOCQrBxZYh8bJVeZ2m8MtfR1V1qsjlsuf2ZUP
+	 qfVbbIjgY+8p2D+xdkopDnsH87xuHbxc3XIMKzzAiTdWEW2kOV0sO7qnFLAoN6Ng+hKYC
+	 FOXSoYmi0+pQ5v9z0be4oqTTwzIR3ZoS+J67IFJu3TX2UetSWU6Nx3ggFC1jzHiPsUmTT
+	 3hm/3KmrqxGLuCIDhBaaSoG9ltq2xjzY+wvlwTnYb0FJeE0p9/14wJIqBs5MrGmsVtQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hotmail.com;
 	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=SfPMBgdR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.15
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011015.outbound.protection.outlook.com [52.103.66.15])
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=MA3PzpUU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.23
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010023.outbound.protection.outlook.com [52.103.43.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD10606A325
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 17:19:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD10606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E386606A32D
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 17:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E386606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=SfPMBgdR
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=MA3PzpUU
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hhVcsbtzXU1PtMZvb0QHeO0unQOOW8mZwS3GflC0/0CDRcNP604PUigBwBgwWEUoRSbHsbqOOzYFgS2JU8RPPRmMFh4eJT31bM+3rtNcI0JbyxcpOODVfhxst7Sj0xxumo0IhkRv1M8sWUs8UwmHlPwSfi3twQYa7Gw4p+7WTJiz5nKqneRSBN9ln7ZI3yUJCkEq95PhXRFvwraaXqBKxNu2yMYLBIhw3R15Xh/GsmpoPQE9EjRYvCh3spmx9vJMBvkB624jLw1Y8DseYRDrhCRVXnse5fO5yGK46OueTOp4lc0gnKl6eVDxrofCq4z/B72HXO3wq5U6fP6+aLlfkQ==
+ b=B1tJbqeGIUvR0JvE8XuaYHtkMtqr8YP8wNFMYx7rXrwKz+Iu+oNTQqerQcVxYKIkcOMIeEMuhfK021KVG8krwS2vTsgDsyIqNPjxmP5aKnY76PlXHzZ00d5MheB0XZ89Z+iRMnHG+WTA9MYTHQLm3zrk22i+BreZ7x5XkVNfQ6J79pIY4Jmoojst/W7QdvU3JapJxdhFZR5GgimEC+O58LXFHyy6IMtREXU+eLebLLHqatvt97+L40W6b6kLtXGbWbVcF6LArvUy3P+PypbtwpS0bgmlHwTmga6Z2hXBb2WJ4y71tDAhBNZ4i9SdGNPdRauAUpZGx+RPrFatqvJtUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v45T8safBydKD1aKsPGS9Bwe0+OWcsurlIEl6pdouFQ=;
- b=GNTVIwdULLwFRze9s0UipYiPK8dfh8Iykb4K099kvbhuJMVll/AGQIG0yZlfZbHotOT2dSTnykRkQWd6gqbTr8NOhnKE3FWgwmBGzlp15cQVS2dPdcDqsEsmjzpbBUYlzL9PjpcSq77wObjoXZq93HbAf8vEGmG/aY9xd8ojs/BQtyqGcbRHn0xnPmA2ciX4x3JqdwSotzHlk6sCuUFYNFcjkHGHcBXy+AuLtvUN9igng5LQ5XzqH3f3KBTykDvMEPmYlIcS0PYFDWoc98OOe9tuHzWWnOZqrNX8/YDj53oRu4VEAOMKrEomhmsLmm3XzTIoBDz6EQ5mjZ8//VUGjw==
+ bh=krqyeYsGXubrytVxtx92RsVYYfUkVwROFcI+o+J7wb0=;
+ b=zExxZgerQKJ3XSZe/EDOvSJZh7NPVKRWSb6ZU57W3DNiT0ENYZnqCCKy+guILiEHUdcE+Y+x0o8A0M6d6d8HF7FQKAiVtmylLTDnbJKG9Ui8t9RHzgaPu60vw63F9dbIZl44ILpVtxKuvs+B6pVe0uk1E7ZNrBl0UwjK1nUVre+5FqPo/5+2o00lyEECdKq/8ZSGr1qfGtfpgCU8hxnT9IR3E/h+jyqtaZQOxLUcsnB6p19uA+SLpzx9AGY36xRTwcRaL0a/NEsuuE3uoAghYPRWWTtKbShUfw+N8zAOaNo3PoL9zptWA7ok081XxGIIPZLz8Mk2ou1sKdpEeNG+ww==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v45T8safBydKD1aKsPGS9Bwe0+OWcsurlIEl6pdouFQ=;
- b=SfPMBgdRcWezMTxSqoGhtvZaYxitWR+SCG5PeCBae685gesCJ73HFdDz1V7wqd+x4ldF7Q7SBuEwyHuH5O7DxH+JaArItjp1OkbVGtKND6XEI/57mRdJPJqY7KcJWDLr7Bgrl3suSMIFExLpFtZyWrhWQez/DnaNjhoW6o/ebYx92kiMcvs0d+FesbzcGzhkvMSE8FdbS9mS7qDr9Zwi1jDSrgpNkSEWdLk13U5nGaBuscaw9mOXyT2kOLjCbUALiwqzgHoPtNzqMr002iny9XqVKC1j/9VwX3+jzVrtdo8nmg1twMM5H51BonTaksQT0Kaw6ORDoydD2l+e5icc9A==
+ bh=krqyeYsGXubrytVxtx92RsVYYfUkVwROFcI+o+J7wb0=;
+ b=MA3PzpUUZtTixBxpJXUCzxQFplHjPTue1dbYEXgA9e4E5p8G2VdKfI2UbDUPhBR78MwSrH1EAOCZL5h3NGpPu5mt16NydMGeI2lASlmZVojJ2T/ECe7xb3pndhySeDqkRpJr3Vfj1h5qaQjrPcFtYNnIj7aZQ5A3UVhNTWlnqThFPdJoJzIHk68XOibKLkqbuziY3vTclzK/IO2tdY0m3ueIYl29EQTa662Q2LaYq73Sf/MjQ+BhD8PALzSmIfK9RuGBDYcN4F2nBgu1mGwrSJ7B/v2YlbLFefK6jjGwG7R3Dhs/i3oHDHA8Rw18CUSVMQhS8B3uzdTfcii7Wy3z5A==
 Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TYRPR01MB14093.jpnprd01.prod.outlook.com (2603:1096:405:223::8) with
+ by TYWPR01MB11137.jpnprd01.prod.outlook.com (2603:1096:400:3f4::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
- 2026 17:19:03 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
+ 2026 17:27:14 +0000
 Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
  ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
  ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:19:03 +0000
+ 17:27:14 +0000
 From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: [PATCH net] virtio_net: fix teardown and queue access after a failed
-	 restore
+Subject: Re: [PATCH v2] virtio: console: fix use-after-free after failed restore
 Message-ID:
- <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>, 
-	"Jason Wang" <jasowangio@gmail.com>
-Cc: "Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
-	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
-	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
-	<netdev@vger.kernel.org>, <virtualization@lists.linux.dev>
-Date: Fri, 11 Dec 2026 17:18:35 +0000
+ <OS3PR01MB10251322F3A3509BD10C03B60E7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <physicalmtea@gmail.com>
+Cc: <mst@redhat.com>, <amit@kernel.org>, 
+	<arnd@arndb.de>, <gregkh@linuxfoundation.org>, 
+	<virtualization@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261211042721.28865-1-physicalmtea@gmail.com>
+References: <20261211042721.28865-1-physicalmtea@gmail.com>
+Date: Fri, 11 Dec 2026 17:27:11 +0000
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0043.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:4::18) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-ClientProxiedBy: TPYP295CA0033.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::17) To OS3PR01MB10251.jpnprd01.prod.outlook.com
  (2603:1096:604:1e1::9)
 X-Microsoft-Original-Message-ID:
- <908b0f58-4711-4dcb-832f-501beb1cac58@milk.local>
+ <ed9af39e-205f-430f-97de-d8f927a060a5@milk.local>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -98,301 +98,334 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYRPR01MB14093:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9084bc13-0d91-416d-abf8-08df57aada9c
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYWPR01MB11137:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4747589a-8ed4-485a-71c7-08df57abff32
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|5072599009|22091999003|24121999003|55001999006|24021099003|25031999004|15080799012|12121999013|5062599005|41001999006|6090799003|25010399006|51005399006|8060799015|19110799012|3412199025|4302099013|440099028|1602099012|40105399003|12091999003|10035399007;
+	BCL:0;ARA:14566002|19110799012|22091999003|24121999003|25031999004|6090799003|41001999006|23021999003|15080799012|5072599009|8060799015|24021099003|55001999006|25010399006|51005399006|4140399003|4302099013|3412199025|440099028|1602099012|11031999003|12091999003|40105399003|10035399007|30101999006;
 X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?MjNFb0FhdXlaNWZmNy9yb0tNQ1dtOUpZR05uTUdMUnlncW54SEtFdUVGVG80?=
- =?utf-8?B?VjZkeDZRa0JnK1dnd1ZxY0xEblVVZlFMSjMvVVZmR1ROY3ljR3hsc1ljR04v?=
- =?utf-8?B?d0xFS0Rnd3gwNk4xdU4vbVFEZUNjbXVva1FVYlZ3bENNaTRLZnBsVHpzTXZX?=
- =?utf-8?B?QW5SSkNsd1RZUWxmZGpBWWVXbE9EbUlEcjhTT3h6cCtRSWpSNzJhVHJrOWMw?=
- =?utf-8?B?QkJNcVY1czZSNFhtL05QbVRrQnROTXo1M0IybmFaMkEvZE5UTEM5N0dneXlM?=
- =?utf-8?B?d2RWYlJMK0F6eXp1K0hSRkd0emZtVlM1RlJLQTJ6aFdFNVJuK1JRUFdZUDd5?=
- =?utf-8?B?Vk11SDE2SGxyWU9UYjBjeXFIV3ArRnVyb0pOOWIwcVZmdWk3RVFGakxmL3B6?=
- =?utf-8?B?dDFZZjNtM2w3K1hIYzRXVHk2V0l5dkJhQmwxMkEzWjY3ZnBiL1dRQTlSdDBi?=
- =?utf-8?B?S2gwdmdGUkN4cEtKd1BiNjBWNUpBWTNXZ0Nia0tlR1JZalVVU0FBT3h4ZlU0?=
- =?utf-8?B?ODVFL29rRVdHa29nczBKaDJHd0wwZkhPbUJZL1o1cFBJL1BPMTY0c1Y5UmdB?=
- =?utf-8?B?cS9EQUFDRHl6U3gxVzZNY1F1cTI0TVNSNXNTTmZBMnNDaE1uNmVYSlNOZjJ1?=
- =?utf-8?B?YmpLSnBxNVo3cGR6U1BuOENOV0wzWDhSOW1VdGRVZ1dTa0ZtYTQ0MjM2dTRR?=
- =?utf-8?B?d0dSQ3RiaG1oTnM0VGlGV08ybGVJakRXdURCRk5CV2RMaERTYlErWkg1OWlQ?=
- =?utf-8?B?dUc4dmZzdDB5cHpQQ2pmQVAwYXpJdENIYWt0ZkZKcW5CelFMUGdxSFdjTFo2?=
- =?utf-8?B?cHV3MCtjV21qWXNnVFQ3MVNxdG1nRkZlMTVDclFUQ1ljZW9sem1TK1EvVUJs?=
- =?utf-8?B?VFpOWHV0NW42cjZGS2xqbmE5QTlzUmVvSlpmbzlSY0pQWmpiRGl0VGJTWGkw?=
- =?utf-8?B?TDFpa1N5aWZxVjVxVjQ1TDk1ZktUSjZra0hOb2M0THYycFdWUStxYTgwWkN3?=
- =?utf-8?B?WE1QTlJvc2pJRTFHWGk3aDFKVm11VHlSN0h1QmF3ZDB2SDN1WnBJb2RVc3Jh?=
- =?utf-8?B?eHh0ZWJGK1ZmZ2x3T3pCblR3RVgxbHhMUW56SHEwVk9MUjltcWI3WFJvaTJ1?=
- =?utf-8?B?YnFCYU5LSDhKSDFKZnkzMHhibUdGTlpaVThMbzVURFdPbTZUM2pGSWtSUW9l?=
- =?utf-8?B?SDVpd0htSjY4VUQ4Y29wZ002Q0lZR2lqTUo3YkoraTN5WG1DRmJ4d1FORXBB?=
- =?utf-8?B?ZFBUQWtCN1RDNlRGM3BJcHFnbWo2QjVTbzREa0JLc0EzTU5JNTVyK09Zbi9E?=
- =?utf-8?B?VkdQbWxsTjBhUnJzTXhNRHEyakZ1U2plUTJyL0xpdGJkRW0vSk4rSzlZdHNC?=
- =?utf-8?B?NFZ3bnpFM1FsYUJpRVBFOGhVZjJlMHJrY2cwa0c3WXJHTUlpbXB2YldQWUtB?=
- =?utf-8?B?RUY1L3J0VnVYQ1hYNUh0SElpWnBqaHJpZ1ZTR3BXWksvNEtMbUVjanBjZlR1?=
- =?utf-8?B?aWxWRnhMSnRaTG9uZHBoY1VOZmkyTFFPcUdEczVueEs2YWRGdEZNTkVJRzlk?=
- =?utf-8?B?Rk1JN3I1UmEvZWx5WXg1YWxSa2gzMS9wRlFBYk1Qb3FBcHAzNjhkdmdJR29E?=
- =?utf-8?B?UnJ4cHh2NGM1MTVQZVlMcXVXeXBrVWpBTVllUVd4bzFlbCtHK3Raa3ppSmx4?=
- =?utf-8?Q?Lvifn0aAcqKyTpjSNo9S?=
+	=?utf-8?B?K296bzlrVVRyOFBCVVYycFMwcFB1dFowYm4raVlNWDRFb0lQUmdhNVhPTnZ3?=
+ =?utf-8?B?WWd4MjRPYThuOVFWbkhGRFN0Wm9xVVVvVHhwQk93anNtbEM4REhwWTVHVVQ0?=
+ =?utf-8?B?OHdNY29jejZUSHM0dlcrLzNYVk9pdHByb3NLbVFLeUR3QkVjdjZlM0w3MW1n?=
+ =?utf-8?B?OFlOTGFLa1p2TUZSU05PQU1MVWRTT2hhd3g3M2FCcE5LQm1qdHU5U0MzM0Fy?=
+ =?utf-8?B?QlFIeEh4WHdCQUMwbHJ1SUF5M0YxVDBxeTlkZTdlWGI2MHVBd3BLeGFlWnNu?=
+ =?utf-8?B?Y05kVkxNdHVSaVVCQzhhWUpTSzJ5SnhwaEtkOExFTDVmejlnMHlQZmMwOXRM?=
+ =?utf-8?B?L2tQT1d2N2lzV2FYaWI1R2h2aVBUbXZMa3ViYkNhcnNVcnZhYmQ1N21hT3VM?=
+ =?utf-8?B?Zjd5MHpTanRvbU54UkpHQWtuV040dW1tZWxqemRvYjJyL0V1US9GUGNFbFMz?=
+ =?utf-8?B?Nm1Ld3JHdVZ5VXlLdlRCNDFhNWZWbk5uS0pMN2t3Qm0zdkNtZWZWd0l4eGEv?=
+ =?utf-8?B?L2RIMDlVKzdrd3N0ZlR0bFBxRUJqQ3RsS1prbW12Nm52R2ZzditsblFiTGdu?=
+ =?utf-8?B?d2xSa0V6eHNIbE9qSFp2OGVNeW13L2E5TEtVVzBpZDEwZUxGS3RFekVwNkts?=
+ =?utf-8?B?dEc0U2dSNjRXYmNSRnRBS1VGN3ExRmh1K2Y4OXg1TGF6Uk9LRStqcEdGSXhV?=
+ =?utf-8?B?VStjVnlSQlYzdzhjalJ2WjUvNFFoVWNWTDhheW1hNTM4bE9abkVJdGNoalh0?=
+ =?utf-8?B?QVVCSGJ2K2JQeE5JREo5N054ZUpicC91aEs5aytGK1g3QU0ySlZ3L0xZSWtX?=
+ =?utf-8?B?dy92NnlwWnJNWWtMMmdJZlR5S0hiT0t3QnVhbjBwV1JoOG02WUE0V1U5U0RK?=
+ =?utf-8?B?a2RUR2lXTlgzYU9xM3hiY1BoZVNtRFRVTFhwM01tbjAzczhQNXVvbWpLNHZJ?=
+ =?utf-8?B?RC9vTTRTYW5KVHBTZ0JYRFB4VjRsWHE3MlhCOXU4cktMcFh3M0JPdUdMUkZQ?=
+ =?utf-8?B?UFIzbTEvMmZaTmxmSFNGUFNHWDYvbmFhTHRTblpFRDloNVdIVjdVOEI2eXh2?=
+ =?utf-8?B?WTQ2TDZLSE9kWWxlRkU3cEllbjEvb0V0Rk9yZ0UwV2lIcW5IeWQ4dnFyZVlo?=
+ =?utf-8?B?VklMQ2NJSDliUllSRnhGbE5sR0xyajV2Z0pLNTZOZjVhdXpkd09QVDBIbUJ5?=
+ =?utf-8?B?eis1R08rYWlJa05iTGFnM0VlYlpyMHdrS3kycVdqSDYrY3JkUU9MdUdsMnJJ?=
+ =?utf-8?B?UkJhSkthUzBvYlZDaytWUmFzQlZGVjJNRHk4Ym1qcSs0amZqdXJLVlpacEg5?=
+ =?utf-8?B?SEtMa3NNdXQwL3BlMncwekZTRFgrVS9sU1dEeHNnbEpPaTZTb2dPT1FGWkFp?=
+ =?utf-8?B?dm9NTkk5Nzg2TWFscjhlSWx3WjVxNGF4cmpSLzVObkNlNmZUVVdPZmJsMWxw?=
+ =?utf-8?B?ekYzZEJZdFFQOFd1Z2d2RjNLL0FqckQ1TVhOZ1J1ekdZSzU0eXd0WW54bjJj?=
+ =?utf-8?B?M1pIREJaZ0g1blVIb3NEQzBDdEpUUTFpTHNRclVqYmtQc3Y3SVdhSWRhZEdO?=
+ =?utf-8?B?MW1rcXJXTmFXV0NDSFlBemJXZjd4ZWVwSUdBUGxyWnFlckVXamhXSFRSdWlZ?=
+ =?utf-8?B?RTR5U1krNkExVGVrQ1lSeHVXeWFFanJIc3VuWk1tbTJvSEsyYklKbjA2cTJC?=
+ =?utf-8?Q?aj5FU9TI/K4v4LmycRSB?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VHpUamFlSFNRQXozSm9XRDRoRi92QnQ1MFQwQlFWTjJJRXdFNCs1a2Iwa3Qy?=
- =?utf-8?B?L0lmWjEzOE5kL1RpQk1NWjNqYVAzWGlPdEF5K2JZVzdSbHpyeUFKRWYzU2pI?=
- =?utf-8?B?ZFFVekhVTnZUNnJ6elRCYkUwVGVMZTdMZlVlTGRlQ3lhc1R0OE5MSHFQVklt?=
- =?utf-8?B?ZXFnR3VVckVRODcwWUx4ZEZ3KzdxTWpRMHloQlFlQTB5ekpMVEJUY2U2VENY?=
- =?utf-8?B?OGduQ3Vua0U3cU52ZExxR2l0cG1rQmdDZG5GUzBHOGNSNFhJd3pKMklZSnBP?=
- =?utf-8?B?UlNSZk5taW1HK2NpYUZHclFKUUd1Y2FCYjN6a2EzeFVuc3RhTC9Ubk5DNzJq?=
- =?utf-8?B?ZFBIOTloUGlGWjJVaitGTmdMellDQmQzd3hBRjF4Uit0dTlLNmhjSWFvN0xY?=
- =?utf-8?B?WDQrWWhzemZ3clV5V3huem8zNElxay9XNUUwOWEwQzBFQTFINGpndVRqcEZF?=
- =?utf-8?B?Nnh5YkVNdWNUZnAzdUczWTg0djNLbU1ha3NCNi9yd1oyUjdKa3JOR1gzemIv?=
- =?utf-8?B?T3JMaEFqOGtveDFEUUQyVnJCcmlMaXZlNVpkY0R0OEtlQnFtMncyU3c5TmJx?=
- =?utf-8?B?TVNwcTEwanFKeGRNaExkMXBqL3BVZDJmbWZjano3UFBCZ3BaaGJBR2dsYmNI?=
- =?utf-8?B?aFl3ZDlvcWU1S3NBVG1rYU55cUR5S1lUUkRuRmZFQW1xVHJ1aVpudmIvcTMr?=
- =?utf-8?B?b0dVNGwzTmFDV3hVMU4xazlUWUZ6Nkh4K1UwclVxaFpKTGpmdG54elVKUitP?=
- =?utf-8?B?VG44amw3RUJmajRiVXdncE9lYmU2ckN3SU9OY2lkajkyY29aYWNQWkV4eDBu?=
- =?utf-8?B?TXhYMjJTUVRoU09YSGdwcFFFaTJWK0FnamtHamp0S2hSLytFNGR6WThHZWg0?=
- =?utf-8?B?TGVDRHVnT1RQQjJnUTIxTWhnc2dNVmRPUnZHd1hSdmxxQ0ZNN09YOC9sOURR?=
- =?utf-8?B?bWtKTUtpWEExbDZxN2JwK3dlV1U2WkNVdW1jemtSOERLQzJCSkM0dEQzN3lQ?=
- =?utf-8?B?M0xQeS9DZzFPT21HVTg0TmVVNUlLalhEVVRSb3FsZDk0YVRkTU53aDVSWDdK?=
- =?utf-8?B?TCttMmRTcWRUaW5jdFJqV0wzUno2L293VTRxQzRBUTB2Tkc1S214UEdFTnNB?=
- =?utf-8?B?ZlpqZ2hZWCtPNXo0Tm0zZGFubXhhMS9NczRIUjlScmN4dzZxeGZxbWtKSXpW?=
- =?utf-8?B?clZJY2dHQytwcUxiUnJiUFduNmFrdVlReE5XdmlqN2N2T0xmMDdiU0tsaGpR?=
- =?utf-8?B?bkpVNWoybHRKbkdTeTE0N2ZBTXpaRkdwSVBFRWJIUXoyVUU1OTVZTFBDY2ZW?=
- =?utf-8?B?WGxLcGZYS2NHcnc0QjM0N0h2ZVhOOVcvSlFCQ2tiSkRZQzkvcElCNFRBVDg1?=
- =?utf-8?B?QTZFTnNtZGRTVDhUVk56SkpLdXJiTEhCMW5OWndFUndxc2F5V1dNRmVWclNO?=
- =?utf-8?B?eU4yYVRrSEZ5Y0p0YUd6SGZma2xxTkZmdGlUaXRXcFFCa2xzWE1Dd2luZE9k?=
- =?utf-8?B?czBhTWxtSngyN3YxOUtaY2J2d0sxa2ljU3lYd05Oa2p3Vnliek1xclpvTFph?=
- =?utf-8?B?RHEzQjUxc1REcGQ0WFdPdldkcTRLWG9lWnVFVExLS0kzOThVWlBwaW5WNGR2?=
- =?utf-8?B?cXROcHQ4Yms4KzhrUWUwcUh6ZWc4RTRlb3FqNERXMXhZZkhMbldjWlUybzBD?=
- =?utf-8?B?Wm5FdkFlYnUwNi85S24yRzdic0ZESlFEMjB6SlBRV08xTHZmNy9COExVY1ox?=
- =?utf-8?B?d1NUQVloNzRkN2NXY1BRc3RTcGZRSmxxVmtFRmlzUkNIa2czN0ZpQmk4T1Ri?=
- =?utf-8?B?b1JWcURRYXhOM3BGQXAxY1NCNlpJS21QaVFMWDFZM3JROC9hQ1JJa1pQRy9I?=
- =?utf-8?B?U0RIc3d4ZjJ5WndLNW9tbjMwSE1KbW1BTXp6NDR2Z1dNSFE9PQ==?=
+	=?utf-8?B?LzZVdmFqdFNMNXlvaFpUVy9VUkNaVUltU3ZCNzNyeE1wSzhlRXBwU3NKbE5U?=
+ =?utf-8?B?OUx5aWpUeG1HZUU4R0FSS0ZGQThXU2VUR3c4dVVxTkwzSEFlYzQ3Rjg1czFX?=
+ =?utf-8?B?cDRZcEhiQ1ZKeUs1VnpPSDRmVzg0cHNwazJBVUlmMW9mVjlPbzlveTF3Vzhq?=
+ =?utf-8?B?MU9kd2YyWG03OUh5UjhYYURML1AvNk1MakRpNFpCUUw5djl6T1IrcnJZUWI4?=
+ =?utf-8?B?bXVjT3RvTjZyUU1meWxHUEVKT1hmRGk5Szh1bGthQTFpTzE1TWJGVzZnVWcx?=
+ =?utf-8?B?VTNKMm16L0wvRmdnbmlxR3lUUjJGOGFUdTFlV0lORnU2ME5Remo1RjRxNDE0?=
+ =?utf-8?B?OGxlSjRZYnVrMWQ5UmNJRHNQeEFEaDV5cE5adEhzUlJqMGNVRGlIYkg5RHRD?=
+ =?utf-8?B?QkxqTHZWVS9HeVZvK3FTZGRBQ1lPdXFieFFWTFJzVkxINjl0c3UxRFJKdGtN?=
+ =?utf-8?B?MHRGTDhlcGx4cHE5NFZOVDdxbVpPMkhjTFhROVpiZ0ZvdUVQQlY5MitFQ1hQ?=
+ =?utf-8?B?OUdsOHlqTklNbGNiWkFneGozZG1aVDhNWFZJbnNkRHJwZGpzWXloZHdCeE83?=
+ =?utf-8?B?OENIT0RiU29sTkc1Uk1hQ0ZsOEFVQmNTWnU0ejd4VDBmeXRJNnRhWXhZN0Y4?=
+ =?utf-8?B?OE1yUGVNeHBKQjUvbjBvbTV3eVVpN3hWcTEvS1F6ZVhvWHZCSG94RmdHU3o2?=
+ =?utf-8?B?bnMzNmt5OTEyeW1jbXVLM3NhbWtFSm4zSDVVR3JlQ2tBOFMwenQ5VGx0RW5q?=
+ =?utf-8?B?ZEdzNWNPREdOQ3J4QW5OSTFHcnVPUUtBY0Joazg2YTNTd2tHTllzS24rU0Mx?=
+ =?utf-8?B?VEtoWUJvMlloeFovbnlJMDV2bU9BcHFZTllYM1pRZkR6c0NjLy9CUmRiRDUr?=
+ =?utf-8?B?S09QcFN5d1dVRzJaTFkzOUdaaDRTaFN3TSthK1d4K1ZGYXA4UlpGUm1VSmFL?=
+ =?utf-8?B?QzRoNDVLMml3VERHcjFQTll4OGNkOHEvd25CYjF5b2FLQ0tzQ1FqUEZaOXNa?=
+ =?utf-8?B?dGRoQWhBMWsybDkrbFJGYnQ3bUpYSElMc05DTndmc3V4cVV3ZERTVDEvaHVS?=
+ =?utf-8?B?YXpPdHhlTGI4ZndZQ1dDRkovQnc2RktZUkh4WFBGcitJd09Rejd0eFRwNkVO?=
+ =?utf-8?B?ZGV0YXNIendGOTVRUStmcFRPQTVwWTVlRUMxbm1lbXhqdkNqajlpR0h4NHpJ?=
+ =?utf-8?B?dS9pU1pvaml5cHFFNWI3TFg5YlRKeFE2S3pESzhEb2RPTzYwa1U3Ni9lSk5T?=
+ =?utf-8?B?V3pWRUtuQk1EM2tQckQ5YXI0Zkc2b3c5VDhIZzY3enhYWHM3RnRmdUc2eWVl?=
+ =?utf-8?B?UVpKRnVRTUdYa1RKUHB0Q2x5ajRwMVhvSnArTTFaRTVCVXVtVlZQWFhkcCt2?=
+ =?utf-8?B?ZjRnTG5QaWhubitlR0VXQVh5K0loL1BmOFV6MGR6OGR0Z0ZPM2RkdldWTUkw?=
+ =?utf-8?B?NnZ6RGNMTjREZnpuaGF2NHd6MW96VHQ5YjBVL09YR0xDcDJwL29NRjc5R251?=
+ =?utf-8?B?dmc0S1I3ZEtJK2p1YTJ2YTc4WDJaV21pQzNQMU9aUG1SbGJvRVZhaFlYUWIw?=
+ =?utf-8?B?QmtRaVd6Tk5scmJWUDFTc2JDR0FJTHpEZDZ6eE54OSt0MjRaSmNGc0ZjQUFw?=
+ =?utf-8?B?L25kY2FhekJNS3RiVFJEVm15MDZnQSthMFdxSjJ2NVNNaTJ2RTNKWnBDRUEz?=
+ =?utf-8?B?SzQ1dDJHNU00QWNaVVdheUw0RVpuWDRVNEZxd0tiaE9kVWlOTy8vY1lzZFZQ?=
+ =?utf-8?B?aXJZYzF4MVp0V0xvUHpCM2I1NW9aWldhWEdMakljRnhGSXZGcTdOVHhxTi9B?=
+ =?utf-8?B?NmxYWGsyQkowbWZwMmpuNmc4YmYxaE5vZlFwTUpBVXZpaG50WlFlOWRzL0dT?=
+ =?utf-8?B?Yk5vVk1oa0I2Vlp0MGpycUhnZ21UYmQyZGNhcmE1WE1EVXc9PQ==?=
 X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9084bc13-0d91-416d-abf8-08df57aada9c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4747589a-8ed4-485a-71c7-08df57abff32
 X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:19:03.5305
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:27:14.4202
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB14093
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB11137
 
-If restore fails, the netdev stays registered, but freeze has already
-freed the queue arrays and removed the CPU hotplug instances. Reading
-/proc/net/dev then reads the freed rq/sq, and unbinding the driver
-removes the hotplug instances again and oopses.
+> virtcons_freeze() tears down all virtqueues via remove_vqs(), which
+> deletes the virtqueues and frees portdev->in_vqs and portdev->out_vqs,
+> but leaves port->in_vq, port->out_vq, portdev->c_ivq, portdev->c_ovq,
+> portdev->in_vqs, and portdev->out_vqs dangling.
+>
+> If resume/thaw fails -- either in virtcons_restore() when init_vqs()
+> fails, or earlier before virtcons_restore() is called -- the device
+> remains bound with pm_freezing still set and no virtqueues. Subsequent
+> virtcons_freeze() or virtcons_remove() calls then dereference the freed
+> virtqueues, double-free in_vqs/out_vqs, or call del_vqs() again. After
+> tasks thaw, char-device file operations and HVC get_chars() can also reac=
+h
+> the stale queue pointers.
+>
+> Reuse the existing pm_freezing state to skip repeated teardown in
+> virtcons_freeze() and remove_vqs() in virtcons_remove(). Clear the
+> cached queue pointers under their respective locks in remove_vqs() (and
+> on init_vqs() failure), guard the low-level queue accessors
+> (get_inbuf(), reclaim_consumed_buffers(), __send_control_msg()), use
+> portdev->vdev instead of port->out_vq->vdev in port_fops_splice_write(),
+> and drop the stale BUG_ON(!port->in_vq) in get_chars().
+>
+> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to=
+ support S4")
+> Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 
-The netdev is only detached in virtnet_freeze_down(), so treat a
-detached netdev as already torn down in freeze, remove and close.
-remove still resets the device.
+This patch is still quite intrusive, but I couldn't find a simpler way to h=
+andle it.
 
-Clear rq, sq and ctrl when freed, and check them in the callbacks a
-detached netdev can still get. Refuse XDP TX and XSK wakeup while
-detached.
+I tried pm_freezing instead of the NULL checks, and it didn't make the patc=
+h simpler.
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support =
-S4")
-Fixes: 8017c279196a ("net/virtio-net: Convert to hotplug state machine")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiaming Fan <fan.jiaming@hotmail.com>
----
-Found while looking at the virtio_console fix for the same failure:
-https://lore.kernel.org/all/20261211042721.28865-1-physicalmtea@gmail.com/
+virtio_blk (0739c2c6a015) and vsock (2a24ba1694f1) had the same kind of bug=
+. I just sent a fix for virtio_net as well:
+https://lore.kernel.org/all/OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01=
+MB10251.jpnprd01.prod.outlook.com/
 
-Reproduced with failslab during a hibernation test cycle
-(pm_test=3Ddevices) on QEMU virtio-net-pci with KASAN. After a failed
-restore, stats reads, ip link up/down, unbind and a second hibernation
-cycle run without warnings.
+Each driver has to find these paths by hand. The core doesn't say what stat=
+e a driver is in after a failed restore, or what remove() can assume.
 
-Not covered: readers racing with freeze, and XDP/XSK across
-hibernation.
+Stefano suggested a core helper back then:
+https://lore.kernel.org/all/auSZtMqcTz3r1nRk@sgarzare-redhat/
 
- drivers/net/virtio_net.c | 50 +++++++++++++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 8 deletions(-)
+Maybe it's worth sorting this out in the core? It can be separate from this=
+ fix.
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 1cd64f9e12e7..5372e226070b 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1508,7 +1508,7 @@ static int virtnet_xsk_wakeup(struct net_device *dev,=
- u32 qid, u32 flag)
- {
- 	struct virtnet_info *vi =3D netdev_priv(dev);
-=20
--	if (!netif_running(dev))
-+	if (!netif_running(dev) || !netif_device_present(dev))
- 		return -ENETDOWN;
-=20
- 	if (qid >=3D vi->curr_queue_pairs)
-@@ -1638,6 +1638,9 @@ static int virtnet_xdp_xmit(struct net_device *dev,
- 	int ret;
- 	int i;
-=20
-+	if (!netif_device_present(dev))
-+		return -ENXIO;
-+
- 	/* Only allow ndo_xdp_xmit if XDP is loaded on dev, as this
- 	 * indicate XDP resources have been successfully allocated.
- 	 */
-@@ -3616,6 +3619,9 @@ static bool virtnet_send_command_reply(struct virtnet=
-_info *vi, u8 class, u8 cmd
- 	/* Caller should know better */
- 	BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
-=20
-+	if (!vi->ctrl)
-+		return false;
-+
- 	mutex_lock(&vi->cvq_lock);
- 	vi->ctrl->status =3D ~0;
- 	vi->ctrl->hdr.class =3D class;
-@@ -3721,7 +3727,7 @@ static void virtnet_stats(struct net_device *dev,
- 	unsigned int start;
- 	int i;
-=20
--	for (i =3D 0; i < vi->max_queue_pairs; i++) {
-+	for (i =3D 0; vi->rq && i < vi->max_queue_pairs; i++) {
- 		u64 tpackets, tbytes, terrors, rpackets, rbytes, rdrops;
- 		struct receive_queue *rq =3D &vi->rq[i];
- 		struct send_queue *sq =3D &vi->sq[i];
-@@ -3855,6 +3861,9 @@ static int virtnet_close(struct net_device *dev)
- 	struct virtnet_info *vi =3D netdev_priv(dev);
- 	int i;
-=20
-+	if (!netif_device_present(dev))
-+		return 0;
-+
- 	/* Prevent the config change callback from changing carrier
- 	 * after close
- 	 */
-@@ -5685,26 +5694,30 @@ static void virtnet_get_queue_stats_rx(struct net_d=
-evice *dev, int i,
- 				       struct netdev_queue_stats_rx *stats)
- {
- 	struct virtnet_info *vi =3D netdev_priv(dev);
--	struct receive_queue *rq =3D &vi->rq[i];
- 	struct virtnet_stats_ctx ctx =3D {0};
-=20
-+	if (!vi->rq)
-+		return;
-+
- 	virtnet_stats_ctx_init(vi, &ctx, (void *)stats, true);
-=20
- 	virtnet_get_hw_stats(vi, &ctx, i * 2);
--	virtnet_fill_stats(vi, i * 2, &ctx, (void *)&rq->stats, true, 0);
-+	virtnet_fill_stats(vi, i * 2, &ctx, (void *)&vi->rq[i].stats, true, 0);
- }
-=20
- static void virtnet_get_queue_stats_tx(struct net_device *dev, int i,
- 				       struct netdev_queue_stats_tx *stats)
- {
- 	struct virtnet_info *vi =3D netdev_priv(dev);
--	struct send_queue *sq =3D &vi->sq[i];
- 	struct virtnet_stats_ctx ctx =3D {0};
-=20
-+	if (!vi->sq)
-+		return;
-+
- 	virtnet_stats_ctx_init(vi, &ctx, (void *)stats, true);
-=20
- 	virtnet_get_hw_stats(vi, &ctx, i * 2 + 1);
--	virtnet_fill_stats(vi, i * 2 + 1, &ctx, (void *)&sq->stats, true, 0);
-+	virtnet_fill_stats(vi, i * 2 + 1, &ctx, (void *)&vi->sq[i].stats, true, 0=
-);
- }
-=20
- static void virtnet_get_base_stats(struct net_device *dev,
-@@ -6188,10 +6201,16 @@ static int virtnet_xdp_set(struct net_device *dev, =
-struct bpf_prog *prog,
-=20
- static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
-+	struct virtnet_info *vi =3D netdev_priv(dev);
-+
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
-+		if (!vi->rq)
-+			return xdp->prog ? -ENODEV : 0;
- 		return virtnet_xdp_set(dev, xdp->prog, xdp->extack);
- 	case XDP_SETUP_XSK_POOL:
-+		if (!vi->rq)
-+			return xdp->xsk.pool ? -ENODEV : 0;
- 		return virtnet_xsk_pool_setup(dev, xdp);
- 	default:
- 		return -EINVAL;
-@@ -6384,6 +6403,9 @@ static void virtnet_free_queues(struct virtnet_info *=
-vi)
- 	kfree(vi->rq);
- 	kfree(vi->sq);
- 	kfree(vi->ctrl);
-+	vi->rq =3D NULL;
-+	vi->sq =3D NULL;
-+	vi->ctrl =3D NULL;
- }
-=20
- static void _free_receive_bufs(struct virtnet_info *vi)
-@@ -6604,8 +6626,10 @@ static int virtnet_alloc_queues(struct virtnet_info =
-*vi)
-=20
- err_rq:
- 	kfree(vi->sq);
-+	vi->sq =3D NULL;
- err_sq:
- 	kfree(vi->ctrl);
-+	vi->ctrl =3D NULL;
- err_ctrl:
- 	return -ENOMEM;
- }
-@@ -6646,6 +6670,8 @@ static ssize_t mergeable_rx_buffer_size_show(struct n=
-etdev_rx_queue *queue,
- 	struct ewma_pkt_len *avg;
-=20
- 	BUG_ON(queue_index >=3D vi->max_queue_pairs);
-+	if (!vi->rq)
-+		return -ENODEV;
- 	avg =3D &vi->rq[queue_index].mrg_avg_pkt_len;
- 	return sprintf(buf, "%u\n",
- 		       get_mergeable_buf_len(&vi->rq[queue_index], avg,
-@@ -7233,8 +7259,10 @@ static void remove_vq_common(struct virtnet_info *vi=
+> ---
+> Link to v1: https://lore.kernel.org/r/20260416233753.134082-1-physicalmte=
+a@gmail.com
+>
+> Reproduction note:
+> The issue was originally observed intermittently during hibernation, but =
+I
+> have not been able to reproduce it again through the normal runtime path.=
+ The
+> current reproduction uses fault injection to force init_vqs() to fail. Th=
+is
+> should therefore be treated as directed validation of the failure path, n=
+ot
+> as a natural runtime reproduction.
+>
+> Changes in v2:
+> - Rebase onto linux-next, where pm_freezing already guards put_chars()
+>   and __send_to_port().
+> - Reuse pm_freezing to short-circuit repeated virtcons_freeze() and skip
+>   remove_vqs() in virtcons_remove(), avoiding scattered per-vq checks in
+>   virtcons_freeze() and preventing duplicate del_vqs() calls.
+> - Drop unnecessary/policy hunks (port_fops_open(), wait_port_writable(),
+>   fill_readbuf(), control_work_handler()).
+> - Clear and rebind queue pointers under their respective locks
+>   (inbuf_lock, outvq_lock, c_ovq_lock) and read portdev->c_ovq inside
+>   c_ovq_lock.
+> - Use port->portdev->vdev in port_fops_splice_write() instead of
+>   dereferencing port->out_vq->vdev.
+> - Drop BUG_ON(!port->in_vq) in get_chars() so it returns 0 via
+>   fill_readbuf() instead of hanging up the HVC tty with -EPIPE.
+>
+>  drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++++++++++--=
+------
+>  1 file changed, 41 insertions(+), 9 deletions(-)
+>
+> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.=
+c
+> index 019bcae81af5..7b3974f7df26 100644
+> --- a/drivers/char/virtio_console.c
+> +++ b/drivers/char/virtio_console.c
+> @@ -477,6 +477,8 @@ static struct port_buffer *get_inbuf(struct port *por=
+t)
+>=20
+>  	if (port->inbuf)
+>  		return port->inbuf;
+> +	if (!port->in_vq)
+> +		return NULL;
+>=20
+>  	buf =3D virtqueue_get_buf(port->in_vq, &len);
+>  	if (buf) {
+> @@ -559,9 +561,12 @@ static ssize_t __send_control_msg(struct ports_devic=
+e *portdev, u32 port_id,
+>  	if (!use_multiport(portdev))
+>  		return 0;
+>=20
+> -	vq =3D portdev->c_ovq;
+> -
+>  	spin_lock(&portdev->c_ovq_lock);
+> +	vq =3D portdev->c_ovq;
+> +	if (!vq) {
+> +		spin_unlock(&portdev->c_ovq_lock);
+> +		return -ENODEV;
+> +	}
+>=20
+>  	portdev->cpkt.id =3D cpu_to_virtio32(portdev->vdev, port_id);
+>  	portdev->cpkt.event =3D cpu_to_virtio16(portdev->vdev, event);
+> @@ -596,8 +601,8 @@ static void reclaim_consumed_buffers(struct port *por=
+t)
+>  	struct port_buffer *buf;
+>  	unsigned int len;
+>=20
+> -	if (!port->portdev) {
+> -		/* Device has been unplugged.  vqs are already gone. */
+> +	if (!port->portdev || !port->out_vq) {
+> +		/* Device has been unplugged or vqs are already gone. */
+>  		return;
+>  	}
+>  	while ((buf =3D virtqueue_get_buf(port->out_vq, &len))) {
+> @@ -935,6 +940,7 @@ static ssize_t port_fops_splice_write(struct pipe_ino=
+de_info *pipe,
+>  				      size_t len, unsigned int flags)
+>  {
+>  	struct port *port =3D filp->private_data;
+> +	struct ports_device *portdev =3D READ_ONCE(port->portdev);
+>  	struct sg_list sgl;
+>  	ssize_t ret;
+>  	struct port_buffer *buf;
+> @@ -952,7 +958,9 @@ static ssize_t port_fops_splice_write(struct pipe_ino=
+de_info *pipe,
+>  	 * regular pages to dma pages. And alloc_buf and free_buf must
+>  	 * support allocating and freeing such a list of dma-buffers.
+>  	 */
+> -	if (is_rproc_serial(port->out_vq->vdev))
+> +	if (!portdev)
+> +		return -ENODEV;
+> +	if (is_rproc_serial(portdev->vdev))
+>  		return -EINVAL;
+>=20
+>  	pipe_lock(pipe);
+> @@ -1203,9 +1211,6 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size=
+_t count)
+>  	if (!port)
+>  		return -EPIPE;
+>=20
+> -	/* If we don't have an input queue yet, we can't get input. */
+> -	BUG_ON(!port->in_vq);
+> -
+>  	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
+>  }
+>=20
+> @@ -1950,7 +1955,9 @@ static int init_vqs(struct ports_device *portdev)
+>=20
+>  free:
+>  	kfree(portdev->out_vqs);
+> +	portdev->out_vqs =3D NULL;
+>  	kfree(portdev->in_vqs);
+> +	portdev->in_vqs =3D NULL;
+>  	kfree(vqs_info);
+>  	kfree(vqs);
+>=20
+> @@ -1964,8 +1971,21 @@ static const struct file_operations portdev_fops =
+=3D {
+>  static void remove_vqs(struct ports_device *portdev)
+>  {
+>  	struct virtqueue *vq;
+> +	struct port *port;
+>  	bool multiport =3D use_multiport(portdev);
+>=20
+> +	spin_lock_irq(&portdev->ports_lock);
+> +	list_for_each_entry(port, &portdev->ports, list) {
+> +		spin_lock(&port->inbuf_lock);
+> +		port->in_vq =3D NULL;
+> +		spin_unlock(&port->inbuf_lock);
+> +
+> +		spin_lock(&port->outvq_lock);
+> +		port->out_vq =3D NULL;
+> +		spin_unlock(&port->outvq_lock);
+> +	}
+> +	spin_unlock_irq(&portdev->ports_lock);
+> +
+>  	virtio_device_for_each_vq(portdev->vdev, vq) {
+>  		struct port_buffer *buf;
+>  		unsigned int len;
+> @@ -1980,6 +2000,7 @@ static void remove_vqs(struct ports_device *portdev=
 )
- static void virtnet_remove(struct virtio_device *vdev)
- {
- 	struct virtnet_info *vi =3D vdev->priv;
-+	bool frozen =3D !netif_device_present(vi->dev);
-=20
--	virtnet_cpu_notif_remove(vi);
-+	if (!frozen)
-+		virtnet_cpu_notif_remove(vi);
-=20
- 	/* Make sure no work handler is accessing the device. */
- 	flush_work(&vi->config_work);
-@@ -7246,7 +7274,10 @@ static void virtnet_remove(struct virtio_device *vde=
+>  				;
+>  			while (virtqueue_detach_unused_buf(vq))
+>  				;
+> +			portdev->c_ovq =3D NULL;
+>  			spin_unlock(&portdev->c_ovq_lock);
+>  		} else {
+>  			flush_bufs(vq, true);
+> @@ -1988,9 +2009,12 @@ static void remove_vqs(struct ports_device *portde=
 v)
-=20
- 	net_failover_destroy(vi->failover);
-=20
--	remove_vq_common(vi);
-+	if (frozen)
-+		virtio_reset_device(vdev);
-+	else
-+		remove_vq_common(vi);
-=20
- 	free_netdev(vi->dev);
- }
-@@ -7255,6 +7286,9 @@ static __maybe_unused int virtnet_freeze(struct virti=
-o_device *vdev)
- {
- 	struct virtnet_info *vi =3D vdev->priv;
-=20
-+	if (!netif_device_present(vi->dev))
-+		return 0;
-+
- 	virtnet_cpu_notif_remove(vi);
- 	virtnet_freeze_down(vdev);
- 	remove_vq_common(vi);
-
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
---=20
-2.56.1
-
-
+>  		}
+>  		cond_resched();
+>  	}
+> +	portdev->c_ivq =3D NULL;
+>  	portdev->vdev->config->del_vqs(portdev->vdev);
+>  	kfree(portdev->in_vqs);
+> +	portdev->in_vqs =3D NULL;
+>  	kfree(portdev->out_vqs);
+> +	portdev->out_vqs =3D NULL;
+>  }
+>=20
+>  static void virtcons_remove(struct virtio_device *vdev)
+> @@ -2032,7 +2056,8 @@ static void virtcons_remove(struct virtio_device *v=
+dev)
+>  	 * have to just stop using the port, as the vqs are going
+>  	 * away.
+>  	 */
+> -	remove_vqs(portdev);
+> +	if (!portdev->pm_freezing)
+> +		remove_vqs(portdev);
+>  	kfree(portdev);
+>  }
+>=20
+> @@ -2191,6 +2216,8 @@ static int virtcons_freeze(struct virtio_device *vd=
+ev)
+>  	unsigned long flags;
+>=20
+>  	portdev =3D vdev->priv;
+> +	if (portdev->pm_freezing)
+> +		return 0;
+>=20
+>  	/*
+>  	 * Block TX paths (put_chars, __send_to_port) before resetting the
+> @@ -2255,8 +2282,13 @@ static int virtcons_restore(struct virtio_device *=
+vdev)
+>  	virtio_device_ready(portdev->vdev);
+>=20
+>  	list_for_each_entry(port, &portdev->ports, list) {
+> +		spin_lock_irq(&port->inbuf_lock);
+>  		port->in_vq =3D portdev->in_vqs[port->id];
+> +		spin_unlock_irq(&port->inbuf_lock);
+> +
+> +		spin_lock_irq(&port->outvq_lock);
+>  		port->out_vq =3D portdev->out_vqs[port->id];
+> +		spin_unlock_irq(&port->outvq_lock);
+>=20
+>  		fill_queue(port->in_vq, &port->inbuf_lock);
+>=20
+> --
+> 2.34.1
+>
