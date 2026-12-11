@@ -1,92 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.23
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797010044;
-	b=3Wb/7bgWxf3TZb6q6+/diFVejZiA7zOqFMp8Ih5Jpoq9UhfN9bjLf4NVa0brrLPKKIdp
-	 f9lkFyvxjFq1gtIHiNkja9a5uBWv9r2f0KGTstbeDGPhowDy/M9HTd55Tk92sv4RFImPi
-	 QNIFn2naDTdd2r9kJKJdHtOkAHKnwPWQprp1oyed4CdNvzvrVcZlFR+r6QIDuYK7l4Gkw
-	 Q0EASexlGkEQ+Yz9Y1JIIbbDnE18Hla57BlmwOAwpX2xj4vHtwCHZr1PMsfRiJBMBSGN+
-	 F3V1N+3ME6LEeYF+HTM+mU5NWOQF8Vy07uM7UmIfJXUqvrkbdy9pGL+1Rtm3JJVj7IA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010044;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=krqyeYsGXubrytVxtx92RsVYYfUkVwROFcI+o+J7wb0=;
-	b=EB0YTOdTUz9KwKwlxDE3+6f7VPOgr1JXNS9SWQU3Fj5YZD0rPmQOn9ZduH4EmXZU36lJ
-	 V3JsTdlH064zsHppNi5uLcZ+LmEjbVvIBOCQrBxZYh8bJVeZ2m8MtfR1V1qsjlsuf2ZUP
-	 qfVbbIjgY+8p2D+xdkopDnsH87xuHbxc3XIMKzzAiTdWEW2kOV0sO7qnFLAoN6Ng+hKYC
-	 FOXSoYmi0+pQ5v9z0be4oqTTwzIR3ZoS+J67IFJu3TX2UetSWU6Nx3ggFC1jzHiPsUmTT
-	 3hm/3KmrqxGLuCIDhBaaSoG9ltq2xjzY+wvlwTnYb0FJeE0p9/14wJIqBs5MrGmsVtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=MA3PzpUU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.23
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010023.outbound.protection.outlook.com [52.103.43.23])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797018143;
+	b=V/piVE42o/j5BOZklPqFObmqzIH1HmgklQg+8pkkD59ySjRju174fGtKVBcoh1LLGShl
+	 9VdNezn/f36qXq0Y1oX14s67TVsmsYncvWlYzcbXiZBZkVnGFzup2E6B0Hz3AGtNliEhV
+	 NmeYB4Uo1Epo4xX0QW1m/H1oayp8af181b94QgxCEx0yvgJhVJe+Hp561tYjpkJywtyGR
+	 FOXf0q62T5JND/FLlOYRm7vcQR0sq7zzb/Ev4sbSsdQI60AtZ5+E2x2I/DM9Nwxu91bLb
+	 70K385U9CmeNuJF7g1blcQPOhm4Ep13VP09eWJZos2v8IO/UJDPfI9PgCFHO32d8CAw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018143;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+	b=xk0h5DlUQLZlCT2gasifzTx10cyzk4YycAGRVlFuXMR0ByYxk+njS+8Pmccgi73r7sm8
+	 2bb+1eaSvTql/Tf52Db1JR72nQvfcE/I/P68Vh3G9gp5sAwwOS6BChzMe02uksNebuIjm
+	 B6UN/TYn+rSh1/WYV4nbPrw2gUwN47b1bqZWlWdzKXvNXJZ4d6LuuRnw/d6Iz7xuofczI
+	 K+PODU/GRbnd0Qcz7mis8TPxEIYP05HPwhptyM6EViYkgv8qRYB/n99XSJF6UCf2fRPFZ
+	 4XOX4/yRV3p0Hd+aO4tjk/ROfOQspE5l1+/0/WL2GmB2NjJtBfMwFTm4ay08WGJUZYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPjxxyYs;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E386606A32D
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 17:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E386606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF74606A32E
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 19:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF74606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=MA3PzpUU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=B1tJbqeGIUvR0JvE8XuaYHtkMtqr8YP8wNFMYx7rXrwKz+Iu+oNTQqerQcVxYKIkcOMIeEMuhfK021KVG8krwS2vTsgDsyIqNPjxmP5aKnY76PlXHzZ00d5MheB0XZ89Z+iRMnHG+WTA9MYTHQLm3zrk22i+BreZ7x5XkVNfQ6J79pIY4Jmoojst/W7QdvU3JapJxdhFZR5GgimEC+O58LXFHyy6IMtREXU+eLebLLHqatvt97+L40W6b6kLtXGbWbVcF6LArvUy3P+PypbtwpS0bgmlHwTmga6Z2hXBb2WJ4y71tDAhBNZ4i9SdGNPdRauAUpZGx+RPrFatqvJtUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=krqyeYsGXubrytVxtx92RsVYYfUkVwROFcI+o+J7wb0=;
- b=zExxZgerQKJ3XSZe/EDOvSJZh7NPVKRWSb6ZU57W3DNiT0ENYZnqCCKy+guILiEHUdcE+Y+x0o8A0M6d6d8HF7FQKAiVtmylLTDnbJKG9Ui8t9RHzgaPu60vw63F9dbIZl44ILpVtxKuvs+B6pVe0uk1E7ZNrBl0UwjK1nUVre+5FqPo/5+2o00lyEECdKq/8ZSGr1qfGtfpgCU8hxnT9IR3E/h+jyqtaZQOxLUcsnB6p19uA+SLpzx9AGY36xRTwcRaL0a/NEsuuE3uoAghYPRWWTtKbShUfw+N8zAOaNo3PoL9zptWA7ok081XxGIIPZLz8Mk2ou1sKdpEeNG+ww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=krqyeYsGXubrytVxtx92RsVYYfUkVwROFcI+o+J7wb0=;
- b=MA3PzpUUZtTixBxpJXUCzxQFplHjPTue1dbYEXgA9e4E5p8G2VdKfI2UbDUPhBR78MwSrH1EAOCZL5h3NGpPu5mt16NydMGeI2lASlmZVojJ2T/ECe7xb3pndhySeDqkRpJr3Vfj1h5qaQjrPcFtYNnIj7aZQ5A3UVhNTWlnqThFPdJoJzIHk68XOibKLkqbuziY3vTclzK/IO2tdY0m3ueIYl29EQTa662Q2LaYq73Sf/MjQ+BhD8PALzSmIfK9RuGBDYcN4F2nBgu1mGwrSJ7B/v2YlbLFefK6jjGwG7R3Dhs/i3oHDHA8Rw18CUSVMQhS8B3uzdTfcii7Wy3z5A==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TYWPR01MB11137.jpnprd01.prod.outlook.com (2603:1096:400:3f4::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Fri, 11 Dec
- 2026 17:27:14 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 17:27:14 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH v2] virtio: console: fix use-after-free after failed restore
-Message-ID:
- <OS3PR01MB10251322F3A3509BD10C03B60E7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <physicalmtea@gmail.com>
-Cc: <mst@redhat.com>, <amit@kernel.org>, 
-	<arnd@arndb.de>, <gregkh@linuxfoundation.org>, 
-	<virtualization@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261211042721.28865-1-physicalmtea@gmail.com>
-References: <20261211042721.28865-1-physicalmtea@gmail.com>
-Date: Fri, 11 Dec 2026 17:27:11 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TPYP295CA0033.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::17) To OS3PR01MB10251.jpnprd01.prod.outlook.com
- (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <ed9af39e-205f-430f-97de-d8f927a060a5@milk.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPjxxyYs
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4aa5833c263so933328f8f.2
+        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 11:42:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797018141; x=1797622941; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=rPjxxyYs1adrgtdhqTy3Gh+wuE2Eh0GDgqlVsBDOA9teHVpcuSE8k4Bn5quvXJcxbl
+         pHRdCai2msE/2/K3SyTmNKH7lu845f7gVupAYhIiKq547zQ2FB6oz3qIBrLXnAkmXOTa
+         7HlnO66MApJh2JTkch7n1YtAEf8+L7V0M7t6Rsc6QiZ6uyYf0lqw8zb1mnfzxIE4U7Ps
+         3ebKaXwN9Go/5ZCiYzSr4++WRmvUH/+UkL7iF/gdnQj/qFjVlXq/qKLGb3bzKtSvQVIP
+         Lb5odXy4zcJO9jkxUhQwyXM61zaCs1mq+hyk5QGcU7b2g2y98BQRBuDLyC+mK9kBhhvJ
+         JVvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797018141; x=1797622941;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LcgIdMCOeqPeusZcKY6FCQcGifJtC6RQvoktsCEDIQg=;
+        b=AW572xRXWsIUkXoyRyfeaAPuaYDSut3GKjmXtb7QTrLJszBGkzwKO2eysSP3BfKitv
+         pNYLSLqriz/tV9sNT5me7nSVZanVKpGMCych8F66jOsJUct5NHKy50wE4ygKolkPWTnz
+         DkC/D+XP489P/BtUi/Cfkva9GtbmLZ8RmDLEZCQUAaWKwEM5piV3N6qPmfveSfA140Ja
+         MPKfI4ok05v+W9xOeTfODUHko7tkBt7kHOHD8sJ52uCIz7j6Xfn1oacER05e0pOfYteh
+         FlO1Mr8BkgSfI5WqBZKRC+o8lRrdvDOD8SIxoyu5yLKeaDengzIN7KZ3ryfaZhMNAzWP
+         Jakg==
+X-Forwarded-Encrypted: i=1; AL+hErE7KVEhIkw5iNdp/7CbGm40uP5Uvodykyg+dlzW1pAM0f2QQULGfICzqS+vn7DIdjQV1oFPK8b4rkPoFQBAIw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGrh+LVKCch4mD1nJviCtgzWq9fcCl0kSLE8DVezB8LODh3dfBY
+	VhGgNsica/suIxrPNHx8Kv3b5BVUmJsQSPENFeb+z/GN3NiEvLw2NYw9
+X-Gm-Gg: AZFdTZefPtEpxFvyHP7d45ob7QRnwScN621orob9kd3LjGkyNXPTwDTOgZnXRRpc0hX
+	hao+XkwUFfWClOm0eP93JVyS5LJ6GpoFvWrpxpc5XoQhHL63xHd1yw2nu/pUw7CLWCz+R/IX7F1
+	13N49awiW4fpuc8R2ieLcAREPlLmRKp0cx8qkiNMAir1fP9iFKvpFR7ij/XOROhjTkxuApU4/fU
+	O0x0SDiZyF4nGoqzHObxDV+BFt8tgNmjZinUC7vQ61VExomZJk0U5PSesGlPiH8TLEd1ShOEi4R
+	SQkQw+MANhzZSlXLyFIWxjQBwsIqsesFT+txqKe8gRqjqd0BT9qkR4bSzcdZeAI2T3OvcunuDbs
+	kSRQa16b2AHW6oSy783w9qmJRZff9Wu5FmOfaradM8f993XlBDI0ligzjst7Pa0lZG6x+pSNRZg
+	8ufzpfnBYZZfPgJgNpYXIsgnhQCdMxBEafcaEIXLekALBJLea6Pn/VvQXxuBfP7yZ8vVYv08FQZ
+	mr783rdr/ltaz61XLOxyZ0bA+sU3RzTrPWYDZkvVMiU/oe/jC4DyAFdndxfHRvcuknw3XLkUCyI
+	/H6RzjbAFd7ODDfYN+/moN5JygxSb/kcaW9g791w2KmcNEdvN7e/+rEJWp/8NrjDPAVLR+F5Bto
+	XMeFQuqVOY6IXA5c8wKf1tjxL8GC4t51YIcsd4hby8iISfIC8Eju8MPKAtdsThe0qOVi2Ytf+8o
+	+D4LPEZQGx53yUuJxg5GWt3TB0wJlYVM/CJItRU6uU8kfX+uK1fPrBxixIUH2tN5MlKw==
+X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr6575862f8f.30.1797018141021;
+        Fri, 11 Dec 2026 11:42:21 -0800 (PST)
+Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa (adijon-651-1-102-98.w86-204.abo.wanadoo.fr. [86.204.145.98])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b366csm7909878f8f.16.2026.12.11.11.42.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 11:42:20 -0800 (PST)
+From: Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+Subject: [RFC PATCH 0/3] fuse, virtiofs: reclaim unused inodes at a
+ connection watermark
+Date: Fri, 11 Dec 2026 20:40:06 +0100
+Message-Id: <20261211-inode-budget-send-v1-0-9558180a3c8e@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -96,336 +94,128 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYWPR01MB11137:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4747589a-8ed4-485a-71c7-08df57abff32
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|19110799012|22091999003|24121999003|25031999004|6090799003|41001999006|23021999003|15080799012|5072599009|8060799015|24021099003|55001999006|25010399006|51005399006|4140399003|4302099013|3412199025|440099028|1602099012|11031999003|12091999003|40105399003|10035399007|30101999006;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?K296bzlrVVRyOFBCVVYycFMwcFB1dFowYm4raVlNWDRFb0lQUmdhNVhPTnZ3?=
- =?utf-8?B?WWd4MjRPYThuOVFWbkhGRFN0Wm9xVVVvVHhwQk93anNtbEM4REhwWTVHVVQ0?=
- =?utf-8?B?OHdNY29jejZUSHM0dlcrLzNYVk9pdHByb3NLbVFLeUR3QkVjdjZlM0w3MW1n?=
- =?utf-8?B?OFlOTGFLa1p2TUZSU05PQU1MVWRTT2hhd3g3M2FCcE5LQm1qdHU5U0MzM0Fy?=
- =?utf-8?B?QlFIeEh4WHdCQUMwbHJ1SUF5M0YxVDBxeTlkZTdlWGI2MHVBd3BLeGFlWnNu?=
- =?utf-8?B?Y05kVkxNdHVSaVVCQzhhWUpTSzJ5SnhwaEtkOExFTDVmejlnMHlQZmMwOXRM?=
- =?utf-8?B?L2tQT1d2N2lzV2FYaWI1R2h2aVBUbXZMa3ViYkNhcnNVcnZhYmQ1N21hT3VM?=
- =?utf-8?B?Zjd5MHpTanRvbU54UkpHQWtuV040dW1tZWxqemRvYjJyL0V1US9GUGNFbFMz?=
- =?utf-8?B?Nm1Ld3JHdVZ5VXlLdlRCNDFhNWZWbk5uS0pMN2t3Qm0zdkNtZWZWd0l4eGEv?=
- =?utf-8?B?L2RIMDlVKzdrd3N0ZlR0bFBxRUJqQ3RsS1prbW12Nm52R2ZzditsblFiTGdu?=
- =?utf-8?B?d2xSa0V6eHNIbE9qSFp2OGVNeW13L2E5TEtVVzBpZDEwZUxGS3RFekVwNkts?=
- =?utf-8?B?dEc0U2dSNjRXYmNSRnRBS1VGN3ExRmh1K2Y4OXg1TGF6Uk9LRStqcEdGSXhV?=
- =?utf-8?B?VStjVnlSQlYzdzhjalJ2WjUvNFFoVWNWTDhheW1hNTM4bE9abkVJdGNoalh0?=
- =?utf-8?B?QVVCSGJ2K2JQeE5JREo5N054ZUpicC91aEs5aytGK1g3QU0ySlZ3L0xZSWtX?=
- =?utf-8?B?dy92NnlwWnJNWWtMMmdJZlR5S0hiT0t3QnVhbjBwV1JoOG02WUE0V1U5U0RK?=
- =?utf-8?B?a2RUR2lXTlgzYU9xM3hiY1BoZVNtRFRVTFhwM01tbjAzczhQNXVvbWpLNHZJ?=
- =?utf-8?B?RC9vTTRTYW5KVHBTZ0JYRFB4VjRsWHE3MlhCOXU4cktMcFh3M0JPdUdMUkZQ?=
- =?utf-8?B?UFIzbTEvMmZaTmxmSFNGUFNHWDYvbmFhTHRTblpFRDloNVdIVjdVOEI2eXh2?=
- =?utf-8?B?WTQ2TDZLSE9kWWxlRkU3cEllbjEvb0V0Rk9yZ0UwV2lIcW5IeWQ4dnFyZVlo?=
- =?utf-8?B?VklMQ2NJSDliUllSRnhGbE5sR0xyajV2Z0pLNTZOZjVhdXpkd09QVDBIbUJ5?=
- =?utf-8?B?eis1R08rYWlJa05iTGFnM0VlYlpyMHdrS3kycVdqSDYrY3JkUU9MdUdsMnJJ?=
- =?utf-8?B?UkJhSkthUzBvYlZDaytWUmFzQlZGVjJNRHk4Ym1qcSs0amZqdXJLVlpacEg5?=
- =?utf-8?B?SEtMa3NNdXQwL3BlMncwekZTRFgrVS9sU1dEeHNnbEpPaTZTb2dPT1FGWkFp?=
- =?utf-8?B?dm9NTkk5Nzg2TWFscjhlSWx3WjVxNGF4cmpSLzVObkNlNmZUVVdPZmJsMWxw?=
- =?utf-8?B?ekYzZEJZdFFQOFd1Z2d2RjNLL0FqckQ1TVhOZ1J1ekdZSzU0eXd0WW54bjJj?=
- =?utf-8?B?M1pIREJaZ0g1blVIb3NEQzBDdEpUUTFpTHNRclVqYmtQc3Y3SVdhSWRhZEdO?=
- =?utf-8?B?MW1rcXJXTmFXV0NDSFlBemJXZjd4ZWVwSUdBUGxyWnFlckVXamhXSFRSdWlZ?=
- =?utf-8?B?RTR5U1krNkExVGVrQ1lSeHVXeWFFanJIc3VuWk1tbTJvSEsyYklKbjA2cTJC?=
- =?utf-8?Q?aj5FU9TI/K4v4LmycRSB?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?LzZVdmFqdFNMNXlvaFpUVy9VUkNaVUltU3ZCNzNyeE1wSzhlRXBwU3NKbE5U?=
- =?utf-8?B?OUx5aWpUeG1HZUU4R0FSS0ZGQThXU2VUR3c4dVVxTkwzSEFlYzQ3Rjg1czFX?=
- =?utf-8?B?cDRZcEhiQ1ZKeUs1VnpPSDRmVzg0cHNwazJBVUlmMW9mVjlPbzlveTF3Vzhq?=
- =?utf-8?B?MU9kd2YyWG03OUh5UjhYYURML1AvNk1MakRpNFpCUUw5djl6T1IrcnJZUWI4?=
- =?utf-8?B?bXVjT3RvTjZyUU1meWxHUEVKT1hmRGk5Szh1bGthQTFpTzE1TWJGVzZnVWcx?=
- =?utf-8?B?VTNKMm16L0wvRmdnbmlxR3lUUjJGOGFUdTFlV0lORnU2ME5Remo1RjRxNDE0?=
- =?utf-8?B?OGxlSjRZYnVrMWQ5UmNJRHNQeEFEaDV5cE5adEhzUlJqMGNVRGlIYkg5RHRD?=
- =?utf-8?B?QkxqTHZWVS9HeVZvK3FTZGRBQ1lPdXFieFFWTFJzVkxINjl0c3UxRFJKdGtN?=
- =?utf-8?B?MHRGTDhlcGx4cHE5NFZOVDdxbVpPMkhjTFhROVpiZ0ZvdUVQQlY5MitFQ1hQ?=
- =?utf-8?B?OUdsOHlqTklNbGNiWkFneGozZG1aVDhNWFZJbnNkRHJwZGpzWXloZHdCeE83?=
- =?utf-8?B?OENIT0RiU29sTkc1Uk1hQ0ZsOEFVQmNTWnU0ejd4VDBmeXRJNnRhWXhZN0Y4?=
- =?utf-8?B?OE1yUGVNeHBKQjUvbjBvbTV3eVVpN3hWcTEvS1F6ZVhvWHZCSG94RmdHU3o2?=
- =?utf-8?B?bnMzNmt5OTEyeW1jbXVLM3NhbWtFSm4zSDVVR3JlQ2tBOFMwenQ5VGx0RW5q?=
- =?utf-8?B?ZEdzNWNPREdOQ3J4QW5OSTFHcnVPUUtBY0Joazg2YTNTd2tHTllzS24rU0Mx?=
- =?utf-8?B?VEtoWUJvMlloeFovbnlJMDV2bU9BcHFZTllYM1pRZkR6c0NjLy9CUmRiRDUr?=
- =?utf-8?B?S09QcFN5d1dVRzJaTFkzOUdaaDRTaFN3TSthK1d4K1ZGYXA4UlpGUm1VSmFL?=
- =?utf-8?B?QzRoNDVLMml3VERHcjFQTll4OGNkOHEvd25CYjF5b2FLQ0tzQ1FqUEZaOXNa?=
- =?utf-8?B?dGRoQWhBMWsybDkrbFJGYnQ3bUpYSElMc05DTndmc3V4cVV3ZERTVDEvaHVS?=
- =?utf-8?B?YXpPdHhlTGI4ZndZQ1dDRkovQnc2RktZUkh4WFBGcitJd09Rejd0eFRwNkVO?=
- =?utf-8?B?ZGV0YXNIendGOTVRUStmcFRPQTVwWTVlRUMxbm1lbXhqdkNqajlpR0h4NHpJ?=
- =?utf-8?B?dS9pU1pvaml5cHFFNWI3TFg5YlRKeFE2S3pESzhEb2RPTzYwa1U3Ni9lSk5T?=
- =?utf-8?B?V3pWRUtuQk1EM2tQckQ5YXI0Zkc2b3c5VDhIZzY3enhYWHM3RnRmdUc2eWVl?=
- =?utf-8?B?UVpKRnVRTUdYa1RKUHB0Q2x5ajRwMVhvSnArTTFaRTVCVXVtVlZQWFhkcCt2?=
- =?utf-8?B?ZjRnTG5QaWhubitlR0VXQVh5K0loL1BmOFV6MGR6OGR0Z0ZPM2RkdldWTUkw?=
- =?utf-8?B?NnZ6RGNMTjREZnpuaGF2NHd6MW96VHQ5YjBVL09YR0xDcDJwL29NRjc5R251?=
- =?utf-8?B?dmc0S1I3ZEtJK2p1YTJ2YTc4WDJaV21pQzNQMU9aUG1SbGJvRVZhaFlYUWIw?=
- =?utf-8?B?QmtRaVd6Tk5scmJWUDFTc2JDR0FJTHpEZDZ6eE54OSt0MjRaSmNGc0ZjQUFw?=
- =?utf-8?B?L25kY2FhekJNS3RiVFJEVm15MDZnQSthMFdxSjJ2NVNNaTJ2RTNKWnBDRUEz?=
- =?utf-8?B?SzQ1dDJHNU00QWNaVVdheUw0RVpuWDRVNEZxd0tiaE9kVWlOTy8vY1lzZFZQ?=
- =?utf-8?B?aXJZYzF4MVp0V0xvUHpCM2I1NW9aWldhWEdMakljRnhGSXZGcTdOVHhxTi9B?=
- =?utf-8?B?NmxYWGsyQkowbWZwMmpuNmc4YmYxaE5vZlFwTUpBVXZpaG50WlFlOWRzL0dT?=
- =?utf-8?B?Yk5vVk1oa0I2Vlp0MGpycUhnZ21UYmQyZGNhcmE1WE1EVXc9PQ==?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4747589a-8ed4-485a-71c7-08df57abff32
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:27:14.4202
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYWPR01MB11137
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3cy8/JRU3aTSlPTUEt3i1LwUXQsjMxPztFTTJFPLZCWgvoKi1LT
+ MCrCZ0UpBbs4gsQDHEGcPpViIbHFpUlZqcgnIWKXaWgBDknuwgwAAAA==
+X-Change-ID: 20261211-inode-budget-send-82647fe5b59c
+To: Miklos Szeredi <miklos@szeredi.hu>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, virtualization@lists.linux.dev, 
+ linux-doc@vger.kernel.org, 
+ Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>, 
+ virtio-fs@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-> virtcons_freeze() tears down all virtqueues via remove_vqs(), which
-> deletes the virtqueues and frees portdev->in_vqs and portdev->out_vqs,
-> but leaves port->in_vq, port->out_vq, portdev->c_ivq, portdev->c_ovq,
-> portdev->in_vqs, and portdev->out_vqs dangling.
->
-> If resume/thaw fails -- either in virtcons_restore() when init_vqs()
-> fails, or earlier before virtcons_restore() is called -- the device
-> remains bound with pm_freezing still set and no virtqueues. Subsequent
-> virtcons_freeze() or virtcons_remove() calls then dereference the freed
-> virtqueues, double-free in_vqs/out_vqs, or call del_vqs() again. After
-> tasks thaw, char-device file operations and HVC get_chars() can also reac=
-h
-> the stale queue pointers.
->
-> Reuse the existing pm_freezing state to skip repeated teardown in
-> virtcons_freeze() and remove_vqs() in virtcons_remove(). Clear the
-> cached queue pointers under their respective locks in remove_vqs() (and
-> on init_vqs() failure), guard the low-level queue accessors
-> (get_inbuf(), reclaim_consumed_buffers(), __send_control_msg()), use
-> portdev->vdev instead of port->out_vq->vdev in port_fops_splice_write(),
-> and drop the stale BUG_ON(!port->in_vq) in get_chars().
->
-> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to=
- support S4")
-> Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+Hi,
 
-This patch is still quite intrusive, but I couldn't find a simpler way to h=
-andle it.
+A virtiofs backend can hold a host file open for each node ID until the
+guest drops its lookup references with FUSE_FORGET. These files hold
+vnode references on macOS. In the Virtualization framework setups that
+motivated this work, the VM retained descriptors after guest activity
+ended and applications outside the VM reported ENFILE. The guest can
+still have plenty of memory.
 
-I tried pm_freezing instead of the NULL checks, and it didn't make the patc=
-h simpler.
+A host-side fix could release those resources earlier. Apple supplies
+the affected backend as part of its Virtualization framework. FUSE
+supports FUSE_NOTIFY_PRUNE. The v7.4-rc6 virtiofs guest driver provides
+request queues and a high-priority queue, with no receive queue for
+that notification. A guest-set watermark can initiate ordinary eviction
+on this transport.
 
-virtio_blk (0739c2c6a015) and vsock (2a24ba1694f1) had the same kind of bug=
-. I just sent a fix for virtio_net as well:
-https://lore.kernel.org/all/OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01=
-MB10251.jpnprd01.prod.outlook.com/
+FUSE counts live guest inode objects. Above a nonzero watermark it asks
+VFS to scan unused cache entries, aiming for an eighth below the
+watermark. It backs off when the count stays high. Objects in use can
+keep the count above the target. Zero disables budget-driven reclaim.
+A later lookup of a reclaimed inode can cost another server request.
 
-Each driver has to find these paths by hand. The core doesn't say what stat=
-e a driver is in after a failed restore, or what remove() can assume.
+VFS keeps the memory-cgroup walk and checks the remaining demand between
+nodes and cgroups. Each request is limited to the usual superblock scan
+batch. The helper is exported to fuse only. Virtiofs exposes two device
+attributes, inodes and inode_budget. A device-local mutex protects the
+mounted connection while a sysfs callback uses it.
 
-Stefano suggested a core helper back then:
-https://lore.kernel.org/all/auSZtMqcTz3r1nRk@sgarzare-redhat/
+In software-emulated guests with memory cgroups and lock dependency
+checking enabled, arm64 booted with built-in FUSE and virtiofs. Both
+arm64 and 32-bit Arm also loaded fuse.ko and virtiofs.ko.
+With virtiofsd 1.10.0, reading a 16-file fixture left 17 live guest
+inodes. One policy write setting the watermark to 8 brought the count
+to 6 in all three guests.
+Files remained readable. A held submount retained the same connection
+setting after the original mount detached. Final unmount withdrew it.
 
-Maybe it's worth sorting this out in the core? It can be separate from this=
- fix.
+All measurements are from one MacBook Pro (MacBookPro18,2, Apple M1
+Max, 64 GB). The KVM and macOS guests ran v7.4-rc6 with this series.
+The emulated guests ran the same three patches on v7.4-rc1.
 
-> ---
-> Link to v1: https://lore.kernel.org/r/20260416233753.134082-1-physicalmte=
-a@gmail.com
->
-> Reproduction note:
-> The issue was originally observed intermittently during hibernation, but =
-I
-> have not been able to reproduce it again through the normal runtime path.=
- The
-> current reproduction uses fault injection to force init_vqs() to fail. Th=
-is
-> should therefore be treated as directed validation of the failure path, n=
-ot
-> as a natural runtime reproduction.
->
-> Changes in v2:
-> - Rebase onto linux-next, where pm_freezing already guards put_chars()
->   and __send_to_port().
-> - Reuse pm_freezing to short-circuit repeated virtcons_freeze() and skip
->   remove_vqs() in virtcons_remove(), avoiding scattered per-vq checks in
->   virtcons_freeze() and preventing duplicate del_vqs() calls.
-> - Drop unnecessary/policy hunks (port_fops_open(), wait_port_writable(),
->   fill_readbuf(), control_work_handler()).
-> - Clear and rebind queue pointers under their respective locks
->   (inbuf_lock, outvq_lock, c_ovq_lock) and read portdev->c_ovq inside
->   c_ovq_lock.
-> - Use port->portdev->vdev in port_fops_splice_write() instead of
->   dereferencing port->out_vq->vdev.
-> - Drop BUG_ON(!port->in_vq) in get_chars() so it returns 0 via
->   fill_readbuf() instead of hanging up the HVC tty with -EPIPE.
->
->  drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++++++++++--=
-------
->  1 file changed, 41 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.=
-c
-> index 019bcae81af5..7b3974f7df26 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
-> @@ -477,6 +477,8 @@ static struct port_buffer *get_inbuf(struct port *por=
-t)
->=20
->  	if (port->inbuf)
->  		return port->inbuf;
-> +	if (!port->in_vq)
-> +		return NULL;
->=20
->  	buf =3D virtqueue_get_buf(port->in_vq, &len);
->  	if (buf) {
-> @@ -559,9 +561,12 @@ static ssize_t __send_control_msg(struct ports_devic=
-e *portdev, u32 port_id,
->  	if (!use_multiport(portdev))
->  		return 0;
->=20
-> -	vq =3D portdev->c_ovq;
-> -
->  	spin_lock(&portdev->c_ovq_lock);
-> +	vq =3D portdev->c_ovq;
-> +	if (!vq) {
-> +		spin_unlock(&portdev->c_ovq_lock);
-> +		return -ENODEV;
-> +	}
->=20
->  	portdev->cpkt.id =3D cpu_to_virtio32(portdev->vdev, port_id);
->  	portdev->cpkt.event =3D cpu_to_virtio16(portdev->vdev, event);
-> @@ -596,8 +601,8 @@ static void reclaim_consumed_buffers(struct port *por=
-t)
->  	struct port_buffer *buf;
->  	unsigned int len;
->=20
-> -	if (!port->portdev) {
-> -		/* Device has been unplugged.  vqs are already gone. */
-> +	if (!port->portdev || !port->out_vq) {
-> +		/* Device has been unplugged or vqs are already gone. */
->  		return;
->  	}
->  	while ((buf =3D virtqueue_get_buf(port->out_vq, &len))) {
-> @@ -935,6 +940,7 @@ static ssize_t port_fops_splice_write(struct pipe_ino=
-de_info *pipe,
->  				      size_t len, unsigned int flags)
->  {
->  	struct port *port =3D filp->private_data;
-> +	struct ports_device *portdev =3D READ_ONCE(port->portdev);
->  	struct sg_list sgl;
->  	ssize_t ret;
->  	struct port_buffer *buf;
-> @@ -952,7 +958,9 @@ static ssize_t port_fops_splice_write(struct pipe_ino=
-de_info *pipe,
->  	 * regular pages to dma pages. And alloc_buf and free_buf must
->  	 * support allocating and freeing such a list of dma-buffers.
->  	 */
-> -	if (is_rproc_serial(port->out_vq->vdev))
-> +	if (!portdev)
-> +		return -ENODEV;
-> +	if (is_rproc_serial(portdev->vdev))
->  		return -EINVAL;
->=20
->  	pipe_lock(pipe);
-> @@ -1203,9 +1211,6 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size=
-_t count)
->  	if (!port)
->  		return -EPIPE;
->=20
-> -	/* If we don't have an input queue yet, we can't get input. */
-> -	BUG_ON(!port->in_vq);
-> -
->  	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
->  }
->=20
-> @@ -1950,7 +1955,9 @@ static int init_vqs(struct ports_device *portdev)
->=20
->  free:
->  	kfree(portdev->out_vqs);
-> +	portdev->out_vqs =3D NULL;
->  	kfree(portdev->in_vqs);
-> +	portdev->in_vqs =3D NULL;
->  	kfree(vqs_info);
->  	kfree(vqs);
->=20
-> @@ -1964,8 +1971,21 @@ static const struct file_operations portdev_fops =
-=3D {
->  static void remove_vqs(struct ports_device *portdev)
->  {
->  	struct virtqueue *vq;
-> +	struct port *port;
->  	bool multiport =3D use_multiport(portdev);
->=20
-> +	spin_lock_irq(&portdev->ports_lock);
-> +	list_for_each_entry(port, &portdev->ports, list) {
-> +		spin_lock(&port->inbuf_lock);
-> +		port->in_vq =3D NULL;
-> +		spin_unlock(&port->inbuf_lock);
-> +
-> +		spin_lock(&port->outvq_lock);
-> +		port->out_vq =3D NULL;
-> +		spin_unlock(&port->outvq_lock);
-> +	}
-> +	spin_unlock_irq(&portdev->ports_lock);
-> +
->  	virtio_device_for_each_vq(portdev->vdev, vq) {
->  		struct port_buffer *buf;
->  		unsigned int len;
-> @@ -1980,6 +2000,7 @@ static void remove_vqs(struct ports_device *portdev=
-)
->  				;
->  			while (virtqueue_detach_unused_buf(vq))
->  				;
-> +			portdev->c_ovq =3D NULL;
->  			spin_unlock(&portdev->c_ovq_lock);
->  		} else {
->  			flush_bufs(vq, true);
-> @@ -1988,9 +2009,12 @@ static void remove_vqs(struct ports_device *portde=
-v)
->  		}
->  		cond_resched();
->  	}
-> +	portdev->c_ivq =3D NULL;
->  	portdev->vdev->config->del_vqs(portdev->vdev);
->  	kfree(portdev->in_vqs);
-> +	portdev->in_vqs =3D NULL;
->  	kfree(portdev->out_vqs);
-> +	portdev->out_vqs =3D NULL;
->  }
->=20
->  static void virtcons_remove(struct virtio_device *vdev)
-> @@ -2032,7 +2056,8 @@ static void virtcons_remove(struct virtio_device *v=
-dev)
->  	 * have to just stop using the port, as the vqs are going
->  	 * away.
->  	 */
-> -	remove_vqs(portdev);
-> +	if (!portdev->pm_freezing)
-> +		remove_vqs(portdev);
->  	kfree(portdev);
->  }
->=20
-> @@ -2191,6 +2216,8 @@ static int virtcons_freeze(struct virtio_device *vd=
-ev)
->  	unsigned long flags;
->=20
->  	portdev =3D vdev->priv;
-> +	if (portdev->pm_freezing)
-> +		return 0;
->=20
->  	/*
->  	 * Block TX paths (put_chars, __send_to_port) before resetting the
-> @@ -2255,8 +2282,13 @@ static int virtcons_restore(struct virtio_device *=
-vdev)
->  	virtio_device_ready(portdev->vdev);
->=20
->  	list_for_each_entry(port, &portdev->ports, list) {
-> +		spin_lock_irq(&port->inbuf_lock);
->  		port->in_vq =3D portdev->in_vqs[port->id];
-> +		spin_unlock_irq(&port->inbuf_lock);
-> +
-> +		spin_lock_irq(&port->outvq_lock);
->  		port->out_vq =3D portdev->out_vqs[port->id];
-> +		spin_unlock_irq(&port->outvq_lock);
->=20
->  		fill_queue(port->in_vq, &port->inbuf_lock);
->=20
-> --
-> 2.34.1
->
+  KVM       Fedora Asahi Remix 45 host, kernel 7.3.4, 16K pages.
+            arm64 guest, 4 vCPUs on the performance cores, 2 GB.
+  macOS     macOS 27.2.1 (26B131) host. arm64 guest on the
+            Virtualization framework (Lima, vmType vz), 6 vCPUs, 8 GB.
+  Emulated  QEMU 8.2.2 TCG in an Ubuntu 24.04 arm64 VM on the same
+            machine, virtiofsd 1.10.0. arm64 guests with -cpu max and
+            a 32-bit Arm guest with -cpu cortex-a15.
+
+On this tree, a 20,000-lookup workload gave the following increases in
+open descriptors above each run's baseline.
+
+  Host measurement                              Off  Watermark 4,096
+  Asahi KVM, virtiofsd 1.15.0, sampled peak  20,032            3,895
+  macOS, VM process, after the walk          20,101            3,925
+
+With 5,000 files held open on KVM and a watermark of 1,000, the guest
+counted 5,005 inodes after the walk and 1,002 at the first sample after
+release. In one run per setting, the first walk took 21 and 16 guest
+system ticks with the watermark and 4 and 14 with the policy off.
+
+Open questions
+
+- Is the scoped VFS reclaim helper an appropriate interface for FUSE?
+- Under software emulation an idle guest stayed above its watermark for
+  30 seconds. A further pass reclaimed entries in a traced run. Should
+  the worker recheck when inodes become unused after backoff?
+- Should inode accounting be limited to transports that expose a budget?
+- Are a connection-wide setting and a live guest inode count the right ABI?
+
+The host observations are discussed in Apple Feedback FB25936171 and
+the linked reports.
+
+https://developer.apple.com/forums/thread/741572
+https://github.com/docker/desktop-feedback/issues/218
+
+Claude opus 5.5 & fable 5.2 assisted with the original implementation
+and measurement tools.
+Codex astra 6.2 assisted with the revision, code review, builds and
+guest checks.
+I've reviewed to the best of my ability.
+
+---
+Lachlan MacKenzie (3):
+      fuse: reclaim unused inodes above a connection watermark
+      virtiofs: expose an inode budget for the mounted connection
+      Documentation: virtiofs: describe the connection inode watermark
+
+ Documentation/ABI/testing/sysfs-fs-virtiofs |  22 +++++
+ Documentation/filesystems/virtiofs.rst      |  27 ++++++
+ fs/fuse/fuse_i.h                            |  24 ++++++
+ fs/fuse/inode.c                             | 126 ++++++++++++++++++++++++++++
+ fs/fuse/virtio_fs.c                         | 100 +++++++++++++++++++++-
+ fs/super.c                                  |  68 +++++++++++++--
+ include/linux/fs.h                          |   2 +
+ 7 files changed, 362 insertions(+), 7 deletions(-)
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261211-inode-budget-send-82647fe5b59c
+
+Best regards,
+--  
+Lachlan MacKenzie <lachlanmackenzie1234@gmail.com>
+
