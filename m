@@ -1,106 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986779;
-	b=ZuLiuSYohggrggfYz8dSzYPLyCd8osaagn1//6qnvA9zfvGgFx9An50ldquo2T0B5sWL
-	 RsZCKe13no4XCqpTzresWBWI65vYTYuSSkdO+VoAAgf3uXIa1sC9KQjJmDfRomLXJuQZc
-	 D7YGwyrOAI0Sb/cz8zF/4JM2zEM/M9oHK21LM/UIW15tYwMPplXgAZnnZMDgcFkeCCJOe
-	 uQsQiEVhQ1uW6OVbXtcml+JiczmSzXLt1tTrVsWT1aQBx8r/DRRWGb2h3SpTDZ+Ng7wqg
-	 0Jl33pJbUM4KuMnLbCQ2QrhGfyHXYby93zPErtigKGEc7oDjPoyjtI5jkLnL+vIsPJA==
+	t=1796987034;
+	b=bW/wbsPws8sqYdF0P2CSlYa0qlcv3G4PdUO1g8Uc4SlbzbBW7dtCVdzm1LrZr/Wr5PmH
+	 Zd1HmHlCXki6+F26hcIxexy1rPLh9Uc3SwFvDDW7cQEfn0v51DMTCbbgE38lvicJmAVU/
+	 ugi8HP5Q1KvPc2UYat3QTa65wUi+Cm/R93NwFcx3c2x8VljlHwA6ZXbIM3Y1qUhDXZmJd
+	 Uzkxmckocu+nhvskJou/egA01I00cgnPzFMJRXV36ENfkTsUvKLwlMHYNjw/2Symlny7Y
+	 K2UWSCRUrDclS7fuymk3z5GxdR4DAGKcqG6Ad8OD6pw7of9p3/1q2ZAuxnqScuWFtVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986779;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
-	b=z6KEfudnxJcIwS09oQsGmmrMtr5wsNGx2Izi9ONoiZvxBRebCPZUj663XgeainPce0dL
-	 c/v9qSTxQ9rra5+E188TPr5gwTajDB1Weu/p58FV/qba4LeVbSBcYA1rpurzUQV5x2uiH
-	 M/3LzTMA2I+gWp4wnFgIP746jhiLfMOXqSUqbF99uaTZueC4sToacjQuIpiPA+bHXzlcZ
-	 RZf6d4mOpFgriAsqDDkeAwLTSmL4nGX+b7N2pwzNKX2SkDgOHPSo3JlWUsRHEcyCPmF1R
-	 ni0Gxlnv0RFm8hkKe4bgItYEpo/ZYaT9W4T45cF8onGOjZ4NqKP9/jDN8eVikkqtOZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987034;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OtHY6VLvBidh7WCiDjBQ6ki+h3fj+R7AmS+LWpVQhv8=;
+	b=KkRLlbNE5zOkDOzsPYQm0B+kNC9gUgbn7gPtCOiuXSNRo3FxJKrxfY3OcrLoxmt+WChs
+	 /iqyvCE/igAQ+3rW6d1dn95rjBrNC2hKMXOKyEBIhOev51kcwJe3rHGgYRK6k/T2PHP6Q
+	 JZSg4NkdVF8fitBoVnyNPCgh0MMEsHf/8E5vzKBNIQ1iRzk7XaKWy7yyls5nwfpF39cBQ
+	 U2Wrggz5XWoJgwyFv5rskiARiSOOr/JopGOOoeLt+RHdYueCE93bZ0WqmjCHwpZxuPcQP
+	 fSDdaY6i/RrCQBCBofTD1UdYcOO3xjDVyiOX58kHOdvLJ6bFkVRo6kd/Rma3941f7uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SWOJJHBN;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E0C606A33B
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 10:59:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E0C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=VcCk0WF6;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74646606A327
+	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 11:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74646606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=SWOJJHBN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796986778;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
-	b=SWOJJHBNTml2mAYoYZlE1qrIEVWpM6oJ5dbzWoi3wiXVut5PH0UVJnsm+W+qN5hYrZb8oH
-	5oxbrjY8GspDuHq3G0a7Aizx5LwRds/zvvPEENvAgYLx9ryLBoIUivTXVLe3ZGWpSzIbgy
-	uDQTcubTITfQhc1aqtO6zvlOBgS+7TU=
-X-MC-Rep: binary re single
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-194-yZJCDlT0MnuJ3Z_BSiEB9A-1; Fri, 11 Dec 2026 10:59:35 +0000
-X-MC-Unique: yZJCDlT0MnuJ3Z_BSiEB9A-1
-X-Mimecast-MFC-AGG-ID: yZJCDlT0MnuJ3Z_BSiEB9A_1796986774
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbdd4beae6so2913115e9.0
-        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 02:59:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796986774; x=1797591574;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cp1MULf3fbq3D3GQvjwi8pKXsBfIbBftSK339/C3YRM=;
-        b=B0UJ3HwwFANttY+Yc4q5KYMJngc7wwp0LE/4wugss25CmpLWEABAb/frZJYCgaS+5i
-         xIMso5wkf7/BszZwVXtnILtTIW6EMBGaz/ZYCJQoBmoGYrXzTzJkqeFsirzbgOaQNP14
-         H8lay9IBJHBpyzS/2Flo8gNJCcK1u9IwH3txiwxXof0W2DNydhT8nHUKgD90lStypb5O
-         wx/J+z+M2QSUOR5F1iOYEJTt6eYDiBFH5B48WLxvjOrkWNBUlRNB6kVjv/TL1T7nfeM3
-         GGA7tdQJoRlJuUNvPTncwXxcnDl4pmuBmwJ+XZet6gnAvwxFabz9+uTmfx92Z+b4OFt7
-         xPBg==
-X-Forwarded-Encrypted: i=1; AL+hErFoBl17Sz/3IM3nA7SMbO6DFicXwv5WvCbzwDGkLyUSztO2x/3fAj3BkulJa96orIXPeH3z9NkvwDxGhlW6dQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+fqwHIEbiNwGwjQEwZVvN+ymq0jRlUDViDrXznNUIzwx/jJUDl
-	EPLYPWwpgwwzQ0F7/UAop7ExYHv+5R4DDOcEQXbg/Y1D5jjM7Epi2gyp6mEddDVEtUdiF3mOcvX
-	UAFyS4XB42BuGsIs2aivYkAQA16ZYPC3/5H3Z+DBiDAMKk2F7nmocdoVx6uqutaZFD8sc
-X-Gm-Gg: AZFdTZfG2YLH4m8b2tFa39jd5NryJQz+4Aa8KdKp0H38jVb7AdTq89c9e3zOPg5SMXa
-	WIaGm4/FGAgZ0lZdrYAkzasCAS+lTvas5d082uPtH6VcqQE1XTlvzN6X+9fcXNxoLEREPWe1MV2
-	PoWh+Ssg4KXNLs0rPFPrfwn6AlBDiV8myAy9KgW6DcMQqHnWVeSDl7H8w19lWRlv0UwDFJyetth
-	GXl7Dgl7OC6HsQu/9srObxKsRcASbgwkkZInbnSQZjom+mpBe5Yh3nzCn/2GiBAJJvoY8MWtDQr
-	J9l34E7vXAyD+fZpjEHLQ/J3yvy+0x90uo2K5sgzz1Xm5qMTfxAS/B5P7xS4N5M2CpFZMQ6bnX4
-	LxF5ao+3jMceRZVV5/DGwv0UEHZF9gditeC/1UCDc5YVA+flIXdyoEQ==
-X-Received: by 2002:a05:600c:4ba3:b0:4bc:eb1:5575 with SMTP id 5b1f17b1804b1-4bc2c0786admr16910245e9.16.1796986774368;
-        Fri, 11 Dec 2026 02:59:34 -0800 (PST)
-X-Received: by 2002:a05:600c:4ba3:b0:4bc:eb1:5575 with SMTP id 5b1f17b1804b1-4bc2c0786admr16909945e9.16.1796986773872;
-        Fri, 11 Dec 2026 02:59:33 -0800 (PST)
-Received: from sgarzare-redhat ([80.116.143.202])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b336bsm4863386f8f.13.2026.12.11.02.59.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 02:59:32 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:59:29 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Krzysztof =?utf-8?Q?Wo=C5=9B?= <krzysztof.wos@gmail.com>
-Cc: Stefan Hajnoczi <stefanha@redhat.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Bobby Eshleman <bobbyeshleman@meta.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] vhost/vsock: wait for RCU grace period before rehashing
- guest_cid
-Message-ID: <axvXbpa4TFiraWd4@sgarzare-redhat>
-References: <179627895906.335073.17960904565008606745@gmail.com>
- <axFG8LeimFx1Zrk9@sgarzare-redhat>
- <179630003262.439139.12879743486189024236@gmail.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=VcCk0WF6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=VcCk0WF6T/e3OH/S3P84KtSc7a+yGR5Rl/BOCS2SQEtRERcFQTXUj62p77EmAJFcrEaQZDMLgVNuB
+	 6lLCyqni18kjnGb4hLRcr+vSa8yfMgqtWpMX88mXeslt6DVfAoQNtG6v8Yve5YWIrq0Ao1sE3ezm/f
+	 rJ5hYTSlxUnrj1Ew=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b1bd88c442-e81e8;
+	Fri, 11 Dec 2026 19:03:43 +0800 (CST)
+X-RM-TRANSID:2ee76b1bd88c442-e81e8
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b1bd8844d3-b1f03;
+	Fri, 11 Dec 2026 19:03:43 +0800 (CST)
+X-RM-TRANSID:2ee16b1bd8844d3-b1f03
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: Eugenio Perez Martin <eperezma@redhat.com>
+Cc: netdev@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
+Date: Fri, 11 Dec 2026 03:03:28 -0800
+Message-ID: <20261211110331.16382-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAJaqyWcGyM5kdX+CMGRTc8LLABMy7g=aSHupYc8nmrCNMyyKQQ@mail.gmail.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com> <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com> <CAJaqyWcGyM5kdX+CMGRTc8LLABMy7g=aSHupYc8nmrCNMyyKQQ@mail.gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -110,69 +78,33 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <179630003262.439139.12879743486189024236@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 2278RH0ZMiJUli9Gxdz57Dim8Nz7_UH5Tam8QnYQh60_1796986774
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 12:13:52PM +0000, Krzysztof Woś wrote:
->On Thu, Dec 03, 2026 at 11:43:29AM +0100, Stefano Garzarella wrote:
->> 1 commit for all of those fixes?
->>
->> BTW it seems your LLMs are founding the same issue in the last weeks,
->> so, please, before posting a patch, can you check if there are patches
->> fixing the same issue?
->>
->> Please test those patches already posted, and comment on them if you
->> think they are not complete.
+On Fri, Dec 11, 2026 at 08:57:19AM +0100, Eugenio Perez Martin wrote:
+> > +static int virtnet_restore_vid(struct net_device *vdev, int vid, void *arg)
+> > +{
+> > +       struct virtnet_info *vi = arg;
+> > +
+> > +       return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
+> > +}
+> > +
 >
->Hi Stefano,
->
->My sincere apologies for the duplicate submission and for bundling
->multiple changes into a single commit. This is one of my first kernel
->submissions: I checked torvalds/linux HEAD (d06ce6f1eb5e) without
->checking net-next and lore.kernel.org/netdev first, and I should also
->have split distinct changes into separate commits. Going forward I will
->always check net-next and lore/Patchwork before posting.
->
->Please drop/ignore this patch in Patchwork in favor of Nguyen Dinh Phi's
->merged net-next commit c68d8b4cb2e7 ("vhost/vsock: annotate lockless
->accesses to guest_cid") and Bilal Hashim's v2 thread
->(179614298864.2872.3567081270371906851@126.com).
->
->Looking through Bilal's v2 and Michael's hlist_nulls follow-up there,
->two small notes in case they help that discussion:
->
->1. On Michael's question whether synchronize_rcu() runs on every VM
->   boot: on initial VM boot vsock->guest_cid is 0 (kzalloc'd in
->   vhost_vsock_dev_open()), so synchronize_rcu() is skipped and only
->   triggers if user space calls VHOST_VSOCK_SET_GUEST_CID again to
->   reassign an already-configured fd. Still, holding global
->   vhost_vsock_mutex across synchronize_rcu() blocks unrelated VMs'
->   vhost_vsock_dev_release() and SET_GUEST_CID calls during that grace
->   period, and leaving vsock->guest_cid non-zero across synchronize_rcu()
->   lets vhost_vsock_handle_tx_kick() keep accepting TX packets with the
->   unlinked CID until guest_cid is updated.
->
->2. On Michael's hlist_nulls sketch: get_nulls_value(node) != bucket
->   catches cross-bucket moves at end-of-chain, without needing
->   synchronize_rcu(), if other == vsock returns early. One subtlety is
->   same-bucket CID reassignment (e.g. CID 3 -> 259, both hashing to the
->   same 8-bit bucket): if two instances in the same bucket are
->   repeatedly re-added at head via hlist_nulls_add_head_rcu() without a
->   grace period, a concurrent RCU reader positioned on them can bounce
->   between the two nodes without reaching the nulls marker. Also,
->   hlist_nulls_add_head_rcu() updates n->next via WRITE_ONCE() before
->   publishing head->first, so rehashing an existing live node (unlike a
->   freshly allocated SLAB_TYPESAFE_BY_RCU node) needs smp_wmb() between
->   updating guest_cid and overwriting n->next.
->
->Thanks, and sorry again for the noise,
+> Why not call virtnet_vlan_rx_add_vid directly in virtnet_restore_up?
 
-No problem, but please post those notes in the related threads.
+The driver doesn't keep the VLAN IDs itself, so it has to walk the list
+in the 8021q core with vlan_for_each(). The callback has a different
+prototype, (dev, vid, arg) instead of (dev, proto, vid), and its dev is
+the VLAN device, not the virtio_net one, so it needs the small wrapper.
 
-Thanks,
-Stefano
+> The code explains itself, I'd remove this comment.
+
+Will remove the comments in both patches in v2.
+
+> With that,
+>
+> Acked-by: Eugenio Pérez <eperezma@redhat.com>
+
+Thanks for the review!
+
+
