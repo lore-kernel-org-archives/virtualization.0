@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095951;
-	b=roaVNtOD7fP3r/T758OawgNEUZpEIdepu1F+5+A/pSR+g2xRxC17DayNnYjKGMQKd9sq
-	 22SqNCKlvydG39cT3MhfM+BX555+AFgstLfcbPqxWtnYMjdtxaBdFvNPc74rq8WE8PlD6
-	 b1WpYHzVDrDwPxbRljkhUn9ol9Ltc5U4hRbjHGgBVbTQPPNXlnzADsvULSerr5y3sZ7xu
-	 fSb3JuCDJD99dNP7PmMoQYDo/kYjc5esEkGD3RBrHpk9fWsbr1mlSY/bgx9cu+N2KFp0X
-	 7QZka0XtMCN8JaWs/itNw8JI+3KajVTd7io9sOPnyHSeywWAcPgVuL1sMPKx3wKLfkg==
+	t=1797099124;
+	b=j1SL0KffZW4cEJHSvrElj6QgMMPtQYY7BekqP0NIHKu1ALO7mkH0kPWae/oClU78+ZkX
+	 RCo+nRbVnpxDAcxKIrbP5u+CzfkU1R/3BV9tFqMcLdckBP/dFi/V7fMbj5xNrZctbxdkG
+	 PnsSkULQdfCBNG7S4wKETSV1dDR73kYgkOFNhsiTxwqoB42uDbfFdPvm+FXyu1KPdKdY0
+	 /itvnFjSxXLp1VVcP39DoNRTA+qZymuwfZ9aL7C64MLc7vHxgXrTkJN7SHefHGansXN2/
+	 xndWD0hMQLGzXQp1Hdvh4mGaTpneM2ZFcp5q6rcuSqVecF/AvNZ9McsuekShayMbDBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095951;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hE8uG0AP02qzezBfxD5Enj+Pi4/DQ1dAvXUbFVfgA2g=;
-	b=JDNkvQcl9tAKZAMTAWVOEY6A4WtYubOIMsq9z+nd34nK2q+n09kFt5gFQrLWJQYHM8CS
-	 9ICjmkaz8eR5DcZEn00aLxsxhpSgrQURN0SnY05VloyjwzCcu949Dz9wYplulnrlH8KxV
-	 wp8chakR91meH6obYl1equOpr7pC6Ui23omY3iaMAGrMaeTxGaA9G8oumNoGrgLCmPiO2
-	 B0v+hzvCHf5OBaNDPq31ivX/kOAa2335vG5ngqTFXu+AKDIYX9mAsv0XjR3Az5kb4Ryw1
-	 HQ04Plgin5A5u18iEmh/cfyINARmDF8kwd+We/FNZfUSdBsZ6CWCt8dyQZexyXzY14Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099124;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=cHuvSLMx7vgsEK/7+ZBVBLnlCvP856IDh0eMtQEt3lk=;
+	b=N9Jzkf4mR8nkBm6lqlhnttR6LuY1KBPJh73VHqOPs0waYdFTDXjF3cpo76Z03MwR8gTy
+	 6rPX27AEKorX1rVz0qgjbGHi/TscfErYrllHNCm1VBZw+yIupzltk22ouwiJCgvFQAphT
+	 HIFA7A58TZY+ouii1MsvfdF5ry5NIbIXaxiLo3X8LwRgCdB1IYBuTZRa0mFVly+aiXFZZ
+	 keXuIDnosUgUMR9SL5YJfzHA7O9F7iYFj2VYPbGlJZ/j5+gqcaErCCHEy9P0dPBIGJRkC
+	 PHyB/gvRXkF9C9unYR9GxPLj5RwREfSvFqu7rvzP+xmI5c32GgSde6AhZElkjn1N8qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fljH5gD2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Wy2vli;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBBC606A31A
-	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 17:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E16606A32D;
+	Sat, 12 Dec 2026 18:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fljH5gD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0CF1F00936;
-	Sat, 12 Dec 2026 17:19:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9Wy2vli
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AF811F00936;
+	Sat, 12 Dec 2026 18:12:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797095951;
-	bh=hE8uG0AP02qzezBfxD5Enj+Pi4/DQ1dAvXUbFVfgA2g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fljH5gD2Sj3I0q3vU66su4xC4VjUjVRGuDzk7c463UcijJgonI2X4XGaXi0EBqkk8
-	 qTDJT+ZkOR9HN4AX4pFEc9bxf3ytRrPBNx3K7Adg00TTuN3tIIUZ99+bpEpH8YLdoj
-	 1lMcrfF6pL5AQ27bkw8kBqHbo9O5eO5nSNvGSKWFjBgISCks4RYbcCsBx+sZMxyfiN
-	 NBViLIzRhjbVQ2bgV4comTiaHh1vs2d7jzt5apQ16lVd/gDv/Cx5Ehe+t48jIpeFKU
-	 iLpui+maHgOi17G5SD04E1VvrvO8L5NzhyLjXR2IH6WPnt+hDyUeiVL7Wesx+Yv5NV
-	 oNPY7hDMyysPQ==
-Message-ID: <sashiko-outbox-265829@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797099123;
+	bh=cHuvSLMx7vgsEK/7+ZBVBLnlCvP856IDh0eMtQEt3lk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=B9Wy2vliNYIz6irzvO/9dGn+qEk1lGFwYSESNUc0HYFLoK8L3yeq2gCwrzoURtkAh
+	 CO8m3BBKwJTZC8ZuwmAKGRalPfJgOpaaXy+KvY4Cpcgjt03xBYTHQ8jXNCitg36niR
+	 t5AWJqU8L18/6KUkzyv97CkWefEM6lB42msuM+MeRDQG/SbPWYRaVUyCjF8IzNxC74
+	 sDbbS/OV2YGXXegpDz/86m9HksYgxC6I4O9gbfTcFLO6tMmy6FkfpiSPomlTkrLkS1
+	 YuwepZxpcHOpoy8/Q3XSQ3gqbiVmIxtxnO0i30cum+6C4Xdu51RvJJQl3yGvvq4z8f
+	 kq9UDmPv8M+zg==
 Subject: Re: [PATCH net] virtio_net: fix teardown and queue access after a
  failed restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
+From: netdev-bot+sashiko@kernel.org
+To: fan.jiaming@hotmail.com
+Cc: mst@redhat.com, jasowangio@gmail.com, xuanzhuo@linux.alibaba.com,
+ eperezma@redhat.com, yanhaishuang@cmss.chinamobile.com,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev, kuba@kernel.org
+Date: Sat, 12 Dec 2026 18:12:02 +0000
+Message-ID: <179709912283.3148.2725419786526743833@kernel.org>
 In-Reply-To: <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 References: <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,78 +63,32 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 17:19:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] virtio_net: virtnet_xdp() detach while !vi->rq leaves stale
-  driver XDP state
-- [Medium] virtio_net: TX queues stay stopped after failed restore,
-  down, restore, up
-- [Medium] virtio_net: vi->rq loaded before presence check in
-  virtnet_xdp_xmit()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
 - [Medium] virtio_net: virtnet_close() skips cleanup before
   netif_device_attach()
+- [Medium] virtio_net: TX queues stay stopped after failed restore, down,
+  restore, up
+
 --
 
-commit 57bc9a57c6701a02b6161b6784f531d1fe0a201d
-Author: Jiaming Fan <fan.jiaming@hotmail.com>
-
-virtio_net: fix teardown and queue access after a failed restore
-
-This patch treats a detached netdev as already torn down in freeze, remove,
-and close, and clears vi->rq, vi->sq, and vi->ctrl when freed so callbacks
-on a detached device avoid accessing freed queues.
-
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 1cd64f9e12e74..5372e226070b0 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -1638,6 +1638,9 @@ static int virtnet_xdp_xmit(struct net_device *dev,
->  	int ret;
->  	int i;
-> =20
-> +	if (!netif_device_present(dev))
-> +		return -ENXIO;
-> +
->  	/* Only allow ndo_xdp_xmit if XDP is loaded on dev, as this
->  	 * indicate XDP resources have been successfully allocated.
->  	 */
-
-[Severity: Medium]
-Can virtnet_xdp_xmit() still dereference a NULL rq if virtnet_restore_up()
-attaches the device concurrently?
-
-rq is initialized from vi->rq at the top of virtnet_xdp_xmit(), before the
-netif_device_present(dev) check.  During dpm_resume(), another already
-resumed interface can redirect XDP frames here in NAPI softirq context,
-because freeze leaves IFF_UP and NETDEV_XDP_ACT_NDO_XMIT set and
-xdp_ok_fwd_dev() does not check netif_device_present():
-
-CPU0                                 CPU1
-virtnet_restore_up()                 bq_xmit_all() -> virtnet_xdp_xmit()
-  ...                                  rq =3D vi->rq;  /* observes NULL */
-  init_vqs()  /* sets vi->rq */
-  netif_device_attach(vi->dev)
-                                       if (!netif_device_present(dev))
-                                         /* passes */
-                                       rcu_access_pointer(rq->xdp_prog)
-                                         <-- NULL pointer dereference
-
-Even if the vi->rq load is moved after the presence check,
-netif_device_present() uses unordered test_bit().  Pairing with
-netif_device_attach() needs read-side ordering (such as smp_rmb() or
-test_bit_acquire()) before READ_ONCE(vi->rq) and a NULL check on rq.
-
-[ ... ]
-
 > @@ -3855,6 +3861,9 @@ static int virtnet_close(struct net_device *dev)
->  	struct virtnet_info *vi =3D netdev_priv(dev);
+>  	struct virtnet_info *vi = netdev_priv(dev);
 >  	int i;
-> =20
+>  
 > +	if (!netif_device_present(dev))
 > +		return 0;
 > +
@@ -141,86 +97,71 @@ test_bit_acquire()) before READ_ONCE(vi->rq) and a NULL check on rq.
 >  	 */
 
 [Severity: Medium]
-Do TX queues stay permanently stopped if an interface is brought down after
-a failed restore, restored on a second cycle, and then brought back up?
+With this early return, can the second hibernation cycle leave the
+TX queues stopped for good?
 
-When virtnet_freeze_down() calls netif_device_detach() on a running device,
-netif_tx_stop_all_queues() sets __QUEUE_STATE_DRV_XOFF on every TX queue.
-After a failed restore, bringing the link down clears __LINK_STATE_START
-without clearing __QUEUE_STATE_DRV_XOFF, and this early return skips close.
+Consider this sequence:
 
-On a subsequent successful restore, virtnet_restore_up() skips
-virtnet_open() and netif_device_attach() skips netif_tx_wake_all_queues()
-because netif_running() is false.  When the link is later brought up,
-virtnet_open() never calls netif_tx_start_all_queues() or
-netif_tx_wake_all_queues().  With TX NAPI disabled (sq->napi.weight =3D=3D =
-0),
-neither virtnet_napi_tx_enable() nor virtnet_poll_cleantx() wakes the
-queues, leaving outbound traffic stalled and hitting TX timeouts.
+1. Freeze with the link up. virtnet_freeze_down() calls
+   netif_device_detach() while netif_running() is true, which sets
+   __QUEUE_STATE_DRV_XOFF on every TX queue.
+2. Restore fails.
+3. The admin runs ip link set down. virtnet_close() returns early
+   and __dev_close_many() clears __LINK_STATE_START, but DRV_XOFF
+   stays set.
+4. On the next cycle, virtnet_freeze() returns 0 here and restore
+   succeeds. virtnet_restore_up() skips virtnet_open() because
+   netif_running() is false.
+5. netif_device_attach() sets __LINK_STATE_PRESENT, but it does not
+   wake the queues since the device is not running.
 
-[Severity: Medium]
-Will this early return skip NAPI and XDP cleanup if virtnet_close() races
-with virtnet_restore_up() before netif_device_attach()?
+On ip link set up, nothing clears DRV_XOFF:
 
-In virtnet_restore_up(), virtnet_open() enables queue pairs and registers
-xdp_rxq_info under rtnl_lock(), then releases rtnl_lock() before calling
-netif_device_attach().  Because netns_wq is not WQ_FREEZABLE, cleanup_net()
-can close a device in a dying namespace during that window:
+- virtnet_open() never starts the TX queues.
+- With TX NAPI off (napi_tx=0, tx-frames 0, or no affinity hint),
+  virtnet_napi_tx_enable() and virtnet_poll_cleantx() return early.
+- virtnet_config_changed_work() does not help either, as vi->status
+  already has VIRTIO_NET_S_LINK_UP.
 
-CPU0                                 kworker (netns_wq)
-virtnet_restore_up()                 cleanup_net()
-  rtnl_lock()                          ...
-  virtnet_open(vi->dev)                __dev_change_net_namespace()
-  rtnl_unlock()                          rtnl_lock()
-                                         netif_close(dev)
-                                           virtnet_close(dev)
-                                             !netif_device_present() -> 0
-                                             <-- skips teardown
-                                           clears IFF_UP
-                                         rtnl_unlock()
-  netif_device_attach(vi->dev)
+Transmit stalls and the watchdog keeps firing.
 
-The device ends up down with NAPIs still enabled and xdp_rxq_info still
-registered.  Bringing the interface back up then hits a BUG_ON in
-napi_enable_locked() when napi_enable() runs on an already enabled NAPI.
-
-[ ... ]
-
-> @@ -6188,10 +6201,16 @@ static int virtnet_xdp_set(struct net_device *dev=
-, struct bpf_prog *prog,
-> =20
->  static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
->  {
-> +	struct virtnet_info *vi =3D netdev_priv(dev);
-> +
->  	switch (xdp->command) {
->  	case XDP_SETUP_PROG:
-> +		if (!vi->rq)
-> +			return xdp->prog ? -ENODEV : 0;
->  		return virtnet_xdp_set(dev, xdp->prog, xdp->extack);
->  	case XDP_SETUP_XSK_POOL:
-> +		if (!vi->rq)
-> +			return xdp->xsk.pool ? -ENODEV : 0;
->  		return virtnet_xsk_pool_setup(dev, xdp);
->  	default:
->  		return -EINVAL;
+That is the recovery sequence this patch sets out to support. Should
+virtnet_restore_up() wake the TX queues explicitly, or should the
+failed restore path avoid leaving DRV_XOFF behind?
 
 [Severity: Medium]
-Does returning 0 on XDP_SETUP_PROG detach while !vi->rq leave driver XDP
-state permanently out of sync with the core netdev state?
+Can this early return leave the queues enabled when virtnet_close()
+runs inside the restore window?
 
-During freeze, _free_receive_bufs() drops the vi->rq[i].xdp_prog references
-but leaves vi->xdp_enabled, vi->xdp_queue_pairs, and redirect-target XDP
-features set.  Returning 0 here lets dev_xdp_install() clear the core XDP
-program without ever invoking ndo_bpf for detach again.
+virtnet_restore_up() calls virtnet_open() under rtnl_lock(), drops
+rtnl, and only then calls netif_device_attach(). If the device is
+closed in between, __dev_close_many() clears __LINK_STATE_START and
+IFF_UP and calls virtnet_close(). With this patch, virtnet_close()
+returns 0 because __LINK_STATE_PRESENT is not set yet.
 
-After a subsequent restore, stale vi->xdp_enabled permanently blocks
-toggling NETIF_F_GRO_HW in virtnet_set_features() with -EBUSY, and stale
-vi->xdp_queue_pairs causes is_xdp_raw_buffer_queue() to misclassify active
-TX queues and skip them in virtnet_poll_tx() and virtnet_poll_cleantx().
-Clearing vi->xdp_enabled, vi->xdp_queue_pairs, and the redirect-target
-feature before returning 0 would keep driver state consistent.
+That skips virtio_config_driver_disable(),
+cancel_work_sync(&vi->config_work), virtnet_disable_queue_pair(),
+virtnet_cancel_dim() and netif_carrier_off(). The NAPIs stay enabled
+and xdp_rxq_info stays registered, while the core considers the
+device down.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/OS3PR01MB102512C2F2=
-98436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com?part=3D1
+The next ip link up then hits the missing unregister WARN in
+__xdp_rxq_info_reg() and the BUG_ON() in napi_enable_locked(). If
+the device is instead removed or frozen again, virtnet_close() is
+skipped because IFF_UP is clear, and vi->rq/vi->sq get freed under
+live NAPIs.
+
+The window is narrow, but it does not need userspace. netns_wq is
+not freezable, so cleanup_net() can move the device back to init_net
+via __dev_change_net_namespace() -> netif_close() during
+dpm_resume().
+
+Before this patch, virtnet_close() would have torn down what
+virtnet_open() had just set up. netif_device_present() does not
+really say whether the queues are gone. Would it be better to key
+this off vi->rq, or off a flag set in freeze and cleared once
+restore has reallocated the queues? Then close would only be a no-op
+when there is really nothing to tear down.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/OS3PR01MB102512C2F298436B17F7BBEEDE7532%40OS3PR01MB10251.jpnprd01.prod.outlook.com
