@@ -1,117 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084134;
-	b=K2/NxKT/JcVxfPLULkDhG8vTqmp+PI+GDV4OfC2P44kvadgyLvvtD5DqeO4Aoh36tMBf
-	 zWzvr/BNU6l/Oaorf0xZoLRMbfxcd8RdEXcM8zQ9o+R4o8gRjbgsbLzNyoy/WZIP8pyZ2
-	 SEXiODSP7248pvDgvtKfPqDQEMr5GjpuzCQbzkYwQ87UrsfMvVEk+B7eLw3WOHOw9s3FU
-	 O0ABmnYjytxgqFIe+YkX0y61oP3csYah+TAfKqbvsQ5UQZBdL8uAVh5qWogjS85VlzRHj
-	 m47EQO89Qur5HoQg1pqy39wLcYwBcG4p8jlwrALKpHI8AVjwJFgEPfP5lXdpA04X+8Q==
+	t=1797084160;
+	b=33e29R3W2UafxquA9ClHpwVs1wyM7hZ6GzP3GQ0IRRnYmeVqRPRtE1gc8bY6odJG1qou
+	 NzevUgfJQ50siIjL5c54vt7WD/wvKZvxSqW/L1JSyH53aveRQH1WhbRn7DXAia+RnA5Y+
+	 V7327JZ0ouc0vITR5MZa8EY+SqPNAcCbUYAKqtNTF81qO9mtNPGXnBOwg8NZqMksove9E
+	 aeN3M/VrAv4qwtHOLkHcJZ9kM2EBmSFMOA1E0fUckctRtJahl/NMTiqQ5Mfr1gpufFYcl
+	 uRBtnGgSHJDfkGG8A2PgSscfaOqdh7PUTnaMJ4vwgbTe6qC4Jy+z7YmUyO/2lU5LJkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084134;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=c6I4OTyccSVM+jNcoI8OGvftzAtlG8yPOX1uwqVgKKBU81KQrXN375qN2v2Z9cgbjxpo
-	 C+K4Zg8o6po7IT77IGZ5qxE7tPCLbggCNsawO670OHXaSbVHtED573FfNmNpRllSOhwGN
-	 vt/t6TK5imm+ZGoBIZ17kW0HJMz3U+MTu2pLwnJC1xyRQnQ1ZiI+pTj7c0dplZ5L9xqge
-	 2bw+zkEPILMBHGrZwdBMwJBwSh+O4d+reYrx9eD37P7kdgE9aRuq5e7bKQp27i7ZSj/O1
-	 bkwLQeXW1BZ4iQMbQf7YFYT2+fpnl9fcsP5oyKKBV0UNRAwZxGnuYvt/KOZmaWBExfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084160;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=aQP5l56GlM753I2zb63D6uEtP5cT6htD9vKCtCgHSoc=;
+	b=a6ynGVO1gAynGqU+XsR5EfO53OrJELsuZdTk4hVgkUx3lfonhfbOmVIPB0OctRBuUazX
+	 tHZtQE1OQZfZkLkDbE3s4/JNReiqMljTfl6AQm9dPLpREEYT74RYrydJjCQD+jC4KJgoo
+	 cjixwc0EJ8eYBpySTO3e5oJaLgcj9bFnU1+NnkTE4NBDkYWtzZ2zL9hZ2t0hhyMvBYQUH
+	 wC8xttwoV0x6o6XVe7MNoQww7u9Pw/fPUMXWK+ywhZ3HTwhc0wm2YURTpyeXNPZgRMvbD
+	 Ws2QRBm7J0LjqQaaSx50aqQA9X8p/0gQNl87GVi83QajGqFldnYwqVtWcsikwws7HiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiLj3qD6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DFF606A32E
-	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 14:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68DFF606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DC9606A32F;
+	Sat, 12 Dec 2026 14:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=wafVr3CB;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DD1NEL9R
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 55F26220FF;
-	Sat, 12 Dec 2026 14:02:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
-	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
-	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797084130;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
-	CP5jZy+j69NBUNCQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797084130; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=wafVr3CBQknXYD7/B6kgdawvkQujPDQLsPzAjIsv7UYaMpWQiwHEt9FISOH/HxmKaKtoc8
-	acUFIBFPNgTUrxObH5yCkaRghbJjDqGsNGbR4d4vs/9YNtlMgb3kd429Me3ku9JoyaQVCh
-	tDpZ00tRUXQcw6DKRC26FqTo633V3fM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797084130;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9eVgUDkSpSG9iO9aCIaJLpAxXBKnFxsy7jyto24tqGc=;
-	b=DD1NEL9RDcFwdHrm/E//RdwAnPnxXxkm3Jw2M6ynoR/N1A1DIJx/suWodfoCulokCJ+uJT
-	CP5jZy+j69NBUNCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 88F12134B1;
-	Sat, 12 Dec 2026 14:02:09 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id tffHF+FTHWuJNwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:02:09 +0000
-Date: Sat, 12 Dec 2026 15:02:09 +0100
-Message-ID: <87h5giwqam.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: mynameisjune111@gmail.com
-Cc: linux-sound@vger.kernel.org,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	tiwai@suse.com,
-	perex@perex.cz,
-	mst@redhat.com,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	linux-doc@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v35 01/16] ALSA: pcm: mark stop-threshold accesses for capture policy sampling
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AiLj3qD6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AE61F00936;
+	Sat, 12 Dec 2026 14:02:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797084160;
+	bh=aQP5l56GlM753I2zb63D6uEtP5cT6htD9vKCtCgHSoc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AiLj3qD6s2nd3qTWYWld48WlHHufg2jIFxFsdvxYnil9ZQK8v5VlkjBxqOk8PfLr8
+	 8OJOdfcvmfTu1hbp4EVlN2FJP142wxjG0pqb09zVIqv2fS1mBeRzlQxKFmkunHA2/q
+	 haVSGM0dQdGFy4YAFZ2LxNhfmJa0btzENtT2m2a7AYFLopDZNwNwLIghFE+S5d4FVt
+	 YajC2zY8m0KTzyD+B9ofHU2GsGZlYdXXJC0Gto1LPQMRsK3dtU/E1J7nmYmk4VspgX
+	 ii2aE2XJmsBUyFnMwPiP+oZKWcpiuJPszCtMWvSktR/k8e1PB/Zo49Qxif21b8Cqqx
+	 JymA1ewJodWhA==
+Message-ID: <sashiko-outbox-265623@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v35 12/16] docs: describe virtio-sound capture options
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-12-01f61ec0cdbd@gmail.com>
 References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
-	<20261212-fix-virtio-snd-recovery-final-v35-1-01f61ec0cdbd@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+ <20261212-fix-virtio-snd-recovery-final-v35-12-01f61ec0cdbd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -120,58 +60,51 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	FREEMAIL_TO(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 14:02:39 +0000
 
-On Sat, 12 Dec 2026 14:42:10 +0100,
-Joonho Lee via B4 Relay wrote:
-> 
-> From: Joonho Lee <mynameisjune111@gmail.com>
-> 
-> The staged virtio-snd capture path needs to sample stop_threshold from
-> completion context to distinguish free-running capture from bounded
-> capture. Software parameters can update this field while capture runs.
-> 
-> Mark the runtime stop-threshold assignments with WRITE_ONCE and the proc
-> sw_params read with READ_ONCE. This pairs the assignments with the driver's
-> staged-capture policy sampling.
-> 
-> These annotations do not provide a transaction for the entire sw_params
-> update. The driver serializes its cached policy and accounting with its
-> own substream lock.
-> 
-> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] docs: virtio-snd capture buffers wrongly described as MMU
+  vmalloc-backed
+--
 
-Well, there is no reason that only stop_threshold must be ordered, and
-ideally speaking all printed parameters should be.
-That said, you can take the stream lock, get the parameters snapshot,
-and print them out.
+commit 7dba3eab16ee4c8d51e8b3bc82079961f8201c06
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
+docs: describe virtio-sound capture options
 
-thanks,
+This commit documents the virtio-snd capture module parameters and
+request-owned capture buffer behavior in kernel-parameters.txt and
+alsa-configuration.rst.
 
-Takashi
+> diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/s=
+ound/alsa-configuration.rst
+> index 6a0af5423e409..6b8f9da24171a 100644
+> --- a/Documentation/sound/alsa-configuration.rst
+> +++ b/Documentation/sound/alsa-configuration.rst
+> @@ -2537,6 +2537,31 @@ midi_devs
+
+[ ... ]
+
+> +On MMU systems, the request buffers are vmalloc-backed and page-rounded
+> +individually. Allocator rounding can make total additional memory exceed=
+ the
+> +ALSA ring size, especially with small periods. The request buffers remain
+> +allocated from hw_params until hw_free.
+
+[Severity: Low]
+Is this description of capture request buffers accurate?
+
+In sound/virtio/virtio_pcm_msg.c, virtsnd_pcm_msg_alloc() uses
+request-owned capture buffers regardless of CONFIG_MMU and allocates
+direct-mapped pages with alloc_page() into msg->capture_pages rather than
+using vmalloc.
+
+virtsnd_pcm_capture_copy() also relies on those pages having no vmalloc
+alias; vzalloc() is only used for playback shadow buffers when CONFIG_MMU
+is disabled.  The commit message repeats the same wording.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
+-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D12
