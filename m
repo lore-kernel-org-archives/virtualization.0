@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797074882;
-	b=MomONF7Vz78ZXhnNXyDUhPeEAgUP8u0LGqR+M2r5I0zGx5etQfIBjg1vyaaFsyHuCBzh
-	 coVrOXuhSSvLo+Ghu87RQMnWMOwx3J52eZw4T9q7mFpQLdTQ7Be5gZFRodT4wnuFKW9hl
-	 g7Vk8tp4oi7NCrIhby18eAVsjIBLeY03EAA5hYA3SXYZvCAy9Q7XhqtTp+vO/nVJRrbdI
-	 kLjWGyoJYwpNpO7q1FCsTIlEAi2jY43t80AesOfMbDrcvu9w2wGMO+jahKC9SAYELJS2r
-	 Ey29Hl0jrNk09yOhg5nsU8ueh8zwefDfLt+w4Iexjf0dOv3ZPGdVD5OBOPuktsaQrWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797074882;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QQFIv/ZoL2E7JJBBOCSYM74lUfaPh81BkWxnvE2mlYg=;
-	b=Ow1Tz15pxk0Nef8avrNSOWWeHn6BKx+7EAmGtcFVwigV02plh19TrI/uzvAwtHe9uppF
-	 OtGD0ITqGZHj0ZKSwDi5BBQIujgcVxx2TLQ1zzr3R9T3gkUVIn+rU6eU4xdK9k4xFfB1R
-	 CW3TRvnydFPbfftllK6BKk6lYbhMGb90Uhf2LgnRwOcaFaUxvGlVOA75l2eeqhF5dQzBJ
-	 KSBfla0BCE4rBIqJLf0bsvBOIfwXY6fx8eif05tGYCNVz6uu7DDesSmCLnSTII/wanZtn
-	 y36QfmDX5jExMq7BsPjYgWhrN/97RnZXPN+hjWmLKAmfQvEhKYXHgEaf9B6bmfESvKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VgEXlk3Y;
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797082953;
+	b=hKj4UBAUKQLC8FybcKibImtg0AP3pSw0ekwMwVWliVzNpaHQPqi+EL2RdzoBpw+UXzZB
+	 a3LzG3/P3qdw2Pi/Fr0o7bEdeW+Ui9al24wo4gC6k7xywTzgAPmlS16GfOfLY2+ppL5pM
+	 yX9N7w2nMFDw/oPNyjR1HXmqqaooB+4ZjlxgaHw2HKCqlr4p/dC2gQVqVpgbHHA0rH0lL
+	 0UT7g8eiuibJzxvv7nza0X6S8XomFNOyOmGrbT7o0EmsVaEuUXAWkop4LG56uZAlsL4TJ
+	 9j2MYY70+zk0WC18QIzXajWiuSkIPIjrvmBoYG1Pi6qm4Ut9EoyR1nyHzbKdOXlikeA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082953;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z76JPV0Qu3tC5FlCq5+V6Q05LxlGal4mX46eaAGJHYo=;
+	b=PpHdwwmzkvPJ9/n3pbHnuXr3dDjVMA90470jZjrGcOXfc/wS0tqUfM++58FQYVmFaBQJ
+	 p9/cr2A3Fi9Eic914J7mRda0AYFgEFoM1UlPEN4pBFnf971JdkXA058tZWKWmhUgSDxSD
+	 c9Fc1KQjDNvaPf/J+XT9yysXqF8BdoRfw7nqlYX6vRpG4WSu7HuEC6sio1A9WuszQUdth
+	 mYwNiEZeh60QBF78g+7RZDOsoQMKnkjOyFJeQ3WFWwTCxnIq9vkXsMdm0qdO11Zz85iKL
+	 vop0azQ3LQehW7442rQjjs6rRH94PlCn+Ffy9Yg7QmXHnIaoNE42RIOprgnxSVzu2QA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ubj95JhZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCCE606A330;
-	Sat, 12 Dec 2026 11:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DCCE606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FFB606A33F;
+	Sat, 12 Dec 2026 13:42:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=VgEXlk3Y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797074882; x=1828610882;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=QQFIv/ZoL2E7JJBBOCSYM74lUfaPh81BkWxnvE2mlYg=;
-  b=VgEXlk3YdJRQ/gKQvNdI0+tJXw1FSUrFQd3QnShqLw4s6jH4Lh6j3oKK
-   hZtbyoeQyM2k9BzrVQwil0a2VxxVO5F1PSR7BHDutDMGjTvS7qkAh8OEk
-   DKL++BEPj4cDU6EIjTNkYquB1CwelJkAguUdrf+VNDwQAKV8snsLKUJKD
-   HHGxCRJE4f1iypJPlk2vJEvp935bE9v1BhhhwUZS4CBzFLyd+Du9FwgOW
-   oSR1/8vk7sI1Cw2BXEinGJ/c3oukG/ZoPM91Qh7fpFNglAHtjUZPyDkys
-   iNwCnnq6WI4RXqjgp828N6DQvf9dp0wwVjtGrUnwOC3+SzbZr+r/D74ch
-   w==;
-X-CSE-ConnectionGUID: na2G7iBmTnmt6U/bqjJ2MA==
-X-CSE-MsgGUID: rz5qYE/HQSWKiCCfHvDV5A==
-X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
-   d="scan'208";a="36655159"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:28:01 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:21479]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id 5194c375-c2c3-4732-b908-67209dd69632; Sat, 12 Dec 2026 11:28:01 +0000 (UTC)
-X-Farcaster-Flow-ID: 5194c375-c2c3-4732-b908-67209dd69632
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:28:00 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sat, 12 Dec 2026 11:27:57 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v3 23/23] nitro_enclaves: Time the wait for the device to turn off by the clock
-Date: Sat, 12 Dec 2026 11:14:13 +0000
-Message-ID: <048b048e427f7c3885abe34ba0503ea6af7587a5.1797067714.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062400.git.graf@amazon.com>
-References: <cover.1797062400.git.graf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ubj95JhZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797082953;
+	b=VC6P/Xy+n+6FDNgXou39rXRp3nRlnb/uESv488aVP8vaK5eKPRBrJ66UWB78OZAY1pNH
+	 oJergMJ8Wsz9nPSx02U/Z9sD8g+oMjx5scttGSuf09BbFfqQNkkZVK5tnAY2bZw8t1gtI
+	 aLrxT3C77Whl70qyry47fBTWU0kVKahhHLtQWSTXWOx4vyswIeVUfcWjaP1hMAS8dYqgz
+	 vrX+mVSmlCILIru1XcXYDeKVw4MLqr9bJfBfUvajSbhIUfKlDJgh8oumuuWWYfKWHmRwC
+	 WB3Aa0OePxB4Hlsaei0AGeTiuHst/aIxgvP27e/LT1lvKeFixj3d9424CeV9bzPU2yg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797082953;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=z76JPV0Qu3tC5FlCq5+V6Q05LxlGal4mX46eaAGJHYo=;
+	b=BSUuHKYXHnp8u54dodeut+7YM629995qS5D7rewpw+9mgMdqiTeeBRp0XQpGOj9T5QOq
+	 dnXaogSJ1OdKh2ehr9Os+OE2fR3uPzlYyXR44y3MDs4cQwXlqF5cBIHKnlJ9OCnlwkVgY
+	 r2HmWB8JLe2hsamQNlX82jEhXHaik3e5HLakhPZnxQ44W3zQGSyeInODMQmXdQIbdug5B
+	 5KKNA84r57UKi9YUsjYOV15IyhQIgLR2xkPSHKJDTei7xfqX6YA065/UAo3vhRvJDzCQ3
+	 8e85Ns4IviyhDSLUhHPfB6gPPUt5+lWU7lcrkwNM7h8bXY644fVfAFVDl+AqCZdML0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 125531F01564;
+	Sat, 12 Dec 2026 13:42:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797082953;
+	bh=z76JPV0Qu3tC5FlCq5+V6Q05LxlGal4mX46eaAGJHYo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Ubj95JhZENf1O/uVLLAjxXCq8MnQfR/sQIqN33BdewhKNwB/bP7ll+TTjFCfmZqET
+	 CmwG96ulhVh53aXZjApeRSO9GmyTkBE3oIvf47hew1dDTob3LEJdgOeY28vS6x4IPJ
+	 hGu1oUMOvwRmMmHbhowuEV363TQOVTMZnb4bA8zEPoOelLOb0gLRAQeIdxIEaa+oN4
+	 nS2AxQYmmsynU+eMgLPjMTlV6fNwew07TBwtnM2ONoGv+6aLyO2XGwg5qlT6Q5s7Vq
+	 xUuli2Vw/Tysblce6OKnVTtm/gn6VhcKuOT08B9blFGG7Q1lC4qFNV0J8qs0MS7Nwi
+	 7ZJ3nT2SOf3Jw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 97BE852EA9;
+	Sat, 12 Dec 2026 13:42:31 +0000 (UTC)
+From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
+Date: Sat, 12 Dec 2026 22:42:11 +0900
+Subject: [PATCH v35 02/16] ALSA: pcm: report partial progress under the
+ stream lock
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -94,78 +83,155 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-2-01f61ec0cdbd@gmail.com>
+References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+To: linux-sound@vger.kernel.org, 
+ Anton Yakovlev <anton.yakovlev@opensynergy.com>, 
+ Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
+Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com, 
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+ linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
+ Joonho Lee <mynameisjune111@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=5087;
+ i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
+ bh=FGQwgt3+ww6AmFwpU1YKMXluDwU2cUzM7QiQSU2Xots=;
+ b=qUwcMYKgdOwAOAta7TWbmj11I+CF2TLQoTPw4+odb8FU8dlGkajrMP6B9Z+/GLVggub6zjl3Z
+ ZfpTIZ3voacCqLB48hMZA8vgkSj9AZ4ZaXqIH+H/edXIJfWk8vZ0ELz
+X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
+ pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
+X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
+ auth_id=1508
+X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
+Reply-To: mynameisjune111@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Unbind, shutdown and the next probe give the nitro_enclaves device
-NE_DEFAULT_TIMEOUT_MSECS, 120 s, to turn off. The device turns off only
-once it has stopped every enclave and scrubbed its memory, which can
-take as long as a single ENCLAVE_STOP. ne_pci_dev_disable() also counts
-the wait in 10 ms steps of msleep_interruptible(). At HZ=100 each step
-sleeps two jiffies, so the wait takes 240 s, and with a signal pending
-it does not sleep at all.
+From: Joonho Lee <mynameisjune111@gmail.com>
 
-Allow the device NE_FREE_TIMEOUT_MSECS, 10 minutes, as for ENCLAVE_STOP,
-and poll the register with readx_poll_timeout(), which keeps a ktime
-deadline.
+Allow a driver to publish subperiod progress under the PCM stream lock
+without generating a period timer notification. Use the ordinary pointer
+update, XRUN and wakeup path. Capture DRAINING can publish its final
+tail while playback and other inactive states retain their existing
+behavior.
 
-Kiro, an AI coding assistant, found this while timing an unbind on
-hardware.
+Handle capture DRAINING separately in the state update: a full buffer is
+still readable capture data, while progress beyond the buffer capacity
+is an overrun. Playback continues to finish draining when its buffer is
+empty.
 
-Fixes: 89308c11ae3b ("nitro_enclaves: Init PCI device driver")
-Signed-off-by: Alexander Graf <graf@amazon.com>
+Refresh capture availability after the unlocked copy and application
+pointer commit while DRAINING. A final tail can arrive during the copy;
+subtracting only the copied frames from the earlier snapshot can
+otherwise finish draining with unread samples left in the ring.
+
+Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ include/sound/pcm.h  | 12 ++++++++++++
+ sound/core/pcm_lib.c | 42 +++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 51 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 6cb0b11e217ba..2ccc1bb1bf40e 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/delay.h>
- #include <linux/device.h>
-+#include <linux/iopoll.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-@@ -550,8 +551,7 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
+diff --git a/include/sound/pcm.h b/include/sound/pcm.h
+index 92ff263e7..bb54646b7 100644
+--- a/include/sound/pcm.h
++++ b/include/sound/pcm.h
+@@ -705,6 +705,17 @@ DEFINE_LOCK_GUARD_1(pcm_stream_lock_irqsave, struct snd_pcm_substream,
+ /*
+  * helpers for restricting hw_params / hw_refine changes
+  */
++/* True while an exclusive PCM buffer operation has closed I/O admission. */
++static inline bool snd_pcm_buffer_access_blocked(struct snd_pcm_runtime *runtime)
++{
++	return atomic_read(&runtime->buffer_accessing) < 0;
++}
++
++static inline void snd_pcm_request_sync_stop(struct snd_pcm_substream *substream)
++{
++	WRITE_ONCE(substream->runtime->stop_operating, 1);
++}
++
+ static inline int snd_pcm_buffer_access_get(struct snd_pcm_runtime *runtime)
  {
- 	u8 dev_disable_reply = 0;
- 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
--	const unsigned int sleep_time = 10; /* 10 ms */
--	unsigned int sleep_time_count = 0;
-+	int rc;
- 
- 	iowrite8(NE_ENABLE_OFF, ne_pci_dev->iomem_base + NE_ENABLE);
- 
-@@ -560,17 +560,12 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
- 	 * state is not immediately set to disabled and going through a
- 	 * transitory state of disabling.
- 	 */
--	while (sleep_time_count < NE_DEFAULT_TIMEOUT_MSECS) {
--		dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--		if (dev_disable_reply == NE_ENABLE_OFF)
--			return;
--
--		msleep_interruptible(sleep_time);
--		sleep_time_count += sleep_time;
--	}
--
--	dev_disable_reply = ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
--	if (dev_disable_reply != NE_ENABLE_OFF)
-+	rc = readx_poll_timeout(ioread8, ne_pci_dev->iomem_base + NE_ENABLE,
-+				dev_disable_reply,
-+				dev_disable_reply == NE_ENABLE_OFF,
-+				10 * USEC_PER_MSEC,
-+				NE_FREE_TIMEOUT_MSECS * USEC_PER_MSEC);
-+	if (rc < 0)
- 		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
+ 	if (!atomic_inc_unless_negative(&runtime->buffer_accessing))
+@@ -1209,6 +1220,7 @@ static inline void snd_pcm_set_sync(struct snd_pcm_substream *substream)
+ int snd_pcm_lib_ioctl(struct snd_pcm_substream *substream,
+ 		      unsigned int cmd, void *arg);                      
+ void snd_pcm_period_elapsed_under_stream_lock(struct snd_pcm_substream *substream);
++void snd_pcm_progress_under_stream_lock(struct snd_pcm_substream *substream);
+ void snd_pcm_period_elapsed(struct snd_pcm_substream *substream);
+ snd_pcm_sframes_t __snd_pcm_lib_xfer(struct snd_pcm_substream *substream,
+ 				     void *buf, bool interleaved,
+diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
+index 65562a861..1626dcc55 100644
+--- a/sound/core/pcm_lib.c
++++ b/sound/core/pcm_lib.c
+@@ -215,8 +215,14 @@ int snd_pcm_update_state(struct snd_pcm_substream *substream,
+ 	if (avail > runtime->avail_max)
+ 		runtime->avail_max = avail;
+ 	if (runtime->state == SNDRV_PCM_STATE_DRAINING) {
+-		if (avail >= runtime->buffer_size) {
+-			snd_pcm_drain_done(substream);
++		if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
++			if (avail >= runtime->buffer_size) {
++				snd_pcm_drain_done(substream);
++				return -EPIPE;
++			}
++		} else if (avail > runtime->buffer_size) {
++			/* A full capture buffer remains readable while draining. */
++			__snd_pcm_xrun(substream);
+ 			return -EPIPE;
+ 		}
+ 	} else {
+@@ -1920,6 +1926,32 @@ void snd_pcm_period_elapsed_under_stream_lock(struct snd_pcm_substream *substrea
  }
+ EXPORT_SYMBOL(snd_pcm_period_elapsed_under_stream_lock);
  
++/**
++ * snd_pcm_progress_under_stream_lock - Report progress without a period IRQ
++ * @substream: PCM substream
++ *
++ * Context: PCM stream lock held, with no driver pointer or trigger locks held.
++ * Updates the pointer and wakes readers for partial-period transfers. Capture
++ * streams may report their final tail while DRAINING. Unlike a period
++ * notification, this does not imply an elapsed period or tick the PCM timer.
++ * The same pointer, trigger and timestamp callbacks may be invoked.
++ */
++void snd_pcm_progress_under_stream_lock(struct snd_pcm_substream *substream)
++{
++	if (PCM_RUNTIME_CHECK(substream))
++		return;
++	if (snd_pcm_buffer_access_blocked(substream->runtime))
++		return;
++	if (!snd_pcm_running(substream) &&
++	    !(substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
++	      substream->runtime->state == SNDRV_PCM_STATE_DRAINING))
++		return;
++	snd_pcm_update_hw_ptr(substream);
++	snd_kill_fasync(substream->runtime->fasync, SIGIO, POLL_IN);
++}
++EXPORT_SYMBOL_GPL(snd_pcm_progress_under_stream_lock);
++
++
+ /**
+  * snd_pcm_period_elapsed() - update the status of runtime for the next period by acquiring lock of
+  *			      PCM substream.
+@@ -2403,7 +2435,11 @@ snd_pcm_sframes_t __snd_pcm_lib_xfer(struct snd_pcm_substream *substream,
+ 		offset += frames;
+ 		size -= frames;
+ 		xfer += frames;
+-		avail -= frames;
++		if (!is_playback &&
++		    runtime->state == SNDRV_PCM_STATE_DRAINING)
++			avail = snd_pcm_avail(substream);
++		else
++			avail -= frames;
+ 		if (is_playback &&
+ 		    runtime->state == SNDRV_PCM_STATE_PREPARED &&
+ 		    snd_pcm_playback_hw_avail(runtime) >= (snd_pcm_sframes_t)runtime->start_threshold) {
+
 -- 
-2.47.1
+Git-157)
+
 
