@@ -1,131 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033198;
-	b=IKYAER5jy0dCYTbux+Wxj21qINurVNXhqBj0I3QJckyKsQTq8buMXldC6OBXfBNJHIvb
-	 uZ73s8iEx3yXNc/aNQTFyIY4StC5OpLnM7yJlOhiaa1d+W8OrqPdQQGNAqaTlSouUGtbi
-	 vsnL5uKD5z67I1lblvqgg7iTmcn9CBFvVBH5fiqLqNHsT+UvBSHKwvWhhrvuep3g7WJFS
-	 Nso4zBUOAyFtd0j+8CkO3RJ24oKIXT/Uj0dwtcCtETGwx2SthYQkeHCPs6tXY46T43Z+E
-	 mbUsaqPGEbZyjb5hJxLvscQSz+en8pgXe01N3BMqZi7Hbg/pviOqAl8QG9+ac0rHyPA==
+	t=1797033903;
+	b=1tXBAgXzMLWJLQPTwEukNAHP3Frh1JO+0Q7KApsNLZCzhV5/1iW6n3qbOKor5JhMXk7B
+	 VTqwMoHcgMSsEcsfGRLfDPRzpSeLWRlph0EYB2zVLRBdebrQqUyJnCjMesQQqk6yv5aiN
+	 sewAJOL2KkBgy9L4il9v2oJuYykUUvPg8CN3vNiE50m5MlBeBBN3eIsr2/1rOEwhfA4Bt
+	 aJxOLgERxAeXNpmwC7b0WEFeMSlxuLPS6gq8YSm0s1Fofx/u+VMDNwl/Ozl7WhgUiS+6j
+	 +xA0Nnli4vdTdXqAzkdAYeGVltWQF4EOh6kd7Sx8admvhxaJVUXK/HvjONhLrzwgGHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033198;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=;
-	b=W5oJVgGwhGDCARZSWxFrHzLiWuH5b9e9TM6v0utUG/Dw2SrC49WSVtKa61YISheFc6WT
-	 MNBvUqneF1HCUEG+XwOzGm43wp7LvT4RBSTtm61J8WCXkg3ovCs8YsttH48915wja+neT
-	 cKkB5NjCZdTlMrCi4Ni2HLNKQ/Y2kNbAbxW9EkiuT5w+oyWecIKBpCGvUKmxDKkbyhzJV
-	 sdZ7rngzuhrFt3wMfHjESmCS5yEsztZ4/igJk/noR/Lo7tYiQxUWA1VzMHPpUGW3FexFo
-	 qB5KxUg4Xia+m/454Cb1mM7v3Pl8X1C/xqoLxosEdhNzYQt1yj5OYoMtW+eHnE+WDnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033903;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=gl1zGRNXt6H6wGwCTAs89m2lAU/YmEqXiEITVFClWBA=;
+	b=P8h/xKes004RUIoduR+0WS+BykEkx6z9FJh3IdC05Ey1Z89UYBWsqojH1efkW5UhQ3Q+
+	 qgsSmQPSJ4T/f3THyYPHyPHmSrg0xlvZ/1a1qo24j6KddA5BZWOcVOtCWDKePvSqkdniL
+	 Hg1Nz58qT9C5cvy1M5ok2Udgh3m+8pPoBJNOvU7s6BCLXEYyV+sTULEoa4WLuWijxuswD
+	 +YOxgcmrHj0kPGnfT9SAU2b5Fa/06Laocyu1WXxNHKpVtHFEZgCuYENV+hrB+JGwuQQIs
+	 +Lb297YQaS0BY3ELySZ/CNYdpVP7Ji7I+nRP7rTXdksOoG9ZYPw6IKdjeINyQJ+ee9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b="KX/PPL5/";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pXweVhgG;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=eqFdzZp2;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C5B606A31D
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 23:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C5B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D758606A31A
+	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 00:05:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D758606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=KX/PPL5/;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pXweVhgG
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 726FB7A0336
-	for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 18:53:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Fri, 11 Dec 2026 18:53:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797033195;
-	 x=1797119595; bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=; b=
-	KX/PPL5/vpPP+PKAu8kSfzD1q8YZYhJxmCtwVTCqNGHv9d0UdjWprmBQhKSn1vLc
-	bd/NF+H3lGhuG/732YFaBvVPJTZpU1IlGIDkoy7Gnpc0jMSrtdnrbQ5OelrrgIip
-	t1o7QrDJKfTAqFsokdsPE0uCAdnkNjHH8/pN2tXW97iwA+cyVddNhl9SOkLaINAZ
-	z4tH/50xrGkmNsOFG3Zc0v4tQn+JVJLw6qHnDNO2IFr+iFs//r/RgZkmQFck0kWw
-	Fsu+SruexNGA7fKvLAYxi6YBIfq11H3EbtGaX3869fMIBCu1nNW7OYS5nyKKZpMJ
-	PGrxvMv1F2vsQ8MRRzTrjA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797033195; x=
-	1797119595; bh=PhApvbzqGgB8UdNyiKfZbiNsZOnZYcSeYzlS7SnMb6w=; b=p
-	XweVhgGfxfXV/izqf5jGygV4UbgME8AYLPgJR64Vn3Ilw1FVYes/in3FZsUVDXnm
-	po6HjV+WLBry5g0kIfX/wxG2lpDwcRqsGvnymA4bAHd+WHC3g/DvzvhnEMAxhAl1
-	5y5Fm8+fA4HUvx+sWBce9qsxfnxctXCHlt5GAaUnI8oQuE+UxW2k4NBSc30vOgj2
-	ikY02AN+Zy36Pk85gmj6EqdVrzs93ZU4vGRQJkcPdPQyiH1l5/d9TUP7hVddxZ5A
-	fcyEQiiFOZ4HNFbWWI5ww6AB3nSF4JK3H8zgsZZW0tmwP+vLTrIXAL9jNRFLwrJ9
-	sTocJ8scwGTqoFWAjg4GQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797033195; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PHZpcnR1YWxpemF0aW9uQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:U9Mer1mG7fVIPBjoLpT8GYCpX3tcNcWiqd7zUMFUMQ1aX+g
-	UBDpw+tiQtrHkAC5eyYYIOO7wMCzu31SWf9miUjvNEhveGmdW4GU0jMpfBgHeomw
-	KlQIkvpEsuJiQfMoc3ICMKf00KU+F1PxXdr7gzFaiLf1XEDaAtUvl+aHRmty2U2O
-	BGw1g9DytNqEtwCU9r8yjGHIk1zjeqU/sNKTnu3TcOdx2epBbSctSbct07eyzjw+
-	w5sjCo90bSbjoVWQ/+X/9NwYGQtZKX1f3nqa9qvQs+4qRoNl7JXLN35qpRveaMCu
-	iQNpyuwspvLEyDaalwSMLNAHAw1YlUGxzsiVsYw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:iiooIFkzJwUctPpxUIPwOUvAlzdEAWBT+X8pDlk/46Y=:9KQ5oELOYvo4e7C3soOjLuZgKv/emQNvRep0udxUH10=;
-X-ME-Sender: <xms:64wcayDkSbKWNDSqut4hHhGJ4YDxpLTln6WOQ9-SLabAQLYYun2YXw>
-    <xme:64wca5MtlWcbu6Q5K-j6NBLppkh6TzKpI8y23bpUb79nwI-Ac1vRtfbW1ItI-jcVF
-    tXEO5oqUMLKP2BSPj9DUlfpS4jKSQXMHeqXBD4QvLo7tH70LMcMHwY>
-X-ME-Received: <xmr:64wca5dc6Bi93Fo1xdmuZ4XgvE7UaFUipMwZYs74nWmKbBQpggEd9eEW-8Ow9g>
-X-ME-Proxy-Cause: dmFkZTEuvs2j148iwqhgxE4Mdh4Qv03bwvc6n/ENq2UNEwkg9EnJSDXfWWfiwfUNYNIQLs
-    gf0HzmRpG67CrvheY1+QHJXl5D7PSSRFZdh9u7aM074LKFrPQbnxYRkGmzgUoW9bHrSs12
-    qCvmIk7N69a1QckO2QB3JxXna/Te/PwyzAdTH/EMrv2KffbwUGL6rWIyTwxsIbe1EVk2Cb
-    PjggiEdISH0wWOhW+oljcIRIxWOUiCkGKMUh/xt39axNmEJzNEpIsKBvyRLzJ2D1kHL7q6
-    05A0hHggmlAUWMx5nVNVEVQ/g96Fcp9K6EbmFG/wrH8IM8uloMQdk10vVO4+9m3UcZMyh1
-    yUIx2UyczR0fbsfmKe6X1q3udGGIId2i+M8X9L/gVLgSfTDbISrkE1NBRS8tnc0X3W8728
-    0rLRRJyYVI9xIb2Ozx9cpLW6inlade2BMwkjG3ewsM0zWm0/VawJzHtPbyDWOu7wT7E0pf
-    jenkLgzuQIuahsAaAykJ40/092NlgHsh83jpmgleRm2+yu61r3+5ZLS8PNJMteA2amOG+B
-    2R2eVjvIwAkEnmoQAhJTcgiIHoNfrEcN0kBOgWsQqYNjeNN+G70ZsHM05sORiTJpRzgX6d
-    Y1yv8pCI2eQI0VPg5oOmMxOsDjCbyqVFhpUpYep6uw56ZdqzKDeDufzqdJ9w
-X-ME-Proxy: <xmx:64wca64JGUlcah6QX2HD8wpbzFL19O-KkF-4gKR4dkvUvJi9yy1lNg>
-    <xmx:64wca7LAOjZBVelWGzZCkOXpqZomqKWE19Zsyb8mUXUPNt3AWVwutA>
-    <xmx:64wca0U_vBA5x-AMRfNvi5lXWPbtlDNMw_nOGIhwg7TxgoUiyg_3BA>
-    <xmx:64wca3F2BYqM0XTvD5jX2Pjpxf3YPgKk5J-M6ECGSGB7wVAcZVcf6Q>
-    <xmx:64wca1VulT9dpR6myBDm3oa4nvajWuxrFsDaO3h54y8Cau8q4XnZb5hO>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 18:53:13 -0500 (EST)
-Date: Fri, 11 Dec 2026 16:53:12 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Manish Honap <mhonap@nvidia.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, "jgg@ziepe.ca" <jgg@ziepe.ca>,
- Yishai Hadas <yishaih@nvidia.com>, "sumit.semwal@linaro.org"
- <sumit.semwal@linaro.org>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
- "virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
- "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
- "linux-cxl@vger.kernel.org" <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v2 5/9] vfio/pci: Pass the excluded range of
- vfio_pci_core_do_io_rw() as a range
-Message-ID: <20261211165312.4db7b52b@shazbot.org>
-In-Reply-To: <IA1PR12MB903059236E93BA971E5BE45FBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-References: <20261206123843.1727988-1-mhonap@nvidia.com>
-	<20261206123843.1727988-6-mhonap@nvidia.com>
-	<20261208194117.421d5440@jic23-hlaptop>
-	<IA1PR12MB903059236E93BA971E5BE45FBD532@IA1PR12MB9030.namprd12.prod.outlook.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=eqFdzZp2
+Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
+	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BC04HBY3005194;
+	Fri, 11 Dec 2026 16:04:53 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=gl1zGRNXt6H
+	6wGwCTAs89m2lAU/YmEqXiEITVFClWBA=; b=eqFdzZp2Mj9KPMl0oW9vyNwEqlx
+	9h6O+C0shSrz4cVR+nADcYOi5vxfu+a/hpvm5GhJ/OqWHEkcQIC6YtqtftqMTR5r
+	DnCaDwjrVAZBXaQ5hJsrI//JNNCyjRIeSh4MVHF86I2uSR4flhZ/M5SDrIzuYwbJ
+	a4ePM0qBlEBNUWgrlVv6VxZ+8bkYS1RvV8eXnw+kaVwGAtArrmrODvvJ5qZgHirK
+	AWbSrbv5lYhlS9JCjiEmkL6NpEX8C4g4dkhAOBRok74yYHoW6wpoE3QesndLtskG
+	oYkA7ycEmyApebqFE6jSRJpLNXBzPPCFKXNW+a/M07POJZnAvfOfL2fsLNQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by m0089730.ppops.net (PPS) with ESMTPS id 4jgn9v2j7f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Fri, 11 Dec 2026 16:04:53 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Sat, 12 Dec
+ 2026 00:04:51 +0000
+Date: Fri, 11 Dec 2026 16:04:46 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <thamrinjonathan@gmail.com>
+CC: Stefan Hajnoczi <stefanha@redhat.com>,
+        Stefano Garzarella
+	<sgarzare@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?=
+	<eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>, <virtualization@lists.linux.dev>,
+        <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
+        <stable@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/virtio: =?utf-8?Q?ac?=
+ =?utf-8?Q?count_TX_skbs_to_the_sender=E2=80=99s?= memcg
+Message-ID: <axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com>
+References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -135,38 +91,111 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfXx4bE4Ei4Q6qF
+ JpwWpamoALciQ5NL5jyGZsx4E0d73inX3Zdhol+0nEH0Q0AR0pL/7n6JatkH3VPxbrPr9MkBqpf
+ yFT8PfpeVe6kLcz1OfqZRdTDn8bL1C8TVG105senvHVTKNXFRQMYglTmF3aGTeOfM24LZkwLRE8
+ PcnN2WU/wqg1jmpPXNZGFStRoXIwIlmvurgMzdu1bBEgUcVWj36Zng01b7xTXeqduZjAKn8OE7i
+ lTmizut9JgG7kCuWakoU4TAC0EsiBZmLTJmcB8C9aXiTXx3eQ0hV7YTN3JIXJlfS4iYpPlymgOA
+ Q56vvhjxG0eZnPNVKYAKtbEwsarp6gxUAQalWblu2mvi9EMlPIsqyhys58OinrmmLiJhqc6oFU7
+ aIUI3jyt5OmgKwRndEkM4Zm8jLbfr76vy1dKP1nbbBRzUyLS/6yaG1KrE0sRRPO79KUnVsUJaLc
+ s2YA6bEVRtLXX6xKlaw==
+X-Proofpoint-GUID: 25Mnw-HIz03019GxsA4b6TbZrKDDk-vL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX3cE5B315r2+y
+ 9vzEaX6H4GPTepI1Rz+N2JxLqW3m2n6jw+lkIxRU2S5RmxFAMeBwpX0XEpK/MuGG5fynr/VbIuR
+ 5vVicEYbN2lqyiG5XN7hxnIyFdg8GGc=
+X-Proofpoint-ORIG-GUID: 25Mnw-HIz03019GxsA4b6TbZrKDDk-vL
+X-Authority-Analysis: v=2.4 cv=Ud7E26SN c=1 sm=1 tr=0 ts=6b1c8fa5 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=5KLPUuaC_9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22
+ a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=fKzua9d0XSh6WW0Oo0EA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-11_01,2025-10-01_01
 
-On Fri, 11 Dec 2026 09:30:46 +0000
-Manish Honap <mhonap@nvidia.com> wrote:
-> > From: Jonathan Cameron <jic23@kernel.org>
-> > > From: Manish Honap <mhonap@nvidia.com>
-> > >
-> > > A BAR of a CXL device can hold the HDM decoder registers as well as
-> > > the MSI-X table, so vfio_pci_core_do_io_rw() will need more than one
-> > > excluded range. Replace x_start and x_end with a struct range, or NULL
-> > > for none.  
-> > Unless I'm missing something, without also parsing some indication of there
-> > being potentially more than one range this gets us no where.
-> > 
-> > I'd combine this with patch 7 that passes a list. Otherwise it creates churn for
-> > very little advantage.  
+On Fri, Dec 11, 2026 at 04:58:24PM +0700, Jonathan Bastari Thamrin via B4 Relay wrote:
+> From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 > 
-> I added this sequence of patch split as Alex suggested on v1:
-> https://lore.kernel.org/all/20261202161929.77d44151@shazbot.org/
+> virtio_transport_alloc_skb() allocates every packet with GFP_KERNEL, so
+> the memory is not accounted to any memory cgroup. A socket's receive
+> buffer can be raised to VIRTIO_VSOCK_MAX_BUF_SIZE (4 GiB - 1) with
+> SO_VM_SOCKETS_BUFFER_SIZE, which needs no privilege, and the sender can
+> keep sending until the buffer is full. If the receiver never reads, the
+> queued skbs stay in kernel memory which the sender's cgroup never sees,
+> so an unprivileged task can hold far more memory than its memory.max
+> allows.
 > 
-> Each of 5 to 7 is a non-functional change, and the code
-> after patch 8 is the same with either split.
+> Allocate using GFP_KERNEL_ACCOUNT instead, so the memory is accounted to
+> the sending task's cgroup and limited by it, as AF_UNIX and pipe buffers
+> already do. This fix doesn't add a cap so a task without a memcg limit
+> could still queue up to the buffer size per direction.
 > 
-> Alex, do you want to keep these steps, or fold 5 into 7 as Jonathan
-> suggests?
+> This issue was found with the help of Claude Code and confirmed with a
+> reproducer.
+> 
+> Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+> ---
+> This was found with the help of Claude Code while reviewing the vsock
+> buffer size and credit handling, and confirmed with a reproducer on
+> v6.12.121 (KASAN build). The code is unchanged in current net.
+> 
+> Testing on net (7da4f133091d) and v6.12.121 with this patch:
+> - the reproducer is now stopped by the memcg OOM killer at memory.max,
+>   and memory.current follows the queued data
+> - tools/testing/vsock/vsock_test over loopback: 44/44 on net (test 33
+>   only prints a G2H transport notice) and 26/26 on v6.12.121, where all
+>   26 also pass without the patch
+> - checkpatch.pl --strict and a W=1 build are clean
+> 
+> A reproducer is available. I am sending it to the vsock maintainers
+> privately.
+> 
+> Not covered: skbs allocated by the vhost worker for guest to host
+> traffic, which take a different path.
+> 
+> An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+> SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+> could break users who raise vsock buffers for throughput, so I went
+> with accounting, but I can switch if you prefer the cap.
+> ---
+>  net/vmw_vsock/virtio_transport_common.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df49..ab90046a038c7 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
+>  	if (!zcopy)
+>  		skb_len += payload_len;
+>  
+> -	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
+> +	skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
+>  	if (!skb)
+>  		return NULL;
+>  
+> 
+> ---
+> base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+> change-id: 20261211-vsock-l2-c062f141cc3e
+> 
+> Best regards,
+> -- 
+> Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-My suggestion was to try to break down the changes into more
-review-able, incremental chunks, and I think we've done that here.  We
-move from start+end, to range, to list of ranges.  This separates the
-looping over ranges from the conversion to a range.  Yes, it gets
-incorporated into the list at the end, but it's the simpler steps
-that are the win, imo.  Thanks,
+Makes sense to me... but I wonder if it is totally complete.
 
-Alex
+If I understand correctly, this changes at least any skbs outgoing from
+the socket to be charged to the socket user's memcg. It looks like
+received skbs are not though (e.g., vhost_vsock_alloc_skb())?
+
+If that opens a can of worms, maybe it can be future work. This patch
+looks like a reasonable stop gap to the loopback issue.
+
+Best,
+Bobby
