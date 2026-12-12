@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797082962;
-	b=DW59JsmH0lz64pSM80xEAaMnSNrbSP98dP0WStauPmh84KjEIgmYo0OH82AAa6kEUotT
-	 YoSY3URtVVSt17xjIzP2UAcH5xlpUBfP5fhehy/8VZ1wB7i66yEJF46QOJZrgpFY9/gsS
-	 YSBA0sMqUJbArnhzJ8CyNWgvvBt2PfMjhLYyjRdBCKN+hDRI3ZBqRcdm5NQ0aQ0v//ClQ
-	 rfEftduymleEgJ5DIhPtu21eV6FQLVFXRTnX9b7Y4uY/BXZSFtjbkANXzR1nAFi2+4FTv
-	 raEEoATcwd6xNKSysDeKK/bDMJxQvJ/k7KeL0gSnmKmPqcgAfmznTQ+1YD5d7Q7Mc5g==
+	t=1797082952;
+	b=X7csoHuSgSpBemU7s1nKKjPv450OkJB6AfhcbNGZZv++0bKfaNQc8hhAJOB/Bfe/D6H6
+	 DsPcD5gTqQvAvywdBjREllTp6N6nKQs1gHPXj10XweoJqXm4AL47HhnJVLTFgjGvZrVj5
+	 G07RA16YvqDHF/XbWG1UOkpgDiDI/pq0JjPx1UkL4aT3HLiHu12Ni3RnPNliICQ5ZauNm
+	 BrxuM40xK+uQhYRSqDJBnR979/xI8qVGsxjn8eRBZokdkjspxQCN92VsrB4FEoD8ghWkm
+	 WHNRS812GCO7JkA/VUKUL+W+Obt7Oe7/+Lpixd2LiCtec5xDoMnqeP2PKNy6dL/ODDw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797082962;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BUYjcgfF58l9HzijqmHTikmAcBXmFXwBfAmPB8YLB8w=;
-	b=prJOGjqQZ76LnkkEBIpVhM6/QHFWfle2MtMh4+7L1iUPwFZohZXGUGXXQh6PRWXa83uf
-	 ePRSYw0QH/jzz4m6/AfgtbajL0EVEmykWyWL61rIdXMpsLIG5OEOg0Xkgj+7Sxo3OApLT
-	 GvuQZGq1EfcItRRqJ5PCRENhJxtfwYsu20m/StOy9llfgVjAnLtlVsI4HHZSDcIcFnwk2
-	 HOGgQ2c6L7j64X1QIFU1dCB6Bit/KMqiurBs4kyQKI2sUUNJD8fQiDyLD/iNe3hZa4Vpt
-	 aPR/e+NJxsjlhmTiCG5F1lclkWxBkshQsbN68hVci0xHdQ0T2NpE0phFoVT1IF8X/sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797082952;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=iLHSv14usyryjy7TlaRyL0QG8bmWL4qyc675IXHyAu8=;
+	b=DEcj/seTlr1zjkS7WTZ1Vbbj7m79My4ux0LmcHcQVOCKni/R6AgdEJi+iNMHnDU0eRq4
+	 Bj7TYmVkaKYIN7FNeToYgGSzVWYBdk0l1ehzewOKslZaKd7OYSKhAv8PlO8gckyE1yaVT
+	 bhoy5NULaQUCmvGdgsbByOgk1QSHQ1/pExA+p9kXfkiHEFXiETtE7T8yBxRYt6/C6RFwB
+	 NOG2BzCvMdWzRWGqSXTTscYLlkQ8+c8wG3Z4XAc4BHLCG9cnM0A0EDhl2cg3nGE/L14GZ
+	 OfKESC4LfaKBSIeRPpqW/Esa+/f9lfgu/poJSTZ58efhjV60naEcVfhw4jA4Kb5iUNA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8yOYBPP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOzqblyT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2D860A3820;
-	Sat, 12 Dec 2026 13:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFDC7606A31D;
+	Sat, 12 Dec 2026 13:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8yOYBPP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOzqblyT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797082962;
-	b=aFWzhaTHsUbFY0RWKHPw/xxNVdz7TUbi8eLALm7kGAasOOoXzoeUJYSCFWtWxsa6nSqJ
-	 RK7pqHEq5Wq5vtknG9a2VJ5GPS/jbyakWnH59Eb3j6cvexYZITOL5nBwuQlYSw7pRP8ig
-	 a2ngPkKdWJwAdwh0x6Nae0F1CdUN+Zup15g9rfpNZ2A0lmBGu8qGUEoffF8qV43iQ4d/J
-	 J72Rob+/FtM1RMALmIr4IIbHm8I9Cw9FXIZvyn1p7cdCOujj7ytCs4MMeVQrv1ooRBw0C
-	 yeiaJ835Rmvpt7+yaurWf7Q16q6bh6yk8biyHaUW1D5vAMobyfj3ZRVvPGT03rxIK0w==
+	t=1797082952;
+	b=a1RdFOQQ1FmMqMseEdT4e+PYpkFw9skWpDfy5GI4NN6tV7Knb2c0r1BGEVBTCIegwTZf
+	 YFvMNiyw17OQPM7AAhSq2U7+0I1PoRjB+jh29mTkJJSzIFI/p7lZI6Xd2Ht3mvmj3R0Ad
+	 lXBu9nN/mJW5VvwsEG4GpBw2lwONOhmQBO3FkmGN1c4KV+Kr8DOndzJhy7e22eOaLGDx0
+	 D3WiUnco5IgzGSabnI01nAmSe6P3nDU6cUi5FxHw2pXLXJp8llAE3iQrxwpsh2Yps3Og1
+	 bI1qre+XAdhV0la2h8UjkWe/RYhuVrs7Uq9omt8FO7k33oVDmT1pUrCicgvJcS2rmtA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797082962;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BUYjcgfF58l9HzijqmHTikmAcBXmFXwBfAmPB8YLB8w=;
-	b=EW4j7u5KD50g6ecEPYfQXxz9bcgVktQKeVqkXBO2kwWFQACyCQ+hVAdjoxttjALzxGoS
-	 WlV7NQkmOmWazPKV+Ko+HfPoJeTWp4IcAVE/XdWVMY32H61NggPt45rhxpsHmY8bPVvjv
-	 b8xFFt+lggYn2sFSeFRzxPqQzYcGFb8WZci21xvFxBL4RUuLZb2ZgbP9FOndfs0UZZ0tG
-	 Y5r2NhldH4iHsmVQvX6NtAXVeB00/SalXRtyEtAjZOHK629z5uJqbdfmEzSApReTPbARg
-	 6odEWefHsiPEaCJviKwAbzTgwCMAdinTfayOLmKpr1+0mX9IL6YT+MNvs8O5N3bFedA==
+	c=relaxed/relaxed; t=1797082952;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=iLHSv14usyryjy7TlaRyL0QG8bmWL4qyc675IXHyAu8=;
+	b=eP+N8VuoMvt4Y81IBjjZYigOF7NbPjmUzvy5EQdhGv8oDIBkKNUPW8TphFX7FhcdhblC
+	 DuxaJJ4OKXtk1rIx6JSe13egTvDNNDcRDOiQ9TAwVJ4nIhcKPt5ftY5YRzEIj5Wcs9bJS
+	 KT19COOq0lDKuGkvdmKa5IVnU6PsbrT43/HdqG1ewcF8YThULVUPPRJGk0oRLYVugX2ID
+	 40pnq5D0aO0UEYzqYHr7kWHxACRTWfhbiSrwlTueOR5XjwjIlHp0taEy7Nm2D3x4qhqBl
+	 9fYQOHeEG+H85BlcG2GtfibjtLZNPL5KHfQy7PldKN0RaZuFn+p9ERag41pk9Zz643Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EDC471F01577;
-	Sat, 12 Dec 2026 13:42:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2A7C1F01562;
+	Sat, 12 Dec 2026 13:42:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797082962;
-	bh=BUYjcgfF58l9HzijqmHTikmAcBXmFXwBfAmPB8YLB8w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K8yOYBPPf7ZcIlO6l/wnnHUf77CNPGLmnjJd/+V7rXRW0aiIYdzjrUNBH3U8i/3r+
-	 4zY65uJ9QsChoYCGvuuure47z2jYOtYrBvjYcMypQ2Em1n/pFqoGpvW939ujq18xmK
-	 5EeSwihCd95QOsb81NUII35HgBejnx2of6s/XV/V33eGkphCezudQXh8JU2LQBH7Kk
-	 WH5PGsVDZpqUf1Nbz7eiTZrFsGumqdTKiXU2aF9W4bUpCDh+WFhCumyQA9KINjR2JQ
-	 HNd2rqPSdEUzy7Mfwk+goz01EF2N/4j6G14F8h4N2sz8L6UUCfMn6lwvqm1Pl3KxeY
-	 kGtyMHAzZhaCg==
+	s=k20260515; t=1797082952;
+	bh=iLHSv14usyryjy7TlaRyL0QG8bmWL4qyc675IXHyAu8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=hOzqblyT0L3bjNBvkj+nGtTzU/xTVliAxHoIMgtTqPqObLd3rxy6WhDAbOOXZEO/m
+	 hn4JTxsnIbarOLQ9MuCthDG5emYYn0CPhMZwWitJgOGRx/9zavwFEQuOQTQ4NL/50y
+	 6CgY2VGxeZfUHMNpLucm1snJBdfJNumNSIenWW3WMNB8OdfPDONvh/K6nVgRyJQQTW
+	 gX9f9Gw9JrPRtf7SKaWKlg2wi4eWIbFGmPjsbqagCgb1YD/68LM4RNzrTLBQ5p9oB9
+	 joViqzpqsDdgWUAiHg/JdYD3MZPMCq/TZ9tReXR5vUA8CXQ3bLEdbYs+yc6xA0kJEM
+	 T5I85gs8vZeUA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 38BB252ED9;
-	Sat, 12 Dec 2026 13:42:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 32AFC52E97;
+	Sat, 12 Dec 2026 13:42:31 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Sat, 12 Dec 2026 22:42:24 +0900
-Subject: [PATCH v35 15/16] ALSA: virtio: preserve playback progress across
- pause and buffer access
+Subject: [PATCH v35 00/16] ALSA: virtio: preserve PCM progress
+Date: Sat, 12 Dec 2026 22:42:09 +0900
+Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,9 +84,13 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XOwU4DIRQF0F9pWPsa4IEzdOV/GBfAvHYwLRiYk
+ jbN/HuhLjRxoS7fzeVwb6xQDlTYbnNjmWooIcV2oH7aMD/beCAIUwuY5PJZCIGwDxeoIS8hQYk
+ TZPKpUr62PNojKC6sGp3WOIysGR+Z2oPHB69vn3c5u3fyS0d7w9lC4LKNfu5RSeem7lOGSJelF
+ +ZQlpSvj4kVZZf+uqbVgYMio81gCIX0L4eTDcetTyfW51TE/3nYPIHWoLKTJk8/PPXlST786qn
+ mjcI47ZA7qc13b13XO/XX3g2gAQAA
+X-Change-ID: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 To: linux-sound@vger.kernel.org, 
  Anton Yakovlev <anton.yakovlev@opensynergy.com>, 
  Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
@@ -96,468 +100,107 @@ Cc: tiwai@suse.com, perex@perex.cz, mst@redhat.com,
  linux-doc@vger.kernel.org, Takashi Iwai <tiwai@suse.de>, 
  Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082949; l=18823;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797082948; l=4887;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=uY4Ool/zkEzCEcCgBlzurJt14J4pqFHkyewCJk9b2zw=;
- b=fCb/xtk1KZdHzxdvItd40NDtKYidm/erLJ0UqXlRShIK63ECOG1C/lgGFhQUHt1qMkxdCVuUb
- 5l74RpX27AMCw7bJpvnWZgkD51GuVi7Ui34MMfZAue6053UZ4KKqO+V
+ bh=T6S+kRj1GPeNSOqeXqwRzSWnQEcvCNFWBRN2TgHAd0g=;
+ b=w7+OnSWvzgnJ5TkU7AUZ4ULYBFd4DmTwZB1MNCEgZybrAwAoLJjh/6AzChqYtQzssZJoL96IO
+ Lq1jwrncrQcC1lVy1wJpKEDZKJkZok1HDhVP75KIPBTZDFKH1nLxsl5
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
  auth_id=1508
 X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
 Reply-To: mynameisjune111@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Joonho Lee <mynameisjune111@gmail.com>
+This revision rebases v34 on sound.git for-next at
+efcfa2959d6236d42e12f37349d456c92d97c15e, including Yuho Choi's
+reset-before-cancel change. It keeps the queue lifetime work around that
+ordering and folds the confirmed v34 review fixes into their introducing
+patches.
 
-TX completions can arrive after PAUSE closes transfer admission.
-Preserve that progress and schedule catch-up when the stream resumes or
-a rejected pause restores RUNNING. Cache device latency in stream-owned
-state so a late completion does not need to dereference the ALSA
-runtime. Clear both the cache and runtime delay on prepare and before
-RESET observes the hardware pointer.
+Patches 1-3 add the ALSA core helpers for partial progress and RESET.
+Patches 4-9 handle virtio-snd PCM and control request ownership. Patches
+10-12 implement staged capture and keep RELEASE/reprepare on PAUSE as an
+opt-in option. Patches 13-16 handle playback progress and late control
+replies. The period-work priority change is left out after loaded QEMU
+runs showed no stable benefit.
 
-A playback pointer callback can also invoke ACK while the core has
-closed buffer-access admission, after the pointer helper has already
-accounted for completed hardware bytes. Track that callback context and
-refill only previously committed data using pcm_indirect.appl_ptr. Keep
-rejecting other ACKs while the gate is closed, and use the
-snd_pcm_indirect_playback_transfer_appl_ptr() for the refill. If
-runtime->control is absent, route the condition through the common
-playback validator and XRUN error path rather than returning before
-transfer failure handling.
+The new capture path gives a stream with no RX request a turn on a small
+shared virtqueue and starts a new empty-completion window after native
+PAUSE. It uses request-owned DMA pages. Playback RESET returns -EBUSY
+while TX still owns buffer pages; userspace can retry when TX completes.
+The previous path returned success and the next write hit XRUN in the
+forced QEMU test.
 
-Track completed bytes separately from the ring offset. When a full
-ring completes, publish all but one period in the pointer callback
-and schedule another observation for the remaining period. This
-preserves the TX queue capacity while avoiding an ambiguous modulo
-position. Continue using the ALSA pointer update for silence, drain,
-stop-threshold and wakeup policy.
+All 16 patches apply and build in order on the stated base with ARM64
+W=1 for ALSA core, OSS and virtio-snd. The final-tree ARM64 QEMU Image
+passed 14 normal-IRQ cases covering 2/3 capture streams, RW/MMAP,
+late START, STOP/reopen and full-ring reads. After native PAUSE, the
+first new empty RX completion is accepted despite old in-flight audio;
+a later empty completion after new audio reports XRUN. KASAN and lockdep
+cover timeout, unbind/rebind and 60-second PM freeze/restore. A kprobe
+read a late PCM_INFO response SG after its caller returned -ETIMEDOUT;
+playback and capture recovered without a KASAN report.
 
-Check for pending progress or a latched transfer error again in the
-period worker under the PCM stream lock. A queued notification can
-outlive a paused RESET or an earlier pointer observation. Calling the
-period helper without new progress after resume can turn equal cursors
-into a false wrap when the core has backdated its pointer timestamp.
+With VZ and the built-in microphone, 70-second RW and MMAP recordings
+and their three-second reopens contained nonzero audio in each of the
+73 measured seconds. Two earlier MMAP runs ended without a reopen result;
+five paired v34/v35 quick runs each passed, leaving the cause unclear.
+On VZ, native PAUSE resume failed in both v34 and this revision (MMAP
+stalled; RW returned -EIO). The opt-in PAUSE path passed its short test.
+In an AirPods run, macOS reported loss of the Bluetooth input route
+during recording.
 
-During playback RESET, identify the task that owns the pointer observation.
-Linked XRUN handling can briefly release the PCM lock; unrelated pointer
-callbacks must still account for progress while their ACK is rejected by
-the core buffer-access gate.
+The QEMU tests use synthetic audio. Real NOMMU and noncoherent DMA
+hardware and 32-bit jiffies wrap remain untested. ALSA core's linked
+playback DRAIN START-error return/rollback policy is a separate issue.
 
-The final candidate was tested on ARM64 QEMU with KASAN and lockdep.
-RW/MMAP boundary pause, release, HWSYNC/poll, drop and reopen passed
-with two- and eight-period rings. RW/MMAP also passed accepted RESET
-from PREPARED followed by DRAIN and reopen, and accepted RESET while
-RUNNING after the full 2,048-frame buffer became available.
+AI coding assistants helped with analysis, patch assembly and test
+harnesses.
 
-A separate paired RW/MMAP gate fixture reproduced the baseline failure.
-The generic ALSA indirect helper invokes ACK for each pointer callback
-but masks its internal -EBADFD. Once hw_ptr == hw_io with no completion
-outstanding, virtio period-work progress suppresses further callbacks,
-so there is no ACK to retry the refill. Baseline stopped after 3,072
-completed bytes with 1,024 bytes in sw_ready. The candidate drained
-sw_ready and completed 4,096 bytes without any further client ACK. A
-test-only hook changed appl_ptr to 2,560 while only 2,048 frames were
-committed; the candidate refilled only committed data. The hostile
-mutation used a test-only kernel hook because ARM64 control-page mmap is
-unsupported. KASAN and lockdep reported no diagnostics.
-
-Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- sound/virtio/virtio_pcm.c     |   6 +++
- sound/virtio/virtio_pcm.h     |  25 +++++++++-
- sound/virtio/virtio_pcm_msg.c |  17 ++++---
- sound/virtio/virtio_pcm_ops.c | 111 ++++++++++++++++++++++++++++++++++--------
- 4 files changed, 129 insertions(+), 30 deletions(-)
+Joonho Lee (16):
+      ALSA: pcm: mark stop-threshold accesses for capture policy sampling
+      ALSA: pcm: report partial progress under the stream lock
+      ALSA: pcm: add an optional reset operation under the stream lock
+      ALSA: virtio: propagate playback send failures through ACK
+      ALSA: virtio: Recover PCM state after a failed start
+      ALSA: virtio: Retain queued messages through device reset
+      ALSA: virtio: bound PCM transfers and retain DMA buffers
+      ALSA: virtio: Keep control payloads alive through DMA completion
+      ALSA: virtio: bound control message timeouts
+      ALSA: virtio: use request-owned capture and serialize recovery
+      ALSA: virtio: add opt-in capture pause by release and reprepare
+      docs: describe virtio-sound capture options
+      ALSA: virtio: reject invalid playback completions
+      ALSA: pcm: add an explicit application pointer to indirect playback transfer
+      ALSA: virtio: preserve playback progress across pause and buffer access
+      ALSA: virtio: settle PCM control state from late replies
 
-diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
-index 71dd781ca..3f3f30437 100644
---- a/sound/virtio/virtio_pcm.c
-+++ b/sound/virtio/virtio_pcm.c
-@@ -338,6 +338,12 @@ static void virtsnd_pcm_period_elapsed(struct work_struct *work)
- 	}
- 
- 	if (vss->direction != SNDRV_PCM_STREAM_CAPTURE) {
-+		scoped_guard(spinlock_irqsave, &vss->lock) {
-+			if (!vss->xfer_xrun && !vss->playback_period_pending &&
-+			    !vss->playback_pending_bytes)
-+				return;
-+			vss->playback_period_pending = false;
-+		}
- 		snd_pcm_period_elapsed_under_stream_lock(substream);
- 		return;
- 	}
-diff --git a/sound/virtio/virtio_pcm.h b/sound/virtio/virtio_pcm.h
-index 7328a3fc9..d16c2061d 100644
---- a/sound/virtio/virtio_pcm.h
-+++ b/sound/virtio/virtio_pcm.h
-@@ -17,6 +17,7 @@
- struct virtio_pcm;
- struct virtio_pcm_msg;
- struct page;
-+struct task_struct;
- 
- enum virtio_pcm_pause_restart_state {
- 	VIRTSND_PCM_PAUSE_RESTART_NONE,
-@@ -52,7 +53,10 @@ enum virtio_pcm_pause_restart_state {
-  * @lock: Spinlock that protects fields shared by interrupt handlers and
-  *        substream operators, including @stopped.
-  * @buffer_bytes: Current buffer size in bytes.
-- * @hw_ptr: Substream hardware pointer value in bytes [0 ... buffer_bytes).
-+ * @hw_ptr: Capture hardware pointer in bytes [0 ... buffer_bytes).
-+ * @playback_period_pending: A TX completion still needs a period notification.
-+ * @playback_pending_bytes: Completed playback bytes not yet reported to ALSA.
-+ * @playback_latency_bytes: Device delay cached independently of the ALSA runtime.
-  * @capture_ready: Managed-mode bytes copied but not yet acknowledged by ALSA;
-  *                 always zero in free-running mode.
-  * @capture_boundary: ALSA boundary captured for this prepared epoch.
-@@ -82,6 +86,11 @@ enum virtio_pcm_pause_restart_state {
-  * @release_required: Successful PREPARE still needs a successful RELEASE.
-  * @control_uncertain: Native control result requires device reset before reuse.
-  * @capture_reset_observing: Reclaim staged samples during RESET pointer capture.
-+ * @indirect_reset_owner: Task observing the playback pointer during RESET.
-+ *                        Protected by the PCM stream lock; RESET may briefly
-+ *                        release that lock during linked XRUN handling.
-+ * @playback_pointer_active: Internal playback ACK context; protected by the
-+ *                           PCM stream lock.
-  * @suspended: True if the substream is suspended and must be reconfigured on
-  *             the device side at resume.
-  * @pause_restart_state: Device-side state for opt-in pause compatibility.
-@@ -109,6 +118,9 @@ struct virtio_pcm_substream {
- 	bool resetting;
- 	size_t buffer_bytes;
- 	size_t hw_ptr;
-+	size_t playback_pending_bytes;
-+	bool playback_period_pending;
-+	u32 playback_latency_bytes;
- 	size_t capture_ready;
- 	snd_pcm_uframes_t capture_boundary;
- 	u64 capture_copied_total;
-@@ -136,6 +148,8 @@ struct virtio_pcm_substream {
- 	bool release_required;
- 	bool control_uncertain;
- 	bool capture_reset_observing;
-+	struct task_struct *indirect_reset_owner;
-+	bool playback_pointer_active;
- 	bool suspended;
- 	enum virtio_pcm_pause_restart_state pause_restart_state;
- 	struct virtio_pcm_msg **msgs;
-@@ -168,6 +182,15 @@ virtsnd_pcm_schedule_period_elapsed(struct virtio_pcm_substream *vss)
- 	return schedule_work(&vss->elapsed_period);
- }
- 
-+/* Caller holds the PCM stream lock so RESET cannot rebase these cursors. */
-+static inline bool
-+virtsnd_pcm_playback_progress_pending(struct virtio_pcm_substream *vss)
-+{
-+	guard(spinlock_irqsave)(&vss->lock);
-+	return vss->xfer_xrun || vss->playback_period_pending ||
-+	       vss->playback_pending_bytes;
-+}
-+
- /*
-  * ALSA may observe a subperiod tail before its period callback. Keep actual
-  * unread occupancy separate from pointer observations and notification state;
-diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
-index d80c466b5..6a43d55e2 100644
---- a/sound/virtio/virtio_pcm_msg.c
-+++ b/sound/virtio/virtio_pcm_msg.c
-@@ -1165,21 +1165,22 @@ static void virtsnd_pcm_msg_complete(struct virtio_pcm_msg *msg,
- 	}
- 	completed_bytes = msg->length;
- 	latency_bytes = le32_to_cpu(msg->status->latency_bytes);
--	vss->hw_ptr += completed_bytes;
--	if (vss->hw_ptr >= vss->buffer_bytes)
--		vss->hw_ptr -= vss->buffer_bytes;
-+	if (completed_bytes > vss->buffer_bytes - vss->playback_pending_bytes)
-+		vss->xfer_xrun = true;
-+	else {
-+		vss->playback_pending_bytes += completed_bytes;
-+		vss->playback_period_pending = true;
-+	}
- 
- 	msg->length = 0;
- 
- 	/* Keep latched errors until prepare establishes a fresh epoch. */
- 	vss->msg_count--;
- 
--	if (vss->xfer_enabled) {
--		struct snd_pcm_runtime *runtime = vss->substream->runtime;
--
--		runtime->delay = bytes_to_frames(runtime, latency_bytes);
-+	/* A queued request can outlive the ALSA runtime after hw_free. */
-+	vss->playback_latency_bytes = latency_bytes;
-+	if (vss->prepared && !vss->preparing)
- 		virtsnd_pcm_schedule_period_elapsed(vss);
--	}
- 	if (!vss->msg_count)
- 		wake_up_all(&vss->msg_empty);
- }
-diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-index 7be4962a7..42bafb2e5 100644
---- a/sound/virtio/virtio_pcm_ops.c
-+++ b/sound/virtio/virtio_pcm_ops.c
-@@ -5,6 +5,7 @@
-  */
- #include <linux/moduleparam.h>
- #include <linux/overflow.h>
-+#include <linux/sched.h>
- #include <linux/spinlock.h>
- #include <sound/pcm_params.h>
- 
-@@ -529,7 +530,8 @@ static int virtsnd_pcm_hw_params(struct snd_pcm_substream *substream,
- 
- 	guard(mutex)(&vss->lifecycle_lock);
- 	/* Fixed descriptors require whole-byte periods covering the buffer. */
--	if (check_mul_overflow((size_t)params_periods(hw_params),
-+	if (params_periods(hw_params) < 2 ||
-+	    check_mul_overflow((size_t)params_periods(hw_params),
- 			       (size_t)params_period_bytes(hw_params),
- 			       &period_buffer_bytes) ||
- 	    period_buffer_bytes != params_buffer_bytes(hw_params) ||
-@@ -764,6 +766,12 @@ static int virtsnd_pcm_prepare_locked(struct snd_pcm_substream *substream)
- 		memset(&vss->pcm_indirect, 0, sizeof(vss->pcm_indirect));
- 		vss->pcm_indirect.sw_buffer_size = vss->buffer_bytes;
- 		vss->pcm_indirect.hw_buffer_size = vss->buffer_bytes;
-+		if (vss->direction == SNDRV_PCM_STREAM_PLAYBACK) {
-+			vss->playback_pending_bytes = 0;
-+			vss->playback_period_pending = false;
-+			vss->playback_latency_bytes = 0;
-+			substream->runtime->delay = 0;
-+		}
- 		if (vss->direction == SNDRV_PCM_STREAM_CAPTURE) {
- 			vss->capture_boundary = substream->runtime->boundary;
- 			rc = virtsnd_pcm_capture_refresh_mode_locked(vss,
-@@ -1182,7 +1190,8 @@ static int virtsnd_pcm_trigger_inner(struct snd_pcm_substream *substream,
- 		}
- 
- 		if (running) {
--			if (vss->direction == SNDRV_PCM_STREAM_CAPTURE)
-+			if (vss->direction == SNDRV_PCM_STREAM_CAPTURE ||
-+			    virtsnd_pcm_playback_progress_pending(vss))
- 				virtsnd_pcm_schedule_period_elapsed(vss);
- 			return 0;
- 		}
-@@ -1204,7 +1213,8 @@ static int virtsnd_pcm_trigger_inner(struct snd_pcm_substream *substream,
- 				return -ECANCELED;
- 			vss->device_running = true;
- 		}
--		if (!rc && (vss->direction == SNDRV_PCM_STREAM_CAPTURE))
-+		if (!rc && (vss->direction == SNDRV_PCM_STREAM_CAPTURE ||
-+			    virtsnd_pcm_playback_progress_pending(vss)))
- 			virtsnd_pcm_schedule_period_elapsed(vss);
- 		return rc;
- 	case SNDRV_PCM_TRIGGER_SUSPEND:
-@@ -1254,7 +1264,8 @@ static int virtsnd_pcm_trigger_inner(struct snd_pcm_substream *substream,
- 				virtsnd_pcm_trigger_failed(vss, epoch);
- 			} else if (virtsnd_pcm_start_queue(vss, epoch)) {
- 				virtsnd_pcm_trigger_failed(vss, epoch);
--			} else if (vss->direction == SNDRV_PCM_STREAM_CAPTURE) {
-+			} else if (vss->direction == SNDRV_PCM_STREAM_CAPTURE ||
-+				   virtsnd_pcm_playback_progress_pending(vss)) {
- 				virtsnd_pcm_schedule_period_elapsed(vss);
- 			}
- 		}
-@@ -1588,9 +1599,11 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
- {
- 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
- 	struct snd_pcm_runtime *runtime = substream->runtime;
-+	snd_pcm_uframes_t position;
- 	size_t hw_ptr;
- 	bool paused_pointer = false;
- 	bool defer_work = false;
-+	bool full_ring = false;
- 
- 	scoped_guard(spinlock_irqsave, &vss->lock) {
- 		if (runtime->state == SNDRV_PCM_STATE_PAUSED) {
-@@ -1603,8 +1616,30 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
- 		} else if (!vss->prepared || vss->preparing || vss->xfer_xrun) {
- 			return SNDRV_PCM_POS_XRUN;
- 		}
--		if (!paused_pointer)
--			hw_ptr = vss->hw_ptr;
-+		if (!paused_pointer) {
-+			struct snd_pcm_indirect *rec = &vss->pcm_indirect;
-+			size_t bytes = vss->playback_pending_bytes;
-+
-+			if (rec->hw_ready < 0 || bytes > (size_t)rec->hw_ready)
-+				return SNDRV_PCM_POS_XRUN;
-+			/*
-+			 * A ring offset cannot represent one full lap. Publish
-+			 * all but the last period now and report that period at
-+			 * the next observation, without limiting the TX queue.
-+			 */
-+			full_ring = bytes == vss->buffer_bytes;
-+			/* RESET discards pending progress and retains the ring offset. */
-+			if (full_ring &&
-+			    READ_ONCE(vss->indirect_reset_owner) == current)
-+				return bytes_to_frames(runtime, rec->sw_io);
-+			if (full_ring)
-+				bytes -= snd_pcm_lib_period_bytes(substream);
-+			vss->playback_pending_bytes -= bytes;
-+			hw_ptr = rec->hw_io + bytes;
-+			if (hw_ptr >= vss->buffer_bytes)
-+				hw_ptr -= vss->buffer_bytes;
-+		}
-+		runtime->delay = bytes_to_frames(runtime, vss->playback_latency_bytes);
- 	}
- 	if (paused_pointer) {
- 		if (defer_work)
-@@ -1612,8 +1647,13 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *substream)
- 		return virtsnd_pcm_cached_pointer(runtime);
- 	}
- 
--	return snd_pcm_indirect_playback_pointer(substream,
--		&vss->pcm_indirect, hw_ptr);
-+	vss->playback_pointer_active = true;
-+	position = snd_pcm_indirect_playback_pointer(substream,
-+						     &vss->pcm_indirect, hw_ptr);
-+	vss->playback_pointer_active = false;
-+	if (full_ring && position != SNDRV_PCM_POS_XRUN)
-+		virtsnd_pcm_schedule_period_elapsed(vss);
-+	return position;
- }
- 
- /* Caller holds vss->lock. */
-@@ -1737,9 +1777,9 @@ struct virtsnd_pcm_transfer {
- /* Caller holds @vss->lock and the PCM stream lock. */
- static int virtsnd_pcm_playback_ack_validate(struct virtio_pcm_substream *vss,
- 					     struct snd_pcm_runtime *runtime,
--					     const struct snd_pcm_indirect *rec)
-+					     const struct snd_pcm_indirect *rec,
-+					     snd_pcm_uframes_t appl_ptr)
- {
--	snd_pcm_uframes_t appl_ptr;
- 	snd_pcm_uframes_t appl_diff;
- 	snd_pcm_uframes_t signed_max;
- 	snd_pcm_uframes_t back;
-@@ -1753,7 +1793,7 @@ static int virtsnd_pcm_playback_ack_validate(struct virtio_pcm_substream *vss,
- 	unsigned int hw_queue_size;
- 
- 	if (!runtime->control || !runtime->boundary ||
--	    runtime->control->appl_ptr >= runtime->boundary ||
-+	    appl_ptr >= runtime->boundary ||
- 	    rec->appl_ptr >= runtime->boundary)
- 		return -EPIPE;
- 
-@@ -1768,7 +1808,6 @@ static int virtsnd_pcm_playback_ack_validate(struct virtio_pcm_substream *vss,
- 		return -EPIPE;
- 
- 	/* Match the indirect helper's appl_ptr boundary-wrap calculation. */
--	appl_ptr = runtime->control->appl_ptr;
- 	if (appl_ptr >= rec->appl_ptr) {
- 		appl_diff = appl_ptr - rec->appl_ptr;
- 	} else {
-@@ -1860,7 +1899,8 @@ static int virtsnd_pcm_ack_xrun_locked(struct virtio_pcm_substream *vss,
- 	return -EPIPE;
- }
- 
--static int virtsnd_pcm_pb_ack_locked(struct snd_pcm_substream *substream)
-+static int virtsnd_pcm_pb_ack_locked(struct snd_pcm_substream *substream,
-+				     snd_pcm_uframes_t appl_ptr)
- {
- 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
- 	struct snd_pcm_runtime *runtime = substream->runtime;
-@@ -1884,13 +1924,13 @@ static int virtsnd_pcm_pb_ack_locked(struct snd_pcm_substream *substream)
- 				return -EBADFD;
- 			transfer.indirect = vss->pcm_indirect;
- 			rc = virtsnd_pcm_playback_ack_validate(vss, runtime,
--							       &transfer.indirect);
-+							       &transfer.indirect, appl_ptr);
- 			if (rc == -EBADFD)
- 				return -EBADFD;
- 			if (!rc)
--				rc = snd_pcm_indirect_playback_transfer(substream,
--									&transfer.indirect,
--									virtsnd_pcm_trans_copy);
-+				rc = snd_pcm_indirect_playback_transfer_appl_ptr(
-+					substream, &transfer.indirect,
-+					virtsnd_pcm_trans_copy, appl_ptr);
- 		}
- 		if (!rc)
- 			rc = transfer.error;
-@@ -1926,8 +1966,6 @@ static int virtsnd_pcm_ack_state(struct snd_pcm_substream *substream)
- 	case SNDRV_PCM_STATE_RUNNING:
- 	case SNDRV_PCM_STATE_PAUSED:
- 	case SNDRV_PCM_STATE_DRAINING:
--		if (atomic_read(&substream->runtime->buffer_accessing) < 0)
--			return -EBADFD;
- 		return 0;
- 	default:
- 		return -EBADFD;
-@@ -1937,12 +1975,36 @@ static int virtsnd_pcm_ack_state(struct snd_pcm_substream *substream)
- /* The PCM lock serializes ACK with prepare's accounting reset. */
- static int virtsnd_pcm_pb_ack(struct snd_pcm_substream *substream)
- {
-+	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
-+	struct snd_pcm_runtime *runtime = substream->runtime;
-+	snd_pcm_uframes_t appl_ptr;
- 	int rc;
- 
- 	rc = virtsnd_pcm_ack_state(substream);
- 	if (rc)
- 		return rc;
--	return virtsnd_pcm_pb_ack_locked(substream);
-+	if (snd_pcm_buffer_access_blocked(runtime)) {
-+		struct task_struct *reset_owner =
-+			READ_ONCE(vss->indirect_reset_owner);
-+
-+		/* A linked XRUN can briefly release the RESET thread's PCM lock. */
-+		if (reset_owner)
-+			return reset_owner == current &&
-+				vss->playback_pointer_active ? 0 : -EBADFD;
-+		if (!vss->playback_pointer_active)
-+			return -EBADFD;
-+		/*
-+		 * Pointer accounting already consumed completed hardware bytes.
-+		 * Refill committed data without admitting a new application
-+		 * pointer while a buffer operation has closed ACK admission.
-+		 */
-+		appl_ptr = vss->pcm_indirect.appl_ptr;
-+	} else if (runtime->control) {
-+		appl_ptr = READ_ONCE(runtime->control->appl_ptr);
-+	} else {
-+		appl_ptr = 0;
-+	}
-+	return virtsnd_pcm_pb_ack_locked(substream, appl_ptr);
- }
- 
- static int virtsnd_pcm_capture_ack(struct virtio_pcm_substream *vss,
-@@ -2069,6 +2131,8 @@ static int virtsnd_pcm_cp_ack(struct snd_pcm_substream *substream)
- 	rc = virtsnd_pcm_ack_state(substream);
- 	if (rc)
- 		return rc;
-+	if (snd_pcm_buffer_access_blocked(substream->runtime))
-+		return -EBADFD;
- 	return virtsnd_pcm_cp_ack_locked(substream);
- }
- 
-@@ -2225,15 +2289,20 @@ static int virtsnd_pcm_playback_reset(struct snd_pcm_substream *substream)
- 		guard(spinlock)(&vss->lock);
- 		if (vss->msg_count)
- 			return -EBUSY;
-+		vss->playback_latency_bytes = 0;
-+		runtime->delay = 0;
- 	}
-+	WRITE_ONCE(vss->indirect_reset_owner, current);
- 	rc = snd_pcm_lib_reset(substream);
-+	WRITE_ONCE(vss->indirect_reset_owner, NULL);
- 	if (rc)
- 		return rc;
- 	guard(spinlock_irqsave)(&queue->lock);
- 	guard(spinlock)(&vss->lock);
- 	position = frames_to_bytes(runtime, runtime->status->hw_ptr) %
- 		   vss->buffer_bytes;
--	vss->hw_ptr = position;
-+	vss->playback_pending_bytes = 0;
-+	vss->playback_period_pending = false;
- 	vss->pcm_indirect.hw_io = position;
- 	vss->pcm_indirect.hw_data = position;
- 	vss->pcm_indirect.sw_io = position;
+ Documentation/admin-guide/kernel-parameters.txt |   14 +
+ Documentation/sound/alsa-configuration.rst      |   37 +
+ include/sound/pcm-indirect.h                    |   24 +-
+ include/sound/pcm.h                             |   34 +-
+ sound/core/oss/pcm_oss.c                        |    2 +-
+ sound/core/pcm.c                                |    3 +-
+ sound/core/pcm_lib.c                            |   74 +-
+ sound/core/pcm_native.c                         |   68 +-
+ sound/virtio/virtio_card.c                      |  173 +-
+ sound/virtio/virtio_card.h                      |   16 +
+ sound/virtio/virtio_ctl_msg.c                   |  461 ++++-
+ sound/virtio/virtio_ctl_msg.h                   |   41 +-
+ sound/virtio/virtio_kctl.c                      |  109 +-
+ sound/virtio/virtio_pcm.c                       |  110 +-
+ sound/virtio/virtio_pcm.h                       |  197 +-
+ sound/virtio/virtio_pcm_msg.c                   | 1012 +++++++++-
+ sound/virtio/virtio_pcm_ops.c                   | 2258 +++++++++++++++++++++--
+ 17 files changed, 4268 insertions(+), 365 deletions(-)
+---
+base-commit: efcfa2959d6236d42e12f37349d456c92d97c15e
+change-id: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 
--- 
-Git-157)
+Best regards,
+--  
+Joonho Lee <mynameisjune111@gmail.com>
 
 
