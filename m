@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069523;
-	b=dgYuHx/Gj2jwlbIr2IBGJSXb2Ct5Ppoo0qZP1g+/2791w3BTAsNHbtVMYvUlJbQKKt2v
-	 MmzRBVVcPfWrii5nFLu1umPDcRTQFaC9+0oLw5KnSeXimGR/Cq7ULigYU4wCTk45n7VNW
-	 IGKdYBfgb9jcINzIQo4bF5FYVTM0SC2sKa+0Nj8bG54GIsrFlNV92G4V2jBAi8hUJZR/9
-	 ZU8ceEycycJcKuakQ/4yJLea0L+QD9iNMxckvWS04Co7NgZCIv7SHTf6bNlzx0MHx17XG
-	 dWtY0+sfL9vtWZUM8ec6pCbOo7PLdcvbbBiVmBR1Tntfzzg6iRRs34WYSH9bvOQF0nw==
+	t=1797074076;
+	b=y9mF81Gt4s9qDt17ABoHWCo6E3GGWVBO+bI8kkGH3UbQajUbI29eSKfS/vIN1ZlXn0rM
+	 xsAV8ULqb0KLLRPunauUkqAJFoFqqoBgsKIitnx1uT8YLBgU/TIQfa9YGzJnMtQ447f9l
+	 Ct7kqT38M1v9lq4pUmjOzStPVVWNrtnspkzLXKt5Iij034sLKF7t/IdVI3UWeb5GKN2oD
+	 VYLd0kyt7+yibU7zh9YjKx973duIaziI9gshvPamxYoNaATKbJcy3zoS4E2jzaQ8nml8K
+	 o87gLMkg40N8OfMngYL9YRv5gsGOKzodrWx3tildZYC+Vp0KJqu4HKrxs0acB1zyXlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069523;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Vkyx6WYFOntrFNkjpf8McjRb3z+tntsvM+sgpRSXsNU=;
-	b=N1k1R63fbLpt4p6BIU1mOgoJVTjWDNyPhkIda94sSVWUw9cj+A8aOUH0+9vyKiWr3hfo
-	 sgS8HP08aLdiE64ZiLt1hdH7pfxeze9QUfJVDyHPPW1OC/z6qafq9EQmyMPHvM0lWlEpg
-	 aRStfyTt8oP878MQNmzVIPKPHvfwp3LhwzZL3UvzjlVIbyp2GTfrsaQksDsROPjVCO+sy
-	 GYBENBSKOlYsQsBmOKVHesN3EG7V669hDg5rooJ+5MEO02FOqIbvFMGk2uXoSD22JbleR
-	 roqoSyD0kAk6KxJBO44i5HeqJyCSLDJQn8U2EwikrMjxG6JfSO2JE76frUqeN7PJuhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797074076;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
+	b=kNnpK2ZSVom/igHx/ulrU6jOyvaIiZxGkjHAWzoT7Iuo9xjKpNEM9xDwOl2g9qO2gYwQ
+	 /SWh3pOpkdkSp6VE8IpcG35vmdd83joWsz9pcoZTkcfr6IgHq6TXd+VYWn0tU6WTPRfey
+	 H0amBsnYDkrB4nzeUwIRCUi7uvlyTLvr2fV+/5gKpSrV+EdIDwANXFRWBb0HoJWYyo+rq
+	 PLatx44qL/HSBe7ueJq7bI+BPiRAZK3uCOOP7c8y8zn9GMQloKQ0pYMNOsTBL+zVzJSC3
+	 xGUtNaq37ykyxyxg1H4k2UqKsag4+KwBLWvLoPl+ctcm6CwrrYZ7bAqUO26N6YrZofg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtyVVbt6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=V83rBKzy;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCAA606A327;
-	Sat, 12 Dec 2026 09:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFAA606A327;
+	Sat, 12 Dec 2026 11:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFAA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtyVVbt6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68EE51F00936;
-	Sat, 12 Dec 2026 09:58:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797069523;
-	bh=Vkyx6WYFOntrFNkjpf8McjRb3z+tntsvM+sgpRSXsNU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtyVVbt644fq5J0+ZpeAIzBocYSbWVFH9CXVz7Kepo2mdctBr0Ob/AsUz43wEVId/
-	 f7t70Tel/ZX/EmqoK5OCpn88ZCjooWV6bkYxOrq/BhskzKYUv1xx2uOH+8dSqGVKG0
-	 W1ptFEgTyaHrAswbM/oKFXYUT3penaTQ4Yk52RhDIDLOWO6FmJbETiI/OFdOVxH7TI
-	 bmITYe5Fjq1F8Vv6pWCeJaRojKUh2ErkeaxiQwmJjEpKPYbO1N3EUANVqB1ailC9B1
-	 wxWv9y8PLziaotT8G9lG57Q++tPQZqG8Et7FopZDWhdlRKWvUevtPEFOPTb5eLT4Dj
-	 K9K0NgcR9z0mg==
-Message-ID: <sashiko-outbox-265344@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] vsock/virtio: account TX skbs to the
- =?utf-8?b?c2VuZGVy4oCZcw==?= memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Bastari Thamrin" <thamrinjonathan@gmail.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
-References: <20261211-vsock-l2-v1-1-762f8b038216@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=V83rBKzy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797074076; x=1828610076;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=xSIF7v3Q6U31guIzgDFo6KQVZWXKkt7twleLyEgyezk=;
+  b=V83rBKzyVEWfkXohO/5XvX90HIHrQTKL+epFarIvaLTKZoJqmuN2HzPr
+   XQKtHRg6HO2imRheLicL3vG3QEjjUtkx0aVriu/jp5NqOJMEkcP3+do7/
+   D4OP604pa3lkHuM7916GqV7H/F8NY64j6fFBgLH1+22U28LD6onvOiAO5
+   OBcbckjbhWWMH66MRCEJBp6/I4VI2KszXInkamWFxAeVYxpCDtKTgzPBX
+   zZZWT6y7SKlbFbmhk5PnOFQ3NiRwKv5/C5ykFnY4y3NQBqhBU8od9uMf6
+   Ujrugj1EpJE3moK7hqtBDWxwHJ575mCA7IQFHAWoJf61+bsJW2BEj+zLa
+   Q==;
+X-CSE-ConnectionGUID: djIfbudpR2e9kyKVeBZMog==
+X-CSE-MsgGUID: ZNwdyoRBQR2C2/seBl4bHQ==
+X-IronPort-AV: E=Sophos;i="6.29,96,1794873600"; 
+   d="scan'208";a="36726033"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:14:34 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:11890]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
+ id 634b656b-1103-44db-ba31-9d4c321d0f02; Sat, 12 Dec 2026 11:14:33 +0000 (UTC)
+X-Farcaster-Flow-ID: 634b656b-1103-44db-ba31-9d4c321d0f02
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:14:33 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sat, 12 Dec 2026 11:14:29 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v3 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
+Date: Sat, 12 Dec 2026 11:13:50 +0000
+Message-ID: <cover.1797062400.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,104 +92,85 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:58:43 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] vsock/virtio: virtio_transport_collapse_rx_queue() bypasses
-  memcg accounting
-- [High] vsock/virtio: GFP_KERNEL_ACCOUNT on control skbs breaks
-  teardown and credit
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] vsock: broken SEQPACKET atomicity in
-  virtio_transport_send_pkt_info() [1]
---
+While working with AI on the nitro_enclaves driver, it stumbled over a few
+issues in the code. None of them are out of the ordinary, but they all fix
+legit corner cases that are better to have fixed upstream.
 
-commit 1c6e1bce10249f2cc39ded000c00ee839ccda818
-Author: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+While at it, I also realized that the MAINTAINERS file is outdated.
+Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
+the maintainer role instead.
 
-vsock/virtio: account TX skbs to the sender's memcg
+Alex
 
-This commit switches virtio_transport_alloc_skb() from GFP_KERNEL to
-GFP_KERNEL_ACCOUNT so transmitted vsock skbs are accounted to the sending
-task's memory cgroup.
+Changes in v3:
 
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
-io_transport_common.c
-> index 1e762a480df49..ab90046a038c7 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -227,7 +227,7 @@ static struct sk_buff *virtio_transport_alloc_skb(str=
-uct virtio_vsock_pkt_info *
->  	if (!zcopy)
->  		skb_len +=3D payload_len;
-> =20
-> -	skb =3D virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-> +	skb =3D virtio_vsock_alloc_skb(skb_len, GFP_KERNEL_ACCOUNT);
->  	if (!skb)
->  		return NULL;
+  - Rebase onto v7.4-rc6
+  - Wait idle, not uninterruptibly, where a release, a slot free or an
+    unbind waits behind another slot free (Sashiko)
+  - Charge the region tracking arrays to the caller's memory cgroup and
+    size them by the regions the slot can still take
 
-[Severity: High]
-Can virtio_transport_collapse_rx_queue() still bypass memcg accounting over
-vsock_loopback?
+v2: https://lore.kernel.org/r/cover.1794820000.git.graf@amazon.com
 
-When skb_queue_len(&vvs->rx_queue) reaches vvs->buf_alloc / SKB_TRUESIZE(0)
-in virtio_transport_recv_enqueue(), virtio_transport_collapse_rx_queue()
-copies queued packets into replacement skbs allocated with GFP_KERNEL and
-frees the original sender-accounted skbs via consume_skb().  That uncharges
-the sender's memcg while leaving the payload pinned in unaccounted slab
-memory, so an unprivileged task in a memory.max-limited cgroup can still pin
-unbounded kernel memory over loopback.
+Changes in v2:
 
-Changing that allocation to GFP_KERNEL_ACCOUNT alone is not enough because
-vsock_loopback_work() runs in a root-cgroup kworker thread, so preserving
-accounting across collapse requires explicitly charging the socket's memcg
-(for example via set_active_memcg() with sk->sk_memcg).
+  - Rebase onto v7.4-rc4+
+  - Move the MAINTAINERS update to the front
+  - New patch "nitro_enclaves: Request write access to enclave memory regions"
+    to require write permission when pinning an enclave's memory
+  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
+    so that no driver lock is held across CPU hotplug (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
+    so that a failed module init does not leave the pool CPUs offline (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
+    for a module load that fails or an rmmod that races a ne_cpus write
+  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
+  - Clear a rejected boot-time ne_cpus value (Sashiko)
+  - Refuse a CPU list that does not fit the parameter buffer
 
-[Severity: High]
-Should GFP_KERNEL_ACCOUNT be restricted to data packets rather than applied
-to zero-payload control skbs?
+v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
 
-Charging OP_SHUTDOWN and OP_RST skbs in virtio_transport_close() can trigger
-a memcg OOM kill during close() at memory.max.  For an exiting OOM victim,
-try_charge_memcg() fails with -ENOMEM, virtio_transport_close() ignores the
-error, and close_work delays purging vvs->rx_queue by VSOCK_CLOSE_TIMEOUT
-(8 seconds), keeping the victim's queued skbs charged after exit.
+Alexander Graf (23):
+  MAINTAINERS: Take over the Nitro Enclaves driver
+  nitro_enclaves: Release the reference on a rejected region page
+  nitro_enclaves: Request write access to enclave memory regions
+  nitro_enclaves: Split freeing the slot from freeing the enclave
+  nitro_enclaves: Ignore the reply of a failed slot info command
+  nitro_enclaves: Retry a command the device asks us to retry
+  nitro_enclaves: Stop sending commands to a broken device
+  nitro_enclaves: Set up the device state before requesting its
+    interrupts
+  nitro_enclaves: Online and offline pool CPUs with no pool lock held
+  nitro_enclaves: Wait for file operations before unbinding the PCI
+    device
+  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+  nitro_enclaves: Do not report a torn down CPU pool as set
+  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
+  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+  nitro_enclaves: Initialise the CPU pool mutex statically
+  nitro_enclaves: Free the CPU pool when driver registration fails
+  nitro_enclaves: Free the CPU pool that ne_exit() does not see
+  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+  nitro_enclaves: Let 32-bit processes use the ioctl interface
+  nitro_enclaves: Index CPU pool cores by sibling mask
+  nitro_enclaves: Time the wait for the device to turn off by the clock
 
-On the receive path, virtio_transport_stream_do_dequeue() and the other
-dequeue callers charge OP_CREDIT_UPDATE to the receiver's memcg and ignore
--ENOMEM, which can OOM-kill during recvmsg() or drop the credit update and
-permanently deadlock a zero-credit sender.
+ MAINTAINERS                               |   2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 837 ++++++++++++++++------
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 240 ++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |  47 ++
+ 5 files changed, 885 insertions(+), 265 deletions(-)
 
-In vhost_vsock, virtio_transport_recv_listen() runs in the VMM's memcg via
-vhost_task_create() and ignores -ENOMEM from virtio_transport_send_response=
-()
-after enqueueing the child for accept(), leaving a half-open connection whi=
-le
-the guest connect() hangs.
 
-Keeping GFP_KERNEL for control packets and using GFP_KERNEL_ACCOUNT only wh=
-en
-payload_len > 0 (or info->op =3D=3D VIRTIO_VSOCK_OP_RW) avoids these regres=
-sions
-while still accounting payload buffers.
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.47.1
 
-[Severity: High]
-This problem wasn't introduced by this patch, but switching to
-GFP_KERNEL_ACCOUNT makes mid-message -ENOMEM failures in
-virtio_transport_send_pkt_info() [1] reachable under cgroup memory
-limits, breaking SOCK_SEQPACKET atomicity.
-
-When a multi-skb SOCK_SEQPACKET message fails to allocate a later skb in
-virtio_transport_send_pkt_info(), the loop breaks and returns a short write
-after earlier fragments were already queued without VIRTIO_VSOCK_SEQ_EOM.
-If vsock_connectible_sendmsg() is then interrupted or non-blocking, the
-partial message is orphaned on the wire and the peer hangs waiting for the
-missing EOM flag.
-
-[1] https://sashiko.dev/#/bug/linux-94ae2788-690e-4957-95ae-f531539697ac
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-vsock-l2-v=
-1-1-762f8b038216@gmail.com?part=3D1
