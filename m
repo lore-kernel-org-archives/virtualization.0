@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034670;
-	b=lflad3FSOH0xyT9iIucq0fe9XvxKfK1sKpXuSW0xFUBMyIoNocniziu0fXxDNN1WYdZy
-	 feLnbDkk9CWkBZVlLFkdn0rAGBavpbgXOLEkcriZ8/1YYQJ9LHsEbcAKpxvSZYEZVRpqx
-	 3ImGuuQk8kMhdeyyqAeDGzeBFe5bD1/9mTf8l5sCNArIFuCT74HzpEv51EQ5zBV1PEUV3
-	 JnZQlKAO+0FWXjHSFNXRfbVb5J7YUgD8fqZDMTigTXWusSuZSa3kiZ9EACa3APpaDGdaK
-	 En6M01wGz91dbhIScgVZ4Ppux837P4e2SyzymjTwYSHvAt9aZjR1R64m4Pa2k/O7BTA==
+	t=1797037918;
+	b=a1g5aHTJZibFF0zId7iVwyfBgvdRwD3bVhs9Un9yK1GPTbEeSY+Chj+GOKvlUQm/4Ti6
+	 Xa0094MGC91R/Wl8iVRbr0BiLiUTQYWfPVSFg8XBSiKQAughDbU9/3DnvIWd+DcMKJkPs
+	 pHxv0ablR9BA5m4gJcXbLFNh2KoQOxoy0M9Y/Jt91qScI/Bd0kJVktcevkJBpjUOaXoL8
+	 SNwuD8xpnhk9aGPKOgELC/lNg+GjSDPzwK60TkEGpZAoNaJ5k0Lpqf9ySFvCOJEIVZOkt
+	 VwtolkrKf+MOhQ/99ZyB57+Q1HSn0/o9hVqXdkkwMy6KfQlw4betbz5DaBbwSa4Tw+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034670;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=xAKNFSq+wBGJ4oDKsfHk5xEeUN2iJWF5I579q4dCYEw=;
-	b=1UiyaiWF67tJpPtQXO2gSFAMAdeccTlShyYZjU9+2PxFHA7gjILeGAM2QgnkFCSl0q/k
-	 kMcCkbNoC01/Qxjkty033n/WMZyGf6+oWKxyXDO+C2ly/l6Q32V3eeZLjXlZDYwLBxVrU
-	 1Fk465BnFd69B9XGwV/wOrk+aWFfM3D9iPD7TVjIz+++W6NArVgx5KjmabGyvMzhRDVhF
-	 sDDF+4oBGsHpTJokMRRy8kpQ2gfwW4JUefe24SenQSn9j+XKkogXqRlO9JlmTKwu1j4VZ
-	 Zr8c63WBoHtrcvoxbnVvQxAv/xReiIpVuRmuJ3HUrxqP6GHEnvQiRjnRe27eObOlUfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037918;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q38diJfz4O6CUVA5+U1VCpKwO2pP1Ma5LzCERuEKS00=;
+	b=Qs0wRzQE7sYAcI87veB8G+srV0pDhDb794gyH1Ukc/RtTk18TYPQlIgHRfO0wgLUyy8I
+	 bmtlXl5Ama82k5a6jjDWfg2G7TQPVLUZ7ftdu0xrXACXGzkT3OfxfGNZGlBaPMhgATzxP
+	 pCVMx5t4jwR08v9TbWQywdV/1/2FGopNj7sl0VPwzmyOYVKOQXIPDqB/dFITUZHRk3ukC
+	 TDk7C1n9+8WVUdMeN86gqMQ+qBvEhK3oJ0Yud9nn34lnggredAYyp8Le3bJNeMojltzo/
+	 tuBNLIKC7wYyYVxrbwCMiI3xFaJWq/kL+XhHDbK5M49KzfnR++yUR8B4LvQQ6LIuKsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BhbE1c26;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4zW7u4Y;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74722606A31A
-	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 00:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74722606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9C8606A32D
+	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 01:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD9C8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=BhbE1c26
-Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC03slM004590;
-	Fri, 11 Dec 2026 16:17:31 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=xAKNFSq+wBG
-	J4oDKsfHk5xEeUN2iJWF5I579q4dCYEw=; b=BhbE1c26Up32Ox5fyPP4PrZMcMr
-	1UloH+MP849JQTnb7uHSOV9E/O0Rj+12zMcgq62Xp/b8Nq6YxoE8t/CP2ij5uuM+
-	5RLu7chIUkeeGlrPPnRBCEIZc+QG40XcVVJanQgei0bFyOkFRGxBMk+URSQ4JPrN
-	edUYxFMtzYeRy4XWoDw5OY/V9Ow+eGAxOyZlG2Hor9ulg7j+tuUS7ZbseCIGvI12
-	v8M3fTVyuC5ZtMpezcjHUqCdyekjZUGx5yu23F0IcKRB3GJiLSv69e3v7t0n44KF
-	5ur4cBea5r1ML0CZBhd1n6ZVIPLrzzWoY4T1B+gkKgDVwJ75T3GlN09OlyQ==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfytbjmv9-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Fri, 11 Dec 2026 16:17:30 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Sat, 12 Dec
- 2026 00:17:30 +0000
-Date: Fri, 11 Dec 2026 16:17:28 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <sgarzare@redhat.com>, <davem@davemloft.net>, <kuba@kernel.org>,
-        <pabeni@redhat.com>, <horms@kernel.org>, <corbet@lwn.net>,
-        <skhan@linuxfoundation.org>, <stefanha@redhat.com>, <mst@redhat.com>,
-        <jasowangio@gmail.com>, <xuanzhuo@linux.alibaba.com>,
-        <eperezma@redhat.com>, <shuah@kernel.org>, <rdunlap@infradead.org>,
-        <donald.hunter@gmail.com>, <edumazet@kernel.org>,
-        <georgezhang@vmware.com>, <acking@vmware.com>, <dtor@vmware.com>,
-        <willemb@google.com>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        <linux-doc@vger.kernel.org>, <kvm@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>, <sargun@sargun.me>,
-        <jlinbox@meta.com>
-Subject: Re: [PATCH net-next v8 5/7] vsock/virtio: support guest device
- network namespace
-Message-ID: <axySmOKxNlcgpXeD@devvm29614.prn0.facebook.com>
-References: <20261130-vsock-guest-ns-v8-5-5fff852d325b@meta.com>
- <179623843543.3146.15809986398511576502@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4zW7u4Y
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-862b98b2e47so773148a34.2
+        for <virtualization@lists.linux.dev>; Fri, 11 Dec 2026 17:11:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797037917; x=1797642717; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q38diJfz4O6CUVA5+U1VCpKwO2pP1Ma5LzCERuEKS00=;
+        b=B4zW7u4Y/sWlypjSokuE65dYDHiNnZ46KzA1Rc6M19xmCfqWTDSezS4LwlMnG7bHc4
+         2lK1oTqGZTrTUSuOVZf/Y2lgo/B8qeytwyM1N48Ey99cKX+EyJBH1Nt2eG9/7VcElw/O
+         uxeeONwsRzXMFBWI7CPfjv6ESJXoFsG1dI+oPW03BWvQOYv1y+omEXfLMpps7ZmEZKbU
+         7MrxZOY+bW4tw/Kzd5Z3XQ7kL3cmdXAI/Y2JjLwVmeeLqTVLZjoGqwHj8/1fTPvUurpc
+         kT27NK26PujaDrn9iIDDRHX4PbuLJqsuCkqOZUYOkg7SNNjmTkH9SlcUqsb2f0+sEzAs
+         RBBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037917; x=1797642717;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q38diJfz4O6CUVA5+U1VCpKwO2pP1Ma5LzCERuEKS00=;
+        b=qjYOvoRS0bDuDR1UOaTnj10nRuMkbqcHAZSoxBQHMX8RZZKPj9Ml0ewUy0GuZRwweE
+         HtgJcukekvEwkD7js8iTIJ74DKUb5HzAJfszbD3ZV+zexuUlunhQYTUHvZLecjVW4At8
+         PpHeiG3hWl545kLe1fOQXpIspu2PT79gkaKV0yRc7s50LuGE/CxZ9NRpGF/TbKtjZxKc
+         ukTWj5kjApdVs4rZzyCbrVd6xBlq5HfI8ev3EsYrmENuautm4XnplGcv77I2KQKOOoOQ
+         h4w3hNlE+sVEBib0IRckRiDkdnlq+3wRChwB37Xt7QyTdsP9VSFyUjeSGnCHGM0YdRRv
+         TZSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzxBX705iX/lrjGTiKrTM50MrjsTCI0V603bpRHodJqchdna3V5hlyp3En3DW6FTkHViFGXXYYCIkVBAmm0Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/Yo5CAKt4s2VuAqJ2cAFl+ucm9mI5AkB3TTrHn2AJ/NaGmLf1U
+	3aKXNWaXNpZMWqaBwdNaW0s4M5OUkr6dc6OV8cdFQeN7wMHMfBhS+Co1
+X-Gm-Gg: AZFdTZeAs4DJq91kfXqagTYtyL+C57AEe5xqthon7/NNJgG13kY85qGNlJJbLUGXU/h
+	QWL1TcQgNAIahyACbVYXgUYj7V+F3VXPijru/umGCg/oquGy1sSZbOsTdTj0xPMJG8TfSv+7dy7
+	1VIJ6cUzdRdiZUR6R88AZdjgumLJYhGnqE06TTkh8LwZr5OQo5Seiqp+5SXjA+qLAqejApN352P
+	snOmyC+KEGblRbvrgzfyOM5PnMwn/SDLI6hkLhZ6wz3Tern6r0vBECaNMZIOW3bg9V9jZf01j3K
+	BnLoGTi9grv2+tqDiDu1+CmXJbygOvi7AVpVlHkJ+gCWR7CfFws8WSYUgKz9dsHt/iDepg/7VTu
+	u0yr3H6/mfB93EgBejBPyysFRHZrKTdM/9hXbg4NVQ+nwuCxBkipUKZzHRK1LoxsyATKt8x1b9E
+	4ICuYZrM8K5DA07R+LYIBRHzdoins3vRdCtvmpF+7aMgQ33H8RXlqLXQKEiq8BDcvzKTP1Imgde
+	SIXs+YvbDnvecTfWH7iPsbyVdXhzQrHVk8QGXN4guqO/tH35BSWdY0fdtP7lMdzVvcCI6m+SEpF
+	1aDy7kiy6chI1QfteFvrjS9pxxMy5eA3NSfBPVqvB6Aj4a1U5ozzHrxH8NwHZ4G8L5k1TXFZuJf
+	Ip0f24nX+HnQ0+tr+RBdyQ9zrD5ioqy1r+RXTwVUsW8memEjUW8hZI+gTvpj2pL6uw8o=
+X-Received: by 2002:a05:6830:25c6:b0:862:c6cb:2e09 with SMTP id 46e09a7af769-8646f72d3e3mr459884a34.13.1797037916929;
+        Fri, 11 Dec 2026 17:11:56 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8646fd967e4sm221223a34.20.2026.12.11.17.11.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 17:11:56 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Joonho Lee <mynameisjune111@gmail.com>,
+	linux-sound@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	Yuho Choi <oss.patchbox@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: virtio: cancel control messages after resetting the device
+Date: Sat, 12 Dec 2026 01:11:49 +0000
+Message-ID: <20261212011154.759806-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -85,85 +100,70 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <179623843543.3146.15809986398511576502@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX3WqjStOrdNAM
- Rr82jJMiPn9mbPs3yYfbvGGl3SuoJ4z6dI1XfC61itgeR/Q8Th2YcRUCT7tZpTs27vutIN5dYb6
- kaaN77kB/mAsOKODuuIkmO5Yre/ezyYo3FE64wm0XRIPvjCmcx5TpPKdkMGWZr3l238s6l3A/Ji
- fRtc7kp78rmH7t49Q2PxHASATuoghkEJOHGWvk2IvgHiI9ggnYspfqjFJ0ssvLvXcUowFUFVJnn
- f8gBOU3gio4rHP9MZJseWBZn9I//eMQM+4J59QPylDm7xVL711xtDfd5jeCUWtoRrdH0wH1W3yQ
- T+vuZC3Jo7nnvEqjRZMcV7MwydvY3P9eCOAMVEjxsJfmZDdY+2S6LuKvvfCdIYKB9nC1ud2Bab7
- PVIPRRMSrbX/m1mcGygQxsqJsiVXQ3n5TV2Uox3phdwrIgnRRg82OZNH6Q0xzMYZeJfvEeQl/5b
- 7jKI7V9N+CYi7HSjlEg==
-X-Proofpoint-GUID: waPygWcLnodsPAT2ZRjRKmh3kHDjeK_3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA5NSBTYWx0ZWRfX5SINTlpjEPCC
- mkygYyZIgSGRbHzdY28nsHyuJS7jwP0WxbYCdF1EyBofWRXyUGW+5U0Ei/BM5H/j/8AFG13ZeZf
- WHqTleisJwR4p+dWaC2bgQKCPJHlf/A=
-X-Proofpoint-ORIG-GUID: waPygWcLnodsPAT2ZRjRKmh3kHDjeK_3
-X-Authority-Analysis: v=2.4 cv=O4esLx9W c=1 sm=1 tr=0 ts=6b1c929a cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=VwQbUJbxAAAA:8
- a=SENv1gbSpHLHGuO4b7cA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-11_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 07:07:15PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Can the assign sweep land after this insert but before the thread in
-> vsock_connect() wakes up?
-> [ ... ]
-> virtio_vsock_reset_sock() already writes TCP_CLOSE the same way, but
-> only when the device itself resets. Here a netlink command on a live
-> device can hit exactly the handshake window that
-> vsock_maybe_set_connected() was added to close.
+virtsnd_remove() and virtsnd_freeze() cancel the pending control
+messages before resetting the device. Canceling drops the queue's
+reference, so a waiter can free a message the device still owns. When
+the device completes it before the reset, virtsnd_ctl_notify_cb() uses
+the freed message. Cancel the messages after the reset, when the device
+can no longer complete them.
 
-This window isn't new. virtio_vsock_reset_sock() does the same on device
-removal and transport reset (TCP_CLOSE and ECONNRESET without lock_sock(),
-vsk left in the connected table), so a connect() woken after it ends up in
-the same state today. The bug is in how those reset paths interact with
-connect(), not in the assign, so I'd rather fix them together in their own
-patch.
+Fixes: 9d45e514da88 ("ALSA: virtio: handling control messages")
+Fixes: 575483e90a32 ("ALSA: virtio: introduce device suspend/resume support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped me write and run this reproduction test.
 
-> [Severity: Medium]
-> Can this tap packets into a namespace other than the one whose socket
-> produced them?
-> [ ... ]
+Tested on sound.git for-linus b4b83f473002 in a QEMU/KVM guest with
+KASAN and virtio-sound-pci; a local, test-only QEMU change answered
+control requests 300 ms late. With PCM hw_params in flight, unbinding
+the driver, or s2idle with pm_test=devices plus a test-only sleep
+before the reset, gave without this patch (3/3 each):
 
-The tap sticks with the device, so if already queued pkts land on the
-device after it moves into another namespace, I think that is a
-tolerable delay in enforcing the new namespace boundary.
+  BUG: KASAN: slab-use-after-free in virtsnd_ctl_notify_cb+0x1e6/0x260
 
-> [Severity: Medium]
-> With this set, VSOCK_CMD_DEV_NETNS_SET can move a live device.
-> vsock_g2h_reset_unreachable_sk() then marks connected guest sockets
-> TCP_CLOSE with ECONNRESET. Is the host ever told that those connections
-> are gone?
-> [ ... ]
-> Should the sweep send an OP_RST to the device for each socket it resets?
+With it there was no report (3/3 each).
 
-No. The peer will find out on its next send, just like in the case of
-device or transport removal.
+Joonho Lee's series ("ALSA: virtio: Retain queued messages through
+device reset", v34) also fixes this as part of a larger rework. This
+patch is only the minimal change, in case that helps for stable.
 
-> [Severity: Medium]
-> Documentation/admin-guide/sysctl/net.rst says:
->
->   "A connection still being set up when the device moves is refused with
->   a reset once the peer answers it."
->
-> Does that hold in the common case?
-> [ ... ]
-> Should the sweep also reset SYN_SENT sockets in unreachable namespaces?
-> Otherwise, should the documentation describe the timeout behaviour?
+ sound/virtio/virtio_card.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Yeah the doc is wrong here. I'll change it to say connect() fails with
-ETIMEDOUT.
+diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
+index 06eefe612f4d..8932d327e7fa 100644
+--- a/sound/virtio/virtio_card.c
++++ b/sound/virtio/virtio_card.c
+@@ -349,12 +349,12 @@ static void virtsnd_remove(struct virtio_device *vdev)
+ 	unsigned int i;
+ 
+ 	virtsnd_disable_event_vq(snd);
+-	virtsnd_ctl_msg_cancel_all(snd);
+ 
+ 	if (snd->card)
+ 		snd_card_free(snd->card);
+ 
+ 	virtio_reset_device(vdev);
++	virtsnd_ctl_msg_cancel_all(snd);
+ 	vdev->config->del_vqs(vdev);
+ 
+ 	for (i = 0; snd->substreams && i < snd->nsubstreams; ++i) {
+@@ -381,9 +381,9 @@ static int virtsnd_freeze(struct virtio_device *vdev)
+ 	unsigned int i;
+ 
+ 	virtsnd_disable_event_vq(snd);
+-	virtsnd_ctl_msg_cancel_all(snd);
+ 
+ 	virtio_reset_device(vdev);
++	virtsnd_ctl_msg_cancel_all(snd);
+ 	vdev->config->del_vqs(vdev);
+ 
+ 	for (i = 0; i < snd->nsubstreams; ++i)
 
-In case I forgot in the other thread...
+base-commit: b4b83f47300256700a727bf3a5fc3b18fa42ae87
+-- 
+2.56.1
 
-pw-bot: cr
-
-Best,
-Bobby
