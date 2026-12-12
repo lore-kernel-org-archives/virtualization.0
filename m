@@ -1,58 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084354;
-	b=Ilv/q6pUGQ9D1kZA1CgOilULoUTeRgWL3Y7OFGgTFLk1DJ7G5FFmSdVY4Ypmf60o9+1S
-	 lc3Tz+eN2iNP5BoHXmTnFwsSB5YQ+lnkLxZyKUg6tBg1ZZ1coaedKIKy9rAfOOIckSh9J
-	 hixU47WmHOfSKZblshK2JtwisuXGAx3rKaWT+03wCf9wtLDVuAyDKwlYOpRXu1hZBYnJM
-	 P0t/RZCMGarBgqWYyxYVvaTVnj7Ghfg53g8mJt2F/6WIjHgn5IglSsGq5FOfgZAxAXr7p
-	 TO2LOYgfUinPih6eMyM8s74QWY0H7PpwYGCF6npGc3WUaUCobzFReNYa6lX1bG/Za/Q==
+	t=1797084428;
+	b=n17vHeWnuTFKLU1g3T4Qu4BBT/crU+lU3jwG4wMgGZb5uxPTAzTc2AUWweLjv/p3botF
+	 cFuXgqqGeheW+0CtK7FegvYSB2Y2B2hMdsuy/RqkJhIkFVs5t3REJKFf/TC0N7sfKWYQk
+	 gmDOSQNKrJZF3JzPJ4g5G9+jcbeF9Eht7kSUymaE7U/5AFPDFP03HrZPbkZmiXSeEAwO5
+	 TN2xKAKi0i0rudwRNk62hfZChn3vumczsVynxwM9TaiiYNtViVldfSd2mH4HN4l0p3lOw
+	 flLo+Ke5e/8YDdZ7Crb1LofNoTpPXWDITkJylgFfn9Q3R9pRiJ22ziq8jhcGBux+UKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084354;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=o2M/Z0fuH7QwDuAelr8ph5cHevPsgvPucLaPb6uFaNk=;
-	b=VRd+TuF+hS/Kkk/uzMWVK4j4Ijeve8HO2/TldNqdKbEjlt2+Q46khge2VRYxBLwOT8nT
-	 UtCKz7u66obSAgo/rFUl1zDtMJmXLJgyfEoJ11RyTRof1/pspA0l9nP8up9j8honuc6Yn
-	 xXI9KMoh6rMr/2m2lxRHYhKzRL8wSFPHg74odpa1YywyyR0oWkBtb+wZTpe8aKmnxKq36
-	 Wj9pwchp8c5llLvOZ1DUmUYXd7+IOeU4EjzXqqNjbrPp6cU07hRTkcRFda+lsGqlW4R2g
-	 QuuZSYu16Dg/oOZP0S6ovJEdpiaRnCEgKcz3213hFX3bZdKv5RJeb0yDAs9QG83uQYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797084428;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vafonTT8hpdqRT89RJChyCAoqx80v6X3tD91HidICac=;
+	b=R7NFqZ27dKM3G9S9RfY2tkvwf0yTkV9qQG/pj+1uD274HkCafYVVCpxxyLHVoSfvx5xi
+	 dT7/ldtZv9+vR1lw6UohlQEtYMEGmmLi5QhIfu99E4yBJbOGzM7oNA4FrpIiTCIwrTYet
+	 s91V0J97GyZafbGfXZvwXyBWxgBGHbWcUPYyzpe7o7gbBGu+dAfROn/3wVsD/dVemr9Qk
+	 /5E2tLmk+7Pi0cHOG7iSP9+k2Oc90FQz61ScBeMQZKTTB4UONxT9xfBgn9CQY4agV8Igw
+	 poetLXSc3oB5rdNkOpb934KMIBWN+0a9uAebbjjhad4cf5/Eq8q1INPvuyuG9YQCjZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4YqplOn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F94F606A31A;
-	Sat, 12 Dec 2026 14:05:54 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XQQFZiF3;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83338606A31A
+	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 14:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83338606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4YqplOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 033211F00936;
-	Sat, 12 Dec 2026 14:05:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797084354;
-	bh=o2M/Z0fuH7QwDuAelr8ph5cHevPsgvPucLaPb6uFaNk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L4YqplOnKo21rl+U2cMXMiGT0shdFKAqkSY+CS8umhbeDGk1FTiqf3Ob65eKPKbTC
-	 4jVzqvtUESND3sBon6MJrvnzApA8uGmUpMFu3SHkAvx19n50bx3ubj1Q0NnOh3fmxp
-	 mGz3J92bSl7yt+LHTKwWE76v9TPmE6qZOViT/ka3/c3/snMEr9a2rLbmaD2UhQE1+b
-	 qHoLgkE49XmU3mYYgwZ9HensGM7kxuwA4BRB13M48N/t+hQVVe9/lGFF6CMqTDwCZz
-	 H2Dw5x7liVAx7sNJen3Ydd4jZEUHsLTTKEnBzQ3KwhoLkpHlMtwT0a7EI4ZS9LExnU
-	 85SMYd99lmbog==
-Message-ID: <sashiko-outbox-265631@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v35 07/16] ALSA: virtio: bound PCM transfers and retain
- DMA buffers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-7-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
- <20261212-fix-virtio-snd-recovery-final-v35-7-01f61ec0cdbd@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=XQQFZiF3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=XQQFZiF3ujOjgKBmPk+OGmkACJTbL/x/xcuMdMjvXYkh8RfRVFn204TEID4iquQvIlSbZsgVslH53
+	 WxJKf1MQHyAtWSWSDwvrsftwPKkycveW/QrRMic/a6qGq6SDK27Bqwr5migbqgCvjRgVsFRcFjRiah
+	 ibKbCHAr88x7EEWU=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1d54ffe23-8e16a;
+	Sat, 12 Dec 2026 22:06:56 +0800 (CST)
+X-RM-TRANSID:2ee46b1d54ffe23-8e16a
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1d54f1c17-de72e;
+	Sat, 12 Dec 2026 22:06:56 +0800 (CST)
+X-RM-TRANSID:2ee96b1d54f1c17-de72e
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/3] virtio_net: restore the MAC address on resume
+Date: Sat, 12 Dec 2026 06:06:39 -0800
+Message-ID: <20261212140643.47640-2-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,106 +85,135 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:05:53 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: virtio: NOMMU playback memcpy runs under IRQ-off queue
-  lock
-- [Low] ALSA: virtio: stale Any context doc on sleeping
-  virtsnd_pcm_msg_free()
---
+Suspend resets the device, which puts its MAC address back to the
+default. virtnet_restore() doesn't send the user's address again, so
+the device drops unicast packets for the interface. Since commit
+123470748205 ("virtio_net: atomically disable rx mode work") this shows
+up right after resume; before, QEMU's device stayed promiscuous until
+the next rx mode update and hid it.
 
-commit 843e96f83cd42da1437e8a2cfa812e5ddaba3915
-Author: Joonho Lee <mynameisjune111@gmail.com>
+Send the address again before the queues are enabled, using a helper
+split out of virtnet_set_mac_address().
 
-ALSA: virtio: bound PCM transfers and retain DMA buffers
+Found by code review and reproduced in QEMU: after setting a new MAC
+and an s2idle cycle, unicast ARP requests got no reply. With the fix
+all are answered, also with S3, hibernation and legacy devices with and
+without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
 
-This commit validates playback ACK geometry and transfer bounds before
-queuing PCM transfers, retains the backing DMA pages until messages are
-freed, validates RX completion status and payload bounds, and uses
-per-period DMA shadow buffers on NOMMU systems.
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 63 +++++++++++++++++++++++-----------------
+ 1 file changed, 37 insertions(+), 26 deletions(-)
 
-> diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
-> index 59ad99e21e899..6f36bdb50d0b2 100644
-> --- a/sound/virtio/virtio_pcm_msg.c
-> +++ b/sound/virtio/virtio_pcm_msg.c
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 1cd64f9e12e7..cb336f9cc5b3 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
+ 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
+ }
+ 
+-static int virtnet_set_mac_address(struct net_device *dev, void *p)
++static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
+ {
+-	struct virtnet_info *vi = netdev_priv(dev);
+ 	struct virtio_device *vdev = vi->vdev;
+-	int ret;
+-	struct sockaddr *addr;
+ 	struct scatterlist sg;
+ 
+-	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
+-		return -EOPNOTSUPP;
+-
+-	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
+-	if (!addr)
+-		return -ENOMEM;
+-
+-	ret = eth_prepare_mac_addr_change(dev, addr);
+-	if (ret)
+-		goto out;
+-
+ 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
+-		sg_init_one(&sg, addr->sa_data, dev->addr_len);
++		sg_init_one(&sg, addr, ETH_ALEN);
+ 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+ 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+ 			dev_warn(&vdev->dev,
+ 				 "Failed to set mac address by vq command.\n");
+-			ret = -EINVAL;
+-			goto out;
++			return -EINVAL;
+ 		}
+ 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
+ 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
+ 		unsigned int i;
+ 
+ 		/* Naturally, this has an atomicity problem. */
+-		for (i = 0; i < dev->addr_len; i++)
++		for (i = 0; i < ETH_ALEN; i++)
+ 			virtio_cwrite8(vdev,
+ 				       offsetof(struct virtio_net_config, mac) +
+-				       i, addr->sa_data[i]);
++				       i, addr[i]);
+ 	}
+ 
++	return 0;
++}
++
++static int virtnet_set_mac_address(struct net_device *dev, void *p)
++{
++	struct virtnet_info *vi = netdev_priv(dev);
++	int ret;
++	struct sockaddr *addr;
++
++	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
++		return -EOPNOTSUPP;
++
++	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
++	if (!addr)
++		return -ENOMEM;
++
++	ret = eth_prepare_mac_addr_change(dev, addr);
++	if (ret)
++		goto out;
++
++	ret = virtnet_send_mac_address(vi, addr->sa_data);
++	if (ret)
++		goto out;
++
+ 	eth_commit_mac_addr_change(dev, p);
+ 	ret = 0;
+ 
+@@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 
+ 	virtio_device_ready(vdev);
+ 
+-	if (netif_running(vi->dev)) {
+-		rtnl_lock();
++	rtnl_lock();
++
++	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++
++	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
+-		rtnl_unlock();
+-		if (err)
+-			goto err_destroy_pools;
+-	}
++	rtnl_unlock();
++	if (err)
++		goto err_destroy_pools;
+ 
+ 	netif_tx_lock_bh(vi->dev);
+ 	netif_device_attach(vi->dev);
+-- 
+2.43.0
 
-[ ... ]
 
-> @@ -174,9 +316,16 @@ void virtsnd_pcm_msg_free(struct virtio_pcm_substrea=
-m *vss)
->  {
->  	unsigned int i;
-> =20
-> -	for (i =3D 0; vss->msgs && i < vss->nmsgs; ++i)
-> +	for (i =3D 0; vss->msgs && i < vss->nmsgs; ++i) {
-> +		if (!vss->msgs[i])
-> +			continue;
-> +		vfree(vss->msgs[i]->data);
->  		kfree(vss->msgs[i]);
-> +	}
->  	kfree(vss->msgs);
-> +#ifdef CONFIG_MMU
-> +	virtsnd_pcm_dma_pages_put(vss);
-> +#endif
 
-[Severity: Low]
-Should the kernel-doc above virtsnd_pcm_msg_free() be updated from
-"Context: Any context." to a sleepable context?
-
-virtsnd_pcm_msg_free() now calls vfree() and, under CONFIG_MMU,
-virtsnd_pcm_dma_pages_put() (which calls kvfree() and documents process
-context).  On CONFIG_MMU, vfree() runs BUG_ON(in_nmi()) and might_sleep()
-even for NULL, so a caller relying on "Any context" would fail.
-
-[ ... ]
-
-> @@ -249,6 +405,32 @@ int virtsnd_pcm_msg_send(struct virtio_pcm_substream=
- *vss, unsigned long offset,
->  			msg->xfer.stream_id =3D cpu_to_le32(vss->sid);
->  			memset(&msg->status, 0, sizeof(msg->status));
-> =20
-> +#ifndef CONFIG_MMU
-> +		if (vss->direction =3D=3D SNDRV_PCM_STREAM_PLAYBACK) {
-> +			struct snd_pcm_runtime *runtime =3D
-> +				vss->substream ? vss->substream->runtime : NULL;
-> +			size_t data_bytes =3D msg->length;
-> +
-> +			if (!runtime || !runtime->dma_area || !msg->data ||
-> +			    msg->data_offset > runtime->dma_bytes ||
-> +			    data_bytes > runtime->dma_bytes - msg->data_offset ||
-> +			    data_bytes > period_bytes) {
-> +				dev_err_ratelimited(&vdev->dev,
-> +						    "SID %u: invalid playback buffer for I/O message\n",
-> +					vss->sid);
-> +				msg->length -=3D n;
-> +				if (msg_count !=3D vss->msg_count &&
-> +				    !(vss->features &
-> +				      (1U << VIRTIO_SND_PCM_F_MSG_POLLING)) &&
-> +				    virtqueue_kick_prepare(vqueue))
-> +					virtqueue_notify(vqueue);
-> +				return -EINVAL;
-> +			}
-> +			memcpy(msg->data,
-> +			       runtime->dma_area + msg->data_offset, data_bytes);
-> +		}
-> +#endif
-
-[Severity: Medium]
-Does this NOMMU playback memcpy() need to run under queue->lock with
-interrupts disabled?
-
-virtsnd_pcm_pb_ack() takes queue->lock (irqsave) and vss->lock around
-snd_pcm_indirect_playback_transfer() -> virtsnd_pcm_msg_send().  Copying
-up to buffer_bytes here inflates IRQ-off latency and stalls
-virtsnd_pcm_tx_notify_cb() and other substreams on the TX virtqueue.
-
-Because virtsnd_pcm_build_devs() marks the PCM nonatomic,
-virtsnd_pcm_pb_ack() runs in process context with the PCM stream mutex
-held, so copying into idle playback shadow buffers could be done before
-taking queue->lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
--snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D7
