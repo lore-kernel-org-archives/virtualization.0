@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086028;
-	b=1nV70hbBtrMdEIKd+AWI0BsLOXvwBWCXG9D12MkU6xZFjT0XoBd92C8xgAfEIQgpKDoO
-	 G9Rtx7U7v3hc91RIyxgjOKqsgdr9S09q8t2zzHjFZWjYEuYDsKYz+y0dwPBzgyRyT2qy0
-	 HPrwVbMcyHte5rZPofBrMIL04CI7TAjay3h4Pv5AqDXFQ0yGO0nm+45jRgQwmz2XaN6JN
-	 D2HfSwKGrW1iDDdvAejX5/ygEGX2WTFPHjk60F540X3mThnN7tbFSg3LULFmcGFKQ4iJc
-	 hdzbmkBmyDGY2qMAptUOOOAFzgLm6KHhDZhCNDsaAvZUrI2r+eY2g36aiMEDq6AoIXQ==
+	t=1797095951;
+	b=roaVNtOD7fP3r/T758OawgNEUZpEIdepu1F+5+A/pSR+g2xRxC17DayNnYjKGMQKd9sq
+	 22SqNCKlvydG39cT3MhfM+BX555+AFgstLfcbPqxWtnYMjdtxaBdFvNPc74rq8WE8PlD6
+	 b1WpYHzVDrDwPxbRljkhUn9ol9Ltc5U4hRbjHGgBVbTQPPNXlnzADsvULSerr5y3sZ7xu
+	 fSb3JuCDJD99dNP7PmMoQYDo/kYjc5esEkGD3RBrHpk9fWsbr1mlSY/bgx9cu+N2KFp0X
+	 7QZka0XtMCN8JaWs/itNw8JI+3KajVTd7io9sOPnyHSeywWAcPgVuL1sMPKx3wKLfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086028;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=qO2ISWKPi8Vm2+iamthbVYjP0ulIN6sfaYmwE43nJKVCM3ne2pyOX+ORmdZYRkOZwYqU
-	 NQYjlAV94y5mRU40cH+S4MR0esEv7PvYRYd40Tz1NFYOMyvaY4GeWF8balvO0FHqCRt/0
-	 zPGQwsEyi7p67E+wJDq2Px1np4z+5VZWrOcgmdJh97ipTujnow5+kfCANil3d6vOj/FJw
-	 bbqmw3Vd4OsW535A6ftJb+0n4HXFpr2j6SaMpUBVZO48UmJ4UpwgFXJ5kjV0v+pP88Crb
-	 EKZor77uckKwIKX9TupHgC7WrdtrhsblKLYks/NT2XDHDpLUloQgY9y9qfw+CytOwLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095951;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hE8uG0AP02qzezBfxD5Enj+Pi4/DQ1dAvXUbFVfgA2g=;
+	b=JDNkvQcl9tAKZAMTAWVOEY6A4WtYubOIMsq9z+nd34nK2q+n09kFt5gFQrLWJQYHM8CS
+	 9ICjmkaz8eR5DcZEn00aLxsxhpSgrQURN0SnY05VloyjwzCcu949Dz9wYplulnrlH8KxV
+	 wp8chakR91meH6obYl1equOpr7pC6Ui23omY3iaMAGrMaeTxGaA9G8oumNoGrgLCmPiO2
+	 B0v+hzvCHf5OBaNDPq31ivX/kOAa2335vG5ngqTFXu+AKDIYX9mAsv0XjR3Az5kb4Ryw1
+	 HQ04Plgin5A5u18iEmh/cfyINARmDF8kwd+We/FNZfUSdBsZ6CWCt8dyQZexyXzY14Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fljH5gD2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EFF606A31D
-	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 14:33:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63EFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBBC606A31A
+	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 17:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=igpTN7nH
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 15D211F832;
-	Sat, 12 Dec 2026 14:33:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797086025; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=ZbJDouY+iNbTukiQsq55NVvXr4t1MV0XJBVcKHTKYZG0yPULPEa4Z1ZhAHF8cgLN2M0WF+
-	pvqqEzzwWKzflQuUaswZCc1os7UzChqWxRqeyWm/ZblmyYFwlzk8rGBchu4G1BdcINOCfJ
-	n7k6Zrv8P57S83DwPNYBP5HrwU5csPw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797086025;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=igpTN7nHmnw4siRWV8rlHoWSPii6xAOtqzQCZRJH1EoBbs0VUX7P+a2h9sQV9pERNP9GhJ
-	U0JBJzturWjpHZDA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=ZbJDouY+;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=igpTN7nH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797086025; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=ZbJDouY+iNbTukiQsq55NVvXr4t1MV0XJBVcKHTKYZG0yPULPEa4Z1ZhAHF8cgLN2M0WF+
-	pvqqEzzwWKzflQuUaswZCc1os7UzChqWxRqeyWm/ZblmyYFwlzk8rGBchu4G1BdcINOCfJ
-	n7k6Zrv8P57S83DwPNYBP5HrwU5csPw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797086025;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=uuesmdTWOeuU16Ma946DWteCTJuwGK9SpiUachhq8eU=;
-	b=igpTN7nHmnw4siRWV8rlHoWSPii6xAOtqzQCZRJH1EoBbs0VUX7P+a2h9sQV9pERNP9GhJ
-	U0JBJzturWjpHZDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 77850134C1;
-	Sat, 12 Dec 2026 14:33:44 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id BxEPE0hbHWuvVQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 14:33:44 +0000
-Date: Sat, 12 Dec 2026 15:33:44 +0100
-Message-ID: <875wwywotz.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,	=?ISO-8859-1?Q?C=E1ssio?= Gabriel
- <cassiogabrielcontato@gmail.com>,	"Michael S. Tsirkin" <mst@redhat.com>,
-	Anton Yakovlev <anton.yakovlev@opensynergy.com>,	Daniel Mack
- <zonque@gmail.com>,	Greg Kroah-Hartman <gregkh@suse.de>,	Jaroslav Kysela
- <perex@perex.cz>,	Karsten Wiese <fzu@wemgehoertderstaat.de>,
-	linux-sound@vger.kernel.org,	Markus Grabner <line6@grabner-graz.at>,	Matias
- Ezequiel Vara Larsen <mvaralar@redhat.com>,	Matze Braun
- <MatzeBraun@gmx.de>,	Ricard Wanderlof <ricard.wanderlof@axis.com>,	Takashi
- Iwai <tiwai@suse.com>,	virtualization@lists.linux.dev,	William Light
- <wrl@illest.net>,	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,	Zach Brown
- <zab@redhat.com>
-Subject: Re: [PATCH 00/11] ALSA: Fix USB, VirtIO, and PCI audio issues (batch 2)
-In-Reply-To: <20261211130835.3757133-1-lee@kernel.org>
-References: <20261211130835.3757133-1-lee@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fljH5gD2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0CF1F00936;
+	Sat, 12 Dec 2026 17:19:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797095951;
+	bh=hE8uG0AP02qzezBfxD5Enj+Pi4/DQ1dAvXUbFVfgA2g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fljH5gD2Sj3I0q3vU66su4xC4VjUjVRGuDzk7c463UcijJgonI2X4XGaXi0EBqkk8
+	 qTDJT+ZkOR9HN4AX4pFEc9bxf3ytRrPBNx3K7Adg00TTuN3tIIUZ99+bpEpH8YLdoj
+	 1lMcrfF6pL5AQ27bkw8kBqHbo9O5eO5nSNvGSKWFjBgISCks4RYbcCsBx+sZMxyfiN
+	 NBViLIzRhjbVQ2bgV4comTiaHh1vs2d7jzt5apQ16lVd/gDv/Cx5Ehe+t48jIpeFKU
+	 iLpui+maHgOi17G5SD04E1VvrvO8L5NzhyLjXR2IH6WPnt+hDyUeiVL7Wesx+Yv5NV
+	 oNPY7hDMyysPQ==
+Message-ID: <sashiko-outbox-265829@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] virtio_net: fix teardown and queue access after a
+ failed restore
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -124,96 +60,167 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RCPT_COUNT_TWELVE(0.00)[19];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.de];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[vger.kernel.org,gmail.com,redhat.com,opensynergy.com,suse.de,perex.cz,wemgehoertderstaat.de,grabner-graz.at,gmx.de,axis.com,suse.com,lists.linux.dev,illest.net,stu.xidian.edu.cn];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 15D211F832
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Date: Sat, 12 Dec 2026 17:19:10 +0000
 
-On Fri, 11 Dec 2026 14:07:09 +0100,
-Lee Jones wrote:
-> 
-> These issues were reported by Sashiko.
-> 
-> This second ALSA batch fixes eleven bounds-checking, URB teardown,
-> message lifecycle, and buffer-management bugs across USB, VirtIO, and
-> PCI audio drivers.
-> 
-> Cc: "Cássio Gabriel" <cassiogabrielcontato@gmail.com>
-> Cc: "Michael S. Tsirkin" <mst@redhat.com>
-> Cc: Anton Yakovlev <anton.yakovlev@opensynergy.com>
-> Cc: Daniel Mack <zonque@gmail.com>
-> Cc: Greg Kroah-Hartman <gregkh@suse.de>
-> Cc: Jaroslav Kysela <perex@perex.cz>
-> Cc: Karsten Wiese <fzu@wemgehoertderstaat.de>
-> Cc: linux-sound@vger.kernel.org
-> Cc: Markus Grabner <line6@grabner-graz.at>
-> Cc: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
-> Cc: Matze Braun <MatzeBraun@gmx.de>
-> Cc: Ricard Wanderlof <ricard.wanderlof@axis.com>
-> Cc: Takashi Iwai <tiwai@suse.com>
-> Cc: virtualization@lists.linux.dev
-> Cc: William Light <wrl@illest.net>
-> Cc: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> Cc: Zach Brown <zab@redhat.com>
-> 
-> Lee Jones (11):
->   ALSA: line6: Drop oversized capture packets in handle_audio_in()
->   ALSA: line6: Reset only the prepared stream under its spinlock
->   ALSA: usx2y: Kill in04_urb before unlinking as04 sequence on
->     disconnect
->   ALSA: usb-us122l: Disallow writable mappings of read_size usb_stream
->     pages
->   ALSA: usb-us122l: Poison URBs during usb_stream_stop() to prevent
->     resubmission
->   ALSA: virtio: Constrain period_bytes to integer and bounds-check
->     message index
->   ALSA: virtio: Always refresh buffer_bytes and hw_ptr in
->     virtsnd_pcm_prepare()
->   ALSA: virtio: Synchronise message allocation and freeing with ack
->     callbacks
->   ALSA: usb-audio: Account for tx_length_quirk headers in playback URB
->     bounds
->   ALSA: caiaq: Publish cdev->input_dev only after
->     input_register_device() succeeds
->   ALSA: es1968: Guard against freeing mmapped buffers and clear runtime
->     buffer
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] virtio_net: virtnet_xdp() detach while !vi->rq leaves stale
+  driver XDP state
+- [Medium] virtio_net: TX queues stay stopped after failed restore,
+  down, restore, up
+- [Medium] virtio_net: vi->rq loaded before presence check in
+  virtnet_xdp_xmit()
+- [Medium] virtio_net: virtnet_close() skips cleanup before
+  netif_device_attach()
+--
 
-I dropped patches #6, #8 and #11, while the rest have been applied to
-for-next branch.
+commit 57bc9a57c6701a02b6161b6784f531d1fe0a201d
+Author: Jiaming Fan <fan.jiaming@hotmail.com>
 
+virtio_net: fix teardown and queue access after a failed restore
 
-thanks,
+This patch treats a detached netdev as already torn down in freeze, remove,
+and close, and clears vi->rq, vi->sq, and vi->ctrl when freed so callbacks
+on a detached device avoid accessing freed queues.
 
-Takashi
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1cd64f9e12e74..5372e226070b0 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+
+[ ... ]
+
+> @@ -1638,6 +1638,9 @@ static int virtnet_xdp_xmit(struct net_device *dev,
+>  	int ret;
+>  	int i;
+> =20
+> +	if (!netif_device_present(dev))
+> +		return -ENXIO;
+> +
+>  	/* Only allow ndo_xdp_xmit if XDP is loaded on dev, as this
+>  	 * indicate XDP resources have been successfully allocated.
+>  	 */
+
+[Severity: Medium]
+Can virtnet_xdp_xmit() still dereference a NULL rq if virtnet_restore_up()
+attaches the device concurrently?
+
+rq is initialized from vi->rq at the top of virtnet_xdp_xmit(), before the
+netif_device_present(dev) check.  During dpm_resume(), another already
+resumed interface can redirect XDP frames here in NAPI softirq context,
+because freeze leaves IFF_UP and NETDEV_XDP_ACT_NDO_XMIT set and
+xdp_ok_fwd_dev() does not check netif_device_present():
+
+CPU0                                 CPU1
+virtnet_restore_up()                 bq_xmit_all() -> virtnet_xdp_xmit()
+  ...                                  rq =3D vi->rq;  /* observes NULL */
+  init_vqs()  /* sets vi->rq */
+  netif_device_attach(vi->dev)
+                                       if (!netif_device_present(dev))
+                                         /* passes */
+                                       rcu_access_pointer(rq->xdp_prog)
+                                         <-- NULL pointer dereference
+
+Even if the vi->rq load is moved after the presence check,
+netif_device_present() uses unordered test_bit().  Pairing with
+netif_device_attach() needs read-side ordering (such as smp_rmb() or
+test_bit_acquire()) before READ_ONCE(vi->rq) and a NULL check on rq.
+
+[ ... ]
+
+> @@ -3855,6 +3861,9 @@ static int virtnet_close(struct net_device *dev)
+>  	struct virtnet_info *vi =3D netdev_priv(dev);
+>  	int i;
+> =20
+> +	if (!netif_device_present(dev))
+> +		return 0;
+> +
+>  	/* Prevent the config change callback from changing carrier
+>  	 * after close
+>  	 */
+
+[Severity: Medium]
+Do TX queues stay permanently stopped if an interface is brought down after
+a failed restore, restored on a second cycle, and then brought back up?
+
+When virtnet_freeze_down() calls netif_device_detach() on a running device,
+netif_tx_stop_all_queues() sets __QUEUE_STATE_DRV_XOFF on every TX queue.
+After a failed restore, bringing the link down clears __LINK_STATE_START
+without clearing __QUEUE_STATE_DRV_XOFF, and this early return skips close.
+
+On a subsequent successful restore, virtnet_restore_up() skips
+virtnet_open() and netif_device_attach() skips netif_tx_wake_all_queues()
+because netif_running() is false.  When the link is later brought up,
+virtnet_open() never calls netif_tx_start_all_queues() or
+netif_tx_wake_all_queues().  With TX NAPI disabled (sq->napi.weight =3D=3D =
+0),
+neither virtnet_napi_tx_enable() nor virtnet_poll_cleantx() wakes the
+queues, leaving outbound traffic stalled and hitting TX timeouts.
+
+[Severity: Medium]
+Will this early return skip NAPI and XDP cleanup if virtnet_close() races
+with virtnet_restore_up() before netif_device_attach()?
+
+In virtnet_restore_up(), virtnet_open() enables queue pairs and registers
+xdp_rxq_info under rtnl_lock(), then releases rtnl_lock() before calling
+netif_device_attach().  Because netns_wq is not WQ_FREEZABLE, cleanup_net()
+can close a device in a dying namespace during that window:
+
+CPU0                                 kworker (netns_wq)
+virtnet_restore_up()                 cleanup_net()
+  rtnl_lock()                          ...
+  virtnet_open(vi->dev)                __dev_change_net_namespace()
+  rtnl_unlock()                          rtnl_lock()
+                                         netif_close(dev)
+                                           virtnet_close(dev)
+                                             !netif_device_present() -> 0
+                                             <-- skips teardown
+                                           clears IFF_UP
+                                         rtnl_unlock()
+  netif_device_attach(vi->dev)
+
+The device ends up down with NAPIs still enabled and xdp_rxq_info still
+registered.  Bringing the interface back up then hits a BUG_ON in
+napi_enable_locked() when napi_enable() runs on an already enabled NAPI.
+
+[ ... ]
+
+> @@ -6188,10 +6201,16 @@ static int virtnet_xdp_set(struct net_device *dev=
+, struct bpf_prog *prog,
+> =20
+>  static int virtnet_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+>  {
+> +	struct virtnet_info *vi =3D netdev_priv(dev);
+> +
+>  	switch (xdp->command) {
+>  	case XDP_SETUP_PROG:
+> +		if (!vi->rq)
+> +			return xdp->prog ? -ENODEV : 0;
+>  		return virtnet_xdp_set(dev, xdp->prog, xdp->extack);
+>  	case XDP_SETUP_XSK_POOL:
+> +		if (!vi->rq)
+> +			return xdp->xsk.pool ? -ENODEV : 0;
+>  		return virtnet_xsk_pool_setup(dev, xdp);
+>  	default:
+>  		return -EINVAL;
+
+[Severity: Medium]
+Does returning 0 on XDP_SETUP_PROG detach while !vi->rq leave driver XDP
+state permanently out of sync with the core netdev state?
+
+During freeze, _free_receive_bufs() drops the vi->rq[i].xdp_prog references
+but leaves vi->xdp_enabled, vi->xdp_queue_pairs, and redirect-target XDP
+features set.  Returning 0 here lets dev_xdp_install() clear the core XDP
+program without ever invoking ndo_bpf for detach again.
+
+After a subsequent restore, stale vi->xdp_enabled permanently blocks
+toggling NETIF_F_GRO_HW in virtnet_set_features() with -EBUSY, and stale
+vi->xdp_queue_pairs causes is_xdp_raw_buffer_queue() to misclassify active
+TX queues and skip them in virtnet_poll_tx() and virtnet_poll_cleantx().
+Clearing vi->xdp_enabled, vi->xdp_queue_pairs, and the redirect-target
+feature before returning 0 would keep driver state consistent.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/OS3PR01MB102512C2F2=
+98436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com?part=3D1
