@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085067;
-	b=MXqM89velUCh4yEzCUItmmLSuHsH2I+M6GSSGEtWiIrIgEGiM6KfYPdafp5RGftLKz7h
-	 LX6PLyQnzP9uUTcn2W1tvFwCwU0Ci2NpkuuXfXfEl1j3olD3bDjRQeuNoKxxmQWV4B9TZ
-	 YCJzboe+NL9HKkI0nCpDzwk0P3ysqNZ4gGx6lQ+tX0JOWwjHpdKXX/ZQ+zxMwh3QrhMja
-	 /xGI4vd4JUwyyUeC00DCwUBM4HIjO9ZowqUmAvcB6nghYAc+sM6T6L2L0QKG7nrwszuN/
-	 lh1Ex6CS0EgDFEs+T2I4rf7NSxjz0dXAf1FBL3ibGNiS8Y6klNA7/4MgLTqowC4Qc2g==
+	t=1797085528;
+	b=jNmvgL/KYBHljRG+4rcSBHotdecCAgPi1p1WfmyQlpFa8gCmbnQ2Yt5jGECCUuaB+4QQ
+	 7RcRywFYTiHyfE9JgBmXxPBs6x0e38dYPEffhidEK4nURgI3GNSpEN2Lv6ysqiC8rAKSL
+	 RG3E85MA1dzMR8KEM1jcIvxuJAZFYljTQdgKsYHHzzCbYuW1VOeRj28jCmKNKF3w0hVro
+	 +bzuhnATmmC9X/A67YW3NJvHAAbfksdW5olCOJ3ItX9j35R0JvM1g4oxXjI/H8bLgDsAZ
+	 QSgW1fTQew75PXGOzqrxtcdmwGHFcWoihOxgc6aq2T4hXI4A88XZRi4dlzufl7EPoFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085528;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=CdxwIr3bysNpl6tJizN8WcVSF9fc4cp+BPAMYYlLwYI=;
-	b=jYaJ9mhWp12vDLW2YVefXyNlaUPIUtIzx7VT7/HQilkL4KQVIc69V3yEx5uX4KmoS92s
-	 J9VkG9p7vMiovhqj6olIcYoa2PJX7sdQl6t0u0zuWtsYNp16B0NNw0+ZSBv1RTmWzYPzU
-	 lHUGy9oBjHdgOLgSYgNcrKKTZkr4LpoealEhGbflQu3QQqZi3bqnfV7+yCrKyx2CkFHUv
-	 C7J1doLeUvfiBGdO/5JTMhzHaCrpObG4rKkO/ltgzFNiJcapCGBa7CfrxDIkEARQJ4VO+
-	 q9JnKVZx9x/y22SQNSU76fea0vZ/hq4oY2h6IBmtfMEm4lVjvq/blduhoYL8LYLa1Jw==
+	bh=jsQGYCH2jDYkOhwu3GL5JI0E0+w6TGhETC8g/YnuDpg=;
+	b=H2efmztvOqEHxO/CJXbzDdepbUI+8gzDCcsf6G2MXbknpiSIL/nMrYbIsHenVG7W51gc
+	 x9Ldman3RAtd+cTGP6gtVax53EfcXy+vJ40RgPGRkVHkIZ0ZbBu0x7DpyGwTZonPn+Lnr
+	 AZKnNMJzLBZGFEKTxdqfwI4FWYJdR/YxVDnTmTHjcShKsroX3mPlqr1DgRMAi52F1R2av
+	 1t0QRKytem8aRv2ifrWptJS6GxUsm0YnSyV3BExI32KyyQHPmSFLDS+tUkmdN3cyJEmM5
+	 a1i1ZrDhhjXkaWcJ167TBMIZikl/l5VNOwfJI7f97vyIb9SmmrwN2GD3xpN0QA3lTnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EliSrMBO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3uJCSzj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2616A606A31A;
-	Sat, 12 Dec 2026 14:17:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B81606A31A;
+	Sat, 12 Dec 2026 14:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EliSrMBO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C771F01562;
-	Sat, 12 Dec 2026 14:17:46 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J3uJCSzj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571461F01562;
+	Sat, 12 Dec 2026 14:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797085067;
-	bh=CdxwIr3bysNpl6tJizN8WcVSF9fc4cp+BPAMYYlLwYI=;
+	s=k20260515; t=1797085528;
+	bh=jsQGYCH2jDYkOhwu3GL5JI0E0+w6TGhETC8g/YnuDpg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EliSrMBOz/wnZ+u6pfsU/LDcixssCELaSnH2wtBZb2zP7n8mYmuG1uXeAUqs7rA2P
-	 jpFB8UXd0F4ElPDnsWpU0alvsqXfPlwjt+BIC3UylKA5+p+/lCP1IIw66IaT0dEY8O
-	 JBq3pspQBwhL/vBx9AJS13jGGrehZmZ07+4aBVExdlTW/HXPdeNT0R7WBrKJIgs8KT
-	 3UfeF2yf02VRHSTMX4w3PfqwLfAz2nq7ESTH0XBUAgECRecjF8m7icgYv5d6UzH2YH
-	 FD4X1MRvejeS0BJ/sycxh9gm26MZoRqzCRCucRVP1gtd40fFWWytqTUYUnrV08yjyd
-	 CHnIc2qcsaQoQ==
-Message-ID: <sashiko-outbox-265646@kernel.org>
+	b=J3uJCSzjX3wtegOCswzRdthVCFtSb0xLa7XnwUNv8kzf3+n5EPvmSs9EOrMlJLb40
+	 4N8qVoDyyVv55rZA0N/eCigUO+Jc1BuKlmuxMzFDrKTsCEJXOxGqbOwNZCvDLvgGrO
+	 6B7fUiWBhUouUN3zXmzudmpjYOCKvTj93mOtDyhPXesgxubaGhHMkMVD1GK9EIrxOL
+	 P9EuZm+Rk2psSYWRQrBgiuYOqqSwIkKTWsOr07nJPyfvEtWKY36L4Nax+NIb8SwHX3
+	 l8JKcmspW0IoeFdzUvsK4fORevHzc8HuFKZ5rnrG1eUC1gZjXXdwJdAS+G6mMy6xQM
+	 A4Pb7xx07IitQ==
+Message-ID: <sashiko-outbox-265647@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v35 15/16] ALSA: virtio: preserve playback progress
- across pause and buffer access
+Subject: Re: [PATCH] vhost: limit indirect descriptors walked per chain
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
-References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
- <20261212-fix-virtio-snd-recovery-final-v35-15-01f61ec0cdbd@gmail.com>
+In-Reply-To: <20261211142516.94046-1-bugs@stellman-greene.com>
+References: <20261211142516.94046-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,138 +60,67 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:17:46 +0000
+Date: Sat, 12 Dec 2026 14:25:27 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: virtio: stale playback_period_pending causes false wrap
-  XRUN
-- [Medium] ALSA: virtio: virtsnd_pcm_period_elapsed() drops blocked
-  playback wakeups
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] vhost: chained indirect descriptors bypass indirect_total in
+  get_indirect()
 --
 
-commit a8e82b01fc02d809efe5723590d835d7ac8d4b76
-Author: Joonho Lee <mynameisjune111@gmail.com>
+commit 10dac44b2fba6578b9acb12ae57e6bc496597838
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-ALSA: virtio: preserve playback progress across pause and buffer access
+vhost: limit indirect descriptors walked per chain
 
-This commit tracks completed playback bytes separately from the ring
-offset, caches device latency independently of the ALSA runtime, and
-guards playback period notifications and pointer-driven ACK refills
-across pause, reset, and blocked buffer access.
+This commit tracks the total number of indirect descriptors walked across
+a single descriptor chain in vhost_get_vq_desc_n() and fails with -E2BIG
+if the count exceeds USHRT_MAX + 1.
 
-> diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
-> index 71dd781cac014..3f3f30437b686 100644
-> --- a/sound/virtio/virtio_pcm.c
-> +++ b/sound/virtio/virtio_pcm.c
-> @@ -338,6 +338,12 @@ static void virtsnd_pcm_period_elapsed(struct work_s=
-truct *work)
->  	}
-> =20
->  	if (vss->direction !=3D SNDRV_PCM_STREAM_CAPTURE) {
-> +		scoped_guard(spinlock_irqsave, &vss->lock) {
-> +			if (!vss->xfer_xrun && !vss->playback_period_pending &&
-> +			    !vss->playback_pending_bytes)
-> +				return;
-> +			vss->playback_period_pending =3D false;
+> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+> index 241a2e2a6e248..c71f20e6c6071 100644
+> --- a/drivers/vhost/vhost.c
+> +++ b/drivers/vhost/vhost.c
+
+[ ... ]
+
+> @@ -2871,6 +2871,10 @@ static int get_indirect(struct vhost_virtqueue *vq,
+>  			       i, count);
+>  			return -EINVAL;
+>  		}
+> +		if (unlikely(++*indirect_total > USHRT_MAX + 1)) {
+> +			vq_err(vq, "Too many indirect descriptors in one chain\n");
+> +			return -E2BIG;
 > +		}
->  		snd_pcm_period_elapsed_under_stream_lock(substream);
->  		return;
->  	}
+>  		if (unlikely(!copy_from_iter_full(&desc, sizeof(desc), &from))) {
+>  			vq_err(vq, "Failed indirect descriptor: idx %d, %zx\n",
+>  			       i, (size_t)vhost64_to_cpu(vq, indirect->addr) + i * sizeof des=
+c);
 
-[Severity: Medium]
-Can clearing vss->playback_period_pending before virtsnd_pcm_pb_pointer()
-drains vss->playback_pending_bytes leave the flag stale and trigger a false
-hw_ptr wrap XRUN?
+[Severity: High]
+Can a guest still bypass indirect_total and amplify translate_desc() work
+by chaining short indirect tables?
 
-Because the PCM is nonatomic, guard(pcm_stream_lock_irqsave)(substream)
-acquires a mutex without disabling interrupts, so a TX completion can run
-between releasing vss->lock here and reacquiring it in
-virtsnd_pcm_pb_pointer():
+vhost_get_vq_desc_n() still follows VRING_DESC_F_NEXT after
+VRING_DESC_F_INDIRECT, allowing up to vq->num (up to 32768) calls to
+get_indirect() in one chain.  On each call, get_indirect() translates the
+entire indirect table via translate_desc() before entering the loop.
 
-CPU0 (kworker)                    CPU1 (TX IRQ)
-virtsnd_pcm_period_elapsed()
-  lock(&vss->lock)
-  playback_period_pending =3D false
-  unlock(&vss->lock)
-                                  virtsnd_pcm_msg_complete()
-                                    lock(&vss->lock)
-                                    playback_pending_bytes +=3D period
-                                    playback_period_pending =3D true
-                                    schedule_work(&elapsed_period)
-                                    unlock(&vss->lock)
-  snd_pcm_period_elapsed_under_stream_lock()
-    virtsnd_pcm_pb_pointer()
-      lock(&vss->lock)
-      drains playback_pending_bytes  <-- playback_period_pending stays true
-      unlock(&vss->lock)
+A guest chaining 32768 descriptors with VRING_DESC_F_INDIRECT and
+VRING_DESC_F_NEXT, each pointing to a 1 MiB table whose first entry has
+flags =3D 0 and len =3D 0, increments *indirect_total by only 1 per table.
+The total stays at 32768 and never hits USHRT_MAX + 1.
 
-virtsnd_pcm_pb_pointer() consumes all pending bytes (including the racing
-period) without clearing vss->playback_period_pending, leaving
-runtime->status->hw_ptr equal to runtime->hw_ptr_interrupt while the flag
-is still set.
+With each 1 MiB table spanning 256 4 KiB vIOMMU mappings, a single
+vhost_get_vq_desc_n() call performs over 8 million interval-tree lookups,
+still starving host CPUs and triggering soft lockups in vhost_worker on
+preempt=3Dnone kernels.
 
-When pause and resume backdate runtime->hw_ptr_jiffies in
-snd_pcm_do_pause(), virtsnd_pcm_trigger_inner() sees
-virtsnd_pcm_playback_progress_pending() return true and schedules
-elapsed_period.  The worker then calls
-snd_pcm_period_elapsed_under_stream_lock() with zero new progress, and
-snd_pcm_update_hw_ptr0() treats the equal cursors and backdated timestamp
-as a full-buffer wrap and raises a spurious XRUN.
-
-Clearing vss->playback_period_pending under vss->lock inside
-virtsnd_pcm_pb_pointer() once all pending bytes are consumed would close
-this window.
-
-[ ... ]
-
-> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index 7be4962a7bded..42bafb2e5e936 100644
-> --- a/sound/virtio/virtio_pcm_ops.c
-> +++ b/sound/virtio/virtio_pcm_ops.c
-
-[ ... ]
-
-> @@ -1612,8 +1647,13 @@ virtsnd_pcm_pb_pointer(struct snd_pcm_substream *s=
-ubstream)
->  		return virtsnd_pcm_cached_pointer(runtime);
->  	}
-> =20
-> -	return snd_pcm_indirect_playback_pointer(substream,
-> -		&vss->pcm_indirect, hw_ptr);
-> +	vss->playback_pointer_active =3D true;
-> +	position =3D snd_pcm_indirect_playback_pointer(substream,
-> +						     &vss->pcm_indirect, hw_ptr);
-> +	vss->playback_pointer_active =3D false;
-> +	if (full_ring && position !=3D SNDRV_PCM_POS_XRUN)
-> +		virtsnd_pcm_schedule_period_elapsed(vss);
-> +	return position;
->  }
-
-[Severity: Medium]
-Can virtsnd_pcm_period_elapsed() permanently drop the wakeup for a deferred
-full_ring period or final TX completion when buffer access is temporarily
-blocked?
-
-virtsnd_pcm_period_elapsed() returns without rescheduling while
-snd_pcm_buffer_access_blocked(runtime) is true:
-
-sound/virtio/virtio_pcm.c:virtsnd_pcm_period_elapsed() {
-	...
-	if (!runtime || snd_pcm_buffer_access_blocked(runtime))
-		return;
-	...
-}
-
-On a running or draining stream, a concurrent ioctl such as
-SNDRV_PCM_IOCTL_HW_REFINE or a virtsnd_pcm_playback_reset() returning
--EBUSY temporarily acquires snd_pcm_buffer_access_lock(runtime) before
-failing, and snd_pcm_buffer_access_unlock() does not notify the driver.  If
-elapsed_period runs during that window when vss->msg_count has already
-reached zero, no further TX interrupt will arrive to re-trigger it, leaving
-the held-back period in vss->playback_pending_bytes stranded and stalling
-poll() or drain.
+Checking indirect_total inside the inner loop also adds an increment and
+branch on every walked indirect descriptor.  Rejecting VRING_DESC_F_NEXT
+when VRING_DESC_F_INDIRECT is set, as required by VIRTIO 1.3 2.7.5.3.1,
+would close the translation bypass without adding work to the hot loop.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
--snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D15
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211142516.9404=
+6-1-bugs@stellman-greene.com?part=3D1
