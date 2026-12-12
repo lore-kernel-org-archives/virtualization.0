@@ -1,57 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051626;
-	b=TaRPhI/Jw2JMx2Q9UlHYuQZrtGYhY8h0/kTKfYBG8NXkaBSjVPL83A/cJIpi8VSzwr9/
-	 zWiEWRJVs2GL1LZfN6rM7F2uGPJ0jK+psqoV/x9MSYlA01fviHL2qTdWJTXhrNqo7gZoX
-	 ApszrKiFp1sHm5t4KWf5/zdm+jbhJ+KwAPyCowA02iaR0+JiRJv+iO7p2yQogR/Dn73Xm
-	 lH2sT+DZ+zMmRBG/NGwWllxGiwlx31yf0NXKs4mbCvpHnzg28phnFWm+1Duscv8Jy0RMS
-	 ExXqBwLhofsqUoQ2XDi2+pyNO1UNo3af03RmG9Eo/uu7Czj+xIDWvf8kQCk9Y3xwFPw==
+	t=1797065648;
+	b=aKI4cPk86lxvLA0DSUnMWnLVuNByzWwlAtQX+8k7fK7PYR823rGJZhT+cGbQe8hR4GaM
+	 qipHQ7/Cf9wluFijh0B4el1u1I+eYfdN8VJWWpWlbYuCfa95EAZ/pvuikX3O4eWnbe/gC
+	 z1Nc/v4HFS9LvUdxJKD4VIKM5U9NJilsPN+9ZX1JyXXFgJXei9m0vvvu9Ds66Ua3S8tTP
+	 adBtFL8udKUNMfXk0qbSOH1j0ctUmsoqadktemV5fa9v8sROcuue+kOG8FwUFl4N1qdSp
+	 det/IyMZTAsxOD9UbM+5IjifyocDu5c3qZRi3atIfX0Xcq7TikqMYKPuy9tLAHFKBcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051626;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sk0Fx8QdDC1JhYXABXziEGjPHhBeIKUEq+2s5K/598g=;
-	b=Le53WZv2J11B4FcJniyHNsYj3cWDFlFuYGGRPU0jPjCJMboqf9ej4Aq28jJnmVx28Rr7
-	 TuoL5ZZNNfBzcZHAVT8UyiU0I30o8zGTjopltd4UWwCpksZWRJk8D0d5FUDBijiZskBLT
-	 5ETLm0XsUa5YsFNlsXVQ5cal0e1zyXuB/TJAH1FnuaaQKJCUgyuM8KlCU0CXQx5qVpL18
-	 uvosw6589e+bWT9ly0qUdeOwhZJBzUBRi/b9ToYe5I15oLlgOjK+sRZYIJuijc6yR3Tmg
-	 26taWSpJxi8IctFfi4FdiVsttsalyLvbKENzkl6kAis2NUCIOK/dbtepP+MZOBdOMCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065648;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=AW/+MeP8G7iE39OMTJ33xJB6+hOL5oNtOQ01mn0IAwI=;
+	b=xxJrG9+EZ83Me5GoeHrE+ArOJlAi816j4VWROq5PfsQQHej/0QLLOYlEutTG8O7Qr9yu
+	 58Y7RdoU/MoRxaIubFhjPvUrs0ktZjtlMzvk7eMZroB2leo2MJi8AwJMKLwtqpaGKG1Gb
+	 CP9JaNMl5WLq7UqLy5hTUq9maQSl1IldVe8qkESjakxXfWrTJblnInIOTnzGbBmE8tgaF
+	 /zJrryOTKZTKZFcCi4RRUws3Z4+ieo1mSW5lAH5fq1XxiWiJ9/xUfncohArTLhHz53J6X
+	 H2V8rvLhR6Om8B+49o7RFb11om1c77e+hWmXpPuHtsy4XGi+Tarnm6/zsrCNktoigxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsyhtQoR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rhsppFcl;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FxNgXoDW;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rhsppFcl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FxNgXoDW;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDFA606A31A
-	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 05:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C5F606A32F
+	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 08:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C5F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XsyhtQoR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E8A1F00936;
-	Sat, 12 Dec 2026 05:00:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797051625;
-	bh=sk0Fx8QdDC1JhYXABXziEGjPHhBeIKUEq+2s5K/598g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XsyhtQoRWMbSqjBWpN79v574J4GTm0iS8/TH3k28rCWTmzmnH4yfShoGraSN7MRVP
-	 vVuJeSpKFIo/yCNQOWPZySLnoosbReq/Jv97yWSFKvEih3v9thCgIGI/gvvvofZ5M0
-	 pRduUlWZ7tX2OESgrUeUHTPREuv6CrbhHZQxNnKE/ss9sbqbh2PGgyqmkw9may/pNa
-	 zZ8iKUZLkQwbBKguJhJDlJEFvFAV5c6PWCCH0/1XTuFSpaS1OCNZdoB4fLeK6lUsxp
-	 xOyXn4GeZr+spXcAOWAZq8pMIKtTYLFjFEDWEPdZrLNvLW54Esy6AqLALI54sVlE0a
-	 LbIaGcIsR3pQw==
-Message-ID: <sashiko-outbox-265044@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net 0/2] virtio_net: restore the receive filters on
- resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rhsppFcl;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FxNgXoDW;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rhsppFcl;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FxNgXoDW
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A7DA91F387;
+	Sat, 12 Dec 2026 08:54:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797065646; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AW/+MeP8G7iE39OMTJ33xJB6+hOL5oNtOQ01mn0IAwI=;
+	b=rhsppFclWroQMHvKvlECjXyOeJ0K2wrY3dli51z5ew5Hrv7pgQ5QFupbTJVuBYzMikY50y
+	twx49G2kW+UbMyX6a1dtKoFDOrvF+vnfRPczA3E7+QB66itfYns8g1lD3gFn4MJ2C+eIwY
+	xTwVQAcESr7rLmBSArTUNF8kPNvh81M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797065646;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AW/+MeP8G7iE39OMTJ33xJB6+hOL5oNtOQ01mn0IAwI=;
+	b=FxNgXoDWiF5QIz/KuyC/ugQjUuFoQr3bxTcOpYVhkRjJpMcXsbS8StgcOtmM0RdE60iiVL
+	9ljnFlpMgY9zIGCg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797065646; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AW/+MeP8G7iE39OMTJ33xJB6+hOL5oNtOQ01mn0IAwI=;
+	b=rhsppFclWroQMHvKvlECjXyOeJ0K2wrY3dli51z5ew5Hrv7pgQ5QFupbTJVuBYzMikY50y
+	twx49G2kW+UbMyX6a1dtKoFDOrvF+vnfRPczA3E7+QB66itfYns8g1lD3gFn4MJ2C+eIwY
+	xTwVQAcESr7rLmBSArTUNF8kPNvh81M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797065646;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=AW/+MeP8G7iE39OMTJ33xJB6+hOL5oNtOQ01mn0IAwI=;
+	b=FxNgXoDWiF5QIz/KuyC/ugQjUuFoQr3bxTcOpYVhkRjJpMcXsbS8StgcOtmM0RdE60iiVL
+	9ljnFlpMgY9zIGCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 51515134C1;
+	Sat, 12 Dec 2026 08:54:06 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ch3dCq4LHWuYEQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 08:54:06 +0000
+Date: Sat, 12 Dec 2026 09:54:05 +0100
+Message-ID: <87qzfmx4k2.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Joonho Lee <mynameisjune111@gmail.com>,
+	linux-sound@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: virtio: cancel control messages after resetting the device
+In-Reply-To: <20261212011154.759806-2-oss.patchbox@gmail.com>
+References: <20261212011154.759806-2-oss.patchbox@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,17 +113,51 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 05:00:24 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Score: -10.80
+X-Spamd-Result: default: False [-10.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.com,redhat.com,perex.cz,gmail.com,vger.kernel.org,lists.linux.dev];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TAGGED_RCPT(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TO_DN_SOME(0.00)[]
+X-Spam-Level: 
 
-Sashiko has finished reviewing this 2-patch series:
+On Sat, 12 Dec 2026 02:11:49 +0100,
+Yuho Choi wrote:
+> 
+> virtsnd_remove() and virtsnd_freeze() cancel the pending control
+> messages before resetting the device. Canceling drops the queue's
+> reference, so a waiter can free a message the device still owns. When
+> the device completes it before the reset, virtsnd_ctl_notify_cb() uses
+> the freed message. Cancel the messages after the reset, when the device
+> can no longer complete them.
+> 
+> Fixes: 9d45e514da88 ("ALSA: virtio: handling control messages")
+> Fixes: 575483e90a32 ("ALSA: virtio: introduce device suspend/resume support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
-- Patch 1: no issues found.
-- Patch 2 ("virtio_net: restore the VLAN filter table on resume"): 3
-  potential issues (3 Medium)
+Applied to for-next branch.  Thanks.
 
-A detailed review has been sent as a separate reply to patch 2.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211045934.3948=
--1-yanhaishuang@cmss.chinamobile.com
+Takashi
