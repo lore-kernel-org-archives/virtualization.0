@@ -1,57 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797083728;
-	b=ZU+7/7avD87198niKHTSBqAkrK+1VrYLgI+l1yM7bNEofhVeCIHPKniCI0x3JpEgbm6D
-	 8bb49EOFLt0w28BLEhvEYysj7b/YHeUIEG1BNe/CnPfw4GH96+6fOUWb53K/ZxuM9/aiQ
-	 gdvx9NRrwHVfpZtzXx4y58I9uvYEVOHdSbZPtNmOuO5O+NNigw+FKqvhZNC3ZlO3anS/A
-	 rm8BaPdEKxx9kYSPPmpakYvnPwn0jnX8Kc40j3jtp2T9gelowSJfJy1458gD/RzfD9nye
-	 Zj3QJuvmjgvAA/MiyEmjSU3nscUH/oVAxiMwiKRHZQCNJrySoCaSNMIk5ewp6nwCXCg==
+	t=1797083819;
+	b=YFn75k+5RVDi5WSmb/1RqQVI2OcxWVtdwZK0faT1VXBQGzCBN/y08Zjv67qRvwb49+Ed
+	 oERMMga87xHEsoqsPeIUr3bCzjoeUxyG4d5R1zkPg1jUaQm8YukouGW7no0E1IuUfUWQO
+	 mw0b71laKltrnq8mlMIKqO6qfpfYjy91ZIE0Nj81ArMGy0oeEhH0FFYYXLL2nRAfvHcC2
+	 6KLCZFSTOj0gqoQtZzfjROoy7P5xHkMrD7BxrLjsoee7kiIFatp/PYNLcMfGwvxHeenqm
+	 0vNgJ9YQ+ZWSqC5g+VsOuTk4xifT7BwFTf6KmycQXGBaDGvYpcOoUD5OCUDE8TRzHzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797083728;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=011iWu/9hmToype768ULrDpMzOsr/G9tR6ZTP3xdWXc=;
-	b=G6TbZ75ZMf/VhsUfl6sbyds96vobomPkT23P5wQ9ZkuzHPqd+Rkuu72wZh0S80Xutq8v
-	 mfn1/oO/nc4lEUgh4M+novK1pKWmFg8o6/BrSGDmMUmHc3uhLUU87Pq9EnuVkIvEa83GV
-	 NWIdxuM7oS3WTU4H2z43YtSciokoAebrLoS9EjMLGgTO0Xb3fPFUkyxDpYKOt4NxNstj/
-	 wIuAAhG9LLY0Ve6yMQZ2SHmxDJUKBi3X/bw11dlHPode/2uLMw6/lg4bc0b4Qe6DsxwUL
-	 FlvxlQClOKQzKYGGXHXNdYE8fJxtZsfd0CtyNGpRfX75/4OCT62gqDdltuTg8X825qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797083819;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
+	b=xXuy6T8AkNsvLayV6Dm8HBISIlFMX8RqdywzkiqJ4UEHCIJ9l2mYRAaWN0eRljV5yi4t
+	 9hA8ouId6ia417VXtZsFhXUiOv32o+KP6DaZPqtZ1pvu38uQgl6MSuoPHtoJLvYKkIAIh
+	 uMYaTQ1tSjJy/MHl5tpuP5TRCvF1FkwJx1sDe4Cv6QgeecJgwZFI8wfzAXfjKK6xNvETG
+	 cR8Z8mjCbwM+P/H14ngbjhaiY1ABjL2VbYEHEHFf9q6mlDsW2GgQug1UgeiTEC5nc9Ai6
+	 RK4TJ7yvAwIfda3DwK2mlf4mKihzYCWHQrs4IuNBtCs9v/G5C0Auc1cO7OwZ5zIWhhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHmeOtPf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4448D606A31D;
-	Sat, 12 Dec 2026 13:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B4C606A31D
+	for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 13:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B4C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHmeOtPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 971531F00936;
-	Sat, 12 Dec 2026 13:55:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797083727;
-	bh=011iWu/9hmToype768ULrDpMzOsr/G9tR6ZTP3xdWXc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lHmeOtPfMi561pKgwJYStwUBrNz7tsRruccwcIfmKWdob8n+FSoWkx9JslTpKp117
-	 k4WaLbaONmMSCsxDpVrx0prK0X3QLOV63sAkZKE21b5eiC+dGG7KubmXCIEdHIWuzD
-	 O/LVgThTN0cZ0sliYvYejYOCPWq33MlpXZZJZ/1GS6VZLd1vY6UMQc3jZ6odkrmOX7
-	 P4zAve8gDqTtOh4QKxn8gKT9s+6Os5Dw+ovNOt7uqRNJ/Y614Gn5tGSCPKAZ4GoLFN
-	 91m67045TFlsYZHxBpHReLoG8cV4RAlIPzwWMyuRtJcRAwmSPh+6EsWDvIDCKQ6ENU
-	 hnimXUIqJVR3Q==
-Message-ID: <sashiko-outbox-265614@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v35 09/16] ALSA: virtio: bound control message timeouts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-9-01f61ec0cdbd@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hskEmuJk;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RCc276z0
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 531FF21FBA;
+	Sat, 12 Dec 2026 13:56:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797083816; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
+	b=hskEmuJkVmxD1IgauDPrNI1llCzAEh4Ueol+MR3dJabkZv4Xp8nyi81jjTlzw5n/gm4A0G
+	7zQsyXUuOIRbgAlK+qqwrisPm1deBfgAba3UjwPAYiew4N7bEV28Md7bnf0yQ4H1erfLfQ
+	ebmZbqPmJLPU5IiXPcPDR3qjnpivQxs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797083816;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
+	b=RCc276z0d5dQ174P8ZvPbV5LX2Bv7Y6s2uFkj7YnqnQmbW2Olr3HDyenIYRuyiX0KTQm3P
+	VS7luiCpfSWA7tBA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797083816; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
+	b=hskEmuJkVmxD1IgauDPrNI1llCzAEh4Ueol+MR3dJabkZv4Xp8nyi81jjTlzw5n/gm4A0G
+	7zQsyXUuOIRbgAlK+qqwrisPm1deBfgAba3UjwPAYiew4N7bEV28Md7bnf0yQ4H1erfLfQ
+	ebmZbqPmJLPU5IiXPcPDR3qjnpivQxs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797083816;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BuFYTpwX6tzSMy3Rmili8jdMOs90U8pjPI/GfqN4mQE=;
+	b=RCc276z0d5dQ174P8ZvPbV5LX2Bv7Y6s2uFkj7YnqnQmbW2Olr3HDyenIYRuyiX0KTQm3P
+	VS7luiCpfSWA7tBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 968C2134B1;
+	Sat, 12 Dec 2026 13:56:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id J1JGGqdSHWtyMgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Sat, 12 Dec 2026 13:56:55 +0000
+Date: Sat, 12 Dec 2026 14:56:55 +0100
+Message-ID: <87ik0ywqjc.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: mynameisjune111@gmail.com
+Cc: linux-sound@vger.kernel.org,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	tiwai@suse.com,
+	perex@perex.cz,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v35 03/16] ALSA: pcm: add an optional reset operation under the stream lock
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-3-01f61ec0cdbd@gmail.com>
 References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
- <20261212-fix-virtio-snd-recovery-final-v35-9-01f61ec0cdbd@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	<20261212-fix-virtio-snd-recovery-final-v35-3-01f61ec0cdbd@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,59 +120,74 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:55:27 +0000
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Score: -12.30
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ALSA: virtio: virtsnd_control_timeout() yields infinite wait
-  on 32-bit HZ=3D1000
---
+On Sat, 12 Dec 2026 14:42:12 +0100,
+Joonho Lee via B4 Relay wrote:
+> 
+> From: Joonho Lee <mynameisjune111@gmail.com>
+> 
+> A driver may need to synchronize private capture accounting with the
+> common RESET pointer observation and the core's position rebase.
+> 
+> Add an optional reset operation called under the member's stream lock.
+> Expose snd_pcm_lib_reset() so the callback can retain common pointer and
+> time handling. On zero return the core completes that member's rebase
+> before unlocking it. Drivers without the callback retain the ioctl path.
+> The operation is also used after a successful prepare.
+> 
+> Zero permits the position rebase; it does not promise XRUN recovery. A
+> negative return skips the core rebase, so a callback returning an error
+> must leave coherent pointer state even after partial work.
+> 
+> Linked RESET and prepare stop at the first error without rollback.
+> Earlier callback members may already have completed. Legacy members keep
+> the existing post_action policy. Applications must recover the group
+> after partial failure before relying on shared positions.
+> 
+> This adds an internal kernel operation and no userspace ioctl or layout.
+> Out-of-tree modules using snd_pcm_ops need to be rebuilt.
+> 
+> Rebase appl_ptr once under the stream lock in the reset path.
+> Keep explicit RESET playback silence processing and
+> leave prepare-time filling to the normal START path, preserving samples
+> written and rewound after prepare.
+> 
+> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
-commit 9e1d9cafa99b4075a3169a0b42f6a7fbbd35c204
-Author: Joonho Lee <mynameisjune111@gmail.com>
+I don't want to introduce yet another ops for this exceptional case.
+This kind of changes is a typical suggestion by AI, too.
 
-ALSA: virtio: bound control message timeouts
+The situation about RESET was discussed in another thread, and I
+believe we can work around it rather modifying the ioctl ops, instead:
+  https://lore.kernel.org/all/99dc8fc1-8912-4d6e-9e74-0b9276055da9@app.fastmail.com/
 
-This commit adds virtsnd_control_timeout() to clamp virtsnd_msg_timeout_ms =
-to
-[1, INT_MAX] before converting it with msecs_to_jiffies(), and updates
-virtsnd_ctl_msg_send() to store the timeout and wait result in unsigned long
-and long.
 
-> diff --git a/sound/virtio/virtio_card.h b/sound/virtio/virtio_card.h
-> index a733fa684c863..a91dbb926e2b6 100644
-> --- a/sound/virtio/virtio_card.h
-> +++ b/sound/virtio/virtio_card.h
-> @@ -86,6 +86,14 @@ struct virtio_snd {
->  /* Message completion timeout in milliseconds (module parameter). */
->  extern u32 virtsnd_msg_timeout_ms;
-> =20
-> +/* msecs_to_jiffies() interprets values above INT_MAX as infinite. */
-> +static inline unsigned long virtsnd_control_timeout(void)
-> +{
-> +	return msecs_to_jiffies(clamp_t(u32, READ_ONCE(virtsnd_msg_timeout_ms),
-> +				       1, INT_MAX));
-> +}
+thanks,
 
-[Severity: Medium]
-Can virtsnd_control_timeout() return MAX_SCHEDULE_TIMEOUT on 32-bit kernels
-with HZ =3D=3D 1000?
-
-When msg_timeout_ms is INT_MAX or larger, msecs_to_jiffies(INT_MAX) returns
-0x7fffffffUL at HZ =3D=3D 1000, which equals MAX_SCHEDULE_TIMEOUT on 32-bit=
- and
-makes schedule_timeout() wait forever without a timer.  This regresses valu=
-es
-above INT_MAX, which previously mapped to the finite MAX_JIFFY_OFFSET.
-
-Values in (MAX_JIFFY_OFFSET, INT_MAX - 1] on 32-bit HZ =3D=3D 1000 also exc=
-eed
-MAX_JIFFY_OFFSET, which can wrap negative in calc_wheel_index() when
-base->clk lags jiffies and expire immediately.  Capping the converted timeo=
-ut
-at MAX_JIFFY_OFFSET avoids both issues.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
--snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D9
+Takashi
