@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797085539;
-	b=I1379Wt2zIs9HPTWSRs4KHy589eC1WTjwliqLNCLtM159tXnzDoYX06+75K3aIzm/LtY
-	 f6KF1+602kIAlIN9DxRlZBc1CWECJXvqbxjw/QjsZA2g0VgB8mEt5PNmL8KApoY1TS93y
-	 lHnJzd01ybXLfCyzF7l2EVeu9XWrj7JAzYKoto/lqVOLUQistnVOFOM6OamjAZ5fq/52L
-	 Hgv0dvcLPZQipQUxLPNNQK0uHCDqmORWP5dMLrk+smKA4bstSIN9T/Muduux4IlnQJ8FS
-	 ALxozKSVlR2GrOVrwbFPPPH0NEqZIgsMuBQYHcug9QXirQr7E9wDA6RYSm5lGBB+wBQ==
+	t=1797085540;
+	b=pHePvQ6X4F6xu8Ysuv/ZF06DewRIqXtfjL5q/Klfil+oNGHRwe3FKuY1yhC92qjliGvD
+	 WTQLyltEhNVnG2kq586w+Vq3ez3kkkFqkCNGlxVJfriCdlT/YZedSf1bcHbGEXGS4Rkxj
+	 /rkFJc5CUXDRTupldkfpJTHkbJOVQnAFgDwsUDQ5NOX/DMAvfXgEGAhzUjWGdn96ZF3ZB
+	 OT6HlXB0eHt8OnGAjZU60pJLaw0gH6nZDQfI1rmErxDaOf/HNQkVZPjvsa9qiAGX1Bgpk
+	 9S8OgYsiPFrO5oTxQ+4nJ9uLWvzSl9NsHZx8R4fPMyFlpvD3Zpza5i/2ZR8tHzAi0Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797085539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797085540;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GLOVBXYxIsS7w0xJaZWpMRdod1aYslMPdQ1xYwCMuzc=;
-	b=B8BbXGqL6R07M0CCneZLfG4K8frsHrSEJOjjg5vP0jZBPurDTWtcP4KExIR3o2vJ7NKK
-	 m0SOuETCidnms3SKL0BkGVTp8/U+9UKerZJLO18xtvkkmkbp2q22L3hf5CqKP4WzhPr+X
-	 MLx3HLqLDL9NgWkoEgIrOwpYH1qVrA3P4UGM010kyEH+EV1R3Ui7/VStxT39A1pTBwGaX
-	 5Y7KRQZm2QkPmKNRVBhxa/lphCApRcc16HoMKCFqg5sjKBMr1KflPKAyK630ruUFB+VjK
-	 rYBWXp9ceypacQCJzabCiWyl9ieQ5xgC5JEiggqHZpv8/lDN3LcriTvHxASSZb0TPHw==
+	bh=flz1P2ROAt+OgDEeD7icuYDPyUwh+7Ml9KWRcpfEtiU=;
+	b=35mAnSBrqHus6RkxhPmrYXdqEloHTxmBBhOsI9LJWiPkqoIEEvwe81of+fZOmsObFMTm
+	 GiE0LDi/i43vzh2+YUf20MLkBvDVMxDEiOI8CSIvHpqgpYscZEjj0vG6y1bhKSCKpbI5U
+	 MeenFJ2ncoqbErGxuuDY/DVE9blHhKExFD2Iwx1HsDW19Cwpk5+KuO0ArZQ5b/6F+9npO
+	 1gPTKWzfq/T3W5UFPu58SPutPYLF29JHyA7sYFmTJLWffxX/6cA4L5/x2DhUx38kan+du
+	 gM1qKUe0fZfc4YKNJJQemU1GrgcRqBv4kgAlmtCMebsz/RX5MPriam8xntUfaFpQsRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfSuVXfP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwMF8S9r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885FC606A31D;
-	Sat, 12 Dec 2026 14:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13356606A32F;
+	Sat, 12 Dec 2026 14:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfSuVXfP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069471F01562;
-	Sat, 12 Dec 2026 14:25:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EwMF8S9r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B03B51F01562;
+	Sat, 12 Dec 2026 14:25:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797085539;
-	bh=GLOVBXYxIsS7w0xJaZWpMRdod1aYslMPdQ1xYwCMuzc=;
+	bh=flz1P2ROAt+OgDEeD7icuYDPyUwh+7Ml9KWRcpfEtiU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZfSuVXfPyjh3O67ARicifJpmM3uq24vmXd7t3jOJwENTvApOhJN4P5oaOWYEwGWTU
-	 iD5f4eOEUM2TV5UqcfGdo+DoYH9S+Sbc3phKtoR4L6yO3YhIDRBrNyBcj1hNf92X4l
-	 QnyG58yki2mfLtmK3oaCAm1YO2Dyar3lntmwkZsl4WQVl8/3sgUhvKJ0IC+EmcXV0y
-	 9o4ng29pIX3BTm5pGVIfPEkg3H5fqBOUtunV//XU1jO7Ylb1pCwBSgZXKlPeUV5k7g
-	 rFmUxGsvMb6kuraYHCf5qqYXxoP7rZ12tdc5s5tUGIktMOAjqRpsR60mkrPH3ZWVHk
-	 H7mbqBDpwUj8Q==
-Message-ID: <sashiko-outbox-265648@kernel.org>
+	b=EwMF8S9raWU/gqLTumPvj70LRioWhNMRmJciwxAggieFfreb+NUPWyJLuPOGQjw4G
+	 ShhKoaYDk5FbOnGCxQ6Q/mXsGWCTP4w4+QVs8Jd/IJE+su/pNFh8IrPewIrftrmxAR
+	 IMZ8+DCm8xGXbk0deMrIKD35amzgk7aRyGgXCvGijgKwqKrpNAMgpft5SyIV1Bad0d
+	 IFsyeH1QyTAPgurq2Pp96uw5w5Zp0mt4Wcl1dlLTE2BEPveUZM1/ieTH6IhF9UBvDu
+	 WpSRuGCFxUgGxoFi0w04r8/F0t9eTPv30VyKkelx2wklAuz+DjeQ+yM3w7D+w62oAC
+	 9qu1dicPJWiIg==
+Message-ID: <sashiko-outbox-265649@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vringh: bound indirect descriptors walked per request
+Subject: Re: [PATCH v35 16/16] ALSA: virtio: settle PCM control state from
+ late replies
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+To: "Joonho Lee" <mynameisjune111@gmail.com>, linux-sound@vger.kernel.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261211142521.94281-1-bugs@stellman-greene.com>
-References: <20261211142521.94281-1-bugs@stellman-greene.com>
+In-Reply-To: <20261212-fix-virtio-snd-recovery-final-v35-16-01f61ec0cdbd@gmail.com>
+References: <20261212-fix-virtio-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com>
+ <20261212-fix-virtio-snd-recovery-final-v35-16-01f61ec0cdbd@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -60,153 +62,250 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:25:38 +0000
+Date: Sat, 12 Dec 2026 14:25:39 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] vringh: move_to_indirect() lacks upfront USHRT_MAX + 1 size
-  check
-- [Low] vringh: Fixes trailer cites f87d0fbb5798 instead of dbd29e075228
-- [Low] vringh: __vringh_iov() check order masks -ELOOP with -E2BIG
+- [Medium] ALSA: virtio: INT_MAX clamp yields MAX_SCHEDULE_TIMEOUT on
+  32-bit HZ=3D1000
+- [Medium] ALSA: virtio: virtsnd_ctl_msg_wait_pcm() blocks SIGKILL and
+  delays freeze
+- [Low] ALSA: virtio: commit message contradicts code on
+  open/hw_free/sync_stop waits
+- [Low] ALSA: virtio: undisclosed virtsnd_remove() and
+  virtsnd_reset_vqs() changes
 --
 
-commit e0520d7969e05ae2d8cc0958092533de3d5beab3
-Author: Andrew Stellman <astellman@stellman-greene.com>
+commit fcbda4427955aae9ce299528dba3c9f3427e5400
+Author: Joonho Lee <mynameisjune111@gmail.com>
 
-> vringh: bound indirect descriptors walked per request
->
-> __vringh_iov() bounds a walk through an indirect table only by the
-> length its descriptor claims. A guest can set NEXT in entry 0 to point
-> back at itself, so each step adds the same entry to the iovec until the
-> claimed count is reached. With vdpa_sim_net, a control queue request
-> claiming 300000 entries grew the iovec array past KMALLOC_MAX_SIZE and
-> ___kmalloc_large_node() warned, on mainline 7.4.0-rc6 with no test
-> changes:
->
-> [  170.203838] ------------[ cut here ]------------
-> [  170.203843] WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x120/0x1=
-40, CPU#7: vDPA sim worker/338
-> [  170.203857] Modules linked in:
-> [  170.203863] CPU: 7 UID: 0 PID: 338 Comm: vDPA sim worker Not tainted 7=
-.4.0-rc6 #1 PREEMPT(full)
-> [  170.203866] Hardware name: linux,dummy-virt (DT)
-> [  170.203868] pstate: 21400005 (nzCv daif +PAN -UAO -TCO +DIT -SSBS BTYP=
-E=3D--)
-> [  170.203871] pc : ___kmalloc_large_node+0x120/0x140
-> [  170.203874] lr : __kmalloc_node_track_caller_noprof+0x348/0x458
-> [  170.203877] sp : ffff8000826177a0
-> [  170.203878] x29: ffff8000826177a0 x28: ffffc3519ec98bd0 x27: 000000000=
-0000000
-> [  170.203882] x26: 0000000000800000 x25: 0000000000000000 x24: 00000000f=
-fffffff
-> [  170.203885] x23: 0000000000400000 x22: 0000000000800000 x21: 000000000=
-0000001
-> [  170.203888] x20: 0000000000000820 x19: ffff0000eec00000 x18: ffff0000e=
-0a92190
-> [  170.203891] x17: ffffc3519ec9d97c x16: ffffc3519ec998b4 x15: 0000ff85c=
-dd5a400
-> [  170.203894] x14: 0000000000000000 x13: 0000000000000000 x12: ffff80008=
-26176e8
-> [  170.203897] x11: 1ffff000104c2f3d x10: 0000000000080000 x9 : ffff0000e=
-0a921e0
-> [  170.203900] x8 : 1fffe0001c152439 x7 : 0000000010000800 x6 : 000000000=
-0000000
-> [  170.203903] x5 : 0000000000000000 x4 : ffff0000e2978000 x3 : ffffc3519=
-ec998b4
-> [  170.203906] x2 : 00000000ffffffff x1 : 0000000000000001 x0 : ffffc351a=
-31f2000
-> [  170.203909] Call trace:
-> [  170.203912]  ___kmalloc_large_node+0x120/0x140 (P)
-> [  170.203920]  __kmalloc_node_track_caller_noprof+0x348/0x458
-> [  170.203923]  krealloc_node_align_noprof+0x19c/0x360
-> [  170.203927]  __vringh_iov+0x854/0xb84
-> [  170.203930]  vringh_getdesc_iotlb+0x394/0x778
-> [  170.203932]  vdpasim_net_work+0x36c/0xd94
-> [  170.203935]  vdpasim_work_fn+0x78/0x170
-> [  170.203939]  kthread_worker_fn+0x21c/0x438
-> [  170.203944]  kthread+0x36c/0x41c
-> [  170.203947]  ret_from_fork+0x10/0x20
-> [  170.203951] ---[ end trace 0000000000000000 ]---
->
-> Return -E2BIG once a request has walked more than 65536 indirect
-> entries.
->
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
-> OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me.
->
-> Fixes: f87d0fbb5798 ("vringh: host-side implementation of virtio rings.")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+ALSA: virtio: settle PCM control state from late replies
+
+This commit tracks timed-out native PCM control requests so late replies
+from the device can update the stream state instead of requiring a device
+reset.  It also adds a shared wait window for settling pending replies and
+switches PCM state-changing control waits to wait through ordinary signals.
+
+> Trigger still fails while the state is unknown, so it does not hold the
+> PCM stream lock any longer. The first uncertain request starts a shared
+> four-timeout wait window. hw_params, hw_free, prepare and open consume
+> the remaining time and continue from the reported state if a reply
+> arrives.
+[ ... ]
+> Prepare and sync_stop close transfer admission and quiesce period work
+> before waiting. On failure they preserve stop_operating and leave the
+> stream closed.
 
 [Severity: Low]
-Should the Fixes tag cite dbd29e075228 ("vringh: Fix loop descriptors check
-in the indirect cases") instead of f87d0fbb5798 ("vringh: host-side
-implementation of virtio rings.")?
+Does the commit message match the implemented wait behavior for open,
+hw_free, and sync_stop?
 
-In f87d0fbb5798, __vringh_iov() checked count++ =3D=3D vrh->vring.num across
-both direct and indirect descriptors, so indirect walks were bounded by the
-ring size.  Commit dbd29e075228 split out indirect_count and bounded it only
-by desc_max, which comes from the guest-supplied desc->len.
-
-> diff --git a/drivers/vhost/vringh.c b/drivers/vhost/vringh.c
-> index 5094715dd8bc4..3b600f1b99152 100644
-> --- a/drivers/vhost/vringh.c
-> +++ b/drivers/vhost/vringh.c
+virtsnd_pcm_control_settle() is only called from virtsnd_pcm_hw_params()
+and virtsnd_pcm_prepare_locked().  Both virtsnd_pcm_open() and
+virtsnd_pcm_hw_free() go straight to virtsnd_pcm_sync_stop_locked(),
+which returns -EBUSY or -EIO immediately when vss->control_uncertain is
+set, without waiting and before clearing vss->prepared, vss->xfer_enabled,
+or quiescing period work.  The new text in
+Documentation/sound/alsa-configuration.rst matches the code, so the commit
+message looks stale.
 
 [ ... ]
 
-> @@ -334,10 +335,16 @@ __vringh_iov(struct vringh *vrh, u16 i,
->  		if (unlikely(err))
->  			goto fail;
+> diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
+> index 6e7ae7c4b8633..eb275edc3f1d6 100644
+> --- a/sound/virtio/virtio_card.c
+> +++ b/sound/virtio/virtio_card.c
+> @@ -383,28 +383,42 @@ static void virtsnd_reset_vqs(struct virtio_snd *sn=
+d)
+>  		vss->device_running =3D false;
+>  		vss->release_required =3D false;
+>  		vss->control_uncertain =3D false;
+> +		vss->control_late =3D 0;
+> +		vss->control_deadline =3D 0;
+> +		vss->playback_period_pending =3D false;
+> +		vss->playback_pending_bytes =3D 0;
+>  		vss->capture_reset_observing =3D false;
+>  		vss->xfer_enabled =3D false;
+>  		vss->suspended =3D true;
+> +		/* Waiters observe resetting and return instead of timing out. */
+> +		wake_up_all(&vss->control_wait);
+>  	}
+>  	virtio_reset_device(vdev);
 > =20
-> -		if (up_next =3D=3D -1)
-> +		if (up_next =3D=3D -1) {
->  			count++;
-> -		else
-> +		} else {
->  			indirect_count++;
-> +			if (unlikely(++indirect_total > USHRT_MAX + 1)) {
-> +				vringh_bad("Too many indirect descriptors in %p", descs);
-> +				err =3D -E2BIG;
-> +				goto fail;
+>  	/* Deleting a virtqueue does not unmap its outstanding descriptors. */
+>  	for (i =3D 0; i < VIRTIO_SND_VQ_MAX; ++i) {
+>  		struct virtio_snd_queue *queue =3D &snd->queues[i];
+> -		unsigned long flags;
+> +		struct virtqueue *vqueue;
+>  		void *msg;
+> =20
+> -		spin_lock_irqsave(&queue->lock, flags);
+> -		if (queue->vqueue)
+> -			while ((msg =3D virtqueue_detach_unused_buf(queue->vqueue)))
+> -				if (i =3D=3D VIRTIO_SND_VQ_TX || i =3D=3D VIRTIO_SND_VQ_RX)
+> -					virtsnd_pcm_msg_cancel(msg);
+> -		if (i =3D=3D VIRTIO_SND_VQ_EVENT)
+> -			snd->event_vq_enabled =3D false;
+> -		/* IRQ callbacks must never see a detached ring as live. */
+> -		queue->vqueue =3D NULL;
+> -		spin_unlock_irqrestore(&queue->lock, flags);
+> +		/* Wait for the last callback and prevent new queue users. */
+> +		scoped_guard(spinlock_irqsave, &queue->lock) {
+> +			vqueue =3D queue->vqueue;
+> +			queue->vqueue =3D NULL;
+> +			if (i =3D=3D VIRTIO_SND_VQ_EVENT)
+> +				snd->event_vq_enabled =3D false;
+> +			if (i =3D=3D VIRTIO_SND_VQ_RX) {
+> +				while (!list_empty(&snd->capture_refills))
+> +					list_del_init(snd->capture_refills.next);
 > +			}
 > +		}
-
-[Severity: Medium]
-Should move_to_indirect() also reject indirect tables larger than
-USHRT_MAX + 1 entries upfront, matching get_indirect() in
-drivers/vhost/vhost.c?
-
-Checking only inside the walk loop lets an oversized looping table run
-65536 iterations before returning -E2BIG.  In mlx5_cvq_kick_handler(),
-that performs 65536 locked IOTLB lookups under ndev->reslock and grows
-iov->iov via GFP_ATOMIC krealloc_array() to 1-2 MiB (order-8 or order-9).
-
-Those high-order atomic allocations can trigger page-allocation warnings
-under fragmentation or remain allocated on the virtqueue after the error.
-An invalid table claiming more than 65536 entries is also silently accepted
-if its chain ends within 65536 steps.
-
-Checking desc->len against USHRT_MAX + 1 in move_to_indirect() rejects
-oversized tables immediately while keeping indirect_total here to bound
-chained indirect tables.
-
+> +		if (!vqueue)
+> +			continue;
+> +		while ((msg =3D virtqueue_detach_unused_buf(vqueue))) {
+> +			if (i =3D=3D VIRTIO_SND_VQ_TX || i =3D=3D VIRTIO_SND_VQ_RX)
+> +				virtsnd_pcm_msg_cancel(msg);
+> +			cond_resched();
+> +		}
+>  	}
+>  	if (snd->vqs_initialized) {
+>  		vdev->config->del_vqs(vdev);
+> @@ -449,9 +463,6 @@ static void virtsnd_remove(struct virtio_device *vdev)
 > =20
->  		if (count > vrh->vring.num || indirect_count > desc_max) {
->  			vringh_bad("Descriptor loop in %p", descs);
+>  	virtsnd_disable_event_vq(snd);
+> =20
+> -	if (snd->card)
+> -		snd_card_free(snd->card);
+> -
+>  	virtsnd_ctl_msg_cancel_all(snd);
+> =20
+>  	virtsnd_reset_vqs(snd);
+> @@ -459,6 +470,9 @@ static void virtsnd_remove(struct virtio_device *vdev)
+>  	virtsnd_ctl_msg_cleanup(snd);
+>  	virtsnd_cancel_period_work(snd);
+> =20
+> +	if (snd->card)
+> +		snd_card_free(snd->card);
+> +
 
 [Severity: Low]
-Does checking indirect_total before indirect_count > desc_max mask -ELOOP
-with -E2BIG on a maximum-sized indirect table?
+Should the commit message mention these virtsnd_remove() and
+virtsnd_reset_vqs() changes, or should they be split out?
 
-For a single 65536-entry indirect table (desc_max =3D=3D USHRT_MAX + 1) wit=
-h a
-descriptor loop, both checks trigger on step 65537.  Moving the
-indirect_total check below the indirect_count > desc_max check preserves
--ELOOP and the "Descriptor loop" message for single-table loops.
+Moving snd_card_free() after virtsnd_reset_vqs() and
+virtsnd_ctl_msg_cleanup() changes unbind ordering so the device is reset
+and pending control waits are cancelled before snd_card_free() disconnects
+the PCM devices.  virtsnd_reset_vqs() also clears playback pending
+progress, drains snd->capture_refills, and detaches unused buffers outside
+queue->lock with cond_resched(), none of which is noted in the commit
+description.
+
+> diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
+> index 414fd69577434..10d8892669e18 100644
+> --- a/sound/virtio/virtio_ctl_msg.c
+> +++ b/sound/virtio/virtio_ctl_msg.c
+
+[ ... ]
+
+> +/* Keep PCM commands serialized while allowing a syscall to reach the fr=
+eezer. */
+> +static long virtsnd_ctl_msg_wait_pcm(struct completion *done,
+> +				     unsigned long timeout)
+> +{
+> +	u64 deadline =3D get_jiffies_64() + timeout;
+> +	unsigned long remaining =3D timeout;
+> +	unsigned long rc;
+> +	u64 now;
+> +
+> +	if (!IS_ENABLED(CONFIG_FREEZER))
+> +		return wait_for_completion_timeout(done, timeout);
+> +
+> +	do {
+> +		rc =3D wait_for_completion_timeout(done,
+> +					 min_t(unsigned long, remaining, HZ));
+> +		if (rc)
+> +			return rc;
+> +		if (freezing(current))
+> +			return -ERESTARTSYS;
+> +		now =3D get_jiffies_64();
+> +		remaining =3D time_before64(now, deadline) ?
+> +				(unsigned long)(deadline - now) : 0;
+> +	} while (remaining);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can virtsnd_ctl_msg_wait_pcm() hang unkillably on SIGKILL and delay
+suspend?
+
+Using wait_for_completion_timeout() puts the caller in
+TASK_UNINTERRUPTIBLE, so a stalled backend blocks SIGKILL and OOM kills
+for up to msg_timeout_ms while holding ALSA locks such as
+vss->lifecycle_lock and pcm->open_mutex.  Switching to
+wait_for_completion_killable_timeout() (with a signed long rc) matches
+virtsnd_pcm_control_settle(), and the existing -ERESTARTSYS handling in
+virtsnd_pcm_send_sync() already defers the request for late-reply
+settling.
+
+Also, freeze_task() wakes userspace tasks via fake_signal_wake_up(),
+which only wakes TASK_INTERRUPTIBLE waiters, not TASK_UNINTERRUPTIBLE
+here or TASK_KILLABLE in virtsnd_pcm_control_settle().  Both loops can
+stall suspend by up to HZ before polling freezing(current), and at the
+default 1000 ms timeout virtsnd_ctl_msg_wait_pcm() never exits early for
+the freezer at all.
+
+[ ... ]
+
+> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+> index 42bafb2e5e936..9c2f587875c89 100644
+> --- a/sound/virtio/virtio_pcm_ops.c
+> +++ b/sound/virtio/virtio_pcm_ops.c
+
+[ ... ]
+
+> +/* A late control reply gets one shared wait window across PCM callbacks=
+. */
+> +#define VIRTSND_PCM_SETTLE_TIMEOUTS	4
+> +
+> +static unsigned long virtsnd_pcm_settle_jiffies(void)
+> +{
+> +	u64 ms =3D (u64)max(READ_ONCE(virtsnd_msg_timeout_ms), 1U) *
+> +		 VIRTSND_PCM_SETTLE_TIMEOUTS;
+> +
+> +	return msecs_to_jiffies(min_t(u64, ms, INT_MAX));
+> +}
+
+[ ... ]
+
+> @@ -1468,7 +1685,7 @@ static int virtsnd_pcm_release_locked(struct snd_pc=
+m_substream *substream)
+>  	struct virtio_pcm_substream *vss =3D snd_pcm_substream_chip(substream);
+>  	struct virtio_snd *snd =3D vss->snd;
+>  	struct virtio_snd_msg *msg;
+> -	unsigned long js =3D msecs_to_jiffies(virtsnd_msg_timeout_ms);
+> +	unsigned long js =3D virtsnd_control_timeout();
+
+[Severity: Medium]
+Can clamping timeouts to INT_MAX before msecs_to_jiffies() turn bounded
+waits into infinite sleeps on 32-bit kernels with CONFIG_HZ=3D1000?
+
+On 32-bit HZ=3D1000, msecs_to_jiffies(INT_MAX) returns 0x7fffffff, which
+equals MAX_SCHEDULE_TIMEOUT rather than MAX_JIFFY_OFFSET, so
+schedule_timeout() arms no timer and sleeps indefinitely.  With
+msg_timeout_ms >=3D INT_MAX, switching virtsnd_pcm_release_locked() and
+virtsnd_pcm_pause_restart_sync_stop() to virtsnd_control_timeout() passes
+MAX_SCHEDULE_TIMEOUT directly to wait_event_timeout(), causing an
+infinite unkillable sleep on a stalled backend regardless of
+CONFIG_FREEZER.
+
+The same regression affects virtsnd_pcm_settle_jiffies() for
+msg_timeout_ms >=3D 536870912 and virtsnd_ctl_msg_wait_pcm() when
+CONFIG_FREEZER is disabled.  Clamping the jiffies result to
+MAX_JIFFY_OFFSET (or bounding msg_timeout_ms to a smaller millisecond
+limit) avoids both the MAX_SCHEDULE_TIMEOUT collision and multi-week
+waits.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211142521.9428=
-1-1-bugs@stellman-greene.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-fix-virtio=
+-snd-recovery-final-v35-0-01f61ec0cdbd@gmail.com?part=3D16
