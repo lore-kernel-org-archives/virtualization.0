@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181105;
-	b=TkP0is9uhn6QOZ7AkIfU/Xo5f1QfDwUEis7n6+2wcJQv+87s1ACEiAJwedRzm6UHBorD
-	 7SA/AzSBvj0PpSZBL0TEZ6bFo/BgbulsdgSVbFBa2bDkv5K7Iq/BM/2H0VnrQPGvx4CsR
-	 fIqoN52dELcqL1oRtk+o8NZSJtEKKuKxbjpo0PmZXM2vKEHQM81khT5vlnv3z7m9E5fo/
-	 cumUiRc/NVNSn+H/HNJ2vdog/dDiwgklBGTd+7oOVM+vdC03PNHe1qBReODQ71H9vb65K
-	 R5EONliceEToIpipMj3kDvn0X6aDBFFjKAUd/JEhsZI8oV3Wg+1n9dUDrC9bRKRu2dQ==
+	t=1797181107;
+	b=JYOwBszBS/bOG4cLsKlwgz6Hf2NfK1yj5L1YUu3BiwWDxEFFLvs5Xqf2omNDTs36Jgy0
+	 xpJ/8aX2J9CK9HRaIugx7fim7JAmSs2VzlnVXRsOaJfTziihyGGfcByfPW4rKK7Z2VL0F
+	 WGWcUgE+f5QcCENU6r8aLba5UReLqFJtmrE5PhJ3Q+RjKdYi/MyI2x1is5vfrvdF8Hz3c
+	 7YV6lv/JnD0c64eMsLbdu+XAE6VlhG0jVTem2e17UnIPtJhwgdi1lo3yajompTkYlW+Gn
+	 qlLb4/QISkBoiQsA7iIuq/IfPZsE+NkAmRpt2vuCOYph9vXjQpiXRKd73ravT6gajmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181107;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SiTcVuRvIjqDWeCTNQWvA+1wn0vqWkOAGnJWb0r7SNw=;
-	b=fhnxhyJzzDFaPkrRjmcgvx22EU10+Wy6aORZzHNwOkFNx4TVb3Udw7wHcuaDheGquTMH
-	 GLUeIh8Xa9qs2XMlb/E5TCd3mVqa7/DCo1CVfhn/Z0HhNBN/7e6jft71deVckbEDyXfpD
-	 Ue1HgozZntgnCkERLKko18HOtf96dpygrJgTdi0ouVhduKYPo1A6On4Pie6nZ8hwrA53F
-	 yPKIoLqPw8ijALaJZ3JDPF3sUTShNeHnI2cGy9Z67gthHnR0RoUOLoYwVtJybzSZY/jv4
-	 CdS+YR2AEmvsjfDfUnh0XC1NMfST/IBdC4taSQ7xVvgx1XkJsrLEhNrQ5X5Zuk0jU5w==
+	bh=QYGX4dPvmmpPyMInkbjad8qlXK/aSPyYSY32kI4byhI=;
+	b=0xs2rNr8a+Mvs3LG9UhFlvqAAUzvOuXOTqV9LRrmoWfakZJgxrFjeyCv6yKzp2mD+89R
+	 zfIfS+/efH2QlPaYvegTMWU2/LSb1fYCkTvM4KEieTECQRLoa6pYYZ9UmzwJm5HIbEzPd
+	 yHMbfkSPDm5aB3JjX+s2mFJVrkytjbT7wa4aj6AvqK4jZ2GDkX4eQwbBtlnVZN4Qdr9o+
+	 tMXXfO5JwQZLwXb7sZ1FMiFNvxSbGDhHKwj5oi8EPSITyigSsmnGWycwj7VgK9DP8fdVm
+	 L9+lgTg8JuhCwheb2vg6IeDvIEsVEX/c9YrJMaAmuucxwmEWYWSeVN/dW5tNkSeWU9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lVWBP2kN;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nm9nNv/Z";
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B112606A339
-	for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 16:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B112606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB339606A33F
+	for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 16:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB339606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lVWBP2kN
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so25298305e9.3
-        for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 08:58:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nm9nNv/Z
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so30072585e9.1
+        for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 08:58:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797181103; x=1797785903; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797181105; x=1797785905; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SiTcVuRvIjqDWeCTNQWvA+1wn0vqWkOAGnJWb0r7SNw=;
-        b=lVWBP2kNUUKkl5sRx5Ky6pzEv1b6Ur1C5t3DAEJqAGw24b19dBstcbNqO4BGlAtkSp
-         rnLYIsFNScaNSx8uxfAPtbsFgj+miNHnTpzwFHd9LmqpYPBnabtnYWHSmlQmUnESHq/q
-         4EEnrev6z9tH5gen0FB4Exo4g5jsC/Bmi1Am59zHMc36lMnXumFekqeLYHT+ClKD8gYQ
-         +EvBSI/nuBeLU7dGTT6j70JXd7ckFnbqni/H2UR7hJZwASEw8vfpkRZum6Xrdo3k6W4h
-         xlapWqP3bKiPAVx3HWWV3DwcF1Wr7uuXockmGb8Ri3MSeyRGMwjZ3FRxkgoruD5CLgBH
-         sRtA==
+        bh=QYGX4dPvmmpPyMInkbjad8qlXK/aSPyYSY32kI4byhI=;
+        b=nm9nNv/Z9W2Sb+9WkbzNxvZGZBb2bEgFCUI1v2REI3Y+5QcUEQsfBWDH1IfTcaA8gy
+         ZI1jhFvMNoxTtzFMN3fkhUwPT+vM6InVgS3yfo2vqP+0pYfppziF4mx24HHwE0LQOlFb
+         aQ7Wo+XLeWxOAgvgVj1zbpuRcwxioZK0Y+jaKTT7A9MtJlEr4J0L/bB2No1PaJgXWTwu
+         FVGrvyJdsHdLlkxPV5nuRV/+Olr873BVDhytwASrkXRnFqjXnPjTrBdpPZOKbAxj6v4h
+         GahcUcyHWhryM+bvU9cumCU11ecUb+NI3DEipjcFKhQEMCsgIncVJPo9OriVYp4uYVFd
+         9MrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797181103; x=1797785903;
+        d=1e100.net; s=20260707; t=1797181105; x=1797785905;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SiTcVuRvIjqDWeCTNQWvA+1wn0vqWkOAGnJWb0r7SNw=;
-        b=hTWO2ZYnbFe/LVQdzeCYSL3zEnjRcpciTbiXGFmYeP5YMVkjTrSq0yKT9kPzei1ZIf
-         xZ3CiS/Vn51Oeeu9PHUvBiTpANHX02DR8o0j6hS4lRcfm40TJoL1tC++kP3qshNfRXw8
-         ZBz9kRdseNtnN7lZOaJz/YiS4n8tw9Ynt3PZolXDiicd5mcFrlbRkQJzMbvQZCBV25kh
-         GQD4n0JampC88AydQJB6SI75dv7XvV6UwClJAymcJ+QGtiL25pBOKdlTYh3ou6luEqx9
-         qDDGpZ1m0Txfce09iVXmp0l6S41fyXB338mopMPIiyRwKlXQJhWrkP7jI5nyk+0osbya
-         gBtw==
-X-Forwarded-Encrypted: i=1; AL+hErF1dwKWgETUGyG27ZmLmbKRYNNbDJq/FWstrno38VRZzR4jd7UZ0ilXoVzPRJETbzEAXnuXk9TYQiHdkA0qNA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8LirRjQhyk6C9nQCxXkEXJjqmLU0xHok47hAa0uk3VdrNg9jP7
-	2cQTaGhSq/ig25RDRkY8vt8EXtVGBlOyD1+3nUOjk0Glc1rblhI1iHbH
-X-Gm-Gg: AZFdTZfXmlAU8TRiUePyLd3JV1/USwHqVPWP7NxvUjqQsfl+9vUBcqE9O/F3lGoD86H
-	qbKPm+Tr9VbmHNRwkdZiNiSLlsFY4ZA7gFbOIqXz+uhPng3b7IKHwvVSIH800/ZBjNR6aNdh6fs
-	Usj0VtVlbvFKHYtftyNHOfOpzC4BmbvK3uKolHJVNJ1BgT5vwgQVdO0VsnrfmjVUXn9PCi8inG5
-	HTzVIij8+TgBC7dC8RIHlWlQpNakC6R7dbWSdK5OW21yDJbJCkDEaDZUSwSfF4XgdKaSMNbv9ul
-	0+i2nUqRpYlSvOWCLLEiYnkx7rc8aYPckSeJxtKqfSusV5Jx1BGuOrBjm4Fwm4rLQHqZoiNhOXc
-	zz8I16QrDJxxuvCBItcyCANXcn8hSP8++Hx9KtF0Y6Nu4ve6AUuD47vKKK1kXNlOPfJgtslZzWc
-	+9UR8rHw97hBPzN6kEALsnYMUcRWjeNgbLd5wdiW7bZHpLwIhIfYV7QmOOXOaDwtvL6WQoc/DEA
-	5XUDU7EU9dSa2ldaAt2XUh2upbTfuWcxwm6aWTVnS0UbiXrIOp+afsE8OauuEcuIGLOFpzqh1tG
-	93CFbDF1Qv27sQJygkQ59myw2LI=
-X-Received: by 2002:a05:600c:1d29:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bc3686d34emr84223815e9.6.1797181103359;
-        Sun, 13 Dec 2026 08:58:23 -0800 (PST)
+        bh=QYGX4dPvmmpPyMInkbjad8qlXK/aSPyYSY32kI4byhI=;
+        b=TX2BaZoyHtvzHq5ICqO1Heq/wmr9LAtbwdp4+yHukz/81KzS7n9YBgvKjDY7SOT8Iy
+         NKm6RJ37nDh08PVIoyZB+Qm+a6t6zGtBKz/7jBM6BnvJaMrBbHOWOT+qW34bxucbF3Ne
+         51rToJJRvAJkL69CjE5TCJCbUO2pZiXH6NbXkUemWH51gs/PGKUhBBwcw5fqWggOvSsi
+         hiGOt/7kA+LSRrPdxEA1TyB+UOkEogV/F/Wz7P50VpALKddm1sFgExN5EzgjRR2xMxAE
+         paTqVv47XINLelWljX2tXXE+ZSbYD5mWS0nvbjvv1pwf7rDV4qytc6fXXH8LRI4fhTpz
+         Jrcg==
+X-Forwarded-Encrypted: i=1; AL+hErHTvwRtw1Ez5MOsde2/+6ZkwhapshjAHIoBfEuogS4pKEjdHdPbuFApywpL4YT+LeoWy/r99Uhz+HetiDrRRA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/ePSFaJFbkyq0sHU8vwytKidSFAv7IO2Z+v2YugYTB/CJ0wIxC
+	JdPQxbvTLFDhjXNoyqzk9uFaQLLwBkquEWB4nYiK6mn+JyhB4zX3fb1g
+X-Gm-Gg: AZFdTZdBFAZC9zJtb5QSIuaiEocGOnzsf8r8At4UOo5TeQIdQ3cvwZOKF7Z/np0nAQQ
+	aWqZbqYnk/DtbeRoy9/Ok/p7i3Bjb/X2MAaw1WmEbNVOIMYWjrpfsdEWNs11eRwxFQJCKiyKKmu
+	vOZU/uqM6LdHdyjnQOVDmpbCVPQpQkj56kCBZpAmAYpK5CGns36SLgQ8wRjTeUdDTGsLRNMoKWm
+	k34iPX0Ykzma4Kam+ASfOHSjYJTIeOOlWziU+zS7ZJf9m2aKcSvbd6opFljyvNbhMzf/F56CC3y
+	pTCmAOn9BagpV/Zny1KXU06L13KngKNP3OnQjYt1ruUpW7QuRh4Ba1WpXbcniHN2XioZQVc6tWi
+	lpfWW64rjkFMlGxXk2XuPLuzsiS9qx7JvoX+AqYtM+6o7gNI2eDVKJIGVK1+8esrna1SHOhqjfM
+	PaamgVSJ/ivpl+k0gS7ka60fW3vw9IMMSMI42Da+caWjMCdJRnE/c94E4w/Dse5/gxj8276kmBq
+	6hIjR0/r800n0lc87GOaevwJU0B5Ez3GkzYYAmfesvgISVrW3+1TpSPz6ENLDzHlsn0R3Cy80Mb
+	mH0+iuuxkXOJ04eANtFTfIjw848=
+X-Received: by 2002:a05:600c:4e90:b0:4bc:1ec2:10a5 with SMTP id 5b1f17b1804b1-4bc368c536cmr65670895e9.27.1797181105213;
+        Sun, 13 Dec 2026 08:58:25 -0800 (PST)
 Received: from fedora ([2a0e:424:1894:0:1f95:4ca9:4558:4644])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aebf83sm192797585e9.4.2026.12.13.08.58.21
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aebf83sm192797585e9.4.2026.12.13.08.58.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 08:58:22 -0800 (PST)
+        Sun, 13 Dec 2026 08:58:24 -0800 (PST)
 From: Alessio Maroni <alessiomaroni0@gmail.com>
 To: yury.norov@gmail.com,
 	akpm@linux-foundation.org,
@@ -90,9 +90,9 @@ Cc: linux@rasmusvillemoes.dk,
 	linux-kernel@vger.kernel.org,
 	virtualization@lists.linux.dev,
 	Alessio Maroni <alessiomaroni0@gmail.com>
-Subject: [PATCH v4 1/2] bitmap: add bitmap_empty_from() and bitmap_full_from()
-Date: Sun, 13 Dec 2026 17:58:17 +0100
-Message-ID: <20261213165818.8642-2-alessiomaroni0@gmail.com>
+Subject: [PATCH v4 2/2] virtio-mem: use bitmap_empty_from() and bitmap_full_from()
+Date: Sun, 13 Dec 2026 17:58:18 +0100
+Message-ID: <20261213165818.8642-3-alessiomaroni0@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213165818.8642-1-alessiomaroni0@gmail.com>
 References: <20261213165818.8642-1-alessiomaroni0@gmail.com>
@@ -109,196 +109,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
 ---
- include/linux/bitmap.h | 51 +++++++++++++++++++++++
- lib/test_bitmap.c      | 92 ++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 143 insertions(+)
+ drivers/virtio/virtio_mem.c | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/bitmap.h b/include/linux/bitmap.h
-index 08de1467367e..22e163260edf 100644
---- a/include/linux/bitmap.h
-+++ b/include/linux/bitmap.h
-@@ -62,6 +62,8 @@ struct device;
-  *  bitmap_weight_from(src, start, end)         Hamming Weight starting from @start
-  *  bitmap_set(dst, pos, nbits)                 Set specified bit area
-  *  bitmap_clear(dst, pos, nbits)               Clear specified bit area
-+ *  bitmap_empty_from(map, start, end)          Check if all bits in [start, end) are clear
-+ *  bitmap_full_from(map, start, end)           Check if all bits in [start, end) are set
-  *  bitmap_find_next_zero_area(buf, len, pos, n, mask)  Find bit free area
-  *  bitmap_find_next_zero_area_off(buf, len, pos, n, mask, mask_off)  as above
-  *  bitmap_shift_right(dst, src, n, nbits)      *dst = *src >> n
-@@ -576,6 +578,55 @@ void bitmap_clear(unsigned long *map, unsigned int start, unsigned int nbits)
- 		__bitmap_clear(map, start, nbits);
+diff --git a/drivers/virtio/virtio_mem.c b/drivers/virtio/virtio_mem.c
+index b28d2da7d5b6..47754e838bf7 100644
+--- a/drivers/virtio/virtio_mem.c
++++ b/drivers/virtio/virtio_mem.c
+@@ -547,12 +547,7 @@ static bool virtio_mem_sbm_test_sb_plugged(struct virtio_mem *vm,
+ {
+ 	const int bit = virtio_mem_sbm_sb_state_bit_nr(vm, mb_id, sb_id);
+ 
+-	if (count == 1)
+-		return test_bit(bit, vm->sbm.sb_states);
+-
+-	/* TODO: Helper similar to bitmap_set() */
+-	return find_next_zero_bit(vm->sbm.sb_states, bit + count, bit) >=
+-	       bit + count;
++	return bitmap_full_from(vm->sbm.sb_states, bit, bit + count);
  }
  
-+/**
-+ * bitmap_empty_from - check if all bits in a region are clear
-+ * @map: address to the bitmap memory region
-+ * @start: bit offset of the region (inclusive)
-+ * @end: end bit offset of the region (exclusive)
-+ *
-+ * Return: true if all bits in [@start, @end) are clear, false otherwise.
-+ */
-+static __always_inline
-+bool bitmap_empty_from(const unsigned long *map, unsigned int start,
-+		       unsigned int end)
-+{
-+	if (unlikely(start >= end))
-+		return true;
-+
-+	if (small_const_nbits(end))
-+		return !(*map & GENMASK(end - 1, start));
-+
-+	if (end - start == 1)
-+		return !test_bit(start, map);
-+
-+	return find_next_bit(map, end, start) >= end;
-+}
-+
-+/**
-+ * bitmap_full_from - check if all bits in a region are set
-+ * @map: address to the bitmap memory region
-+ * @start: bit offset of the region (inclusive)
-+ * @end: end bit offset of the region (exclusive)
-+ *
-+ * Return: true if all bits in [@start, @end) are set, false otherwise.
-+ */
-+static __always_inline
-+bool bitmap_full_from(const unsigned long *map, unsigned int start,
-+		      unsigned int end)
-+{
-+	if (unlikely(start >= end))
-+		return true;
-+
-+	if (small_const_nbits(end))
-+		return (*map & GENMASK(end - 1, start)) ==
-+		       GENMASK(end - 1, start);
-+
-+	if (end - start == 1)
-+		return test_bit(start, map);
-+
-+	return find_next_zero_bit(map, end, start) >= end;
-+}
-+
- static __always_inline
- void bitmap_shift_right(unsigned long *dst, const unsigned long *src,
- 			unsigned int shift, unsigned int nbits)
-diff --git a/lib/test_bitmap.c b/lib/test_bitmap.c
-index ba09d057f47f..e4329b19e998 100644
---- a/lib/test_bitmap.c
-+++ b/lib/test_bitmap.c
-@@ -1541,6 +1541,11 @@ static void __init test_zero_nbits(void)
- 	bitmap_xor(NULL, NULL, NULL, 0);
- 	bitmap_zero(NULL, 0);
+ /*
+@@ -564,9 +559,7 @@ static bool virtio_mem_sbm_test_sb_unplugged(struct virtio_mem *vm,
+ {
+ 	const int bit = virtio_mem_sbm_sb_state_bit_nr(vm, mb_id, sb_id);
  
-+	ret = bitmap_empty_from(NULL, 0, 0);
-+	ret = bitmap_empty_from(NULL, 5, 5);
-+	ret = bitmap_full_from(NULL, 0, 0);
-+	ret = bitmap_full_from(NULL, 5, 5);
-+
- 	ret = bitmap_and(NULL, NULL, NULL, 0);
- 	ret = bitmap_empty(NULL, 0);
- 	ret = bitmap_equal(NULL, NULL, 0);
-@@ -1570,6 +1575,92 @@ static void __init test_zero_nbits(void)
- 	ret = find_random_bit(NULL, 0);
+-	/* TODO: Helper similar to bitmap_set() */
+-	return find_next_bit(vm->sbm.sb_states, bit + count, bit) >=
+-	       bit + count;
++	return bitmap_empty_from(vm->sbm.sb_states, bit, bit + count);
  }
  
-+static void __init test_bitmap_empty_full_from(void)
-+{
-+	DECLARE_BITMAP(bmap, 256);
-+	unsigned int start, end, bit;
-+	bool expected_full, expected_empty;
-+
-+	bitmap_zero(bmap, 256);
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 0, BITS_PER_LONG));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 0, BITS_PER_LONG));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 8, BITS_PER_LONG));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 0, 1));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, BITS_PER_LONG - 1, BITS_PER_LONG));
-+
-+	bitmap_set(bmap, 0, BITS_PER_LONG);
-+	expect_eq_uint(true, bitmap_full_from(bmap, 0, BITS_PER_LONG));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 0, BITS_PER_LONG));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 8, BITS_PER_LONG));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 0, 1));
-+	expect_eq_uint(true, bitmap_full_from(bmap, BITS_PER_LONG - 1, BITS_PER_LONG));
-+
-+	bitmap_zero(bmap, 256);
-+	bitmap_set(bmap, 0, 4);
-+	bitmap_set(bmap, 12, 20);
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 4, 12));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 3, 12));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 4, 13));
-+
-+	bitmap_fill(bmap, 256);
-+	bitmap_clear(bmap, 4, 8);
-+	expect_eq_uint(false, bitmap_full_from(bmap, 4, 12));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 0, 4));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 12, 32));
-+
-+	bitmap_zero(bmap, 256);
-+	bitmap_set(bmap, 3, 17);
-+	bitmap_set(bmap, 60, 12);
-+	bitmap_set(bmap, 128, BITS_PER_LONG);
-+	bitmap_set(bmap, 255, 1);
-+
-+	expect_eq_uint(true, bitmap_full_from(bmap, 3, 4));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 2, 3));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 2, 3));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 3, 4));
-+
-+	/* Single-bit fast paths: end > BITS_PER_LONG */
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 127, 128));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 128, 129));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 127, 128));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 128, 129));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 255, 256));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 255, 256));
-+
-+	expect_eq_uint(true, bitmap_full_from(bmap, 3, 20));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 3, 21));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 2, 20));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 60, 72));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 59, 72));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 60, 73));
-+	expect_eq_uint(true, bitmap_full_from(bmap, 128, 128 + BITS_PER_LONG));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 127, 128 + BITS_PER_LONG));
-+	expect_eq_uint(false, bitmap_full_from(bmap, 128, 129 + BITS_PER_LONG));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 20, 60));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 72, 128));
-+	expect_eq_uint(true, bitmap_empty_from(bmap, 128 + BITS_PER_LONG, 255));
-+	expect_eq_uint(false, bitmap_empty_from(bmap, 128 + BITS_PER_LONG, 256));
-+
-+	for (start = 0; start <= 256; start++) {
-+		for (end = start; end <= 256; end++) {
-+			expected_full = true;
-+			expected_empty = true;
-+
-+			for (bit = start; bit < end; bit++) {
-+				if (!test_bit(bit, bmap))
-+					expected_full = false;
-+				else
-+					expected_empty = false;
-+			}
-+
-+			expect_eq_uint(expected_full,
-+				       bitmap_full_from(bmap, start, end));
-+			expect_eq_uint(expected_empty,
-+				       bitmap_empty_from(bmap, start, end));
-+		}
-+	}
-+}
-+
- #undef TEST_BIT_LEN
- 
- static void __init selftest(void)
-@@ -1607,6 +1698,7 @@ static void __init selftest(void)
- 	test_for_each_set_clump8();
- 	test_for_each_set_bit_wrap();
- 	test_bitmap_find_next_zero_area_off();
-+	test_bitmap_empty_full_from();
- }
- 
- KSTM_MODULE_LOADERS(test_bitmap);
+ /*
 -- 
 2.56.1
 
