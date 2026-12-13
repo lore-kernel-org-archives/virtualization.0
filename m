@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797131194;
-	b=Yj4ZK97+bSa4+hoh/XNhAL4txJqMRK8p3BqwFh8+8adKDV9uvMnrgfX20zUN3WAi/d+b
-	 elDdyZfMI6aR604Exl+5157Q6EK2+Uh4lTC+Ip2983JTCg8FHgIQHEKJZ68xfa+nK4E7C
-	 LBocU+VI/O1OvQFp12COXHm5XW6u3GH+QxFmA+MIOaxs2f/X8vFS/dGXZDSzR0ZA4Ierz
-	 OUY984jwbmWHk+nBUTLyj4gUWm9GowEZLrskanGAKbJWM+UhAAur9JtfwXBWW3vdbGx5L
-	 dDjmhuQ6oGFTIF9xzQxOSR69JuZ7vqPAv1vaEdGi3pBEXJCb10iGqRZqs395URTuUEw==
+	t=1797131195;
+	b=l3oRLH8zMaXJxxWf6XFfevoDIbZFa+J/CRq0HjID616rrMpAUoFaAngvCPXmPjFUPI6g
+	 gtbeHdzPAPJdqVKIXZ+AwrvdZzC8SILV7Od02RFjsw+m8vknm/tVqKrRDYYKij4CV1tHq
+	 TyLJsRmDvE2OtQoTVK2zp+wkjdYG3PnstLGLyr2kkIHmO+rvrmxl2sYxk6i745IHeUlRa
+	 9zZJMfABaNbX9DsHxjtyjHdHncJUPCZjG7FO0P0IKaS4i3BdP+Z06Nueksft+kAokTYcs
+	 p3bGk7Qig6CyZhl38iWuznT4PMjW3wJv1xYtnmN0KLL66keQbylFOdz+18AwGfeQ9mg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797131194;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85yYq28s7qj7fG+jsYovmAbK1argA5WSMzxIXOTlHEk=;
-	b=becu3I7rY7vw2KRIERX6WxupOmJWtmA/ILnJtUkrcz1vCwkVYBf4d1Kt/uQdyNaIw9Mn
-	 JRN1CjLjm3JZCnFtJXaYsU/w1obVVcJBi8AprXsjqxvN1uCxcpKU15CgkXR33CC4bF/ON
-	 7A9poOL9mNxzHfohIcR0QQBObBef06tNJs42/F2MzrGZZFqaCArh2UK18nYJgXBj7nMHd
-	 rBz71zz1pRlM1yMUMt6kDM34nshXD+y970EvjTDnQgq325e+iH6/w8pFZO79buLxEWPrR
-	 ccSRSbA4pR9hstehUqjtUrESu65jb4FI5P1UfVCydNIPPH2i9khNOqY0I9/q0wniemQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797131195;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=XHvbdtH+0pzqk3bfEwcS0T+oUU5NEbLCSeEbNGcEXCM=;
+	b=Ke6kr+3EMMWaTDqsCXzxx9TwteCPxTNdY6RTQEe1RYNSyhygrVPYR6hw76mX51MfLI4c
+	 tZECvIR/pv5ah2rhUkLYVgXIjjzxJfhihfxqizhwtsj2VBN9IFZk5qdFnEVj+UMqWbTzq
+	 1b4bHjbfZjyB3+isZMISp+po3NYQa1NfdeiBuExhXWYgR5v3NxHQNOnY1UhERnOcYtEi8
+	 54Lc1eg8XA/ZtCiFWlR5yO1g0p60i8/RPak/ET/URWb6ju2HvT4DfBPCWyfILr82JVdEM
+	 n85HP+DNVT4PuwbBOBeLc9lqNRloKH5w3sMXyPLwKyzZSF5nGIn1KjFp/BZa3nzPMvQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3GKaWDA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2ukGpn1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF343606A338;
-	Sun, 13 Dec 2026 03:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8014F606A685;
+	Sun, 13 Dec 2026 03:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3GKaWDA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2ukGpn1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797131194;
-	b=du8cqAD/pboLMC1VZ6DezGLwsgbsryHyAw4fh65Kpi5G+bwkk5Jvk9GeGtPj9rcYCdf9
-	 FUbBcqHP9OB/XFzDVV+8Ti2yQOatutq5ks3RSM+i8Z2v0AW133u/tL8M3vb60I4dWaGY8
-	 6cvpG7xaa64dGueyusKqrIOiTt3DVDBT5kyRhrsi0YzCVVIA0CmOYJUIf3HEB45Xs97ID
-	 +73xhmJZQAnVWlSSdvXZwDpKu9vx3672sjbMdVwvimNFyXQhHxlwgFuOY5A4dHy+c3Hrn
-	 MHfp6KcXt5eq3gOBG7Ugb9MdjHl1KhIp5YXYYT4rdlIObLD/+fexRtaOk4dFMvwzUew==
+	t=1797131195;
+	b=w+pJIfAmRTT80ZUsyWe6Joontz93r0qgKAYkwurL2fesqtgwubtCNT6ZUH4/INf7YpNh
+	 oTgZWyU+kTsYPiK/E9E/oPQUTZPhD0vrV6YtNDOWd3UN3eC1oUCndZTy4SUx9J+meFuWK
+	 zvaEL+ICfw06cMgXGABQ8JdQRzrP5cLse3j2fCz5hen8Bqz75GG8eO2DmSy3SataANBRN
+	 auMgaRFQPEE64nFMmdEO8t+jdxX0QAm2iFpyZRvvJi+bKklsG2u0hC/vbtN07zVyW5CeB
+	 HGatZDnMFIL8b0Ugv4Ju0jG+Z2HZVGE3WRf769GPzyuSwwRzVw8RsC50v9M5G+ZtxCA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797131194;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=85yYq28s7qj7fG+jsYovmAbK1argA5WSMzxIXOTlHEk=;
-	b=q1CnF1CZPEob79TGhDOh/lu/GyYLCRw+VHPoP55XPh041zmUnjASN3To3ONwJBVt20jC
-	 0f3I7BG0xb+G8emXL9J0DUDTxFCptlEwlByMxxzk/tuNskj8mhzyEEBDNpG60vhHVKVoj
-	 3VgiuWeShqHKllqTBZstTCW6tNpOdiwAveO+ovzM7si6Xu9W4hN2h0BXvxSq5iT5zidbd
-	 IQ3MztR0Mn78IYVhv9GR8aFHsOQAat34R5N69xtDAbs7S0UA62O3azrbbkBkWw0mrLUzR
-	 b97H+rRjZwfp/3KZpQJhz2iV1CCmJqjX92Mzlw+ghGHoyfj/1mhcveYRIgaolyPI2Dg==
+	c=relaxed/relaxed; t=1797131195;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=XHvbdtH+0pzqk3bfEwcS0T+oUU5NEbLCSeEbNGcEXCM=;
+	b=pwCarWAoX1i6UI6PVowh6ZMY8YYoOwsxULu5+N1u2t8XgoaTJGpyJfmfENbc1PQbJdXd
+	 J7v0WpxWlqW/2OdIauSpgD0x1HfbfGxC3QgCIjAgMfyF4dCx07wIyOgNloqyPsPGG/rF0
+	 exp0KWb/RqVnk2DgSUJkT9hi20FeS0pIjzOoxZcF8oYa6H/WremugM3sHVTRzTIXrABRM
+	 v50V82CKJq6XwV7hopuS1v9DU/8GqayUXLiLD5YVhdGgyWFnnGraesvoo1LivBJSSkqLT
+	 cskpcow/k6iw8M0ExLp9yOe9pmo8Ly3raGxMh9BQAVibw17uyPaUHeJPgDgreWErhag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B93781F01566;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7EAD61F00936;
 	Sun, 13 Dec 2026 03:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797131194;
-	bh=85yYq28s7qj7fG+jsYovmAbK1argA5WSMzxIXOTlHEk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=j3GKaWDAO+TiTtRzctec2he8b6ZfAyz50rLXwvlsal+bg5kB9rg+cvcCpVc4FrHil
-	 iZwzeJXs22xwtAJGRsJq3XrcOGqxNYj/SDK47rb2avRtqIul4FWfYW8jzdt08Nj1R0
-	 DzxKqESWnzmZbl8UsODmf0b/97RPf+yFV2wGYLQikCcVxv6X6xrJ6ybFInNzT76koQ
-	 OItH0WGXXkQ8OfHZOf7oF85yDvp2vL4nqWpN7G7rB5sxEmIZCU2fQ+8iRXMbsdE9JE
-	 MN9ECB0PYWpdhE1tlwXknoOsQS3PSdxf5YSKlMj9CH7KXZiFly0/NqLGaMedjeULBP
-	 50upHo4mdKIiA==
+	s=k20260515; t=1797131195;
+	bh=XHvbdtH+0pzqk3bfEwcS0T+oUU5NEbLCSeEbNGcEXCM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Q2ukGpn1JYMF5qWCcUAg0fYP5AbxoXOAcUeGpdt3KKH98FTE4Vo/Ji1n/XBjmAx1G
+	 PBBvLcYE8NLkT5jCnjNImdklpj2NJEyQQRx7GO6OD9xKujwmAm3Rlde2/DW2EAfA74
+	 GqdZVBZNCgcMJD9x/2PpUvLsYw2aKxmH+4JnUcQkMdVl/TD0Xsbi5DljKi/KpmhZmz
+	 ayQpp9TQq4Xswl0G2SnvP5Fq0FbNzPrfJKXsnE27+vpq1BmuIDyrWNVd9f2FARcyXb
+	 GCWERPMi/r+VsATv0HyI1kdXOKIamMYcURFmVBo8imO0CzvYnLJVr3W9Pktx7rj8KP
+	 +VrnsxfpcyZPw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 496B2531C6;
-	Sun, 13 Dec 2026 03:06:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D2626531C2;
+	Sun, 13 Dec 2026 03:06:32 +0000 (UTC)
 From: Jonathan Bastari Thamrin via B4 Relay <devnull+thamrinjonathan.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 10:06:23 +0700
-Subject: [PATCH net v2 2/2] vhost/vsock: account guest TX skbs to the
- device owner's memcg
+Subject: [PATCH net v2 0/2] vsock: account queued skbs to a memory cgroup
+Date: Sun, 13 Dec 2026 10:06:21 +0700
+Message-Id: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,9 +84,11 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-vsock-l2-v2-2-90822a0ee463@gmail.com>
-References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
-In-Reply-To: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XMSw6CMBAG4KuQWVvTGUwlrryHYYF1gInQkpY0G
+ tK723Tr8n/kOyByEI5waw4InCSKdyXQqQE7D25iJa+SgTQZJESVordvtZCy2tCIF7S2ZSj3LfA
+ on0o9wPEOfSlnibsP38onrNO/lFChuhate+q2IzT3aR1kOVu/Qp9z/gGI/NOwpQAAAA==
+X-Change-ID: 20261211-vsock-l2-c062f141cc3e
 To: Stefan Hajnoczi <stefanha@redhat.com>, 
  Stefano Garzarella <sgarzare@redhat.com>, 
  Bobby Eshleman <bobbyeshleman@meta.com>, 
@@ -101,64 +103,86 @@ Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org,
  Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797131191; l=1769;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797131191; l=3230;
  i=thamrinjonathan@gmail.com; s=20261102; h=from:subject:message-id;
- bh=sxG8kuD+Ir9sZ6NcCa60zUcQ4rR/6Z8k5i2Ey5SPWQ4=;
- b=IaHCSu8OJJuno/33dwNNESyyheje4CpmuICX5A12sdoaYYB6zAnrwJK9BolGeuJ+JzZ5+Fcvu
- Lvf5xfNDaa1A8DjhhviQ+H9Q47X03wmg3e8G8KvUQFNmzFnP3OZ+qoW
+ bh=XcGSdgzE8Gt6MJRrrZVWAwYeQqBhfH3z1EKErKmRPxA=;
+ b=IH0PetBus6bZxqiXFpDd8+kXIugOdHQ1CcWlpx06WkxOn/MJEf5HuUnBnXlPqLa7YgloJJojU
+ hLEseEzjlu7CvLrbwzEwSPUCiSPcefGH85Kq/U83BZUNpkZPaUaJjvu
 X-Developer-Key: i=thamrinjonathan@gmail.com; a=ed25519;
  pk=mr0q5PZVaUIrv8WvTxIfK7QVcAiRSYI8hOByBQL1ZRo=
 X-Endpoint-Received: by B4 Relay for thamrinjonathan@gmail.com/20261102
  with auth_id=1383
 X-Original-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 Reply-To: thamrinjonathan@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+vsock skbs built by the virtio transports and by vhost are allocated
+with GFP_KERNEL, so data queued on a socket whose reader isn't reading
+is not accounted to any memory cgroup. A socket's buffer can be raised
+to 4 GiB - 1 without privilege, so a task can hold far more memory than
+its memory.max allows.
 
-vhost_vsock_alloc_skb() allocates the skb for every packet the guest
-sends with GFP_KERNEL. These skbs stay on the host socket's rx_queue
-until the host application reads them, limited only by the receiver's
-buf_alloc, and are not charged to any memcg.
+Patch 1 accounts skbs built by virtio_transport_alloc_skb() to the
+sending task's memcg. Patch 2, following Bobby's review of v1, does the
+same for the skbs vhost_vsock_alloc_skb() builds for guest to host
+traffic, which charges them to the vhost device owner, normally the
+VMM. Both only charge skbs that carry payload, so control packets
+(credit update, shutdown, reset, response) never fail because a memcg
+is full. Charging the receiving socket's memcg instead would need
+sk_memcg support in vsock, so I left that as future work.
 
-Allocate them with GFP_KERNEL_ACCOUNT. The allocation runs in the vhost
-worker, which belongs to the device owner, so the memory is charged to
-the owner's memcg (usually the VMM), matching the TX side change in the
-previous patch.
+This was found with the help of Claude Code while reviewing the vsock
+buffer size and credit handling, and confirmed with a reproducer on
+v6.12.121 (KASAN build). The code is unchanged in current net.
 
-As in the previous patch, only packets that carry payload are charged,
-so a guest's control packets are never dropped because the owner's
-memcg is full.
+Testing on net (7da4f133091d), KASAN build (v1 of patch 1 was also
+tested on v6.12.121):
+- patch 1: the loopback reproducer is stopped by the memcg OOM killer
+  at memory.max, and memory.current follows the queued data
+- patch 2: a test program that drives /dev/vhost-vsock as the guest
+  shows the same before the patch and is stopped by the memcg OOM
+  killer at memory.max after it
+- tools/testing/vsock/vsock_test over loopback on net with both
+  patches: 44/44 (test 33 only prints a G2H transport notice), no
+  KASAN or WARN
+- checkpatch.pl --strict is clean
 
-Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
-Cc: stable@vger.kernel.org
-Reported-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Closes: https://lore.kernel.org/all/axyPnjL3LdXPtPBz@devvm29614.prn0.facebook.com/
+The reproducers are available. I'm sending them to the vsock
+maintainers privately.
+
+Not covered: rx buffers the virtio guest driver posts from its refill
+worker, where there is no task to charge. Also not covered:
+virtio_transport_collapse_rx_queue() copies queued data into new skbs
+allocated with GFP_KERNEL. The uncharged part is bounded by what stays
+charged in the queue, so it is an undercount rather than a way around
+the limit. I left it for a follow-up.
+
+An alternative fix would be to cap SO_VM_SOCKETS_BUFFER_SIZE and
+SO_VM_SOCKETS_BUFFER_MAX_SIZE for callers without CAP_NET_ADMIN. That
+could break users who raise vsock buffers for throughput, so I went
+with accounting, but I can switch if you prefer the cap.
+
 Signed-off-by: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 ---
- drivers/vhost/vsock.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Changes in v2:
+- Add patch 2, accounting vhost guest to host skbs (Bobby)
+- Only charge skbs that carry payload, so control packets can't fail
+  at the memcg limit (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261211-vsock-l2-v1-1-762f8b038216@gmail.com
 
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 88a310390eb0a..9e6a960fb1924 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -393,8 +393,11 @@ vhost_vsock_alloc_skb(struct vhost_virtqueue *vq,
- 	if (payload_len > len - sizeof(hdr))
- 		return NULL;
- 
--	/* Allocate only for the payload declared in the header. */
--	skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr), GFP_KERNEL);
-+	/* Allocate only for the payload declared in the header, and only
-+	 * charge packets that carry payload, as on the TX side.
-+	 */
-+	skb = virtio_vsock_alloc_skb(payload_len + sizeof(hdr),
-+				     payload_len ? GFP_KERNEL_ACCOUNT : GFP_KERNEL);
- 	if (!skb)
- 		return NULL;
- 
+---
+Jonathan Bastari Thamrin (2):
+      vsock/virtio: account TX skbs to the sender’s memcg
+      vhost/vsock: account guest TX skbs to the device owner's memcg
 
+ drivers/vhost/vsock.c                   | 7 +++++--
+ net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+---
+base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+change-id: 20261211-vsock-l2-c062f141cc3e
+
+Best regards,
 -- 
-2.56.0
+Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
 
