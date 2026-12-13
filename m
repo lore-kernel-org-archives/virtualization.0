@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797137506;
-	b=AvPbWw2YIRANNEga0Z8PWv/MlEpBNAy5Np866HY9o8eCPGkPzetYIhOEtrT6C6u445hQ
-	 aVvhFUmhbwkYkQWfWemHZq9zgKh02hwuH+s2kdiiAkreFeloqbK1uyhbsWGbJqJJn7hTr
-	 0epBye+DSygo0AEZpKGKWllwIhKx2d/5mDUNsrZfQBjx758J+yBlYeWxtRWfvwcEVepdr
-	 WBuVIGxbbW5ox+CJ5z4CnEP4ymM5mUsMLHzbFAdIPML9DixA5FyidsQn3pbDG4kH9DreR
-	 wXoPD+XpVTHt7fOgqn9zt/fRWj79xoY7LDzyJCjSvNxajPVC5VAgrMrJ3IHTIOaRofQ==
+	t=1797143362;
+	b=yU6aA7H9nzIFdkYJx4nPVW5VMCoFizF1RhXTNGma5CStS+5UuQu64WXH+VP+suCaf/tB
+	 eBk/lzipXqUVV/vlqhpXCfMyQj7ttanKA1z+04vRerxerp8IMS2HIvpTJiIphjGRLfPlG
+	 hiI+D4aaBmDVOkY2EcM2/Tk9QjDvtTnnwR+v6I2ggu4Ixz8lZn3v2FT34H6TMbx2P4DA3
+	 KP8Q7dFGVGaSq2FRZ24ZugxjBMfYTgHQB7HuVnhJMMO/TPXGKAIAe2Cja+TprWgK5C20y
+	 6L1qcm/R2ab4jmpbSP5/FIw0Z/TXYec3EFlHfe73/Y3wRq9FoD/Uj6aosXrZwJm9h3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137506;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p4dQtOtviwr+0wsTjL024EzVGBHLCaeyImZG3XXJlzo=;
-	b=yUxOGCE95k9+EYXqZWkHigmg44jgnsJrW4FG+9U0mFkJfvsppaL0/2z387Bosb4IkET4
-	 3td6atGjz5vauJBhInzq4fTsOJ2hW5N6wr1aOwQQw3ncYksvRI6bFsvUUEafJaDpx5rsr
-	 fxHiiBN0idDsPbNgd04ThctKMWMHs5BzgDjBZKT+BCcXklBMswdrgfh/TgvQO7s/Z8vel
-	 mwycatqWTHvxAJ1DJ2k2H7cFWAmK96G/Cbs3IfM0sQrFs0HKJm1rrGnc+OI4YzNg/OHbA
-	 bScRu2A692RfS01B9SMYVfx/HpbQAbefOhR57d2CXLGHJ9xnUorTIu6voxVvPRqjpRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797143362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+	b=eoUbD9+/03cyBneczxVMY3UcnVmI7+MkRijFD2ZNmabHjUAj4+Fz+6PFHxZSa+sdakPS
+	 sj2ULm30FTFKEDkw/seLEK38O4QBrAI15SlylH7rqZod34gnRvP3duriF6VYTTepKCHq6
+	 pWf8+HPesaTfBRGDsqD9c+08C5eC9jAMOMaMCZCfLeN6pyRZAqMyKRB61N5QtPfbDhyT6
+	 72rBMjqc91yihg5DunJU8vUgrI/MfseVbpBTsqz7MaIzZLwOFmWi7I/zc3PUgo8tzRBVC
+	 49q1JbIovGaQhPqu1OxhSfyIVu5hpJzeSUoHKcQSwmA4BhmmeYiyMW3VEbEFn61OOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5VpaQUT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtwcT+Qh;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5290D606A32F
-	for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 04:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A88606A32C
+	for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 06:29:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A88606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5VpaQUT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD4071F00936;
-	Sun, 13 Dec 2026 04:51:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797137505;
-	bh=p4dQtOtviwr+0wsTjL024EzVGBHLCaeyImZG3XXJlzo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R5VpaQUTI7wwZpNM06EpsO4b7OTF6NXgJT6O58zZdJSUmO1yaMMUk3rwd+buw9E0v
-	 wz4QQeahgJWLe0zyTyHs+dl/4Cfxi2O5yR1Nqt06at8wdbgEbTbNd2SGXavmNZyMdW
-	 GcS/7jU+ihpFxJJHy8hcgTTB+vLvjlUzMUYMHcMqTr09YdMGjPIJRpCsWzjEXBowPf
-	 7rxMqQ4AAp5O7G7NrcbTFLRqIczbREEqyhcDo9Vu8qM91DdU63lH+GW4N0l6yxw8zf
-	 6jDrgDxw9vCVAo2tmpscYvkxTjHRx7XhYd2ULIXvxPVc/eSiSLdht+EyCLw/IXMS4A
-	 g3NLAtEmWiePg==
-Message-ID: <sashiko-outbox-266284@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vhost-vdpa: check DRIVER_OK before mutating vq state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "lite luna" <NicoleBarnes6102@outlook.com>
-Cc: =?utf-8?b?dmlydHVhbGl6YXRpb25AbGlzdHMubGludXguZGV2?= <virtualization@lists.linux.dev>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <DM5PR20MB213465BE22E7311A0E6F8305D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-References: <DM5PR20MB213465BE22E7311A0E6F8305D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UtwcT+Qh
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71ae5389c00so1551922eaf.2
+        for <virtualization@lists.linux.dev>; Sat, 12 Dec 2026 22:29:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797143361; x=1797748161; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+        b=UtwcT+QhNFhPCOtjDFiXzeYGz6QB0lVEb5XmemvWhR02uqoPmlkkORs6y37R2NvG4m
+         PpRkXpq2PbD9eSsl5uLRkNZ/WqlQOkkYUz/4Telid53LB79h+fr1RCQR5doWUV15RRP5
+         3REMfaUrjJ61bkN5ZxYE6cbL6hURK+ZcqrHJjW/rfAizCrXDx5NnNdq/TehKahk7CQ3W
+         H/o4v1BnyXtrvGlufCXFiDMTtTUqllqejk1IuKu8zHENf/cbEYSy7ZBqh0HS+Up8boiV
+         Npp1Fcb6mIIN67DgalVd/Kg90QjZI8xLVq4u00y0YOcQXywzj0mdHwXcLba06jI0yn2m
+         EdsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797143361; x=1797748161;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6dK0JusrdSC9E16bjwWsK+h+H/YkEPmDStUD3MvOOyo=;
+        b=EgFpXUW1ixnJITb0EWh1k3FbjJe43UiLufQm5NwT58VQhYqaJ66sZkAabBFRSIMi2O
+         Oa/500tI4JlroMtewRu4Wu9qHdRhuf9/7H4dTygtXPwe2FiqB5VO0zwHoU56/uk4kfzR
+         69GsysqENtAJhlMrEJuccHp2OCuP32hyjgqCBUPG1HvUekSyFu/YCqlNX68HNQs/5vsl
+         rSuPG3MzEkyKDOo2hKJnoaQza/Qp62RbqmrUL2e1sOcniERBnj2QxuKmGiG+hkRsDQrd
+         njxwRoSVoF1WtnXtutgn72cBF5/LBMcVLfEQtBQ9eik6nIYQ7gwLU3bZ69rki4IYoREr
+         ReXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLkOiWMFJt/JoMHmYRTEEeJECnvX//f+1owlMqmNJKAzmMGGBk4uLBlDwKwMYTi49F4v2iUV0VPo4TKiwQnA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/zwIW+3T74I4lzL+LVThZ+voToQA6PYqg+oGxp/wJPabET4cSW
+	iVb7WEL1zRqrnfXv6u1usCDUgi4WbBKnZpkxW9DeZckTx3sKI1clhatr
+X-Gm-Gg: AZFdTZd329tkZHhxkTxJTKHgrUFhzRvQ4rYPwz9FZzLT5JMyPINFHPtDCTrzk8BrYRe
+	sKGZg2S4KYJFDDQiLq1VQTKH5iv/b3Sij1W3+ckJqOj9UVIqZEjSFcv3od8SnxKkHozlJSh+4L4
+	uiqbQ7Pyvi1KzAIo1mmKwTpKrQ4eYqgBiiEx7dKh36uRLy0hvxR54jbuqpK2QnaYQtU2ZqOKHVA
+	n6HidQvCXyXiUy/Orsf6iFNzyJs62cqfjkfTR/le6wm1IMV3bbcM34eslNGfpulToxM5fdUz0YE
+	hWNzV14kHsJnOl5BaQo8o5F8wql9cbf/RQHwYpZF/QFuloH6Y8NDSz12tnppQK5RrzFs3H60VXL
+	X/uHJLtp7MVzGpWkz+Qi3zLkfkxyDvUQodmb8brftR7w5WEHQHVmf9BrM8LIzaBMWoNiltS0Zgt
+	FvG6yVBwXR0gLpBS86I3nwfeU/IqPZzId3Lz/0rTpHoKXo36P1P1/jiqsxeyw3b5JcDP0NH2WeY
+	kn0Pa9vCp8W9Ua3YSomdV0BYYqq8t9UURJbp8KG8P9WfHHsYXpmBfp3WAA31KP02nhA1ZCZMUZi
+	xJep5/GXe5aW8pFm8qiBbQCfQgdQlVuDRshvVuVp6310CTywlkJ+5U6vBBR5NRAWwsS4W7Ffrh/
+	BrhZ8S0HrVdihbMlNRC9CowE1zekziHCh/FZaR5Ed0RLW25nN0JFq7CHsMSa394liyauKm0mhfC
+	FSK0nZQAdycULl
+X-Received: by 2002:a05:6820:4def:b0:71b:416d:eb26 with SMTP id 006d021491bc7-71c6236241amr2868902eaf.24.1797143360934;
+        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c5daa0a88sm3943337eaf.3.2026.12.12.22.29.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 22:29:20 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Miklos Szeredi <miklos@szeredi.hu>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] virtiofs: flush the done works again after resetting the device
+Date: Sun, 13 Dec 2026 06:29:02 +0000
+Message-ID: <20261213062917.1520799-2-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,32 +103,70 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 04:51:45 +0000
+Content-Transfer-Encoding: 8bit
 
-> From: luna lite <nicolebarnes6102@outlook.com>
->=20
-> vhost_vdpa_vring_ioctl() calls vhost_vring_ioctl() before checking
-> whether VIRTIO_CONFIG_S_DRIVER_OK is set and v->suspended is false for
-> VHOST_SET_VRING_ADDR and VHOST_SET_VRING_BASE.
->=20
-> For VHOST_SET_VRING_ADDR, vhost_vring_ioctl() overwrites vq->desc,
-> vq->avail, vq->used, vq->log_used, and vq->log_addr. It also resets
-> the IOTLB metadata cache. For VHOST_SET_VRING_BASE, vhost_vring_ioctl()
-> updates vq->last_avail_idx, vq->next_avail_head, and vq->avail_idx,
-> along with vq->last_used_idx on packed rings. Returning -EINVAL
-> afterward leaves vhost_virtqueue out of sync with the vDPA device.
->=20
-> Check VIRTIO_CONFIG_S_DRIVER_OK and !v->suspended before calling
-> vhost_vring_ioctl() so both ioctls fail with -EINVAL without changing
-> vhost_virtqueue state. Remove the duplicate post-call checks.
->=20
-> Assisted by Antigravity and Gemini for analysis and QEMU KASAN testing.
->=20
-> Fixes: a09483c4065f ("vdpa: Block vq property changes in DRIVER_OK")
-> Signed-off-by: luna lite <nicolebarnes6102@outlook.com>
+virtio_fs_remove() flushes each queue's done_work while draining, and
+only then resets the device.  A broken or malicious device can interrupt
+in between, so done_work is queued again and can run after the
+virtqueues, and with nothing mounted fs itself, have been freed.
 
-Sashiko has reviewed this patch and found no issues.
+Flush the done works again after virtio_reset_device(), before the
+virtqueues are deleted.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/DM5PR20MB213465BE22=
-E7311A0E6F8305D2512@DM5PR20MB2134.namprd20.prod.outlook.com?part=3D1
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+An LLM helped me write and run this reproduction test.
+
+Tested on 09a36f3815fa (v7.4-rc6) with KASAN, in a QEMU/KVM guest with
+vhost-user-fs-pci. Test-only parts: a fake vhost-user backend that answers
+every kick with a used entry for a buffer it never got; a hook that kicks
+the hiprio queue just before virtio_reset_device() and waits until the
+callback has queued done_work; and an RT task on the CPU that takes the
+interrupt, so the kworker runs only after the remove is done. Unbinding
+the device (nothing mounted) without this patch (3/3):
+
+  BUG: KASAN: slab-use-after-free in __queue_work+0x12e8/0x1580
+  Freed by task 1:
+   kfree+0x129/0x3c0
+   virtio_fs_ktype_release+0x74/0xa0
+   kobject_put+0x101/0x1e0
+   virtio_fs_remove+0x395/0x5c0
+  Last potentially related work creation:
+   queue_work_on+0x6e/0x80
+   vring_interrupt+0x204/0x560
+
+followed by more reports from virtio_fs_hiprio_done_work. With it, the
+work runs before the virtqueues are deleted and nothing is reported (3/3).
+I did not test the mounted case.
+
+ fs/fuse/virtio_fs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index 6ddb2f181a16..e28aa6defb7c 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -1242,6 +1242,7 @@ static void virtio_fs_stop_all_queues(struct virtio_fs *fs)
+ static void virtio_fs_remove(struct virtio_device *vdev)
+ {
+ 	struct virtio_fs *fs = vdev->priv;
++	int i;
+ 
+ 	mutex_lock(&virtio_fs_mutex);
+ 	/* This device is going away. No one should get new reference */
+@@ -1253,6 +1254,9 @@ static void virtio_fs_remove(struct virtio_device *vdev)
+ 	virtio_fs_stop_all_queues(fs);
+ 	virtio_fs_drain_all_queues_locked(fs);
+ 	virtio_reset_device(vdev);
++	/* Callbacks before the reset may have queued done_work again */
++	for (i = 0; i < fs->nvqs; i++)
++		flush_work(&fs->vqs[i].done_work);
+ 	virtio_fs_cleanup_vqs(vdev);
+ 
+ 	vdev->priv = NULL;
+
+base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+-- 
+2.56.1
+
