@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797161298;
-	b=Zj3Wweq9Wx5INvDoydhgpsjCuvm0a5a/jNJBSevEeK6T+ATC8DYAAH/NFwOUHsgQqVtr
-	 2VZi1vkYqI3MrFXW5FBRs+yMOm+2xaZrLzx8uQCiD/1JnRu6Q/uAQr0YASNg5igJdu6uU
-	 eWzSEe9aXQQcvYasyXlbx5nUtXSEVVLpmjxnNXD+/t6WU6SUp+vRygJ3F3U/J4rteLF1i
-	 oB6xm5eza1DuTrqYTLrWFYnmh/XOF0hw1lbaNZqTeE19zS0vqBpEFcw1lEP53ArZles2U
-	 UB6O9s7aAC3JI6Kp8u9Ha/pdhl1lKLtB6RtuUuZZtzZmQpLJGI1quEGsQY+lg48+tNQ==
+	t=1797161300;
+	b=Ef1y74oalDJVfHSxzhSkzmGp4d8FKSDzfHgGni5vMXe3TeWJiJgRsJStgKGnziGI5lRa
+	 Ds2HMFBKotfCBqHpdkHs4Ub+rzsONo1kXEZuBLG/ifzzvBD+DTtokTyaOjpJxvA2dJCCW
+	 kBG8RZhsZNae74vFiJ1xdbCaE1aRpJXeIiBi+mo9fjobPJcBfgu2KuuNwj8w/gqYC6QcD
+	 7npH+/3Fk9r6EbruhO4AHEJXuiRorAqIdMAXNTrf2LoA3QxZUtmrEo7+uYD7QqBUi+Le7
+	 zd1mpmZf2lw16YmFrpKE7gTe/rccbuwRjsRPmmdziXdDLSEalI6SVRrmpTmHJpysYoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797161298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161300;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=iGMgnauYTMvtGwbktue/O51gV0kpe0EgcLX42hSSorE=;
-	b=1cKnO54O4fQSgmZH3jm4IF/eHnMVR/KDfIrvifZC6ArlP2qQw6Qiiuo1bJqxvY9uZK/y
-	 yZVGJyDW570CZTl82v4maZtR3zXmm9VoT1EDv62I9QvcA2dT2NeuLJHO/pQPZBdQYCfyu
-	 ku9Nda2hsu//YSO6f75l7t2p5Mk/Yp2v/bgxsnzGbT2nQRB72MxcnqmxU8A5FvkPO9/Hq
-	 bAtvDl7ZQoj271Y5ppeDr0nh+jSOs9WtiJVHeLUrJUBcI6t5wl1bH4zSSzuQg8DEvAGn0
-	 ovKPYJjjYkgLeSQavDtEuEzIOhgOLw8KQKP6+zq+ovmIzDNKjixTmzXiRNoWamuXH/g==
+	bh=hfkheh2knL6hITg0zL48o5DSdOY/mZGJOZHOdskGdpg=;
+	b=2+YZMNOMwnkZ6bJaZzoml3B3EjtK23Kk0ZpRVPqDyyCBn603UtkOfsKZzsFx2kJtCRk6
+	 3EiRO3dd4XxpJMWA8FnCba35d+8GlXwQZ/F4U1fc2lZodPnwdFUNdTBFwWu9oOiGj7wbk
+	 qW9DZLYk2ZJLLZHiQf5e1DA83IanMPixe7wQRWAjohsnKJWfBUaPnn3d392JSchZDTzxK
+	 3gi7PuiMfKYa54VESZ8deREp8KhpPAcpuhIKD5QsPj46uyWwCuJLHwVPSD6mW2ufSVQQl
+	 axjK+2ROwS4eTJLi8L1uXsjvisCSBT5nWDNKG5QHGfENM0ctMy0xvMoU4qb4BRkX0EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uiwq3zoD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joStTsSc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14888606A32E;
-	Sun, 13 Dec 2026 11:28:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D696A606A329;
+	Sun, 13 Dec 2026 11:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uiwq3zoD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB101F01567;
-	Sun, 13 Dec 2026 11:28:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joStTsSc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A811F00936;
+	Sun, 13 Dec 2026 11:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797161297;
-	bh=iGMgnauYTMvtGwbktue/O51gV0kpe0EgcLX42hSSorE=;
+	s=k20260515; t=1797161300;
+	bh=hfkheh2knL6hITg0zL48o5DSdOY/mZGJOZHOdskGdpg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uiwq3zoDN+c/0cl0MOAGYl/9rM7fIvWrfrNaVjSzIcPSCweOuUg4cjCeuJwH70Mv0
-	 cfq3lULV2De5Nf+CSBjLl1brRVevin9y3h8Ie+hYrqFqCILwJhMiHkJFACDISfCO1W
-	 MaO+4qAf70kaL3I1VtKgfX+UYi91+oYuI5PS15nPyoMpwmhC37hStcY0VlguCqgNxm
-	 1Jztr8+LuXre8RkN4lZ/2WUprh9hyjNGgnJx1ld2nm7qmSBr4atjkxA1xtYke1ONLV
-	 SZTn+ScG9hJxWkRI6QsVSO6OkbXdEKYwdluO8urqY6he1D3j04s2z6hGPT4L78CydX
-	 YSI87F2l20ZFA==
-Message-ID: <sashiko-outbox-266690@kernel.org>
+	b=joStTsScw1RnYb2Jqy8z0KmhsU5RYygn2DGCF0JqKYf3bIXgonaQ7bGdQtgV56h86
+	 wZyVPKgK+w6cqVJDtBHWJkPoXN/UfctXdmyhdz4oHeztiLvv26nuWWUPV/HAymdPSJ
+	 5aH0nAK0evl2dLcf3K0xEKXNUsiSRgIG+MmGKg4kI1Ys0RA7ZLdk/xz8feNc1WgPKo
+	 EeSLQQCwsK0c6C1x7BS5+atokFfpbIer79azuTDWoQ0HMZfyspytVyeb5mzijoOP0b
+	 VPHFkVOAIPZ+QAUY7SwIZrd2JBYtcTQ5fquB4irfFIwh77XO3f0cOYmq70TWF7Zn76
+	 XyNg0VxMOnO7A==
+Message-ID: <sashiko-outbox-266691@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 22/23] nitro_enclaves: Index CPU pool cores by
- sibling mask
+Subject: Re: [PATCH v3 23/23] nitro_enclaves: Time the wait for the device
+ to turn off by the clock
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -55,9 +55,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Paolo
  Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy
  Dunlap" <rdunlap@infradead.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
+In-Reply-To: <048b048e427f7c3885abe34ba0503ea6af7587a5.1797067714.git.graf@amazon.com>
 References: <cover.1797062400.git.graf@amazon.com>
- <b77689a09de1617ce43260708b80474499a36663.1797067714.git.graf@amazon.com>
+ <048b048e427f7c3885abe34ba0503ea6af7587a5.1797067714.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -69,39 +69,74 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 11:28:16 +0000
+Date: Sun, 13 Dec 2026 11:28:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] nitro_enclaves: commit message misstates old NE_ADD_VCPU vcpu_id
-  bound
+- [Medium] nitro_enclaves: ne_devs.lock held across 10-minute
+  ne_pci_dev_disable()
 --
 
-commit 2c708f277f0afa98c9f60dd58d80c8e8263cf7e9
+commit 169bad56dd7a25d6a75819af9a308a73e9250536
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Index CPU pool cores by sibling mask
+nitro_enclaves: Time the wait for the device to turn off by the clock
 
-This patch indexes Nitro Enclaves CPU pool core slots by walking each pool
-CPU's sibling mask instead of using topology_core_id(), and updates
-NE_ADD_VCPU to bound vcpu_id by nr_cpu_ids.
+This commit extends ne_pci_dev_disable() to wait up to
+NE_FREE_TIMEOUT_MSECS (10 minutes) using readx_poll_timeout() instead of
+counting 10 ms msleep_interruptible() steps up to
+NE_DEFAULT_TIMEOUT_MSECS.
 
-> NE_ADD_VCPU now bounds vcpu_id by nr_cpu_ids instead of the thread count
-> of the pool, so an id above the old bound that the pool does not hold
-> answers NE_ERR_VCPU_NOT_IN_CPU_POOL instead of NE_ERR_INVALID_VCPU.
+> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
+o_enclaves/ne_pci_dev.c
+> index 6cb0b11e217ba..2ccc1bb1bf40e 100644
+> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
 
-[Severity: Low]
-Is this description of the previous NE_ADD_VCPU upper bound accurate?
+[ ... ]
 
-Before this patch, ne_setup_cpu_pool() set nr_parent_vm_cores to
-nr_cpu_ids / nr_threads_per_core, so ne_enclave_do_ioctl() bounded vcpu_id
-by (nr_cpu_ids / nr_threads_per_core) * nr_threads_per_core rather than the
-thread count of the CPU pool.
+> @@ -560,17 +560,12 @@ static void ne_pci_dev_disable(struct pci_dev *pdev)
+>  	 * state is not immediately set to disabled and going through a
+>  	 * transitory state of disabling.
+>  	 */
+> -	while (sleep_time_count < NE_DEFAULT_TIMEOUT_MSECS) {
+> -		dev_disable_reply =3D ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
+> -		if (dev_disable_reply =3D=3D NE_ENABLE_OFF)
+> -			return;
+> -
+> -		msleep_interruptible(sleep_time);
+> -		sleep_time_count +=3D sleep_time;
+> -	}
+> -
+> -	dev_disable_reply =3D ioread8(ne_pci_dev->iomem_base + NE_ENABLE);
+> -	if (dev_disable_reply !=3D NE_ENABLE_OFF)
+> +	rc =3D readx_poll_timeout(ioread8, ne_pci_dev->iomem_base + NE_ENABLE,
+> +				dev_disable_reply,
+> +				dev_disable_reply =3D=3D NE_ENABLE_OFF,
+> +				10 * USEC_PER_MSEC,
+> +				NE_FREE_TIMEOUT_MSECS * USEC_PER_MSEC);
+> +	if (rc < 0)
+>  		dev_err(&pdev->dev, "Error in pci dev disable cmd\n");
+>  }
 
-When nr_cpu_ids is a multiple of nr_threads_per_core, the old bound already
-equaled nr_cpu_ids regardless of pool size, and the error code only changes
-for remainder ids below nr_cpu_ids when it is not.
+[Severity: Medium]
+Can ne_pci_remove() and ne_pci_shutdown() release ne_devs.lock before
+calling ne_pci_dev_disable()?
+
+Both callers hold ne_devs.lock for writing across ne_pci_dev_disable(),
+which now waits uninterruptibly for up to 10 minutes.  Enclave processes
+woken by ne_pci_dev_detach_enclaves() that close their detached fd stall
+unkillably in ne_enclave_release() -> ne_down_read_idle(&ne_devs.lock).
+
+A concurrent ne_pci_probe() on a second device also blocks in
+down_write(&ne_devs.lock) past the 120-second hung-task threshold, which
+can trigger hung-task warnings or a panic.
+
+Nothing after ne_devs.ne_pci_dev =3D NULL touches ne_devs or ne_misc_dev,
+so calling up_write(&ne_devs.lock) before ne_pci_dev_disable(), as
+ne_pci_probe() already does on its error path, avoids holding the lock
+across the wait.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062400.gi=
-t.graf@amazon.com?part=3D22
+t.graf@amazon.com?part=3D23
