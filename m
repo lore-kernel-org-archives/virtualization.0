@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234376;
-	b=evuguH33lPlwQ5EWeLsQANKcxFJbZY4GLznIkMslXuKS9ZIuTEVMwJiku/cG5UHiS3mV
-	 jfdq2hvkiJ7KmxGJIMhRWc9V9mxj29V/47LCYvxqiaYV1AVGOxMPX5TOHgmv8tyqNy8tk
-	 NobrSa6EpZgCg4zIRnCkbiMjLqWy671W/MXRZvJjnVFQx2415ifbnsu6rsvc8SgJ1djLL
-	 wZiYQVvhjgpS/0od/HpPVWUqOYuo8aFHsMTLf5o557Q8oL7MSLmLpfZbAO6cqCEy3K0PF
-	 cWRjfkBmAKVFjvn/DTKJKBAquX91Y4geqXEeneaqCK4vRIFduGEpeTpgNr9A8MQZ09w==
+	t=1797234559;
+	b=MiyDQgEfjCwBdx3uf0W2lHPji5U+CMr/1iDNi3G+FA5Ad4sjsJdAFFZ4sJSQVKkLBWpq
+	 OOtrj4Oj73VCJBzDCGSPKeF4QAL+HDOp54r0AZmV5ZF3zeOJ4//c+sRUc6A4EcF/Fv/3c
+	 PLRhyZlTO52YUSwcnWC9ehNHxh7Y3rhYOJ6qwZ2i1EpgLO2WOnlHedxHYbSEJnkZHqbXp
+	 m2rsTPuYykfTA5dEJu6cpb68GdIKQF0C+tetBHq5m4IHjDnB3+1q8IYoRfkjYcMwrMhoo
+	 eyXmT6pN0dblCGwi4cJjLVftpIdJVZ/+XnWZB5RVQ7FIlntatX52y16E65n3mZ7Y5bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234376;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kPt24DuWYuLX9w5E/zJnCvDlXyx99NWBYo965wJ7/i4=;
-	b=MEGNdV7dS8voD+NpMginf63X639ifiAmEdr2iVMpdtgk60QJFJUGmqv8OFU54fInHiLO
-	 Ub7yZS7eydBO3sUVqlJvceZqc2DU+a2KXKY9JqK7cqQdZ7iynwUqNtqofsDX2m6DQad8B
-	 YqCyxvLSwR6ABWDg0aYvusLwsgEzr3F72Rws0uNWqMHaCRIICYqGcYOrp+GSKgaDWPTSX
-	 IRWePuiTcEV6siwo/6HAS2VnEb8IUKnfOsSdsdIR2nAMGDf181AfzZSxnpkI/6vSGZaW2
-	 BsFatGrHsbg6WdBvWjWSvpQz26nVpeWdReZx3c5iTesD+UxKwc6fs9j12tDeEArRYZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234559;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TswxJzizWxPBXAqVWseQSH92eXTIjtsCheZDijmReFA=;
+	b=UzvFbiKPX5rz7sCTjYe3zqsArTg/h3OSzG86EGpYybnZEFwMIVykOKsquAE7p97+s5ZT
+	 Ea74u2SDMEphAQrB25iGodNrl2tC9UdztN1dAKJeVCkG6wk3bBPNkaUJQLjzW7lIBYVP2
+	 PKoR6R3qQNNhJCyLkl9hFPxWO2bCm41tmH5t0ctw0hD0rvq00lVKd+qLG/iHSOhxGu39L
+	 hOZ8XjYh8/jcHt0RlUL8PpOTBPi1uozgQBl5t+qTdbZHpGb+NmZxJTUmCjgz6U+Qss2qq
+	 N/N/an+GN6pAa9nEoq0VH1B+7WXEOT0Bvq9FNwSYup12lwBeeHZumxCjVy8emUre/bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=Yn67KaGK;
-	arc=none smtp.remote-ip=51.250.124.97
-Received: from forward101a.mail.yandex.net (forward101a.mail.yandex.net [51.250.124.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB381606A31D
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB381606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=U48conWN;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99B42606A327
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B42606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=Yn67KaGK
-Received: from mail-nwsmtp-smtp-production-main-94 (mail-nwsmtp-smtp-production-main-94.yp-c.yandex.net)
-	by forward101a.mail.yandex.net (postfix) with ESMTPS id 221D180CDE;
-	Mon, 14 Dec 2026 10:46:06 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-94 with ESMTPSA id 5kRQtW0ldGk0-48woVMfo;
-	Mon, 14 Dec 2026 10:46:05 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797234365; bh=kPt24DuWYuLX9w5E/zJnCvDlXyx99NWBYo965wJ7/i4=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=Yn67KaGKyeebumBPOlfhtFS2VEEO4/MD1xwY9p3dWohJLR9TxFpE9CNYoGIu2n74Y
-	 VlVzadSAoFvfn89wV6gHWVKQVoUbojhIewjM3VRjKc862tngmQhMdztydBKCPA2vX3
-	 MIszJNja4dsrLW4G1/lmdTJ+rR9O7mR1BewZyhRM=
-Authentication-Results: mail-nwsmtp-smtp-production-main-94; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: virtualization@lists.linux.dev,
-	Dmitry Antipov <dmantipov@yandex.ru>
-Subject: [PATCH v2] vduse: prefer mem_is_zero() over custom helper
-Date: Mon, 14 Dec 2026 10:46:04 +0300
-Message-ID: <20261214074604.1564987-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=U48conWN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=U48conWNIQrUmp9nEV22gh73ew4M+dZZ07u6J6Mds/FvoQZbebrm1eNRifAiHqXhVqRVuY8zONZD0
+	 Rc/m0fETbrLZQCuaHvxSuFHLrIKHh/07863q2eUZ0h8MWNc82lye045ZmYRpCb3pKklapifFlCkXI9
+	 LCozsNnc3dyLTQtY=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b1f9f79efc-f6881;
+	Mon, 14 Dec 2026 15:49:15 +0800 (CST)
+X-RM-TRANSID:2ee56b1f9f79efc-f6881
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b1f9f70114-2434b;
+	Mon, 14 Dec 2026 15:49:15 +0800 (CST)
+X-RM-TRANSID:2ee86b1f9f70114-2434b
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] virtio_net: restore the receive filters on resume
+Date: Sun, 13 Dec 2026 23:49:04 -0800
+Message-ID: <20261214074905.4539-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,116 +78,12 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prefer the convenient mem_is_zero() over custom is_mem_zero() helper.
+This was replaced by v2, and v3 follows:
+https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
 
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
----
-v2: drop redundant 'const char *' casts (Sashiko)
----
- drivers/vdpa/vdpa_user/vduse_dev.c | 32 ++++++++----------------------
- 1 file changed, 8 insertions(+), 24 deletions(-)
+pw-bot: changes-requested
 
-diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
-index f953353b50b4..3346c7ff6ca0 100644
---- a/drivers/vdpa/vdpa_user/vduse_dev.c
-+++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -26,6 +26,7 @@
- #include <linux/vdpa.h>
- #include <linux/nospec.h>
- #include <linux/virtio.h>
-+#include <linux/string.h>
- #include <linux/vmalloc.h>
- #include <linux/sched/mm.h>
- #include <uapi/linux/vduse.h>
-@@ -431,17 +432,6 @@ static ssize_t vduse_dev_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	return ret;
- }
- 
--static bool is_mem_zero(const char *ptr, int size)
--{
--	int i;
--
--	for (i = 0; i < size; i++) {
--		if (ptr[i])
--			return false;
--	}
--	return true;
--}
--
- static ssize_t vduse_dev_write_iter(struct kiocb *iocb, struct iov_iter *from)
- {
- 	struct file *file = iocb->ki_filp;
-@@ -454,7 +444,7 @@ static ssize_t vduse_dev_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	if (ret != sizeof(resp))
- 		return -EINVAL;
- 
--	if (!is_mem_zero((const char *)resp.reserved, sizeof(resp.reserved)))
-+	if (!mem_is_zero(resp.reserved, sizeof(resp.reserved)))
- 		return -EINVAL;
- 
- 	spin_lock(&dev->msg_lock);
-@@ -1513,8 +1503,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 
- 		ret = -EINVAL;
--		if (!is_mem_zero((const char *)entry.reserved,
--				 sizeof(entry.reserved)))
-+		if (!mem_is_zero(entry.reserved, sizeof(entry.reserved)))
- 			break;
- 
- 		ret = vduse_dev_iotlb_entry(dev, &entry, &f, NULL);
-@@ -1591,8 +1580,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 		}
- 
- 		if (config.reserved1 ||
--		    !is_mem_zero((const char *)config.reserved2,
--				 sizeof(config.reserved2)))
-+		    !mem_is_zero(config.reserved2, sizeof(config.reserved2)))
- 			break;
- 
- 		index = array_index_nospec(config.index, dev->vq_num);
-@@ -1687,8 +1675,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 
- 		ret = -EINVAL;
--		if (!is_mem_zero((const char *)umem.reserved,
--				 sizeof(umem.reserved)) ||
-+		if (!mem_is_zero(umem.reserved, sizeof(umem.reserved)) ||
- 		    (dev->api_version < VDUSE_API_VERSION_1 &&
- 		     umem.asid != 0) || umem.asid >= dev->nas)
- 			break;
-@@ -1709,8 +1696,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 
- 		ret = -EINVAL;
--		if (!is_mem_zero((const char *)umem.reserved,
--				 sizeof(umem.reserved)) ||
-+		if (!mem_is_zero(umem.reserved, sizeof(umem.reserved)) ||
- 		    (dev->api_version < VDUSE_API_VERSION_1 &&
- 		     umem.asid != 0) ||
- 		     umem.asid >= dev->nas)
-@@ -1731,8 +1717,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 		if (copy_from_user(&info, argp, sizeof(info)))
- 			break;
- 
--		if (!is_mem_zero((const char *)info.reserved,
--				 sizeof(info.reserved)))
-+		if (!mem_is_zero(info.reserved, sizeof(info.reserved)))
- 			break;
- 
- 		if (dev->api_version < VDUSE_API_VERSION_1) {
-@@ -2210,8 +2195,7 @@ static bool features_is_valid(struct vduse_dev_config *config)
- static bool vduse_validate_config(struct vduse_dev_config *config,
- 				  u64 api_version)
- {
--	if (!is_mem_zero((const char *)config->reserved,
--			 sizeof(config->reserved)))
-+	if (!mem_is_zero(config->reserved, sizeof(config->reserved)))
- 		return false;
- 
- 	if (api_version < VDUSE_API_VERSION_1 &&
--- 
-2.56.1
 
