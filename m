@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233066;
-	b=e7vPaLXktlYIuiI6stPVXfiSRTNcc+3YtlSnSnkvljPKXqic7dO/vBmGXFV74tEg7OoI
-	 yG55VpmCiKFlpZlLwNS9Bqp293yMPRTEsougpw0yVB5qwO0Mxo2Y1N3MlZzTMQhrCWGlG
-	 NdBmRpGOB3FkIU72oLBFd6P57JDxj0eoBsc6QAa+MV28NRHDgFn2czqHfkfpkQ5q3n9nN
-	 X0dvHyN2bUII8AcLJ1vz+SipP49xP6wox+DP6VWhQxCsEGzIbvjcy0lurpyNNItZ9IiMr
-	 0pILKOdUwNTxBVA5ImZreAD6k8JQkj6POKLy0UXdY/OxyGxyRo6FbRgsWtfWxtvhAMQ==
+	t=1797233162;
+	b=4j/fXCbXcyaOjdJ/+yqEmSyJ1InUd7SySO7/DOUEme6tuwGOK/ryGVfRGScdkXRqPnV1
+	 GLk4IV6IK99MI0STamsZ40bv/wtofkNjmHQPFC6rzU95duIGWcBZZX/90v9aIBcs5f1JZ
+	 LlDSdpOFR5TPcio+iYiLHEHM+peXwu2PJkdGx9yRFMMMea+GQEK6EfkczaiIqDXX1AoAi
+	 dx+CVLwpBmq5qLrazLIxrt+fdA3jgqupe9qMXxWrrWmbMJnqJHg4Tx/MTVjFIaqAIKisk
+	 ZMylZT2cYnl4T5W3JplrafMgdtic6T5wsuPGrNS2iUy96gR0Lit3pXci6cnpOF5Inpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233162;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RrzHzyIHTTSiv3zXuk+pAUyIeMSmWBzWDubXX4LcsVE=;
-	b=cZgLvDbzZq3fLs8nxkqa3cUibIi3Tc6qrMXaBmJD9qJBoINkEAkMOSndyEESDuLs96wK
-	 yZcbdgrdT0J1SRcwMnqzMvzyFEyxk4KtLnGsPauXoB/pflOC584xH6yKkzcLw7N0ZAp44
-	 2iyM4uF5oB7KmF8gi4JB8qB5JHxbIIJxor+ehDedYPXv8zrZUhUFCJm7XlXj7q0gNeU91
-	 pbwQYZHC5a5/2+Jpgxw5fh78WY1jLH6qn48Z2R7QbZuEU7s/bvxgidM0VLr51DDo2zxif
-	 jqgbNKodrzyGwnU/Zc9qAQ65fI9wFeQ86aAdtYTS65afABaRDbTMoaqFzUx3nZl/KRA==
+	bh=aGOANlOA8vFXGdRa6PptIlV6tMEI7QrG8RnrZegktGQ=;
+	b=sXxEX+4pqTSBT3GvfjAhDhnYw2Zydw3t2t3BR13/i5qHEBnpiY9Weh155IvSzxgYbMGH
+	 FnaRrcXPxr1IegUkIQwdYLC2M1phCJ0IGsZxCVJAqH5PMLgRpEuYisnAeCB4dCxrm1ogO
+	 XLoBa8UVpuztqWGCIFUJ1CwSDSIMl8rMCkBz9x250PpCEdMl4Npbav4TPFjY5mj4a2JRk
+	 CHq4ZD/eS4mE7LpE4AYeBuNFo/8PRSWJQGStGnmsTcWJNf++fuHkoVYIgbq1/50vFlOMb
+	 QGVMTPHGAUn5JG4uYS9nlOVw2BHoUwi+J4+kxHkatbj4saub6ll/B7H5kEgPOJaXEtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyCYdUNF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9yNT4Jm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7810606A31D
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA36606A327
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eyCYdUNF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 243361F01563;
-	Mon, 14 Dec 2026 07:24:26 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B9yNT4Jm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C141F01564;
+	Mon, 14 Dec 2026 07:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797233066;
-	bh=RrzHzyIHTTSiv3zXuk+pAUyIeMSmWBzWDubXX4LcsVE=;
+	s=k20260515; t=1797233162;
+	bh=aGOANlOA8vFXGdRa6PptIlV6tMEI7QrG8RnrZegktGQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eyCYdUNFAAkTaStLSvlOLQlyspTnYtOBwkN9MnQq1qxODT2VSDjWbFOhQAY1dLhCw
-	 yk+f+oYxbYieswennOJ6fpZII52qx4j9X2M+80AW8rC4gEmWbM1EBAUm2opb6bLSom
-	 a4vN/pJWMPWpeRtgHpaloy5C5UeE3AGyR3H85qSDSeoJvpJxTK61zCO0Jzr9p1ju68
-	 8Ip3/vg0c9fWhXFxYR5D9/JKzQE6Jv79vk71W5KJ7XiHvF5gq552JNrRehn83si2Bw
-	 0Z2P9dXT4Sv0OUMmXdjySQm9NZ6CjcuuqXeI0WjtBWgtuRa+JiWsSSUUwZQ/5b99ZD
-	 UwCBJoXTvO8xQ==
-Message-ID: <sashiko-outbox-267972@kernel.org>
+	b=B9yNT4JmIcaGzlK098vDGoK3tkAYs2DotaBoM/2vdnv5T/kUpO4UWLdBs7e2z4Dp3
+	 mkMKQwE1mKmOWhjmyvB/pRRkhwJHdnvfZmbNphcWUXFNnAFLxgZBrr8ycPogWNVaX9
+	 sOhtLf+6qEQJ2nbpog906tfRp58uieDYfUoHrLU6RnSaLr6Y/YKyghpwyYgOSEZFdl
+	 z+60ZLT6MT9PjI++2GzpwibFkXmDvk0KB1dZPhmcTtf6QZvDcEbSLAMsXQGNTsSCPt
+	 S+VRKX57rSDxN6SRFfUQlxbrxU3Af71wbNfivaeV3wB4J76nT6fQcLGna5EPv4Zn5s
+	 5RMKOUjGo1d5Q==
+Message-ID: <sashiko-outbox-267976@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vhost-scsi: avoid empty entries in the bounce SGL
+Subject: Re: [PATCH] vhost-scsi: reject data lengths exceeding U32_MAX
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jia Jia" <physicalmtea@gmail.com>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261214071312.15129-1-physicalmtea@gmail.com>
-References: <20261214071312.15129-1-physicalmtea@gmail.com>
+In-Reply-To: <20261214071041.14946-1-physicalmtea@gmail.com>
+References: <20261214071041.14946-1-physicalmtea@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -60,35 +60,32 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:24:25 +0000
+Date: Mon, 14 Dec 2026 07:26:01 +0000
 
-> The misaligned I/O fallback packs data into bounce pages, so it may
-> need fewer entries than the scatterlist allocated for the guest iovecs.
-> vhost_scsi_copy_iov_to_sgl() still fills the entire table, allocating
-> unused pages and passing trailing zero-length entries to the backend.
-> With iblock, those entries trigger a warning in bio_add_page().
+> vhost_scsi_get_desc() sums buffer lengths with iov_length() into size_t
+> fields. vhost_scsi_handle_vq() subtracts the header size and stores the
+> payload length in u32 exp_data_len.
 >=20
-> A 512-byte WRITE(10) split across 257 misaligned data descriptors
-> completed with response 0x00 and triggered:
+> On a 64-bit host, a 4G DMA_FROM_DEVICE payload makes exp_data_len wrap
+> to zero. iov_iter_init() then limits in_iter to vc.rsp_size, and
+> advancing past the response header leaves an empty data iterator.
+> This reaches sg_alloc_table_chained() with nents =3D=3D 0 and triggers
+> BUG_ON(!nents) while vq->mutex is held.
 >=20
->   WARNING: block/bio.c:1052 at bio_add_page+0x1f8/0x3e0
->   Call Trace:
->    iblock_execute_rw+0x3f5/0x7d0 [target_core_iblock]
->    ...
->    vhost_scsi_write_pending+0xe/0x20 [vhost_scsi]
->    ...
->    target_queued_submit_work+0x56/0x160 [target_core_mod]
->    ...
+> Compute payload lengths in size_t and reject values above U32_MAX in
+> both DMA_TO_DEVICE and DMA_FROM_DEVICE before assigning exp_data_len.
 >=20
-> When the bounce buffer needs fewer entries, reallocate the SGL to match
-> its page count before filling it. This also puts the end marker after
-> the last data entry for target helpers that walk the list with sg_next().
+> At the BUG_ON site, nents was 0. The observed stack was:
 >=20
-> Fixes: 5ced58bfa132 ("vhost-scsi: Fix alignment handling with windows")
+>   sg_alloc_table_chained+0xae/0xe7
+>   vhost_scsi_handle_vq+0xf97/0x1857 [vhost_scsi]
+>=20
+> Fixes: 09b13fa8c1a1 ("vhost/scsi: Add ANY_LAYOUT support in vhost_scsi_ha=
+ndle_vq")
 > Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214071312.1512=
-9-1-physicalmtea@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214071041.1494=
+6-1-physicalmtea@gmail.com?part=3D1
