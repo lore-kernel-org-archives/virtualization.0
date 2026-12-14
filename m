@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797217607;
-	b=Jmyt+V8S/NxSg4U3JlnyTlrUsXr1NpxOH6Bn/1fXVOQVspoReNOPvyzmJ2gd4R3kZsev
-	 8dcIPMs11IcZbUNNe8h+vn1Uko8SamocQCW6NaYBuIy0yjZWFRzQ/pWO0d8+lkD9OUBcv
-	 08Zeuq85k1ozqF9Kmr6+A7DwanvPZpNvtncxUE9lFuZQYCeosFMEvNNpvBxAeR9sWYULl
-	 V+pt2EeDedfMsapCJtDiHSjANxrkrMa58xKN6S7ml1AJHO0IG7MWF411kLpA4MhQLpXHW
-	 tUgUvzYBIR73t9vnsp4wb8uOPGqGfFE+6jwAUbTuTvZNa4bp5WMwzWVQPQzbjO0o1mw==
+	t=1797225807;
+	b=c0cfV7HvQnKZqCI6jlpcuzA7yElyGd5fCIGS3xR4CMDf8zKFCfTnulR+I6uRHwksGAjw
+	 J2ID99sOD0XEUfIfBYhnKLKncBN+fWl0ffddW1dlghFOaQK+8viWZ/wRNGOMs9W1Jjeyf
+	 9f9LnplxXBpXIn3gfb6ZEKZs/KjhSRzDypmvkSzFLrvkCvO83Cry9cLy3AOhMpBC4qDIt
+	 551VEcE44Ar+ZtXJewWR76tqQ/t+9qubix/Mfgnb9ynbtRnDqMWu4QfOfdRZ0ZEHT/apP
+	 iAy9A1hEwikprHMOE/encHnuELu8JkAIgxSLZamm2KKNa1jwaWHxxRHshHKk9SJr+SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797217607;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=osdoIySy+a1qFZgYy61LhSSr0sRHaxIVx9K66NTPPPg=;
-	b=KZGwBMtpf1FFVyPHUsjXC1c1DA9qq7aSBdSzR2DM18p9X/WkBMF8JknNhmLbkLwiWQXN
-	 LwlQHz8Y333azc/jZhsiR0SADLsBBAph8j/zQ9hnuTPvJMhzwUd+zCAEKMtzfjstNcqtJ
-	 Jy5SIoLDN305iClYQ08B3QigZX+LtYKKwWshFf9BPpOPj7GI/RXzzJ1hSYlCy+BdVNeGo
-	 ur5+zdDvzi3Ddk0NFVWA5DfEorwRy9nB5UolD3k/e+Zs0L3y4Rb2d5BEm5zbMzv7e9+9u
-	 jzFc7fSEAw4jbTJ3xrbJzvtXEBmaaB85Q6hu2RSFSeUTCQMW+/QDxldoOkLqewYDO5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225807;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
+	b=J1FzYsg3UorZsrRR3f1WwTVFM1CooLTTeKPprugv4r7YXC6AR+awXp1uxhfvqx7Il4a/
+	 31Nhp5fMPx77SNnUF2aOqDOt9bZvQmFrqH+n5J1GFiQeOiwtts5MIrp76/+PnShOlqPPG
+	 THVzGqbG+YolqTtv4thOjp2ktHYHR1no+WmGvIedTs5YDoAIcUScvJHBoYoeUX8dvdNRB
+	 Oq7VTkw3OapkyvgrrZjjRZhGHr11ANOK5DqrgHzvNZWPlSJt5KHQgQJdlEivonwciXfpC
+	 nwDxmUM0J2vJzH0X7DpxcChL7sOQzPvITW5JupTJ9ShoXUCuXVEQ6aAYpxb7g+7fDNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+6se4GJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="QVP/8gmp";
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF17606A339;
-	Mon, 14 Dec 2026 03:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D17E606A327
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 05:23:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D17E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+6se4GJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60E31F00936;
-	Mon, 14 Dec 2026 03:06:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797217607;
-	bh=osdoIySy+a1qFZgYy61LhSSr0sRHaxIVx9K66NTPPPg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H+6se4GJkoQzIxHaA7clpII8/4uhS2StthQkzzAGmS+XgL7oXWHGpB4Or9V/XhnSX
-	 FlsW1PouFS7c0ztg4D7MZWfGPuz3O/mRwzBq075w132Cyf3mbaE7g/qzY6IOzBqKx6
-	 /iG9ne3FH0vHVe8zJbUaMcM3niy7N+bSxJ91O87f0Mjh3pnrvrb4Sm8CQm5E8FfR3P
-	 h4Y2z67wZUNibJqBRMG4BheKU0CZarsNwKf2kaTsUza0Sfe9+ve5oYWpsddtnDBXV7
-	 7dASrO1qjLH4ZHOFTsJGATo3aDIKisiZ7mwEIHOlSy//Ftz+PY3N2O0/Hbr501BIIj
-	 LpUBvHGTJiD/w==
-Message-ID: <sashiko-outbox-267723@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 2/2] vhost/vsock: account guest TX skbs to the
- device owner's memcg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jonathan Bastari Thamrin" <thamrinjonathan@gmail.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261213-vsock-l2-v2-2-90822a0ee463@gmail.com>
-References: <20261213-vsock-l2-v2-0-90822a0ee463@gmail.com>
- <20261213-vsock-l2-v2-2-90822a0ee463@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QVP/8gmp
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1837345a91.3
+        for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 21:23:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797225806; x=1797830606; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
+        b=QVP/8gmp9vg7q5We52X2wFShTLx+HzFapvBASCCIf2H0NQeaGkrYYCMKnlr5oh57Wo
+         mm0GoJux++OR+d/ADi4lsgsfBnxtUybN2BlqBMFdcXF6/6JweK4G02PbtYVHnraBAftX
+         l0UoxrVpl01I4GXmRo5dU5FcEGIATjhmC6iKyz+GBko/aegnMwkfxPUxUp3ztRad8rEQ
+         dEpCiVI7jewt9c3xepv6s6JKA80OFpO3hFulHhSkZ7zwm1Cfq1dugUWS0cqY5K1WZbGU
+         CYdYFRgVEMlGTQhtQYVDkYl3wRN0zEZTgbBrsMHx+dEzAZSU3vQA8ISi+SG1UmPvNhlt
+         3jCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797225806; x=1797830606;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kbMlNoN7wf9uCjfqBIwqdpmLd/WQ3GCuYnKk+H/sgEc=;
+        b=aDX1e5qYICpIT8Vb4RojbVjhuF8CXbHQsK8s04RxPmQguaNR+/BUr5tQ+xy560ZlSj
+         WyKGa5YQ5lU7ChCI1+Bs7bIcZYWU9Z17c/JTgDmMkFhAZ3agcaJlq75USuRW2s9FZHLO
+         eH4lOY9TzViHf5Y8OCsQYoDmwSf/TGYFLRwoezxSZhTX7nV2PHSpxWvORfoQbp63FNyy
+         rtuhGD2qzDUC5GyaTOdujt0T2hzbRmKI9zPGOPMfquIwufFY5hseFdYVxYv4ZMhtgenY
+         DNN22QcoQ1fligEuCPL/zFP6Ng7dEmtSUPUWWH83+rBpTKa2G27ZE2Fv3CIh+hEko4zd
+         x1EA==
+X-Forwarded-Encrypted: i=1; AL+hErEmM0Dd0naE7Gujur3ZyTxLnVZbczWGeSo7H6/uMZRKlVKoDNhv7nGIrZB3+kb07XLSOqC18xgk9GdBSurkzw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFFlYwNNblnFpgKQZzfXtvXG3e6NotefXtKHlcmJ4ubuWBNuDzS
+	cxRpkB9slPG+oq7HItinr0rU/XchICmyrf77gaPI0cTgrqUw+b1PY2RKs+n1cupiGME=
+X-Gm-Gg: AZFdTZeAjZl96a0LuqbL1tHAvWh7da250x9uYgYjFup5zpKcif4jp/nz4oHw+V9ZbTm
+	swWYhMznz9PjO55EX0qhoJNFf3DMjfziIl8gEtd2qWL/jWBSMWonkJb+cWvfsq00+lcl/DYaRdP
+	4dWxwO0FircNry4Lq3mXplHl6s2CfbzBEwok4IBUpbWBhTLHzIm7Cx3+mtB+tiCBI4/o7ukIufB
+	eMaWTSXVPLgLRDBO1PLDG7v+LX+TyyB0OZmCaktpGKM4Hym2P3KMRCv/EPuELk0TTdOFKz8DHg0
+	911qQzLAKvf1CC0M6w6pp5HHjST9RcbLFCFPt7KnLPHy7SGuO+BzthvAJfH+XtZruf7uboMGVbY
+	MLW0nOuIWOm2UIwmq9pEQ1z65iJiveE7K/uWBy3CVxj7+8T6BQO1LKMKeoqvRgKu2ZJb1saHFWv
+	6GmRWhBPJPD5+KNOCacI0l6u4aUQhGTNiuzFB/g7cY3Zvfv9x+siP0NwD+13z++FM/Jev5dy9op
+	SPZltwkFumnGrevmNMx7Elkubkce2t8Jds+svYW1E1Vhn0XfgosL3Qrf3MmpwC+GzhfUBEbfaiW
+	CG6wbmueh556noCantg1ykFXZ/qGhA==
+X-Received: by 2002:a17:90b:1cc7:b0:3b8:b73b:732e with SMTP id 98e67ed59e1d1-3b8ea0260a9mr4513753a91.51.1797225805198;
+        Sun, 13 Dec 2026 21:23:25 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm15033803a91.15.2026.12.13.21.23.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 21:23:24 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:53:21 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: "Enrico Weigelt, metux IT consult" <info@metux.net>,
+	Viresh Kumar <vireshk@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event
+ callback
+Message-ID: <ax99SVob0x2cpCBE@vireshk-B250M-D3H>
+References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,143 +100,23 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 03:06:46 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] vhost/vsock: TX vq descriptor leak, stream drop, and VMM OOM on
-  memcg limit
-- [Medium] vhost/vsock: zero-payload OP_RW packets bypass
-  GFP_KERNEL_ACCOUNT charging
-- [Medium] vsock/virtio: virtio_transport_collapse_rx_queue() uncharges
-  guest TX skbs
-- [Medium] vhost/vsock: GFP_KERNEL_ACCOUNT stalls shared worker and
-  tx_vq->mutex
-- [Medium] vhost/vsock: kthread worker mode bypasses GFP_KERNEL_ACCOUNT
-  memcg charging
---
+On 13-12-26, 06:36, Yuho Choi wrote:
+> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
+> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
+> vdev->priv is already set.  A device that sends a used notification that
+> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
+> to virtqueue_get_buf() and crash the guest.
+> 
+> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does.
+> 
+> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
-commit 61dac3ba46808529ed0d6f008a503d3e326b8a57
-Author: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-vhost/vsock: account guest TX skbs to the device owner's memcg
-
-This commit changes vhost_vsock_alloc_skb() to allocate guest TX skbs that
-carry payload with GFP_KERNEL_ACCOUNT so they are charged to the device
-owner's memcg, while keeping zero-payload packets on GFP_KERNEL.
-
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a310390eb0a..9e6a960fb1924 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -393,8 +393,11 @@ vhost_vsock_alloc_skb(struct vhost_virtqueue *vq,
->  	if (payload_len > len - sizeof(hdr))
->  		return NULL;
-> =20
-> -	/* Allocate only for the payload declared in the header. */
-> -	skb =3D virtio_vsock_alloc_skb(payload_len + sizeof(hdr), GFP_KERNEL);
-> +	/* Allocate only for the payload declared in the header, and only
-> +	 * charge packets that carry payload, as on the TX side.
-> +	 */
-> +	skb =3D virtio_vsock_alloc_skb(payload_len + sizeof(hdr),
-> +				     payload_len ? GFP_KERNEL_ACCOUNT : GFP_KERNEL);
->  	if (!skb)
->  		return NULL;
-
-[Severity: High]
-When the owner's memcg hits memory.max, can GFP_KERNEL_ACCOUNT trigger the
-memcg OOM killer on the VMM and leak guest TX virtqueue descriptors?
-
-Without __GFP_NORETRY or __GFP_RETRY_MAYFAIL, try_charge_memcg() invokes
-mem_cgroup_oom() against the VMM's cgroup before returning -ENOMEM, which
-can kill the VMM even when rx_queue buildup is driven by an unread host
-socket with a large SO_VM_SOCKETS_BUFFER_SIZE.
-
-When vhost_vsock_alloc_skb() does return NULL, vhost_vsock_handle_tx_kick()
-skips vhost_add_used() without calling vhost_discard_vq_desc():
-
-drivers/vhost/vsock.c:vhost_vsock_handle_tx_kick() {
-	...
-		skb =3D vhost_vsock_alloc_skb(vq, out, in);
-		if (!skb) {
-			vq_err(vq, "Faulted on pkt\n");
-			continue;
-		}
-	...
-		vhost_add_used(vq, head, 0);
-}
-
-Each failure permanently leaks a guest TX descriptor (leaving the guest's
-TX skb and bytes_unsent unreleased) and silently drops payload from
-SOCK_STREAM/SOCK_SEQPACKET connections, desynchronizing flow-control
-credits.  Once the TX vring fills with leaked descriptors, all
-guest-to-host traffic wedges, including uncharged control packets.
-
-[Severity: Medium]
-Can a guest bypass GFP_KERNEL_ACCOUNT charging by sending zero-length
-VIRTIO_VSOCK_OP_RW packets?
-
-virtio_transport_recv_connected() passes zero-length OP_RW packets to
-virtio_transport_recv_enqueue(), and setting VIRTIO_VSOCK_SEQ_EOM in
-hdr.flags prevents both tailroom coalescing and
-virtio_transport_can_collapse() from merging them.  A guest can queue up to
-buf_alloc / SKB_TRUESIZE(0) uncharged skbs per socket on vvs->rx_queue
-while buf_used remains 0.
-
-Checking payload_len || le16_to_cpu(hdr.op) =3D=3D VIRTIO_VSOCK_OP_RW would
-charge all data packets that can stay on rx_queue while still exempting
-control packets.
-
-[Severity: Medium]
-Doesn't virtio_transport_collapse_rx_queue() uncharge these guest TX skbs
-when rx_queue is compacted?
-
-When a guest sends small OP_RW packets (larger than GOOD_COPY_LEN and
-smaller than MAX_COLLAPSE_LEN without VIRTIO_VSOCK_SEQ_EOM),
-virtio_transport_recv_enqueue() queues them until queue_len reaches
-buf_alloc / SKB_TRUESIZE(0) and calls virtio_transport_collapse_rx_queue().
-
-That helper allocates replacement skbs with uncharged GFP_KERNEL via
-virtio_vsock_alloc_linear_skb(), copies the payloads over, and frees the
-original charged skbs with consume_skb().  The memcg charge then drops back
-near zero while the collapsed payloads remain pinned on rx_queue, defeating
-memory.max up to buf_alloc per socket.
-
-[Severity: Medium]
-Could blocking GFP_KERNEL_ACCOUNT allocations in vhost_vsock_alloc_skb()
-stall the shared vhost worker and hold tx_vq->mutex across multi-second
-memcg sleeps?
-
-vhost_vsock shares one vhost worker between VSOCK_VQ_RX and VSOCK_VQ_TX,
-and vhost_vsock_handle_tx_kick() holds vq->mutex across its entire packet
-loop.  Exceeding memory.high lets try_charge_memcg() call
-__mem_cgroup_handle_over_high() and sleep for up to 2 seconds while
-tx_vq->mutex is held; at memory.max, failing packets hit continue without
-advancing total_len, repeating direct-reclaim and OOM cycles up to
-VHOST_VSOCK_PKT_WEIGHT (256) times per kick.
-
-This head-of-line blocks host-to-guest traffic and control packets on the
-shared worker and stalls VMM control-plane ioctls waiting on tx_vq->mutex.
-
-[Severity: Medium]
-Does GFP_KERNEL_ACCOUNT still skip memcg charging when vhost uses a kthread
-worker instead of a vhost_task?
-
-An opener of /dev/vhost-vsock can select kthread mode via
-VHOST_SET_FORK_FROM_OWNER (enabled by default under
-CONFIG_VHOST_ENABLE_FORK_OWNER_CONTROL), or the host can set
-vhost.fork_from_owner_default=3D0.  Although vhost_kthread_worker_create()
-attaches the kthread to the owner's cgroups and
-vhost_run_work_kthread_list() calls kthread_use_mm(dev->mm), PF_KTHREAD
-stays set and current->active_memcg is NULL.
-
-Because current_obj_cgroup() -> current_objcg_update() returns NULL for
-PF_KTHREAD tasks and falls back to root_mem_cgroup, slab and page charging
-are skipped completely in kthread mode, letting any memcg-confined opener
-opt out of accounting.  Calling set_active_memcg() in
-vhost_run_work_kthread_list() would make GFP_KERNEL_ACCOUNT effective in
-kthread mode as well.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213-vsock-l2-v=
-2-0-90822a0ee463@gmail.com?part=3D2
+-- 
+viresh
