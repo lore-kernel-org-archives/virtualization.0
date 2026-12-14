@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249943;
-	b=St+CBvz+lhcOM6J5VlSfI4CJyEUdxGVKrvE83nv0v5ZOkYgEZNpbqWqTS/sfFsYX3RnJ
-	 0PC1OXAj+k+jv2jtb2jBeIZtNaiYbaGGRnm4yrgNdYQHspH6RIEAuT5U+FNK/e20D2NKT
-	 CCAK8D6JQXp930ipCiIXjWlEx1MFnN7vuFL1CFuZ1jHzyOVv8/oU/gD4ZMllU/VdbOE98
-	 5nO0Ff5hMuIKmUJCTeejkAY0lfvVsozdnYAzcBvL+AZcPuP0MKR0gr1+OVBtjhJb2swd5
-	 hXi/gEm6AE5DIGSB6/C0Y9kRtOMyGNyVWESJ21r1DskAI5YEFJwZTkDciQRNh6xkX1w==
+	t=1797251010;
+	b=f7xC6r/578gG+cPKvahUHTVnUErXzLHMldq4vtDxIMXR/14LGqFcULZxelSpwhxZydQe
+	 gC1Ad0f0OFU+DMPTId7tNnsk2yV6Ney6HR87MA4DxEvdl9Eraa45GbEXbN2aoVAx+bCZ1
+	 hBM/9g+HKJ3Q5o0MR3shg3kCyORnIaRvv4wWrhC3kAUedJcpdE1EYtXEroytdUUcstnv/
+	 Y3AG55LYKZ50UEFpR34rFCwWoZ28yvHInk8rB5zkfrPiOkhp9+xoiPmvO6xQ9q6jcRqyH
+	 j1yGLEtv5zli+5pLWxRY7DeYrZxMU4DaEuK+YmggHfs0rqFeStYJjkytrcJ/LN/8ogA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797251010;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ai+yOrpodOGAeXmmMIqGRt+wcqxSCr2/ULRPo/TKqEg=;
-	b=hDSSCMgq+/5wdB3TYd0Rfu1+gp4Xaq42X9AXoPmOM7w9VFGJQANGi19YcGgbvcZyplgs
-	 AtY8dEeyfJcsCYwtSsi9b/1McfUO8+MxFuWNSC+/rWbW1aZ0FL5QcvsnYFZNtiHQU7c/B
-	 4yiV6RCaaS+PgEbUEcs5rF3EaWCI30jE1EX0IsHFEKN+yg2Tg71HQSyRJQzKY8JfXpehW
-	 FfrXPg3SF6h2sd/a77b8WD+Sv5OA2em7Vg0nKFKFzDYQx/CqZC/4EZQcezqVsw9PyUn0v
-	 3qD2JE+lcWDXXqEihXN5BVH6fRCeQQVtbj+gf33TRDyro/SZcKRpFpSveOt0QSsTD9w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8a+g0TwBj8MIgAFrH398MfHkrR0VFbEtCgSiEokul1g=;
+	b=wWCRKbNZO98FZHgKOqGx3lJgzmE7Q0YLeVZzNo78iT22IlGB2JiCc9+a4dJNSFwpqYpC
+	 Um8IR4gskS854tx5ZTuVS3INwnZriL0DExvXrnvgP0RK2K2PANNeZcPXfWmPCj3zz+pyO
+	 d1kdXxGCbe8JR/cUVEerXoPA0nvxTjvr2zpqJt+RsIS5yfax2Dpsc8se1aCCQ6o2/fyek
+	 mlyh162PYPZEifyuHxCc1uuou8Hq46cP5VzbquCNMiHHJ5u8hX1eLxVaNTflbD6wb5Kaa
+	 Iq/u8A+mX8Jz11KXuxhLUs6GTOdmamn5OX8b/fYXxuxE16GGpC6vwKhyi2DrwkDa3MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0APRsewx;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tY3VLBPD;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D4F606A32D
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 12:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D4F606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B538606A327
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 12:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B538606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0APRsewx
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492690dd5daso2483738f8f.1
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 04:05:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tY3VLBPD
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso26479335e9.0
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 04:23:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797249941; x=1797854741; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ai+yOrpodOGAeXmmMIqGRt+wcqxSCr2/ULRPo/TKqEg=;
-        b=0APRsewxYZ9PGmRop0sn/htWbh+1AFt9xN96+yD44NdUwkWMB890lGlQ5wH2tfxyd9
-         Y94IIswQvYZt4F33frhIx+o77PLoHskrXt4AnVCHvnGMc3SKnCGGO9wmpO6RmcG5IG6i
-         Rkw0ZX/OUVoxfWkkvXUzG3jJmAhLdTaK+G5GdMOaIt3XKPTsC9PLIIHGip5Jz3972WNt
-         eFAV3CL+iYWQy52Y2MTdGvVRVtxODpeiS1mCZZmavoqZ1vfD4ULlgBfyixcihK/dPtN6
-         2CU9QROFR7N0ul/CVRDHaZBBoNj/ncP2ommkeDyRLiXuT+1xDqpw1dJlHmlWTLEiabOm
-         mS2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797249941; x=1797854741;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797251008; x=1797855808; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ai+yOrpodOGAeXmmMIqGRt+wcqxSCr2/ULRPo/TKqEg=;
-        b=iXf1SZj+ZHXv92JqqGS/vZexgXKVoQ5ggxaZn2oE6Gx6vpWMPWq/PYio3GCS+IDQ1L
-         vlfGWhFFPsFuHSqNH0UQKR716mJqedUNpNj5DLMRIGPT3Fj5OEevDB72JBcT4QWUobE8
-         R0CSDFcTW5q0qv/QciRG8Q+j/uAwZa19GJWDhBDRkzwFd+3yt3JEj9SHliOow6cYOrgf
-         BdYEEQVFGr2AaFZjQmNjF1W2kVnHeVORyhFPi5FuCeWR5yLrag8+MH3HvsuS7ggVOaoi
-         p7PyzXYgV1Ak5QyKtDCDrGRkSySc71WX3/peVM8w9vmAO/8EjfRA1IZJazoWFsdzwPTG
-         nNUw==
-X-Forwarded-Encrypted: i=1; AL+hErHw/fZ6LYFADLpz2JTCI0GuhN29+RMYCg2YeFNOeWb9n73yCF5tAijWkviETSgo6GXhz44mNSPAyIfGSseZ1g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uESgvUbJRcc1HTmYs+K39hHGRuloW4oNO0wN1ePnXw4GmrysnQ/
-	viZLvocX/1/s8+mqjiUiyEqTDfKmbotOrcGWFXg2YHEkVfVH7ZmrMJRJ
-X-Gm-Gg: AZFdTZdf6x95ZfnyuKW8vE9FQTbeYDOcpKdw/GMBebonbVSOtR3H6/UaZCnDLL3CAZj
-	dQAxRQfnlJmE6WogGsXX5ZhkzbGUo3kNzWp8m46tARVamVkZ0U0eCff4pDvOyJp0OtvL1ZjjR5Z
-	2JXHG3IIivrf6DOPCduydD0flPccndCtb+ujvuk/Lmo6yEkq/3DsrFa9QjVGmtNipYMEW13/eHp
-	NWR6SN0f3G7kOXvp1m2jrWv0S+shkhXLEmdJfsU7g7ebA9t2yKQseLq51NppOEwsk+kp+A9OhLr
-	8Wf8Og62pIxqOPFBwfAKSfG4QP8RjJBy3hb481RPbriI12VlP95kkxXPTYQjyAJaEu6qQ3pdLu5
-	J+FgM6+bSPj0T8+iCdonvY5n8Js2L5nuIGONe+9TeuC7UPucsI5WDq/hE/3UZfdGp+zlWYqB+FC
-	J2BZRkPhC4iIEJf7Q0dhfiT5hJrJRg8i3LsGtI3mPnju8LOULY08JKP0n9vzZcm8re7+a3yzg0v
-	cSBT7Xd4TRpXKcZG7XZZUNpkvz5osJOF22IwOU0Zvy4AsMRxtjxzNgbYZiXIF2Wqcl/wFPLo33/
-	5iBzHR5EJPb7krxGZSrZDSY3jDUVp5DpEEM=
-X-Received: by 2002:a5d:6f0d:0:b0:4d0:ceb6:cbd8 with SMTP id ffacd0b85a97d-4e55532f2b9mr9747422f8f.6.1797249941056;
-        Mon, 14 Dec 2026 04:05:41 -0800 (PST)
-Received: from gmail.com ([2a00:1bb8:11c:be97:e717:f228:b901:d540])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d82f1a9sm9482792f8f.59.2026.12.14.04.05.39
+        bh=8a+g0TwBj8MIgAFrH398MfHkrR0VFbEtCgSiEokul1g=;
+        b=tY3VLBPDbV+RIg/Sl8AElVyQVRfcOC5ufPGuVAk3c3ZjrSnHTW2JzH8ORJQeTu2I1P
+         vmGjXL+ste1E6h6DPCrzJF3ure/O9Fm/rmFgDP8c4VQ4VlPGrUsBi28XasZHKegLSz1A
+         8hxR3DzFxVfpNfyxxIGAYTl68ifsM3nBVukqe5ldiQAyUOv3DY8lIILFEs300xCh4iPh
+         3lKOvURJypNSLJdZZYBaxVMKqmSiyARgX5IjAVbTSeiBYwBz5Rnh9tu0vPb9mnGDzA9Q
+         0P+bTWQEKJI0QYJ/iUfBWFEvLtrHZqYsCZzB2VusaC/GLTMjD5LPY9IEocLPPdsjCzoN
+         H51Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797251008; x=1797855808;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8a+g0TwBj8MIgAFrH398MfHkrR0VFbEtCgSiEokul1g=;
+        b=cEwDq4ppLFc3Vl6cC+srXxutu8ca920obJP3B44lsf0OHKsL2jhSR8xqizGIioPe5w
+         igztYmzYdDodkvXKrH9+D09RyKYfm1q+7YUu1JYZfCd6yailcVPO8ftBjStOEPslSMke
+         RNdSCVw7tWoUE37siZqEn3KE2p0yQrIA6zq94KCHl4p7VLv7v7l5KtIv/YB0InJtUg5M
+         cK9Zbog40HjleVW0zdkNGN07w2XC+HxqpsddaRjqCbx9ozksM55A4GbPq6y5bmRcBzfH
+         uqHM+ctIfpwXKiH21Gon87MD9U7jtfw3GMC0bnLviqYYPWaqLYlt1SAUVUSQPAK3ZCe+
+         AG0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHO12QxVdOc+lwKus2s0tRs6yTHC0TQPrQvZ/nbPCWgIKRJRlXFlsq43+RK9N9NpPNNCmxcvyUXBU6vFuVXjw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+q9xL3GwOX1IcFGmoZ5HfFcru2gol7Rfu08LjLqNxKtWZ5E01C
+	chRSZ7eBHOJcRe8kU9D5SV+5G+GcZPRfbUs4fdLcB3Ft5CK2AZoFPluD
+X-Gm-Gg: AZFdTZddq1rRMBR2ofQ8rjzkVaJN0y4g67dcTgNMYiVeU+20xAwGI+xO7xVd3PFXZUP
+	39vefuwH7Buo2ECs0hbWDcCjQBn+mpTBVLJDh9csnYbag3iu5Iqcc+oB0+nioxcrv/ZG47nYznp
+	0IVBBNGGnWriMMEN8MNINBmoUFO2XXFc7cY2IjMq2aDmHlcJXhpa8AZAwA1ExV5JLRiVmCN0mLE
+	mMYi0wYqWVPUkrDo5FFy+dlyMeuvsRivBuAV2kyJkrX7afpYNJrRvoN48kDE3rvjGMAyJvMzlSj
+	PPeo/Eb2eMdsCZtoiegSRIH3QidCQBb44g/UlT0n4WwE9SN0FiaozI5NtbLUAwTaLYfa9YzLTXd
+	rA43L45Kmrp7+qAOxWnLqSPVFXc9fRBYZ3CQG9iUZU8D2nZCIpE1JI5dD+iD+EGeYcZq5girbIC
+	FzEhXV2PzOQwBRdIJEI3QW/rGWt8PtpjnJMRZEqmGn3Et1QAC6JCDhoS1xKFx8UIwip/UFhNh7M
+	k/65y0y0uqZ7HpXb4BlRYDdUrjHjhyptlb8M0g0CeDrw+psOCb7NKmI6v7G3pwhn8K6WtWDmZjH
+	KTLnNnaKWwv0UGymHvxAFcpIKoggO6GWuht4OI+Q3Udg+GMkQtHUukVhw2PNQmkC1yNIVMj0i0x
+	2O01d06Q8mmbnlW0K+QGVnvQEtZB26rtRenFgvg==
+X-Received: by 2002:a05:600c:8584:b0:4bc:3a74:5cda with SMTP id 5b1f17b1804b1-4bc3a745ef6mr65655185e9.10.1797251008136;
+        Mon, 14 Dec 2026 04:23:28 -0800 (PST)
+Received: from torre-GIGABYTE-B550-AORUS-ELITE-V2 (212.pool95-21-2.static.orange.es. [95.21.2.212])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a469bf6sm228872225e9.3.2026.12.14.04.23.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 04:05:40 -0800 (PST)
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
+        Mon, 14 Dec 2026 04:23:27 -0800 (PST)
+From: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>
+To: Dave Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>
+Cc: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>,
 	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] virtio: Remove debugfs entries when device_add() fails
-Date: Mon, 14 Dec 2026 13:05:33 +0100
-Message-ID: <20261214120535.786871-1-stjepan.poljak@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130192040.1931044-1-stjepan.poljak@gmail.com>
-References: <20261130192040.1931044-1-stjepan.poljak@gmail.com>
+	spice-devel@lists.freedesktop.org,
+	linux-kernel-mentees@lists.linux.dev
+Subject: [PATCH v3] drm qxl increase qdev->release_count is missing
+Date: Mon, 14 Dec 2026 13:23:05 +0100
+Message-ID: <20261214122308.128822-1-megia.oscar@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,16 +102,42 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 08:20:27PM +0100, Stjepan Poljak wrote:
-> register_virtio_device() creates the device's debugfs directory before
-> calling device_add(), but the device_add() error path does not remove
-> it.
+Due to the lack of an increment in qxl_alloc_surface_release_reserved()
+when the condition (surface_cmd_type == QXL_SURFACE_CMD_DESTROY &&
+create_rel) is met, qdev->release_count becomes negative after Log Out
+from WM.
 
-Gentle ping on this one. It fixes a use-after-free through stale
-debugfs entries left behind on the device_add() failure path,
-reproduced with KASAN and fail-nth fault injection.
+atomic_inc has been moved to qxl_release_alloc() so that the increment
+occurs in a single location. As a result, an increment also takes place
+in qxl_alloc_surface_release_reserved() when the condition
+(surface_cmd_type == QXL_SURFACE_CMD_DESTROY && create_rel) is met.
 
-Happy to respin if anything needs changing.
+Fixes: 5f6c871fe919 ("drm/qxl: properly free qxl releases")
+Signed-off-by: Óscar Megía López <megia.oscar@gmail.com>
+---
+ drivers/gpu/drm/qxl/qxl_release.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Stjepan
+diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/qxl_release.c
+index 06979d0e8a9f..46ffcd669b04 100644
+--- a/drivers/gpu/drm/qxl/qxl_release.c
++++ b/drivers/gpu/drm/qxl/qxl_release.c
+@@ -113,6 +113,7 @@ qxl_release_alloc(struct qxl_device *qdev, int type,
+ 		*ret = NULL;
+ 		return handle;
+ 	}
++	atomic_inc(&qdev->release_count);
+ 	*ret = release;
+ 	DRM_DEBUG_DRIVER("allocated release %d\n", handle);
+ 	release->id = handle;
+@@ -318,7 +319,6 @@ int qxl_alloc_release_reserved(struct qxl_device *qdev, unsigned long size,
+ 			*rbo = NULL;
+ 		return idr_ret;
+ 	}
+-	atomic_inc(&qdev->release_count);
+ 
+ 	mutex_lock(&qdev->release_mutex);
+ 	if (qdev->current_release_bo_offset[cur_idx] + 1 >= releases_per_bo[cur_idx]) {
+-- 
+2.56.1
+
