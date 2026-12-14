@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257000;
-	b=2+AoeNjdQUeRfJAwR+hFqP9grKQlxBluemVJTUqpAQmuGTkF601rNOCjNzdExPp3Ol8W
-	 CN3gbBqxVJvm7dIYrRcBdNylioLOYXa7psxyxgbZHQCt/Oa8Yw1ubHXD2nFH8FQ/xn5iH
-	 Z+wtpavBG4Tt+FM72q7jeG0uHSOjggEhPXopq7Xfl/XLreDyEDvXIi6NOa8s6drjKS6Ao
-	 i/KE3mExQMz80KEyLEcjOLchpc/5c/Ph2dNww5pJC9lLjBIt1RNaVUDIunb30rhuZjLGF
-	 Mh3evS6DCoXIQ1nSiJrOyi4vShmieDeEg7iYqFXPXbAqgPBLe2A31VvdVnrHQk+Bgow==
+	t=1797257003;
+	b=YCBfzBEfHUES433lPyDrYjmkKNmP43+iRryxRObTjy1LpwfGjoJAOkMudIgOqqc/Ket0
+	 cMY5LsIcvOwmuetZ1+ojMWhV4jBMcWRKZd0kGAINcbkgUynHcs0w+kw5VnXXhYoxolqP5
+	 3F7/S0HbP8WowIlfJJ3fizHZ1w4LhZb4d7s3lMEMQWAKD6355guwpOOhAnnUjzVJFSymX
+	 SuSHDP8FVmfOhI8CHA+wLqoKyRxwGen82M7D7hcVem4z+Suh4A2tZYB0hnxWwodo0XP4k
+	 sPvaOUxN9y1VXKGgUZhGKoUt3VCN9wdb+LUpRTQHe3LXwO3atz0JG5iQetBmXCyaA2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257003;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
@@ -15,77 +15,77 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 MIME-Version:In-Reply-To:X-Mailer:X-Mutt-Fcc:X-Mimecast-Spam-Score:
 	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Disposition;
-	bh=+mpRC5If/qCECMrfHfwuRO2q+VU7df5sXEfdx5u+S1I=;
-	b=HSPLmmqrM1y1bMhNKbviNbeHwMbbV7UYJC+qO0T2+wFiesZ1f83vc4QkDR95hmsSWNRn
-	 wd2jp8YSuzCJAR4H6jj/6Aj5Fp/JnEsLTh8WwZeCNT1MmH7jj1vAyH3UoB+AF1oOa8glR
-	 2bDCgAWvd3UPjfOk2GR+Qf6oKySh0f/L7B+BAGGiFVMEtHIW/B+jTP4Y19juiJqt1BIaT
-	 0mQ2iU7czqJ/bHG6dAyvcG2/CK9i72zPQMA7WVSAEQ8piXuirScggho0awRpCUqqeIxNu
-	 OOlfBaI3k796fHNgVIpcdp3sg/N9bEYmqwJyKkmHhkvOLwBovtTwY/0P/GR9OgavXmQ==
+	bh=+OA/zcsjq63JPzuMzWBQkG0QeVMcla04oMpDXuuT9Bo=;
+	b=dxTt8soheaf1MVKT37y9zp9FUnZHI4S9uglTRcSZmRfcnU3IQP+54EJMnKkQ13yyxVQS
+	 43WuX2upjJg8D85gK0950ogvjuqLjqS87tLTJEx8Mf1KkHCJ7MRKtCc26nTKHpx4ufXHp
+	 J2X9dL4sFHMXug9Lrs71pDzhAsELITU8RtpA4/qTlhjBxEyy0UTRrIKTbsVhT0vOi1MyY
+	 nBkMj4hF56Mew/EAgSvemLa5hWImLNoAzAVVUa5LpUQDvm+mMehGncN5K2nTsMQWYEA2q
+	 VzocDhbVUKnTvLVksyK3EcffAdGAXmWU6pqM8MGsWyR0Z16C5oGLnk35M+3vulMkMOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X+5KdPlQ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GSQGYIZU;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C311606A31D
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 14:03:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C311606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F1D606A336
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 14:03:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4F1D606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X+5KdPlQ
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GSQGYIZU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797256999;
+	s=mimecast20190719; t=1797257001;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+mpRC5If/qCECMrfHfwuRO2q+VU7df5sXEfdx5u+S1I=;
-	b=X+5KdPlQeWVOcalnYqfX4pFuW+WP48DnlbIh8+nNRhRXwMW5SIT4lm4peqG8zroyE7E75k
-	hs8a4STpPPqZqaggdft4gmcPHcpXUDG6a4w5Xb3gCCGKmfWwXVXyxAMQlHHf2QdK5ppkSJ
-	7iTCkvGEbyOtnVCVhDzcl2xA2revTok=
-Received: from mail-lf1-f70.google.com (mail-lf1-f70.google.com
- [209.85.167.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=+OA/zcsjq63JPzuMzWBQkG0QeVMcla04oMpDXuuT9Bo=;
+	b=GSQGYIZU185sygDhI55pf2q1/vaJHD6Qw0padNB8t8WrZ0zb9/PqL9AMbrgHAV3Au5MdmB
+	Psslu6Gv3vd6mSjMgOgp/4dOLcid/XexNVRWzgOSKwqp+4s5OL34CLeVZiRpxfOAHehk6a
+	upH7U47nv2XpKxkn47+cPxf/CpefcHQ=
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
+ [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-134-Hw0fxAUCMqGQozIdpYg1Pw-1; Mon, 14 Dec 2026 14:03:15 +0000
-X-MC-Unique: Hw0fxAUCMqGQozIdpYg1Pw-1
-X-Mimecast-MFC-AGG-ID: Hw0fxAUCMqGQozIdpYg1Pw_1797256994
-Received: by mail-lf1-f70.google.com with SMTP id 2adb3069b0e04-5c3a0b8a7a3so341524e87.2
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 06:03:15 -0800 (PST)
+ us-mta-458-pW7xzaODOyWqOw2zVS-Z7Q-1; Mon, 14 Dec 2026 14:03:19 +0000
+X-MC-Unique: pW7xzaODOyWqOw2zVS-Z7Q-1
+X-Mimecast-MFC-AGG-ID: pW7xzaODOyWqOw2zVS-Z7Q_1797256998
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c5613042970so10340666b.0
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 06:03:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256994; x=1797861794;
+        d=1e100.net; s=20260707; t=1797256998; x=1797861798;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+mpRC5If/qCECMrfHfwuRO2q+VU7df5sXEfdx5u+S1I=;
-        b=E79myc8g/uUxFDJUKbTEd9pmIMjgzdqtgC5+6tz017EhR6Kd88CEot4QOE8pna9jBr
-         2RAqijrWd+UFGNpuzjKTs0RPZnISaCchNnc+VTktsPyzKltk3yRnOI7r5kX7N/H4NhLK
-         jc9UvDdzaZJ7BWcKVW/rSm8RnEo0uFN42lXclaZX4bF+uTrI6tu1QsFZDhHx2sppHc2p
-         zCg0tCbjlUJLIm1URrVsoMR8qLlqtTVpGW+ne6M1lRFRLtqYsMv3CmA0QM8ZGWdey+uy
-         HuOJPxD7GHnPqEtuHGh7/VxX9G70JoaNbzCowiPK831YcGd0A8x7izD36L96/Gz24V69
-         HHpw==
-X-Forwarded-Encrypted: i=1; AL+hErF4TDiEnymENkqc0b1MhenGm6HUPmEVkKsF9l6da83NRlL6iDPz07nbVLvRPYXTw3fZ2/S9eDe8Q/NVMJ62RQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHNy+1tQFVrNd51hLMsUgD5IgebmMfigf+VOzg9tyG9bE/swJJE
-	Qsh/1Hdrzzsu5bH/A8ohur8u2XJkjLAtAmzFgLiKP5gRNGMZTSR05rAkQSqjAdUjQGKHoDdqwPN
-	Cq4N0eixiKYDUh0GdPWDf8AVZc3ktKdHk+QEg11+M1IjAt+umE07kTEFlxHDiQ8xtjh56
-X-Gm-Gg: AZFdTZck+dJ95uJT6Qawv+JFGgw/eDk0q1eh+0KWfX5ij9GP863t8pjCol4gmcjSHSp
-	XWLrGIKHyEqbVfWfkzbw94TIIAcDD2xs/Y1ncI/nC0QkbwhbxZdka97UJIpmc1fWvKRzzynd+Nc
-	ivlpJSbjRLm48Z/niXCaP1AjAMLvCfHWGzm0kgNiGleswv9e/Lv86DMUECEFpUg90lUaRlCXwVH
-	xm/Eryfe20X4RNM+uyoB45+bWwjyc3g9NYoyWEwG0Zc22ORD5UWsgciCnVz0Duy3el4Atocta8C
-	dl21N3efeMapbwk8wwZYbHHoZggZw2lB9xohH2K4tV9bJ+sEeJJ/B8Euk3kpZ7FfFu2+P9M20ZB
-	auJqtLlfRKTwmHwTaI2dutGrfICZeBtqkX9HxquCu1g==
-X-Received: by 2002:a05:6512:2381:b0:5bf:a12b:9ba8 with SMTP id 2adb3069b0e04-5c515f7a6femr1536176e87.65.1797256993304;
-        Mon, 14 Dec 2026 06:03:13 -0800 (PST)
-X-Received: by 2002:a05:6512:2381:b0:5bf:a12b:9ba8 with SMTP id 2adb3069b0e04-5c515f7a6femr1536111e87.65.1797256992654;
-        Mon, 14 Dec 2026 06:03:12 -0800 (PST)
+        bh=+OA/zcsjq63JPzuMzWBQkG0QeVMcla04oMpDXuuT9Bo=;
+        b=CMrq1P+2R8Ws3zDdwyCrSRM7/Ia7UP9MfgI8eMNJ0RRjXyYPQs/SSsFBwB7UWgT8FB
+         gHkIPbtALhFgWBZPyfQySN09E59FabcusC8WYmeS6FiyEod7VxnUuyq8QEboZC5IFBRU
+         vRyp6vYhAFjKtlkPO0aOP4kc7RpjFWzHZEpcYVCwPV7rfHsN20lM/nmsYdQAtuh85g5g
+         SEo7gBu8RV7T6KxZ18cKTlDSi3CkKIXgv4/t8mrtExlakhr5CKiXN0/7UzG17lW7PSdx
+         NyT9JMtiqQ1J/C8fNPQmcTh2xLyziE0a83OUYg+uxNWb9IDrFEeG764GGTvHe6cLO8cN
+         NCeA==
+X-Forwarded-Encrypted: i=1; AL+hErHoKtw5WbpFNjugvxzKn9jTfEJGgNoqW42JElo3hi8DX/CiK3AHz0BF3Lbx9y/lL0HtIVWCTombw3pNK4xDpg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9LNlICagVPRmbYKy9n2e9W/QiEvhaIfzriolaW9sZ4WZgDgNH7
+	F/bc3+ojz1qyKmNbVyxXVLZ6kY1aQLSelbzpOv1AgfgshoZ+HR8nvEGNePBKVjl/Zb14vG7n22C
+	l7S+doRiocYaZsqsgldtfYNtkTDMFkueWSyQ22sM7++lPdct51wKBXhsm/OZlUol+RG2G
+X-Gm-Gg: AZFdTZcitx18JFVpYmN4NRM5tLPwWX6CWn0+3z8pcSejav73g9MW9uMTDSWU3/BU9kk
+	zeTGlSqDLJinnpgeRJZVqtVRxAbRlZvrMfM3d1T2r3bUfsafOl3L5zF0L0TIkBSpLykc1ayiIcV
+	drE3SvMb50/ida4flHSqWDP6MhW2m2GM3R/VN9Dtjik7HTwrLj/UCZnkwb/cDgk2iBEnBofxesE
+	wnHJZ2GKEIcm8LKfcnX4lPmXx3sxK1DdimP+hBzc1Y42kfUmdOThqUa2OfAEPNeRONJDdhV3cj6
+	EZvGUjJ9tHsqvgKP9hRoekBOE2VHoXlGKyJ4qn1dKuW87dBbVqgwgOrFaeV3Qd7WcCnpXpvoIo6
+	HPURT3VU36SAM1RMe+ME1TPCnUCfSAuxUwnOb5qJD6w==
+X-Received: by 2002:a17:906:794c:b0:c55:4521:a8b0 with SMTP id a640c23a62f3a-c55eddd2ee0mr438439166b.28.1797256997702;
+        Mon, 14 Dec 2026 06:03:17 -0800 (PST)
+X-Received: by 2002:a17:906:794c:b0:c55:4521:a8b0 with SMTP id a640c23a62f3a-c55eddd2ee0mr438429166b.28.1797256996758;
+        Mon, 14 Dec 2026 06:03:16 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10739672f8f.51.2026.12.14.06.03.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10740098f8f.51.2026.12.14.06.03.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:03:10 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:03:07 -0500
+        Mon, 14 Dec 2026 06:03:15 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:03:12 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: linux-kernel@vger.kernel.org
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -105,14 +105,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Matthew Wilcox <willy@infradead.org>,
 	Miaohe Lin <linmiaohe@huawei.com>, Zi Yan <ziy@nvidia.com>,
 	linux-mm@kvack.org, virtualization@lists.linux.dev,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	"Liam R. Howlett" <liam@infradead.org>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>, Barry Song <baohua@kernel.org>,
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>
-Subject: [PATCH v12 07/11] mm: skip zeroing in vma_alloc_anon_folio_pmd for
- pre-zeroed pages
-Message-ID: <585f6e40fa3b9478f8c768da9bc11ce2242bdf84.1797256779.git.mst@redhat.com>
+	Mike Rapoport <rppt@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Subject: [PATCH v12 08/11] mm: skip zeroing of pre-zeroed order-0 user pages
+Message-ID: <8a4ad7440213786e2423c84f655b969233d9954f.1797256779.git.mst@redhat.com>
 References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -127,44 +125,62 @@ In-Reply-To: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat
 X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
 X-Mutt-Fcc: =sent
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: nG8We6Jk85qUpqEuCN8sP2Aqpyl-MRaX3vLjbZvmvrk_1797256994
+X-Mimecast-MFC-PROC-ID: 3IODm28zEByvVWnOiw9gLZTb0XGAiFkD5qnrnP5JYi4_1797256998
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-Initialize newly allocated anonymous PMD folios through folio_init_user(),
-to skip initialization of PG_zeroed pages.
+Skip initialization for order-0 PG_zeroed folios.
+
+For the generic vma_alloc_zeroed_movable_folio(), skip clearing known-zero
+contents and unpoison KMSAN metadata.
+
+On x86, vma_alloc_zeroed_movable_folio() requests __GFP_ZERO, so check
+PageZeroed() in post_alloc_hook() to cover that.
 
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Assisted-by: LLM
 ---
- mm/huge_memory.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ include/linux/highmem.h | 8 ++++++--
+ mm/page_alloc.c         | 5 ++++-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index bd44d58e86845..076494e174c28 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1375,17 +1375,10 @@ static struct folio *vma_alloc_anon_folio_pmd(struct vm_area_struct *vma,
+diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+index 030917cad9b4b..348e38a50e60e 100644
+--- a/include/linux/highmem.h
++++ b/include/linux/highmem.h
+@@ -346,8 +346,12 @@ struct folio *vma_alloc_zeroed_movable_folio(struct vm_area_struct *vma,
+ 	struct folio *folio;
  
- 	folio_throttle_swaprate(folio, gfp);
+ 	folio = vma_alloc_folio(GFP_HIGHUSER_MOVABLE, 0, vma, vaddr);
+-	if (folio && user_alloc_needs_zeroing())
+-		clear_user_highpage(&folio->page, vaddr);
++	if (folio) {
++		if (folio_is_zeroed(folio))
++			kmsan_unpoison_memory(folio_address(folio), PAGE_SIZE);
++		else if (user_alloc_needs_zeroing())
++			clear_user_highpage(&folio->page, vaddr);
++	}
  
--       /*
--	* When a folio is not zeroed during allocation (__GFP_ZERO not used)
--	* or user folios require special handling, folio_zero_user() is used to
--	* make sure that the page corresponding to the faulting address will be
--	* hot in the cache after zeroing.
--	*/
--	if (user_alloc_needs_zeroing())
--		folio_zero_user(folio, addr);
-+	folio_init_user(folio, addr);
- 	/*
- 	 * The memory barrier inside __folio_mark_uptodate makes sure that
--	 * folio_zero_user writes become visible before the set_pmd_at()
-+	 * folio initialization becomes visible before the set_pmd_at()
- 	 * write.
- 	 */
- 	__folio_mark_uptodate(folio);
+ 	return folio;
+ }
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 681aa8d2939e9..00161d137e39e 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -1825,8 +1825,11 @@ inline void post_alloc_hook(struct page *page, unsigned int order,
+ 				gfp_t gfp_flags, unsigned int alloc_flags)
+ {
+ 	const bool zero_tags = gfp_flags & __GFP_ZEROTAGS;
++	/*
++	 * Skip zeroing if already done. Sanitizer handling still needs to happen.
++	 */
+ 	bool init = !want_init_on_free() && want_init_on_alloc(gfp_flags) &&
+-			!should_skip_init(gfp_flags);
++			!should_skip_init(gfp_flags) && !PageZeroed(page);
+ 	int i;
+ 
+ 	set_page_private(page, 0);
 -- 
 MST
 
