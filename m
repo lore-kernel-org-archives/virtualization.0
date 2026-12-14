@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797256980;
-	b=tOUtSlBrA8Bpa19t2EKDHvKN8C/Ii7e9tFDZJQeroAmfmw4f61e7wIB137bs1w/BX5Je
-	 GzeHdJA83QkNDSofw9044SUi1wqSM/YqezAgtQBiZZgNyezYCv2YeXqVtbi/WbArlPITP
-	 aXwbY44Fj//4+cK9wjLvrfPCkUDiYr8BunJ+Ioo6Nx2nwXywW2JD3WPI2rQIL+ZhXqg2/
-	 fIMZU6GarnEQuo3XyMXfD+nZ+rFXR61SkuT6cc0AqmOavlj8XsufniQ70X/1bczMVVsIz
-	 uRiym7fKdiAcKVOALU2qowch9UjKl2Rj76yklXK1CcdNb3vb+T/RLfEmA7d9sq5dzww==
+	t=1797256984;
+	b=V5CUzBOx/8tnWsFnPY4BmNfs3p0krhfNoTOugwHBTXk0kr3PxtvuvbY3HFUTvm+qUbOh
+	 vbzNcLBnMSWAuXl1z2gqTiGE2J+vMbPeuClqb0+EpTssDJpRC1ObiZe6YhjibN5YFFv7e
+	 2XGOJgQMjJ3WyJQ2Y+F8qup5k6Z2CIWci8rieJXjNgj6j+qkimZdcFcl3Gdmo6fKWcRp2
+	 BbrGFQaCmHRR2H1kgzH4auMpzf/iBZfV10Fz64B2PxrFeUosZpAYa1N6pAGjb0YZgMhM+
+	 POQGwQJFH+GTf/XKO83IY1cZfwBQiFXkR3mjjoltqBWvZNmJeNBtq3ywMXmLHoBc4lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797256980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256984;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
@@ -15,77 +15,77 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 MIME-Version:In-Reply-To:X-Mailer:X-Mutt-Fcc:X-Mimecast-Spam-Score:
 	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Disposition;
-	bh=mEMmlCeAnZbfga0Jz65oZMM2ndj8f0GI/jGsh6nqltc=;
-	b=IXyUh/dC2U2n0NAvXtG7WdGO7Iq9KpBDgYVIbVisOIBnN89eYbP4H/YUOJjSIuF//Tx9
-	 ORVKi75J7DP94sm/+0ytAjxIQcuR1KenDUxADJG+lUSSG3Z50g3EvGIky5AxZvkGI/k+l
-	 oawXJqVBK7sHjWZl8Mlf1Y0I3kPJkl+wJwJXitciKdX/60ijpJiGRJYZGaiOddpq6x1RV
-	 sn+rXfL/hiHRIGgiuxIe0kEd5JwSpBnKRwrFP/bp/uhhmGM/+XKUgE6Od3dnvCAJvivkN
-	 Kbqi+pGGRwkBWAxCQ3cTsQ2s6tJ2hNfSdWKi2dlFz6DiI+7occ47o0AS21pLM12Z1pw==
+	bh=9kKPxwb6umjAQYE3xBv1MhRGVGFr/cGYlk2+LXqiFRY=;
+	b=WzV2VITRgohmMD0ibe18anO3BofOsdQGzvZbfQUxaztkpVstzjcknJqMky7NrRuXiwf9
+	 i821uln5pcqz7iMmfT5ae4FG6Z214SjUjwj2xU1mJalK/Zgm7SQxPvCE90e4DpZy7AopN
+	 BMxTn8N4i4PRVifuaxbZSXQlwD6yg5C+yG3P/JHUNiMNT9fYg59SqevchRooBvZtamHUo
+	 3EI10xXbxDN5qA0L7mVaDWobPec/+pLBo8jCiDl3p0r6AHd/X1BPbUWxFbFObt1FWYuNv
+	 Z1kaD7khrvIyDtDtGTQrJ6ItgPu0tvJaj5wRPoyFtxjhadtYwZkfi2uFSNtW4laRz5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cQhS+ppY;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZeYknPT;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E76606A330
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 14:02:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E76606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9EB606A327
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 14:03:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F9EB606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cQhS+ppY
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VZeYknPT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797256979;
+	s=mimecast20190719; t=1797256982;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mEMmlCeAnZbfga0Jz65oZMM2ndj8f0GI/jGsh6nqltc=;
-	b=cQhS+ppYdeqJCFP6C7g9LwoYDnCW+KN/xmCAQ3MpeEt4rGzDuPijcxc+o5p+V59+mlYFsx
-	+J+xpT43dOdcCqDCsPm8JXyW/cen7cnw7EK3/i0xt1BJEKAXEqzTOUhms5YcvktyoTgWAY
-	G+/Thik9MDX/pF/+8ykiA8Z86FPI6Vk=
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
- [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=9kKPxwb6umjAQYE3xBv1MhRGVGFr/cGYlk2+LXqiFRY=;
+	b=VZeYknPTI8f8hKSxGFxvk3aUYwKk6jxr5az00h7EbPO8QhWOLhT5+fU/qwCFgwjCDggHjO
+	WbtIEiCUPM/zOq326abcZBLif/dTBtfpyoFD8fRFeVxGogvaCCBwtQKOTKHdk6XweJY+yd
+	SPtTAibaj9MDQ77rXuUH/3b0tW4Iq0g=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-299-18ZPqfikNK61IyMZYqg1Pw-1; Mon, 14 Dec 2026 14:02:57 +0000
-X-MC-Unique: 18ZPqfikNK61IyMZYqg1Pw-1
-X-Mimecast-MFC-AGG-ID: 18ZPqfikNK61IyMZYqg1Pw_1797256976
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c55c654be69so5863766b.0
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 06:02:56 -0800 (PST)
+ us-mta-325-M8-0cyQHMBqrZkos6DGtJQ-1; Mon, 14 Dec 2026 14:03:00 +0000
+X-MC-Unique: M8-0cyQHMBqrZkos6DGtJQ-1
+X-Mimecast-MFC-AGG-ID: M8-0cyQHMBqrZkos6DGtJQ_1797256979
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4a68703d177so1980576f8f.2
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 06:03:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797256976; x=1797861776;
+        d=1e100.net; s=20260707; t=1797256979; x=1797861779;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mEMmlCeAnZbfga0Jz65oZMM2ndj8f0GI/jGsh6nqltc=;
-        b=iwF/dK4IA2yxKoBg92jjb2cXEicKijvBq8vLYmNC/DtpF74mL70f0gYzyBfGNgtYs8
-         NCa751N1VI9SzIjFDkepwaL1sOelO5yrw6bxjwCt0P0oYtPa01XO0Xvsa5s1mppcWhyS
-         e/lMRilTD1hGn9/1xin7j+vdPNqatvERLrFqhlRXrSDzvrvHuAKEM3KLRdRpsDg/3vMa
-         juuqF1FNWAIAyELtfEGqJsFYxvSxB6hz8JKFyjEBmjV3Ou2Rf5gC7kbI62fvVGIe2nsS
-         jg+Ikclo1FQIOy4QFsOKX9DO95Q/fkZHiQzAFEz5EK7U77NWahG/AAiMKnk9UbmmgPH9
-         imnw==
-X-Forwarded-Encrypted: i=1; AL+hErFXB72zxRAhtxZsZLTwJZwSay8Q8N0bNRnA9XSLo93DA85azRE4jPQnCSIfot9e29nzyiI8xdrrdSavpxLa0w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEezNXMNaHiwBnDBpyBiFx3pyociwtOG/jyKUtbqmYsD68u6EWq
-	Ys6N+m/AhgtUiv1IgDKJgFv3NClwIsl2b7+K67qaeKh0XkHfJCABD2IkP1D97mxepTPmyx+/Paq
-	NWE05TXwJn+bMSCVUHyaphqS+1U4oKUCovu3xFMYSLYxj5QClaq+/5PRo3gqgVBoxkcq9
-X-Gm-Gg: AZFdTZfYDVHUhz5QiiQBn/Juvw/Frp3VygPgG6z4mq9aunUFdRNdyFyRztH4shKfGHq
-	4irbsAwrmlyUyDB3v+L+awxqfErpwZrwfS8d/ideA4sDlBNL6fTLwqKwrv1xmWPb08OtrmGJPUj
-	mnrrn9KFhrcYTrNFDov6TrtdkDkbfW6Tea/q2L8iR4WGDpNNKd/fMP/BrZi+97mPDPbb8RFD5IG
-	CG+N0S3RPk+THsVWA3dMVP7fZb3lheNOEXMVAImMzCyZAPIPCK5BAv9O+VWXx2tK7v+/bXXXOvJ
-	iAlPTLYv3x5WL6H9AY1UBB7xJAFYsFGuhcUkHPH3brMzAe5wL3J5rnlo/DYw0bei7Nqni8QsPzG
-	/UoYXEnE39KRXiGPNZ/DijzNIqo4=
-X-Received: by 2002:a17:906:5187:20b0:c55:c0e1:ef2a with SMTP id a640c23a62f3a-c5639e8f685mr5681766b.24.1797256975459;
-        Mon, 14 Dec 2026 06:02:55 -0800 (PST)
-X-Received: by 2002:a17:906:5187:20b0:c55:c0e1:ef2a with SMTP id a640c23a62f3a-c5639e8f685mr5570566b.24.1797256963218;
-        Mon, 14 Dec 2026 06:02:43 -0800 (PST)
+        bh=9kKPxwb6umjAQYE3xBv1MhRGVGFr/cGYlk2+LXqiFRY=;
+        b=lz/yzWV+LEktFKvgwdrkGDKccxbyF8fkuJtUs2YHRwp64jsg1+RFXe3aw15eDYpsvw
+         BMfb2erVXLcbFDRvws5Y8qACLwFNa+MA6ms2FrLjMLbu1g0nA2UaRv30hRQUnST/AoAv
+         D9hjaeATxQGzdeHuEZvfKixKOVrQ9mKKGVWOaYqIjPde76C/mOea4vAdXj4bxZ2x6CBj
+         VHtQmvFjt4nlnUjujmtphmIloZ3pfhZIX17TTG032eUAIlebeUu+z2RrNKJFtO/9HSxZ
+         yccccsp6djHL6Uy3mCVa7zHDX3kVo61SQvE9ex3Ra2fPEuV4Vp+b7T+l8ssyW4I3F14V
+         XQoQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOsjNJomIdXGG0qs8m/K6N3hIxt8dESChK9y3yznAcSlzeESkXEgck1iRYijRaV44UUv4jFFYR8O/U/V+8lA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGHwjvS5LiqJJbi1WHPha4xkpshyu+lyq+LGikhQCwTWWGxWTzg
+	SipNObAZxshQDpvQef77CCq44ns6Q+tfS/IMhkaV4Nv2CKoLqEiwP6RZtOICxR/mdnQaxgzGhtA
+	lMJ3frCvio2RXsOzVfcMP7G6e8ld5b5lGTLxKBxRYcuxjMmEIg1Qq3NVHF2Zfgqg5jGVe
+X-Gm-Gg: AZFdTZe6J+gK0eWiTiCtVGrtdhWzlBQs/6yr8B6i9xBfXXao41HQv+ytkQ99cVfJK9l
+	kKSGu8zQZyN2ewOaw0tXqyJj34bCzRzuUX5n2JpI5D11Otnnx0+lqeOH45eRjcCacDXxOt/il1g
+	XLUHmIKbMZyPM/NYBhoCp+kgiIymbUqEjKXRvJqtK8AI5/+nnVfXmBz4Z7e8A4mraIBiEG51Bbj
+	07iqRbv/0a0kPReiNgLV43BGx0eTXn9x6NqDIx39fO1B9o3w0ofKdyLkHKh6eQMu5oMhkmv2d+W
+	Fkw7gPz+JiqoT8bARDo7PpfYc8Fq4YNbWmIW/3cG8/hN3JD010IjdhLChrb/Yhx+0QFQG1pDRgN
+	eDx3lBooxCR4FxNnzsz4dqVdDMPFio+Q0P0Zziu8Msg==
+X-Received: by 2002:a05:6000:2dc9:b0:48f:bf71:2ad9 with SMTP id ffacd0b85a97d-4e4e7fa8218mr12091517f8f.41.1797256979074;
+        Mon, 14 Dec 2026 06:02:59 -0800 (PST)
+X-Received: by 2002:a05:6000:2dc9:b0:48f:bf71:2ad9 with SMTP id ffacd0b85a97d-4e4e7fa8218mr12091393f8f.41.1797256977972;
+        Mon, 14 Dec 2026 06:02:57 -0800 (PST)
 Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d2616casm10464338f8f.50.2026.12.14.06.02.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64a1528b3sm10698111f8f.4.2026.12.14.06.02.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:02:42 -0800 (PST)
-Date: Mon, 14 Dec 2026 09:02:39 -0500
+        Mon, 14 Dec 2026 06:02:57 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:02:54 -0500
 From: "Michael S. Tsirkin" <mst@redhat.com>
 To: linux-kernel@vger.kernel.org
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -105,12 +105,14 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Matthew Wilcox <willy@infradead.org>,
 	Miaohe Lin <linmiaohe@huawei.com>, Zi Yan <ziy@nvidia.com>,
 	linux-mm@kvack.org, virtualization@lists.linux.dev,
-	Ruben Hakobyan <hruben@meta.com>, Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Subject: [PATCH v12 01/11] virtio_ring: add virtqueue_enable_cb_delayed_max
-Message-ID: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
-References: <cover.1796055726.git.mst@redhat.com>
+	"Liam R. Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Subject: [PATCH v12 04/11] mm: add PG_zeroed page flag and buddy merge
+ tracking
+Message-ID: <745dfb0ebae9f8dbb5863e9a6353f708589902a8.1797256779.git.mst@redhat.com>
+References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -120,236 +122,263 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <cover.1796055726.git.mst@redhat.com>
+In-Reply-To: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
 X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
 X-Mutt-Fcc: =sent
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 2hfcqhDOLFx35ND2Cqq0xcwcWePw3irsWKUvnw30PnA_1797256976
+X-Mimecast-MFC-PROC-ID: D4mCHk04xY05lpTsPYOZhebiky3wV45u5x2gYf8xR8E_1797256979
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-virtqueue_enable_cb_delayed places the used event at 3/4 of the
-currently queued buffers, so with VIRTIO_RING_F_EVENT_IDX the device
-interrupts early and often - this is a good fit for drivers that poll
-and process buffers as they trickle in, like virtio net.
+Add PG_zeroed (aliased to PG_private_2) to track pages whose contents
+are known to be zero.  Propagate it through buddy merges and splits.
+Upon folio allocation, PG_zeroed is cleared and its value is transferred
+to BIT(2) in lru.next.
 
-Some drivers queue a batch of buffers and then sleep waiting for the
-whole batch to complete.  For these, an interrupt before the last
-buffer is used is pure waste.
+This bit, in turn, is tested by the new folio_init_user(). If clear, the
+helper zero-initializes the folio. If set, it skips clearing the
+contents.
 
-To fix, add virtqueue_enable_cb_delayed_max: same API, but the used
-event is placed at the last currently queued buffer, so the device
-only notifies us once it has used everything.
+Clear the aliased flag on free so filesystem state cannot be mistaken
+for zeroed contents.
 
-Tested-by: Ruben Hakobyan <hruben@meta.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <32e21059adb6cb1fd08c3f4426a313c77cf450ec.1793057483.git.mst@redhat.com>
+Assisted-by: LLM
 ---
- drivers/virtio/virtio_ring.c | 127 +++++++++++++++++++++++++++++++++++
- include/linux/virtio.h       |   2 +
- 2 files changed, 129 insertions(+)
+ include/linux/highmem.h    | 23 +++++++++++++++++++++++
+ include/linux/mm.h         | 29 +++++++++++++++++++++++++----
+ include/linux/page-flags.h | 15 ++++++++++++++-
+ mm/page_alloc.c            | 38 ++++++++++++++++++++++++++++++++------
+ 4 files changed, 94 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index ab7f38fd05b0a..752090f8e4b94 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -180,6 +180,7 @@ struct virtqueue_ops {
- 	bool (*kick_prepare)(struct vring_virtqueue *vq);
- 	void (*disable_cb)(struct vring_virtqueue *vq);
- 	bool (*enable_cb_delayed)(struct vring_virtqueue *vq);
-+	bool (*enable_cb_delayed_max)(struct vring_virtqueue *vq);
- 	unsigned int (*enable_cb_prepare)(struct vring_virtqueue *vq);
- 	bool (*poll)(const struct vring_virtqueue *vq,
- 		     unsigned int last_used_idx);
-@@ -1169,6 +1170,43 @@ static bool virtqueue_enable_cb_delayed_split(struct vring_virtqueue *vq)
- 	return true;
+diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+index d7aac9de1c8a4..030917cad9b4b 100644
+--- a/include/linux/highmem.h
++++ b/include/linux/highmem.h
+@@ -303,6 +303,29 @@ static inline void clear_user_highpages(struct page *page, unsigned long vaddr,
+ #endif
  }
  
-+static bool virtqueue_enable_cb_delayed_max_split(struct vring_virtqueue *vq)
-+{
-+	u16 bufs;
-+
-+	START_USE(vq);
-+
-+	/* We optimistically turn back on interrupts, then check if there was
-+	 * more to do. */
-+	/* Depending on the VIRTIO_RING_F_USED_EVENT_IDX feature, we need to
-+	 * either clear the flags bit or point the event index at the next
-+	 * entry. Always update the event index to keep code simple. */
-+	if (vq->split.avail_flags_shadow & VRING_AVAIL_F_NO_INTERRUPT) {
-+		vq->split.avail_flags_shadow &= ~VRING_AVAIL_F_NO_INTERRUPT;
-+		if (!vq->event)
-+			vq->split.vring.avail->flags =
-+				cpu_to_virtio16(vq->vq.vdev,
-+						vq->split.avail_flags_shadow);
-+	}
-+	/* Point the used event one entry before the last queued buffer:
-+	 * the device signals when it passes the event, so this makes it
-+	 * notify us exactly once it has used everything. */
-+	bufs = (u16)(vq->split.avail_idx_shadow - vq->last_used_idx) - 1;
-+
-+	virtio_store_mb(vq->weak_barriers,
-+			&vring_used_event(&vq->split.vring),
-+			cpu_to_virtio16(vq->vq.vdev, vq->last_used_idx + bufs));
-+
-+	if (unlikely((u16)(virtio16_to_cpu(vq->vq.vdev, vq->split.vring.used->idx)
-+						- vq->last_used_idx) > bufs)) {
-+		END_USE(vq);
-+		return false;
-+	}
-+
-+	END_USE(vq);
-+	return true;
-+}
-+
- static void *virtqueue_detach_unused_buf_split(struct vring_virtqueue *vq)
- {
- 	unsigned int i;
-@@ -2400,6 +2438,68 @@ static bool virtqueue_enable_cb_delayed_packed(struct vring_virtqueue *vq)
- 	return true;
- }
- 
-+static bool virtqueue_enable_cb_delayed_max_packed(struct vring_virtqueue *vq)
-+{
-+	u16 used_idx, wrap_counter, last_used_idx;
-+	u16 bufs;
-+
-+	START_USE(vq);
-+
-+	/*
-+	 * We optimistically turn back on interrupts, then check if there was
-+	 * more to do.
-+	 */
-+
-+	if (vq->event) {
-+		/* Point the event one entry before the last queued buffer:
-+		 * the device signals when it passes the event, so this
-+		 * makes it notify us exactly once it has used everything. */
-+		bufs = vq->packed.vring.num - vq->vq.num_free - 1;
-+		last_used_idx = READ_ONCE(vq->last_used_idx);
-+		wrap_counter = packed_used_wrap_counter(last_used_idx);
-+
-+		used_idx = packed_last_used(last_used_idx) + bufs;
-+		if (used_idx >= vq->packed.vring.num) {
-+			used_idx -= vq->packed.vring.num;
-+			wrap_counter ^= 1;
-+		}
-+
-+		vq->packed.vring.driver->off_wrap = cpu_to_le16(used_idx |
-+			(wrap_counter << VRING_PACKED_EVENT_F_WRAP_CTR));
-+
-+		/*
-+		 * We need to update event offset and event wrap
-+		 * counter first before updating event flags.
-+		 */
-+		virtio_wmb(vq->weak_barriers);
-+	}
-+
-+	if (vq->packed.event_flags_shadow == VRING_PACKED_EVENT_FLAG_DISABLE) {
-+		vq->packed.event_flags_shadow = vq->event ?
-+				VRING_PACKED_EVENT_FLAG_DESC :
-+				VRING_PACKED_EVENT_FLAG_ENABLE;
-+		vq->packed.vring.driver->flags =
-+				cpu_to_le16(vq->packed.event_flags_shadow);
-+	}
-+
-+	/*
-+	 * We need to update event suppression structure first
-+	 * before re-checking for more used buffers.
-+	 */
-+	virtio_mb(vq->weak_barriers);
-+
-+	last_used_idx = READ_ONCE(vq->last_used_idx);
-+	wrap_counter = packed_used_wrap_counter(last_used_idx);
-+	used_idx = packed_last_used(last_used_idx);
-+	if (is_used_desc_packed(vq, used_idx, wrap_counter)) {
-+		END_USE(vq);
-+		return false;
-+	}
-+
-+	END_USE(vq);
-+	return true;
-+}
-+
- static void *virtqueue_detach_unused_buf_packed(struct vring_virtqueue *vq)
- {
- 	unsigned int i;
-@@ -2724,6 +2824,7 @@ static const struct virtqueue_ops split_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_split,
- 	.disable_cb = virtqueue_disable_cb_split,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_split,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_split,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_split,
- 	.poll = virtqueue_poll_split,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_split,
-@@ -2738,6 +2839,7 @@ static const struct virtqueue_ops packed_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_packed,
- 	.disable_cb = virtqueue_disable_cb_packed,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_packed,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_packed,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_packed,
- 	.poll = virtqueue_poll_packed,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_packed,
-@@ -2752,6 +2854,7 @@ static const struct virtqueue_ops split_in_order_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_split,
- 	.disable_cb = virtqueue_disable_cb_split,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_split,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_split,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_split,
- 	.poll = virtqueue_poll_split,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_split,
-@@ -2766,6 +2869,7 @@ static const struct virtqueue_ops packed_in_order_ops = {
- 	.kick_prepare = virtqueue_kick_prepare_packed,
- 	.disable_cb = virtqueue_disable_cb_packed,
- 	.enable_cb_delayed = virtqueue_enable_cb_delayed_packed,
-+	.enable_cb_delayed_max = virtqueue_enable_cb_delayed_max_packed,
- 	.enable_cb_prepare = virtqueue_enable_cb_prepare_packed,
- 	.poll = virtqueue_poll_packed,
- 	.detach_unused_buf = virtqueue_detach_unused_buf_packed,
-@@ -3289,6 +3393,29 @@ bool virtqueue_enable_cb_delayed(struct virtqueue *_vq)
- }
- EXPORT_SYMBOL_GPL(virtqueue_enable_cb_delayed);
- 
++#if defined(CONFIG_TRANSPARENT_HUGEPAGE) || defined(CONFIG_HUGETLBFS)
 +/**
-+ * virtqueue_enable_cb_delayed_max - callback for all queued buffers
-+ * @_vq: the struct virtqueue we're talking about.
++ * folio_init_user - Initialize a freshly allocated folio for userspace.
++ * @folio: The folio freshly allocated from the buddy allocator.
++ * @addr_hint: The address accessed by the user or the base address.
 + *
-+ * Like virtqueue_enable_cb_delayed, but with VIRTIO_RING_F_EVENT_IDX
-+ * the used event is placed at the last currently queued buffer, so the
-+ * device only notifies us once it has used everything we queued.
-+ *
-+ * Returns "true" if the callback is armed and we can sleep waiting
-+ * for the notification, or "false" if some buffers were already used
-+ * and we should poll instead.
++ * The caller must not have written to the folio or repurposed folio->lru
++ * since allocation: the pre-zeroed marker is only valid until then.
++ * Preserve known-zero contents, but initialize KMSAN metadata that the
++ * allocator may have poisoned. Otherwise, clear the folio if required.
 + */
-+bool virtqueue_enable_cb_delayed_max(struct virtqueue *_vq)
++static inline void folio_init_user(struct folio *folio, unsigned long addr_hint)
 +{
-+	struct vring_virtqueue *vq = to_vvq(_vq);
++	if (folio_is_zeroed(folio)) {
++		kmsan_unpoison_memory(folio_address(folio), folio_size(folio));
++		return;
++	}
 +
-+	if (vq->event_triggered)
-+		data_race(vq->event_triggered = false);
-+
-+	return VIRTQUEUE_CALL(vq, enable_cb_delayed_max);
++	if (user_alloc_needs_zeroing())
++		folio_zero_user(folio, addr_hint);
 +}
-+EXPORT_SYMBOL_GPL(virtqueue_enable_cb_delayed_max);
++#endif /* CONFIG_TRANSPARENT_HUGEPAGE || CONFIG_HUGETLBFS */
 +
+ #ifndef vma_alloc_zeroed_movable_folio
  /**
-  * virtqueue_detach_unused_buf - detach first unused buffer
-  * @_vq: the struct virtqueue we're talking about.
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index f923e42cfd011..0e209190c391a 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -114,6 +114,8 @@ bool virtqueue_poll(struct virtqueue *vq, unsigned);
+  * vma_alloc_zeroed_movable_folio - Allocate a zeroed page for a VMA.
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 9f167950926a1..18f51eedb5b47 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3321,6 +3321,26 @@ static inline void clear_page_pfmemalloc(struct page *page)
+ 	page->lru.next = NULL;
+ }
  
- bool virtqueue_enable_cb_delayed(struct virtqueue *vq);
- 
-+bool virtqueue_enable_cb_delayed_max(struct virtqueue *vq);
++static inline bool page_is_zeroed(const struct page *page)
++{
++	return (uintptr_t)page->lru.next & BIT(2);
++}
 +
- void *virtqueue_detach_unused_buf(struct virtqueue *vq);
++static inline bool folio_is_zeroed(const struct folio *folio)
++{
++	return (uintptr_t)folio->lru.next & BIT(2);
++}
++
++static inline void set_page_zeroed(struct page *page)
++{
++	page->lru.next = (void *)((uintptr_t)page->lru.next | BIT(2));
++}
++
++static inline void clear_page_zeroed(struct page *page)
++{
++	page->lru.next = (void *)((uintptr_t)page->lru.next & ~BIT(2));
++}
++
+ /*
+  * Can be called by the pagefault handler when it gets a VM_FAULT_OOM.
+  */
+@@ -5689,11 +5709,12 @@ int arch_lock_shadow_stack_status(struct task_struct *t, unsigned long status);
  
- unsigned int virtqueue_get_vring_size(const struct virtqueue *vq);
+ /* Mask used for checking in page_pool_page_is_pp() below. page->pp_magic is
+  * OR'ed with PP_SIGNATURE after the allocation in order to preserve bit 0 for
+- * the head page of compound page and bit 1 for pfmemalloc page, as well as the
+- * bits used for the DMA index. page_is_pfmemalloc() is checked in
+- * __page_pool_put_page() to avoid recycling the pfmemalloc page.
++ * the head page of compound page, bit 1 for pfmemalloc page, and bit 2 for
++ * zeroed page, as well as the bits used for the DMA index.
++ * page_is_pfmemalloc() is checked in __page_pool_put_page() to avoid
++ * recycling the pfmemalloc page.
+  */
+-#define PP_MAGIC_MASK ~(PP_DMA_INDEX_MASK | 0x3UL)
++#define PP_MAGIC_MASK ~(PP_DMA_INDEX_MASK | 0x7UL)
+ 
+ #ifdef CONFIG_PAGE_POOL
+ static inline bool page_pool_page_is_pp(const struct page *page)
+diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+index b0ddc652e76cc..39cd5911a2188 100644
+--- a/include/linux/page-flags.h
++++ b/include/linux/page-flags.h
+@@ -153,6 +153,9 @@ enum pageflags {
+ 	 */
+ 	PG_fscache = PG_private_2,	/* page backed by cache */
+ 
++	/* Page contents are known to be zero (host-zeroed or balloon) */
++	PG_zeroed = PG_private_2,
++
+ 	/* XEN */
+ 	/* Pinned in Xen as a read-only pagetable page. */
+ 	PG_pinned = PG_owner_priv_1,
+@@ -686,6 +689,16 @@ FOLIO_FLAG_FALSE(idle)
+  */
+ __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+ 
++/*
++ * PageZeroed() tracks pages whose contents are known to be zero.
++ * Set on free-list pages by the balloon driver or page reporting.
++ * The allocator uses this to skip redundant zeroing.
++ */
++__PAGEFLAG(Zeroed, zeroed, PF_HEAD)
++SETPAGEFLAG(Zeroed, zeroed, PF_NO_COMPOUND)
++CLEARPAGEFLAG(Zeroed, zeroed, PF_NO_COMPOUND)
++#define __PG_ZEROED (1UL << PG_zeroed)
++
+ #ifdef CONFIG_MEMORY_HOTPLUG
+ PAGEFLAG(VmemmapSelfHosted, vmemmap_self_hosted, PF_ANY)
+ #else
+@@ -1189,7 +1202,7 @@ static __always_inline void __ClearPageAnonExclusive(struct page *page)
+  * alloc-free cycle to prevent from reusing the page.
+  */
+ #define PAGE_FLAGS_CHECK_AT_PREP	\
+-	((PAGEFLAGS_MASK & ~__PG_HWPOISON) | LRU_GEN_MASK | LRU_REFS_MASK)
++	((PAGEFLAGS_MASK & ~(__PG_HWPOISON | __PG_ZEROED)) | LRU_GEN_MASK | LRU_REFS_MASK)
+ 
+ /*
+  * Flags stored in the second page of a compound page.  They may overlap
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index a8cac5e01066c..681aa8d2939e9 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -987,10 +987,21 @@ static inline void __free_one_page(struct page *page,
+ 			change_pageblock_range(buddy, order, migratetype);
+ 		}
+ 
+-		combined_pfn = buddy_pfn & pfn;
+-		page = page + (combined_pfn - pfn);
+-		pfn = combined_pfn;
+-		order++;
++		{
++			bool page_zeroed = PageZeroed(page);
++			bool buddy_zeroed = PageZeroed(buddy);
++
++			__ClearPageZeroed(page);
++			__ClearPageZeroed(buddy);
++
++			combined_pfn = buddy_pfn & pfn;
++			page = page + (combined_pfn - pfn);
++			pfn = combined_pfn;
++			order++;
++
++			if (page_zeroed && buddy_zeroed)
++				__SetPageZeroed(page);
++		}
+ 	}
+ 
+ done_merging:
+@@ -1379,7 +1390,7 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+ 					continue;
+ 				}
+ 			}
+-			tail_page->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
++			tail_page->flags.f &= ~(PAGE_FLAGS_CHECK_AT_PREP | __PG_ZEROED);
+ 		}
+ 	}
+ 	if (folio_test_anon(folio)) {
+@@ -1398,7 +1409,8 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+ 	}
+ 
+ 	page_cpupid_reset_last(page);
+-	page->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
++	/* Clear the aliased PG_private_2 bit when freeing allocated pages. */
++	page->flags.f &= ~(PAGE_FLAGS_CHECK_AT_PREP | __PG_ZEROED);
+ 	page->private = 0;
+ 	reset_page_owner(page, order);
+ 	page_table_check_free(page, order);
+@@ -1508,6 +1520,7 @@ static void split_large_buddy(struct zone *zone, struct page *page,
+ 			      unsigned long pfn, int order, fpi_t fpi)
+ {
+ 	unsigned long end = pfn + (1 << order);
++	bool zeroed = PageZeroed(page);
+ 
+ 	VM_WARN_ON_ONCE(!IS_ALIGNED(pfn, 1 << order));
+ 	/* Caller removed page from freelist, buddy info cleared! */
+@@ -1519,6 +1532,8 @@ static void split_large_buddy(struct zone *zone, struct page *page,
+ 	do {
+ 		int mt = get_pfnblock_migratetype(page, pfn);
+ 
++		if (zeroed)
++			__SetPageZeroed(page);
+ 		__free_one_page(page, pfn, zone, order, mt, fpi);
+ 		pfn += 1 << order;
+ 		if (pfn == end)
+@@ -1701,6 +1716,7 @@ static inline unsigned int expand(struct zone *zone, struct page *page, int low,
+ {
+ 	unsigned int size = 1 << high;
+ 	unsigned int nr_added = 0;
++	bool zeroed = PageZeroed(page);
+ 
+ 	while (high > low) {
+ 		high--;
+@@ -1718,6 +1734,8 @@ static inline unsigned int expand(struct zone *zone, struct page *page, int low,
+ 
+ 		__add_to_free_list(&page[size], zone, high, migratetype, false);
+ 		set_buddy_order(&page[size], high);
++		if (zeroed)
++			__SetPageZeroed(&page[size]);
+ 		nr_added += size;
+ 	}
+ 
+@@ -1876,6 +1894,13 @@ static void prep_new_page(struct page *page, unsigned int order, gfp_t gfp_flags
+ 		set_page_pfmemalloc(page);
+ 	else
+ 		clear_page_pfmemalloc(page);
++
++	if (PageZeroed(page)) {
++		__ClearPageZeroed(page);
++		set_page_zeroed(page);
++	} else {
++		clear_page_zeroed(page);
++	}
+ }
+ 
+ /*
+@@ -3140,6 +3165,7 @@ int __isolate_free_page(struct page *page, unsigned int order)
+ 	}
+ 
+ 	del_page_from_free_list(page, zone, order, mt);
++	__ClearPageZeroed(page);
+ 
+ 	/*
+ 	 * Set the pageblock if the isolated page is at least half of a
 -- 
 MST
 
