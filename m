@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287198;
-	b=iTxVGeruvF8uhjfD6uoHfMqoC3TwMbSuqBVkM/U3x8oibAXFP+bN+UIdocYh7o0qOFSD
-	 2krksrOl5DysNDe94J73dJNaxFC1hQGo/6/1dk9fox/6DUKjrDN70O9iMug1bWRA65tfi
-	 9btG3oVvL5A/xBEHuybCduD/CJf/z2EWN1IQwzcV+RFqQ/eISTwiO6G0jptCx1hulThmp
-	 F3mHHFNsukosKwrjdzESa3568w+aEvNrQneivprFJVgtpifHguKEsgdI5U3XQhSCEUJpe
-	 lCXI2VaFPyDi3zbcmOmX+WKTKoKh7GvCWYXYr5t/Rhu7rK44bZCN+GJZ32f/zKcl6Xg==
+	t=1797288534;
+	b=dY5c5jnbQtDSunqqHkt0OlysBjpvrneTfqCxxSK3PNrTRPABFRt8ohcj3jdzrDA8UJVw
+	 9CjUAN+ydoJTUCArMsHEjLG5LqTRx7GaqwavuJzSmoHgOKpD44CKuzGT6YSvs8D4OuPa6
+	 H3HQmGjRIi7aazzqQe/K6uYSSo1aIrqSkmnUoLoFK0EMQcelfZvqjIel7s/zKx55yebmB
+	 6Nrs8sPocA0XtWZHm+/IsYi7kwuH7gDC3uq8h0ubc4e7ISLxJdx9mjFimAH0z4T7+anKl
+	 jfQBHaX1wqdn8N+kiIpRfqwlwTh+D7CqejU3TSXSTJN8jLBRIrHxzAda3hAP4Bflzzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288534;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=NILpHuVBY79S3ng+4hQf/jSUd5VDDgnIxtGEbNjjt/Y=;
-	b=UZ76rWatUfChj/Rw8Kw4dZCLj2fONsaIxa98v5wk6tSqDZmI0Wi19IYybOlXW4Sp3tUQ
-	 gon5DXhxnrvZqamyDfo5DbWf/S6UfMSc3Ql97H1pulyGJ55eNHvN8f7BWpAHI/G83zNcf
-	 mL/HPBXQ6efe0y+C1zJIKQ5AGV32xKMjXs8mqkw97BQvyokNXJRXQ3HTQ1/RmDzKqWs5n
-	 XR1Z6Jfy7gNi4mouqzGktKOgfNaVW/NauGGIcVDKtVX81IilE6laMdkEfN2ixywsPVFaH
-	 ciDCeZmcTV/vElexcMzikAmKt+shIskt0qO5ceHOhuzhGEzoRpRsvoDT9HqvuXWnECw==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+	b=cIZUZlCPMHrtQ3RUGjYJDMnPW81SLgmSFNIl8pkcdtj6EXug168XMsvEw/3WKTmWYnDL
+	 3BMApj1E6HgtnSzVbVu0mpYa5B9WaEjaIR3EDB2Hm3U66/ZIrr5gm4+BZS18602cCVxm4
+	 D4FfDF1scBfqXzcrTDe9TB9aA5TKb6aNizSQdgUuz/BSh8094Zfd3vmyVZVpt7fgiuiq+
+	 tS8W5710ERi9RoU/oKSgXUYzJ66NoR7qzbSUAGKj5YEdBXWvxD+ME5nQ2ybVxxV26pldb
+	 Y7orgaUSKI+7hgEhaNtT1Ig68gpCTOEu1kiSIPyL5x4/aPX2y7dGUqSBhUWTv454g7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XuhEZ3kf;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Igmn/VJO";
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2497D606A31F
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 22:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2497D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B958606A324
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 22:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B958606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XuhEZ3kf
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-383ec96a7deso49346eec.1
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 14:26:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Igmn/VJO
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57fbeb95fe9so138195b6e.3
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 14:48:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797287197; x=1797891997; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NILpHuVBY79S3ng+4hQf/jSUd5VDDgnIxtGEbNjjt/Y=;
-        b=XuhEZ3kfh4YQaaA6rN4nn2bq1z7mqTvrkFNEkBkeGZ/n/b7EfxpW9sNzWw7ZHST1yk
-         DVilUaUzlkSRMIhRzYWdZhIxZpgtZPRYBAkvGD+GHhqcLeNGPYXz7T3g0AL4bmvJX/yD
-         zui+dH+JjdQ89BPcrh3fyfR3k8c4+WWa2d+TlvPvhmYe2yiFWeAybCpS41UWk3JQfLTd
-         kZyQcmpjzhlCIw7LjeYuYrveAoBGGlpgxsVtUyX/DQ4DD8glF3YHt7Fl0w03FErxPvuD
-         TylFVXj4WyaHaaxJTxg2OiDpYKXorYwsIhue/lgC5so5G9cAmVdmfxACVfCxtBw0nVqt
-         arDA==
+        d=google.com; s=20260707; t=1797288532; x=1797893332; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=Igmn/VJObmZcqHQ/vZe0ONnEG3EU24LHR/7FYfx7s3CEuWrTabu0+wQ8iTWxg01f3n
+         hW3OSygEJO5Ri/CfKpbowek/NURm2ljO0OILJ+OyXAsaClfdODRZRryg3noJNsIcf5T/
+         U8GJnk3TU79iqzCZpp7FlRGCOmcbT5/tp78SbXkSTtlo6k+ZVB3yIhPf1pBDpb/lJj89
+         u4LdZWqsR+x7GAnAF+A5GSUS3/zYK8WBpxMk5FT74avbUnWbOGzDEiOItdzvmKRnXZK/
+         /3/0ipDKWQoiPLREIGCuXIOShfJjzHkIwMxFxkjTSwZ0E5Izk+ynbc5GdmguZM6B2RXA
+         TCzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797287197; x=1797891997;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NILpHuVBY79S3ng+4hQf/jSUd5VDDgnIxtGEbNjjt/Y=;
-        b=SKgpCzMYvLiV83Ple2kmVTzgJlnFhYeJyjk1nYhjgO0HS0K24Vtzdb3t/4vxn0EQy8
-         kX5wOJLIaXbfm2I+ZzVQZC0ylQlK5y+PJvrKViVNVHr7aZh0owYhPrverdkAYjkvIbfj
-         CppqbhrJnduKL8jcFSr8qLUsSMFSLjdejjfl27qHcUnvXWSswX2EJ0Ti6liiXSast1+r
-         YVaiT85lk3QMrApPpK+FxSw687XUhSs4x4IXarCwhndzVwb5E9NDMR9MfpowA5kLWr8d
-         ti35LQX1nVPbcZYklRmDU/kc5VKveYHKi1O0PsfJ7HNtucJafysalTwsZldrWMMgJuSO
-         JYow==
-X-Forwarded-Encrypted: i=1; AL+hErFqmM4TCsec9cLVtpOlQS9WGNjq1f1wfrn+XG80UtHfeej9S3ykS28xQDJQkxuLaQATFW9FmW9r5bZZhZLIkw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFCU69eS3977NwHpRxnFaHyPe1VDIUMHrdyA/RpXbbrc4Dz61Qz
-	Eq+vdUUzLrFeX8SyBgfDJyDZBkFgvmle1Uk/DHGjXNQ4QWyT26p8wNQcuNBndp6ThYlPaRtTyDf
-	j+g==
-X-Received: from dybsu24.prod.google.com ([2002:a05:7301:6a18:b0:387:16a9:be02])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2323:b0:36a:31b2:8643
- with SMTP id 5a478bee46e88-38a40b90263mr144730eec.38.1797287196902; Mon, 14
- Dec 2026 14:26:36 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:26:34 +0000
-In-Reply-To: <20261208191342-mutt-send-email-mst@kernel.org>
+        d=1e100.net; s=20260707; t=1797288532; x=1797893332;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=ZkLnXCfe30Ge+1MgNo0yXwhraN1PAoHDHqKRB7qJLy2kCwsGhRdu2qcQNyeP4H2X9f
+         XJdQhtqYZGRoilapxS/R2zfVddZJTLeXlYecUOdo6Jt+NMFRWsR7L+WKcnMlM2Wi4XuS
+         NX7m/4hEsoMtPQY1fvOqDvGpigDUVcDlUKmk0/AgyFrH+cCBOBJcJCRpFNIvC3MAwugv
+         KmRlT0z84SUVfYfQSaZ9jOsrC+kLlUu+mLtrbdLlZPwq/RTSlaH6cQcrFhuYPz2MJygb
+         8MnGMjbCMDPaQgR6UUOzkCeb7GSAIJ+8De0HXKxjQQgDZxblKJOtaUDp6Y1f9QER4oz5
+         5Vkg==
+X-Gm-Message-State: APuU4Z/gYuNOEidxbVjcfhW0pnwZQuKcxmMOEPk0OSdVXYLJN1uhbh+a
+	EB0xuIAF0Wp/bUIyUi2wAK9P6b5OXtyx2P2BuV+hkXJCoo8pCMf6RAMLxpzNXj7HgVeM/BGewzb
+	BVA==
+X-Received: from oihw11.prod.google.com ([2002:a05:6808:90b:b0:534:8e05:a76e])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2227:b0:4e9:7d56:846f
+ with SMTP id 5614622812f47-57fedd406f8mr9238584b6e.41.1797288532246; Mon, 14
+ Dec 2026 14:48:52 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:48:01 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -79,25 +75,71 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261208191342-mutt-send-email-mst@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214222634.2471727-1-elkin@google.com>
-Subject: Re: [PATCH] virtio_pci: clear vqs[] on error in vp_find_vqs_{msix,intx}()
+Message-ID: <20261214224801.2508494-1-elkin@google.com>
+Subject: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
 From: Elkin Cruz <elkin@google.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>, 
-	"=?UTF-8?q?Eugenio=20P=C3=A9rez?=" <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	virtualization@lists.linux.dev, llvm@lists.linux.dev, irogers@google.com, 
-	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>
+To: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: virtualization@lists.linux.dev, linux-can@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, irogers@google.com, 
+	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-09, Michael S. Tsirkin wrote:
-> If a find vqs call fails, no guarantees are made on the contents
-> of the vqs array. Just fix virtio can (which is very new)
-> instead of this mess in core, please.
+virtio_find_vqs() makes no guarantees about the contents of the vqs[]
+array when it fails: transports such as virtio_pci can leave an
+ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
+failure.
 
-Fair enough, please drop this patch. I will send a fix directly for
-virtio_can to clear priv->vqs on virtio_find_vqs() failure instead.
+If virtio_can_find_vqs() fails during virtio_can_restore(), the device
+remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
+subsequent virtio_can_remove() or virtio_can_freeze() calls
+virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
+ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
+
+Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
+virtio_can_del_vq().
+
+Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
+
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
 Thanks,
 Elkin
+
+ drivers/net/can/virtio_can.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+index f67d0bf09681..bcfa53ef0c02 100644
+--- a/drivers/net/can/virtio_can.c
++++ b/drivers/net/can/virtio_can.c
+@@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+ 		{ "can-rx", virtio_can_rx_intr },
+ 		{ "can-state-ctrl", virtio_can_control_intr },
+ 	};
++	int err;
+ 
+ 	/* Find the queues. */
+-	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+-			       vqs_info, NULL);
++	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
++			      vqs_info, NULL);
++	if (err)
++		memset(priv->vqs, 0, sizeof(priv->vqs));
++
++	return err;
+ }
+ 
+ /* Function must not be called before virtio_can_find_vqs() has been run */
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
