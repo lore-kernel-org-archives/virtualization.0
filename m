@@ -1,81 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236641;
-	b=qz3U2kSFHrpJ5/i65l6ot7mXD900jaDSW8UUcNZLqAl+muuYFfEspCuZxZQWMHEl4oFm
-	 22hjX3PBLFaURWYCnA3oZ7kYFDRmwCxg8C9Spgh1KYw6Oyf9hCTVjLl8g//V3IuarFu/M
-	 PgwrjGxnO4ItDP2qSO0kXHFXKHznYEtCgMVE7p7sxtcaInTVcGDHx3n81fDRUyO7l+K/I
-	 z9iZtUhfayAjx5AsN4K9sH+As0QDx6g/uKSgU38R4dHJSDY8yS3gOKoLl0RuKANP1Wi3L
-	 lRf0/yZsJEBWvAFKRAk/HH/KaBn24QropoZjeeSyQ5Bpv5FGVEMGXoGL9CfB6W4MHlg==
+	t=1797236935;
+	b=KbtsBmguz/HWql23S9h9U6+GQtxZXqo5GH7dpZNviR3i7ob9J3TOBdMROwr1Rh5Dwl+f
+	 O/ZYc0wnwTHa7FdnjZ2ZMAIsDJiN1+D9EI6NvfoPRLBCXT49sCPPz7eyFXxnM4PhIAjzI
+	 aoV+Fad5qAx1L6p6pf4bRqu8zdZdnHKcDh7l5bstsTZF1LOuLSUAW27PDWN0FahEO4rgj
+	 aG6FyJnRdE0ofxKiksAmpR0mlRRIL622AhESpCXNdB2jE8mhhQn4ANMOSdGePgy4J73x4
+	 Gpr8InXWmZ/CKFMhR3wKEUk55nYi8PEXYdfljx1qoLm129Ke2ZZGzx5WswO+YWIMZ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236641;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vafonTT8hpdqRT89RJChyCAoqx80v6X3tD91HidICac=;
-	b=S9A2ZOkDX7+3JC2W+sZYEMwK8YQsyBUGVVVruGWgAtODkBfy7yQC4fW5p/BXW3tMngmv
-	 BWJ459/tZmKaRc9UkCM69lTkFCjQND6YVWOtzHJ2MASCYt3iYtP0hkcvocc/Ja35HNd+o
-	 O6u9zKMPShlwtQyPINphs6SEuhwhyhnNXZ5BLoWh4RBdQdY2Byqndo0N71IWezrDm4+JF
-	 ARuprCL2oq1Fj+6qdQouxdlY4fJ3HKP4WUDfnoxibjHnDzF4iySzswnWLBu1JUkb4JvOc
-	 IQnYrV33+vhtgKGyBuLg2bP9xFtKDmyRiW+laHDHdvoiuTbJCMdijSO3i/XNr9kJSig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236935;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:Date:MIME-Version:User-Agent:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=HgOfBFc1Aa5rrQYqwwkWH0e/EC1N3N35q8EWF0/mBQg=;
+	b=xD7N/RG4u0084qerbDsdJSUS6I1kVJRjeEZ76kV1YIdsVWu0mYHlIxBdBUU6Y6rJsrJC
+	 wN1TfvB3/k3zaMCveoGG3cJZooCvIuNnKMr2fvN8QSnBlVWmblBRK26Mvv6FVuM7/1Ipa
+	 iYbVFqSGhw2pGW1vDDWr/Tulv3ILQX9perc0CMcYOpZ7YHB0j2jvbBLCtTeek4ULtje9A
+	 wTsF7rX0yjvaYn4z+tlV6CesmQYRlaGlH9uwFerIymrPYnoItHJpPzezEU2CxCnffsJ8H
+	 GHL8WOKSVsYYHpjhmMo3g4N5LR2NjnUgH4uCDwBN7E3W0qbhCwbUqPsXKz0y7Wye9ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="nYvwT9/a";
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BD3E606A327
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 08:23:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD3E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CBxe7NfR;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD72606A33A;
+	Mon, 14 Dec 2026 08:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD72606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nYvwT9/a
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=nYvwT9/aJM38xITC0F+jPIpNutGTWEq5tDhvRnTVDzVsidYiqRUuLc5X1yswjXP0VUzJRR/lfdi16
-	 kaJVEbKEX9bsS+vXQpK5hR3SrulMx1KDtOX4Lc15EOH1ol6VRFYWE9qsOUbxpbupSPa3Lc60HrE0Xx
-	 SkGWfkJaRTsDIOdI=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b1fa7781d3-9b5c6;
-	Mon, 14 Dec 2026 16:23:21 +0800 (CST)
-X-RM-TRANSID:2ee46b1fa7781d3-9b5c6
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b1fa772188-d70e1;
-	Mon, 14 Dec 2026 16:23:21 +0800 (CST)
-X-RM-TRANSID:2ee46b1fa772188-d70e1
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v3 1/3] virtio_net: restore the MAC address on resume
-Date: Mon, 14 Dec 2026 00:23:09 -0800
-Message-ID: <20261214082314.15115-2-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CBxe7NfR
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V0NQ905584;
+	Mon, 14 Dec 2026 08:28:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=HgOfBF
+	c1Aa5rrQYqwwkWH0e/EC1N3N35q8EWF0/mBQg=; b=CBxe7NfRmkNUJMEo9FA/4g
+	jiti2m2qlSQrUObVWDVJggjCmwwQytRmrnsYDtv+KBbIR9uGzKHeBEo/u40WCf3D
+	2Cyj8swcMlLZD/u3Gi+TrJBRO3JtnbbJPmaRra/iNhnUVNlrI5IIKFCMA6MzyaWh
+	KeKYVLeOAbkKVTonWQtVPKNJQ06ZBEE2NNN8524LrXPjPMRP996g3XuCVpSPhbTQ
+	rt5KCDi3yQ3tSqrhBnHv1cdTjUjkiwyt36JvqJL2IKVZylTbpoxUxg8DzdTSa0VB
+	yAlHQTEphbKtFy5d+mK24EWxBkcO4dCZi17iy1p33RaEDDiHLwZ+dQM2EgR0C3Kg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb7v2s-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 08:28:52 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YGI21671464;
+	Mon, 14 Dec 2026 08:28:51 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3gv1qt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 08:28:51 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE8SoTt17171024
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 08:28:50 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 12A305805A;
+	Mon, 14 Dec 2026 08:28:50 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3C5B95803F;
+	Mon, 14 Dec 2026 08:28:48 +0000 (GMT)
+Received: from [9.111.56.131] (unknown [9.111.56.131])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 08:28:48 +0000 (GMT)
+Message-ID: <4672374b78fc4bea2d2b8c6ba9dfee11d79ec6af.camel@linux.ibm.com>
+Subject: Re: [PATCH v6 0/4] PCI: Fix isolated function probing and enable
+ ARI for s390
+From: Niklas Schnelle <schnelle@linux.ibm.com>
+To: Bjorn Helgaas <helgaas@kernel.org>, sashiko-reviews@lists.linux.dev
+Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
+        virtualization@lists.linux.dev, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily
+ Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger	 <borntraeger@linux.ibm.com>,
+        "Michael S. Tsirkin"
+ <mst@redhat.com>,
+        Eugenio Perez <eperezma@redhat.com>
+In-Reply-To: <20261205173221.GA978088@bhelgaas>
+References: <20261205173221.GA978088@bhelgaas>
+Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
+ keydata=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
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 09:27:47 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -85,135 +158,63 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 2AAKZG3xWuXEBd5u03ZHEQIzU3a5cOga
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1fa8c4 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=NEAV23lmAAAA:8
+ a=VwQbUJbxAAAA:8 a=ssfp15JSfHy3eVsYLn0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX1brymRWMDkdG
+ AhuMK33oPCIPG/xpMySZrfUxjMnQCdG1yPLiDoTuR25GXlK7LEzaFprCZQQf60ETuEIHsON28Wy
+ a0J4OS3eht9kTQYxdkLmmp8KRW0tQc1F/HAF88yAIrUzE2xzFOOrnEC5Y4XCVsa2doeoJiZgztm
+ OnsubctJ4WbVPjYEQpuX58YWbekjEftd0O4GIrvDlrdgYzOL1eSrpR4ODE3m3ZscaBsSfR98TX+
+ y3RccyNZUQHZfDoSYE3DLfnodk7JvSRyQnzVn2sw4rVbNtDX5KOwzfPrQMmePRhLEYUdKcdXEai
+ iOK7VybQhz9CT7Th+4X+o+NX+YzzFcxbL+7NTuaRgLqW6luVm8YOyiJTYBg+Wd/SsSWaJeaycc0
+ BnjSqs5B2dL92uOl1cNXsBo+IFdGKuxRcsagPU6YLZqqeVzkBCM/5hIRlOXzXD0tlp4ifPUR3J6
+ m7LE+GkLyQr3hxGIL2Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzMSBTYWx0ZWRfX+VCbhksYVNGY
+ 7VlWxPD3skke1ifkJJIpcEK1nO9a++G4Nzq1X+6oE6vforrAgl27X9IIu0+BUaot4j4LYuD1biO
+ qwe2WtkiQfDoPddPyjf0bcaQfgw3Lik=
+X-Proofpoint-GUID: 2AAKZG3xWuXEBd5u03ZHEQIzU3a5cOga
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140031
 
-Suspend resets the device, which puts its MAC address back to the
-default. virtnet_restore() doesn't send the user's address again, so
-the device drops unicast packets for the interface. Since commit
-123470748205 ("virtio_net: atomically disable rx mode work") this shows
-up right after resume; before, QEMU's device stayed promiscuous until
-the next rx mode update and hid it.
+On Sat, 2026-12-05 at 11:32 -0600, Bjorn Helgaas wrote:
+> On Fri, Dec 04, 2026 at 03:25:42PM +0000, sashiko-bot@kernel.org wrote:
+> > Sashiko has finished reviewing this 4-patch series:
+> >=20
+> > - Patch 1: no issues found.
+> > - Patch 2 ("PCI: loongson: Handle missing function 0 explicitly..."): 1
+> >   potential issue (1 Low)
+> > - Patch 3 ("PCI: Fix isolated PCI function probing with ARI and..."): 2
+> >   potential issues (1 High, 1 Medium)
+> > - Patch 4 ("PCI: s390: Handle ARI on bus without associated stru..."): =
+3
+> >   potential issues (2 Medium, 1 Low)
+>=20
+> Let me know if these are false positives or if you've already sussed
+> that out in previous postings.
 
-Send the address again before the queues are enabled, using a helper
-split out of virtnet_set_mac_address().
+Hi Bjorn,
 
-Found by code review and reproduced in QEMU: after setting a new MAC
-and an s2idle cycle, unicast ARP requests got no reply. With the fix
-all are answered, also with S3, hibernation and legacy devices with and
-without VIRTIO_NET_F_CTRL_MAC_ADDR. The virtio_net selftest passes.
+Sorry for the late reply. I was out sick for a week but will get back
+on this now. From an earlier look it will take a bit of time to
+evaluate Sashiko's findings as I believe there are a few special cases
+where I have to dig deeper e.g. pciehp_configure_device() using
+pci_scan_slot(parent, PCI_DEVFN(0, 0)) which doesn't matter for us on
+s390 but could in theory matter for jailhouse. Though judging by their
+GitHub[0] that whole project seems to also be defunct, so not sure what
+the priority is there.
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 63 +++++++++++++++++++++++-----------------
- 1 file changed, 37 insertions(+), 26 deletions(-)
+Thanks,
+Niklas
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 1cd64f9e12e7..cb336f9cc5b3 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
- 	return virtnet_send_command_reply(vi, class, cmd, out, NULL);
- }
- 
--static int virtnet_set_mac_address(struct net_device *dev, void *p)
-+static int virtnet_send_mac_address(struct virtnet_info *vi, const u8 *addr)
- {
--	struct virtnet_info *vi = netdev_priv(dev);
- 	struct virtio_device *vdev = vi->vdev;
--	int ret;
--	struct sockaddr *addr;
- 	struct scatterlist sg;
- 
--	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
--		return -EOPNOTSUPP;
--
--	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
--	if (!addr)
--		return -ENOMEM;
--
--	ret = eth_prepare_mac_addr_change(dev, addr);
--	if (ret)
--		goto out;
--
- 	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_MAC_ADDR)) {
--		sg_init_one(&sg, addr->sa_data, dev->addr_len);
-+		sg_init_one(&sg, addr, ETH_ALEN);
- 		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
- 					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
- 			dev_warn(&vdev->dev,
- 				 "Failed to set mac address by vq command.\n");
--			ret = -EINVAL;
--			goto out;
-+			return -EINVAL;
- 		}
- 	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
- 		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
- 		unsigned int i;
- 
- 		/* Naturally, this has an atomicity problem. */
--		for (i = 0; i < dev->addr_len; i++)
-+		for (i = 0; i < ETH_ALEN; i++)
- 			virtio_cwrite8(vdev,
- 				       offsetof(struct virtio_net_config, mac) +
--				       i, addr->sa_data[i]);
-+				       i, addr[i]);
- 	}
- 
-+	return 0;
-+}
-+
-+static int virtnet_set_mac_address(struct net_device *dev, void *p)
-+{
-+	struct virtnet_info *vi = netdev_priv(dev);
-+	int ret;
-+	struct sockaddr *addr;
-+
-+	if (virtio_has_feature(vi->vdev, VIRTIO_NET_F_STANDBY))
-+		return -EOPNOTSUPP;
-+
-+	addr = kmemdup(p, sizeof(*addr), GFP_KERNEL);
-+	if (!addr)
-+		return -ENOMEM;
-+
-+	ret = eth_prepare_mac_addr_change(dev, addr);
-+	if (ret)
-+		goto out;
-+
-+	ret = virtnet_send_mac_address(vi, addr->sa_data);
-+	if (ret)
-+		goto out;
-+
- 	eth_commit_mac_addr_change(dev, p);
- 	ret = 0;
- 
-@@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtio_device_ready(vdev);
- 
--	if (netif_running(vi->dev)) {
--		rtnl_lock();
-+	rtnl_lock();
-+
-+	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+
-+	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
--		rtnl_unlock();
--		if (err)
--			goto err_destroy_pools;
--	}
-+	rtnl_unlock();
-+	if (err)
-+		goto err_destroy_pools;
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
--- 
-2.43.0
-
-
-
+[0] https://github.com/siemens/jailhouse
