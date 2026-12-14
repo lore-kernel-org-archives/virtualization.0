@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231913;
-	b=oTXySaNWoMfBV2BfTMz8E79jCQVrT8C+yBynwTo+IREZw7pH1LX7ACCLzNrB4LJToWDK
-	 w6k6CdhnGKxu/eyKdvTwU8Ja0JBfS2PaTERDDRNPoetjn/8kCYi2bqkumt0gF6a1Y72Fw
-	 KcscNYMI43YLXjWnX69RK9+xNo5QphTCc5ZPKHd9zJUSvguAx89LYIrQi/e4HpHvIV6+F
-	 xn0ca3pKQ9mVMXYyECGl8OVO7LL/KZplz/ggK9Rh/zayrEhQwx0Tz8/RS2Q1mDQDV4kt8
-	 pJMYR6UNt5BfQFlk7QbgzyFDVB7Qw0+q+U6JBhEF90+vy4aQTTtsqtParlEMTzYSdow==
+	t=1797231920;
+	b=JMnVsEzKEPWi9fMGeuFFU8+2cMqa2zPGRFn+G8ALU8oXW2xB3wA//accefKR5OyWqj1o
+	 RK7CdFjpAqytYkbtDEv3Q/jl43I07LdlOAjtpFPOPeyoQsycUxoCdC5NDcyfnn1eeZTRP
+	 w1gJ35CKE5v0z2mv+HiHTDwkxI8gTBduoVbcQacdfOquSdQpoHIYe4sid5VIE9Nl628xg
+	 TN+tT32qOv4qK/DYpkLv8Rz6dEZAjtBiF7ynX0QRA/R4oANgRA+WSTefqr/rdaoXC7MWW
+	 Sw8m6FOVAqTyoFu7rElmOftGCpTuIwOwza8jJ/C5I1KWFHBW69IREydkOcSLgLlsnuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231913;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mLp0Ndc8SP4B+xoi4Vff7zyvRJeqLFzOpuZhaC6d6xM=;
-	b=xERJgTyF+8zJJhqSwIHxoaKWYpbcDkghA2n4Vdlb9mLQt0GBF2CeeKOKD6tluoG5ts1Q
-	 XQP/rZvCoCgodiA3MT4mR8G1MUeUZU3YDVohNXR1Aqc3pvYeVdm6WPFXxUv56SaMWHm5w
-	 wEt33VkiNzczF7uJ2JvqO0H2yBmEQvqvdyY00jJ2GUyuKJuVBqxDwNBrD46rrrvLqw8VW
-	 6Wy3YjLhlT7QnbToBn+e22Nyxr0N+xjBy7gSXXjDR4VUBDJJlxxFp/wh1hlUBks5UNUCW
-	 K75RtxSQHGyV/CV2I4zPacVbpR/abH0kQu7VG+seXZHzLky3ZUR9vAIwUr7QgtYBIow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231920;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Dy+yJ7c30WSJO8JUK7RZd0rZ078eRE9V8g+FM0l91kk=;
+	b=b+LkFwurnre2fvMSegwlCYWxAkDvMR12yMecWoK8cLN2MEkFCcfy3XOaOnRasns5Mp8C
+	 yvmlL+zdtOPDLnyo2/NpUuko9A5p7UccLi9oImCmTv5eAP9WWiVmc8RCpFCCcd+LGkVzp
+	 xY8fBG1a3d6CPD2loPFnygQ5Ue0zNfcnJnZJc0UO7rLWzo0SJR1+02mNRt+WzcPc0JFPs
+	 9M+hlE52IIeJb3FQ6g+gPWw02OIlFEdsbqChXw6fVOc35XhTvub0w2NoJAhZhKwnzyd/l
+	 utuG/nBqZICylplGCafmDtmuH+AHz/d3J7JJKcNEHBOtsiVsQvGQqIIYIg4nXDYV1/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=CSCYJ33J;
-	arc=none smtp.remote-ip=93.77.172.68
-Received: from forward104e.mail.yandex.net (forward104e.mail.yandex.net [93.77.172.68])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amfxQ16c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154C0606A31D
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:05:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BD3606A31D
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:05:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=CSCYJ33J
-Received: from mail-nwsmtp-smtp-production-main-83 (mail-nwsmtp-smtp-production-main-83.yp-c.yandex.net)
-	by forward104e.mail.yandex.net (postfix) with ESMTPS id AD3B4C0546;
-	Mon, 14 Dec 2026 10:05:03 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-83 with ESMTPSA id 25RpD80cxCg0-NgIsfjS5;
-	Mon, 14 Dec 2026 10:05:03 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797231903; bh=mLp0Ndc8SP4B+xoi4Vff7zyvRJeqLFzOpuZhaC6d6xM=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=CSCYJ33JPhvRs3YPCuJ1YTh/E/IEu1dKZSzMqqeOTbv3UlW9g0B5/UpgaYrq1GxaA
-	 3uHh1T9cAaBWNDgHtDRw/eIVKANDRLIIe0/aPywW/KEwvb1Nd/PllPYWJulJtkUJAy
-	 XX7tWMSkDF4SFZoK5xlguihVxE7aYHm7fpwDKP0A=
-Authentication-Results: mail-nwsmtp-smtp-production-main-83; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: virtualization@lists.linux.dev,
-	Dmitry Antipov <dmantipov@yandex.ru>
-Subject: [PATCH] vduse: prefer mem_is_zero() over custom helper
-Date: Mon, 14 Dec 2026 10:04:55 +0300
-Message-ID: <20261214070455.1471287-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=amfxQ16c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D0D1F01563;
+	Mon, 14 Dec 2026 07:05:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797231919;
+	bh=Dy+yJ7c30WSJO8JUK7RZd0rZ078eRE9V8g+FM0l91kk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=amfxQ16c8E6xejYXRuKS6MjF8bf9I3jcAFIq8zyBuDOmqBmOpblmvmkaG2r1KTREv
+	 Ud/UmQeQpfxXX2O91AvqTaHbo18gM7cvClgjIAcKcZL1OaE7xfDO+2S9kDcR1i3OUz
+	 8lSsofapWQ4tsmCD5KB4JQoR5z5mW6Iy9CD614fQ7BSGcSg/jKNqi7Lj+S5zXo23qS
+	 eSN4uVUzv2P/DylaGzxbZM6qK+HBZTn8awVP0sehFHByrMCrY8cg4HDQwTjW3ddmv3
+	 lDPXFSqTrXABB0SD7WPpryuw0XlnbjehaPm9WQOHMbDdGrDF0mLC6ZJ2YpyllQ8COL
+	 Q/n3twLJLVNeA==
+Message-ID: <sashiko-outbox-267952@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] vhost-scsi: serialize TMF worker flush with
+ VHOST_FREE_WORKER
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jia Jia" <physicalmtea@gmail.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261214065000.13671-1-physicalmtea@gmail.com>
+References: <20261214065000.13671-1-physicalmtea@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,108 +61,31 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 07:05:19 +0000
 
-Prefer the convenient mem_is_zero() over custom is_mem_zero() helper.
+> vhost_scsi_tmf_flush_work() calls vhost_dev_flush() from system_wq
+> without dev->mutex. VHOST_FREE_WORKER can free a worker while the flush
+> uses a pointer obtained from dev->worker_xa, causing a use-after-free.
+>=20
+> KASAN reports the stale mutex access in this path:
+> BUG: KASAN: slab-use-after-free in mutex_lock+0x77/0xe0
+>   __vhost_worker_flush
+>   vhost_dev_flush
+>   vhost_scsi_tmf_flush_work
+>=20
+> The worker was allocated by vhost_worker_create() and freed by
+> vhost_worker_ioctl() before the TMF flush re-acquired worker->mutex.
+>=20
+> Taking dev->mutex in the TMF work would deadlock with vhost_scsi_flush(),
+> which holds that mutex while waiting for in-flight TMFs to complete.
+> Use a per-device rw_semaphore instead, with readers covering TMF device
+> flushes and writers covering VHOST_FREE_WORKER.
+>=20
+> Fixes: 59b701b99e2d ("vhost-scsi: Use system wq to flush dev for TMFs")
+> Signed-off-by: Jia Jia <physicalmtea@gmail.com>
 
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
----
- drivers/vdpa/vdpa_user/vduse_dev.c | 26 ++++++++------------------
- 1 file changed, 8 insertions(+), 18 deletions(-)
+Sashiko has reviewed this patch and found no issues.
 
-diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
-index f953353b50b4..b78f352ed40e 100644
---- a/drivers/vdpa/vdpa_user/vduse_dev.c
-+++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -26,6 +26,7 @@
- #include <linux/vdpa.h>
- #include <linux/nospec.h>
- #include <linux/virtio.h>
-+#include <linux/string.h>
- #include <linux/vmalloc.h>
- #include <linux/sched/mm.h>
- #include <uapi/linux/vduse.h>
-@@ -431,17 +432,6 @@ static ssize_t vduse_dev_read_iter(struct kiocb *iocb, struct iov_iter *to)
- 	return ret;
- }
- 
--static bool is_mem_zero(const char *ptr, int size)
--{
--	int i;
--
--	for (i = 0; i < size; i++) {
--		if (ptr[i])
--			return false;
--	}
--	return true;
--}
--
- static ssize_t vduse_dev_write_iter(struct kiocb *iocb, struct iov_iter *from)
- {
- 	struct file *file = iocb->ki_filp;
-@@ -454,7 +444,7 @@ static ssize_t vduse_dev_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	if (ret != sizeof(resp))
- 		return -EINVAL;
- 
--	if (!is_mem_zero((const char *)resp.reserved, sizeof(resp.reserved)))
-+	if (!mem_is_zero((const char *)resp.reserved, sizeof(resp.reserved)))
- 		return -EINVAL;
- 
- 	spin_lock(&dev->msg_lock);
-@@ -1513,7 +1503,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 
- 		ret = -EINVAL;
--		if (!is_mem_zero((const char *)entry.reserved,
-+		if (!mem_is_zero((const char *)entry.reserved,
- 				 sizeof(entry.reserved)))
- 			break;
- 
-@@ -1591,7 +1581,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 		}
- 
- 		if (config.reserved1 ||
--		    !is_mem_zero((const char *)config.reserved2,
-+		    !mem_is_zero((const char *)config.reserved2,
- 				 sizeof(config.reserved2)))
- 			break;
- 
-@@ -1687,7 +1677,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 
- 		ret = -EINVAL;
--		if (!is_mem_zero((const char *)umem.reserved,
-+		if (!mem_is_zero((const char *)umem.reserved,
- 				 sizeof(umem.reserved)) ||
- 		    (dev->api_version < VDUSE_API_VERSION_1 &&
- 		     umem.asid != 0) || umem.asid >= dev->nas)
-@@ -1709,7 +1699,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 			break;
- 
- 		ret = -EINVAL;
--		if (!is_mem_zero((const char *)umem.reserved,
-+		if (!mem_is_zero((const char *)umem.reserved,
- 				 sizeof(umem.reserved)) ||
- 		    (dev->api_version < VDUSE_API_VERSION_1 &&
- 		     umem.asid != 0) ||
-@@ -1731,7 +1721,7 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 		if (copy_from_user(&info, argp, sizeof(info)))
- 			break;
- 
--		if (!is_mem_zero((const char *)info.reserved,
-+		if (!mem_is_zero((const char *)info.reserved,
- 				 sizeof(info.reserved)))
- 			break;
- 
-@@ -2210,7 +2200,7 @@ static bool features_is_valid(struct vduse_dev_config *config)
- static bool vduse_validate_config(struct vduse_dev_config *config,
- 				  u64 api_version)
- {
--	if (!is_mem_zero((const char *)config->reserved,
-+	if (!mem_is_zero((const char *)config->reserved,
- 			 sizeof(config->reserved)))
- 		return false;
- 
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214065000.1367=
+1-1-physicalmtea@gmail.com?part=3D1
