@@ -1,102 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797270042;
-	b=Uk9FlY4BBstZckXnnfG4e3Sd/IRA1PJVhn6zJI4mZTZwYgAsFefMCu7u1HNucAmpEW/5
-	 FiKuwjmvQSxQstfkN019HyUJ6PvCNVJQVGhV1kmZmlWg7eWcz5N0dCq0sFkrDoCJOY+Mg
-	 bXjHQ+qXZKdN2CVjYQlWdHR8OVmbs3LYQK7u9kRxcUimUXO8gGW/XHSQQpy45IOIguHAk
-	 WuhLVfl04gK07SiIqIwUzzjgcsPmOM2N8yt/kGhsYeLc6MTX5Lk8ahi5q8l1D820ABTXU
-	 xDS4ygtde55+g0BJOm0rsFtgMoe2f0fzOdR0KvBbbJl/I7OpiJb3qIwA27vqt2PZfrw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270042;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797270707;
+	b=Wz6AZ5XDnH+bAscpBtHb3dKJX+jsI+YabV+ME7u2JCcvINpEQbS3OPhaJGtPWfmsOy/y
+	 J3EdF/3+4wf/aEMmfudkJMk7GmwyClycp4e06AgEHLE/LIjhpmNbYU5lHX8x5Fj82Ii/w
+	 dM0xxaeJpVjO2vy9MXEVR5yvMTPYJqs4Q0sUpLzGZbECK6msZcfPGU4lUEIB1rZYYLNY5
+	 FI8pUEvPwdBkd8GNSMmrpZvBplN8wJn0eOxnnx9MZ3GkGrAbybHUd2xP82jVrBFFPdqjk
+	 1PvONoJheRRW0rY6SwewB5b6Ch5ruiXHrp8HkNuAQurnV92cmuZUcSNr+TXUWXCBQjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270707;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DdQuDG6UXm8JsE6tvBgLLkIpd0XXKKwCepWLUTGI6IE=;
-	b=CL9tqGv+ehjb2SlHP2cuC6ony/GJtLGCIwixtpS+yOln6sjIt9v2kmVyFcIhj2zZe6EC
-	 O3TStlKEP2I6dtSg24VsaNLJho8EqYmVaG5jhvuM4wYjIaZf5zmhqw877TAw2L1wIqKxm
-	 IT5qEm5FbXcUL2UN1jQdhtHTjULJsVlQBK3FcA0U5ADKKVKFHB7g8Bgse6Pez/AE+8yM1
-	 73a+c/mInKtCsEJmemijEZB7MLvUgi1QKe1GsdXwH4xBdzk/4HqGuEoiPKuUXFGeyqNiA
-	 i1DjN1o6WTVLJkX9RzbdXLcVgBDVAgBPKYOLew2qalFtBY4w9aQuyV6DY4s6RN4WkTA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P+Yji3nG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=pMAwP9Y3++Ka8AK0tr8pZJs5vkry6jz69LAJcMzpgBQ=;
+	b=JCpiZt3CH8pL3d7WiEryyEr4cr/U+nlWkuTLDvgGBmo86XKH/RSnNf3BuX2vBt3fzIES
+	 0xjl5Axb3xPtaf1fIZuxBTtpmUMzZcAlXOWjFTIhW+z21WCFvUmtkPmI2EmiF0nzkr7GQ
+	 k/OOn7l4qr47uGmAGpl/v56a95hwPBfhqEZRyGhzjhfBisaSKqKT+nPrDGrM6GneuO0KY
+	 qcsoS1kwJLzIihlGL5i+iRCGJYuRn+YtjmDknRpzEY0kEmvIg069yaVqn5v7DhU0QGDhg
+	 pN6b/T12lvY7ZRlIoktpmCreYcIBlplw5OK0q5kflTtqFzt1KWeGZK9Wv/Zv9jAVvOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uc9eTcIQ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0167B606A327
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 17:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0167B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560B7606A331
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 17:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 560B7606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P+Yji3nG
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4911df1e196so1919903fac.1
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 09:40:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797270041; cv=none;
-        d=google.com; s=arc-20260327;
-        b=suLLpOCygx89U7AF9aH1j3YTkSmlhKCImzoRnlYYLJ+WRfOEER/+EdNJcLsgWXxzpW
-         y3ij7UP6kdqe/PqXNPp/3VtOlVr6vHVlZdEv/11/DzfPYa5plGovdX2dUSTnOxBVN3Br
-         8Yx2SY0O1iIWhkzEqVfuHPb/GAngWoEMwlPHy9LOh8gMtBLlh7geSRajSgbN1bWr77fk
-         7vhKLNZLf/t0DonvPWPZjVnqVnkD9XrLB/4lamR5ZEYOMuVUUrb+1W3bzGHvxoho43as
-         D2WcBXdJCZGd2z65KXuVJrHUFPqZHGgKsSl8k67dOycDsArZSGGgumjSfiJwpDR2PgM6
-         lFeA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DdQuDG6UXm8JsE6tvBgLLkIpd0XXKKwCepWLUTGI6IE=;
-        fh=fruPMFKTe7hixWx2QYQPLDcnVKCMUGohPrX1ZI36aPE=;
-        b=PWKk4sUYTff41Zr4qkC6IaDifPJ0sTOTSXbpO5KZP6f4ls06VVj0x33R3Lji8fvDqx
-         o9Bth0bk3g2rujQNmnreRVepLOqpHVPsw7l/xzW6HT9RoGFJ/vgOz4qKVUsWaFTNfxyW
-         Wh7UvKOzywwWzpgUsPC0uTYsEdlwk7+Rpf0YsG8RiPdBFEttQIS58TwSs6QMn8u4xsMp
-         eKT/ZqZPIoLusne70oxghFLURrW+UtcmOm5nJz5ioTD4xiUqkF0ulrLfhhlORUO+8eUF
-         ihNgOrWNBtpwpdUiDVWZAaLbsQTBbY/n0cnqQYjgIxHXM8sw8e32oN1y4MmV6CNFVZs7
-         WSVg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797270041; x=1797874841; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DdQuDG6UXm8JsE6tvBgLLkIpd0XXKKwCepWLUTGI6IE=;
-        b=P+Yji3nGebIlzR0ZCvNFYqjeNLQmOWgZ1ag4Q7bA9QDfgH5/TOTIdBn1/UqLvJtxV1
-         gw89NR++HVKGtFYbSzoiwAYWkK81z0HV8MIrzpNNGZ/G/eFwdyJnb64yAn4LDaoG31r4
-         JaguH7HjBOTAFBaHHmwAsPcbyXTCSd8hqZh+TYhIwgpw2nA9WDkBp5yN8fMlQXlW1oOJ
-         a85EEO7c+2BX+HtUEW71FPy0G5gb3Ucfa8NvLb4ZNQtu6LFwxkVx80X8CD0NnSI7ykKJ
-         EU1zVgBkH/+7zN8x6E2vhoXrLEePAYWihCyQ2yD8Bxu/BVB04HXGvgQn6QZ+QO50uMyO
-         rKFA==
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uc9eTcIQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797270699;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMAwP9Y3++Ka8AK0tr8pZJs5vkry6jz69LAJcMzpgBQ=;
+	b=Uc9eTcIQL1VSjeFYJWF0PTfZi5CtOhK3/BjqBXEiSeW7P2aRDxnuUBJ0fhJxeMA05XIJAD
+	rB23+Gllh4MZcrQzVMaigKVyylcSFB54848S/rOji4Uaz4ooPIQMa0Vzh/ovpuwUmt3qX7
+	XXu1GuOrWrTn62JdR1XUcSNnbCwxD+E=
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
+ [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-539-ZNIcDul7NMO3uoc6BLY_UQ-1; Mon, 14 Dec 2026 17:51:33 +0000
+X-MC-Unique: ZNIcDul7NMO3uoc6BLY_UQ-1
+X-Mimecast-MFC-AGG-ID: ZNIcDul7NMO3uoc6BLY_UQ_1797270690
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c55f02be983so84769766b.1
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 09:51:32 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797270041; x=1797874841;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797270689; x=1797875489;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DdQuDG6UXm8JsE6tvBgLLkIpd0XXKKwCepWLUTGI6IE=;
-        b=Cmuv9a31lQhN90Z2poqT1h7aG8B7CkFNNgmNVbs61u6r7275VEiVYul8UdoDI6SfHv
-         FcQKMeTATsS5wUjZnEByPEIjCcf2ByWDscRqQfGyxW0mFU+NTHeEMdkoacQxgxKBQWOI
-         guF99XYkVe9MFQ+r3InlMek+2RNg37tkHAW5Z5MAMLFWjcaW066cIiNgsrI7tri2QlhB
-         v1t0bq9GJKldUWDThPftpjoc/vc8WNKBrbMjBl9REzY8o+l3AjiIaJUBH5WwbWgpPnlL
-         O/RQm5JN6HBbJFbukYmiQVxk/j9xFL2XpE/gJSO+iSYMocMsaug7lFlmZQn3PcpRbjVC
-         aMDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSLHuR02etZM1x61ex8pVZ8RqfE58uP6KYJNA7+lgyVMyNC/z6GaV3qQOnxglETHQijQ2edbOj4pGkOSXh4w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGjxsLhv6zE2npQoT0HehV0woqIJhTZ5rW3x7ZnY7Cytgr4AYtL
-	q1NB0dWLbfl31VpU/wpYCB3GSR5tBAjeiTpEZZB0zNIAy9NVL+5m1UYOn2DFDyO+JWWwdwDdkPr
-	Y3jpLgVD58TpgtrhA/PpPN3iENRyh4Hv5EbQY0bYIFg==
-X-Gm-Gg: AZFdTZerXwsvGnDFkiyF+CjOwuTFuH5FZFSYyriZEcdEDThl/6/Z44l0DV6W/3vuStB
-	z59+rdEFJhmpc1PzTPKSlTt58FZ7i2k9yTAd+cQh8oYhgy4WlYyou9a3oK19OcaytM1IFOkqdQr
-	J+zLEbuOrD/5tae4ZISM5RKmrcFYKyD+fn7kVp+3GG92uKBFQp6xPSELCxe2BBk9X/Y0HH48qH4
-	flJUre8DRxuvIPwBABM9mmR6ilKkBfUCDud0NrH9UQ7nF5yeFD2GzCHyYXP1WcxWiaGlgNN3nm9
-	rq8sgssSBldz0A/ZQhgGXbA47wD6it0PCaUMKBaIstHKZ+9xbAuilKoW1DgCKXn+Jb5b9Gu2p27
-	2xboyYwsh5Noi4iUsMKS7BRKDC4gveMA3fmM73QmHhYF6pY0Rbt6pglUl2dTsNbOmQrsvo79S+I
-	+CVY8CNuAPDvzGbSdXufOJJf/PGTDWWwln+3cbNjAx4KmalQV+TiRKj0qRSJh5JBLKcEecr0zsR
-	PQ=
-X-Received: by 2002:a05:6870:506c:b0:4a7:2473:8688 with SMTP id
- 586e51a60fabf-4feee081d2amr6046848fac.5.1797270040815; Mon, 14 Dec 2026
- 09:40:40 -0800 (PST)
+        bh=pMAwP9Y3++Ka8AK0tr8pZJs5vkry6jz69LAJcMzpgBQ=;
+        b=09EEToiOOpqmtgNSvzTH3IWPGg7/UAX9FfjGrK5oRjS42PaTomffB4lPOuExsmrSbR
+         5nxhAkiqmVjB1+Wluw+k5DwontpNAkUNGUWh2AdjsvXsC+ZPjVskaacG9lF8F9ctOtZo
+         Z9wC2ev4NUiUWn+OyBpDm61e6FUn/zkd5bNPELzlFUYn3xKfuzk8QKORWsDg9B2XvdvA
+         jq+wHdMOaw84T0SFjat89UGWiZkMKG94QnAT+sV4fgvJWvhgQEsoHRvFApO53PAguIgR
+         Qnl54HTTYvyIDnuEIDNXkBJ4LmJnIkV/CPZUHq3f/QHXwzu2qoHXpDkBLxldMHTbmRcR
+         /bPg==
+X-Forwarded-Encrypted: i=1; AL+hErEuuQMGsIE+b5WAZ7wrYFbGPDCeiLWt3Z6o7JWqNG5muKzLzKjTSlytXhAgBUzkwz5qQO5Svyh/fK/iU2/ryg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHanR33XEAPvK+e2ItdH+xnc3otSEENkR/OZhD6eog1hrtcp9FX
+	jPQkoIyDAfsKMGjvLQZ2eZ4yHBonSdFemqX1Ad6kKfxoIWsgO07HrYvF5XLsZlecNWMc7WDK4R/
+	moykef/6Q2H/flPaj+MlrCBEF6adblsu6QDSWW90V1CgTPJuDCMe+liPKuA5A8I2eXqsy
+X-Gm-Gg: AZFdTZeqy9ZL76Lg89JNwAmLytZcJEc69048Nf3o94Tbpz4xWj93Kf8fcmGfylVgLHT
+	3TGhU0uBcl71Ywp4GOQN3At5nZOnkM7l6TUxl6TdslNj7XJNs+ECnTU7cgE3sn+CbRLrs721kJX
+	Pl5c5OEIpRIXiF2rFoI0hIEVnJLcPUIk4pxXNn/Z0fVGdYsRAmbtJ4m85SnfUfoYcjSHGCvpvUa
+	ILkSrVNoJkADHnqjoCkzPHIhS7Ae7IwCW+KFacmr9hYC5E8GTakyoV1q5B1WSmlTDmNmihnoB4z
+	/jOUKsUiVxLSKsLKrS16dG0CDU7HgaKNYDKIRDfJWB8PSMiwOHxpWunJot5xft/IcrMBko05OSz
+	zgINpq1cHF74arrkRuzvT6FRR01wPat9ceapU5WkLbQ==
+X-Received: by 2002:a17:907:3f18:b0:c51:5589:355f with SMTP id a640c23a62f3a-c55f363fa8amr441131966b.5.1797270689150;
+        Mon, 14 Dec 2026 09:51:29 -0800 (PST)
+X-Received: by 2002:a17:907:3f18:b0:c51:5589:355f with SMTP id a640c23a62f3a-c55f363fa8amr441128266b.5.1797270688478;
+        Mon, 14 Dec 2026 09:51:28 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c560181710esm207629066b.81.2026.12.14.09.51.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 09:51:27 -0800 (PST)
+Date: Mon, 14 Dec 2026 12:51:24 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: linux-kernel@vger.kernel.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Brendan Jackman <jackmanb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Jason Wang <jasowang@redhat.com>,
+	Andrea Arcangeli <aarcange@redhat.com>, Dev Jain <dev.jain@arm.com>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Greg Ungerer <gerg@linux-m68k.org>,
+	Gregory Price <gourry@gourry.net>,
+	"Huang, Ying" <ying.huang@linux.alibaba.com>,
+	Lance Yang <lance.yang@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+	Magnus Lindholm <linmag7@gmail.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Miaohe Lin <linmiaohe@huawei.com>, Zi Yan <ziy@nvidia.com>,
+	linux-mm@kvack.org, virtualization@lists.linux.dev
+Subject: Re: [PATCH v12 00/11] mm/virtio: skip redundant zeroing of
+ host-zeroed reported pages
+Message-ID: <20261214125029-mutt-send-email-mst@kernel.org>
+References: <cover.1796055726.git.mst@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -106,254 +117,102 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214165241.150150-1-megia.oscar@gmail.com> <20261214165241.150150-2-megia.oscar@gmail.com>
-In-Reply-To: <20261214165241.150150-2-megia.oscar@gmail.com>
-From: Luke50 <k.kahurani@gmail.com>
-Date: Mon, 14 Dec 2026 20:40:23 +0300
-X-Gm-Features: Aa3M54pge1w6tO4It9pYucEudIPlVCJVQROSfcEGficxKDrDjYy6ZAR1I0Q2Q8A
-Message-ID: <CAAZOf252=2c6raLveVyn_aZ9g0gYzOrA_NNS2BiR68irxZ0tJw@mail.gmail.com>
-Subject: Re: [PATCH 1/1] drm/qxl: ping the host from a delayed work while
- release fences are pending
-To: =?UTF-8?B?w5NzY2FyIE1lZ8OtYSBMw7NwZXo=?= <megia.oscar@gmail.com>
-Cc: Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	virtualization@lists.linux.dev, spice-devel@lists.freedesktop.org, 
-	linux-kernel-mentees@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <cover.1796055726.git.mst@redhat.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 5Eygqo7oP6ilHiJel9i2s7tz9hefr6MjrSTAzYsvrms_1797270690
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Alright guys, I hope you're witnessing this with your own TWO eyes.
+On Mon, Dec 14, 2026 at 09:02:39AM -0500, Michael S. Tsirkin wrote:
+> 
+> Many hosts immediately discard each free page guest reports.
+> This means that re-zeroing them in the guest after allocation
+> is redundant.
 
-Gemini (from Google) is actively trying to fraudulently identify as Claude.
+Ugh, looks like the decision to make "minor" tweaks at the
+last moment before posting was not so clever (.
+Pls ignore will post v13.
 
-
-On Mon, Dec 14, 2026 at 7:55=E2=80=AFPM =C3=93scar Meg=C3=ADa L=C3=B3pez <m=
-egia.oscar@gmail.com> wrote:
->
-> QXL is a paravirtual display device: the guest queues drawing commands an=
-d
-> waits on "release" records (dma_fences) that the host ticks when the work
-> is done.  The host drains the rings only while a display client is
-> attached; on an unattended VM it stops processing commands, the releases
-> are never completed and every wait on them eventually times out:
->
->   [TTM] Buffer eviction failed
->
-> Heavy console/X output fills video memory and keeps the guest waiting on
-> those releases, freezing the display; at shutdown the same wait has no
-> timeout and hangs systemd in D state.
->
-> Since commit 5a838e5d5825 ("drm/qxl: simplify qxl_fence_wait") the only
-> kick the host gets is a single QXL_IO_NOTIFY_OOM issued when a waiter
-> first enters qxl_fence_wait(), and it is never re-issued because no
-> release ever completes to wake the wait queue.
->
-> Do what other dma_fence implementations do: have a fallback timer that is
-> started as soon as the fence is created and, when it expires, pings the
-> host periodically.  A per-device delayed work is armed when a release
-> fence is created; every time it expires with releases still outstanding i=
-t
-> notifies the host (QXL_IO_NOTIFY_OOM) and queues garbage collection --
-> with flush=3Dfalse, exactly like the interrupt handler, so it cannot
-> deadlock against the console owner and the worker pool (CVE-2024-36944)
-> -- and rearms itself.  Once all releases complete, the work stops on its
-> own.
->
-> The work runs on a small dedicated ordered workqueue: system_wq is
-> deprecated for driver use in recent kernels ("work func ... enqueued on
-> deprecated workqueue"), and the ping must keep firing on schedule even
-> when the system workqueues are saturated -- a stuck console must not
-> starve the very mechanism that unstucks it.  If the allocation fails we
-> fall back to system_dfl_wq.
->
-> Also move the one-shot qxl_io_notify_oom() out of the wait_event
-> condition: the condition is evaluated under the release_event waitqueue
-> spinlock, and doing an outb there means a stalled host wedges that lock
-> and with it every qxl_fence_wait() waiter.  The periodic ping lives in
-> the delayed work; qxl_fence_wait() semantics are otherwise unchanged
-> (including MAX_SCHEDULE_TIMEOUT waits).
->
-> Fixes: 5a838e5d5825 ("drm/qxl: simplify qxl_fence_wait")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: =C3=93scar Meg=C3=ADa L=C3=B3pez <megia.oscar@gmail.com>
-> ---
->  drivers/gpu/drm/qxl/qxl_drv.c     |  2 +
->  drivers/gpu/drm/qxl/qxl_drv.h     |  4 ++
->  drivers/gpu/drm/qxl/qxl_kms.c     |  6 +++
->  drivers/gpu/drm/qxl/qxl_release.c | 61 +++++++++++++++++++++++++++++--
->  4 files changed, 70 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/qxl/qxl_drv.c b/drivers/gpu/drm/qxl/qxl_drv.=
-c
-> index 97df9d3d6957..f1df6ae41ea8 100644
-> --- a/drivers/gpu/drm/qxl/qxl_drv.c
-> +++ b/drivers/gpu/drm/qxl/qxl_drv.c
-> @@ -181,6 +181,8 @@ static int qxl_drm_freeze(struct drm_device *dev)
->         struct qxl_device *qdev =3D to_qxl(dev);
->         int ret;
->
-> +       cancel_delayed_work_sync(&qdev->fence_ping_work);
-> +
->         ret =3D drm_mode_config_helper_suspend(dev);
->         if (ret)
->                 return ret;
-> diff --git a/drivers/gpu/drm/qxl/qxl_drv.h b/drivers/gpu/drm/qxl/qxl_drv.=
-h
-> index cc02b5f10ad9..6ab46018f136 100644
-> --- a/drivers/gpu/drm/qxl/qxl_drv.h
-> +++ b/drivers/gpu/drm/qxl/qxl_drv.h
-> @@ -248,6 +248,9 @@ struct qxl_device {
->
->         struct work_struct gc_work;
->
-> +       struct delayed_work fence_ping_work;
-> +       struct workqueue_struct *fence_ping_wq;
-> +
->         struct drm_property *hotplug_mode_update_property;
->         int monitors_config_width;
->         int monitors_config_height;
-> @@ -405,6 +408,7 @@ struct qxl_release *qxl_release_from_id_locked(struct=
- qxl_device *qdev,
->
->  bool qxl_queue_garbage_collect(struct qxl_device *qdev, bool flush);
->  int qxl_garbage_collect(struct qxl_device *qdev);
-> +void qxl_release_ping_init(struct qxl_device *qdev);
->
->  /* debugfs */
->
-> diff --git a/drivers/gpu/drm/qxl/qxl_kms.c b/drivers/gpu/drm/qxl/qxl_kms.=
-c
-> index 461b7ab9ad5c..a6431c4b56c9 100644
-> --- a/drivers/gpu/drm/qxl/qxl_kms.c
-> +++ b/drivers/gpu/drm/qxl/qxl_kms.c
-> @@ -260,6 +260,8 @@ int qxl_device_init(struct qxl_device *qdev,
->
->         INIT_WORK(&qdev->gc_work, qxl_gc_work);
->
-> +       qxl_release_ping_init(qdev);
-> +
->         return 0;
->
->  release_ring_free:
-> @@ -289,6 +291,10 @@ void qxl_device_fini(struct qxl_device *qdev)
->         if (!qdev->gc_work.func)
->                 return;
->
-> +       cancel_delayed_work_sync(&qdev->fence_ping_work);
-> +       if (qdev->fence_ping_wq)
-> +               destroy_workqueue(qdev->fence_ping_wq);
-> +
->         for (cur_idx =3D 0; cur_idx < 3; cur_idx++) {
->                 if (!qdev->current_release_bo[cur_idx])
->                         continue;
-> diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/qxl_=
-release.c
-> index 06979d0e8a9f..a21f696bf87b 100644
-> --- a/drivers/gpu/drm/qxl/qxl_release.c
-> +++ b/drivers/gpu/drm/qxl/qxl_release.c
-> @@ -21,6 +21,7 @@
->   */
->
->  #include <linux/delay.h>
-> +#include <linux/jiffies.h>
->
->  #include <drm/drm_print.h>
->
-> @@ -56,6 +57,51 @@ static const char *qxl_get_timeline_name(struct dma_fe=
-nce *fence)
->         return "release";
->  }
->
-> +/*
-> + * The host (QEMU/SPICE) drains the QXL rings only while a display clien=
-t
-> + * is attached to the VM.  On an unattended VM it stops processing
-> + * commands, so releases are never completed and every fence wait
-> + * eventually times out with "[TTM] Buffer eviction failed".  Ping the
-> + * host periodically while release fences are pending so it keeps draini=
-ng
-> + * the rings and completing them.
-> + */
-> +static void qxl_release_ping_queue(struct qxl_device *qdev)
-> +{
-> +       struct workqueue_struct *wq =3D qdev->fence_ping_wq ?: system_dfl=
-_wq;
-> +
-> +       mod_delayed_work(wq, &qdev->fence_ping_work,
-> +                                       msecs_to_jiffies(100));
-> +}
-> +
-> +static void qxl_fence_ping_work(struct work_struct *work)
-> +{
-> +       struct qxl_device *qdev =3D container_of(to_delayed_work(work),
-> +                          struct qxl_device, fence_ping_work);
-> +
-> +       if (!atomic_read(&qdev->release_count))
-> +               return;
-> +
-> +       /*
-> +        * Kick the host so it processes the rings and completes releases=
-,
-> +        * and queue garbage collection to free them and signal the fence=
-s.
-> +        *
-> +        * The GC work is queued with flush=3Dfalse on purpose: flushing =
-here
-> +        * could deadlock against the console owner and the worker pool
-> +        * (see CVE-2024-36944).  This matches what the interrupt handler
-> +        * already does.
-> +        */
-> +       qxl_io_notify_oom(qdev);
-> +       qxl_queue_garbage_collect(qdev, false);
-> +
-> +       qxl_release_ping_queue(qdev);
-> +}
-> +
-> +void qxl_release_ping_init(struct qxl_device *qdev)
-> +{
-> +       qdev->fence_ping_wq =3D alloc_ordered_workqueue("qxl-fence-ping",=
- 0);
-> +       INIT_DELAYED_WORK(&qdev->fence_ping_work, qxl_fence_ping_work);
-> +}
-> +
->  static long qxl_fence_wait(struct dma_fence *fence, bool intr,
->                            signed long timeout)
->  {
-> @@ -65,10 +111,17 @@ static long qxl_fence_wait(struct dma_fence *fence, =
-bool intr,
->         qdev =3D container_of(fence->extern_lock, struct qxl_device,
->                             release_lock);
->
-> +       /*
-> +        * Notify the host before waiting, outside any lock: the conditio=
-n
-> +        * is evaluated under the release_event waitqueue lock with
-> +        * interrupts disabled, and an outb to a wedged host must not hap=
-pen
-> +        * there.
-> +        */
-> +       qxl_io_notify_oom(qdev);
-> +
->         if (!wait_event_timeout(qdev->release_event,
-> -                               (dma_fence_is_signaled(fence) ||
-> -                                (qxl_io_notify_oom(qdev), 0)),
-> -                               timeout))
-> +                                                       dma_fence_is_sign=
-aled(fence),
-> +                                                       timeout))
->                 return 0;
->
->         cur =3D jiffies;
-> @@ -433,6 +486,8 @@ void qxl_release_fence_buffer_objects(struct qxl_rele=
-ase *release)
->                        release->id | 0xf0000000, release->base.seqno);
->         trace_dma_fence_emit(&release->base);
->
-> +       qxl_release_ping_queue(qdev);
-> +
->         list_for_each_entry(entry, &release->bos, list) {
->                 bo =3D entry->bo;
->
-> --
-> 2.56.1
->
->
+> This series lets a page reporting device advertise that its completed
+> reports guarantee zero contents. It tracks that state through the buddy
+> allocator and uses it to skip clearing freshly allocated user folios.
+> 
+> The series is based on Linux 7.4-rc3, commit 666539eecdf4d.
+> 
+> This is the first part of the project. Further hugepage support, along with
+> the init_on_free and FPI_ZEROED additions suggested by Matthew Wilcox,
+> is left for follow-up work if this series is merged.
+> 
+> Patches 1-2 add PG_zeroed tracking and the page reporting device's zeroing
+> guarantee.
+> 
+> Patches 3-5 skip redundant zeroing in the PMD THP, order-0 (including
+> x86), and mTHP anonymous allocation paths.
+> 
+> Patch 6 adds VIRTIO_BALLOON_F_DEVICE_INIT_REPORTED to negotiate this
+> with host.
+> 
+> Patch 7 adds a flush parameter with an approximate reporting budget for
+> deterministic testing.
+> 
+> For a 512 MiB anonymous allocation using MADV_POPULATE_WRITE in a 2 GiB,
+> one-vCPU KVM guest, ten samples per mode gave:
+> 
+>   task-clock              feature off          feature on
+>   PMD THP                 229.0 +/- 20.0 ms     74.7 +/- 35.8 ms
+>   order-0                 336.1 +/-  6.5 ms     99.2 +/- 19.3 ms
+> 
+> Assisted-by: LLM
+> 
+> Changes since v11:
+> - 4 new patches 
+>   virtio_ring: add virtqueue_enable_cb_delayed_max
+>   virtio_balloon: submit reported pages as individual buffers
+>   hibernation: clear reported free pages before saving the image
+>   hibernation: clear zeroed free pages before saving the image
+> 
+>   to address code review issues. The 1st 3 fix existing issues and have
+>   been posted separately, including here for completeness.
+> 
+> - Fix DEVICE_INIT_REPORTED with page poisoning and init_on_free.
+> 
+> - Make the flush only accept 1 as a value, avoids integer wrap arounds.
+> 
+> Changes since v10:
+> - Rewritten along the lines suggested by Matthew Wilcox [1].
+> 
+> [1] https://lore.kernel.org/all/aiePVsiV-w-IZ8A4@casper.infradead.org/
+> 
+> 
+> Michael S. Tsirkin (11):
+>   virtio_ring: add virtqueue_enable_cb_delayed_max
+>   virtio_balloon: submit reported pages as individual buffers
+>   hibernation: clear reported free pages before saving the image
+>   mm: add PG_zeroed page flag and buddy merge tracking
+>   hibernation: clear zeroed free pages before saving the image
+>   mm: page_reporting: support host-zeroed reported pages
+>   mm: skip zeroing in vma_alloc_anon_folio_pmd for pre-zeroed pages
+>   mm: skip zeroing of pre-zeroed order-0 user pages
+>   mm: skip zeroing in alloc_anon_folio for pre-zeroed pages
+>   virtio_balloon: add DEVICE_INIT_REPORTED feature
+>   mm: page_reporting: add flush parameter
+> 
+>  drivers/virtio/virtio_balloon.c     |  78 +++++++++++++----
+>  drivers/virtio/virtio_ring.c        | 127 ++++++++++++++++++++++++++++
+>  include/linux/highmem.h             |  31 ++++++-
+>  include/linux/mm.h                  |  29 ++++++-
+>  include/linux/page-flags.h          |  15 +++-
+>  include/linux/page_reporting.h      |   8 ++
+>  include/linux/virtio.h              |   2 +
+>  include/uapi/linux/virtio_balloon.h |   1 +
+>  kernel/power/snapshot.c             |   6 ++
+>  mm/huge_memory.c                    |  11 +--
+>  mm/memory.c                         |  10 +--
+>  mm/page_alloc.c                     |  43 ++++++++--
+>  mm/page_reporting.c                 |  33 ++++++++
+>  13 files changed, 347 insertions(+), 47 deletions(-)
+> 
+> -- 
+> MST
+> 
