@@ -1,102 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797241473;
-	b=MeyiDPdy5fl5U+CXVtMccosApzjvAUvJjb0czyj//mp+XhKiFBhOogBNjzTTsSUrfk5T
-	 lw2qVOh83Ng/1w43kc/y0v+PsMGhqNQtYoz/xOdgpT4VooSZiaL3WzV1EFDjKOf61QYQP
-	 sAj17FYpKfhjJqY+HqWrVG03PpkyT0nqvdLlT/TmxoR7Z7Z92Zryje9uCebr9tzu7t+PZ
-	 NFi+INsqGpXWx2X3zXuoE5wJCeHqa+vx58dLavWFDTR2iJKCNxSQj/cQB4o06sejRMimy
-	 Mguc5IIS0FAc1muVShgF2VJHNoNJI56KCwgtWWsrMkj1Q2Kmdz0/gIjXkkk3OAmQ39g==
+	t=1797241888;
+	b=nsbTwuNvrBcS352AuHPBi/qiRTB3IZKtc8ybv4j7jDafN17KOwzQLRrA9MlKWc0kOipO
+	 BPsqGr2jIoHSLXgqxORsOKrF//ggCHwx+WiCrjyGng0hrhjh00EpLZqibtZGimKlnAlqZ
+	 vRmxMWNxcVFReRob4fBQZTsR6ryvJcQL9BChUN4f/S/0oFhcgjZwoXoCDY0NamsBayZIu
+	 3PzdaoM8iy2WLAp+aYW+ndWUMR33YxbfrHDNd79a1/1Hc2ieS6nEjJXXOSP75s2NFC95U
+	 jnZb4mvjv8TpgViVGI9MD/SxjnxFWAKUt6QBW1tscDng4DZzB/H2ez96i6UEOT0aNqA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AszFnPGnV26Tr0HVo8JwDGXCagm9uqbH1UVrK1a7csI=;
-	b=H6CVTqsVFO85CRXu/ii683gFwQ1muDssyFlDeFnvo4gqLl0/4NdnF5PQiVxGSIepKmRX
-	 IPnY7yTYvR9OLy8v9vIjSceY968IgrAe4T7j/hkfcw344b3OHPNUBRzCbgF+1QbBMxzG6
-	 Tzo1Eo9y4IPmMFpX2m+vquhSpCkRwtzSQDfNWZF/y/OPGOfhryxkeKHaUW5Swrdw3/uxC
-	 NfBvmHAKyxf5npH/Q1fICdPXMApwk0hPSQh5PJWW4RgaQzX37Rqb9HLwk6bX8gIiWJ3XI
-	 TEv0XvCSTgxTGClWfl49iCCIBN2GBKu4OD9pOhhrRHkCnYqhd8YorzfFhSfnDtdYqCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241888;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mnXNWR/08qtWB0eQIUaWH9GHVOQgCFX2uEwoovFZqfo=;
+	b=HBZNpL0A3HzINyDUjm223AEnjvMUO2OgV4YIMaOn5/YFKU4lndf4LnMCfRe22d+m3ASB
+	 BYBAY1PzMPkS605iy4+MZLkQl2C5jppNT96H3qHs5acTM0qZbCbdY6Q05cS9xWsK8PXLi
+	 IAp7yIgjzerPyRlAkqG48aEuglzMl7yEdT0bJun15kS8GKdgAWcySnZ5PoTDS0Ut/pDis
+	 w8OqHy3ZUl41cDjXhY3D4ubH5VL++u3NaHOBhiKKa2q9Z2t31b80TVpmHe8AZxw9ahYK6
+	 cVxcZRXCl6rqoT6WZEK0SaReCgObJv7qi08upEDu5KqUSTVj7jaDTliVQx9Pcv6TV+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CHLnjuyc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=l3dbeLV6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.6
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010006.outbound.protection.outlook.com [52.103.43.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E97606A329
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 09:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E97606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7910C606A329
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 09:51:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7910C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CHLnjuyc
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so1903409b6e.0
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 01:44:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797241471; cv=none;
-        d=google.com; s=arc-20260327;
-        b=em5quwJuU+/ksfI/8DtjXNgZHUfPLt/yuFZ2XcMJCFwUDIRIxedGUVON/l2sxScZDw
-         6lUfJ2+LbNO5U1QS9Mdst26Ze8J35/9mqRm9FXCjAxJnw577LTBn6tSR3bt7EkwzmojG
-         cK4vxeh7SiRDGRrXvSTPJnwHVI/dIQYg+B2Hk/yee+9pRI0vH/EBoPk0pUH8XNEMnWzQ
-         zXmcRYq+uCLeEJpbw/Ys1bD81cZsd5L6NZN6RPe6sE1w3n+CF/55sVxi0MULAzQeMi5B
-         F/9HF5TIgdHOzXDwf+zYNjrJIGOme89ImiDN3tvdTBXpbsElEocl99wE2oTwXlkNIoUf
-         gl2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AszFnPGnV26Tr0HVo8JwDGXCagm9uqbH1UVrK1a7csI=;
-        fh=SrqXGN9bSkSjKlZWYJoMDNjXmXF2J35JiSyCXJHELh4=;
-        b=swOg//X9VekkMn4oNQ6ELodlEzLw2yj3zZUJ2fn+8Kk1ioZPUdnShWzKYP4NVsO8QN
-         2sPnBT5cQDjCASqraZe2i7p/j8OTmrpcu9cjwIx1fj0WKEsEnQ8TNRgsjp5waNpjJIrL
-         aQOSqAbbsPzjTJjwj6Trl95w7iDUUpQPzdqcDLMUlpaHv0lmK3M8plGQtysGS2kJpSZe
-         ToxEQuZu+BlyyDsv/gzuKMLUv+xXOt6gliAVGOxjmGxg7dhjOyrSxA4S6ARETY1GCG29
-         S+TkseI67QdfYRGuasKkXVt9E6ul+gNpl6Whre0UZSRzKNcYqsMScDuch2EtjzjiUh1B
-         kJrw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797241471; x=1797846271; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AszFnPGnV26Tr0HVo8JwDGXCagm9uqbH1UVrK1a7csI=;
-        b=CHLnjuyc4M0WYcVUW84xljeq7ShCjKIhYQpIBKGWwP61GGgbFQBXGIFitz1nWUOeMu
-         60afmYIlLZsCdu8LzZwttqw5yOgTSaVPldI/BpWttH5n0LI6rJfSOacXSQa/7BRFXGbp
-         0Z29pW3iLuGMllktpxiWKOfVoC5AL8ALZRT5WKvIPFR5QDAK0dAVMI+dhSc4zt145MPh
-         BNQn/lI1lAZcqKA96GD/8He3KGSRU5PNHwLazC5pTIM9aJ9Ux2aDA2vuY08hbpa4C2XW
-         SvUlozVCbz2YchEtGPLAmTt7AZ+s1bLKXlJtD0gah6IN4qySnD2QhAZ93WLvwpk+0vFD
-         sxxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797241471; x=1797846271;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AszFnPGnV26Tr0HVo8JwDGXCagm9uqbH1UVrK1a7csI=;
-        b=RTS/4wXL6RsPrv0IAji/sFXRUIEaLqkE2F8hsqJ+VIqhup2K58+CH7wCiUzSVrdE7w
-         qUYtf1xqa6Ti0GLJAuVvh3gZPWw4i61m72W6WhsC4mdKFkaDbT7f0EIn+a59pNpb9Z9D
-         ylQ5GxKOq/TZJnCUbqpbO/kBy4i7h5ar0zc0PKX1aMSQWo3579yz5O6RylWKlbwGOMFc
-         InWGiF14Fv18D1N0JhqxY4ZvcS6dDJ5Ii6NPLfWunqNUMuzcRT1CL1q0aW40rHTCQ4V7
-         BSnfakPJ+Pxv137gE/Tz93G4p8B4FFAKsQZ2LGjzc6dV5sTjdW6blLu0L0pcCaImrDrO
-         n3sw==
-X-Forwarded-Encrypted: i=1; AL+hErE9crZl7lg9WIjdYx0xMQzcwrRE3FTgd0FNDkvljaa08AaIKzUo70ns+jZ0mrdcZ813Y7GTxYs+qkHvNodZAQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/bULXXHBhTcQI0RX5SY8pRs7gg3L6v9VgWkmUZVOruv/9kcXpe
-	SHnpviNkZDenY5oswHGkO8xJPp6kR3t7KmbbC/Z2TYEsWs30+/SYgoAJa5AKaRkWsTed4K/2WaD
-	c2GQ54uHB1fpZJ84M01mZTCzXWq7RFjM=
-X-Gm-Gg: AZFdTZewF04ab4SN+MoMfsC+Ot+RN3Ei1+tlmQcDeDjyeROgHd9Vq10Xq7XwbLaKP3e
-	TBjpGAWdQxDVtH+8qN+DBqWl0GEookT9b0G+mfIis1h71+QBETEwAyfEGROF/8PiBqrlzfQsrwP
-	1aOc067BLCQF/2LRpOziGA94H7TkRVsRVU8ZUWK6zQeFHAJLWTf+cRsu9kFRrnRU9sYis4OjQZo
-	Tgeu+7BnBhqwP2CLlL3+my8ye1CJ1uCffpPNs3xLUmuUcEcvalFgcgiIrnTXYMRlOTqXncp3rT+
-	IvYJphiZCHgpujBZTVdbNYuPJgh+exThI74h8syOBeLfYckCa/uYxa+ACLwfnnUCrHeuuq02rLj
-	huZg4RZxyJ63cz6RgX4d5iJ1e3htvQfDzEIE+lIFCsPvW+wO6ncGIj8ztlDrhGi07OwfbYiQRLy
-	GebDD4C9gd75LyUWlZRyPUxkG9umC6cucDkPiLh7kCDRrIVg7XbMPkVNei8PxsIqSgOdrd6kN7f
-	X0=
-X-Received: by 2002:a05:6808:1925:b0:4fb:ac9b:b06a with SMTP id
- 5614622812f47-57fe9b94498mr8315107b6e.48.1797241471535; Mon, 14 Dec 2026
- 01:44:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=l3dbeLV6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YQZUXu6Men5pGdqLgq1b01voQYmszOpwhEHMMmYnp/eJFvg9TcnrtsZPfFH8wOszhI8YHMNfGG8oYWCVSUE2p2Z5ATl04WVAafOJuuvfZ95y82ilzTjFIC8r/mQk/3jCaSoodyliylkwmxfQwtw0VKTzgN53OQl1tm4ppUFxUYDfIpD58xocxJ7TMzRXb5fNZKQXz/fj4BRYhgJAy4QzXAxsREDSFixBAxXmHBn51GnRCx/sAwVRAfr7muu8gMLnEY/1UIbWxjtOCLRJcRoEBhbyEpI8sCpCSvgPm542sGLRh9oYF4ADdCCqaQQgSwfVL+jve1/Nk77Fd9Xb/u3pQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mnXNWR/08qtWB0eQIUaWH9GHVOQgCFX2uEwoovFZqfo=;
+ b=R3n4+bGhD3B6bYnoMDvGojEBDD+bn3KQzUvE0Qd3IN3DSqQ1FDr/JDvyjNmdYwOBPim9Z00IVlrE7vr3rDlSa9vwS5wsKIoVjZE6NNg5VnZK+Z2DZuP5kX7ijBrID26Z+fzfQpDT2ny6aA+w5DoOv7HIwN+DO56qkhtF6Ar7FY4mSDp9O3grPW94ZuaLYA8ItXOGCFLCIqbGv2WlFGSro7iB9GCjur4rcLuHHR2thzIYp7SiHssMOluXbbjb2GaMhWMFzfyLsoGc2L1wTx4hIuKfuXtl79Z8Kwuv2Vp5QUGdnF3Lb+M/duwSLhYXYl6M+HG9IPjEZeBV1DHZOx6ZmQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mnXNWR/08qtWB0eQIUaWH9GHVOQgCFX2uEwoovFZqfo=;
+ b=l3dbeLV6ed6NTXYaYpOzf0BobQSG3Y6tT2/7oeqjMz3eQBYDJtHwdaZrtKNKHSV5WEhV03QPopNS6eEechkfhLOTv7nKJvdurVyyZGt1RrqKQCmBrCtP9vb3fihXTxNIfsse9G0mZcpgPKW51GHxnRLs+tyUIzjvRFPZeeKMV0I/eiIDEIJo73APU04lNrYVaxp+NQfiTN4YAmm+vvhWHPDNr42jSHKeicbJfz9tadu8Hdzqyb4PJyQDJWAw48dVlvDe+aJghiwaCaTRO2xib7RozSzaPqScWm/OalXn8Ci/9tEUY4+ZJT3cgT2I5B2U8Px64u5LWXJwlXQWmyqqzA==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TY4PR01MB17125.jpnprd01.prod.outlook.com (2603:1096:405:368::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 09:51:23 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 09:51:23 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH] gpio: virtio: use the virtqueue passed to the event callback
+Message-ID:
+ <OS3PR01MB10251B2CB4EC9FE72F8BA62F7E7502@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <oss.patchbox@gmail.com>
+Cc: <info@metux.net>, <vireshk@kernel.org>, 
+	<linusw@kernel.org>, <brgl@kernel.org>, 
+	<linux-gpio@vger.kernel.org>, <virtualization@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>, <viresh.kumar@linaro.org>
+In-Reply-To: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+References: <20261213063656.1523948-2-oss.patchbox@gmail.com>
+Date: Mon, 14 Dec 2026 09:51:17 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TP0P295CA0003.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:2::9)
+ To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <0519f31e-5441-49bf-a6e3-b4a7aef56133@milk.local>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -106,50 +96,131 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214091815.82054-1-megia.oscar@gmail.com>
-In-Reply-To: <20261214091815.82054-1-megia.oscar@gmail.com>
-From: David Kahurani <k.kahurani@gmail.com>
-Date: Mon, 14 Dec 2026 12:44:18 +0300
-X-Gm-Features: Aa3M54qq_-TnsHEHOv_8b3LeqNnogmgbZyZQ2psr_4SQl5oNVKTbSSIGVXAfsSQ
-Message-ID: <CAAZOf256kRhMkMBGcaz+MM7FQEZDaBAW9VHMHrDoAcTNTJBkHg@mail.gmail.com>
-Subject: Re: [PATCH] drm qxl increase qdev->release_count is missing
-To: =?UTF-8?B?w5NzY2FyIE1lZ8OtYSBMw7NwZXo=?= <megia.oscar@gmail.com>
-Cc: Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	virtualization@lists.linux.dev, spice-devel@lists.freedesktop.org, 
-	linux-kernel-mentees@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY4PR01MB17125:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8acada5c-727d-4835-8553-08df59c7cf34
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|41001999006|24021099003|6090799003|23021999003|55001999006|15080799012|5072599009|24121999003|25031999004|22091999003|25010399006|8022599003|8060799015|19110799012|3412199025|440099028|19061999003|3071699003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?RlpaR3BMSFFUZFduM0lmMVZEdmxiNEd3czI0ZGwzdEw2MW5KZ3pJQkFkaU9Y?=
+ =?utf-8?B?MG82dys2WHZwRHVlWXBKUXZTTjV0ZTJ3NG8zaHh2SmthNE9GMTc2ZVE3NlFo?=
+ =?utf-8?B?OS9IWXVjcXh2aDVMOG53VUZabWlSVjl3VEdGZFJLbDFmT1dxM0xwZDdDWVhu?=
+ =?utf-8?B?ellNeS9BVGJqUWFmV3pKOFlSd09Oemo3Um5oNGsxMjZ5aEhwYmxkY1lpYnBI?=
+ =?utf-8?B?UThOL3YzaW8xZEJHMU10V05uQXpGYS9hcUVMVHRIaGN2bVpwRjk0MUx4OEp6?=
+ =?utf-8?B?d3NYVlBLS2Vvd1RxVGNLZnFpYmQxZDRsbFUwNWJRRExTZHZsdmtGRGdzcURo?=
+ =?utf-8?B?d052ektQV1FQZTVENjZVU0hSUDREejlDdWJJakhlOXZqUmE3SGx1K0ZFUkNF?=
+ =?utf-8?B?Nkw3NDN0N0ljSExmbllKVVlYNThZZkJydEF0cnNzdncxSUtoSm0yakFVTE8y?=
+ =?utf-8?B?T2RPZTdjZVgzZmNXWHdQaEkvM01wSUpMdWZNd2FUN2xlL1oreEdGRW9va0dz?=
+ =?utf-8?B?alNWdlh5b1I1SE9nZ3BUTTlkN0lEajJEcFRVc1BEVWtqL0FnckN5emM3MjBj?=
+ =?utf-8?B?djhjZS9RV05FNkZHbHNWd0lqWEIzc3lMalI5U2ZzODJaZndRRE9QaUVOVmlt?=
+ =?utf-8?B?eit4a3lGZGw4WVRodU4xVUYycU15TzZSWnVsRkhnSHpubzgwcWs1dmlzUkZr?=
+ =?utf-8?B?TmJ0NXZ5Ull6R21DT0lNa0xqa2d6SW90QkNYTytRNld4RGJJSzBuMGRaNWtC?=
+ =?utf-8?B?OER2RmVOaW0yZlZPb08yci9HbWkwWjJ3bkhIaHRGVUwyZkVXVWhtOWRtU1h5?=
+ =?utf-8?B?NkRYblpkSUVrSGV2bFZielFFaVh1M21Na2YyMnJuaUpYS1NhT0lBUjZuUWVr?=
+ =?utf-8?B?SlFmaEIrbWpZSnVYRE5ONjVEYnNXZ0xqL1Ayb0s1d1FOLzdxcDhmc0VxQkFB?=
+ =?utf-8?B?S3BMcTdWaEE1aHdsVUQ4WUxRREsyRW5qOUFIRFJ1Z0ZpamFrdlBOTWJCZVhT?=
+ =?utf-8?B?ZjMwb3o4cHF4ZWRIRjNLUlA2T3MzWlhXeHRVNmFGWnNHZVdkOTEyZnlTTUMz?=
+ =?utf-8?B?VDh3OGMxREhIU2lXRS9LRG82eE9Cd3VGa2hBSUNLajRPdnZHbXBvTlkzUnlk?=
+ =?utf-8?B?cmpiMEFkRFk0UlRrSmN4NlBOajByQzRnWmpYRTJFQnFJdkZ4eFQwUUNOVWhw?=
+ =?utf-8?B?TTB1eVBKcGlWVGNuRmhRZHIwRDVady9iRW40cEVnU2ROdkwwK3d6WFRPTG1X?=
+ =?utf-8?B?ekgzM0F0VU52UjRwd3VsQWdibW02RjZta3ZGZ25aZzJjYnBYR0duaUYvemFl?=
+ =?utf-8?B?bUg1MVpEck82R29Sd0F0OEpiVUJQRzlTZ3RCemw1Tnl3L2tReTV1QnQ3ZmVh?=
+ =?utf-8?B?QW41SnNrUGRvVSs1UjdkaDNHNDd4WEVyMzc5ZVlWYUpyanJ6SWVsOU9YMHpj?=
+ =?utf-8?B?am9qZThGTTNjUHBGc3ZyNzZiYm5iLytYR0VWbjVqY3p4Uy9GUUdTOHFPaHow?=
+ =?utf-8?B?Ky9aekVKbTVZTml1Y3N6N0Fja21WUUVTNG1ReEJGZlNxd3FOQWE0WmxMV1ZS?=
+ =?utf-8?B?cWliUT09?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N0RKUElLdmY5d3FBNGlnalJwOVdXUTdKUGhhdzFFaXVCSXFaOU9seEVBVXU2?=
+ =?utf-8?B?djB5azRydDc0QWprdnUyTDB2d0FxZzEzZkVzNmFocnJ1YjBHVTBSdDA5aGtI?=
+ =?utf-8?B?eitDc1hFUDkvU3JuaWZLTG90YnNsRi8xbjBIU1BOd1N6UDNEWTZVNnd6dHBV?=
+ =?utf-8?B?WEcxZmRpMmp2bE03L3k1VjFqT2o0b1V5UmlJTkNNeGY0TG81UHNWbjZvWWJy?=
+ =?utf-8?B?OEdqdjN3bW56ZHErQUdhdVZKVUZlclB4elZuV0owVUZUcytnSkxNRTF3Umw0?=
+ =?utf-8?B?UER2OW92NTJ4a2FiK0laeS9kQ2dTTGlvSW9MYmhYT1VQNlpmRlFjYnQvcjN4?=
+ =?utf-8?B?RnJuWXNUMDNqUG9aZFliRkdGNmtCZlM1bHJJK0N4QWNUblNDNFNEY0huYWZO?=
+ =?utf-8?B?RnFpcUU4QnN5SS9mVjEvR1BKbFdMNTNHb3ErWXl6UjhNVGpPbmNlNGlvTWph?=
+ =?utf-8?B?NXo4SFhQRDhRaDc0U3hYcE5wZG1yL2dVcnMyR1pSWnJuc2lDRWg5ajJ3OGZs?=
+ =?utf-8?B?SnZUdGNlN2orcHRrdVNlK3JDREZjWTgvVWJzdTlCLzMrRFk1SnR5VXZyMTJO?=
+ =?utf-8?B?RnJCRnN0RkZhVmFOeHMrUStGVFhiQ3o5a2QxVmFneElONG9yTTRVRTNzS2hx?=
+ =?utf-8?B?WHdsV1dRUkFlNDU4SmszSVI5QzdRby94MmJGZURNek5GVXR5SjlJdDNnRjJS?=
+ =?utf-8?B?VkhQYWJhaHU2bkQ5ZU40WUg5Nm5YM2ZzYTVNOFpYYmRRR2MvRFlDeUowMUN0?=
+ =?utf-8?B?bFlPUk5lN1ErYjVqdXh5UnZ5MWNVSEp5K2dYZXk4TVk0U2JrcmF6VHFJcFhh?=
+ =?utf-8?B?MWZMUzhUR3hMdmM0NTFtR2RjMjZHMmFDT1R0YnljMHlMWTdoV2RrSGNkb0Fa?=
+ =?utf-8?B?UHZOVlhOLzg3WEhPRUswUFppU2Ewc3Q3SEluYjF3WEI0TFMwNk5xUUt1SGVy?=
+ =?utf-8?B?NnhzZnZZWmg4NWxwSGl5Y3NFSjA3d2pjaTVhcTM1WW02NlA2ZEc4aEhKb0tY?=
+ =?utf-8?B?MEdaa1E0WHNvNGlnVmN2Nm1kamhWSVZEbkNqcDNDc1hjUXlldW5IL0dQSkpZ?=
+ =?utf-8?B?VDVzSGEvd3I1YVovNldFVFMvUDN0SnNON2p4enFuc3lBQmhWZ2Q1bW9TZkNK?=
+ =?utf-8?B?d2twTmd5MU9xZytMc2ZsbVNhUGtuTVozdkdJT3ZQN0g3aEk3S2RyZE1PQXRv?=
+ =?utf-8?B?UTNQeVhubGtyQXVleGZ4RXhBRkl4Z3BuRFh5azlxN3ZKQjBGS0FnMi9Xajli?=
+ =?utf-8?B?b21xYjMyUkpEUktlRks1S0ZJMnVWVzJPQW8wK1pNTlk3YXJXek9MZkRPQm9M?=
+ =?utf-8?B?Z3o5K1NFQ0RIOWpUYUx0RWI0bW1zN0xRb2MwWVlUSVNBNFdPamM4dHJGc2I1?=
+ =?utf-8?B?N2FhNlI5bHVUVkNuVmRQVXpGbTRjTGFlalFuOFFOdmIvTXllTmdtYyt1NUdu?=
+ =?utf-8?B?VHhzT0FWcVoxUTE3L0ZxdFhWdGxPU3FMRFp1Sk1UN2l3L3ZWTEo4ZkxpUmJ1?=
+ =?utf-8?B?TXdpb1ROWk5iL2dKd0FLZTJGNHA0bTFVTWpwdUxWdmVTb2lPbkcvcmFneFRu?=
+ =?utf-8?B?d1p5cDBZWDJ4WEdQNHpWNXo2RjhGdDIxcWJOZkVweGFMQkJ4SmYvSWhjTitC?=
+ =?utf-8?B?aW5USlJOSUkwRnQwVWRrNmQrUjlpOGtnZUZ4S0FCQktYWCtjNVc1cEhNOGFi?=
+ =?utf-8?B?YmNOaGhqdk1tSUVyTjZlT25HcEliT3JjUGFXd0lBQW9sLzdRT1RCQVVTTktT?=
+ =?utf-8?B?WGlqdlhHZndWc29EVmNPMzVNanJkdXd3c0lGL3lsZEI5T2pqUXFad3RFYkl0?=
+ =?utf-8?B?RTNyZ3B5blFWRkhPSXlPQ1R5RHZIaEhYZnd4aEZKanhPMHhTK1kvZHM2WXcv?=
+ =?utf-8?B?aXhUc2dsM3Nua3hMckpMd0Mwd1gyUkdKZnM1SFV1SjFkUmc9PQ==?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8acada5c-727d-4835-8553-08df59c7cf34
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 09:51:23.1912
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB17125
 
-On Mon, Dec 14, 2026 at 12:29=E2=80=AFPM =C3=93scar Meg=C3=ADa L=C3=B3pez
-<megia.oscar@gmail.com> wrote:
+> virtio_gpio_event_vq() takes the virtqueue from vgpio->event_vq, which
+> virtio_gpio_alloc_vqs() sets only after virtio_find_vqs() returns, while
+> vdev->priv is already set.  A device that sends a used notification that
+> early (the spec forbids it before DRIVER_OK) makes the callback pass NULL
+> to virtqueue_get_buf() and crash the guest.
 >
-> Due to the lack of an increment, qdev->release_count becomes negative
-> after Log Out from WM.
+> Use the virtqueue the callback is given, as virtio_gpio_request_vq() does=
+.
 >
-> Fixes: f64122c1f6ad ("drm: add new QXL driver. (v1.4)")
-> Signed-off-by: =C3=93scar Meg=C3=ADa L=C3=B3pez <megia.oscar@gmail.com>
+> Fixes: eff5cdd745a6 ("gpio: virtio: Add IRQ support")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 > ---
->  drivers/gpu/drm/qxl/qxl_release.c | 1 +
->  1 file changed, 1 insertion(+)
+> An LLM helped me write and run this reproduction test.
 >
-> diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/qxl_=
-release.c
-> index 06979d0e8a9f..ad95f682ca01 100644
-> --- a/drivers/gpu/drm/qxl/qxl_release.c
-> +++ b/drivers/gpu/drm/qxl/qxl_release.c
-> @@ -279,6 +279,7 @@ int qxl_alloc_surface_release_reserved(struct qxl_dev=
-ice *qdev,
->                 info =3D qxl_release_map(qdev, *release);
->                 info->id =3D idr_ret;
->                 qxl_release_unmap(qdev, *release, info);
-> +               atomic_inc(&qdev->release_count);
->                 return 0;
->         }
-
-I don't understand this code very well but in that case, I would
-probably go with a bare language primitive.
-
+> Compile-tested only (W=3D1). QEMU has no virtio-gpio device of its own, a=
+nd
+> with vhost-user-gpio the backend gets the rings only at DRIVER_OK, after
+> this window. The same problem in virtio-rng and 9p crashed the guest when
+> a test-only QEMU change sent a used notification before DRIVER_OK.
 >
+>  drivers/gpio/gpio-virtio.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
+> index 759d5cd0f62a..7a6b8f89d78f 100644
+> --- a/drivers/gpio/gpio-virtio.c
+> +++ b/drivers/gpio/gpio-virtio.c
+> @@ -400,7 +400,7 @@ static void virtio_gpio_event_vq(struct virtqueue *vq=
+)
+>  	unsigned int len;
+>=20
+>  	while (true) {
+> -		irq_line =3D virtqueue_get_buf(vgpio->event_vq, &len);
+> +		irq_line =3D virtqueue_get_buf(vq, &len);
+This patch contains only one actual line of modification.
+
+Why does it depend on the first three patches?
+>  		if (!irq_line)
+>  			break;
+>=20
+>
+> base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
+> prerequisite-patch-id: 640a8ecb80e9f0b97e932e872245fe9c16bbfc40
+> prerequisite-patch-id: 016f14204e4b6b3f4aaa0d3f4085e271ad7c133d
+> prerequisite-patch-id: 139db41572727219f1a4125ee6e454da0865b04a
 > --
 > 2.56.1
 >
