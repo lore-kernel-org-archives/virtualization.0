@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260860;
-	b=oHOWybGnxtbhubRXG/VZoBcWNb3+7ScFA/SJzfW/9eyj4lsj/6gWIYYavq92ZiONoM59
-	 rEEAGl2l/W9aXOEOx1MVhNWookRTQ2DnqiMO6Pa78rmSk5lVRqGza5F+3723Gxnz/gKrs
-	 oqBLLM0BGozd/XA9KdkpJ61ig4AjDvjYoSoiL6116pcI8/g52KO/B7Yu8+PXprQXi0BDV
-	 wjDVvbTZKqu/iTtTp19VDZNFqklsno/uNtCoQtQ90C/RTMPhnyll2f2RWyWRHBJv35vBj
-	 UExnVsDYkfWBeBnCEBHged03tSykx9hata+HizL3gBVRoHYo+SElBwV4Wpco1GU/75Q==
+	t=1797262578;
+	b=p6NVF71VyX+JpfCktsxaaIrWcTZFhRS1ARJj17Ce2aQrsRWQWEvMS8cjr8fsT/2VDYpF
+	 jnWVpznU/81e3A7Z5mIN6QATegMxoFtPyL0Z9BR8kGWZrz1TwsDTf97zboMJR1rHL2Kjn
+	 lPZ+vm1aJtdorSl5WpIRYZHWla0yBhnZHNyUNxXwnkUowfTSUL+G3ZJxxqVfGjW3BU8QR
+	 RbLuN/mzCJGWgX7LCMykxHqX3KYuWXYVO3iTK5uzdoAUr7QHVz6rcWiVyXk7AFRdsmO35
+	 dGKxbKgbIGovk6ZmXYpX5wo3C0P94e3PVSIq5XGlRsaQf5jHqAlVmQOfweM64FY+cPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260860;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cRtrioH4L3bnGlc9DAjt1kdqrrYG85Q7rENemacpc4M=;
-	b=OD9ftIcmaRug9+/Ae4s/OUsBaMkd5+3TKNcrMKucWHbS1+fYNL5zAmQ0tWlEkBinuO0y
-	 A7MVmD7rnA3l+3Vzik5H2CIkjpmBOixYfqXWLimnVTH6tvAh1UORhvFeOHAesRDeejxXs
-	 bxGnvVhGhU7l+KyHEf5RjhfU2BEI2hGL9Y2l5nOVK8qzIzVXO+D8WnIvI3PfU6kxowUTW
-	 fOLq4iJwXvNZ4mZYMkD6lUDqpjUIuBnl4POgkTSVSZbhCFCzVnnwGABIrz7NGyu8xD+O9
-	 yLDERnsyTm95W4JS0WZcubbn9Q3Zn7kLGt8dETNw91MdhAsQOaIWxrR1ZNSXh4U0Jeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262578;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding;
+	bh=tqlfzroL4xwb5VoAXpRn+DDLBaOatEKBcolVFbtxkNw=;
+	b=gJFDc3S5XmvXA6aEW+QH+y57fg0yK5totrV/7o9WVIlRmFH6hvnAm67e5Jo8fAHbOm1L
+	 g0XHjinuWeyLFYduCHmCl8IdN42M4oKeai3N2BacUuOOahsfFZu2mnDruXrRZtZXqsiM+
+	 v82Gv+uea3BWW090C2aFTb0aV3MuWzxAxsT4/83asIkgAkkqSBTDMTaYzQ/ZAY7Peni1J
+	 eftIESwlpMl6yF9kQSalsgWi2AyAgL/AlisceNd+JAwODOC1eo1/ddB4aOWSoO5dPJ4nO
+	 GYLlcKAefVBLX2CjEUWZHEFh3zn0DTZNpAJyI0ej+IxW8XXoUnGXDiT9RH4MhzyBBNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKqUcNDU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mc3q3Mpr;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF404606A31D;
-	Mon, 14 Dec 2026 15:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C86606A31D
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 15:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C86606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKqUcNDU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A731F00936;
-	Mon, 14 Dec 2026 15:07:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797260860;
-	bh=cRtrioH4L3bnGlc9DAjt1kdqrrYG85Q7rENemacpc4M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EKqUcNDUdAjwAG/wPohnK87zW5F3TmJnusT6NKisqBFU4rFCOMbrK6E4jBzUQfwBF
-	 cYImpz/kbZtqRvGocq6HrAVz+Jc7AkiieCBGOXeuaj3+j8CzoyM6Sumx9Bllau/EI3
-	 eaS22WJ52MeNvs9GgF9OuvnN7vcYoCBkXWJ1VfFH5SR9KTH0W6wNJvGPxXd9+NUxIp
-	 Kj2pi8QzMDcNOwPUzbf1WnjxkFrNeuD62lvyE+Y4Q+mcVQItW3kWtLIGNEakJi936Z
-	 9tS7qpwUvV9Die85aOKPIcuzGdJI2GkeNNYbe8+hJwcn4tZ/Q6ML3GlV9J5zC/aeCY
-	 rtdNpCSSCGYCw==
-Subject: Re: [PATCH net-next v2] vsockmon: require CAP_NET_ADMIN in the
- initial user namespace
-From: netdev-bot+sashiko@kernel.org
-To: james@jamessawyer.co.uk
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, horms@kernel.org, stefanha@redhat.com,
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 15:07:39 +0000
-Message-ID: <179726085922.3136.5968829622453539391@kernel.org>
-In-Reply-To: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
-References: <20261210-vsockmon-init-cap-v2-1-82fcae488abe@jamessawyer.co.uk>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mc3q3Mpr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797262576;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=tqlfzroL4xwb5VoAXpRn+DDLBaOatEKBcolVFbtxkNw=;
+	b=Mc3q3MprJ/i6C9l3YMfgD41UkBzyHxA0DOgauK9wH7vtSWUQIRVwYmCFdqxgMF5MFE8N73
+	QJc7KbLSTqJTenhkjHTxrXO5s3Hc/2keJjMb6WKI1kKaUHu0xN/QqblpeyATTKLMD7cQsb
+	h++dhMmUO+/Ykf8l+0UQ494x6/jKrDo=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-644-iFpOCaHpOdqLgAIGJ2z0gA-1; Mon,
+ 14 Dec 2026 15:36:12 +0000
+X-MC-Unique: iFpOCaHpOdqLgAIGJ2z0gA-1
+X-Mimecast-MFC-AGG-ID: iFpOCaHpOdqLgAIGJ2z0gA_1797262570
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8D005180049F;
+	Mon, 14 Dec 2026 15:36:09 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5DCB3180047A;
+	Mon, 14 Dec 2026 15:36:08 +0000 (UTC)
+Date: Mon, 14 Dec 2026 10:36:07 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Joe Hattori <hattorij@google.com>
+Cc: Keiichi Watanabe <keiichiw@google.com>, virtio-dev@lists.linux.dev,
+	virtualization@lists.linux.dev, qemu-devel@nongnu.org,
+	Jonathan Protzenko <protz@google.com>,
+	Andrew Walbran <qwandor@google.com>,
+	Dmitry Torokhov <dtor@google.com>, Will Deacon <will@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Cornelia Huck <cohuck@redhat.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	Jason Wang <jasowang@redhat.com>,
+	Anatol Belski <anbelski@linux.microsoft.com>,
+	Dylan Reid <dgreid@gmail.com>, Daniel Verkamp <drv@meta.com>,
+	siddharth.priya@uwaterloo.ca
+Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
+ VIRTIO 1.4
+Message-ID: <20261214153607.GB904158@shajnocz.csb>
+References: <20261209164510.4145983-1-keiichiw@google.com>
+ <20261210203401.GA401640@shajnocz.csb>
+ <CAFD4b0jy3KOe-OTaFTaVJbhH4Jo7iyJ-dDV-2wruEcb5023Ajg@mail.gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,175 +91,58 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <CAFD4b0jy3KOe-OTaFTaVJbhH4Jo7iyJ-dDV-2wruEcb5023Ajg@mail.gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-Mimecast-MFC-PROC-ID: JTEuqp-77g9r3AhgeTy1r52eX715FuPd70oycsbTWTQ_1797262570
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Fri, Dec 11, 2026 at 03:26:48PM +0900, Joe Hattori wrote:
+> On Fri, Dec 11, 2026 at 5:34 AM Stefan Hajnoczi <stefanha@redhat.com> wrote:
+> >
+> > On Wed, Dec 09, 2026 at 10:45:10AM -0600, Keiichi Watanabe wrote:
+> > > Hi everyone,
+> > >
+> > > We are announcing lean-virtio [1], an open-source, executable Lean 4
+> > > specification of OASIS VIRTIO 1.4 CS01. It currently covers
+> > > Split/Packed virtqueues, Modern PCI/MMIO transports, and
+> > > Console/Entropy devices, and we plan to expand coverage going forward.
+> > > We also publish a side-by-side HTML viewer [2] mapping the OASIS text
+> > > to Lean (no Lean installation required):
+> > >
+> > > Repo:   https://github.com/google/lean-virtio
+> > > Viewer: https://google.github.io/lean-virtio/
+> > >
+> > > We see three main benefits to this approach:
+> > >
+> > > 1. Improving spec clarity and correctness through formalization
+> > >    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
+> >
+> > Does "surfaced" mean they became apparent to the author while writing
+> > Lean or is there some formalization that detected the missing read
+> > barrier?
+> 
+> It is a mix of both. Some items became clear while writing the Lean
+> model, and others came from the formalization itself: failed proofs,
+> counterexamples, or testing against the executable spec.
+> 
+> The missing read barrier is one of the latter. We modeled the
+> virtqueue memory ordering under RC11 and tried to prove that the driver
+> never reads a stale used ring entry or buffer. The proof only goes
+> through with a driver barrier between reading used idx and reading the
+> entry, and the spec does not require one. Without it, Lean gives a
+> concrete execution where the driver sees the new used idx but reads the
+> old buffer contents [1].
+> 
+> For reference, I sent a patch that adds the requirement [2].
+> 
+> [1] https://github.com/google/lean-virtio/blob/2436f70e7bc29f81b7d1dbba15a5162a71c9fdfe/LeanVirtio/Proofs/Virtqueue/Ordering/Split.lean#L259
+> [2] https://lore.kernel.org/virtio-comment/20261211055004.115165-1-hattorij@google.com/
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+Nice, that's an interesting result for verification because it's easy to
+miss memory ordering issues!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Stefan
 
-- [Medium] In vsockmon_newlink() (drivers/net/vsockmon.c:114), the new
-  'CAP_NET_ADMIN in the initial user namespace' gate is a bare…
-- [Medium] The commit message says 'The only behaviour change is for a
-  vsockmon created from a non-initial user namespace' and that 'Root in…
-- [Medium] The netns_immutable flag does not achieve its stated purpose,
-  and the capable() check already covers the threat.
-
---
-
-vsockmon: require CAP_NET_ADMIN in the initial user namespace
-
-This patch adds a newlink callback to vsockmon. The callback requires
-CAP_NET_ADMIN in the initial user namespace before it registers the
-device. The patch also marks every vsockmon device netns_immutable, so it
-cannot be moved to another network namespace after creation.
-
-> The only behaviour change is for a vsockmon created from a non-initial
-> user namespace, which now fails with an extack message. Root in the
-> initial user namespace, including privileged containers that share it,
-> is unaffected.
-
-[Severity: Medium]
-Is this accurate? vsockmon_setup() now sets dev->netns_immutable = true
-on every vsockmon, including ones that root creates in init_net.
-__dev_change_net_namespace() then rejects the move no matter who the
-caller is:
-
-net/core/dev.c:__dev_change_net_namespace() {
-    ...
-	/* Don't allow namespace local devices to be moved. */
-	err = -EINVAL;
-	if (dev->netns_immutable) {
-		NL_SET_ERR_MSG(extack, "The interface netns is immutable");
-		goto out;
-	}
-    ...
-}
-
-So root in the initial user namespace can no longer run something like
-"ip link set vsockmon0 netns X", which worked before this patch. The
-testing notes also say that moving the device now fails.
-
-Userspace can see the change too. rtnl_fill_ifinfo() reports
-IFLA_NETNS_IMMUTABLE, and that value goes from 0 to 1 for every
-vsockmon.
-
-The patch carries a Fixes: tag. Could the commit message also describe
-this change for privileged users?
-
-> diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
-> index 53fb76d574c6e..d7d3754ac3e7a 100644
-> --- a/drivers/net/vsockmon.c
-> +++ b/drivers/net/vsockmon.c
-> @@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
->  
->  	dev->mtu = DEFAULT_MTU;
->  	dev->pcpu_stat_type = NETDEV_PCPU_STAT_LSTATS;
-> +
-> +	/* A tap may only see what its creator was allowed to see; do not
-> +	 * let it be handed to another namespace after creation.
-> +	 */
-> +	dev->netns_immutable = true;
-
-[Severity: Medium]
-Does this flag stop a privileged creator from handing the tap to a less
-privileged namespace? The commit message says the flag is there so "a
-tap created by a privileged user cannot be moved into a less privileged
-namespace afterwards". However, the creator can still pick the target
-namespace when the device is created.
-
-rtnl_newlink() resolves the target netns from IFLA_NET_NS_PID,
-IFLA_NET_NS_FD or IFLA_TARGET_NETNSID. rtnl_newlink_create() then
-allocates the device directly in that netns before it calls
-ops->newlink:
-
-rtnl_newlink()
-  tgt_net = rtnl_link_get_net_capable(skb, sock_net(skb->sk), tb, CAP_NET_ADMIN);
-  rtnl_newlink_create()
-    dev = rtnl_create_link(tgt_net, ...);
-    ops->newlink() -> vsockmon_newlink()
-
-Nothing on that path checks netns_immutable, and vsockmon_newlink() does
-not check dev_net(dev). Root in the initial user namespace can still run
-"ip link add vsockmon0 netns <container> type vsockmon". Anyone with
-namespace-local capabilities in that netns can then bring the tap up and
-capture global-mode vsock traffic.
-
-Moving a device out of a netns owned by init_user_ns already needs
-CAP_NET_ADMIN over both the source and the target. So the flag does not
-seem to stop any unprivileged actor either.
-
-Should the flag be dropped? If placing a tap in a less privileged netns
-is meant to be forbidden, could that be checked explicitly at creation
-time, for example against dev_net(dev)->user_ns?
-
-> +}
-> +
-> +static int vsockmon_newlink(struct net_device *dev,
-> +			    struct rtnl_newlink_params *params,
-> +			    struct netlink_ext_ack *extack)
-> +{
-
-[ ... ]
-
-> +	if (!capable(CAP_NET_ADMIN)) {
-
-[Severity: Medium]
-Is capable() enough here? It only checks the credentials of current,
-which is the task writing the RTM_NEWLINK message. It does not check who
-opened the netlink socket.
-
-The other rtnetlink checks on this path, in rtnetlink_rcv_msg() and
-rtnl_link_get_net_capable(), go through netlink_ns_capable(). That
-checks both the opener and the sender:
-
-net/netlink/af_netlink.c:__netlink_ns_capable() {
-	return ((nsp->flags & NETLINK_SKB_DST) ||
-		file_ns_capable(nsp->sk->sk_socket->file, user_ns, cap)) &&
-		ns_capable(user_ns, cap);
-}
-
-Those checks are made against sock_net(sk)->user_ns, though. For a netns
-the attacker owns, that is the attacker's own user namespace.
-
-Suppose an unprivileged user creates a user namespace and a network
-namespace, opens a NETLINK_ROUTE socket there, and passes the fd to a
-privileged program as stdout or stderr. If that program writes
-attacker-controlled bytes that form an RTM_NEWLINK kind=vsockmon message,
-would every check pass?
-
-  rtnetlink_rcv_msg(): netlink_net_capable() passes, because the opener
-      has CAP_NET_ADMIN in its own userns and root has it in every
-      descendant userns
-  rtnl_link_get_net_capable(): returns the attacker's netns
-  vsockmon_newlink(): capable() passes, because current is the
-      privileged writer
-
-The device would then be registered in the attacker's netns. The
-attacker could bring it up (vsockmon_open()->vsock_add_tap()) and capture
-global-mode vsock traffic through AF_PACKET.
-
-This is the confused-deputy case that netlink_capable() was added to
-close (CVE-2014-0181). Would netlink_capable(skb, CAP_NET_ADMIN) in
-rtnetlink core work instead? That could be done through an rtnl_link_ops
-flag, or by passing the skb or creds through rtnl_newlink_params.
-
-Another option might be to also require
-params->src_net->user_ns == &init_user_ns. The existing
-netlink_net_capable() check would then already test the opener against
-init_user_ns.
-
-> +		NL_SET_ERR_MSG(extack,
-> +			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace");
-> +		return -EPERM;
-> +	}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-vsockmon-init-cap-v2-1-82fcae488abe%40jamessawyer.co.uk
