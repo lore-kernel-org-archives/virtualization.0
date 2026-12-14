@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797216330;
-	b=GTSYnNfSvOOEs/XHNpwCj/Tda6N0+5KL4pBsWTLDjeFQPaOKao5cwiGCove72QCxlCb0
-	 uQMOUrMBDJ3te6WMNDOqQ5kAV3AgtypuzI/zrAlPhRAbuzAhWylhYGMMSmMKYE9Inh7mi
-	 alEqNW82bMljimvFS5Ov2p6wCashGsAGxTIqRRvc/SMVBjIKqnKlj1Oihp53a8tdGNf42
-	 c2IZ8+dxZqT+GF39o20ZH5vxAYtEfgadUw8fmBencdMCZDCUFEEw1HqYnTRrzb27AVDNC
-	 MglMvmZarpK6oTHXrjuDc2U3zFxBGADH0qT8J0A2mkbaiZ4HJpzJXN49/WkG4HH2hsg==
+	t=1797217493;
+	b=d6j+1iHK/F4LGXZorVu5ZnwbTKCVW/9DI41eOwrcanDMujpCjw4Z7ASmoCF9/AQ6yVOw
+	 F5n9FB9aoWuurLPNSSXcEKHKGiK7hUscPPcr59oSzg1V4/bCiTdhkukmUmGBBZzC2hjUN
+	 fPSvKTXnusJiBa5Ov0fveCVnOVnb8dVrCOWfZWPcjrLlSsHdw3Y2wrY6gLWKWe+dyw9v3
+	 ZMr+T8XGbEuuTW6MEfjh+j4RgMm82N3yef2KiaAUSCV1r94IqBpCjifDQ/ihte6cba6M4
+	 l9icImB0SN0wE6g6YYffQcQGHd33BeyqA827IHeCNpQQflto49TKgBAN/P9C/x9ZFZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797216330;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hUdk1r/TUTJ/IP53pMIp0cFBdenfFhIHWZnLsa3ueGk=;
-	b=uNOwRZ38zYJZ6F3u+wD8BRRYNwGt3iXZ4rQu7xWmy+iE2BwOVbNCsqLZL+7KU+Pi0zsz
-	 OOrEhC9hj1DaLlwkSvrAGqn1OGTsSea3XPPq/WZC4OsOwC9NhawgPhqV//wsbzEVvnKBo
-	 mSLFL3zQ5dbnN1g3dJMQXM2kJZohTdPHgdWWM48LGYxVuOFjCkQoyiJpkoyShhcQpSlnB
-	 2jXyw4SPtagflLjti2BjLbIVYoPrMTGOa87FQzMMZqLOW6rja2N/lktTi3Jn5e8l39vr0
-	 sjQCXqfLGGTKQ0gIXZ7LrpTQc4ViDxSHEoswnhyHMetRWXf8YWYXgZUHP4THQuSqGaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217493;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+	b=X6MPG3fwlCQgeNmcNo0LRPHSzVubaY+NQfttqjv8cdLO5CndwrzF8yBOBc2Ju4ZHRTmj
+	 0D0bQAEtaN8KXYnHYm14wpBZi3soBsYM0RH3I4HMsjCkcqaATaHH6JMHEYPaqPaQsq+HD
+	 WPYpvbx6SAOpoKLcOdg9wQLE6YwAKGfgt+nHF3RoloDGyPvXDrNnh/hscA7gJvAC4wOU8
+	 Fh9eyPH6dGQIAwpbzzqMdpRsGIdDLkPBvftg+2MZ0xynpoTk56o/KSGtLHZYDZtnSuG13
+	 Tk9Uq201E5nz+Tiak0v+LG52QWqwawR0tdUFcWHdGTujOmNRNwITHMntt7+FjuZf5hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRe2htrw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TsDLIt9t;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEDA606A32E
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 02:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFE7606A32E
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 03:04:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FFE7606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--souravpanda.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRe2htrw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266741F00936;
-	Mon, 14 Dec 2026 02:45:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797216330;
-	bh=hUdk1r/TUTJ/IP53pMIp0cFBdenfFhIHWZnLsa3ueGk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SRe2htrw4HQuzMmiYz2RM8kgIWHMW/3/rsMVGoBM0i4YP1yDNY6IOkVHD16rLmBGS
-	 LAn2LsU2+1PAP+K5F0jRHRMdQomPhxxQhIzrKLZzAHdqmkUd9nE5JUHceVFHApvVrW
-	 mcmF45J7u5rcfV8OIud9GdLgDaqo65f9xtkI5QfwsDTB9O6WBK3XECDTGw1/LSLR3W
-	 kyVEduPedr2802InKPLtNcHR8Gtq1cszZhnmkh8C9RMppQRyW7tuPPzt8cZ4QIIxOF
-	 F2QjWt7kFon7/3e2eUQOa4Jkj71zArfX/V9yqhtwOJOrFfCMHdI8ffUqAf4N3+gpjh
-	 NoHTmKPn6dPnw==
-Message-ID: <sashiko-outbox-267698@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] virtio_console: treat the ports as unplugged after a
- failed restore
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mingbing Zhai" <zhaimingbing@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
-References: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
- <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TsDLIt9t
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71ad1fd4f2eso2623545eaf.3
+        for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 19:04:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797217491; x=1797822291; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+        b=TsDLIt9thbV0JxyFhOCVr1H92MrngFnSm/BKHk1I8MTdPo5Bi1f1CKbX52KVvPbn9d
+         Y/TZVZFPTcIvttNXbLReeYr3ya1ueP57L0nG/oME+7ymq+htUqYhXwqc8QJawbywl2lf
+         m0IXMmBaSHiRxbtIkJZ5ykT2/LpG9Y1uGPXX5tPPwRn1u1AlnPFo9sjCo5N1npmrzOGv
+         P7iWEcE3IvNUD0LBdCkLx/TREzTgMVl9PpPhrPBeTEVI+qsNQ5F35Q81mLdfhBPmyHhy
+         B68u66IP9O9+YjrGxvuXFzJzxM3t/S8mEO9FRwiZU86fN1WluLQAh2DBCmYDBqSGFugX
+         RaPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797217491; x=1797822291;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XR87ZLjiiG4F93InmqoMWbdd2K8jDlV7Hz9riHTCHWA=;
+        b=EbMMt+Aklb2ezOUA7iCLBHeMhgV9UN+C1XEjWs4RflEQQWJnTOrSzaiMykgrgIyWdV
+         hR6EF5O9YVKelvJEG0GihVc0ZHcHcChvBqFODquMozkNkV+M1q1QyEINqAhzxkcEbLuE
+         i0AfSMtzBVamQ8H90W6ASLT3LYxrYB4AEPv+jpUQz8n9nFstZAWAyQcg6RTsHqA22gsj
+         hiPfngARXBy+3LZf08h0gJ3Fx8MumuYsolCBsZmKmwOaAGt/1lDmEWXqDeI+DDg4sFE8
+         li0gW7GSbt3LnaGWTYweWrWNNu0wVNAn8OeEpPAt0yO3+CsmLwIX3pOC6MydbdizQQnS
+         XATw==
+X-Forwarded-Encrypted: i=1; AL+hErGKACuGpREBKtAfssqSQu7nKZa0Fd0lNGUGp1brIedI+L9W3xjX9Oz291AqDjoEjgCU7fkvM1Yf/uYDDsqwZw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9Q597pAgaiKd0Hp+1/O3/APLZ64Wa9Fk7LUs+GnwuYXFYBo2T8
+	Di05TzMqAeWCEzJYdEtvZmw4nTBy/hadn/tfZGPsr3Ob+mt4DFOnIkk3eMDf02YJ1vVRC5FJCFm
+	MEk792S1n0doIAgYtZdOO9ICfhQ==
+X-Received: from japo26.prod.google.com ([2002:a02:cc3a:0:b0:624:4683:b9])
+ (user=souravpanda job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:821:b0:71b:7f8a:be6a with SMTP id 006d021491bc7-71c5fbc1f13mr6104488eaf.19.1797217490373;
+ Sun, 13 Dec 2026 19:04:50 -0800 (PST)
+Date: Mon, 14 Dec 2026 03:04:41 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,93 +75,133 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:45:29 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261214030448.2826328-1-souravpanda@google.com>
+Subject: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard via
+ fallocate() / MADV_REMOVE
+From: Sourav Panda <souravpanda@google.com>
+To: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org
+Cc: iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, 
+	shuah@kernel.org, david@kernel.org, souravpanda@google.com, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] virtio_console: NULL deref in unplug_port() on remove after
-  failed restore
-- [High] virtio_console: subsequent restore leaves port->portdev NULL on
-  live ports
-- [High] virtio_console: NULL deref in resize_console() on HVC open
-  post-failure
-- [Low] virtio_console: unlocked plain port->portdev store in
-  virtcons_restore()
---
+Device-dax on top of virtio-pmem is a cheap way to give an application
+in a guest a large heap.  With 1G alignment the guest spends about 4K
+of struct page per GiB instead of 16M, the mappings are PUD entries, and
+the guest physical layout never changes.  What it cannot do is give
+memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
+application has touched a page the host backs it until the device goes
+away.
 
-commit 08f63dc27b5969dc47bbea4def86d732a8705312
-Author: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+This series lets userspace punch holes in a device-dax instance, with
+fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
+madvise(MADV_REMOVE), and passes them to the host through a new
+virtio-pmem discard request.  The host frees the backing, for example by
+punching a hole in the backing file, and the range reads back as zeroes.
 
-virtio_console: treat the ports as unplugged after a failed restore
+  Guest
+  userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
+       |
+       v
+  vfs           vfs_fallocate()                              [patch 5]
+       |
+       v
+  device-dax    dax_fallocate()                              [patch 6]
+       |          1. block page faults on the device
+       |          2. zap the align-sized mappings covering the range
+       |          3. -EBUSY if any page is still referenced
+       v
+  libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
+       |
+       v
+  virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
+  =====|==============================================================
+       v
+  Host VMM      punch a hole in the backing file
 
-This commit marks ports as unplugged when virtcons_restore() fails in
-init_vqs(), makes remove_vqs() and virtcons_freeze() handle NULL virtqueue
-arrays, and adds a port->portdev check to port_fops_splice_write().
+The granularity of a discard is whatever the host can free, 2M for a
+hugetlbfs-backed region say, and has nothing to do with the size of the
+guest mappings.  Device-dax only has mappings of dev_dax->align, so a
+discard zaps the entries that cover it and lets them fault back in at
+full size.  Guest mappings are never split:
 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 69046ae583ba0..80aee982d371a 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
+  guest mapping   |<------------------ 1 GiB ----------------->|
+  host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
+                                        ^^
+                    released to the host; zero-filled on next touch
 
-[ ... ]
+Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
+to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
+behind it, patch 5 lets a character device implement ->fallocate(),
+patch 6 is the device-dax side and patch 7 a selftest.
 
-> @@ -2245,8 +2256,13 @@ static int virtcons_restore(struct virtio_device *=
-vdev)
->  	portdev =3D vdev->priv;
-> =20
->  	ret =3D init_vqs(portdev);
-> -	if (ret)
-> +	if (ret) {
-> +		list_for_each_entry(port, &portdev->ports, list)
-> +			port->portdev =3D NULL;
-> +		portdev->in_vqs =3D NULL;
-> +		portdev->out_vqs =3D NULL;
->  		return ret;
-> +	}
-> =20
->  	virtio_device_ready(portdev->vdev);
+Changes since the RFC:
 
-[Severity: High]
-Can clearing port->portdev while leaving the ports linked on portdev->ports
-cause a NULL pointer dereference in unplug_port()?
+ - Patch 5: let every character device through instead of only those
+   that implement ->fallocate().  One without it now gets -EOPNOTSUPP
+   instead of -ENODEV.  (Jan Kara)
 
-When virtcons_restore() fails, virtio_device_restore_priv() leaves the
-driver bound.  On a later unbind or device removal, virtcons_remove()
-iterates portdev->ports and calls unplug_port(port), which immediately
-dereferences port->portdev in spin_lock_irq(&port->portdev->ports_lock).
+ - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
+   overwrites device data, so it now skips unless DAXDEV names the
+   device.  (Sashiko)
 
-[Severity: High]
-Does a subsequent suspend/resume cycle leave port->portdev NULL on live
-ports?
+ - Patches 2 to 4 were one patch.  It is now split into the nd_region
+   hook, a refactor of the request path and the new feature.  The
+   ranges are checked in one place, nvdimm_discard(), which also
+   refuses a read-only region.
 
-After a failed restore, the next virtcons_freeze() returns 0 on
-!portdev->in_vqs, and a following virtcons_restore() that succeeds in
-init_vqs() calls virtio_device_ready() and refills the virtqueues without
-restoring port->portdev =3D portdev.
+ - Patch 6: reject misaligned requests before taking the per-device
+   lock for write, clear the device_dax binding flag before waiting
+   for readers on unbind, and fail a request that the ranges of the
+   device do not cover contiguously.
 
-Incoming data on a closed port then triggers in_intr() ->
-is_rproc_serial(port->portdev->vdev), causing a NULL pointer dereference
-in hardirq context.  The send_control_msg() calls in virtcons_restore()
-also silently no-op.
+ - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
+   device that is too small.
 
-[Severity: High]
-Will opening an HVC console after a failed restore hit a NULL pointer
-dereference in resize_console()?
+ - Rebased on current mainline.
 
-Unlike unplug_port(), this error path clears port->portdev without
-removing console ports from pdrvdata.consoles or calling hvc_remove().
-Opening /dev/hvcN runs hvc_open() -> notifier_add_vio() ->
-resize_console(port), which unconditionally dereferences port->portdev.
+RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
 
-[Severity: Low]
-Should port->portdev =3D NULL use WRITE_ONCE() and take port->outvq_lock?
+Sourav Panda (7):
+  dax/device: validate mmap offset alignment against dev_dax->align
+  libnvdimm: add a discard operation to nd_region
+  virtio_pmem: factor request submission out of virtio_pmem_flush()
+  virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+  vfs: allow fallocate() on character devices
+  dax/device: add fallocate() discard support
+  selftests/dax: add devdax_discard tests
 
-Under no_console_suspend, put_chars() concurrently reads port->portdev
-via READ_ONCE(port->portdev), so this plain unlocked store is a data race
-under KCSAN and breaks the port->outvq_lock contract used by
-unplug_port().
+ Documentation/ABI/testing/sysfs-bus-dax      |  10 +
+ drivers/dax/bus.c                            |  42 +++
+ drivers/dax/bus.h                            |   5 +
+ drivers/dax/dax-private.h                    |  17 ++
+ drivers/dax/device.c                         | 195 +++++++++++++-
+ drivers/dax/pmem.c                           |  15 ++
+ drivers/nvdimm/nd.h                          |   3 +
+ drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
+ drivers/nvdimm/region_devs.c                 |  45 ++++
+ drivers/nvdimm/virtio_pmem.c                 |  31 +++
+ drivers/nvdimm/virtio_pmem.h                 |   7 +-
+ fs/open.c                                    |   3 +-
+ include/linux/libnvdimm.h                    |  19 ++
+ include/uapi/linux/virtio_pmem.h             |  49 +++-
+ tools/testing/selftests/dax/.gitignore       |   2 +
+ tools/testing/selftests/dax/Makefile         |   3 +-
+ tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
+ 17 files changed, 818 insertions(+), 40 deletions(-)
+ create mode 100644 tools/testing/selftests/dax/.gitignore
+ create mode 100644 tools/testing/selftests/dax/devdax_discard.c
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214023313.477-=
-1-zhaimingbing@cmss.chinamobile.com?part=3D1
+
+base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
