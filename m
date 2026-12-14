@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232151;
-	b=NqbPxKrtogex7hBmUTMSsU5kxvkdixegTDA4zeBGpHDBCa4kpTkBeb+Ow5/Ph5Oajpd5
-	 GKTAMPjEKp3W2swB5hfvM/C6bJoA+qm70AhWVuSsTezyfrzkcxwB2+k/vDlePwaUqCuvl
-	 cEHtVF7wlcrBT7QZ4ubDohaXC4JD+c+ETDHGcOzic4UuzQv4HrBKE+76W6zxPCjztmFLl
-	 Jm9Gq89UUWkddRFRiYQySVD6jcUU0l79UHj5wjiGZP+oIc19zsv7kMVDHQbAGAyarSSrR
-	 kSra80mreyJTDebrpod3I3jmZt3SJXtlu0nZFjC/pckQ8yzg9HaP067ts9eS5/gnonQ==
+	t=1797232199;
+	b=lBeCzNw2JoCl6RFDeffvwrd55w/s8au+Iy255Dzd5UF6x1Q+E/34vpsVfdXJby8K3U2F
+	 twZZm6sDfpN8w78ZkE7Le2GE8uKA5Yf5hQRAo32bnCZfOkcoWYtJUHIwUnMNKCmxb7KC0
+	 v7pe0XqFjqqYxy91jMNq4XoB3BaVUSIMjDYZxbVhThehw9SSvakPMLy2p3QP6T3ksB2PE
+	 gQrvgyYt+BAWEEeibTpk+nifXYpaGQEqm7mWdWHZNEpz/0yIfOOW0gbJvl4C+NhwfzDrA
+	 WeGOw4V4HNsAGmJcN6k1+CZRVZWKC2GnjJN/TR41g/3SHApMmb4bmv6FRGf8RZAZHlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232151;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YLXiEHUOab+BtehOz6FtBBj1O7DOEYkZ4YfvC6U8a+E=;
-	b=gwf4JUIDFPhF+J5hOE6am/W5naak4qTHpkPMrOmVzYzrZ303zeSNPGjsXEH7QO130/XD
-	 pnPlVzLRta0QyLsXqhsl+1WFTjgGw3v6HcYZjwSoIZpyO5h4dHo9tlxR8OyNCm4cF9Acz
-	 mmp7VsUmnRl25AcxfV3YNyEOqNtMilxqgBv7eBGdsTudjLrGNsG52BpLh/dLHpN8Yj7ws
-	 fwrRD6c6FfHAKMfZOIA67jRFWyLX0r/oIZm0mER402F7rgN7EpcW6KDtYe8ZvEduOrhoE
-	 yc438rySted3dPSr1LeK98Za9ET9gwU+QIA9FDcSlx5XgZandBGYzafJ/GM1RBYfXvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232199;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ReWEkgjNUkTshNJMQNI8y6rB8VsKYN5gIZ5tmla0JJ8=;
+	b=IM+65GyhqXPZAsTB1HgV7UAlO7iI9SHWxtX63LR3S8rLDVdEoAtJad1aKcsBKH74B6Qb
+	 1AeCV01r8n+CVg05Iv/sz/hg1fTHJSY+dtZiRS3DtxmzIfdJA4JkMiMdvYUDqNjqaIqoB
+	 GJDNKoG5bRG/blTCdVVbk44IWszHLKaKxf/ZEzxX9hefxfdSI/dNHfB5q03TChFNiJ5mu
+	 rsyDa2aDf0cWa1PfROPHclRhQWQBHeov6TAkKTRhL5xgP+PAIxYl137z56ysj6hEZD2Ph
+	 mL50Y08ArLxvrBP8aZS/9+lgSEjtEfwtignbFVVM9xi+e74Nm7E7WmSkjsUSmCgnerg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CbDL6/sB";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2893B606A327
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:09:10 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58956606A327
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58956606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbDL6/sB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AAAE1F00936;
-	Mon, 14 Dec 2026 07:09:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797232150;
-	bh=YLXiEHUOab+BtehOz6FtBBj1O7DOEYkZ4YfvC6U8a+E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CbDL6/sBsHqu0JQHECeg6iOyWERbhONAjtyoA3J1RBLWVPfLqNIVyFYL7/saJOif0
-	 DyuXI3cH+akD3qny0z0YZHNHvd6hcQUdv3rcGPFioR6w6FR9JVMi6LlN4j7RnPqgBl
-	 PwlAtqpf2k1y7HEVBFXFnpywWSE7YfRHigJRhM5MjONFEjbzWjXgeMe2ZTcMFqP5p8
-	 8s/QyTUvlF2cdBcuRwKHiw+Hr7TNA127Dx6KeYuWyXlagwyzXPHnybU15766FY2KVJ
-	 tf4R3VfXrZ1jXmKmdh2tgcuev6ZTUmHXVRQKccnf+L8QGTco9YFQJ8X2/jC+5Xu7Yk
-	 Ra4ynkfVF0seQ==
-Message-ID: <sashiko-outbox-267956@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] vduse: prefer mem_is_zero() over custom helper
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Antipov" <dmantipov@yandex.ru>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261214070455.1471287-1-dmantipov@yandex.ru>
-References: <20261214070455.1471287-1-dmantipov@yandex.ru>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=IrP3Cvv+KoxM/WIr5f6DeH8XOYk89rxYE6zrRxcr3BgEkND/1GygPOcuMp/aPGUZBd2RDSMd+IzLL
+	 R9L52ZJ3nENd1/YVwk+3UROkRAhzanBI6TfYwKWxNMtUKcehsG+n7A7LvZ86w6fIqgbisg0suNr3gr
+	 4ZV69DHoRt34mq1E=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b1f963d6d6-fefb8;
+	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
+X-RM-TRANSID:2ee96b1f963d6d6-fefb8
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1f962925b-22429;
+	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
+X-RM-TRANSID:2ee76b1f962925b-22429
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 0/3] virtio_net: restore the receive filters and XDP on resume
+Date: Sun, 13 Dec 2026 23:09:26 -0800
+Message-ID: <20261214070929.42151-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,47 +84,14 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:09:10 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] vduse: redundant (const char *) casts kept at mem_is_zero() call
-  sites
---
+Sashiko's review of patches 2 and 3 is right: the VLAN push does
+nothing when 8021q.ko is not loaded, e.g. on a VLAN-filtering bridge
+port (reproduced), and the kept XDP program leaks on some restore
+failures. I'll send v3.
 
-commit dd9d1aafb818418214c86eb39e6330eff6802463
-Author: Dmitry Antipov <dmantipov@yandex.ru>
+pw-bot: cr
 
-vduse: prefer mem_is_zero() over custom helper
 
-This commit removes the custom is_mem_zero() helper from vduse_dev.c and
-replaces its callers with mem_is_zero() from linux/string.h.
-
-> diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/=
-vduse_dev.c
-> index f953353b50b4a..b78f352ed40e3 100644
-> --- a/drivers/vdpa/vdpa_user/vduse_dev.c
-> +++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-
-[ ... ]
-
-> @@ -454,7 +444,7 @@ static ssize_t vduse_dev_write_iter(struct kiocb *ioc=
-b, struct iov_iter *from)
->  	if (ret !=3D sizeof(resp))
->  		return -EINVAL;
-> =20
-> -	if (!is_mem_zero((const char *)resp.reserved, sizeof(resp.reserved)))
-> +	if (!mem_is_zero((const char *)resp.reserved, sizeof(resp.reserved)))
->  		return -EINVAL;
-> =20
->  	spin_lock(&dev->msg_lock);
-
-[Severity: Low]
-Can the (const char *) casts be dropped now?  Unlike the removed
-is_mem_zero(), mem_is_zero() takes a const void * argument, so the casts
-here and at the remaining call sites in vduse_dev_ioctl() and
-vduse_validate_config() are no longer needed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214070455.1471=
-287-1-dmantipov@yandex.ru?part=3D1
