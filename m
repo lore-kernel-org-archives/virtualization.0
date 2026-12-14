@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797278062;
-	b=lG3pzJd1EA7C3SVg+gw8HrW3DlzVNIb35niWbgMRTIAaDnEicB77YHUZAtWt9UEoP7RG
-	 2/btke2cJyBRe/ADH/joCm3OOzhs+g2kpQssW3/FhE1NohIfk863VscxCh7dnIx/IfeWF
-	 A7nNBsl13sHgdk9jf6THm4D4AD2Drl6u67URfAWgFFQmgLBPnjuxwpTp/C/Mj6Hj0Yc0r
-	 N8dDrSaxYiAk3B9P974+yhtmMAloAhjmDzdirpLbjowuNha6QllYC23T/bMfMvE15iDe1
-	 o47CMMeUoPaFnl4dSCSfUZ9PnE0SUHlSfR+gbNr+wId0UPolVCUwfkmAD0MvAJtrltw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278062;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797280729;
+	b=Y69p1uqrEUJZWMVI18+IXsw7h4vF2PweKGqFspJpL8wJBlWgeRMJhycGi6d23VXjY9ZI
+	 OBNcRTxfz0aDSgTyuiqWeS+r309d6z1JZGNuY8en+NfDNc26dfs79RFolxaiXfT74IbvO
+	 oYVLAGn/WILHoWfoEeY3f8TGukK4bS12/vARz5BlqM9NRTiLL7uAH2qP6vY+5zJPUXSOY
+	 XbxOKLmwFMBgh+27OmwruxV80DeDkBdXKD54pGUjsQTi+MJ6cQVk6FUBHJhA0s9F5Yu01
+	 7sPtTob32ufhLV+7plCqliPhNplnoTObClaVXy8LxVAVqiBoD0nQW328nUgX831ti9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280729;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-	b=1LgWbeNAXIo83nTlckb5mBwuM3FrHJudzY4mkS6wG8bs2gbFiLM4PknLZCSdiRkqrvAz
-	 9G8Zg+uowGP8vxms88e6qOUA0GCoJ0pWadCGeh74VWri65+31GgLCQhdOlUH+ffnLIOUw
-	 26gjSTkpE4ktuGSw32QeLI3js2cxNO88Xf4FuJgQ+KjTGz32c19K8q9kUH7MOFB8mXaJy
-	 shzkmvv2/f7u27cSddg6krE783O7ILWudxKG4knK8NOAFg8yJnVvBo4L/Ig9D4KNbuy3c
-	 uryIbS4yE/WrN4RqERrduYqb62GKerG1Dky+Zp5ygFZ2y6s9yVXsEnt9c7tEiFPl2ZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uKKzoioia91b75MzRukFDLUAeXHIx3FeGbJ2vzoL4vw=;
+	b=TkKEWNXdQgxjcXMDaR+JlwkyfKq5E6z0U1oIfSoygAE/hJ+GkfgYhEYlsDVbrQa5hXMn
+	 uJgm20HCHMRv49AsaC0G4jg1VKMEco+/rVnfzJqbQpBuKDrcw1dqr+awKK6njnoeXCVuc
+	 kFDLsoEha8Ug816QB5eUkud0wmzesNuFtLJhqz+FbRiqE1qnVCsYPY3OofTWV5V83nbtm
+	 Jdl+aTSPK/0nXpPSwiD65fZ8Y8UtTx+oKemebgsHfkBRCJ3AOLz50f2ilZHlG/RooQTLj
+	 rr2oUdO7wds8E0ycnx26H97TWXUe8swt2Q2i2wOEDvorFNlSR2OnmKiUguMSXo4eEWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvHcQkkV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QUAGmw2u;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DF7606A327
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 19:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DF7606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD90606A31F
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 20:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD90606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rvHcQkkV
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-46556b9e02cso341204fac.1
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 11:54:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797278060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K1iuTUfcQHMGoPa+mVeiPy9Bycy1sq6SGTPw1d/zVOWlxJVGAiOp7lOiYjkJLUfTUR
-         TYStEs1YgnuIDz35Lx3PDRARQO9H8S6cCvfdz5I2OxOTSkPLEHRPUZJ3lifP6tPkC1u2
-         lbaPbunfIDbANAVo+7qamH88/cgSQlzkrBCJZ1CXeeCIpozgqQMHAST7/2SItepxq4ZE
-         Szg8dA5Z+YIdUBWAzhoHTTl+7pte7NCLHXQ2x2eNd5t00DAd3DsT+VVg+n5Wk8nDLoP7
-         1prruSI0V6vIuZj2Usxd3DZyQ7N/rZYydMB6kB1/UcwNOrsGskah9OXy53kypUzt0ydO
-         hqRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        fh=l0USqZq9AyQGe/j8nGy9PT+1ielZY1yo95Idoam1MBs=;
-        b=Icp6hFoZVmDYeKNSf2mrSRGWSqHoByZy6ZVaqzFFxRAJEjo0JoYz1JPKM0JiO+0Ir6
-         OQuCyYfiQMphjqv+xhNU6aBMe/r+HiQe0rB/UkJc2xN3vbEhZzEMUX9dQ0ln8Z2t2SSZ
-         7xvmXZ/WiDYg8ca9Yp7U9HU9jsjHCizVKLMBbkv30HJ74AeUTct+A2gnZXHoNOsGF7vJ
-         3tvAzZaw2wJiotB/h6SGKraAg1yrVi1AHcnhBITaBWM6TA6zSCzACSp31F8Yg5UZ5QQc
-         I18/F/b4xo6eAtbLRYnp0NlqZD99c875VcfoYSVgiLH2PWAPww2FxwZh5EAEwXXhb83h
-         aC4w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QUAGmw2u
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so481845e9.3
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 12:38:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797278060; x=1797882860; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        b=rvHcQkkVYOqpj/dUS5CCqfLeP5q2/7KkzF9SJdXrFNvMEjVJEBGfGq9a6ezJpGWDHF
-         io+wrpb31+98ZnKeE7IGUTssHNA/afOAYHMnuyYthodRNT/obgP/mSgCBp1+YFj9YgEg
-         8uexSIIH7yj/xtugQ+fYEyssWBD/V4QQEJ9ea+Qzm8svANEwC3x7D8dD2K59RgBCPZ//
-         t14FUAeOqqJD/Gj0GPSJVG8zRHswwRy6OdRORAIbauCdm9UxOeAqXsnr/z/DHfHQK5jy
-         5U8ZU9r/CjKGAlwWQcFqMzCKKJABWH586xrEMpZ4xVWb8GMPs3+Fd1sDuR2k+GxMNvCy
-         n/5g==
+        d=gmail.com; s=20260707; t=1797280727; x=1797885527; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uKKzoioia91b75MzRukFDLUAeXHIx3FeGbJ2vzoL4vw=;
+        b=QUAGmw2uPp2waXmHfqGiJP+zNtmhY/AOSM388pDlHTQnUHxyMS9aQG8XUGatmwRYLJ
+         4SW/kZW4JKVH9ml0GMaf8GjsvdMH6bPPT5vxje6Kiw2gduPx8fbFa2HlQMCLmKMq/L3H
+         /M05nLv86IGypCPc+eFjWIje/d9ugFUlwXqQnBPBEvt5ay3Ugr0AfvFZBaDcOThPL+Zh
+         Ts6Y3OOC9sDh0Z1+eqxgSZJiorzBencZvEFm2ksgFOgsgIGZBq/nXaXHs1/JIHYuX9sF
+         cbPKEID5SG5DEJYAGm+kprctLTC3QFNQMtmZD9XvNPKNwbZ8Pi5CjIk1g4UThYV/u9rz
+         kU1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797278060; x=1797882860;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hiMbe0dgQghv+fbolMPLE8i701qvGBzVn3bFZuCx0xo=;
-        b=TDq8C+o1cpCpVfwRo2yDADLkDToMzd6qDiQxdIBpa71rl8GTbsnSopQhY4Y4BV7N4/
-         IhTaNqBGDzww/6HkBl9v25YbkprchIDwCjaqQR60LytkzM+H15j9P3pCKImqrDUgmCcr
-         HP63SgyXTQMqVh9GOCQiE1idxH9qDxWGs4xyjFnD2S+isgpvigEbOW4Wb5Sio/JJGqC7
-         E6GasYJEGBJKEVKaBVjNznfzSqtRhgaa9SGef2fmx9WCK4zSNo24Vw5M/pPO0gWY5VoD
-         CP0dcXontFE5r7Q7H+JRfT9KFbnce7a6Jvx87TsWX64Iwo318mIDcd1lMEFGK5C4LO70
-         2RSw==
-X-Forwarded-Encrypted: i=1; AL+hErFd/WpCQnETQuz6FJuvR2f3kFhTauIIBupXMctiD6HuGDxOaPFjl3EErey6+wgo/vSXjoip6U7lAFF7JsGChA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGPQ11rUPBu3PZ2VF9+cQJeTonaq3AaM7uSB/jx3VgRNY55ggi3
-	pM+pTdGYCs3qfydfYy5kRSCPSAyHGSsJobi8SmKkuoYrV0FklMWj6NNiC7DUZFPtcotIR6o10aA
-	/8hbaAGBoHS6JIp5FHeRf2g1yw+MiFkE=
-X-Gm-Gg: AZFdTZf1QH1+t26227UO2ItGxX7rI0GzhL6IUKpFKwaKAHvOPlK4qHNtGvSQEXX8pdF
-	5t0+Cf7jtEKVugbl5yERk6D95PcrqCKDm9yCL+pYGHJk3ZFPK+lTFZmq941u8baPfLBU7S6AtOh
-	+I4ZgtZjtGN6rEMBkGQBr5ggUlNvI7jcpKK/+5GOxqA1dzcueYd3A6XnRqtKUaBezn2MyxzX43r
-	fOiNfkK8JG8lHFMOCNCEj8RdRbeymGYD3BSJqXxtN0JU86SgUXCb3A0dX7Ic1rd+QlJyviora8C
-	UEOaZuvdtmBLKltnUov7Owlu7TapPFUODxcWtdAqcCPwbj736ZiIuIxqwra4Yor8NJQ5V44iLUl
-	VIWeJnPiqt7iksqgARVhYvMLXm4w4VapSesgxLsnO
-X-Received: by 2002:a05:6870:610a:b0:4a7:1eed:e440 with SMTP id
- 586e51a60fabf-5064d71934bmr13216fac.42.1797278060406; Mon, 14 Dec 2026
- 11:54:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797280727; x=1797885527;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uKKzoioia91b75MzRukFDLUAeXHIx3FeGbJ2vzoL4vw=;
+        b=VEYEDb4CNp35nb988pXJP0mP9XeZtB+nnKjXFkyDVJlTrn20YXoxPYUfKwTgXmT4vx
+         KnfsGjWz0bT3G5gD0YE4ydb1Ymxnv3gmHkN8QAE+eoOs2Q4Hd8ksC1IM3c7v8RlyXA8n
+         EAzXZLJFrdzcEPQL/BHboizzw178ZLAwb/Mbf4ozq/b0h9bN5jK0QLXM0YtW8nrZemDe
+         rINFdrHuZFdT77e6LOaNCiPr+E+K6neNgozpJ0YELyPr7qJXd5gNuxVvrGh2OA36FDh4
+         vPAQviycTOLem/wdiXodXPTWARFAOxKm3bAjYtz51pGNG3lu4T0xMrNPuvw8XF0EvNUz
+         qhtQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4CIPgZeN7K+a73sOBKQNFz3bTuXoF3c81Gfz8OYM6ax779H+rlZIqr1Ga2EHgdOWYY6rtzNyAhuvtG8UaEg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+emV8pLgNHsnM47ROtqH5ZdNAbHHzNlJMfp1DpQHkYq1fJ/iIO
+	6KDx6ra9sL8Hrz2RU5Jo5j6ymP8mjJdnKuG7/VdDMhZzdnPzvpJtJMTT
+X-Gm-Gg: AZFdTZdRQ7sugfBIFtfn2pxZEnGRs+AE8wjDVaGlX4ALkKOPTkDFRuWV+yhroarqZlM
+	Lr1z0OTahdpNzbCa4m+ohZdZb6tz0IjH47Y+kcLjI7JOH5K91wkLBH6nmFyrIpP5SvV6KQmqY8r
+	0aEOJR6prEWYzb9XModlfMB5xAXcFRJ95jFEzQfELg1C8QLf4kc/kAazJlMB1MJ/bA2LLPm7FDv
+	8eEqAJGU7lBan+U1h4AcV2Ybdf7YRB2As2abeD9eI01OZgH3OE5s3JdW3sMn3N+JKidHDEMYsed
+	jSj6XYtstmkSrQl0y7+EEVV0nWUtDm/YfEEYBCkxSRtTk08/zKoIP2qe2vPsRbFUcJS/nFa+8S0
+	mpowGF0SXmf13iFwLTYihl4ILsi1/ym8IJwNRHD96rJXRaGRQjDB63RZrn55iVqGSo24Gxr6g/S
+	0yxkMnJpTA//fjlk/fJ0w9RP09/d4VpouH4qCBveYFx0YlG9avSBtC/EKR4RyPKfi6L048TLwiu
+	HjTSrShzv+kuQN5R+WhxaFFyvTvgjfX/CNL0H5/qHwHtG/8lz2c3voAOTFCU/8tZdDnGIgOOZYE
+	Ks8+MH5AqjRzl23qB/jbGayIrYc4AETNynE=
+X-Received: by 2002:a05:600c:3b9c:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bc368b2c7cmr154040075e9.32.1797280727079;
+        Mon, 14 Dec 2026 12:38:47 -0800 (PST)
+Received: from gmail.com ([2a00:1bb8:11c:be97:e717:f228:b901:d540])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm23552045e9.8.2026.12.14.12.38.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:38:46 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	JiaJia <physicalmtea@gmail.com>
+Cc: Amit Shah <amit@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] virtio: console: fix use-after-free after failed restore
+Date: Mon, 14 Dec 2026 21:38:39 +0100
+Message-ID: <20261214203840.863456-1-stjepan.poljak@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209094722-mutt-send-email-mst@kernel.org>
+References: <20260416233753.134082-1-physicalmtea@gmail.com> <20261209094722-mutt-send-email-mst@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -103,145 +101,85 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
-In-Reply-To: <20261214030448.2826328-1-souravpanda@google.com>
-From: Pankaj Gupta <pankaj.gupta.linux@gmail.com>
-Date: Mon, 14 Dec 2026 20:54:08 +0100
-X-Gm-Features: Aa3M54q96tM2bYagFaWSFPwtIA8JkImyBarIzKcm17Wo_qKB19kEuUnbEOx4u6E
-Message-ID: <CAM9Jb+hB97Z6Rr2seusZKAw1it-MnqW0Jg_8VaHX7oOonaYWHg@mail.gmail.com>
-Subject: Re: [PATCH 0/7] virtio-pmem & device-dax: host-backed range discard
- via fallocate() / MADV_REMOVE
-To: Sourav Panda <souravpanda@google.com>
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, mst@redhat.com, jasowangio@gmail.com, 
-	eperezma@redhat.com, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	iweiny@kernel.org, jack@suse.cz, xuanzhuo@linux.alibaba.com, shuah@kernel.org, 
-	david@kernel.org, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	linux-api@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Device-dax on top of virtio-pmem is a cheap way to give an application
-> in a guest a large heap.  With 1G alignment the guest spends about 4K
-> of struct page per GiB instead of 16M, the mappings are PUD entries, and
-
-This is interesting use case.
-
-Is there host side code (QEMU or another VMM) to try this with?
-
-The RFC said the virtio side needs a spec change that would be sent
-separately. Has that been posted somewhere?
-
-Thanks,
-Pankaj
-
-> the guest physical layout never changes.  What it cannot do is give
-> memory back: fallocate() on /dev/daxX.Y fails with -ENODEV, so once the
-> application has touched a page the host backs it until the device goes
-> away.
->
-> This series lets userspace punch holes in a device-dax instance, with
-> fallocate(FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE) or
-> madvise(MADV_REMOVE), and passes them to the host through a new
-> virtio-pmem discard request.  The host frees the backing, for example by
-> punching a hole in the backing file, and the range reads back as zeroes.
->
->   Guest
->   userspace     fallocate(PUNCH_HOLE) / madvise(MADV_REMOVE)
->        |
->        v
->   vfs           vfs_fallocate()                              [patch 5]
->        |
->        v
->   device-dax    dax_fallocate()                              [patch 6]
->        |          1. block page faults on the device
->        |          2. zap the align-sized mappings covering the range
->        |          3. -EBUSY if any page is still referenced
->        v
->   libnvdimm     nvdimm_discard() -> nd_region->discard()     [patch 2]
->        |
->        v
->   virtio-pmem   VIRTIO_PMEM_REQ_TYPE_DISCARD {offset, len}   [patch 4]
->   =====|==============================================================
->        v
->   Host VMM      punch a hole in the backing file
->
-> The granularity of a discard is whatever the host can free, 2M for a
-> hugetlbfs-backed region say, and has nothing to do with the size of the
-> guest mappings.  Device-dax only has mappings of dev_dax->align, so a
-> discard zaps the entries that cover it and lets them fault back in at
-> full size.  Guest mappings are never split:
->
->   guest mapping   |<------------------ 1 GiB ----------------->|
->   host backing    | 2M | 2M | 2M | .. | 2M | 2M | .. | 2M | 2M |
->                                         ^^
->                     released to the host; zero-filled on next touch
->
-> Patch 1 fixes an existing bug in the mmap() offset check.  Patches 2
-> to 4 add a ->discard() hook to the nd_region and the virtio-pmem request
-> behind it, patch 5 lets a character device implement ->fallocate(),
-> patch 6 is the device-dax side and patch 7 a selftest.
->
-> Changes since the RFC:
->
->  - Patch 5: let every character device through instead of only those
->    that implement ->fallocate().  One without it now gets -EOPNOTSUPP
->    instead of -ENODEV.  (Jan Kara)
->
->  - Patch 7: the selftest no longer defaults to /dev/dax0.0.  It
->    overwrites device data, so it now skips unless DAXDEV names the
->    device.  (Sashiko)
->
->  - Patches 2 to 4 were one patch.  It is now split into the nd_region
->    hook, a refactor of the request path and the new feature.  The
->    ranges are checked in one place, nvdimm_discard(), which also
->    refuses a read-only region.
->
->  - Patch 6: reject misaligned requests before taking the per-device
->    lock for write, clear the device_dax binding flag before waiting
->    for readers on unbind, and fail a request that the ranges of the
->    device do not cover contiguously.
->
->  - Patch 7: use 64-bit file offsets on 32-bit builds, and skip on a
->    device that is too small.
->
->  - Rebased on current mainline.
->
-> RFC: https://lore.kernel.org/linux-mm/20261130012354.1894611-1-souravpanda@google.com/
->
-> Sourav Panda (7):
->   dax/device: validate mmap offset alignment against dev_dax->align
->   libnvdimm: add a discard operation to nd_region
->   virtio_pmem: factor request submission out of virtio_pmem_flush()
->   virtio_pmem: add VIRTIO_PMEM_F_DISCARD
->   vfs: allow fallocate() on character devices
->   dax/device: add fallocate() discard support
->   selftests/dax: add devdax_discard tests
->
->  Documentation/ABI/testing/sysfs-bus-dax      |  10 +
->  drivers/dax/bus.c                            |  42 +++
->  drivers/dax/bus.h                            |   5 +
->  drivers/dax/dax-private.h                    |  17 ++
->  drivers/dax/device.c                         | 195 +++++++++++++-
->  drivers/dax/pmem.c                           |  15 ++
->  drivers/nvdimm/nd.h                          |   3 +
->  drivers/nvdimm/nd_virtio.c                   | 153 +++++++++--
->  drivers/nvdimm/region_devs.c                 |  45 ++++
->  drivers/nvdimm/virtio_pmem.c                 |  31 +++
->  drivers/nvdimm/virtio_pmem.h                 |   7 +-
->  fs/open.c                                    |   3 +-
->  include/linux/libnvdimm.h                    |  19 ++
->  include/uapi/linux/virtio_pmem.h             |  49 +++-
->  tools/testing/selftests/dax/.gitignore       |   2 +
->  tools/testing/selftests/dax/Makefile         |   3 +-
->  tools/testing/selftests/dax/devdax_discard.c | 259 +++++++++++++++++++
->  17 files changed, 818 insertions(+), 40 deletions(-)
->  create mode 100644 tools/testing/selftests/dax/.gitignore
->  create mode 100644 tools/testing/selftests/dax/devdax_discard.c
->
->
-> base-commit: 368c8aaaef5e76664339c54d364cd65e0a1970b0
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+On Tue, Dec 09, 2026 at 09:47:55AM -0500, Michael S. Tsirkin wrote:=0D
+> Seems way too intrusive. No simpler way to handle this?=0D
+=0D
+FWIW the same stale port->out_vq is reachable from a simpler trigger=0D
+than a failed restore, with no fault injection: unbind virtio_console=0D
+(or hot-unplug the device) while a port fd is held open, then splice()=0D
+to that fd. virtcons_remove() -> remove_vqs() frees the vqs; the open=0D
+fd keeps struct port alive through its kref, but port->out_vq is left=0D
+dangling, and port_fops_splice_write() dereferences it in=0D
+is_rproc_serial(port->out_vq->vdev).=0D
+=0D
+KASAN, v7.4-rc1, x86-64, CONFIG_REMOTEPROC=3Dy (without it=0D
+is_rproc_serial() short-circuits before the deref). The reproducer=0D
+opens a port, unbinds the driver with the fd held open, then splices=0D
+to it:=0D
+=0D
+  BUG: KASAN: slab-use-after-free in port_fops_splice_write+0x431/0x480=0D
+  Read of size 8 at addr ffff8880028c8220 by task repro/70=0D
+=0D
+  Call Trace:=0D
+   port_fops_splice_write+0x431/0x480=0D
+   do_splice+0x8b8/0x1e90=0D
+   __x64_sys_splice+0x146/0x200=0D
+   do_syscall_64+0xda/0x4b0=0D
+=0D
+  Allocated by task 1:=0D
+   __vring_new_virtqueue_split ... setup_vq ... init_vqs=0D
+   virtcons_probe=0D
+=0D
+  Freed by task 70:=0D
+   kfree ... vp_del_vqs ... remove_vqs=0D
+   virtcons_remove=0D
+   virtio_dev_remove=0D
+   device_release_driver_internal=0D
+   unbind_store=0D
+=0D
+remove_vqs() is the common teardown for both your restore path=0D
+(virtcons_freeze -> remove_vqs) and this unplug path (virtcons_remove=0D
+-> remove_vqs), so nulling the vq pointers there, as you do, covers=0D
+this case too.=0D
+=0D
+On "simpler": you have already made wait_port_writable() the gate, with=0D
+=0D
+	if (!port->guest_connected || !port->out_vq)=0D
+		return -ENODEV;=0D
+=0D
+and both the write and splice paths call it. The only reason=0D
+splice_write still needs its own=0D
+=0D
+	if (!port->portdev || !port->out_vq)=0D
+		return -ENODEV;=0D
+=0D
+is that it dereferences port->out_vq in is_rproc_serial() at the top of=0D
+the function, before it calls wait_port_writable(). Moving that=0D
+is_rproc_serial() check down to after wait_port_writable() -- where the=0D
+write path already sits -- makes the dedicated splice guard redundant,=0D
+and it can go.=0D
+=0D
+That is just the one guard, though. splice_write is the only caller=0D
+that touches a queue before calling wait_port_writable(); the read,=0D
+control and hvc-console paths don't go through it.=0D
+=0D
+Conversely, one part of the nulling earns its keep beyond guarding=0D
+reads: NULLing portdev->in_vqs/out_vqs also closes a latent=0D
+double-free. On a failed restore init_vqs() frees those arrays in its=0D
+error path, and a later unbind frees them again in remove_vqs();=0D
+today neither path clears the pointer, so the second kfree() is a=0D
+double-free.=0D
+=0D
+Having reviewed the whole patch in detail, my own view is that this=0D
+breadth is necessary rather than excessive: it is one fix against a=0D
+wide, staged teardown surface, not several changes bundled, so I would=0D
+not hold it up as too intrusive. Also, any attempt to simplify, like by=0D
+using a single flag, simply ended up being more complicated.=0D
+=0D
+I can post the full reproducer (a ~40-line program + initramfs) and=0D
+test whatever shape you settle on.=0D
+=0D
+Thanks,=0D
+Stjepan=0D
