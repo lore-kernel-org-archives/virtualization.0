@@ -1,80 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797232199;
-	b=lBeCzNw2JoCl6RFDeffvwrd55w/s8au+Iy255Dzd5UF6x1Q+E/34vpsVfdXJby8K3U2F
-	 twZZm6sDfpN8w78ZkE7Le2GE8uKA5Yf5hQRAo32bnCZfOkcoWYtJUHIwUnMNKCmxb7KC0
-	 v7pe0XqFjqqYxy91jMNq4XoB3BaVUSIMjDYZxbVhThehw9SSvakPMLy2p3QP6T3ksB2PE
-	 gQrvgyYt+BAWEEeibTpk+nifXYpaGQEqm7mWdWHZNEpz/0yIfOOW0gbJvl4C+NhwfzDrA
-	 WeGOw4V4HNsAGmJcN6k1+CZRVZWKC2GnjJN/TR41g/3SHApMmb4bmv6FRGf8RZAZHlg==
+	t=1797232287;
+	b=z2aCFHTGKPZVIt3O5+/uhmM/5q8ysAHBsYmqvIHCcEO0G9KkOMTqbgYyjOxkMazjVkFl
+	 Qhnf+QR7U2mpG4fT1ysaaBubRl78h05JR+RthgtzTykiRJd51qpfrPGIu8QqnW7UPlKpj
+	 zUD44YSHMI3LctakvJ26mlu0HKIYrGScGtfAmNdvNc/1p7Qs0qgGiBHpNPmg3X5ImiS8C
+	 H6c6Pdb9smDXFdAdUngQM4YlHqLUlYuTijHVLwtNgjNTeQFd9LVg7Q+ZVWPJE/adB0cCM
+	 zUrNJIkdJudEkbMo3+0XKt8XBo2tFfz+NOjvZfVVvOces6Z+u235YO+UWofSCU4XtCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797232199;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ReWEkgjNUkTshNJMQNI8y6rB8VsKYN5gIZ5tmla0JJ8=;
-	b=IM+65GyhqXPZAsTB1HgV7UAlO7iI9SHWxtX63LR3S8rLDVdEoAtJad1aKcsBKH74B6Qb
-	 1AeCV01r8n+CVg05Iv/sz/hg1fTHJSY+dtZiRS3DtxmzIfdJA4JkMiMdvYUDqNjqaIqoB
-	 GJDNKoG5bRG/blTCdVVbk44IWszHLKaKxf/ZEzxX9hefxfdSI/dNHfB5q03TChFNiJ5mu
-	 rsyDa2aDf0cWa1PfROPHclRhQWQBHeov6TAkKTRhL5xgP+PAIxYl137z56ysj6hEZD2Ph
-	 mL50Y08ArLxvrBP8aZS/9+lgSEjtEfwtignbFVVM9xi+e74Nm7E7WmSkjsUSmCgnerg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797232287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YkaInh53hULRj5E819F8vqupIOAnZSqShqrHwn+pFIg=;
+	b=bn6e6rBw5TEZzt2teOhrLCJS9Io5ECAW2jEVMKzPulPaPaBkw765sPMOKga+Ec3LUgnT
+	 lqxHDleMNIpwcixEOm+NAJn8/vDgkeEbFUzaNscJD7H2F+lv/xzilfqJNP5GC4IenAy8F
+	 wRxM6H+AfesUpTHdwQeWMulJLkYUb2BvPfZnZ8CVycCvxDut+R2YMmCkRE/Bpo+w8+ZJ9
+	 snetTqmTwv2IZF7KCU4NYfFBAmySlkjhgV4APVmNxLgifoRPz3x57HScKQMH/YaOgM1Ug
+	 TJOF8sRDxhmQufK5pROtoOJETOPF4UEb7ULS1HT84Yg2OUuxgNnSYsT976ZIO+0bJaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58956606A327
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58956606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SGUEuQXt;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D26A606A32C
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 07:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D26A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IrP3Cvv+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SGUEuQXt
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1886723a91.3
+        for <virtualization@lists.linux.dev>; Sun, 13 Dec 2026 23:11:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=IrP3Cvv+KoxM/WIr5f6DeH8XOYk89rxYE6zrRxcr3BgEkND/1GygPOcuMp/aPGUZBd2RDSMd+IzLL
-	 R9L52ZJ3nENd1/YVwk+3UROkRAhzanBI6TfYwKWxNMtUKcehsG+n7A7LvZ86w6fIqgbisg0suNr3gr
-	 4ZV69DHoRt34mq1E=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b1f963d6d6-fefb8;
-	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
-X-RM-TRANSID:2ee96b1f963d6d6-fefb8
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b1f962925b-22429;
-	Mon, 14 Dec 2026 15:09:50 +0800 (CST)
-X-RM-TRANSID:2ee76b1f962925b-22429
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
+        d=gmail.com; s=20260707; t=1797232286; x=1797837086; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YkaInh53hULRj5E819F8vqupIOAnZSqShqrHwn+pFIg=;
+        b=SGUEuQXtoKYURzVpSBryZR93zH/krTTv+8bQvF3b/diusg6ib7dLGBSIUfyCoWNuwX
+         v1ycCx2mHT+IHoZ2cyO55p4lhTft7QfNy1jOdYxuL6i+ZcQu1yjAfmKcSF/d5bldfKA+
+         EyVzx8/IswYSOGNstz51StC15ZhVzWX+C1KDbVwPlO0B7zaAmmMa2FAUQbBLEUI3kvNt
+         e3+F+spi651xuKGNQBs3UV6jTr/xcvM67EG00Qg6YXXYradyceZnBI11sdQpmDbxtybw
+         j9yMwKMZ/IV2dOn9LsoBlShxd6qdn4JZRRdMEoEfNWJwAkW+onn8Lp2/OvFi6gQbzYow
+         R3oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797232286; x=1797837086;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YkaInh53hULRj5E819F8vqupIOAnZSqShqrHwn+pFIg=;
+        b=Wbs60OmzdBHAWGN9bxW0Ek9yn2B3CW+cz1hfAEnCx23n1+AmKq+COgO7bSa1EXp5q0
+         Z6pWwyolLkgtK5NX0AY0yfjeUdJafJ+Gp2DHMTuhiUJhzgMRzJjK+AiM+1H/XbvyBTL9
+         zmwjloHCnMadYuhVHsu3kdQck1tcDabph+yE8UKbkcQHyBW58xkfHQYlv7ajxnIb22XJ
+         m+71VQczIDEn0h7M+tOBz4wj6q9KJqwElto4W4ajgZ2lTz8T7IHXCQkZk84aXeLYQ9i7
+         oIwLq5FbtFrtdKe2kkRhctKGUzW4n4LGsi1yV6DtyqgUX5b7W7vtvlsQ+TG39fwm6hMc
+         jaRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHkCblZoTTLj/KRA0S9WffxKnxBRIJMFP+INhuDGPvioe5kpWO65+d7Do9pC9QwJkk9x7UQvw0Cd/OtYRInsw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFbcbOT+rV/0xW18dEkrKAw7LrandggMCcueWnt/S4GO+BYP2TN
+	ewnMFgj71wuGW37f7K3Wsbeoxd8C68BuJMzJuAKCNwJfA02SPM8fpPdIGBLFIvNL
+X-Gm-Gg: AZFdTZfFvj8EPmCL+A2zhRknLdTTWBEqVtG7qy8U/+9OZEMcM/RIxpOqwvqT9QBgSH6
+	rI1EhkQXgUC7AOA3J0GcqXsz+Ts608Z47E9OUkX4//7UMezbk4iyN21lcMpR22G3XP53EolXR6P
+	Poim0Y5OjuaywiOX3100CSoO1doWYHNqba7o15kX8mw7z0nyUIYy7M52ElFffB23g9eRgbf4Zge
+	zOKv7xpjMgQWxU1G94EK3PdeFrmCQ/88YjXU9wWtojtJncCHBxwuX5PPI14/+mB4/bu1I2qRIMC
+	PioMAF150DCfnIri7fFkfWEt+4uEwJUGZeML3jZHI41ZPH0HLQ6ole8M2seJHael+VdBHY5owQh
+	wPEoluO5s/uHv7VXPcgRM/cdklEwc7YA1WW8pHG8naPEvnf21y5pLiuvUFvXO7BdImdhMVP5oUj
+	wLFNSwngl9C12ix+AS3yhsfZybKNefIdTHGTea18XKkhfl6/BX/fVVpEge29aXXxR5YmpcwJwMI
+	jqJbeH2BPod5SmIVJJ/PM9caoaZv0Fh255m46KwuRXDA6oy5XvWUKTF8slncxiH4bM2LdUREWkE
+	BUta7uxXvfdilOSRuG/tSZtG6Q==
+X-Received: by 2002:a17:90b:5583:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3b8ea002959mr3892757a91.29.1797232285620;
+        Sun, 13 Dec 2026 23:11:25 -0800 (PST)
+Received: from dbg-srv ([188.253.12.39])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bededf1fsm15653582a91.1.2026.12.13.23.11.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 23:11:25 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Mike Christie <michael.christie@oracle.com>
 Cc: "Michael S. Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
 	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
 	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Sun, 13 Dec 2026 23:09:26 -0800
-Message-ID: <20261214070929.42151-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com>
+Subject: [PATCH] vhost-scsi: reject data lengths exceeding U32_MAX
+Date: Mon, 14 Dec 2026 07:10:40 +0000
+Message-ID: <20261214071041.14946-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,14 +102,70 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sashiko's review of patches 2 and 3 is right: the VLAN push does
-nothing when 8021q.ko is not loaded, e.g. on a VLAN-filtering bridge
-port (reproduced), and the kept XDP program leaks on some restore
-failures. I'll send v3.
+vhost_scsi_get_desc() sums buffer lengths with iov_length() into size_t
+fields. vhost_scsi_handle_vq() subtracts the header size and stores the
+payload length in u32 exp_data_len.
 
-pw-bot: cr
+On a 64-bit host, a 4G DMA_FROM_DEVICE payload makes exp_data_len wrap
+to zero. iov_iter_init() then limits in_iter to vc.rsp_size, and
+advancing past the response header leaves an empty data iterator.
+This reaches sg_alloc_table_chained() with nents == 0 and triggers
+BUG_ON(!nents) while vq->mutex is held.
 
+Compute payload lengths in size_t and reject values above U32_MAX in
+both DMA_TO_DEVICE and DMA_FROM_DEVICE before assigning exp_data_len.
 
+At the BUG_ON site, nents was 0. The observed stack was:
+
+  sg_alloc_table_chained+0xae/0xe7
+  vhost_scsi_handle_vq+0xf97/0x1857 [vhost_scsi]
+
+Fixes: 09b13fa8c1a1 ("vhost/scsi: Add ANY_LAYOUT support in vhost_scsi_handle_vq")
+Signed-off-by: Jia Jia <physicalmtea@gmail.com>
+---
+ drivers/vhost/scsi.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 8beeff06a7a7..99246a4d1239 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -1372,6 +1372,7 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
+ 	struct iov_iter in_iter, prot_iter, data_iter;
+ 	u64 tag;
+ 	u32 exp_data_len, data_direction;
++	size_t data_len;
+ 	int ret, prot_bytes, c = 0;
+ 	u16 lun;
+ 	u8 task_attr;
+@@ -1451,12 +1452,24 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
+ 		prot_bytes = 0;
+ 
+ 		if (vc.out_size > vc.req_size) {
++			data_len = vc.out_size - vc.req_size;
++			if (unlikely(data_len > U32_MAX)) {
++				vq_err(vq, "Data length %zu exceeds U32_MAX\n",
++				       data_len);
++				goto err;
++			}
+ 			data_direction = DMA_TO_DEVICE;
+-			exp_data_len = vc.out_size - vc.req_size;
++			exp_data_len = data_len;
+ 			data_iter = vc.out_iter;
+ 		} else if (vc.in_size > vc.rsp_size) {
++			data_len = vc.in_size - vc.rsp_size;
++			if (unlikely(data_len > U32_MAX)) {
++				vq_err(vq, "Data length %zu exceeds U32_MAX\n",
++				       data_len);
++				goto err;
++			}
+ 			data_direction = DMA_FROM_DEVICE;
+-			exp_data_len = vc.in_size - vc.rsp_size;
++			exp_data_len = data_len;
+ 
+ 			iov_iter_init(&in_iter, ITER_DEST, &vq->iov[vc.out], vc.in,
+ 				      vc.rsp_size + exp_data_len);
+-- 
+2.34.1
