@@ -1,56 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240639;
-	b=rt2Xzc1P3ZvPoQWjVd3jMxpJyWf9MVHwpQSQC9JMPB4InqrN+eM5izZ1QWIZeogqW3lZ
-	 7jkYUWBIPH747B5w631sA/UHCWK9ABPFuxalqPEoQnCZm19y6iesX6X3vlVYbLKGiaYPk
-	 CRjLDi2gQOJeDcpXmMSfwVyuC2p91kXxAHsaFfxOThbD2jYXoLDLyw18IAzKXsBDS+jRm
-	 6w77J/AG3FsVjNqLLrYwne3OVrBIKUmxwTFKjuv0Y0zOrDhOD0OqwsSxcIXk15iURPPE3
-	 WTu9FtliOtPsNa30KgcNgdcANWsiy48pZR4Hhrc7KnQOrNUIGOJteLn+OhKdrv+9f9Q==
+	t=1797240956;
+	b=vMsbWaZa2ZBd0MkwXk+N8cQudV5+butaat1IJkzopp4EkHi6cX/AoFzv1s10SpnMq1OO
+	 +gVPnKZLkSyFyvQvpP/JhZyoPTZfK87eYkd0ds1+9cynrolsVQJSPIUGEEKt+649F0C5E
+	 XeTQlhxcqtoA6ntPAwjk2buMbz2FS2hN4JM/o0mEwhsMoDpKbRLoDvkGNOJoLw3Svd0Ma
+	 Vmoevbo8DmtWY/9dWBVWfqNrebcIcSshE1Cgr6KW44Dq5SnNC37NOcnEem4dGMp8/KupF
+	 PItDko7hQn0+K+bco0qXnByTWhHAoRtIIjZWfQZ+7J8F59smB70zE/trHmVzR8DTW1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240639;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/QDZsQVyq8UEPDCWW+Wqxsu8E9CxxXvPEsKP+6pGAxY=;
-	b=PAzhj3KYDOD8TZnXa7IJpmSImUidBsOGmR5ekgTHfJngpT1r8lEHU4zHl4WRit5T2pY0
-	 MVjNFS4mMIirz5DA8acEuzZhbpXQCrNTVNHDRMbNfKloAZx3JOEjWo1Sw8G0T9Ilbo5SI
-	 PQ3/NUEVP7HmwMVTZowlBVFcpAYtKvpjL7eIvRyBbCdTRYIjshrRjN3bpgWIr+VndykYM
-	 61iilDdDnt/t1HQbYUXpfFfAaI/0yBdGFwtZYWHBIJNLof5RT/+EskIQev/xAphPk/ZPy
-	 xcAldIlcOWgfpOUSAkX30G4b3oamjuPSKTprABuUwlH212ShZYf31KAaBAugRUDlvAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240956;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=3oKewrbfwdeE2KT3ghzcSkTEDrFRfhkP3A9Gxnv0SgA=;
+	b=B4BAhYCnJhuJLPICNmjfA/7VZvCUVLKFKJ2jmkvsDeoVZfMU9pg3i/d5OMQcL6h17B5Q
+	 rWyB5HZY2mh6nPT4I2ZxyA4FIHT0VYIpjZTjEOfMygBFguAA2eDaXNOJ2JoQ0ik81SqeU
+	 yvLx5A+cBoaVQQfbAQ64mkl/K5Ldo8RVQwqMmf7QhQhps50Wk73iNRFVkWdE/ZH7IR1+B
+	 gqXZFdgnF7yWKJdryRRGjsbzT308xX/dcTIy+vmGVJ7hREaUrWQlBXk1RNpakA2MSxbt0
+	 J1dsVO/NmO9LjXnu9Wm+6sdw/Y3nu2SdA3z3lPqX1JmAUXR2C0b4lqH3LUcDXsUgwmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OB/Wb2oZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="X7WjO8H/";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B2E606A329
-	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 09:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C28606A31D
+	for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 09:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB/Wb2oZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ECB41F01563;
-	Mon, 14 Dec 2026 09:30:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797240638;
-	bh=/QDZsQVyq8UEPDCWW+Wqxsu8E9CxxXvPEsKP+6pGAxY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OB/Wb2oZ4ULD3CD2gZ9TM7NNryb4+xeRv9jfZ9w/07R8iZyDzPk3qviixziP/eUw6
-	 dUF/Cs+69femGuTbH1y1/p15veTb5LqOM6u8g7XR05oa8pzRrWBO1OhgpxmzMTeIDx
-	 I3tP8alR4w1bztb6fpfyW44uTm31k2b+hBaDBT23JP/OqjY2T4sokCGHGGyac2Sd3W
-	 2CRc/Ch2sIwucvEQ30zWwohgLR+clOTPmFlb/3igFJ63/3qEY9UpHGwhCDiMy3r/X1
-	 +lY7AEJefSEwdX/WgB/D3WgA3Js5YNZauTDh9rb0TlTdnfNCRcycbOmLzNrYGPHGeU
-	 c2c+EAEUCuPig==
-Message-ID: <sashiko-outbox-268183@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm qxl increase qdev->release_count is missing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?w5NzY2FyIE1lZ8OtYSBMw7NwZXo=?= <megia.oscar@gmail.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261214091815.82054-1-megia.oscar@gmail.com>
-References: <20261214091815.82054-1-megia.oscar@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=X7WjO8H/
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7Ufxb3426775;
+	Mon, 14 Dec 2026 09:35:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=3oKewr
+	bfwdeE2KT3ghzcSkTEDrFRfhkP3A9Gxnv0SgA=; b=X7WjO8H/WEDagrZhj/Avfg
+	N45ceDILecOjvIv4GdhWZx3vQIoEnVmELMaQEhRqgFqMUWlNL6MmcxgMtKT7DhW2
+	joZ3mF1e9wz3TXKKmN1Nhxc7emFfQ/Y5GF08aqeKbDNpO2+82ryujwQNrQeDKeZD
+	N00qC0+6q+UgREn+sJpTD5PeQ7ch3ne4ZoD6zgcFQKoJHayUom0waRYZWc//peJ+
+	AGIgszjifDxeUUbw/rySPP5F50WcKemJdx9yxt0vlfrGg1lhPEJdMvKRrV3aXbvH
+	V9LKvm7NBXCgJBoVC7xg5y6yFjNTQeZOZtqgao8GzmK/Kl5zeTa4XumGtejG5KXw
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyem8frd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 09:35:52 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YHH21671480;
+	Mon, 14 Dec 2026 09:35:51 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3gv7rv-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 14 Dec 2026 09:35:51 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE9Zoov25559336
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 14 Dec 2026 09:35:50 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8807A58055;
+	Mon, 14 Dec 2026 09:35:50 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9948A58043;
+	Mon, 14 Dec 2026 09:35:42 +0000 (GMT)
+Received: from [9.43.76.107] (unknown [9.43.76.107])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 14 Dec 2026 09:35:42 +0000 (GMT)
+Message-ID: <31e9fcf0-2d88-4c42-a2e5-c094a2e0a8fd@linux.ibm.com>
+Date: Mon, 14 Dec 2026 15:05:40 +0530
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,64 +86,122 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 09:30:37 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/6] net/iucv: don't linger when no task waits for the
+ close
+From: Hidayath Khan <hidayath@linux.ibm.com>
+To: Christian Brauner <brauner@kernel.org>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>,
+        Kuniyuki Iwashima <kuniyu@google.com>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Al Viro <viro@zeniv.linux.org.uk>, netdev@vger.kernel.org,
+        linux-bluetooth@vger.kernel.org, linux-rdma@vger.kernel.org,
+        linux-s390@vger.kernel.org, virtualization@lists.linux.dev,
+        kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209-work-net-linger-v1-0-d45eef1440b2@kernel.org>
+ <20261209-work-net-linger-v1-5-d45eef1440b2@kernel.org>
+ <6cdb36ca-9aee-4413-9129-21b4c80e6af0@linux.ibm.com>
+Content-Language: en-GB
+In-Reply-To: <6cdb36ca-9aee-4413-9129-21b4c80e6af0@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX1yNq0ffOT1rR
+ k6rUWnMihpfAzV8vAsHdgj6i16STJEERD0c3D8OOXnvmZQvWQRwVrsc2w1DQGwxSQiwQsLWAzlj
+ uohmKi868WitcOCKEjKgOf1bjFcCh0M=
+X-Proofpoint-GUID: V_k-rK_wr0_bjaYWmkuQlSDQrCw7wp7D
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b1fb878 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=urn_4E4jxN3HZ05yjDgA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 5KnvLwn4k02IztQcb-u5cu1ZUy8MHQhd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX8qxq11YuUr5f
+ QqliQXbjOXk/6Ma/hGQAlJ6tcP9ccEF9V6snMiwgFHhljjiRdEyfNOxjJ4czUd1+b0pOqcq3BgU
+ ZHO2IRCOPQ3vhN7H3cVYssOcXL2r1+A4Sk24o6XvkTX8nFmK54niOY7emNyQD6gNB8q+AXb/IY3
+ rjbp1t9CSEfxkHMEJqWcx1kweRutTj7EPREr/0m7L0acbGNQ/auXplpQKvC3IjJWb5fDTiKoFXY
+ TeNSv9A4q/NS6/Cjt3brK7UfUy79SRvljwhMhh/Pz8wco8M0jYcQT0k716JyPx057QVN7yFVQ7b
+ NsAEVZ+uWv6bFM/C1iWJj1Gd7uhV9gnrMMGu3t7op/TK6lD1lukeZLHpri5S4HijfQUC6eteUUF
+ PMhtWVIOodeUFlXHqauUc29FFbaGac+/YmCLRaUC8v+CL9PPWKGTBgHu/l4euz5hHmBwL+f6cKh
+ Oge/UNxGwYwFdnWX3qQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140037
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] drm/qxl: Fixes trailer cites wrong commit f64122c1f6ad
-- [Low] drm/qxl: duplicate late release_count inc instead of
-  qxl_release_alloc()
---
 
-commit cf4cac5d71df173eb912ebda539b7d11a36b7194
-Author: =C3=93scar Meg=C3=ADa L=C3=B3pez <megia.oscar@gmail.com>
-
-> drm qxl increase qdev->release_count is missing
+On 11/12/26 8:39 pm, Hidayath Khan wrote:
 >
-> Due to the lack of an increment, qdev->release_count becomes negative
-> after Log Out from WM.
+> On 10/12/26 4:17 am, Christian Brauner wrote:
+>> With SO_LINGER __iucv_sock_close() waits for the linger time instead of
+>> IUCV_DISCONN_TIMEOUT for the skbs that are still in transmission. Unlike
+>> the other protocols it does that for an exiting task as well and no
+>> signal can end that wait anymore. It also does it for a kernel thread
+>> that drops the last reference to the socket, e.g., the delayed_fput()
+>> work, which can't release any other file meanwhile. Nobody waits for the
+>> close in either case.
+>>
+>> Use sock_close_has_waiter() and don't wait longer than
+>> IUCV_DISCONN_TIMEOUT then, like for a socket without SO_LINGER.
+>>
+>> Found by reading the release functions of the other protocols. This
+>> wasn't triggered and the patch is only compile tested for s390.
+> Hi Christian,
 >
-> Fixes: f64122c1f6ad ("drm: add new QXL driver. (v1.4)")
-> Signed-off-by: =C3=93scar Meg=C3=ADa L=C3=B3pez <megia.oscar@gmail.com>
+> Thanks for covering af_iucv. The fix looks right to me.
+>
+> I agree with the point the AI review raised on 5/6.
+>
+> I will test it on z/VM (classic transport; it does not reproduce on
+> HiperSockets) next week and follow up with results and a review.
+Hi Christian,
 
-[Severity: Low]
-Should the Fixes tag point to commit 5f6c871fe919 ("drm/qxl: properly
-free qxl releases") instead?
+Tested on z/VM with classic IUCV.
 
-Commit f64122c1f6ad ("drm: add new QXL driver. (v1.4)") predates
-qdev->release_count.  Commit 5f6c871fe919 ("drm/qxl: properly free qxl
-releases") added release_count but only incremented it in
-qxl_alloc_release_reserved():
+Unpatched, a task that sets SO_LINGER to 20 s and exits without close()
+blocks in do_exit() for 20312 ms, and a SIGKILL after 1 s does not shorten
+it. With the patch, 2012 ms. A 1 s linger still gives 1045 ms, and an
+explicit close() from a live task still waits the full 20 s.
 
-  Fixes: 5f6c871fe919 ("drm/qxl: properly free qxl releases")
+Tested-by: Hidayath Khan <hidayath@linux.ibm.com>
 
-> diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/qxl_=
-release.c
-> index 2608d82f7370c..1247772fed438 100644
-> --- a/drivers/gpu/drm/qxl/qxl_release.c
-> +++ b/drivers/gpu/drm/qxl/qxl_release.c
-> @@ -279,6 +279,7 @@ int qxl_alloc_surface_release_reserved(struct qxl_dev=
-ice *qdev,
->  		info =3D qxl_release_map(qdev, *release);
->  		info->id =3D idr_ret;
->  		qxl_release_unmap(qdev, *release, info);
-> +		atomic_inc(&qdev->release_count);
->  		return 0;
->  	}
+Two things for the changelog. The task is unkillable while it waits, and
+sock_setsockopt() will store MAX_SCHEDULE_TIMEOUT, so the caller picks how
+long.
 
-[Severity: Low]
-Would it be cleaner to move atomic_inc(&qdev->release_count) into
-qxl_release_alloc() after idr_alloc() succeeds, and drop the caller-side
-increment in qxl_alloc_release_reserved()?
-
-qxl_release_alloc() is the sole constructor for struct qxl_release, while
-qxl_release_free() unconditionally decrements qdev->release_count.
-
-Keeping the increment at the end of qxl_alloc_surface_release_reserved()
-duplicates the accounting and leaves release_count unincremented across
-qxl_release_list_add() and qxl_release_map(), where adding error cleanup
-via qxl_release_free() would underflow the counter.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214091815.8205=
-4-1-megia.oscar@gmail.com?part=3D1
+Thanks
+Hidayath
+>
+> Thanks,
+> Hidayath
+>>
+>> Fixes: eac3731bd04c ("[S390]: Add AF_IUCV socket support")
+>> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+>> ---
+>>   net/iucv/af_iucv.c | 2 ++
+>>   1 file changed, 2 insertions(+)
+>>
+>> diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
+>> index ce13fe3c85b5..9ff7d73312f2 100644
+>> --- a/net/iucv/af_iucv.c
+>> +++ b/net/iucv/af_iucv.c
+>> @@ -428,6 +428,8 @@ static void __iucv_sock_close(struct sock *sk)
+>>                   timeo = sk->sk_lingertime;
+>>               else
+>>                   timeo = IUCV_DISCONN_TIMEOUT;
+>> +            if (!sock_close_has_waiter())
+>> +                timeo = min(timeo, IUCV_DISCONN_TIMEOUT);
+>>               iucv_sock_wait(sk,
+>>                       iucv_sock_in_state(sk, IUCV_CLOSED, 0),
+>>                       timeo);
+>>
+>
