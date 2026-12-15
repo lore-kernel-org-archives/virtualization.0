@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323190;
-	b=G0CvmsCieVmfrx+MFxGRTttn/tMJLv04nZpX3m5g0RktrCmKI2680b4fk2DE3EmdyeDh
-	 5EQSpopzE0khVMKRFhKEJn8RIcclK4LLy6OYU9fvq3sxM/CBSo2KdgWBEw6Mq8Dkf210B
-	 QbOVlNRxlgCng4IBql7uHsN5IwNxlvhBn+aVUhbGLZTC9n7NvgolHOzwJqgrJ8i55ToIu
-	 VeXHIhOyhQiOfV+w1WeE/e9y54udB0usdXllT89K5Fgr7rvQ/F+dn+07r8lnE5mVNa0N3
-	 W2LCF4uzyCnYSt/S+4ckjKyN70VqVJTAMSrmg8ni+EKaYPKWL22sIikkrJj22/bFVXQ==
+	t=1797323204;
+	b=s5ec3Jz2AUUIxwh7xVEzeR612O7E1iRGiIYUycOBjuW1gVM4sz47oXt6v/7AQOpTUbCe
+	 XPj7868sxpItUgRcSfLzsSqMFHyxc63M0PpCXszgkwb/O+XV411gcKUloU+dMIY6Pzr/K
+	 sl0/eNLkFD1lRGm2MS/dgHNTZN4buq4NEVUgwGwjCiuQ3whr7MB2c2tT/E8CDFBLpswMq
+	 492LJmT3eplYmagE9xD5gLFkdf4ZLc9wtBVdEnn+X8aFBoX+ZRfHU5C2PawTIqW93RbBC
+	 +KKrTnCq08HCski29luAv3yeUm5Q6uodu43ZXRbAn6Yi70IGqWVR9fqsPGld5/jTxNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323190;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3E7f9vRpaBdo9LvCoHRphw+IWOa3tfIGd5HWioIuyE8=;
-	b=Vdyi74rJXX87IeGW54T7E8VKjAoMQq0tCsXplOTLKDuxR2BXreCgw19mSQ2nMLfBEMF/
-	 8jubFDMB5fSv413hWmJ2k6FCDJo2hdY2So7yHEFMYTizXu3QoPMm+5BPOOttUEJJrMZEZ
-	 ysQ5GtNqzEWkSFYkKg7PmKQxqSigxLsgPHz4DttftUmIxG64LTcjD3sj/NUk8WXccVPoP
-	 vfv8pIdYkfTbh1k/BJJraH+NMKcnGykjN47L/qL9PEMc30l11HWMpTJDej3Q4AfCWntzv
-	 WB29jvXcsCwXKCdtIlshYOtICVkp4zgxnVAUOKJrqL//Ltptt4JGmRQT0etWfvXTfZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323204;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LpuMkzBxCMlkpyC86aBIXfLpn4lb1y01xfEk/LvMfMM=;
+	b=R+6bxybDgwn/65GkM6eJ9PaTaRjAuFKNcqhh9IqMDuWsxcH0BkxNYqACikXVVwMfUEN9
+	 jBxK+P1RpOB0sz+ZCUkSk2q9gE+Cclv9QfBXz1E0G3cbZx3GIMfH89IQHCtoo3l1lIwj4
+	 MH/FRe7jrxVjzb/Rq3V1VhkFTM9j3Is40Cdx9ordZ4thFQrXD8sgRu7LbCWHip+E2AVyG
+	 Juw0u1LfW1p3+Xic5NsCHoSqHLkH6PZ99VXNtd6zgRjeMWqtsTaaYIPbSn+g/H4tseAap
+	 xUcYYCd+kR4Ct/h919MRnlb8CsUO53hxNAQ5Eh+2lXAdJ6gQx5xzw2j5S/hdtdo6hZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f6bRr/6j";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iWgJX0Bo;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1252606A322
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 08:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2257606A31D;
+	Tue, 15 Dec 2026 08:26:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2257606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6bRr/6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7901F00936;
-	Tue, 15 Dec 2026 08:26:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797323190;
-	bh=3E7f9vRpaBdo9LvCoHRphw+IWOa3tfIGd5HWioIuyE8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=f6bRr/6j1LkX3cGU++MlNQyP6nKkci8nhI5UWXerMZte6epIEwopJ4DNXEt7oYSqu
-	 IxWpxDVLVe067AnFo7oAPIuxDvvFbuRmvLVvpKj2IjstrF14vQR/678JYpfKx3RYbF
-	 mxv1yLihlRT4dD1wr3/Vb0f5ypbbT/paierGj+NqLEw+joDOlMEn0PblnEGHFwfrNG
-	 41DU41/D8US/I1K3bVId4zyW/x1H3UbuVxpA9FitSrMkk4z6s/YI4RzrvpHHM0dGCB
-	 ayMNB7/kPEp7v2ujUKL1CXRm8CwgOJweEHfVb7TOScCXDrpSYDgYDPMyTrAjGfPz9C
-	 rLoVo78zDxGxQ==
-Message-ID: <sashiko-outbox-270203@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 0/3] virtio_net: restore the receive filters and
- XDP on resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iWgJX0Bo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Lp
+	uMkzBxCMlkpyC86aBIXfLpn4lb1y01xfEk/LvMfMM=; b=iWgJX0BoEv5s4nzn4l
+	6pxrOoHk0yF/Lgb186fRUawU1rkN2NRYKX89h0vVxBcFaoldLq5N7bTGW3Ewdu6w
+	jb8XhMyN3t2ubUukubxTuMYdFY1LeP5wRSunNoIoxXVXxvZXEddL7ZwZJAvdvAdy
+	XosXIKxUC50drsyEQR+HS7CBQ=
+Received: from zengchi (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnT46v+SBrtJNTOg--.56069S2;
+	Tue, 15 Dec 2026 16:26:23 +0800 (CST)
+From: Zeng Chi <zeng_chi911@163.com>
+To: jgross@suse.com,
+	ajay.kaher@broadcom.com,
+	alexey.makhalov@broadcom.com,
+	chenhuacai@kernel.org,
+	kernel@xen0n.name,
+	maobibo@loongson.cn
+Cc: virtualization@lists.linux.dev,
+	x86@kernel.org,
+	loongarch@lists.linux.dev,
+	zengchi@kylinos.cn
+Subject: [PATCH] LoongArch: KVM: Fix off-by-one in pv_enable_steal_time()
+Date: Tue, 15 Dec 2026 16:26:15 +0800
+Message-Id: <20261215082615.3477299-1-zeng_chi911@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,18 +66,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:26:29 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnT46v+SBrtJNTOg--.56069S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KFW5Wr1kuFy8CFyUGFy8Xwb_yoW8Xr1kpa
+	yqkF4rtrW8G3W7Ja9Fgrs5urW3J39rua12qF9rCFWYkrs7XF1jgFy8CFWrXF1Yvrn5Cw4F
+	9Fna93srt3Wqqa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDxhJUUUUU=
+X-CM-SenderInfo: 52hqws5fklmiqr6rljoofrz/xtbC6A+MSGsg+a9QVwAA35
 
-Sashiko has finished reviewing this 3-patch series:
+From: Zeng Chi <zengchi@kylinos.cn>
 
-- Patch 1: no issues found.
-- Patch 2 ("virtio_net: restore the VLAN filter table on resume"): 3
-  potential issues (3 Medium)
-- Patch 3 ("virtio_net: keep the XDP program across suspend"): 6
-  potential issues (5 Medium, 1 Low)
+pv_enable_steal_time() checks that struct kvm_steal_time is in one page
+by comparing PFN_DOWN(addr) with PFN_DOWN(addr + sizeof(*st)). However
+addr + sizeof(*st) is the first byte after the structure, so the check
+fails when the structure is located at the end of a page. In that case
+"Illegal PV steal time addr" is printed and steal time is not enabled.
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
+The structure is 64 bytes and aligned to 64 bytes, it never crosses a
+page boundary, so this is the only case where the check can fail.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082314.1511=
-5-1-yanhaishuang@cmss.chinamobile.com
+Use addr + sizeof(*st) - 1 to get the last byte of the structure.
+
+Fixes: 03779999ac30 ("LoongArch: KVM: Add PV steal time support in guest side")
+Signed-off-by: Zeng Chi <zengchi@kylinos.cn>
+---
+ arch/loongarch/kernel/paravirt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/loongarch/kernel/paravirt.c b/arch/loongarch/kernel/paravirt.c
+index e8965a3f8082..91a8ecfd8ba9 100644
+--- a/arch/loongarch/kernel/paravirt.c
++++ b/arch/loongarch/kernel/paravirt.c
+@@ -221,7 +221,7 @@ static int pv_enable_steal_time(void)
+ 	addr = per_cpu_ptr_to_phys(st);
+ 
+ 	/* The whole structure kvm_steal_time should be in one page */
+-	if (PFN_DOWN(addr) != PFN_DOWN(addr + sizeof(*st))) {
++	if (PFN_DOWN(addr) != PFN_DOWN(addr + sizeof(*st) - 1)) {
+ 		pr_warn("Illegal PV steal time addr %lx\n", addr);
+ 		return -EFAULT;
+ 	}
+-- 
+2.25.1
+
+
+No virus found
+		Checked by Hillstone Network AntiVirus
+
