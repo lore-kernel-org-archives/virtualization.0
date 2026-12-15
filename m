@@ -1,56 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318461;
-	b=ep+AIEOUco5Zfxq3l+YSFCZU0DQ06K/GYCqanvQylFiyJ+c+9a/zQRmuptgQmKd8BBSW
-	 K2qZHTF3YEvi5SGSkjVGlW7TJJT3QIINOkaGgsPcUPGYXPAItd57C+tgITG1fK4miScIT
-	 ipcFth3xNGGrhyA6q911Tf6/n6jxa69xSSiNaPQma6wLWE5CYEb0OTeQ0yaQzDxqwO862
-	 flwRW9QbeqasTapczboxDydwE4+ZPc1JostWRCtsngZo2np5zLJI+BQOJbb45i+KjxKG2
-	 JiHvH8MwWxvg/IZG0AbbJBFYIzll/Qldv6fVtc9cuhMbRNhv1EWGrGPyZydJkA2Ndrg==
+	t=1797319452;
+	b=xAPnBFT7vJaXzUyZbCrDQBEuInChyEZdUoaMtQrQ42FavTkEJs8JJS4YmG2AViTrnTGV
+	 XrzM8SMJe7sZ3SwJaiCEkyqlFXFwHb0WFWr/kdgmyUDPfGKMLLZi/wvwIVR+xOI6+lNkN
+	 C1BxdkHP7SXSra3jpY9xoz/u52MmUMFFcZFb2yFPkeJkrqBqz6rJpWnmAuOPCSzeQB+dI
+	 5Gvc5PC2IOgABbxCJqN4W7bbVWW336qLlh0XDjKeJki/sfhQKcfDof3HvCygoSdE0lJ4y
+	 qk9vucd6AcbonwTdxcX0ynZ0tRJRbEZvmbxoIKAs7h85z4sQI/i2hnCwG3H8Q32izbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318461;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=INm8NClJDgsSwznGpiIBpIRzs3mAqXuMhQfm2HvKRco=;
-	b=10Q8Uipg1JNERC/G1Ikm///HGeinBxS2vsE3CykHVaGc7WVrT0Cr2hTErVvGgi91CGRz
-	 u2ac78yxS4iY5wgpnww7FBTUPFcCpLzkZ+Iy2O5av6AhZAOIoNIDyHaz/JoYmVJhaq/Xr
-	 zszsaFWtuaCLrcT2Qc23XkUw9smX+SaK57Q1YmaAY6mMlWERoWtbTBJOlvmGpamLAwj87
-	 yHzSRaI0dPLdqHQ/T986SJh5mza+7A4slPyJ0icIeHh3x8CKmFoapAeBOgyrAJAeRVS2O
-	 1MAhAyBy2Rc1GRHbQod70Ke26CqWXY8vfVpcUOFPHrgP9hGLP3kZgyeBhwtv0Pwghlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319452;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+	b=oKhtPE5k/6c2VVM5/yASoL3UOPyDF1s/PvVlY/rAsAhwIiDRX0HJnedfYP0SNP/kUYXE
+	 p7emDQA0UIr73VexTHvSD8sac6Y4lsPf7vFCRJ85MgKLhYzeiiAPYEYfqIEYJ7qxrZR/s
+	 tRqZCtb0QbpKx7HHfM7T6CKKGdyh9/veKsQhn8MbFpbS5zr8VxQuPwuZFVuhHCTvrmT+Y
+	 mv7wxaiJ9VKkhn5Pm4HyhUUod6Weh6R6/a/6XbMWtGkz43ttWf38C+5gG30xrdpfW2qgO
+	 Z+xyiRUqvxL5SB2TjCawSMCGRj/JCzdenR/11xRItPYyH0Lv0wNMzYoBQThlfin6pFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7lE93EP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Otv5GTsa;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DA2606A688
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 07:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B72606A33D
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 07:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B72606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7lE93EP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A312E1F01565;
-	Tue, 15 Dec 2026 07:07:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318460;
-	bh=INm8NClJDgsSwznGpiIBpIRzs3mAqXuMhQfm2HvKRco=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C7lE93EPd6JkjoyobDZNEpbvv3eZQTf8M/4iY92mZvTqsn7NLWprjiqvK10TbBiYh
-	 1v6Yl4eeVNfjy9V9wjlY2hAjw1wlUAo6EbaJ44bg2+jQpCgSD89s34DSPHZwUbBzAf
-	 5MR5c2YHqxdKd5pzuOxpzchW76RAOLxiB02MhISMmBJQPDypvdjhs8SfTdLZW/eyRq
-	 kY3pSmZRBJjMZQe+FfIXxzdUBjPi3AyL0LqncjueEJy5KgCk9VuW46IakH3y8QiZ87
-	 qSwBYLjSNNb9UkETngaO7y8FmglJEHar4XW+giD9x+LyNvt9QHe2SqZ5Ors9lf2GFV
-	 j5amEMwdatgOw==
-Message-ID: <sashiko-outbox-270102@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] virtio-pci: validate admin virtqueue range
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Annie Kim" <pulpannie@gmail.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261215065235.2180912-1-pulpannie@gmail.com>
-References: <20261215065235.2180912-1-pulpannie@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Otv5GTsa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797319450;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+	b=Otv5GTsatTG0dom0JV2b+uGAiKcVR8XNoOc7sgot3x7E1Q9YkU9CbNSa9IAbrbTj36y/Yb
+	UXiBfJ0UNAqKDOwPKZqdHOxd4rAjvAYBdSxWaEJ2Mrgi0tMriq9MJKvHO+O8QvPUSHjdO1
+	1E+jqu94146Xuvx5FK6mUFBdI3WTy/c=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-299-T_RxixVPNrm-3wY5wCBfyA-1; Tue, 15 Dec 2026 07:24:08 +0000
+X-MC-Unique: T_RxixVPNrm-3wY5wCBfyA-1
+X-Mimecast-MFC-AGG-ID: T_RxixVPNrm-3wY5wCBfyA_1797319448
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc3441999fso6214195e9.0
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 23:24:08 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797319448; x=1797924248;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+        b=s2GgQIeb50AVnLoyrH2S9JPqKBc1E77Zt2SVhzbuP1soO3onSU0qzz/rdXPsqfXRAM
+         OXQce9rdy66Eeun2VhVz/brPlS3J7noQdgqojqCGj/U8lgUsLkz6yoNXvz5XuSEMb64K
+         LbXmas5ZzHbXdTiC2Eg8817sW6eh1kaRD72EDamfGXZ5c/tAuBQLQcLkZ9MsfMYmDw4R
+         TTTyraDNz85rFGxnkotqa2sUx0SkXOnJMFQ12F0s/scGUtHYp/jiUoHlvAcosg2Xr0W3
+         2P5uaR/OgfP8Vx6b+ALQo8wJ1yyaFMc08B0bLe7i0PZldKlb2mMxC8TH/18yin7rL6Ev
+         Ps1A==
+X-Forwarded-Encrypted: i=1; AL+hErE8L5lo6lJzQyY6vmc0yVueWfx0msRs1wG9xJVLthAsS82zbE40qKQbCu0avAIMLYjGP6zx/xuONqqgBJvCLg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+UvmD8luO0PXHnofO+iJIubAp/kIpbePjPZMVMsMmWFolt6Mra
+	KRYAzExKZKUNDzcO9Z5UHKi8ZFcYxNp+eNuvGmGjj1T7thv6lKmksISXbrBzs8474RupV+m691U
+	1eRlVZvrr5WaOzby+jIqST98zfJbBSkxsBz6i7kvObP7EKq1wnPzuJhTg6rYkgFjfEfNyIrZ2BZ
+	x1
+X-Gm-Gg: AZFdTZcEarAepMBJXZOOWF1jS0G+Gm5YvoznfoihGnYrPmYNNxJarQb9SK9Ol9zuLBr
+	po+v+qoWno9pkpzqH4chOKjhEKfVQzGNphzxW7algvomQZ/b3jhzIjmjZkkKEYb82+86MjKERf8
+	bw1NIQgdOnNH+b7z8hUiwNUb/YsoUYZnTVDPx7yE8nSQ+2vBmwH/Xss0bCYc5bax/D97uaH+jSX
+	90SHHAdw7AnvsbQ3YelJUTyD1uxT8BqrsTuC+2TJE/2jAoJUQ5cmhjl+iiVyQzpMEwiZ+h0Dlv8
+	GQPWilHkH3cHF+Sa+jRvrdIO5KmG5fL07E4zpbe/+LbMZVg4gjTNJwz9xY/bjOJD3Rf6t3+inzD
+	TtfMe9x01WNID6Fyta5QfgmLJuZR9pf+ikNUhN4vOkA==
+X-Received: by 2002:a05:600c:4f04:b0:4bd:8802:bf39 with SMTP id 5b1f17b1804b1-4bd8b66dd48mr25768185e9.0.1797319447370;
+        Mon, 14 Dec 2026 23:24:07 -0800 (PST)
+X-Received: by 2002:a05:600c:4f04:b0:4bd:8802:bf39 with SMTP id 5b1f17b1804b1-4bd8b66dd48mr25767705e9.0.1797319446762;
+        Mon, 14 Dec 2026 23:24:06 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm54772075e9.3.2026.12.14.23.24.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:24:06 -0800 (PST)
+Date: Tue, 15 Dec 2026 02:24:03 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Cc: Amit Shah <amit@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Jia Jia <physicalmtea@gmail.com>,
+	Stjepan Poljak <stjepan.poljak@gmail.com>
+Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
+Message-ID: <20261215022235-mutt-send-email-mst@kernel.org>
+References: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
+ <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,101 +108,132 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:07:39 +0000
+In-Reply-To: <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 6PmuisFkEABMu5uOP_ksuujThFKCVQtE7Ck_3BloDcQ_1797319448
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] virtio-pci: NULL deref of admin_vq.info after vp_del_vq() or
-  failed find_vqs()
-- [Low] virtio-pci: duplicated admin VQ checks cause repeated retries in
-  vp_find_vqs()
---
+On Tue, Dec 15, 2026 at 11:04:06AM +0800, Mingbing Zhai wrote:
+> virtcons_freeze() frees the virtqueues, but the ports keep their
+> in_vq/out_vq pointers.  If virtcons_restore() then fails in
+> init_vqs(), the driver stays bound and those pointers dangle.
+> 
+> Mark the ports unplugged in the restore error path, like unplug_port()
+> does: the buffer paths already bail out on !port->portdev.  Plug them
+> back in on a later successful restore, make remove_vqs() idempotent,
+> skip the freeze() teardown when it has already run, and guard the paths
+> that dereference port->portdev unconditionally (unplug_port(),
+> resize_console(), splice_write -- the latter even on a plain unplug).
+> 
+> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 
-commit d729f913fadd2428cf079f4c2a0ca52f443dc1c6
-Author: Hyokyung Kim <pulpannie@gmail.com>
+I am confused by all the warring patches here.
 
-virtio-pci: validate admin virtqueue range
+How is this related to the issues reported by Jia Jia
+and Stjepan?
 
-This commit validates the device-provided admin virtqueue range in
-vp_avq_index() and checks it against the number of regular virtqueues in
-vp_find_vqs_msix() and vp_find_vqs_intx().  It also clears admin_vq.info
-in vp_del_vq() when freeing it.
-
-> diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_p=
-ci_common.c
-> index 79d3395f37050..0d04e807b47a4 100644
-> --- a/drivers/virtio/virtio_pci_common.c
-> +++ b/drivers/virtio/virtio_pci_common.c
-> @@ -264,6 +264,9 @@ static void vp_del_vq(struct virtqueue *vq, struct vi=
-rtio_pci_vq_info *info)
->  		spin_unlock_irqrestore(&vp_dev->lock, flags);
->  	}
-> =20
-> +	if (info =3D=3D vp_dev->admin_vq.info)
-> +		vp_dev->admin_vq.info =3D NULL;
+> ---
+> The bot review of v2 found the holes this closes: unplug_port() and
+> resize_console() dereference port->portdev unconditionally, and a
+> later successful restore never plugged the ports back in (in_intr()
+> NULL deref).  The unplugged store is now WRITE_ONCE, to match the
+> READ_ONCE in __send_to_port().
+> 
+>  drivers/char/virtio_console.c | 29 +++++++++++++++++++++++++----
+>  1 file changed, 25 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+> index 69046ae583ba..9cc7dd98165b 100644
+> --- a/drivers/char/virtio_console.c
+> +++ b/drivers/char/virtio_console.c
+> @@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+>  	};
+>  	unsigned int occupancy;
+>  
+> +	if (!port->portdev)
+> +		return -ENODEV;
 > +
->  	vp_dev->del_vq(info);
->  	kfree(info);
+>  	/*
+>  	 * Rproc_serial does not yet support splice. To support splice
+>  	 * pipe_to_sg() must allocate dma-buffers and copy content from
+> @@ -1205,6 +1208,8 @@ static void resize_console(struct port *port)
+>  	/* The port could have been hot-unplugged */
+>  	if (!port || !is_console_port(port))
+>  		return;
+> +	if (!port->portdev)
+> +		return;
+>  
+>  	vdev = port->portdev->vdev;
+>  
+> @@ -1522,9 +1527,11 @@ static void remove_port_data(struct port *port)
+>   */
+>  static void unplug_port(struct port *port)
+>  {
+> -	spin_lock_irq(&port->portdev->ports_lock);
+> -	list_del(&port->list);
+> -	spin_unlock_irq(&port->portdev->ports_lock);
+> +	if (port->portdev) {
+> +		spin_lock_irq(&port->portdev->ports_lock);
+> +		list_del(&port->list);
+> +		spin_unlock_irq(&port->portdev->ports_lock);
+> +	}
+>  
+>  	spin_lock_irq(&port->inbuf_lock);
+>  	if (port->guest_connected) {
+> @@ -1962,6 +1969,9 @@ static void remove_vqs(struct ports_device *portdev)
+>  	struct virtqueue *vq;
+>  	bool multiport = use_multiport(portdev);
+>  
+> +	if (!portdev->in_vqs)
+> +		return;
+> +
+>  	virtio_device_for_each_vq(portdev->vdev, vq) {
+>  		struct port_buffer *buf;
+>  		unsigned int len;
+> @@ -1987,6 +1997,8 @@ static void remove_vqs(struct ports_device *portdev)
+>  	portdev->vdev->config->del_vqs(portdev->vdev);
+>  	kfree(portdev->in_vqs);
+>  	kfree(portdev->out_vqs);
+> +	portdev->in_vqs = NULL;
+> +	portdev->out_vqs = NULL;
 >  }
-
-[Severity: High]
-Can clearing admin_vq.info here, or rejecting the admin queue range before
-it is allocated, cause a NULL pointer dereference in
-vp_modern_avq_cleanup() and virtqueue_exec_admin_cmd()?
-
-Both functions in drivers/virtio/virtio_pci_modern.c read
-admin_vq.info->vq without checking admin_vq.info for NULL.  For example,
-when vp_avq_index() rejects a device in viortc_probe(), the error path
-calls del_vqs() -> vp_modern_avq_cleanup() with admin_vq.info still NULL.
-
-The same crash occurs if del_vqs() runs again after vp_del_vq() clears
-admin_vq.info (such as in viortc_restore()), or if a VF invokes
-virtqueue_exec_admin_cmd() after PF teardown.
-
-Checking admin_vq.info for NULL before dereferencing ->vq in both
-functions would avoid the oops.
-
-[ ... ]
-
-> @@ -400,6 +424,12 @@ static int vp_find_vqs_msix(struct virtio_device *vd=
-ev, unsigned int nvqs,
->  		err =3D vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
->  		if (err)
->  			goto error_find;
-> +		if (avq_num) {
-> +			err =3D vp_check_avq_index(vdev, nvqs, vqs_info,
-> +						 avq->vq_index);
-> +			if (err)
-> +				goto error_find;
-> +		}
->  	}
-> =20
->  	per_vq_vectors =3D vector_policy !=3D VP_VQ_VECTOR_POLICY_SHARED;
-> @@ -478,6 +508,12 @@ static int vp_find_vqs_intx(struct virtio_device *vd=
-ev, unsigned int nvqs,
->  		err =3D vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
->  		if (err)
->  			goto out_del_vqs;
-> +		if (avq_num) {
-> +			err =3D vp_check_avq_index(vdev, nvqs, vqs_info,
-> +						 avq->vq_index);
-> +			if (err)
-> +				goto out_del_vqs;
-> +		}
->  	}
-> =20
->  	err =3D request_irq(vp_dev->pci_dev->irq, vp_interrupt, IRQF_SHARED,
-
-[Severity: Low]
-Could the avq_index() and vp_check_avq_index() validation be moved up into
-vp_find_vqs() instead of being duplicated in vp_find_vqs_msix() and
-vp_find_vqs_intx()?
-
-vp_find_vqs() tries all three MSI-X vector policies and then falls back to
-vp_find_vqs_intx() on any error.  Because the admin queue range is
-independent of the interrupt mode, an invalid range runs up to four
-retries and logs up to four identical dev_err() messages per probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215065235.2180=
-912-1-pulpannie@gmail.com?part=3D1
+>  
+>  static void virtcons_remove(struct virtio_device *vdev)
+> @@ -2188,6 +2200,9 @@ static int virtcons_freeze(struct virtio_device *vdev)
+>  
+>  	portdev = vdev->priv;
+>  
+> +	if (!portdev->in_vqs)
+> +		return 0;
+> +
+>  	/*
+>  	 * Block TX paths (put_chars, __send_to_port) before resetting the
+>  	 * device and tearing down virtqueues.  This prevents races with
+> @@ -2245,12 +2260,18 @@ static int virtcons_restore(struct virtio_device *vdev)
+>  	portdev = vdev->priv;
+>  
+>  	ret = init_vqs(portdev);
+> -	if (ret)
+> +	if (ret) {
+> +		list_for_each_entry(port, &portdev->ports, list)
+> +			WRITE_ONCE(port->portdev, NULL);
+> +		portdev->in_vqs = NULL;
+> +		portdev->out_vqs = NULL;
+>  		return ret;
+> +	}
+>  
+>  	virtio_device_ready(portdev->vdev);
+>  
+>  	list_for_each_entry(port, &portdev->ports, list) {
+> +		port->portdev = portdev;
+>  		port->in_vq = portdev->in_vqs[port->id];
+>  		port->out_vq = portdev->out_vqs[port->id];
+>  
+> -- 
+> 2.53.0.windows.1
+> 
+> 
