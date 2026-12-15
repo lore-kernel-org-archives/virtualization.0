@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319921;
-	b=OF3ujpzY+UXYl0QAEi8TJOS5fuxW9+GBZB3E/95+4CCtQ0MxOngcbjz/h+MXX1lQzQKK
-	 YTMPYZIt66tpx8v77vJWAUmGdaj9Yn5xkgMZ1fr3jbMQcjnbYAhpsxAtS5j+8Hk+cC0EY
-	 4futlYVRKlW26MZ/Ik1dCliYrzFywHJtrBJcLLg2HxW1dhvOcoT+Dc6LLsEb7imqpcWF9
-	 2zfT7nnmzpvRuB4fNtQDXCHugQHPNJne27id2oYZnXt2eynh63VgbnXqyuep25cdAFF8n
-	 P7UHsyVRDZbll3GwyNKpdbtSFNQVAtGljGEFjdOoz48UMca+tMzc6xxIo7RqSL1M0Rw==
+	t=1797323188;
+	b=hJq4j+GNVfyJARJXsJ606PYxehGpEqepepJ8ZZO2CkUjrpYFrTQrpjJpE0r8htRjpOPM
+	 +WBJOsnRE8sS5OxmEulbRdouKnea5qZ+yQtHA9VyV56W716n8LR+zNyOC3ftD5OkJr0kc
+	 vNH1CX0JGhrClDbwNCr1GQuj470E7LLufeO3MEuKG2qzLVol2jzxcZM2//TklaASpYzph
+	 A3Mk/uwdmypwZV0uT1062WC0Cf6wtTQKAOTkA5WAzC7Ju08LXN+j4FifbMuABtpDkjmD8
+	 vd+DIsrDz1QeFBkoH+sxAo3JqTtTkTBfLFN8qST86KfmeHib7nxOkjLiCN6Ez1Km/2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319921;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Tb0o6wXNqqYhWhwX1INJMmaeSNbeOhc2Va5bT7iY/zU=;
-	b=pX6s8MPebNXq+77pinPKBfN9k4Jrn6NCGWkRQrhSE1LSUnHlRTa2IsmAYIl1IZVdWZKs
-	 2wzoITY1RPxuSfsYsPN6fPJNZfLl8W3CkDdQJr9mcz2yqHSMOPQdfyynoYL0hGRyD3OHo
-	 050RNc0XqIVHNFvOv4Zu/YG3ktiVPo5De8ILe44ZJU7EqZ1d6EoJDga9jM3WnbpTAotf+
-	 WOOVPfqFKlYhZEd4IkdamA1MYhZP0J9BNBHO74yqOYa4TlUL/bsTD2hZTEqXesD7gBQCC
-	 o/ta9SzB4ayKjODOM7Bwb6dqmGJ1VEqnZsq+y8Oz+hyath1TAG5tQMXroF7CIiBFK3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323188;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=d9L+xt3ShhGix0oUpysaU1IxNekAAt3SF4NNoKQh9CM=;
+	b=QJeg+cJry9tt1cIiFoFXLqpsZzIIPpareoog+QZVSD2/IvQATB1ncdzQeDb0opsn2K/9
+	 M6dmzlnS/vh5lIsEIAPkLWV4s4hHbc6hcN45JR3i6fQPGlUgvq9v9RgdXHFrOgbFQisvo
+	 deUEZrCAgYxbWAAMZX6lg9Rkf+y8/tACdh26p4cfRyJx2JhF65X9vkvbOaolytV7UzzTu
+	 7o7soumUPMJ82pKrAjbawSIp80EMOX2xZnSwMRBtNaLP21S3QtTmmgrqNhvZEt68pOUkc
+	 mXX6gS8dqqLJ0ZshJxfHaOWWvBtIxLJo7N1jayaUR5uKYMDR8lTbbGYs3mgT+j8TNZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WY4HEsEe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCOZp6Tm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9617B606A681;
-	Tue, 15 Dec 2026 07:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB12F606A31D;
+	Tue, 15 Dec 2026 08:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WY4HEsEe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A9B1F01568;
-	Tue, 15 Dec 2026 07:32:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797319921;
-	bh=Tb0o6wXNqqYhWhwX1INJMmaeSNbeOhc2Va5bT7iY/zU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WY4HEsEeO7fDMG/5ShacWCWIvy7Ftd8nTBVRtZ/JhQp7kt7pQWgkLewX22GxFb6ma
-	 UKL1bbTY2IpggByi6N3ALBS7bbHrLc/gSoDZ6sHWHhD4+TlYQyyaXsLkamVw/se7PY
-	 WEkZlJr8Dv25fQPkMzKNpYLpF/jd+Dp2zjGg7DxU=
-Date: Tue, 15 Dec 2026 08:31:33 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Cc: Amit Shah <amit@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Rusty Russell <rusty@rustcorp.com.au>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
-Message-ID: <2026121512-guiding-reversing-07cc@gregkh>
-References: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
- <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCOZp6Tm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1541F00936;
+	Tue, 15 Dec 2026 08:26:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797323187;
+	bh=d9L+xt3ShhGix0oUpysaU1IxNekAAt3SF4NNoKQh9CM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SCOZp6TmaS9GsYcs0M0X2RShgF9VfmGrVX/YCIkYJPxg/rSg3o64H1FX99W1eC3EK
+	 QovsmIiWSof+QWu72j6u5U6ugVbbekajYTUoqqEr2M72QLnEByHsOUSg3nyWx83eyV
+	 TgujFxdTlTIPPZ2xnB99GHNNxctlO9B5F9+dBHAmNCuAPq8SgYvHzPvVnyQOrQRG9A
+	 RQYB+meX0loclonsxqM0lXn8C4/nalVmntm6Emu84iWnmvM1aBK+UHhCE2glOBejU9
+	 u0o7dGTp4uK2/JSVH2dBDQ3VKFRj3l9TJDafLt4yrf9CKHk0RQw9WTHRjRh8hy9ttH
+	 ZDiJnV37VcjdQ==
+Message-ID: <sashiko-outbox-270201@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 2/3] virtio_net: restore the VLAN filter table on
+ resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
+Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
+ <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -58,47 +62,133 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
+Date: Tue, 15 Dec 2026 08:26:25 +0000
 
-On Tue, Dec 15, 2026 at 11:04:06AM +0800, Mingbing Zhai wrote:
-> virtcons_freeze() frees the virtqueues, but the ports keep their
-> in_vq/out_vq pointers.  If virtcons_restore() then fails in
-> init_vqs(), the driver stays bound and those pointers dangle.
-> 
-> Mark the ports unplugged in the restore error path, like unplug_port()
-> does: the buffer paths already bail out on !port->portdev.  Plug them
-> back in on a later successful restore, make remove_vqs() idempotent,
-> skip the freeze() teardown when it has already run, and guard the paths
-> that dereference port->portdev unconditionally (unplug_port(),
-> resize_console(), splice_write -- the latter even on a plain unplug).
-> 
-> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-> ---
-> The bot review of v2 found the holes this closes: unplug_port() and
-> resize_console() dereference port->portdev unconditionally, and a
-> later successful restore never plugged the ports back in (in_intr()
-> NULL deref).  The unplugged store is now WRITE_ONCE, to match the
-> READ_ONCE in __send_to_port().
-> 
->  drivers/char/virtio_console.c | 29 +++++++++++++++++++++++++----
->  1 file changed, 25 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 69046ae583ba..9cc7dd98165b 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
-> @@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
->  	};
->  	unsigned int occupancy;
->  
-> +	if (!port->portdev)
-> +		return -ENODEV;
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] virtio_net: virtnet_restore_vlans() ignores CVQ failures and
+  keeps looping
+- [Medium] virtio_net: active_vlans keeps stale VIDs deleted while
+  netdev is detached
+- [Medium] virtio_net: active_vlans placement splits hot RX/TX fields
+  across cachelines
+--
 
-What prevents this from changing right after you test for it?
+commit 17b2d8bacb6fb2f90ead888356f15b5736269540
+Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-And your subject line is "broken".
+virtio_net: restore the VLAN filter table on resume
 
+This commit records configured VLAN IDs in a bitmap inside struct virtnet_i=
+nfo
+and replays them via virtnet_restore_vlans() during virtnet_restore_up().
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index cb336f9cc5b39..2e854fd7f8b74 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+> @@ -401,6 +401,9 @@ struct virtnet_info {
+>  	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
+>  	bool xdp_enabled;
+> =20
+> +	/* VLAN IDs in the device filter table, added again after a reset */
+> +	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
+> +
+>  	/* I like... big packets and I cannot lie! */
+>  	bool big_packets;
+
+[Severity: Medium]
+Does placing the 512-byte active_vlans bitmap here split hot RX fields acro=
+ss
+cachelines and introduce false sharing with cvq_lock?
+
+Because struct virtnet_info is cacheline-aligned in net_device::priv, this
+pushes big_packets and big_packets_num_skbfrags into cacheline 8, and moves
+mergeable_rx_bufs and has_rss_hash_report out of read-mostly cacheline 0 in=
+to
+cacheline 9 alongside cvq_lock, which RX DIM and CVQ commands dirty at
+runtime.  Moving active_vlans to the cold control-plane area near the end of
+struct virtnet_info (before rss_hdr and the trailing TRAILING_OVERLAP membe=
+r)
+would keep the hot-path fields together and avoid the extra padding.
+
+[ ... ]
+
+> @@ -5807,6 +5813,18 @@ static void virtnet_freeze_down(struct virtio_devi=
+ce *vdev)
+> =20
+>  static int init_vqs(struct virtnet_info *vi);
+> =20
+> +static void virtnet_restore_vlans(struct virtnet_info *vi)
+> +{
+> +	unsigned int vid;
+> +
+> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
+> +		if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid)) {
+> +			netdev_warn(vi->dev, "Failed to restore VLAN filters\n");
+> +			return;
+> +		}
+> +	}
+> +}
+
+[Severity: Medium]
+Can this error check ever trigger when the control virtqueue fails?
+
+virtnet_vlan_rx_add_vid() only returns non-zero when kzalloc_obj() fails;
+when virtnet_send_command() fails (for example if the CVQ is broken or the
+device rejects VIRTIO_NET_CTRL_VLAN_ADD), it logs a warning and returns 0.
+On a resume with many configured VLANs, virtnet_restore_vlans() will keep
+looping up to 4096 times, repeating heap allocations, doomed CVQ submission=
+s,
+and unratelimited warnings.
+
+In addition, virtnet_vlan_rx_add_vid() unconditionally sets the bit in
+vi->active_vlans even when the device rejects the command, and
+virtnet_restore_vlans() drops the -ENOMEM error instead of propagating it to
+virtnet_restore_up().  Using a helper that allocates the __virtio16 buffer
+once outside the loop and returns an error on virtnet_send_command() failure
+would handle all three cleanly.
+
+[ ... ]
+
+> @@ -5825,6 +5843,7 @@ static int virtnet_restore_up(struct virtio_device =
+*vdev)
+>  	rtnl_lock();
+> =20
+>  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
+> +	virtnet_restore_vlans(vi);
+> =20
+>  	if (netif_running(vi->dev))
+>  		err =3D virtnet_open(vi->dev);
+
+[Severity: Medium]
+Can vi->active_vlans permanently retain deleted VLAN IDs when a VLAN is
+removed while the device is detached?
+
+virtnet_freeze_down() detaches the netdev, and virtnet_restore_up() drops
+rtnl_lock() before calling netif_device_attach():
+
+CPU0                           CPU1
+virtnet_restore_up()
+  rtnl_lock()
+  virtnet_restore_vlans(vi)
+  ...
+  rtnl_unlock()
+                               __vlan_vid_del()
+                                 vlan_kill_rx_filter_info()
+                                   !netif_device_present() -> -ENODEV
+                                 list_del(&vid_info->list)  <-- stale bit
+  netif_device_attach(vi->dev)
+
+Because vlan_kill_rx_filter_info() skips ndo_vlan_rx_kill_vid() when
+!netif_device_present(dev), while __vlan_vid_del() still deletes vid_info,
+clear_bit(vid, vi->active_vlans) in virtnet_vlan_rx_kill_vid() never runs.
+The deleted VID remains set in vi->active_vlans and stays programmed in (or
+is reprogrammed into on the next resume) the device filter table, letting
+tagged packets for deleted VLANs pass hardware filtering into guest RX
+queues.  The same desync happens if a VLAN is deleted while the device is
+frozen or left detached after a failed restore.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082314.1511=
+5-1-yanhaishuang@cmss.chinamobile.com?part=3D2
