@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343443;
-	b=PyET0pKJC1S3kj/17S5NeXoYPxGYacSrAU/sHsZPgoIaXkYjHyZgGLLfAzJHDobC7HVd
-	 bf4hoO3htWhlp33hvgEExNkII07pf0I6Aa8YiOr508CJJa2R3kcQzLMiss9vngcR/dDGZ
-	 DrFKgaqeKKmbbLNAAOUuM1ELPclf/1ETzbyPpfjKT75jRgw1LEBnOxkbcTfAWYqVD9AL7
-	 GeKSAijmU0qFe4xDCDgcmNjWc8xgtERPtb3u5do+5DsjFC4oThJycwG4qKU88kMOwHbYj
-	 lKr5LG8zio5vYxTCQv4EO+iYW1NBhg69PeEeo4dypWcyp8U6MshRYIVEdeX7zOmF9KQ==
+	t=1797343444;
+	b=eZm2Lc69WosTASVkJouM1/8T0iEQeL3WoYKbk0icisQ9RcVxZQcyrMOiV1ME/IdFNZG8
+	 x270JyEq7FUbCgs3hfsfB4oXpwtZrtjHhySxBRNmFN88ODqjorglPqv4swOcJEk5ACOaM
+	 KmZ+4ZEfZDgC5sjvyZ/5EJJqXgIJRfRkAcQ+Vz+ERal5UBPW5iL13aEPaxL8148YU2wg6
+	 46RtKBva1+t5EyjItpVavdAjhvOZtjsc7QolatSvV1+7bUrtNXaQTHbypie4QtZD7MyWX
+	 L7k+vKIkfmLZq+iPqW2dGtrxEbYN1X8sKf/KNHgvne5nU1SuD6H7C2M7ZPt3pNH6dmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343444;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lrmMMZwbhLHNVJjlzTiXciZpANC+Z3E7ObdBYBaF/Rk=;
-	b=5haQ8/ljgPowgWjXdulaSPYhXjZIUF9gn6S5wzXxP2tU0mREdqvNKgjkNwyvDYg5sI2r
-	 Yw5NCKA9q6yh8XOMyf3OjqpvXumxD2VuQkizek4/H2aqbRwaJoCemlRyLmc1YxA3w5gsl
-	 O/pzzroOM3RyWKBWOAy1UnTFL440FeE+8pQaLL0LuqoWbi07lW2kPic75WxkbyQNugqcb
-	 vyMsYw0lWB/BdDwRV1gtm1dlgDxZGV/gfdECI2rXIOArSDuatO6w+IBdkeffhYruwGHDZ
-	 m3WJyouQyfeX4klvvGuLe2lcOGSRv/hOg6jhVkHrd5AV1dRYSNPstgt8arqmw4F90DQ==
+	bh=sFcWhUMSQAIkAzlcjILpUWocCu77QR6/f4KNxCkKpNQ=;
+	b=mZXE1LyzHP0DfU8DquO/QvC8fhVvgz/rwRhs7W/zLm53L1Gq9UNzAWxtQbaJGQwrijFR
+	 k9wX7umnblrfCejiyu85Auc03vkU7GNR+2QUc3lSx1QIC9miOd45L5ZPiPpN1jFZ5uQCN
+	 RgkWwZcNNf9Yhjr0o2S3N4o4PhKseONNFMjDvIMduN8Mwshg4WN8xOpvM1opHh/w6+sFI
+	 I79qq4td+NUZH3dxOg2pojJnzIRximF7jx4g7MdTIuu3G1cq23LdIMjRDtIynHNXW4c4v
+	 LpimRyRO1uNfLPxOy3o2jOsuZpDUHa6roo0lwKMCDE4MTv2bRENt1mt4p2b2wxGCWaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iSo/Bmrv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1gNSuI0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0E8606A31F
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 14:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBC9606A31F
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 14:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSo/Bmrv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50FCC1F00936;
-	Tue, 15 Dec 2026 14:04:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1gNSuI0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10301F01565;
+	Tue, 15 Dec 2026 14:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343442;
-	bh=lrmMMZwbhLHNVJjlzTiXciZpANC+Z3E7ObdBYBaF/Rk=;
+	s=k20260515; t=1797343444;
+	bh=sFcWhUMSQAIkAzlcjILpUWocCu77QR6/f4KNxCkKpNQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iSo/BmrvxPA0yLe7FsagaMMmOsIMnFcbciKevJzDuzFd97aAOynr4aityyNg65nZB
-	 naG6lcju2Ad+nCWc8+SgWVVC17Ix+Jq5ZQGAPU7cQ4AVCspNCnQ1WtBvSXLnumsP8k
-	 /r0kM/d34JtFNem9aXY2ym0ASeA/B7MuK8lE5LHtoC6rWyRI2vCsH6H36XCPWo2q5o
-	 Nghv+HKEvfjTN9OqaNXuPHS2eM7NrTfDxFn6r2AqxomPatyScHUBM1KE6AvtqZCgJf
-	 Aov25Wio5an8t0tS155LJviPxmZdMNjeVd83ma7rkdtm0qyXzbymUgRSgrVKhQyalD
-	 XwyszN3jVK7iQ==
-Message-ID: <sashiko-outbox-270754@kernel.org>
+	b=d1gNSuI0aeQJJd71gPVJYY3yeqLg2XAKOknMW9XDvFo+hcl1oq2ObCBYs6VoU8qAJ
+	 iW7yls66TRqca+eC2i49uqJdzFogJsx73Bq0BvFbZO8ksFxvRtLSfjuLi3VW222tJa
+	 +KyhsuRiyvyjFcrDCA3w+u2Jus779MiPhPJkdvdeTDs1/f3EQq0eo3RCYPf+NqPSwr
+	 M9X8Z8XN4T/JBnGLTHWyKiyIAUq0ipD8vZnlh76JLS3vdDx7dFKwzHar3fv+Ku9UXP
+	 xWSjJFRatk4YLd8hAbOBORhwuMSM5obkGzoHLer9gPpeB9UYk38Ax1XrylpG9LUyKR
+	 SHTPFeGdoM6mA==
+Message-ID: <sashiko-outbox-270756@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 06/11] mm: page_reporting: support host-zeroed
- reported pages
+Subject: Re: [PATCH v12 08/11] mm: skip zeroing of pre-zeroed order-0 user
+ pages
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael S. Tsirkin" <mst@redhat.com>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
@@ -58,9 +58,9 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  R. Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Brendan
  Jackman" <brendan.jackman@linux.dev>, "Johannes Weiner" <hannes@cmpxchg.org>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <1c2c52ea64dad1bc839dc217b7a471c2f7e44754.1797256779.git.mst@redhat.com>
+In-Reply-To: <8a4ad7440213786e2423c84f655b969233d9954f.1797256779.git.mst@redhat.com>
 References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
- <1c2c52ea64dad1bc839dc217b7a471c2f7e44754.1797256779.git.mst@redhat.com>
+ <8a4ad7440213786e2423c84f655b969233d9954f.1797256779.git.mst@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -72,89 +72,104 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:04:00 +0000
+Date: Tue, 15 Dec 2026 14:04:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] mm: take_page_off_buddy() leaves stale PG_zeroed on hwpoison
-  and guard pages
-- [Medium] mm: non-atomic __SetPageZeroed() races with
-  TestSetPageHWPoison()
+- [Medium] mm: unconditional folio_address() in
+  vma_alloc_zeroed_movable_folio()
+- [Medium] mm: post_alloc_hook() skips zeroing beyond order-0 user pages
+- [Low] mm: take_page_off_buddy() leaves stale PG_zeroed set on hwpoison
+  pages
 --
 
-commit 196f57a4165f467d4cb88e64fa2f64a3a4dee581
+commit 18f0e4423d69ae2a62d1f08804f3d26489302302
 Author: Michael S. Tsirkin <mst@redhat.com>
 
-mm: page_reporting: support host-zeroed reported pages
+mm: skip zeroing of pre-zeroed order-0 user pages
 
-This commit adds a host_zeroes_pages flag to page_reporting_dev_info and
-marks successfully reported pages with PG_zeroed in page_reporting_drain()
-when that flag is set.
+This patch skips zero-initialization for pre-zeroed order-0 user pages in
+vma_alloc_zeroed_movable_folio() (while unpoisoning KMSAN metadata) and in
+post_alloc_hook() when PageZeroed() is set.
 
-> diff --git a/mm/page_reporting.c b/mm/page_reporting.c
-> index de587be178010..841dcd64777d1 100644
-> --- a/mm/page_reporting.c
-> +++ b/mm/page_reporting.c
-> @@ -127,6 +127,9 @@ page_reporting_drain(struct page_reporting_dev_info *=
-prdev,
->  		int mt =3D get_pageblock_migratetype(page);
->  		unsigned int order =3D get_order(sg->length);
+> diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+> index 030917cad9b4b..348e38a50e60e 100644
+> --- a/include/linux/highmem.h
+> +++ b/include/linux/highmem.h
+> @@ -346,8 +346,12 @@ struct folio *vma_alloc_zeroed_movable_folio(struct =
+vm_area_struct *vma,
+>  	struct folio *folio;
 > =20
-> +		if (reported && prdev->host_zeroes_pages)
-> +			__SetPageZeroed(page);
-> +
->  		__putback_isolated_page(page, order, mt);
-> =20
->  		/* If the pages were not reported due to error skip flagging */
+>  	folio =3D vma_alloc_folio(GFP_HIGHUSER_MOVABLE, 0, vma, vaddr);
+> -	if (folio && user_alloc_needs_zeroing())
+> -		clear_user_highpage(&folio->page, vaddr);
+> +	if (folio) {
+> +		if (folio_is_zeroed(folio))
+> +			kmsan_unpoison_memory(folio_address(folio), PAGE_SIZE);
+> +		else if (user_alloc_needs_zeroing())
+> +			clear_user_highpage(&folio->page, vaddr);
+> +	}
 
 [Severity: Medium]
-Can setting PG_zeroed here leave stale PG_zeroed flags on pages removed by
-take_page_off_buddy()?
+Does this evaluate folio_address() unconditionally on highmem folios?
 
-Unlike PG_reported, PG_zeroed is preserved across del_page_from_free_list()
-so prep_new_page() can observe it, meaning non-allocation buddy removals
-must clear it explicitly as __isolate_free_page() does.
-take_page_off_buddy() removes page_head from the free list and calls
-break_down_buddy_pages() without clearing PG_zeroed.
+vma_alloc_folio(GFP_HIGHUSER_MOVABLE, ...) can return an unmapped highmem
+folio on 32-bit CONFIG_HIGHMEM builds.  Because the disabled
+kmsan_unpoison_memory() stub is an empty static inline function rather
+than a macro, C still evaluates folio_address(folio).
 
-When the poisoned page is page_head, PG_zeroed remains set on it and
-put_page_back_buddy() later returns it directly via __free_one_page(),
-bypassing __free_pages_prepare().  A subsequent allocation can then skip
-zeroing and expose non-zero or corrupted contents.
+Under HASHED_PAGE_VIRTUAL, page_address() is an out-of-line call that
+takes spin_lock_irqsave(&pas->lock) on every pre-zeroed highmem page fault
+only to return NULL and discard it.  Guarding the call with
+IS_ENABLED(CONFIG_KMSAN) avoids this overhead.
 
-With debug_guardpage_minorder enabled and target !=3D page_head,
-break_down_buddy_pages() can also turn page_head into a guard page with
-PG_zeroed still set; hibernation neither saves guard pages nor clears
-PG_zeroed on them in mark_free_pages(), leaving a stale flag after resume.
-Clearing PG_zeroed on page_head in take_page_off_buddy() would avoid both
-cases.
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 3fd17dcfae5b7..f53f3e22d4cf0 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -1841,8 +1841,11 @@ inline void post_alloc_hook(struct page *page, uns=
+igned int order,
+>  				gfp_t gfp_flags, unsigned int alloc_flags)
+>  {
+>  	const bool zero_tags =3D gfp_flags & __GFP_ZEROTAGS;
+> +	/*
+> +	 * Skip zeroing if already done. Sanitizer handling still needs to happ=
+en.
+> +	 */
+>  	bool init =3D !want_init_on_free() && want_init_on_alloc(gfp_flags) &&
+> -			!should_skip_init(gfp_flags);
+> +			!should_skip_init(gfp_flags) && !PageZeroed(page);
 
 [Severity: Medium]
-Can non-atomic __SetPageZeroed() race with TestSetPageHWPoison() and
-silently clear PG_hwpoison?
+Does adding !PageZeroed(page) here skip zeroing for more than order-0 user
+pages?
 
-__SetPageZeroed() does a non-atomic __set_bit() on page->flags.f under
-zone->lock, while memory_failure() sets PG_hwpoison atomically on the same
-flags word under mf_mutex without taking zone->lock:
+The commit message scopes this to order-0 user pages, including x86
+vma_alloc_zeroed_movable_folio().  In post_alloc_hook(), this check skips
+zeroing for all __GFP_ZERO and init_on_alloc allocations of any order
+across all architectures, including kernel page tables and slab pages.
 
-CPU0                                  CPU1
-page_reporting_drain()                memory_failure()
-  lock(&zone->lock)                     lock(&mf_mutex)
-  __SetPageZeroed(page)
-    load page->flags.f
-                                        TestSetPageHWPoison(page)
-    store flags | PG_zeroed  <-- clears PG_hwpoison
-  __putback_isolated_page(...)
+This silently expands reliance on host-reported PG_zeroed pages from
+anonymous user folios to all kernel allocations and init_on_alloc
+hardening without noting it in the commit message.
 
-Because the page is still isolated when CPU1 inspects it, memory_failure()
-can exit relying on PG_hwpoison to block future allocations, while CPU0
-returns the corrupted page to the buddy freelist with PG_hwpoison cleared.
+[Severity: Low]
+Can take_page_off_buddy() leave a stale PG_zeroed flag on hwpoisoned
+pages?
 
-Once PG_zeroed is set, prep_new_page() also calls non-atomic
-__ClearPageZeroed() with no lock held, exposing the same race.  Using the
-atomic SetPageZeroed() and ClearPageZeroed() helpers already defined in
-include/linux/page-flags.h would prevent losing PG_hwpoison.
+When take_page_off_buddy() removes a free buddy block whose head page has
+PG_zeroed set and page =3D=3D page_head, neither del_page_from_free_list() =
+nor
+break_down_buddy_pages() clears PG_zeroed (unlike __isolate_free_page()).
+
+This leaves PG_zeroed (aliased to PG_private_2) set on a
+PageHWPoisonTakenOff page, exposing KPF_PRIVATE_2 in /proc/kpageflags.
+If unpoison_memory() later returns it via put_page_back_buddy(),
+post_alloc_hook() and vma_alloc_zeroed_movable_folio() will skip zeroing.
+
+Clearing PG_zeroed in take_page_off_buddy() keeps the flag restricted to
+buddy pages.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796055726.gi=
-t.mst@redhat.com?part=3D6
+t.mst@redhat.com?part=3D8
