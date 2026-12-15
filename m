@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350936;
-	b=VrvfNJAUf/yn2yEAMN0ODWFPADRh4cReU3jVX+ZkqQolLAcJ9tkTHuJu92HQQ1KOhTFm
-	 BCVU2AnkO7a6SI7oLETpc9+VtyD07n3ISwStHyqxkEgHcG8rfCwxXbsS0+JtWNEiImdzx
-	 ihd2w0bfzjhAqjnTfsFXlGCoz3B3E1RJMjqwE23G0Yjt2ERhyFf34d+LNqItgyVvsNwJn
-	 lzxv09OGEtnS7dS3ACceyYE+NgQKvZdaXgwWRN/Ii/DvFVSkGhtlQEupBa1ht/ut9V8kY
-	 U4bFApGWP2u9/ZkCZYcbKIrFRWI0lQqXQu5XHri5r2SqRZF0sc5nk5Ucm+uewpfsVww==
+	t=1797351700;
+	b=KOgBfuCPlCXnGX2HHxrvFA277NO1qawPSy7jqZ0HJJZsNkiOdy0ft/Byxda5HTcO8ZNM
+	 6+lC2aWTpUbeSZfMRnMkRCn0Ui+AtoNInM8NloKZtgtgoqyt5zyG3kMobvIIM+kHMbq6S
+	 FCUixyIAr20f3XAi9q8lGcEHJsNJuNc8M1t/mmyG/M2awo3lLUxbgA/Of4h4mMzLZO4Ir
+	 zBkAiCkWXbJ40lK3497XwxYovQBHmQ8ir22zs98H9aedasmWSB8WmfsvuLvaqGE8PoHB/
+	 xYr1BI4FGE9hwSLSK9FoqudR5/KUN5/aExDQWGrTnTOQSvcp65mMjAdoRIOUAicn0nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351700;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:Date:MIME-Version:User-Agent:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=y4M0lpU8IwpngSJ+rE9VOhppC+W9QtOvvQF1wqYpEZ4=;
-	b=DGvJZQ/Ib3XpogIwk8rCpeOrAsAOFVOASLVNqXFYxAH44MBiEEXoP7mFB6tz4B7nXctW
-	 RlQWbBDGi+EBprlm+xh6CW1ZngB5Tk3KXRD3/P8XulH6HCm2CD+9u82RGiTNoNa2XYl8r
-	 3Ucms81n5hJ9KMLEtoTevrJ7PKoLc4EjyH8cp6elo5fbtpjALjP2znv4/pVM1SaoDTvzR
-	 7ywIOCQLJxIrqa5LCzx03tmHuv6NhKZDMwfAHXEue82WcLZ5AmGAEwWfkYRnhSwJq9AST
-	 BgD2/bHBKhNautQqM8EgIEq+7/0cAcDQkk2hs/QFMcPBCdV32wNmdKUPQLesH+/vImw==
+	bh=iSsuFPQQSxzqwXJNtWSca84teMf3DHe5TjrZOzJnEcE=;
+	b=RBw6f4yQgRsWwV220XjysiWEC3w4gnrBjRRdPRUhFuSgyxCc0NRHu2gjRvc+diQY9rfh
+	 FstZuCm2R8YwGZw8qcmPZ0m8FbxfcMkMKh+RHSEfnYbfYmtZY5rH/d8+oozHMHilB/SMX
+	 gx628EXZPC1gvvftD2+7dT8mlUZbWz3MzXB070QmxJbJwpT6d+7KKrl7LRA6cgpbLEiWI
+	 Lb6WK32k6TY9fBWm+8wzNTGclmqAZo+dPZ8GgIPDyR9MdZmSTeZWUDKuPkY+bkWRG+5ms
+	 3pE4O1In0N2P81g3edbjp28S9zjvYnKLSbKGTswp2YQ26i8VyLPgLDZcPj2WVoqPV0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZM0XIJvx;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O2I8y6bU;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A445606A31D;
-	Tue, 15 Dec 2026 16:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A445606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C13606A321;
+	Tue, 15 Dec 2026 16:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13C13606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZM0XIJvx
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0CJD3134704;
-	Tue, 15 Dec 2026 16:08:55 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=O2I8y6bU
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0JR03555479;
+	Tue, 15 Dec 2026 16:21:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=y4M0lp
-	U8IwpngSJ+rE9VOhppC+W9QtOvvQF1wqYpEZ4=; b=ZM0XIJvxuy3KvrtMe2CamY
-	mA828/g1QuTWhMeE0UCsdjGyMRUI4o6iClylGyo6e/Can+cayHcyG3PiAzUJxlJI
-	vbS9G6xhVLTgwLmLXlgNI2l4ecGT2/A2Hew1kqCok1VeILSyerxegH1el1xqbjv2
-	Fcmk5SG9wQf9eGGw7ZzH9e3SaS+UPt5ztm4iuIfU5waBYfw7BxF8gHlRmL+w91uk
-	18sS4DJsvu+5pxHJit0ZWN1vNDK61kDaW1gFXjWB32jZt++id3y63fmeefbSB8/g
-	4Nb4SwkHad118InfDbRYeRNS5yyWmQ/D/IRKhQAMkPl6sCCnYpfndSmkGVhKyy4g
+	:message-id:mime-version:references:subject:to; s=pp1; bh=iSsuFP
+	QQSxzqwXJNtWSca84teMf3DHe5TjrZOzJnEcE=; b=O2I8y6bUKaVuEmPzCUY0to
+	Fur7C/MGhmEdEP2JP2wksJOKcjbbAnRr3rsA07l+Lh5nNAWaLQ0BWc3gv4x310AO
+	xdQduKpQhnB2wK13rD9gXQO2/vOzF+GgU78khdjaH2tdNNs8Lg25RCRi/EjO0gMb
+	w5neRhuuTVMWSBFmFVLauS6lZH89v8zPUttGu7FtktVMhxDYYAlxP0jGXaqBAwyM
+	z+bWK4n3cT8EhzDM1sl4sDCfmdTh8uWT862rz8lyfyKxAkd3z5lfhWVLeSJstJ9r
+	+HFDs+hBpIlMbG96PP6boYvSNHW8Gg01EoGiby2PrXdgjESvONKs8LsdBcj8CI6Q
 	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemgdt1-1
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfqrs3-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:08:55 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4HKm3958421;
-	Tue, 15 Dec 2026 16:08:54 GMT
-Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k3196x-1
+	Tue, 15 Dec 2026 16:21:38 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFE8StA2581777;
+	Tue, 15 Dec 2026 16:21:37 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725rg49-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 16:08:54 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFG8rk814221596
+	Tue, 15 Dec 2026 16:21:37 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFGLaGm66847114
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 16:08:53 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3642F5805F;
-	Tue, 15 Dec 2026 16:08:53 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4AD5358055;
-	Tue, 15 Dec 2026 16:08:51 +0000 (GMT)
+	Tue, 15 Dec 2026 16:21:36 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1C4D958062;
+	Tue, 15 Dec 2026 16:21:36 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 11E9E5805C;
+	Tue, 15 Dec 2026 16:21:34 +0000 (GMT)
 Received: from [9.68.2.134] (unknown [9.68.2.134])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 16:08:51 +0000 (GMT)
-Message-ID: <c93acc0222c6a2b1e7bd3f9d76145c1afb035da5.camel@linux.ibm.com>
-Subject: Re: [PATCH v6 3/4] PCI: Fix isolated PCI function probing with ARI
- and SR-IOV
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 16:21:33 +0000 (GMT)
+Message-ID: <eb8171f0f91f90a0b8b4220b18029bf31950a6c9.camel@linux.ibm.com>
+Subject: Re: [PATCH v6 4/4] PCI: s390: Handle ARI on bus without associated
+ struct pci_dev
 From: Niklas Schnelle <schnelle@linux.ibm.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
@@ -88,10 +88,10 @@ Cc: linux-s390 <linux-s390@vger.kernel.org>, linux-pci@vger.kernel.org,
         "Michael S. Tsirkin"
  <mst@redhat.com>,
         Eugenio Perez <eperezma@redhat.com>
-In-Reply-To: <sashiko-outbox-250050@kernel.org>
+In-Reply-To: <sashiko-outbox-250091@kernel.org>
 References: <20261204-ari_no_bus_dev-v6-0-855e75237600@linux.ibm.com>
-	 <20261204-ari_no_bus_dev-v6-3-855e75237600@linux.ibm.com>
-	 <sashiko-outbox-250050@kernel.org>
+	 <20261204-ari_no_bus_dev-v6-4-855e75237600@linux.ibm.com>
+	 <sashiko-outbox-250091@kernel.org>
 Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
  keydata=mQINBGHm3M8BEAC+MIQkfoPIAKdjjk84OSQ8erd2OICj98+GdhMQpIjHXn/RJdCZLa58k
  /ay5x0xIHkWzx1JJOm4Lki7WEzRbYDexQEJP0xUia0U+4Yg7PJL4Dg/W4Ho28dRBROoJjgJSLSHwc
@@ -149,7 +149,7 @@ Autocrypt: addr=schnelle@linux.ibm.com; prefer-encrypt=mutual;
  3FZJPTo/OpqchMm8XIeDxC4NFFiPMpyLeYzIxO7eZpiGrAjVTE=
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 17:07:49 +0100
+Date: Tue, 15 Dec 2026 17:20:32 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -161,158 +161,195 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX9GJ8YmkExiGD
- UHoTX1t4oKEfpeWgxBKJndf/5KHnf+ARFbixrOnFU0DUunaVz00xuK9ZnXDdMAvoYmB3yqo6GXL
- hSR/ICYo081ZEFanoM4ydZNUQ/i74RA=
-X-Proofpoint-GUID: gCl6-ONOpmS3GR8pGxADIvi2mckWh00J
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b216617 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+X-Proofpoint-ORIG-GUID: 9o_iMNypuEdc_aVCL9ZQTnmicchWj4es
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX0xxY2pXotuUA
+ nuZoxk4Bp7qPt1cCNTbPmfTywMszoFgLnDrBiqwW5tiFqyueMq5No1FsI2CoFtQDogaXKBld5PD
+ 6+sV38ykjrpi/ftKzoctNYeTGb6GYp8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX2r1J17dJOBOr
+ VFk0KdSisVn77HAcN53u8mh9EL8smFgs7D9cD7tIi9Bqb1QhnoTdgqCMxTzr+zoi6oNPZec8Z5O
+ 3ln5GZAWnrnHGwD+6yK2wxpBhUND1if3aJx5dyxYrRqIS1UKHYb95PpP6V9klQ62UGEGiTprJTv
+ 3c6R3FJbZasdWdZD7W0JJOtvuYDuC6S4KHCdr2gMba9GgtFS51P+6BmJCnzwD+fPyl3D77KTJLD
+ CLE8ssIdsvMYBhA7UexZoklleR2of8nXkzZZWf9FO7FOo412DRcaWuFMSdn7+qMaljGrcUZKbam
+ Wsph2PeCB9LXz7V3+6NoMkk5HQB7eOna/u7h47oE8mPRhgmYwiPVRd5EDBIGcHo1PzzE573GZJd
+ YfcsdhBc7e1VA0Sh2m2pEQsYRUmvqTEnTSd4ghv0jBlHoKy1sqAjD3ikdSZLYX54i8QioAJSImF
+ GxQxl29vxLNQJOOPgdQ==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b216912 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=ilDjalkpLL1LvKMUQRoA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: gCl6-ONOpmS3GR8pGxADIvi2mckWh00J
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX0RG55XUcrm+b
- Ii9+fhK/Aw1tAar93oMpGgHJ+NteUpzScekNh0btgxRsIoby+Gd8EALPIKcxifxB+oJubjx98yn
- T044KcJQ1Jbd5MZDBtbKvD6BptNreH3p8eF+OXK3iupCUcDWRaXdqfcR/Uo4H1xzQvqzrUp0Os3
- IcMmm4G48lyQgtxn6UIyUSObV99MYIt2Wy5Y/eLH36XidqQbIyxhytKCbbP7KklFK8IieaVu+KH
- 5a6M83B0ZAJxf7cBFEQQhBtWtuvozRkJv8/KgZ3BN+MEfQyyFECFSg6vdB5lEi0oKH7cc00hjUN
- iEdxhWskKDT6g7QQ3mQKo19y0pDuo75JejkQHKzAepgo6+lQo+sCjKCezeZt96CctZY5E/TLtOy
- C8u7Yf+JL1g7GbbhOZciuYskG7JopPlw7HsgYXQ7LZqRgDGPuPSJkwe1ZA8a5OrXHFm625sNnaY
- hX9DO6P5FQyct73VonA==
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=4SVnw2w_rJAND3A-um0A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 9o_iMNypuEdc_aVCL9ZQTnmicchWj4es
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150063
 
-On Fri, 2026-12-04 at 15:02 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Fri, 2026-12-04 at 15:25 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [High] pci: next_fn() skips ARI functions 8..255 on downstream ports
-> - [Medium] PCI: unconditional hypervisor_isolated_pci_functions() adds
->   scan overhead
+> - [Medium] PCI: non-atomic bitfield RMW race on struct pci_bus
+>   ari_enabled
+> - [Medium] PCI: s390: bitfield race on bus->ari_enabled in
+>   zpci_bus_create_pci_bus()
+> - [Low] pci: pci_scan_slot() can overflow devfn on bridge-less ARI
+>   virtual buses
 > --
 >=20
-> commit ae63abdc9ce8242a0676132ebc8d8a1f2843aa23
+> commit 328c80a2ef503c6710f7c3ee7a2cb73d9659c2ec
 > Author: Niklas Schnelle <schnelle@linux.ibm.com>
 >=20
-> PCI: Fix isolated PCI function probing with ARI and SR-IOV
+> PCI: s390: Handle ARI on bus without associated struct pci_dev
 >=20
-> This commit updates pci_scan_slot() and next_fn() to probe all functions
-> sequentially when hypervisor_isolated_pci_functions() is true, bypassing
-> the ARI next-function chain and multifunction checks.
+> This commit moves the ari_enabled flag from struct pci_dev to struct pci_=
+bus
+> so that buses without an associated bridge device can report ARI status. =
+ It
+> propagates ari_enabled to bridge-less child buses in pci_alloc_child_bus(=
+)
+> and sets it unconditionally on s390 root buses.
 >=20
-> Link: https://lore.kernel.org/linux-pci/d3f11e8562f589ddb2c1c83e74161bd89=
-48084c3.camel@linux.ibm.com/
+> > diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
+> > index 36a4807285fad..df2fa3de3e784 100644
+> > --- a/arch/s390/pci/pci_bus.c
+> > +++ b/arch/s390/pci/pci_bus.c
+> > @@ -192,7 +192,14 @@ static int zpci_bus_create_pci_bus(struct zpci_bus=
+ *zbus, struct zpci_dev *fr, s
+> >  	bus =3D pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->reso=
+urces);
+> >  	if (!bus)
+> >  		goto out_remove_msi_domain;
+> > -
+> > +	/*
+> > +	 * On s390 PCI buses are virtualized and the bridge
+> > +	 * devices are invisible to the OS.  Thus the normal
+> > +	 * ARI detection does not work. At the same time firmware
+> > +	 * has always enabled ARI. Reflect the actual state by
+> > +	 * setting ari_enabled unconditionally on the bus.
+> > +	 */
+> > +	bus->ari_enabled =3D 1;
+> >  	zbus->bus =3D bus;
+> >  	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
 >=20
-> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> > index bbce3756f8f8a..404dce0a4f80f 100644
-> > --- a/drivers/pci/probe.c
-> > +++ b/drivers/pci/probe.c
-> > @@ -2825,16 +2825,19 @@ static int next_ari_fn(struct pci_bus *bus, str=
-uct pci_dev *dev, int fn)
-> >  	return next_fn;
-> >  }
-> > =20
-> > -static int next_fn(struct pci_bus *bus, struct pci_dev *dev, int fn)
-> > +static int next_fn(struct pci_bus *bus, struct pci_dev *dev, int fn,
-> > +		   bool probe_all_fns)
-> >  {
-> > -	if (pci_ari_enabled(bus))
-> > -		return next_ari_fn(bus, dev, fn);
-> > +	if (!probe_all_fns) {
-> > +		if (pci_ari_enabled(bus))
-> > +			return next_ari_fn(bus, dev, fn);
-> > =20
-> > +		/* only multifunction devices may have more functions */
-> > +		if (dev && !dev->multifunction)
-> > +			return -ENODEV;
-> > +	}
-> >  	if (fn >=3D 7)
-> >  		return -ENODEV;
-> > -	/* only multifunction devices may have more functions */
-> > -	if (dev && !dev->multifunction)
-> > -		return -ENODEV;
-> > =20
-> >  	return fn + 1;
-> >  }
+> [Severity: Medium]
+> Can setting bus->ari_enabled here race with a concurrent sysfs bus rescan=
+?
 >=20
-> [Severity: High]
-> Does capping fn at 7 when probe_all_fns is true break enumeration of ARI
-> functions 8..255 behind a PCIe Downstream Port?
+> CPU0                                CPU1
+> zpci_bus_create_pci_bus()
+>   pci_create_root_bus()
+>     device_register(&bus->dev)
+>                                     rescan_store()
+>                                       pci_scan_child_bus_extend()
+>                                         read bitfield (ari_enabled=3D0)
+>   bus->ari_enabled =3D 1
+>                                         bus->is_added =3D 1  <-- data rac=
+e
 >=20
-> For a PCIe Downstream Port, only_one_child(bus) returns 1 unless
-> PCI_SCAN_ALL_PCIE_DEVS is set.  During bus enumeration, devfn 0 now stops
-> at fn 7 and pci_scan_slot() immediately returns 0 for devfn 8..248,
-> assuming devfn 0 already scanned all 256 ARI functions.
+> During dynamic zPCI hot-add, zpci_bus_create_pci_bus() holds only
+> zpci_add_remove_lock, while rescan_store() holds only
+> pci_rescan_remove_lock.  Because pci_create_root_bus() publishes bus->dev
+> before returning and ari_enabled shares a 32-bit bitfield word with
+> is_added in struct pci_bus, the non-atomic read-modify-write for
+> bus->is_added =3D 1 can overwrite bus->ari_enabled back to 0.
 >=20
-> Similarly, pciehp_configure_device() only calls
-> pci_scan_slot(parent, PCI_DEVFN(0, 0)) once.  This is a regression for
-> intact ARI chains when hypervisor_isolated_pci_functions() is true, and i=
-t
-> leaves isolated ARI or SR-IOV functions at devfn >=3D 8 undiscovered.
->=20
-> When function 0 is missing behind a Downstream Port, pci_configure_ari()
-> also skips setting ari_enabled while only_one_child(bus) still skips
-> devfn > 0.
+> Since bus->self is NULL on s390, pci_configure_ari() never restores
+> ari_enabled, leaving pci_ari_enabled(bus) false for all subsequent scans
+> and SR-IOV setup on that bus.  Setting ari_enabled before bus publication
+> (for example in pcibios_root_bridge_prepare()) or holding
+> pci_lock_rescan_remove() around root bus setup avoids the race.
 
-This appears to be a real problem. As I hinted at in another mail part
-of the problem is the double meaning of fn as either an 8 bit ARI
-function number or 3 bit classic function number. My plan now is to
-make this more clear by pulling the pci_ari_enabled() check out of
-next_fn() and into pci_scan_slot() and then have both the ARI and non-
-ARI path support a blind probing "probe all functions" mode. That way
-we get two clear paths. It also takes care of pci_scan_slot(parent,
-PCI_DEVFN(0, 0)) at least when the ARI detection works. It also gives
-us a nice place to document the two meanings of fn in pci_scan_slot().
-
-Furthermore I think we can add a pci_ari_enabled() check to
-only_one_child() based on the knowledge that with ARI there is only one
-ARI device with up to 256 functions. This handles the case where
-pci_scan_slot() is called with devfn > 0 with ARI and a missing devfn
-0. It also takes care of the pre-existing issue that if
-PCI_SCAN_ALL_PCIE_DEVS is set and ARI is active one can end up with
-overflowing devfn.
+For the next version I'm planning to use pcibios_root_bridge_prepare()
+as suggested above to eliminate this race.
 
 >=20
 > [ ... ]
 >=20
-> > @@ -2887,11 +2888,12 @@ static bool pci_stop_at_missing_fn0(struct pci_=
-bus *bus)
-> >  int pci_scan_slot(struct pci_bus *bus, int devfn)
-> >  {
-> >  	struct pci_dev *dev;
-> > +	bool probe_all_fns;
-> >  	int fn =3D 0, nr =3D 0;
+> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+> > index 404dce0a4f80f..fca0344957c88 100644
+> > --- a/drivers/pci/probe.c
+> > +++ b/drivers/pci/probe.c
+> > @@ -1240,6 +1240,7 @@ static struct pci_bus *pci_alloc_child_bus(struct=
+ pci_bus *parent,
 > > =20
-> >  	if (only_one_child(bus) && (devfn > 0))
-> >  		return 0; /* Already scanned the entire slot */
-> > -
-> > +	probe_all_fns =3D hypervisor_isolated_pci_functions();
+> >  	if (!bridge) {
+> >  		child->dev.parent =3D parent->bridge;
+> > +		child->ari_enabled =3D parent->ari_enabled;
+> >  		goto add_dev;
+> >  	}
+>=20
+> [Severity: Low]
+> Can setting child->ari_enabled here cause pci_scan_slot() to pass a devfn
+> larger than 255 to pci_scan_single_device()?
+>=20
+> When virtfn_add_bus() adds a virtual SR-IOV child bus, child->self is NUL=
+L
+> while child->ari_enabled is now 1.  A sysfs rescan via bus_rescan_store()
+> calls pci_scan_slot() for devfn =3D 0x08, 0x10, ..., 0xf8 because
+> only_one_child() returns 0 when bus->self is NULL.
+>=20
+> If a non-conforming VF at devfn >=3D 8 exposes PCI_EXT_CAP_ID_ARI with a
+> non-zero Next Function Number, next_ari_fn() returns an absolute 8-bit
+> function number, and pci_scan_slot() passes devfn + fn (up to 503) to
+> pci_scan_single_device().  On controllers that shift devfn into
+> config-space addresses without masking (such as cfg0_map() in
+> drivers/pci/controller/pci-loongson.c), this overflows into the bus numbe=
+r
+> bits and scans another bus.
+
+In the next version this will be taken care of by the a check for
+pci_ari_enabled() to only_one_child() as I mentioned in my response on
+patch 3.
+
+>=20
+> > diff --git a/include/linux/pci.h b/include/linux/pci.h
+> > index 5cac6b6d40944..f1e66205d21b4 100644
+> > --- a/include/linux/pci.h
+> > +++ b/include/linux/pci.h
+>=20
+> [ ... ]
+>=20
+> > @@ -744,6 +743,7 @@ struct pci_bus {
+> >  	unsigned int		is_added:1;
+> >  	unsigned int		unsafe_warn:1;	/* warned about RW1C config write */
+> >  	unsigned int		flit_mode:1;	/* Link in Flit mode */
+> > +	unsigned int		ari_enabled:1;   /* ARI forwarding */
+> >  };
 >=20
 > [Severity: Medium]
-> Can calling hypervisor_isolated_pci_functions() unconditionally here add
-> noticeable scan and hotplug overhead on non-s390 platforms?
+> Can packing ari_enabled into the same bitfield word as flit_mode cause a
+> data race between pci_configure_ari() and pcie_bwnotif_irq()?
 >=20
-> Previously it only ran when function 0 was missing, so populated PCI
-> slots, PCIe Downstream Ports, and pciehp_configure_device() skipped it.
-> Now every call invokes jailhouse_paravirt(), which is uncached.
+> CPU0                                CPU1
+> pci_configure_ari()
+>   pcie_capability_set_word(...)
+>                                     pcie_bwnotif_irq()
+>                                       __pcie_update_link_speed()
+>                                         read bitfield (ari_enabled=3D0)
+>   dev->bus->ari_enabled =3D 1
+>                                         bus->flit_mode =3D ...  <-- data =
+race
 >=20
-> On non-x86 CONFIG_OF systems, jailhouse_paravirt() calls
-> of_find_compatible_node(), taking devtree_lock with IRQs disabled to walk
-> the full device tree and causing IRQ latency spikes during hotplug.
+> pci_configure_ari() writes dev->bus->ari_enabled in process context with
+> IRQs enabled while holding only pci_rescan_remove_lock.  Concurrently,
+> pcie_bwnotif_irq() updates bus->flit_mode on the same port->subordinate
+> bus in hardirq context with no locks held.
 >=20
-> On x86 guests with CONFIG_JAILHOUSE_GUEST under other hypervisors such as
-> KVM, jailhouse_paravirt() executes 256 CPUID VM-exits per call.  Caching
-> the result at boot would avoid this overhead.
+> Because these flags share a 32-bit storage unit, a non-atomic
+> read-modify-write can overwrite bus->ari_enabled back to 0 after
+> PCI_EXP_DEVCTL2_ARI is set in hardware, causing sriov_init() to clear
+> PCI_SRIOV_CTRL_ARI and next_fn() to miss ARI functions, or silently lose
+> updates to bus->flit_mode.  Making ari_enabled a separate bool (or
+> synchronizing writes to the shared flags) avoids the bitfield race.
 
-The increased number of calls is real but I think it's something we
-have to accept if we want to keep pci_scan_slot() mostly working as is.
-One trivial fix would of course be to drop jailhouse support as the
-s390 use case with a compile time constant is free.
+This is the issue I'm currently hung up on. It appears real though the
+race window is quite small. But both solutions I can think of so far
+are somewhat ugly or invasive. Either we could put ari_enabled or
+flit_mode in it's own storage unit or we could replace the struct
+pci_bus bitfields with set_bit()/clear_bit() priv_flags.
 
 Thanks,
 Niklas
