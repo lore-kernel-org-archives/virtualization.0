@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306223;
-	b=mV5hkdrWEwr1MvU8I0QcoiwVY3fMBy3RWEgoDL0vwazBAx72CGFn5+tsLypgouJviIan
-	 J6i1cnWPSP31F4hYDjB5/eVM1T2zoAlwpxPvxNpj5jWeYbmCn8QeToSrkFGeBQv7KW+uf
-	 6BdG2WP08j6pr3zuTqe05gBML++iBLuU7byGFnqVz7hgBcpB8D9eIBWQmC/rsGyi4JSng
-	 4xTqIwLQ0/ALoFyVfd1grdeDK5iJ1hD257Y0D5KGAELOwD49Si/Zd7ih1O3fzF9mKDhr3
-	 L9j3Zs8FMIr8HzyYFWxRDxv3JEeutBi3lWxY1hnlhXNpOUlfNgpuavNVOFmNdwzCCsg==
+	t=1797306289;
+	b=ig6o4Gy9iZesf+qgmteJ8w4ELlx4RBVQzrukmOSWKb3lCv8baPdwKrwQbeBkkOM7ENWe
+	 Kocaj6byiwTK8vlXA/7FD9o7fHMfy90dXxizHHT2FFHgek9A3ouYa9jE2H+TpQU9wygEC
+	 DeimRdR7Gh7e0S5cR90xLk72kI+/xWQk0oKoB6cA24lA+2mgTIyoZV2krqkdla8HVYvqE
+	 ZQ4fN6OzfwZ9JlpYwYWOlApOwIFalrAM/CKe0GACS22n2LbjE1zGPZ56umh6FgYo07MqD
+	 oK5Y8OlJ4tnksjqeXYwQzISXxR5lUo79P+nTw/MrpW5wsFDmbqXMtbie4fd+arjUuCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306289;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=P7SWisxm9eh7hxgKpHjIxy00i0FQYYmmRDzvuzt1grw=;
-	b=lzVUV5xS8zrRBARyRjxepNntyBeHb8YdkfuPyX/P/A5egxNUBzer6e0yQ3cure/UKFTY
-	 LcbCWbk9cRDOdHAdM0buZ6G1Br7pz81mFLNyvmKR84jetgkev93sCP2MZZKW+iwluWiuI
-	 ELuC7KbgC9B5ioMwtNRe1RQoz9rdhRw70x8qHCDd78tuTBfhdNM9cbH9cKxuUl6B3OPbl
-	 Zxas9oiFNHHp9MdVGrAI7cRa7+VW901U+mOG33quVS5at3izdiWVnAcv604D6jM8uc4cw
-	 BKsDZ1S3kVIJpZriR3iaoALanuRjxLrv+wBkrdhIvN19Lbk7ipihz4UkJUjlUg0XpWw==
+	bh=KoCqPQeUUGh1xAx1iO5F2dRlN7nL9iWr2+VxdUlFx/Y=;
+	b=dfPNLMrhzzr46JynzyZap7M+bspbhqVWL78Bk/3SDrJoJ5wzWEKSLkRB3JX/zYJGVLNO
+	 6Cs31O3RXW0q+wzughe5AskT8oqfXfSJXKFCUi1iIXY76l4BWWQz3IBfyJpdzRn1kUODn
+	 4czKLgHKW25WQvKCLVKh4BdBswWYcGRLvKXv8afoI3y3tZPYcRF4lrywfkw4nVhqNFQdH
+	 DVOrgGt8DezQ72GkpqHNZw69QpjHRU7xiNo4ueY02Frj4aoyWxIRe+3LXpM47p1UBqtbm
+	 r56gCslmOt/lpldmgaQIiYpNPg9JdwLJ9Ial+tLpD2qUx0V7YDvzFws/vQnLOhk5ybQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSGe5szJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hylkXTAN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CF9606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 03:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775FB606A331
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 03:44:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSGe5szJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23D01F01564;
-	Tue, 15 Dec 2026 03:43:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hylkXTAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03AEC1F01564;
+	Tue, 15 Dec 2026 03:44:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306222;
-	bh=P7SWisxm9eh7hxgKpHjIxy00i0FQYYmmRDzvuzt1grw=;
+	s=k20260515; t=1797306289;
+	bh=KoCqPQeUUGh1xAx1iO5F2dRlN7nL9iWr2+VxdUlFx/Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=oSGe5szJeYlaKgJP2z1D3NZGFn+tpsIW5h3S28AZhdQ4BEYy6eUZsPzLP9o6ff//g
-	 vsi398BMABIRlxBKSFGxbducyx+yjp3TwTy/PUrukbQtm1v13dgInS5cO1DkRfBZRC
-	 cujeIHkXUOCPVvaAr2fUIHNGHBjK1MHqiSdutPMVEBhL2OkdqsLlAB/QoLeHCwaeMn
-	 Mz9vErkIr5JBzAERzyop792N5uMVwECmXotoJBEbgiG508SkThreX8UsRbVCs3ukxh
-	 3ZlebVedfDXipsO6jR4kVndKDuDaSWyE7FBB3adjlWd5hcgjFjWO2az/P0f+Cn5ks/
-	 DC5FVcTESy8xA==
-Message-ID: <sashiko-outbox-269941@kernel.org>
+	b=hylkXTANVVS0BZ5+Iac6Y+MAf8P/Q1UDdJTtAy+FkZ0AiUvQrUjvgV1PiY+IzHlit
+	 AVG8ToZhna8p+8MmXZIHDNzvaQnmihaPtmM/UfILRnTG3ZSe1Rp/CGCjTpjKagHYfA
+	 vm4bj+rHKit2Ok+QjMyR54sVKDrSUt6KYNaV/IwZPhHYyksJwoLn173DJZWBs49Y0p
+	 OsC0zhFtH0dG2ss8dC5+3JAwqgjiSSDtaqN9trZOn1e/6TbpPV+NcNISFs0YY6HNVr
+	 jFw4GXf1vLTTQn3CdoYu8No2PSHxvnoJLTqpmnatSe4h5aF7DcBn8YrGiXmAYoN7Tp
+	 mfvHcp+4ojBLw==
+Message-ID: <sashiko-outbox-269945@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/virtio: Report blob_mem 0 for objects that are not
- blobs
+Subject: Re: [PATCH] drm/virtio: Scan out RGBA-ordered framebuffers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Cong Wang" <xiyou.wangcong@gmail.com>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261215033523.583131-1-xiyou.wangcong@gmail.com>
-References: <20261215033523.583131-1-xiyou.wangcong@gmail.com>
+In-Reply-To: <20261215033511.583109-1-xiyou.wangcong@gmail.com>
+References: <20261215033511.583109-1-xiyou.wangcong@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,34 +60,32 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:43:42 +0000
+Date: Tue, 15 Dec 2026 03:44:48 +0000
 
 > From: Cong Wang <cwang@multikernel.io>
 >=20
-> blob_mem is an output of DRM_IOCTL_VIRTGPU_RESOURCE_INFO, but the ioctl
-> only writes it for blob objects. For any other object it is left
-> untouched, so the caller gets back whatever it passed in instead of a
-> value from the kernel.
+> The primary plane only takes XRGB8888 and ARGB8888, so Android's DRM
+> composer, which composes into ABGR8888 and XBGR8888 buffers, cannot
+> create a framebuffer and shows nothing:
 >=20
-> This breaks minigbm, which allocates Android's graphics buffers. Its
-> variant of the structure overlays an input field and the first plane's
-> stride on blob_mem, and it takes a stride of 0 to mean that the kernel
-> has none to offer. With its input value 1 handed back, Android's DRM
-> composer creates its framebuffers with a pitch of 1 and the kernel
-> rejects them:
+>   drmhwc: could not create drm fb -2
+>   drmhwc: Failed to create AtomicCommitArgs for frame composition.
 >=20
->   [drm:drm_internal_framebuffer_create] bad pitch 1 for plane 0
+> The device has formats for this byte order. List them on the primary
+> plane, translate them for the device, and check a new framebuffer's
+> format against the planes instead of a list of its own.
 >=20
-> Objects are allocated zeroed and only the creation of a blob sets
-> their blob_mem, so report it for every object. An object that is not
-> a blob then reports 0, which no VIRTGPU_BLOB_MEM_* value uses.
+> A dumb buffer that is not a blob has a host resource created as
+> XRGB8888, so refuse an RGBA-ordered framebuffer on it. On devices with
+> virgl, where dumb buffers are not blobs, the plane thus lists formats a
+> dumb buffer cannot use. This is unavoidable, since a plane's format list
+> cannot depend on the buffer, and dumb-buffer clients normally use
+> XRGB8888.
 >=20
-> Fixes: 4429b5de01ad ("drm/virtio: implement blob resources: report blob m=
-em to userspace")
 > Signed-off-by: Cong Wang <cwang@multikernel.io>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215033523.5831=
-31-1-xiyou.wangcong@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215033511.5831=
+09-1-xiyou.wangcong@gmail.com?part=3D1
