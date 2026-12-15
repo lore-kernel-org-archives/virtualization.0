@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350400;
-	b=YK4fbkbMsBJOIRV1FcL/d/Kjj3Fwy5rUJBnV2wBPRbWRXkQWRmff+kDqa5xrX/NN4WHw
-	 9jVDHGy0FSROPlXcGrLDPV5npBzJlu8Cnu/KbmCTJd5RXN7nq+2x4KMRW3i1KLhKOxAAA
-	 EQTQwgci9bxp4zZNd+fmql+CuWgTkXiTiU/O3qivUpImFDUD3Q51jXLLFX6faOud3/VMJ
-	 0jBVVnSOVMkkJW+kVxLXMJrhywxW0P8f5TgoeUxg0Lc0bIXbaGxIqbJwnHDKKby57RafQ
-	 0v6+xoxPOmlkrOGFiz6Qv6XiwofmLX8taptP7bQU3otFe2pTXFRe70QmCt1lwrG9kHA==
+	t=1797350427;
+	b=2lnyWewuqD1A4w6aDez31A2BEC+Gexqiz8+L2+QBQUFpj7d6YyKg5tgygf++LDnRd2k7
+	 zYcWqVPg4AOsTmxJn7q93ji3nCV6QqRJVBcRTxFd/jTcoft9uyoNxDUOKgVSD+Sjs1Nic
+	 DHNcFDjOma4dEZUeOkA/Vvs0bJciywOoBABxLJTanSUItM7qRiWGDmM8OOP/0Mqgo4Y4k
+	 Sm9sNTdd88n4d1XEXb4T4+/BOxIi2VlAMuKvL281JBV227OSLGHpPelm/bWGLDA9WTllW
+	 j+0eJgScyah3BEziu0rFZkIbkSjiUBhbt0ko4MLOjBQ4TxtjlrJ5UxtVOuw1/pnj7Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350427;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=;
-	b=sqDBYme9IO+ojX9oZmLTtyikogAD8nrtzETz2+BNNRsWvJb+kxAPVoZThFCZLAhQShNG
-	 mv+MXyiTQHZmAOAfT3ay/9KoU/OMpt5r7hDrriv0kOWetiPC5VifYD9XN4clDnaOwNsZ/
-	 5DC/8mg5vWPpo/T8L9kgJp+1lg3dwf5EcIwNOKvvuGSUONTvC5EW+WtSxbfDVhakGRDo3
-	 Ghe97UWfJaRrfsIfaRii/8dD8R8g50ncFC5yb7xxF+YNAgP1u7NyRqGHL+W02Vi9WyntD
-	 Yj+aLzca3roALnpgEt4EnOFjHcLJ7caKBsKimf71VWzYrJMjgTshtMheu4kJt46DKZw==
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y3X3RRYAE7Rj0fy2L28v0rrEhhJHWvPxIf1Yl9XYWx8=;
+	b=iVoWTaKtFklxiIM/BeCdR9R2Gd7KBUTGQOydQPFHwFSobn3NVsS9Y5K+1p6y2Z1kHca6
+	 dGtwSXdX16WPKcwDyEaxtA+2942hPPJ0DtaIDERQLqMvKowtfZc5S0d4ddwwyYYLnOivO
+	 y3V3FzVxGZxExwRn8WcQlqcgWsnSIbFpCvJ11skgdM8YKIYW+evUv8piEmcqyRXYrQ12E
+	 i6MFUETW9KC7tr3dnIy70zUGtRQnUOE9d8pFK0+6Aq+bXgiaaYbVHicHmtUXxpxwKqTDo
+	 WJ5VsarXYWIF/9sMByFyv+ronnJuoNq7PX5OHk3XNnGmf/PVe+gtjyM4GOhSuxVqlBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rbox.co;
 	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=vTpIDVYo;
 	arc=none smtp.remote-ip=185.226.149.38
 Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3622B606A31F;
-	Tue, 15 Dec 2026 16:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3622B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E42606A329
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 16:00:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E42606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=vTpIDVYo
 Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
 	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.93)
 	(envelope-from <mhal@rbox.co>)
-	id 1xdUwY-003JLu-DQ; Tue, 15 Dec 2026 16:59:58 +0100
+	id 1xdUwz-003JWy-JB; Tue, 15 Dec 2026 17:00:25 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID;
-	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=; b=lnVzIvabOk6NVdvnT7BFglr4ea
-	VQobK2Af2WkMqWG1V5IvfTN/SYySX4aA+0vPhoYGC+G5sE6W265YaiiWIoC+6kmGm8Gq5R7i6QMfE
-	nQ+rukLfpDvwIi140jWnfC1Fr2EQZkh67/Ta0v7g2126pnr+EzkSGUA07c2L+Ic2NZuZm2HCPL3d2
-	T3wS01yfe+V/4eq2ID5gzxFRxt2ldjQW00RyTAkdnqIqYKyNQNX2FUtuHndF9PkKZuu2wM57NMmwh
-	BUfbUgIPiBgsW7kvYfn6+3Isr5qktHR5UwYVBdi8AU/WWvIBFcbECz3kOp7Lgr9aN1uG2PwI5H/b7
-	kUMunG/Q==;
-Received: from [10.9.9.73] (helo=submission02.runbox)
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=Y3X3RRYAE7Rj0fy2L28v0rrEhhJHWvPxIf1Yl9XYWx8=; b=vTpIDVYo+UG978AOWy6tU8NO9P
+	MwRqNib/Nz5zTUfjHne//UOQ6mZoT7kixpT+5mud135CibN8dlKAZyQ+0k6bErpfrajICGwgA7luT
+	mB7fCY3RgRYq5jyzqyM4eDERHvuBfHvvSazgu//eKl2FZ20KHZoAaaEIzQdWSGPRqNb3Y3L6ley2D
+	aTGwiHsL0o4Y6Ksl83/OnZ2QoiXlhIfDTGpF19k3f0lZT5VwN8rkqWxJBuCX17iqoQaRxOUZWbjy6
+	etYkEdCp+xaNsGK+m7KHEOAS3+PmhPxqPwsAxy3RLJUfd2ONYxH48BRUOSXthMdL7MbfbBEL+TMCS
+	3ol08REg==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
 	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
 	(envelope-from <mhal@rbox.co>)
-	id 1xdUwN-0007ua-Uz; Tue, 15 Dec 2026 16:59:48 +0100
-Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	id 1xdUwt-00082h-RN; Tue, 15 Dec 2026 17:00:20 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.95)
-	id 1xdUwH-005fnm-My;
-	Tue, 15 Dec 2026 16:59:41 +0100
-Message-ID: <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
-Date: Tue, 15 Dec 2026 16:59:40 +0100
+	id 1xdUwl-0050pl-2l;
+	Tue, 15 Dec 2026 17:00:11 +0100
+Message-ID: <514eb697-ae40-48aa-95df-97ab292bfae2@rbox.co>
+Date: Tue, 15 Dec 2026 17:00:06 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -68,47 +67,37 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- "David S. Miller" <davem@davemloft.net>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-Content-Language: pl-PL, en-GB
 From: Michal Luczaj <mhal@rbox.co>
-In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Subject: Re: [PATCH net-next 0/3] selftests/vsock: support virtme-ng >= 1.41
+ in vmtest.sh
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefano Garzarella <sgarzare@redhat.com>, Shuah Khan <shuah@kernel.org>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
+References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/15/26 03:47, Bobby Eshleman wrote:
-> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
-> vhost_vsock_reset_orphans(), which still sets sk_state to
-> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+On 12/8/26 02:19, Bobby Eshleman wrote:
+> vmtest.sh doesn't work with virtme-ng 1.41 and later. It sets up guest
+> ssh by hand using virtme-ng's private kernel cmdline variables, which
+> 1.41 changed, so no sshd starts in the guest and every test that needs
+> a VM times out waiting for ssh.
 > 
-> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
-> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
-
-Right :)
-https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
-
-Note Stefano's R-b. I don't know, but maybe you can carry it here.
-
-> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-> ---
+> This series makes vmtest.sh work with 1.41 and later by switching to
+> virtme-ng's own ssh support. virtme-ng sets up the guest ssh server
+> ("--ssh --ssh-tcp") and vm_ssh() connects with "vng --ssh-client", so
+> vmtest.sh no longer depends on virtme-init internals. The vsock_test
+> control port gets a slirp network of its own. Older virtme-ng versions
+> keep the existing path.
+> 
 > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> ---
-Something went wrong with ---?
 
-But anyway
-Reviewed-by: Michal Luczaj <mhal@rbox.co>
+Works great under 1.42.
 
-Thanks
+Tested-by: Michal Luczaj <mhal@rbox.co>
 
