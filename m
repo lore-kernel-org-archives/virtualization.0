@@ -1,103 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351786;
-	b=tOTZpfNuZvp4+YMWSZO+UKc/1qYXE+3tykRDHR7GT5mLg+tEc1jN542hcge5Vvezm6PX
-	 z0+ILyIySRnB76/qqar30jnMsVzHIWzAFfByyiW1+B3OOaLQcfc6AkUdEkOC6qTtZEk2y
-	 SnlUv8f+5pNpwyg0QsJpt5LA25jgXBbbL9jVXD1ucS3Bz8FYBfsc9x7/eUyC0XMOFSm1d
-	 JCJCbq2sd61854uhsMmBylyhJvKNUteMuue3RU2ROzAOQx8eNLC9JykBB2ZDY28YhcLs5
-	 hw9TdVEIa0tHTNFWeuvBebBrtR/hQSbYX9BPqIRQ9nWhl1s4RVdQ2YAQf2BLhiAGEtA==
+	t=1797356187;
+	b=i3GtZy+t/dlZETVho1pqPFqOrya89xv3D4BPb1yofFf8BBLwA2Vx8NQzl8qd6OCgwQ3O
+	 uRkpCwyWkqQH8uvWXmpEapUr6CiFsX0xvYR7TU0fU3uqVRpIqgy6Rq0UQWP49Tn/FL62H
+	 rV7F82CiKgQlD08wAdcSePwzQX5NE0T+5u8jyzBb0G9i4IHrwwqSSyaiBRRa9tbalnYu9
+	 a4dBB3eZotWJ5TRiiU353uNQCiO4XYdH8ey6HUjpfmDzT7cqeZnAXGarxZJOAUVl6K1KR
+	 T8aJptfS9gasneIgWSseAZofRZVbwar5O0m+/RRMlR12DvnpNRev64vwSjH3yWu30OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351786;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
-	b=3ZXycMGzSs3ts0p3+uLYb8eWWEBOdIHp3vWhd40clC5tro4hItwcet4+ls3Du52MgB9r
-	 t9j3by/SFgFBxcbHKQ/BFqHDQYH1eGH7qLS1WY50qbZcZv8uYH8rBZumL/5NOjcC35O2R
-	 UmSKSf4J5TL6jzcR9JE99JDfadUF4Mb6MzjwicnkVVQvZoc3Eu2togfEzmr852z77Om1j
-	 CXrdnMtAZCJLANedw25cjDAzRT7Y6OR7CTk1zI/Vkvd5A9k0o5sd3zHSuSEmmEpNpFE38
-	 Q1aLzLj+ru9F55lm7YBAFAHrWjqRKvUHnYvIIuTh+GnSN0DHuNOpJ3giU5dcfg/k5FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356187;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ekr8hN0I+IDFxGi/qUKEr055tk3qknYOGLhRk8c+a/k=;
+	b=dBCKzE4XF5bgrbjlayaI4kmCYyThWDsdrolLgdxPiZaMCtDOaNg4Rww4eCXa2D2eCZAZ
+	 Wdz6skxd4ofcHLrIVq3yBXYYH6D2Zoy1OH1gqHS580fVYspj8kRm+CKFXapv0DlnI5CZ4
+	 JmC/M7AI4dgUUAfeV6Ow7rdTusW/T305/vKOwH5nL2a1EijiKCWuII9N8vsZbeR+IWiJC
+	 Hnu/e+EAul5u/MFdwRv0CO24bULL70Hy7Ur0twV/eDMZJwDPDziEtop/IrVmtOgagALTH
+	 4s0+Ru9D5RbmLsxL0etb1Sa9lHIuLM3v3oscO6FQ1OaRc6nUAvWv4endmdBro13ZjAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="WE/vLqXe";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4ejA5LH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E64EC606A337
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 16:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E64EC606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB399606A334;
+	Tue, 15 Dec 2026 17:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WE/vLqXe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797351784;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
-	b=WE/vLqXep6/MGUcVmHJZF5z+yRsjvRafcsHv9a7OXlMbpnyLPVqR0esjHMUkKaOXpuXl01
-	zsDg+1TKtvwqsGVgx8GxVI8JZVQMzdxdNQPuyneElP7xkZm4yhqQayWIwlz/lMUjzAQ6/F
-	kfGJJHq+05fpLPH3BA1zGHr3wXQnvPM=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-441-nSzNyoFEPpKndU73EsuCUQ-1; Tue, 15 Dec 2026 16:23:02 +0000
-X-MC-Unique: nSzNyoFEPpKndU73EsuCUQ-1
-X-Mimecast-MFC-AGG-ID: nSzNyoFEPpKndU73EsuCUQ_1797351781
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso6817995e9.0
-        for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 08:23:02 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351781; x=1797956581;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
-        b=gKNiSJPNbDUauO23QkWfvVkWcsSIsCq7hKP60wC2ZcvscdBIEl5RTNbCZ1GIbjRBfy
-         Lz2OvngkFMkwGrmbYwkPjkG+wNx/uAnW1baedpej0Wjhu0Xlr2OCPjrHKUs1Cu/1uNdg
-         0RxIryCUfsar2WFofOqMffUE7SHJKNL966JdwgdlAuQlMHrQZD3MoCzZ3jiUDF79z8Aq
-         dHG2NKn8G7YIPBfRD7mNdPrdppOa8SA+uolPhRPIsEegYNzFnt+fnLO3Opfy24Tmainr
-         6Blt4wRYOkyMpRDwaQbthvCl6iwB8wcMxhOuwBM99foerSu2vJydJXu3hqhxOsi9zQ+O
-         5v+A==
-X-Forwarded-Encrypted: i=1; AL+hErFcYl8Hj5H3rMRCZv9ejRlYVz2gOlc4qqLl7L9RpuQ7DJZwjJDeTWL4rkoGekp60A6ckBhaunY+MYLa94W8Lw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGOtk5dziPas+HUTKGwd1EgpVypVSE22rdjS7Z3cPJyG83DMYwj
-	1NIrAQ8f7mVxoF1Qp7/2crTZPVzwhU5ZtOWH25lzEGJkbqlOcpjUDT9Op9YroKtM1pbMHPB+PhG
-	eecAsvHhSsYzx0nkIaCy+VLV+D1iKV1pr8gbc2akagvZ8iEsVy3J4ddt6JWguxTS4WZ4D
-X-Gm-Gg: AZFdTZcEWLhxH+9la36K1Mjc2Q2kQoEnzvbKupZnhCrOaT2VAe1dO6M3gr5fVjvpSk6
-	3NGm3YfMVXCdXobV1YDXFdJwlq1UVIApXEaNbN2g4r5X5vaIY8oDpnGiafhbn/ybcu+s3Ah9eqv
-	ix+PzByIn284ZI5q0EnUeE3IFagBFZLm6oA3CDPu+r0XwpZg7AXjHyYsAo1psXxqtmjcrUOocES
-	CZBSsbhOZ54y0OV75JB34bFjI2O4KmSSfHCQx1w8eCsfea48iNIyee96wbFTmgUZrrs0LbxSTZg
-	pFwKJJTx7/+NGORwYbsH0HmqGedGJr5BL6KGnA3Xwr4MOZX9HvvZhtNXKv2EIbnoW1ksdN3IXXF
-	bYMINrxEp5WOQIruYDNYMQYumNl5C+UDL0tscW+jbvsJoQsbR74jwETx40RzODIvC
-X-Received: by 2002:a05:600c:1d06:b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bd8c1bec8fmr51313115e9.22.1797351781325;
-        Tue, 15 Dec 2026 08:23:01 -0800 (PST)
-X-Received: by 2002:a05:600c:1d06:b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bd8c1bec8fmr51312395e9.22.1797351780718;
-        Tue, 15 Dec 2026 08:23:00 -0800 (PST)
-Received: from sgarzare-redhat ([80.116.143.202])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286deeasm708915e9.3.2026.12.15.08.22.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:22:59 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:22:54 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Michal Luczaj <mhal@rbox.co>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-Message-ID: <ayFn7OQ7GudPFapx@sgarzare-redhat>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
- <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4ejA5LH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8709C1F01564;
+	Tue, 15 Dec 2026 17:36:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797356187;
+	bh=ekr8hN0I+IDFxGi/qUKEr055tk3qknYOGLhRk8c+a/k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W4ejA5LHNSRFxDGZPZ7pq1BSJruosYEmk03yyTgZ2UM/9j94nVa05OPmma56fIZZp
+	 zd0dlp+tN5d3Qgoa0bWWfdZHiGSTa68AB7ixj8R/YH3gXRBplZEvW0iqgievqf+3ZJ
+	 fpANncnGuK8NrytQsmkATrdyBJFyBu1dYKpM+DIWBcDehC6vuoOyII4mWzkCPGMLeq
+	 ZITTBjui1y/biWJ6LLlaqAPa1kNCRgfYpM21NKtUoGam1zqgQicFSkb6t/TKZl7pzB
+	 YnvwV5B+Z5UCG1j/1o1FkCHEdAHFkGTQpqxTfATF2UWcd78fXeRzmRDfvmu0ib/Wnk
+	 vQrV8R7wUVl2g==
+Message-ID: <sashiko-outbox-271167@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 2/4] vsock/virtio: charge the skb built by
+ receive queue collapse
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jonathan Bastari Thamrin" <thamrinjonathan@gmail.com>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261215-vsock-l2-v3-2-5baf349c006b@gmail.com>
+References: <20261215-vsock-l2-v3-0-5baf349c006b@gmail.com>
+ <20261215-vsock-l2-v3-2-5baf349c006b@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,57 +62,101 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: epjSIDzZkF43yVV2b29QhuRBynOMSmxPmGYwFG8yzqw_1797351781
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
+Date: Tue, 15 Dec 2026 17:36:27 +0000
 
-On Tue, Dec 15, 2026 at 04:59:40PM +0100, Michal Luczaj wrote:
->On 12/15/26 03:47, Bobby Eshleman wrote:
->> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
->> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
->> vhost_vsock_reset_orphans(), which still sets sk_state to
->> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
->>
->> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
->> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
->
->Right :)
->https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] vsock/virtio: loopback collapse uncharges skbs and bypasses
+  memcg memory.max
+- [High] vsock/virtio: __GFP_NORETRY collapse failure resets sockets
+  with ENOBUFS
+- [Medium] vsock/virtio: collapse GFP_KERNEL_ACCOUNT stalls vq->mutex on
+  memory.high
+--
 
-I saw this patch briefly this morning and told myself I'd take a closer 
-look at the ML because I thought we'd already fixed it, and in fact...
-Thanks for the link :-)
+commit a1df437c54d19b2aacbbd868282d492107972032
+Author: Jonathan Bastari Thamrin <thamrinjonathan@gmail.com>
 
-Why haven't we merged it? To send it to net-next?
+vsock/virtio: charge the skb built by receive queue collapse
 
->
->Note Stefano's R-b. I don't know, but maybe you can carry it here.
+This commit changes virtio_transport_collapse_rx_queue() to allocate
+collapsed skbs with GFP_KERNEL_ACCOUNT | __GFP_NORETRY | __GFP_NOWARN so
+the replacement skb is charged to the delivering context's memcg.
 
-Feel free to carry it:
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
+io_transport_common.c
+> index 198ddf6765dd1..cbd69fb8bf4fa 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -541,8 +541,15 @@ virtio_transport_collapse_rx_queue(struct virtio_vso=
+ck_sock *vvs,
+>  				goto next;
+>  			}
+> =20
+> +			/* The merged skb replaces charged ones, so charge it
+> +			 * too, to the context delivering the packet (for vhost,
+> +			 * the device owner). Failing is fine: the queue is
+> +			 * just left as it is.
+> +			 */
+>  			new_skb =3D virtio_vsock_alloc_linear_skb(alloc_size +
+> -					VIRTIO_VSOCK_SKB_HEADROOM, GFP_KERNEL);
+> +					VIRTIO_VSOCK_SKB_HEADROOM,
+> +					GFP_KERNEL_ACCOUNT | __GFP_NORETRY |
+> +					__GFP_NOWARN);
+>  			if (!new_skb)
+>  				break;
+> =20
 
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+[Severity: High]
+Can an unprivileged user bypass memcg memory.max over vsock_loopback here?
 
-@Michal but since you sent it first, feel free to resend to net-next if 
-Bobby agrees. Or at least we should at a 
+On loopback, vsock_loopback_work() runs in a kworker with no user memcg, so
+new_skb is left uncharged while consume_skb() uncharges the merged skbs.
+The saved >=3D min_to_free check only runs before starting a second new_skb,
+so the first one greedily merges up to MAX_COLLAPSE_LEN (~32 KiB).
 
-Co-developed-by: Michal Luczaj <mhal@rbox.co>
+With SO_VM_SOCKETS_BUFFER_SIZE set to 128 KiB, sending queue_max 129-byte
+packets collapses the whole queue into one uncharged ~32 KiB skb.  Repeating
+across loopback socket pairs bypasses memory.max by two orders of magnitude
+(more with MSG_ZEROCOPY) and pins unbounded uncharged kernel memory.
 
-Thanks,
-Stefano
+Charging new_skb to the socket's memcg (for example via set_active_memcg())
+instead of current would close this bypass.
 
->
->> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
->> ---
->> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
->> ---
->Something went wrong with ---?
->
->But anyway
->Reviewed-by: Michal Luczaj <mhal@rbox.co>
->
->Thanks
->
->
+[Severity: High]
+Does adding __GFP_NORETRY cause live connections to be reset with ENOBUFS
+under memory fragmentation or near memory.max?
+
+virtio_transport_recv_enqueue() calls collapse only when queue_len >=3D
+buf_alloc / SKB_TRUESIZE(0).  If the first allocation fails,
+virtio_transport_inc_rx_pkt() unconditionally fails the skb_overhead check
+and virtio_transport_recv_connected() resets and closes the socket.
+
+MAX_COLLAPSE_LEN asks for up to an order-3 linear skb with no fallback, and
+__GFP_NORETRY prevents __alloc_pages_slowpath() from escalating compaction
+or retrying under fragmentation.  On vhost near memory.max,
+try_charge_memcg() also fails immediately before the old skbs are uncharged.
+
+Falling back to a smaller allocation order (down to order-0) would let
+collapse still make progress instead of tearing down connections.
+
+[Severity: Medium]
+Can GFP_KERNEL_ACCOUNT | __GFP_NORETRY still stall in memcg reclaim and
+memory.high throttling while holding vq->mutex and lock_sock(sk)?
+
+Because __GFP_DIRECT_RECLAIM remains set, try_charge_memcg() still runs
+synchronous reclaim and drain_all_stock() at memory.max before checking
+__GFP_NORETRY.
+
+Over memory.high, once memcg_nr_pages_over_high exceeds MEMCG_CHARGE_BATCH
+inside vhost_vsock_handle_tx_kick(), try_charge_memcg() calls
+__mem_cgroup_handle_over_high().  That ignores __GFP_NORETRY, retries
+reclaim, and can sleep up to 2 seconds in schedule_timeout_killable().
+
+Holding vq->mutex across that stall blocks all guest-to-host vsock traffic
+for the VM, and holding lock_sock(sk) prevents the host receiver's recvmsg()
+from draining and uncharging the receive queue causing the pressure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-vsock-l2-v=
+3-0-5baf349c006b@gmail.com?part=3D2
