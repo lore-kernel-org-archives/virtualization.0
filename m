@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312627;
-	b=nfuR2gVQc1mM43a28RdL3TitJwWvMgwj0k78Du5r+uvnPMzl8nd/hs/9poia9x2IbFwi
-	 uAwFy/5LUcZUTqqqT01r6EcIsxrAUrShhqGzcVUlGvNMXGIbr+Oo2VLCUe3mcdCTMzVlk
-	 KfpYyJWwzMc/SU0I4UEUbCgyAPhYVvlM9/yYyFuJUftmdztPUGSFaCXmpALdatlWB0XDh
-	 LbiN8wZD7TtAulryC5v3CG2NIdDi4JBTxJ/wEuVgiRJFpwmthuzfd9U/tjhU1xYJOMZ1W
-	 yhwXI2RfP3I4b2vv5urrwpBnkIBSjFy2aiDaxja95AtFeQOVSWJNol3mO2tDw1vXlLw==
+	t=1797315477;
+	b=XV2F7PT/vMw3bUUKwl7m95N6e5cy50vCGBYA+2/OssCrVUTKVGuDKZvgmd+2eo9ZR1G8
+	 m1jGZs6R/9Cgwf04CAeImD4Wx3hXUkT3Agnhrm5QkUPuFvbdbaoZ6lEcaZyB5phGpc3oo
+	 naTASwV53SUoah1YWbZhsibcfUqY/JoV2qKLfqMv/S3Ik0ANdebXhJlnOPMeKd6ddkr8x
+	 BNmykdQVbNfxVJp/drB3ldW/NOtEW0ZZYHR0S3xZteL4Dgi8cOA/5thw//UNcBE5c6tb+
+	 0En9tcgd9lgfwzNTvPlz+HtHMWg0kB1RFo1i3ogxV4HU0rH+KeMGdCO8eC86nACZzBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315477;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=J1ab+A44kf17GUzHh8edTCnY3+GUwFiZBxofV8FftAM=;
-	b=1QdGAlveA8f/w+2VVgKfibhc4qRvaZu+TD8ERRiRHYViv93KFDg2BZ4ei6g/IssWWPwQ
-	 KgV8fl3ePYlPN4YrPesiDZ1+ZM3qYv7Grr5KP1vgrjXPcMBlKje7Wwhq/THi0JZxcb7F7
-	 qsy86JdqlK9gRZAAwDEpTi2qeM4uxJkmA1eh+xT+RwQDMXjRb7D7z936VqY7GWqmW1Nxn
-	 X0KdmJhRb11xRsjs49hJwuw4lik8ymmiCgB42PrcyDXCrSc4ymSxmPVs1BLlwHrD3tntH
-	 2gCzHkRgK1niz0qnsNcAlu2I6qa+4Lm4A4vM/FqnV+cMo5sn0ekSwj3pZj5CDF6e30A==
+	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
+	b=ln8qOrDRl+J6iqXlKILAavnAhdqYvt0eoBc/7dNy3Ll1/947ckSrFoxF6dJ2ASXP052I
+	 4zjS8eBSXB3HUrcfMfYI+bcuDWLpg3V1r/3LdlAsZgMWjg2dbPwMEC7IC7pya/tgtCZE/
+	 ZP9iEXYB5cZaH3w2iWo1IwYGr43tPi+5xBRkRutyuA6STPlxZgvdm9ZO2P7C78XVzrr5q
+	 qmk0Ov8JJ3a1Iodup5fBEXdJcL7UdMFCpkmCigz5onoDg4WJ+BUsZD2xkN0GsDirSRdvF
+	 DQsD6MK6wvB2nosJE+M/kxsvUeu7jhzBayASuQBNlQAaI9+qNEmqYG5TFP2ZD+RAVWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6LMh7ir;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37164606A31D;
-	Tue, 15 Dec 2026 05:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4095606A31F;
+	Tue, 15 Dec 2026 06:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6LMh7ir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 508E71F00936;
-	Tue, 15 Dec 2026 05:30:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA481F00936;
+	Tue, 15 Dec 2026 06:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312627;
-	bh=J1ab+A44kf17GUzHh8edTCnY3+GUwFiZBxofV8FftAM=;
+	s=k20260515; t=1797315476;
+	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K6LMh7irT61X8WOvzTImAjSBGcF6AReDRQKjtpMrbFO5Nc9Oo4c/Bu00WElIxDJr5
-	 jTujOAzzE1PU2Hg5GSgW0DTNYQO1pqMIkRnV8wnfItgv7oyOnGXLFerXXNVXR6hhvZ
-	 XM+lY/rVXgLavLpMhKK/wMecPcmlCXbrB4K1u/D/iuLQ2ycg3ncEFEyL7lwzVT7fo1
-	 8HWbetnXqY5Zsa02i4/XUgU+IOyPvfc7qVEmX/F2d3gvnCsHc43OpYNpmOqjhMMK9N
-	 TT6GSDeMuVftgXmbMrl+iZy1dzz3Z72uM8TGaOaz6NYQGO4t5WRZ82m72AV1Pwl8xd
-	 YWOTTzfF07oCg==
-Subject:
- Re: [PATCH net 2/2] virtio_net: restore the VLAN filter table on resume
+	b=otkZgMbd/QFabBo/Z8fgxtiLuvWH62LoaGHBMihS3rU+PWsGa9sg6rkTO1QGB55It
+	 hmpPTTHkolp7+M1ILyOW9Xd6Pt+HuW6eswRmFI3zdi5JqR2BY0C//mJ/9ZrsnHr1Zd
+	 9Nfa7gXhAfrZgcM0UXiE1xwc5eX9SJULq99kX6jVwEl6IhpolAKPe0L+9cjIWi3n5G
+	 +DWpxZme1fJ/qBJtTUh7xeVJcJrzYLhDDQCmr6qD/XZY1rYRH/BUbrH+yjafMzQwDh
+	 cxj3KErtgxVzeZluEKzIxWzL2AUW0iTwsNX/h+87PlymIRCNLjwUbBpMnE/MBHR7kw
+	 v3fcR8uy+tOxw==
+Subject: Re: [PATCH net-next v9 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
 From: netdev-bot+sashiko@kernel.org
-To: yanhaishuang@cmss.chinamobile.com
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
- eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 05:30:25 +0000
-Message-ID: <179731262583.3136.11362031719663923802@kernel.org>
-In-Reply-To: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
-References: <20261211045934.3948-3-yanhaishuang@cmss.chinamobile.com>
+To: physicalmtea@gmail.com
+Cc: sgarzare@redhat.com, bobbyeshleman@gmail.com, mst@redhat.com,
+ jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
+ stefanha@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 06:17:55 +0000
+Message-ID: <179731547525.3136.9935476033637926237@kernel.org>
+In-Reply-To: <20261211025655.17892-4-physicalmtea@gmail.com>
+References: <20261211025655.17892-4-physicalmtea@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,7 +70,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,192 +78,201 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] On resume, virtnet_restore_vid() programs every entry of
-  vlan_info->vid_list into the device as an 802.1Q (C-tag) filter,…
-- [Medium] One failure during the new restore loop silently leaves the
-  rest of the device's freshly reset VLAN filter table unprogrammed.
-- [Medium] virtio_net: virtnet_restore_up() releases RTNL before
-  netif_device_attach()
+- [Medium] virtio_transport_rx_work() (net/vmw_vsock/virtio_transport.c)
+  now keeps lock_sock() on an established STREAM socket for up to…
+- [Medium] When virtio_transport_rx_work() reaches the 64-packet cap, it
+  calls release_sock(batch_sk) and then, on the next iteration, takes…
+- [Low] When the connected lookup misses,
+  virtio_transport_recv_pkt_batch() runs the same lookup twice.
 
 --
 
-virtio_net: restore the VLAN filter table on resume
+vsock/virtio: amortize RX socket locking for stream packets
 
-A device reset during suspend empties the device's VLAN filter table, and
-virtnet_restore() never programmed it again. This patch adds a
-vlan_for_each() walk in virtnet_restore_up() that sends
-VIRTIO_NET_CTRL_VLAN_ADD for each VLAN ID before the queues are enabled.
+With this commit, the guest virtio-vsock RX worker keeps the connected
+lookup reference and lock_sock() on an established STREAM socket across a
+run of up to 64 RW packets for the same flow. The batch ends on a flow
+change, non-RW traffic, a socket state change, or the 64-packet cap. A
+connected lookup miss falls back to virtio_transport_recv_pkt().
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index da6dd52c58ed5..332d2b6a0bbd2 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -4020,6 +4020,13 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
->  	return 0;
->  }
->
-> +static int virtnet_restore_vid(struct net_device *vdev, int vid, void *arg)
-> +{
-> +	struct virtnet_info *vi = arg;
-> +
-> +	return virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid);
-                                                ^^^^^^^^^^^^^^^^^^
+> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> index 4f9aa9c4c3aa5..a21579c4d2650 100644
+> --- a/net/vmw_vsock/virtio_transport.c
+> +++ b/net/vmw_vsock/virtio_transport.c
+> @@ -22,6 +22,12 @@
+>  #include <linux/mutex.h>
+>  #include <net/af_vsock.h>
+>  
+> +/*
+> + * Bound the number of packets processed while an RX worker owns a socket
+> + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> + */
+> +#define VIRTIO_VSOCK_RX_BATCH_MAX	64
 
 [Severity: Medium]
 
-Can this put 802.1ad VLAN IDs into the device's C-tag filter?
+How does this interact with the af_vsock paths that take lock_sock(sk) on
+the same socket?
 
-vlan_for_each() walks every entry on vlan_info->vid_list, whatever its
-protocol. It passes only the VID to the callback:
+Before this patch, virtio_transport_recv_pkt() took and dropped the socket
+lock once per packet. Now each of these can wait for a whole batch instead
+of one packet:
 
-net/8021q/vlan_core.c:vlan_for_each() {
-    ...
-	list_for_each_entry(vid_info, &vlan_info->vid_list, list) {
-		vdev = vlan_group_get_device(&vlan_info->grp, vid_info->proto,
-					     vid_info->vid);
-		ret = action(vdev, vid_info->vid, arg);
-    ...
+- the connectible branch of vsock_poll()
+- vsock_connectible_sendmsg()
+- __vsock_connectible_recvmsg()
+- vsock_connectible_wait_data(), when it takes the lock again after a
+  wakeup
+- shutdown, setsockopt, getname and release
+
+VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE is SKB_WITH_OVERHEAD(1024 * 4), so 64
+packets is about 237 KB. VSOCK_DEFAULT_BUFFER_SIZE is 256 KB.
+
+One batch can therefore queue almost a full receive buffer, and fire its
+sk_data_ready() wakeups, while the woken reader is still blocked in
+lock_sock(). Credit updates driven by the reader's dequeue are delayed by
+the same amount.
+
+The commit message only covers cheaper lookup and lock/unlock. Could it
+also describe this trade-off? Latency, request/response, bidirectional or
+poll()-based results would help, since the vsock_perf poll()+read()
+receiver was replaced with a custom blocking recv() receiver.
+
+The commit message also has this table:
+
+    Fixed-syscall stress test
+    (receiver recv() size = sender write size; Gbit/s):
+
+At 64K it shows:
+
+           recv() calls (baseline/series): 50990/33103
+
+2G/64K is 32768, so the series reader gets almost full-size reads. The
+recv() count is not fixed for payloads of 4K and above.
+
+Could part of the reported gain come from the reader being held off longer
+and reading larger chunks, rather than only from cheaper lookup and
+locking?
+
+[ ... ]
+
+> @@ -685,11 +694,45 @@ static void virtio_transport_rx_work(struct work_struct *work)
+
+[ ... ]
+
+> +			prev_batch_sk = batch_sk;
+> +			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
+> +							     skb, NULL,
+> +							     &batch_sk)) {
+> +				batch_pkts = 0;
+> +				continue;
+> +			}
+> +
+> +			if (batch_sk != prev_batch_sk)
+> +				batch_pkts = 0;
+> +
+> +			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
+> +				release_sock(batch_sk);
+> +				sock_put(batch_sk);
+> +				batch_sk = NULL;
+> +				batch_pkts = 0;
+> +			}
+
+[Severity: Medium]
+
+Does this cap actually let a waiting task take the socket lock?
+
+After release_sock() here, the next loop iteration runs only these steps
+before virtio_transport_recv_pkt_batch() calls lock_sock(sk) on the same
+socket again:
+
+- virtqueue_get_buf()
+- the length checks
+- virtio_transport_deliver_tap_pkt()
+- vsock_find_connected_socket_net()
+
+lock_sock() does not hand ownership to a waiter. A task woken by
+release_sock() still has to be scheduled and recheck ownership:
+
+net/core/sock.c:__lock_sock() {
+	for (;;) {
+		prepare_to_wait_exclusive(&sk->sk_lock.wq, &wait,
+					TASK_UNINTERRUPTIBLE);
+		spin_unlock_bh(&sk->sk_lock.slock);
+		schedule();
+		spin_lock_bh(&sk->sk_lock.slock);
+		if (!sock_owned_by_user(sk))
+			break;
+	}
+	...
 }
 
-virtio_net sets NETIF_F_HW_VLAN_CTAG_FILTER but never
-NETIF_F_HW_VLAN_STAG_FILTER. So for an 802.1ad entry,
-vlan_add_rx_filter_info() returns early and ndo_vlan_rx_add_vid is never
-called:
+If the RX worker already owns the lock again, the waiter goes back to
+sleep. The gap lasts about one packet's processing time, which is often
+shorter than a cross-vCPU wakeup. The loop has no cond_resched() and no
+waitqueue_active(&sk->sk_lock.wq) check.
 
-net/8021q/vlan_core.c:vlan_hw_filter_capable() {
-    ...
-	if (proto == htons(ETH_P_8021AD) &&
-	    dev->features & NETIF_F_HW_VLAN_STAG_FILTER)
-		return true;
-	return false;
-}
+Before this patch, a waiter got this window after every packet.
 
-__vlan_vid_add() still adds the entry to vid_list. On resume, the new
-callback hard-codes htons(ETH_P_8021Q) and sends VIRTIO_NET_CTRL_VLAN_ADD
-for that VID.
+Can a blocked recvmsg(), close()/shutdown(), setsockopt(), or vsock
+delayed work such as close_work or connect_work now be kept out until
+rx_work finishes? That happens when the virtqueue is empty, the flow
+changes, or a non-RW packet arrives.
 
-For example, with only this configured:
+The wait is bounded by the RX buffers posted at entry, because refill only
+happens at the out label. Even so, it can be much longer than the
+64-packet ownership interval the commit message describes.
 
-  ip link add link eth0 name eth0.200 type vlan proto 802.1ad id 200
+[ ... ]
 
-the device filters C-tagged VID 200 frames before suspend and accepts them
-after resume. 802.1ad entries can also come from upper devices, such as a
-bridge with vlan_protocol 802.1ad.
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index bebf63115b263..8764405c07c4b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
 
-When the 802.1ad VLAN is later deleted, vlan_kill_rx_filter_info() hits
-the same capability check. It never calls ndo_vlan_rx_kill_vid, so the
-extra C-tag entry stays until the next device reset.
+[ ... ]
 
-This also seems to contradict the commit message:
+> @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
 
-  "With the fix all are answered and the table is the same as before
-  suspend"
+[ ... ]
 
-The vdev argument can't be used to recover the protocol either. It is
-NULL for entries that have no VLAN netdev, such as VID 0 added by the
-8021q core on NETDEV_UP, or VIDs added by bond, team or bridge.
+> +	if (!sk) {
+> +		sk = vsock_find_connected_socket_net(&src, &dst, net);
+> +		if (!sk)
+> +			goto recv_pkt;
+> +
+> +		if (sk->sk_type != SOCK_STREAM) {
+> +			sock_put(sk);
+> +			goto recv_pkt;
+> +		}
 
-Would protocol-aware state work better here? One option is a driver-side
-bitmap of C-tag VIDs, kept up to date in virtnet_vlan_rx_add_vid() and
-virtnet_vlan_rx_kill_vid().
+[ ... ]
 
+> +recv_pkt:
+> +	virtio_transport_recv_pkt(t, skb, net);
+> +	return false;
 > +}
-> +
->  static void virtnet_clean_affinity(struct virtnet_info *vi)
->  {
->  	int i;
-> @@ -5825,8 +5832,12 @@ static int virtnet_restore_up(struct virtio_device *vdev)
->
->  	rtnl_lock();
->
-> -	/* The reset reverted the MAC address to the device's default. */
-> +	/* The reset reverted the MAC address to the device's default and
-> +	 * emptied the VLAN filter table.
-> +	 */
->  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-> +	if (vi->dev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
-> +		vlan_for_each(vi->dev, virtnet_restore_vid, vi);
 
-[Severity: Medium]
-Is there a window here where deleting a VLAN leaves a stale entry in
-the device filter table?
+[Severity: Low]
 
-virtnet_freeze_down() calls netif_device_detach(), so
-__LINK_STATE_PRESENT is still clear while this walk runs. After the
-walk and virtnet_open(), virtnet_restore_up() calls rtnl_unlock() and
-only then netif_device_attach(). If another RTNL holder deletes a VLAN
-in that window, the kill never reaches the device:
+When the connected lookup misses, or finds a socket that is not
+SOCK_STREAM, does this run the same lookup twice?
 
-net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
-	if (!vlan_hw_filter_capable(dev, proto))
-		return 0;
+virtio_transport_recv_pkt_batch()
+  vsock_find_connected_socket_net()      <- takes vsock_table_lock, misses
+  virtio_transport_recv_pkt()
+    virtio_transport_find_socket()
+      vsock_find_connected_socket_net()  <- same src/dst again
+      vsock_find_bound_socket_net()
 
-	if (netif_device_present(dev))
-		return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, vid);
-	else
-		return -ENODEV;
-}
+So every RW/STREAM packet without a connected match takes vsock_table_lock
+twice. Examples are packets for a flow that was just closed, which get an
+RST reply, and type mismatches.
 
-__vlan_vid_del() only warns about the -ENODEV and still removes the
-entry from vlan_info->vid_list. The VID that vlan_for_each() just
-programmed then stays in the device table until the next reset, so
-the device keeps accepting tagged frames for a VLAN that is gone.
-Before this patch the table was still empty at this point, so a
-missed kill was harmless.
-
-One way to hit this even with the freezer enabled is netns teardown.
-netns_wq comes from create_singlethread_workqueue() and is not
-WQ_FREEZABLE, so cleanup_net() can run during dpm_resume().
-default_device_exit_batch() takes RTNL and calls dellink on the VLAN
-uppers in the dying netns, which ends up in unregister_vlan_dev() ->
-vlan_vid_del() on vi->dev. Without the freezer, a plain ip link del
-from userspace can land in the same window. An RTNL waiter that
-blocked while the control vq commands above were running is woken
-right at rtnl_unlock(), so no special timing is needed.
-
-Should netif_device_attach() move under RTNL, after a successful
-virtnet_open() and before rtnl_unlock()? netif_tx_lock_bh() nests
-fine inside RTNL, so the existing tx lock around the attach could
-stay as it is.
-
-                ^^^^^^^^^^^^^
-
-[Severity: Medium]
-
-What happens to the remaining VLAN IDs if one add fails during this walk?
-
-The only non-zero return from virtnet_vlan_rx_add_vid() is an allocation
-failure:
-
-	_vid = kzalloc_obj(*_vid);
-	if (!_vid)
-		return -ENOMEM;
-
-virtnet_restore_vid() passes that value back, and vlan_for_each() stops at
-the first non-zero return:
-
-		ret = action(vdev, vid_info->vid, arg);
-		if (ret)
-			return ret;
-
-No VIRTIO_NET_CTRL_VLAN_ADD is then sent for any later VID.
-virtnet_restore_up() drops the return value and logs nothing before it
-enables the queues.
-
-The 8021q core still thinks every VID is programmed. It only calls
-ndo_vlan_rx_add_vid on the first reference to a VID, so it never pushes
-the missing ones again. Tagged traffic for those VLANs is then dropped
-whenever the interface is not promiscuous.
-
-A command the device rejects only gets a dev_warn() and returns 0, so the
-walk continues in that case.
-
-Should virtnet_restore_vid() keep going, or at least warn, on error? And
-should the return value of vlan_for_each() be checked here?
-
->
->  	if (netif_running(vi->dev))
->  		err = virtnet_open(vi->dev);
+The commit message says a miss "falls back to the existing receive path"
+but does not mention the repeated lookup. Could the fallback skip the
+connected lookup that was already done, or could the commit message note
+it?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211045934.3948-1-yanhaishuang%40cmss.chinamobile.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025655.17892-1-physicalmtea%40gmail.com
