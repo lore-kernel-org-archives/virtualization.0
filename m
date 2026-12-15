@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350044;
-	b=FYjrdCiNPo5Gw/fVooYKjKZowTBupWCvOM+UZb8KVTm074Il4v2JD4fRnAYVHB7AhRQE
-	 Z4FSe+Slc1Bc8HWEPzsvR9s3p5H4Z1pdP0/k+ZbqG/cKzKp6ztHjyQje0bR6memgE3qiF
-	 H3IFwzO9ImKC/GepCkVLHQmyFWJ44oRghH3wPSN+XikS57B3VGF4GLEXzGG6PiOQyJxJd
-	 Ts2t3uaawS9URDHwk7i3KcJanZ26RblLsih9Po/hoQ+WyXtzQrEIqpMqHMEIzEqB7eRTo
-	 pUDGF9xeZzaOJVO6EvWQO4oXTv/tTAXrLa97ZdlsaNAX7ZgKtbnKPAv70HbU2Bbnn2A==
+	t=1797350376;
+	b=3JG1Wf3Z7EAu3VIlpY3q3ebSR0It1kidtS+XAyvkgkDAhT6gfUc9sWoK+ClHhz5Kw+M0
+	 tRsUY77a4aBFiQiW/KKUE34v5akhD3/PJcj9pXeDkIwwnOPVg3jMCaA+7iADOSvvHw8IW
+	 pTumxdPn/daEbsJGFDCcoWenqSsvsZ89RLxzf68964UVekU9zze1Zhtc2yW6q8NqyYY4d
+	 1Gp4a5qbUxSs5f+X8NaoiEChHrpT5BlFOZEKvLQaq1Q72rBtpVOW6CQ02hi24OjdeSqpf
+	 wAm3aCPNGmdxogBs68uUNCTcxp7tNF1mY9sxCLrIjdTpgcSgARulGME1bA3G6VOEKAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350044;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
-	b=HSyAWb6DDAR+oXqsDP6t51F4F0qqjQS8LDWyLCuA/imALEuZCoEWLez3Rr6y/kllnGWJ
-	 v8MEoxyErz0tHYpoSmC0HEShnwMhH0Gcy0u00vvubUCo7ScutxB/YR03nkjaU4kr277ov
-	 hj7oT+jbsoiQnMsHcSkNQqZ54dH91VSLr8Cd9beLCAXK+WyzJjYrD6NoLgh0QIOPNBoAO
-	 1dgIzohiqbd9rGXu24P3Ae+buUwBvFBkbbOeij/kz2SrpANsI7SGRywhhL4X0hXbSRyTv
-	 Rc44BCC28YVUsjfddcuka6L2tHubT/+9KFFkvyCBLpXyq92C6s4STQPzhi3d4KyMxHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350376;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=QuMoTD98TtWM5nXO55Cxuz3Z9UW2+WoIrIJ7F8Nuvc0=;
+	b=urToalZ2ALtXQ4LQjdbINXuLL5QZzwVqTWeceWqX+Ie2+g8x8dunVadsUEWZK4DOhFA8
+	 6ohfemAVuhj/vMb4RF9hSLIHOZb/Sj7eq9wsQnPrkgFJRU+WVuEqRjx9NJd1AFE5IsyH8
+	 By1Il1B83hgAvbpG5k7eDTe/NdqTqOaFjWvMJtUF/UlKld3kNdYR7IbnvLjGG7CZ0oAc3
+	 9BlV65pNbBn83pke9UFdWREGwtsWQzVesabg6vj1Ahhj1bMAEQBXxi25FZ4M6K2i4+CTr
+	 SD9bqTvX47yo+XouWXtMNtk0DkEfxhdfVN49VQb4TcIqbvxQkYarwnt68lS7lWw0qxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sentinelone.com;
-	spf=pass smtp.mailfrom=sentinelone.com;
-	dkim=pass header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=Z5Fpmuum;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=KaHH9BgN;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B9A606A324
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 15:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B9A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sentinelone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sentinelone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8345D606A337
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 15:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8345D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=Z5Fpmuum
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so910975e9.0
-        for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 07:54:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sentinelone.com; s=google; t=1797350042; x=1797954842; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
-        b=Z5FpmuumuuZCzQ9caXTWpG5DcjqPVTh8HcEfmscRU60QnmpMN9QIT4WagY37cYDGoL
-         ulfZlI+xvxUUKbJgGH2Koe5Hh6iDgLwYiJRevykJr80KEyr1/zzZE5Iy6vUBt6AzjaVw
-         zCz6sdGagb76xn2A8UDmUFxfcCXeixsornKS8b50ZotiVBloVSaeYqq62EFnnu9wEssF
-         CFbYakg5OcfH6cfNM0kxwqCMFwux72XojGsrNM9kC2AIIlWrr7yzJl7h4FRhs3kr7eOh
-         urc7ld1JLmD9bBPvg65p6xUCgc77g487l4mnbc1P1PlbjWb+OaFybi0IdZwZ12RuHIkR
-         3/+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350042; x=1797954842;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=177ZqiaHawSKxHmQmIlU71zYalzJLTOqZWa6yd7rXoA=;
-        b=zd+OBxSFriIigaxrMbYYDcG5HAh0qS69T1U8zy/iaZ8UJjGruj6Je8n06WejmUU/4W
-         ujjb8dyA6DRsSSUWu5RUhIKu6Ig5j9Bpjz1Sh/IcZ6C5y9kbcCEatA9jVbLA2owGJJnQ
-         jZiVAOVSh6fNog0rM6G3xnQzgdnkNwv/Lk/nhz/fOtuvtIR3T7P13ZnJQWDV9A+ZUu/8
-         vXusihqSHOdrImu0kbG9cOT9F8vxKZfJHY+7bmY2Gkg2HGaRH5OuERRBpER2ZF9qWyON
-         hgWbnRhR80GxFVq78m3/K8cThn04u2eOdIQ7DMOs1s3jvn995PXmKcwN2bZttQprr16b
-         qlSw==
-X-Forwarded-Encrypted: i=1; AL+hErGYI+vWO0DbfnrHwg6ImJ+EN/esRwhalSbVQsiDTgdWi+2bRvoqQpk9ORLx8bULK+UkT4Vm5dQiDffLA7ripQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHw7tPsxO6l0SXn4uyB8u+DzM2drdx0sRFIn7YI56iTNcECgttt
-	yd9HQ2yOGJeqJxp4g/LHCjA14GNykvIfdjGentlEEtkQWJO8OLGfIGKQ+zcMvbBw2GM=
-X-Gm-Gg: AZFdTZdcISjaHbgoMQ8EFbV9rj2t+BJp2edzuvWCmxiypVgbI8WWp1VNGz/FWR8FZU3
-	At6tlu+1GzEpIlhA2ftUc+GzBIrsTnWOTxF3sP6IRFCnytbDQaVIZ9eMZrlvF4TPms6bHsqR6KH
-	iieYpHizzyET57XA48OURZQZmXFZRgOIq7rCUswEcQ77+imn0Geo29JZe1blIawb+6JtBacDMmr
-	XsSnuR2nQmPY3y01Jzb5naCc+8SiV/M2pk639pwUA+7Hq8fQHiAN6tFywHWWBtaiy5gykeZZiJF
-	fCs6yf+FIcuLrgin80uAD2MkVwZr8iijp95Z75slEWntmpxbrzo/hM8+B+TAg/0i/1jFNoTdkVQ
-	8LF4qFlEz5KuLk21+B9l68VC1NhpH22f6x3WLFkskr1M5aLko3D522nbuGhxfwrSqjTLlDsjiYz
-	ROj+2vYrycajb7Yf+d1mVKnrTd9+KEcR1OMA03U0s/3OHEIbDqAVfjJ02T6NEtCQ9UlwWiKDHIn
-	Ahb8CoNqDgjuZmXRLZMkE8q049Z/tFu1kNjcYpdVeYBd50NQ/8nRAWRleI4v+XbmBnVDcNk0C3I
-	Dgz9AaAlbcif8ex5tBN2Np0kHwby1lrVPDvaW44oYGzkSkzTuQBmoOn4+S6uDcuWtqM=
-X-Received: by 2002:a05:600c:3f14:b0:4bc:3acc:123e with SMTP id 5b1f17b1804b1-4bc3acc12c4mr169829885e9.2.1797350042330;
-        Tue, 15 Dec 2026 07:54:02 -0800 (PST)
-Received: from mikeba-Virtual-Machine.. ([87.58.82.119])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b17sm4829246f8f.10.2026.12.15.07.54.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:54:01 -0800 (PST)
-From: Mike Bazov <mikeba@sentinelone.com>
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Andrea Righi <arighi@nvidia.com>,
-	Stjepan Poljak <stjepan.poljak@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	bpf@vger.kernel.org,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev
-Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
-Date: Tue, 15 Dec 2026 17:53:14 +0200
-Message-ID: <20261215155318.112500-1-mikeba@sentinelone.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
-References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=KaHH9BgN
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUw1-003JF8-IR; Tue, 15 Dec 2026 16:59:25 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Cc:To:In-Reply-To:References:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From;
+	bh=QuMoTD98TtWM5nXO55Cxuz3Z9UW2+WoIrIJ7F8Nuvc0=; b=KaHH9BgN2jdg52eBZOmbyma1K1
+	NhMbnUshlzRPUIWwT71om0DihxqA9adaCpAutP/8wZ6k+z7A014OFxgTZCc/VWomNhcGlRdDmDuMg
+	114oTM11o6sA41bQuewBm1iZw8fbdpIwKsxHXD59Xxme0AGVRlSU+IlDQsf3C447bHepjiJIghdUn
+	C04rVWLyIpK70ALjScS+w8V7L7UsWyFnbzUvy2pykr+KtVqvDgzTm29ZrCQZrc6jeEH7MCIjrwa0a
+	Xm3aMXuV2TIO8TcvnzePiKgdIoj+rKqll5Cz0yqr2eFdNjZY8PKT44vo8TtaFOseLKT+6FdxSyatH
+	scnLkiqw==;
+Received: from [10.9.9.72] (helo=submission01.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUvv-0007pp-8p; Tue, 15 Dec 2026 16:59:19 +0100
+Received: by submission01.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xdUvj-0050Zv-HM;
+	Tue, 15 Dec 2026 16:59:07 +0100
+From: Michal Luczaj <mhal@rbox.co>
+Date: Tue, 15 Dec 2026 16:58:49 +0100
+Subject: [PATCH net 2/4] selftests/vsock: parametrize
+ __test_loopback_two_netns()
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,36 +68,82 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
+To: Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>
+Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
+X-Mailer: b4 0.15.2
 
-On Fri, Dec 11, 2026, Alexei Starovoitov wrote:
-> No need for map_get_pages either.
-> Andrea is working on sharing arena pages between host and guest:
-> https://lore.kernel.org/bpf/20261205100518.687948-1-arighi@nvidia.com/
-> With that the prog can write events into pages that the VMM maps.
-> The agent only loads the prog. It doesn't have to copy events.
+Run socat with a caller-supplied socket type rather than the default
+SOCK_STREAM.
 
-Hi Alexei, Andrea,
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+---
+ tools/testing/selftests/vsock/vmtest.sh | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-I have a similar use case with Kata Containers, where we can rely
-on a cooperating guest userspace agent for the BPF control plane,
-so there's no need for a kernel-side loader.
+diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+index e92a5a81539a..cc7e34f721b1 100755
+--- a/tools/testing/selftests/vsock/vmtest.sh
++++ b/tools/testing/selftests/vsock/vmtest.sh
+@@ -1114,9 +1114,10 @@ test_ns_diff_local_vm_connect_to_local_host_fails() {
+ 	return "${KSFT_FAIL}"
+ }
+ 
+-__test_loopback_two_netns() {
++__test_loopback_two_netns_sotype() {
+ 	local ns0=$1
+ 	local ns1=$2
++	local sotype=$3
+ 	local port=12345
+ 	local result
+ 	local pid
+@@ -1126,12 +1127,16 @@ __test_loopback_two_netns() {
+ 	log_host "Launching socat in ns ${ns1}"
+ 	outfile=$(mktemp)
+ 
+-	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
++	ip netns exec "${ns1}" \
++		socat VSOCK-LISTEN:"${port},socktype=${sotype}" STDOUT \
++		> "${outfile}" 2>/dev/null &
+ 	pid=$!
+ 	host_wait_for_listener "${ns1}" "${port}" "vsock"
+ 
+ 	log_host "Launching socat in ns ${ns0}"
+-	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
++	echo TEST | ip netns exec "${ns0}" \
++		socat STDIN VSOCK-CONNECT:1:"${port},socktype=${sotype}" \
++		2>/dev/null
+ 	terminate_pids "${pid}"
+ 
+ 	result=$(cat "${outfile}")
+@@ -1144,6 +1149,16 @@ __test_loopback_two_netns() {
+ 	return 1
+ }
+ 
++__test_loopback_two_netns() {
++	local -r SOCK_STREAM=1
++	local rc0
++
++	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
++	rc0=$?
++
++	return "$rc0"
++}
++
+ test_ns_diff_global_to_local_loopback_local_fails() {
+ 	init_namespaces
+ 
 
-Andrea's work looks promising. However, using arenas directly would
-require reimplementing much of what BPF ringbuf already provides,
-including variable-sized records, concurrent producers, reservation,
-submission and discard semantics.
+-- 
+2.56.1
 
-Would you be open to supporting externally backed BPF ring buffers,
-following a similar memory ownership model to Andrea's work, rather
-than exporting pages from existing maps?
-
-The goal is to preserve the existing bpf_ringbuf_* helpers while
-allowing host userspace to consume events directly, without involving
-guest userspace in the data path.
-
-I'd be happy to work on this if there's interest.
-
-Thanks,
-Mike
