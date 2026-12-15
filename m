@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317700;
-	b=xEjkhJ8mXDPpu2ulsSQdD41GqMdYezijOtk7GHky7jXBtoWp1Mvby0w2CtoeYrWkfXmE
-	 DTfoV6jKjV7Xk4EHiwdd4+UMVrz8A9waRzuuCOKsQlGwGxFi84qSmNk9fXti/Solp+j1s
-	 a5cYxz8uPtcBNql9FLNqIDQbXxT+vqsBSGrELc6rekhGiAm0LSsGOzeQ+IFFovO9L0SU4
-	 uaMjaLQhVWbY6EzXjmjhJZ3jK5JueND7b+DA91WCthf3oSz7CYri1fB5J94wUgD7nrgAr
-	 lpTrcbkpTLlqTu0Lr/D9ET7EWArxqb97cdgx59MNvNH2MP+YZiPWowU4zpxzewz2XOw==
+	t=1797317983;
+	b=U/krMzJEyS4RwKeSxU8oFcw3NYy1IxtAbZYvyVJ0Wc7u17MeiBp2GpZdH3aG6BA7fhHR
+	 MdGbxbK9d92K4tOIjU94dB2dq/g1RBuNAbU1l/vB9z3v8s76dqVbV7SAqGyRjRn+X2EFD
+	 JOv8NvmlKBs846ncEwxvyRQ12leEXN9Lviw6A9Uq4wjyTTcNLeEsgcqHBDgaoe7J4B7l+
+	 NPwDVMU2khsRf8pTW8QwFBgzkEzyRG7XJEaFz2gHFm9bfqUCxThR1JlHhMbG9SeYpRHlg
+	 RNQgmZKexl+grhnAZQT/OQwfRQK7zPHDo2myGahkFwQPsdphM0/2G0i/8MJ8xpq+Ndg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317983;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
-	b=kLGHxChfGqt6Mo9DjcsCN6SXPsxsXT72/PuGwLZ0IC6o8bi4HcbB7NMQ6qcQF+2fpFCG
-	 UxHnTNgKxEKBzMJtDuCMpEO494FyEluQNwo9ujmIC12TGnQdT1dO+zEOYYwrUIV4kZc3C
-	 TyLwF9pK/iTj/4xFxs/SAbWOIPWVjNF/pFqc5oGcoqBW/vpBGbKXkKyPtra3VHmCApdXR
-	 TxUlRQ2HLEBNBEQ3Oq2ws/BaZkI1mwJrNlHYkUrxTKV8iU0w52/XmZrfZ1Rp1ALO0hvKf
-	 5oT2udq9iYs486+X9uReQIhIs/XEWz9g/GtZpBBWVxiuNdbVcIrccpFatoD2/lpBr6w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6+qlY7sRadr4xJrz2AkY5T6hhYhgWsIwliLVE7D2+NE=;
+	b=z2ImC+r2CykWB8wjadSmkpy/rCD0OAPe3RDhM0H5YymsmKswYoymLuUo+opzRUcDQ4v2
+	 O+8d8TO0EdkDy4iZhJEWFLwMuKXXFhhj6P5uFawidZl7f+8/u2IWFGoeAMjZtlUYP6/wH
+	 YRfDLBiAOaz8m4kTNaBsjH17Y0oSBjXZB+FyaKHDkijNllFaCCPyIFUmX+7chwNzCfAW3
+	 pRtoA/yBrve5mHFOynEx68gjnbNd9zKL7U/0lk23uLlk4QHa+1e74KdKBhIgdvXDAmc0Y
+	 xJRbfjcTaBYw8AWmUFh387NnaY2wMYHFiG9dAdQ6RV7bVq3DL++7lLe8qFnczFPpmXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLrCCbW8;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWvaG7dv;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D030606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 06:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D030606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C0C7606A32E
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 06:59:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C0C7606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLrCCbW8
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf7625cso520753eec.0
-        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 22:55:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZWvaG7dv
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386c336eab8so1085687eec.0
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 22:59:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797317699; x=1797922499; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
-        b=LLrCCbW8cnDgRackoPB0QosdrhL3sb41bHEr3+tWN0Fwa2obZxnTiiX6ZtOGgT06U2
-         T+/mVfpfcYSOn7jYRqnMfjOSS3y2nkrY9uIViaWGKPGYutsuKY8u//IzWYpHgMvbYkkf
-         XtarKDbqWViIXNWB9wvStf7HTh2ujy8mCsF3yGLjB0ce306avxtM4PEqSZVNIG0n3sov
-         QlSDGkQ8tc29OD+p0NE1sNddOmoc83WKGm9Xq26O8x1vx/rkBfkxWltEGvfcqSqTBFoM
-         UQE0VLobKgFczyZNs/hgyRS3vsdp629sr12CKATYoU7lK4z9v0r1aTDXZFrLH6b5NBHI
-         CMaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797317699; x=1797922499;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797317982; x=1797922782; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
-        b=m6BVR8i7sdn/R9hpYD0is7gRH9IfbkpAWCbjT3NZK+HFf/tRhS4c1KOdUnicKSam/x
-         SihoCjY7QgdKPs6cROpzkVRZrvqa5RRGDgOvkec6isGm463c0h2Ns5yMJw/FSsYkuZhs
-         w76gdmIOwJfVWEQnO+08NWRSjvH0Lgfb+AN+dx2rqhNS7PC034m7qID2PlQpoHgbRMrO
-         DNCalGfh1VJIASHuF+lzFvMhsS4ccmNPuSSDgWzyc6oNsZ7fmJEEeIdk+iipwb15zvQG
-         2sxnWUE1sZfXGCaObrvioWKNhScRgVpFCj3lJJmBvjbxKUzvXmUBD67z3RvBiaPQY55d
-         S/Ew==
-X-Forwarded-Encrypted: i=1; AL+hErF5CYkgyNpP3PjE/1EqnzG4+Mn0zxgJJoMtW+4LlsnQf6uRz2yavySiT4jvJIf0XVMTuZIY1B174YjfYTU8XQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHLEoyVQvoeLc1wT0a5wbjt0yT4Omvj7mZYlU7WTsvXnrWAqdeo
-	3Yq5ZB9XJ5cx/j6JPDCAOAsfFZePHxS2uwNM0urVcEONSDR0a7DGVpoa
-X-Gm-Gg: AZFdTZdgET3DC88HlkOoLgF9Tn0CWzDcWg9SkqmuSbfVDf9isqCwNT0OJERS1dlqgnr
-	hcOVdZbx0zJQPzDfYlbIUe50ZRh0WbyO/QhKC9WcNW2efuAb+bUd8RAXW7Q4P5jT2DiIDssXV+9
-	HsTpjQiia2IBKdbkpau8qca0M8TbWVZJdF6BhkTDfZHbWKQOX3LAzn2iNShGxVnnu5t9LuwOOMU
-	KqIwl2i6QrWLLuW0xuuKAqQ6GdtkGvqEFXxHcDms8osXUk8PFZzg7Cjd4uzsqhaMKv0AY8eWUF/
-	2bGzp1laZdVilYgJ+6GQ63eseeDRLj8j95BeVC3ruD1/9g6qS6MEQDBp/HMCKz+HjNLOBBJXsCV
-	cHev/k/yo4fD9xTQ4nRpyP/xAfyztB4h5AxznWH8eryMYIsrQPKXH3QanrClc8rSmqOAm52BB+I
-	mHPtMTAigImPck7WLMZk22wh888mK0eWVuZuLlAhXWrVwp6312H45gByW1Uh5U46ijBW2v1mIKY
-	0xckLFLPqbT/XpwnAy14KmbGKYWEEdxhq7m4qnyGCuF3ngb0Bar0fHJC58/tnPVlAosl7NhJg/1
-	l1QpfrFtHcw8Mj/hhoWPUSpaezKT8nB1/Fnlb06wPXz8Ybdbag==
-X-Received: by 2002:a05:7300:1149:10b0:38a:44df:5d23 with SMTP id 5a478bee46e88-38a44df629amr558157eec.9.1797317699133;
-        Mon, 14 Dec 2026 22:54:59 -0800 (PST)
+        bh=6+qlY7sRadr4xJrz2AkY5T6hhYhgWsIwliLVE7D2+NE=;
+        b=ZWvaG7dvpFXR4hScsGYdJf2zL+9I+e1pr0qjMX3b1xGW5Zcyzz7++CuPBk4tI19p2z
+         2qSVkIQPscdNmgoJe9dJ4QdQIQOLVovwgdOKbBxE1CdLD7YJLdlgTSujS86yszdW6gWY
+         MK0p3XzRVwFsQpksXb3FpseOidNFEdsZHNcLzPscZFKEFdbwbyENpJAO1wXSTf82XVQf
+         M6BDY/tcNuchjNJczaFmCo2fYVjtS5pUlGD8Y0tTg0Bwaip2lOjLLGnOO3l3p44tPJAu
+         IC/95Pl+AWBRAe61JLVo5rV8T8pv4hLGVh7OjJ+lY2nfLbTXK72JcbFt/zs1WQx9E9Ow
+         W0/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797317982; x=1797922782;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6+qlY7sRadr4xJrz2AkY5T6hhYhgWsIwliLVE7D2+NE=;
+        b=ukZM1ipZxhx0UzxL/4jIJG/O18fCPx9H+AySPN7YYI8eQ7b1yKQLoD9GpZZeOzz9Xm
+         a/62pDai84MDUrvuzBg71xn+J1CTDSbl7lyixdRdZkNNZ4jwDZdazK01c8IK42ojFqRR
+         azpbCpRcJmObkQcqABb/93cSuyL1oeWWsqHm+5fAgIWoOFvMtAibuLFWoGSk/bnXNiGB
+         zO2Fu5QpdNN0oWSUZlfb4j3ZJamyd4NQplD70RpVVk/e8fvyxzz7xhmSAs9e1theLEIw
+         hGzbcOqLYjpyzji5s2MKT7v7D697GeSbeosu48RsH7ZFG3BzspbiiCO1AbgK//Vns3N3
+         o3aw==
+X-Forwarded-Encrypted: i=1; AL+hErEx2zrOuik9M8fileX1Yr63Cmle9MVo+x+xh9KMa8SxUIF+CQuVBSr9AGP3D1Z/eTvs5UW/+MaR+zty7rpivA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGgLTIdjo99Cu0EN7/RzneEu3KzntgNNUzbGA/VHzs5oFWNRbM+
+	4kNSxtpEKgKlsMVTPiEWBhOKeqcyzsrBVjkCUKqcfl0pKRm9k9T/pYEm
+X-Gm-Gg: AZFdTZd1RnW2BEb8aumVHFY8HMItwvu9sr9nIKhzj9EQwCxDElEXPm6+VUBK2G/oO0F
+	uxkMXxTV3zkS0cu+SVIFxI7vavNLUGhmhLVOTiT1NsBeG4QVSVtupDqeL5V/SX+bvAox2lwXowO
+	eQ2H7gHbyu5d2HrwXXHC6e21LE5ZDEkBl1E/CfrwkUzTQMpfEk81SqD+SOaUZvYyAH6FAboer8j
+	OYsSt+HSjSbtW2TohpMBnVaeasx0zPrSBEaEW3SIQXhOX4rdREIxrxPx2pOH4jE21b9Uu2TbCfV
+	H+AJGcxLruY3RIkkXjXuVFN8fkpBrg448CTu/XvRRbO0KKygOiXtl9DYZlIffoWm1PpY7nyWEoy
+	yYLOHKNW9PtBiRJ1yFvtPY3yL5X+RhHWK+oE2z/Cty8ORqwK0zi7WJjpz8187VJLlzODBfUFlJa
+	+2qAX99aPyrc5aUEWmT1LAYwRrlQYW15GUacEqDGgCYMZhIoQxM3qV1klaXB5Jj8cXtxvzd+wuq
+	ckM40mAoTBy9zlRhIfzcnjOzStEWZh0tjs67Y2rjcTVc8TpI7Ia6xabTf8kxXbvyV+WbAd0sqEq
+	Wiq+H8wWLAifw3tj9p/QjVQ9pJijFi8aoUZhSFDXbdnLxSiYPQ==
+X-Received: by 2002:a05:7300:5410:b0:36a:79cd:12df with SMTP id 5a478bee46e88-38a4495421emr937820eec.9.1797317982255;
+        Mon, 14 Dec 2026 22:59:42 -0800 (PST)
 Received: from annie-ProLiant-DL380-Gen11.. ([119.204.109.68])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a99329sm2434691eec.29.2026.12.14.22.54.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm2910682eec.8.2026.12.14.22.59.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 22:54:58 -0800 (PST)
+        Mon, 14 Dec 2026 22:59:41 -0800 (PST)
 From: Annie Kim <pulpannie@gmail.com>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>
-Cc: Hyokyung Kim <pulpannie@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Jiri Pirko <jiri@resnulli.us>,
+Cc: Annie Kim <pulpannie@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Damien Le Moal <dlemoal@kernel.org>,
 	virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] virtio-pci: validate admin virtqueue range
-Date: Tue, 15 Dec 2026 15:52:03 +0900
-Message-ID: <20261215065235.2180912-1-pulpannie@gmail.com>
+Subject: Re: [PATCH v2] virtio_blk: validate zone append sector from device
+Date: Tue, 15 Dec 2026 15:59:35 +0900
+Message-ID: <20261215065936.3243693-1-pulpannie@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261123084701.2616027-1-pulpannie@gmail.com>
+References: <20261123084701.2616027-1-pulpannie@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -101,160 +104,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hyokyung Kim <pulpannie@gmail.com>
+Hi Michael,
 
-When VIRTIO_F_ADMIN_VQ is negotiated, admin_queue_index and
-admin_queue_num come from device config. The virtio specification
-requires the admin queue range to start at or beyond num_queues and to
-fit in the 16-bit virtqueue index space.
+Gentle ping on this patch. It still applies cleanly to current mainline.
 
-Without validation, a malicious device can alias the admin virtqueue
-onto a regular virtqueue. vp_is_avq() then misidentifies both queue
-nodes during teardown and vp_del_vqs() can free admin_vq.info twice.
+Please let me know if anything else is needed from my side.
 
-Validate the device-provided range in vp_avq_index() before any
-virtqueues are created. setup_vq() skips the num_queues bound check for
-the admin virtqueue index, so a driver that asks for more virtqueues
-than num_queues, or a device that changes num_queues, could still
-create a regular virtqueue at that index. Also compare the admin
-virtqueue index with the number of regular virtqueues that will be
-created, before creating any of them.
-
-Clear admin_vq.info when it is freed, so that it does not dangle after
-teardown.
-
-Fixes: af22bbe1f4a5 ("virtio: create admin queues alongside other virtqueues")
-Signed-off-by: Hyokyung Kim <pulpannie@gmail.com>
----
-Changes in v2:
-- Check the admin virtqueue index against the number of regular
-  virtqueues before any virtqueue is created. In v1 the check ran after
-  the regular virtqueues were created, and its error path crashed in
-  vp_del_vqs() (Sashiko).
-- Clear admin_vq.info when it is freed (Sashiko).
-- Link to v1: https://lore.kernel.org/virtualization/20261208165511.16525-1-pulpannie@gmail.com/
-
-Tested on v7.4-rc3+ with KASAN, using a modified QEMU backend that
-offers VIRTIO_F_ADMIN_VQ on virtio-net-pci and reports
-admin_queue_index = num_queues - 1.
-
-Without the patch, unbinding the device gives:
-
-  BUG: KASAN: slab-use-after-free in vp_del_vqs+0x752/0x980
-
-With the patch, the device is rejected and there is no KASAN report:
-
-  virtio_net virtio0: invalid admin virtqueue range [2, 3)
-  virtio_net virtio0: probe with driver virtio_net failed with error -22
-
-With the vp_avq_index() check disabled for testing, the device is
-rejected by the second check, also with no KASAN report:
-
-  virtio_net virtio0: admin virtqueue 2 aliases regular virtqueue
-  virtio_net virtio0: probe with driver virtio_net failed with error -22
-
-An unmodified virtio-net-pci device still probes and unbinds normally.
-Not tested with a device that implements a valid admin virtqueue.
-
- drivers/virtio/virtio_pci_common.c | 36 ++++++++++++++++++++++++++++++++++++
- drivers/virtio/virtio_pci_modern.c |  9 +++++++++
- 2 files changed, 45 insertions(+)
-
-diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
-index 79d3395f3705..0d04e807b47a 100644
---- a/drivers/virtio/virtio_pci_common.c
-+++ b/drivers/virtio/virtio_pci_common.c
-@@ -264,6 +264,9 @@ static void vp_del_vq(struct virtqueue *vq, struct virtio_pci_vq_info *info)
- 		spin_unlock_irqrestore(&vp_dev->lock, flags);
- 	}
- 
-+	if (info == vp_dev->admin_vq.info)
-+		vp_dev->admin_vq.info = NULL;
-+
- 	vp_dev->del_vq(info);
- 	kfree(info);
- }
-@@ -378,6 +381,27 @@ vp_find_one_vq_msix(struct virtio_device *vdev, int queue_idx,
- 	return vq;
- }
- 
-+/* The admin virtqueue must not share an index with a regular virtqueue. */
-+static int vp_check_avq_index(struct virtio_device *vdev, unsigned int nvqs,
-+			      struct virtqueue_info vqs_info[], u16 avq_index)
-+{
-+	unsigned int i, nr_vqs = 0;
-+
-+	for (i = 0; i < nvqs; i++) {
-+		if (vqs_info[i].name)
-+			nr_vqs++;
-+	}
-+
-+	if (avq_index < nr_vqs) {
-+		dev_err(&vdev->dev,
-+			"admin virtqueue %u aliases regular virtqueue\n",
-+			avq_index);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
- 			    struct virtqueue *vqs[],
- 			    struct virtqueue_info vqs_info[],
-@@ -400,6 +424,12 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
- 		err = vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
- 		if (err)
- 			goto error_find;
-+		if (avq_num) {
-+			err = vp_check_avq_index(vdev, nvqs, vqs_info,
-+						 avq->vq_index);
-+			if (err)
-+				goto error_find;
-+		}
- 	}
- 
- 	per_vq_vectors = vector_policy != VP_VQ_VECTOR_POLICY_SHARED;
-@@ -478,6 +508,12 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
- 		err = vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
- 		if (err)
- 			goto out_del_vqs;
-+		if (avq_num) {
-+			err = vp_check_avq_index(vdev, nvqs, vqs_info,
-+						 avq->vq_index);
-+			if (err)
-+				goto out_del_vqs;
-+		}
- 	}
- 
- 	err = request_irq(vp_dev->pci_dev->irq, vp_interrupt, IRQF_SHARED,
-diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-index 922e2df027de..0cfe8c281b5c 100644
---- a/drivers/virtio/virtio_pci_modern.c
-+++ b/drivers/virtio/virtio_pci_modern.c
-@@ -32,6 +32,7 @@ static void vp_get_features(struct virtio_device *vdev, u64 *features)
- static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
- {
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
-+	u16 num_queues;
- 
- 	*num = 0;
- 	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
-@@ -41,6 +42,14 @@ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
- 	if (!(*num))
- 		return -EINVAL;
- 	*index = vp_modern_avq_index(&vp_dev->mdev);
-+	num_queues = vp_modern_get_num_queues(&vp_dev->mdev);
-+	if (*index < num_queues || (u32)*index + *num > 0x10000) {
-+		dev_err(&vdev->dev,
-+			"invalid admin virtqueue range [%u, %u)\n",
-+			*index, (u32)*index + *num);
-+		return -EINVAL;
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.43.0
-
+Thanks,
+Hyokyung
