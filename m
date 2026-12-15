@@ -1,66 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305027;
-	b=UeJBLGnVGpzyIfrJ4fBkN8eeiphApNfBCrxIm054eBgPL6bLXVosFWq3OdtdWafRcAxJ
-	 1fa+1GShs1NCLNtatVG3OYgH4AWxQ0DAPJw4diN9OrxfYIJxU/Ttm8GkWCH4DD1c4Okem
-	 Qc/H8PWaSfxaMvG4wJsRC91JEjWhm2dM9L2Nl7bEFkg93pwaZESMdjtymfgtJNU7JYYji
-	 ft5467ysFTvKUAeM1qcDJH9B0sfvCUCoRUS3LUPpaPEE3JMZYcG0iMl5Xkx3gfVVOwp0k
-	 IArG5z7wkZuLgijmsPztXwCZyQxFtZU6Qtjmpi2Scgrzdo4bWdoVEFLpwn4EbI2CuKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305027;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=2iibVijseR+7uQ3smoKtp2N3vZ1YsAGPpZ3Rsm3KKXs=;
-	b=HiWbSYbx/OJe5aBJn+HNmDQAZXCJFjQx3f/sPpMkU3o1pFrUr1kDy8D5Smm6saYcVTbm
-	 2L6TQ+ZhPo2XVpaKEHVPqkH8F6CVln4osbUgbVfywKL8DHrW+zbc3ee2PEHNL9ckHALsd
-	 dJLkngZjO8rVsGdpe1zbkm/g51bpXgpZTaVQ84ykIEDF9Pee4iLSb2ZiMTkOJkInZyM4C
-	 ntfsOWmRw6iRbkvpyuxhX4Cxldjs2850Wn2yj+NdBASLAaOGJUra6v/6TUuddrohUWA1X
-	 ThnwlhiwZDG7EyOpFNT2ZVIITm/CmQ7w0xKuiJd97qd2BJpdpH6c0jpNRyrCeAKaJ8g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nZEtd0f2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797305665;
+	b=IJAjzhZM9GvV71cnEUEzMuf9qjIQd2wfTedr9IzF2CgABJ8X/wRzsvDdQWX75C+sPMbK
+	 TVKFctZ7HqlpYlRFQZa/esTB+aKTEyYkPVHXqG8X8opdtUDGSqmYZ5fsdXyBbwLK4hYpO
+	 WOybEzNli80aa36//gdFP/IKfRKEfbNM97ePPSuYL1hJnTdV+APPEgeZwNxulVWnTsuz+
+	 MTo/iWMW5DjDc6DBKfPBslK5aqD90jiZPr8zKyVHJ5mZoLNGp9U1pkF92pfKJJXROVCij
+	 uMNhLsGMeJHys9R+aNCO79YpOH7hMSh06ojbssaC8xU4vSZSqlBqZ4iwK8KtafBHBsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=0go0St9XL0kkq7v0BOzhYX6e7cSFMCdMdLQ9p8qilAc=;
+	b=W+Ivmtd3aSI5cCpzvsdN/EYimkJoIxBq1Wh7dY80i0mPf+kQ2KaXQjKOE7hX/AknjCsA
+	 SNBBmjVT5A6bWezuTq9Y5B4KmVOjapsEfwptnxktznD0SBKBYB0ilKZt22Gv7aRtGXB57
+	 AeLEEIrilP+UklMvGG+XAbq9O2922y5A8T02uCOd/C0+yZmzPzUfB7Py44zuOoq12FPlE
+	 0uba7uIVdcE23wkXdt8QvWFHYpgMkMm4ob7fnVUyzLALhcj1leFkoGiaUQdQVvfGjyoOt
+	 E81VpSrNpLrruo9UK88t6JptAU6eXNLpB8YlfXLnYG0QgFCYWf2Ysxi27nMyQWA7/mQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTzlkH3r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A531606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 03:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A531606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B1C606A31D
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 03:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B1C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nZEtd0f2
-Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3Ihkf1461333;
-	Mon, 14 Dec 2026 19:21:27 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=2iibVijseR+7uQ3smoKtp2N3vZ1YsAGPpZ3Rs
-	m3KKXs=; b=nZEtd0f2z7aMNNz/MYDoAL4CLu1/RHwEu91jvqMIt73mBaLXgTL+n
-	CqbNQ0wrDUQ9h/UiKE0sFxpWskKuZhBZDAFBJKmzlJK4HikrGcIzKrBuXECtIGfa
-	ubZZDiaQFnGEFXgkmiXa4MBOdaD7lMN5pvnNyVbdB5PsPFn8gC+APltq+OoiGktv
-	QAV9YSL6M2Yb5PyMGrpQhKqXe4ql3i9oI+w9HbN2h77zfN1PJwU+XAbkMBx/gtkj
-	t3bAFp4WJ1WYpNPWNz0PEHT3WTwQM7P4+XhAfdofEtpLPFPcPx0Rlq/N8TIhRDR3
-	+6c+5tXV/5Q7EKGMTiReiBKglxGBqtS2Q==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrshttfd-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 19:21:27 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
- 2026 03:21:26 +0000
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 19:21:01 -0800
-Subject: [PATCH net-next v9 7/7] selftests/vsock: test the netns assign
- privilege checks
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iTzlkH3r
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94965745d92so29927985a.2
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 19:34:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797305664; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ckL9RELNe2VjCjJZ2/GnRL7oYz7SLXfAoJlUgcZv9OxCX3M1KKMgc8f1Mkp6xKHNQ+
+         HbdA1PE+9ow4Hmhfd+Q+Fj+iIdUjui1rXKFuQtgZcN43O8+utuaWHFW/pYfseGxjamo7
+         dFv+VQ/m11cdOkdjvWcoBynviUZBumeelDSp3mPKCF4dcDFJboNvZx3OoY0cnyB1+Da5
+         53Y9uNR9WStNJUWlvALtnFw63aiAd9ty673DOQa5zAIMbp5txSrd6sOE17TTpIV/rT8X
+         IAveN9EE5N4hinndlLcDVHdJu8u1BlVijzljIAdSulEyQlUtKO1Dbp8sbLzQlgyfgwZ+
+         q7VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=0go0St9XL0kkq7v0BOzhYX6e7cSFMCdMdLQ9p8qilAc=;
+        fh=CI72gLbXz6pvxxZzvlu5FcwPNE7pcKPBsaJf8tkZnCk=;
+        b=hNdO/rmb882O6/pho/FWrHEYxMYYExmkVL/HZdUwxbPU7t2iMQ7RGA1uImH0X9BT6L
+         qt9zzgAFfx6BJ8Wim/hcS6axHGiKiEgQyk4Zw0mYhFRq1q/zEivJUHeqiNOAY45mrS2x
+         XkCDnMw/m4/swk3jKX+Y6dHBKJjOIE357pXU5QKGMLA8g2W9zTQ6zYmRTECSLoFXu6fD
+         q71CWVZpCvphWuHvYJCmHEl9k16pHAMHu21Cr1S2AVswTU6sgvo1J/qNsC4HvtUU+tLE
+         dsrFUXbHllqqrZQDYVfrtNHhcZLHc1X5p/WCzdUAm82gxVy9MRorEqgdTt7na20kjmiF
+         wnjg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797305664; x=1797910464; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0go0St9XL0kkq7v0BOzhYX6e7cSFMCdMdLQ9p8qilAc=;
+        b=iTzlkH3rtyvaxiqFyEIR+oEaakrwnn0TIoctSYMnSuB3PHwjtUro6FZ7Hi3eNvceji
+         ZmBQynN/teScHs+cDeM8BJh8bhKrxEp7AXf30fUnVjbqDDiziNXwHNMEmrkiiA6WCrtG
+         w+jspwTfOf023q+yDhh18kx7ax549SMbB2OAIhLYMMJ6AD1KJf3fE+6C1d9VJRVgpIDI
+         1D8L02zyK26Yk6gL4fFsF/qsDC5kvUWgvtFoztET+1kxy/A5IZcVdTt5YfPBOLHvvTAQ
+         h1ujhx7+9HPHFpNQFHXB6np4dor3YQMdi3ql7WLFeXegms+WKCs+lhhvzFy+SgpqjUhy
+         RS2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797305664; x=1797910464;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0go0St9XL0kkq7v0BOzhYX6e7cSFMCdMdLQ9p8qilAc=;
+        b=LZAcEGTB5dLe7qVbgxDsxq3KlDtJYpNaRbMetrhu5MIL7gaK9sE2kYKsTySSYfioWE
+         gx4oql4o4bfRmrocb6D9hBQ85JxwrsYR0M9PtcO9HAZWo/96bi75j9DcP+BJgZcnsxb0
+         heYqMQAsvxEcgC6kw1FE1WjEzVIt8sKvj+JSTXnbYqOuOrlwbaiu8e1dYuJupvSKHLeK
+         TgIM37bTt5eUZ7flnTSnHY5NvMKv3VxBxfegiwqETS6+BZWMA7uWkA6E43dYiL44Ofiv
+         VtV3z0zV6zXWUfluyD3uMn/0XZ/2Bq3gv383xLByY4QYVbCQbU8IdfdyTfORkoMELKPo
+         pzJA==
+X-Forwarded-Encrypted: i=1; AL+hErENk5cBpJaxy36H0q86o07NksnARvqfR+9+oKYtUrZlV0E6bIne127bFHr+RUXI8nPM/w6KNivlBo8sdoVs3A==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9lD07yoHtGzzf3Bu7SrjXk6V59buQgzJkzMUP7Ri4pDuQBDlVR
+	SO5/811GgmZduI0iDTzfsTiLE8rViEuAvSZ5kmjU9j74l4oUqkRfRIgxfTCGDmZwakuBdm9NcL1
+	ILXVyVPyOTut/kFoBi/NKCM2dF2bDTuw=
+X-Gm-Gg: AZFdTZdn3Rjib9OuxeQJMv+UOXGSvO2Op5yIge7y2FrhimIPemTNpAkLVSV2Mi6wDsx
+	KW6LTQyJiDl48tKPkzWdTLUudpfMf+cPQNXQn71RuYoNPCtEXgSb133gnNxFQwKScXo+eoFq+f4
+	mjufLH6JFm/pIs93SMydXOwQy8Tlv6BHDh6Ddb8AKBdPi3/crE63WrIOhvCAbi6mFWVohlRTE7S
+	yxozCHac8+LA6YhdhUcXmHv1Y3wiQLbncFHYlnsva1xlIYMuhd53e5oKm7p3v+CxVsXKrc4NKC2
+	VYClpz16nrvj8UlePEflZqGs0tNZO9gRWEc4F0EgbpePFJacq4OOoqB75ZwOSKTluchuZ0TdwRm
+	BdV/XGRuF0GT+PGL6iqXYFW8Vpzvc9UrCNWl9
+X-Received: by 2002:a05:620a:2415:20b0:94c:9f1a:ccce with SMTP id
+ af79cd13be357-94caea82b6cmr117130085a.48.1797305663521; Mon, 14 Dec 2026
+ 19:34:23 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -70,220 +103,118 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vsock-guest-ns-v9-7-6b4dce2b822a@meta.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>
-CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>,
-        Bobby Eshleman <bobbyeshleman@gmail.com>,
-        Bobby Eshleman
-	<bobbyeshleman@meta.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX52yGF+ytM1cU
- K2rNHmWBfZipVYP3WRRIOYtAQugeeQL+TwPT5LaNOFGyOgLhhn0ZorZXURL44vlfISdpUTKfcHQ
- PeRl0x8FPNukc2kwKcOc18fGUhVhJR+TmyclNtC2xL8w/I5jD+ouaPAV4Ab42TN3V8NUgWkxlrS
- YMhVNjXsLxt6GLUejor3ncLl3gELDc/z4CVyX1yYGNfC+g6TlvJ+wO4Hi2N1KYirF/HuSS0U5lw
- vHhKax5T/6VahS52R/l7ZgJtuV+K7rCZ44Jj9P3KjLZlwr4XmPi+bp2pzgc4Hi37EURA8e5GhTt
- IUmcNE1FqhGz6D29PlwCZOENtSmvKdolXOd751VryuJIPH6TDlr155dWEhP4ob8VKPu5gH7D/7P
- 4GSz96aLEqI0M+nDYr9CxMunY4NNzTjBfDTJpDfLBveshx+j+WtqSAVZwNbu4JdaSsMyca3Dkby
- hNGGPpD49fPl267eVBA==
-X-Authority-Analysis: v=2.4 cv=OesNnRTY c=1 sm=1 tr=0 ts=6b20b237 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22 a=VabnemYjAAAA:8
- a=xFiaXek5eyy1MN0Ju3QA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX8r3/doIPWNfy
- jS4YP3Od3fGpPoZVSuJeGUzPRSM4qtGmuR5LWiXdCHBw2tvToJCa+3pnpK0GMPNZC3By/CyOvos
- XPhJESDBxswojZAQ30tRpTsJlL9+s4Q=
-X-Proofpoint-GUID: WBLWAAuOkj02MP80UvHiJwT_psMbr0MQ
-X-Proofpoint-ORIG-GUID: WBLWAAuOkj02MP80UvHiJwT_psMbr0MQ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+References: <20260416233753.134082-1-physicalmtea@gmail.com>
+ <20261209094722-mutt-send-email-mst@kernel.org> <20261214203840.863456-1-stjepan.poljak@gmail.com>
+ <20261214162436-mutt-send-email-mst@kernel.org>
+In-Reply-To: <20261214162436-mutt-send-email-mst@kernel.org>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Tue, 15 Dec 2026 11:33:45 +0800
+X-Gm-Features: Aa3M54qozIaeiBx5ImpamUMuhivUfynbZPJCrI1Q5tDFsni04yEGC2uTAwdjbT8
+Message-ID: <CAJwVaMJk8krJSabevOb30ApiiHXFWswEVpHNSY2xXbUd_Rmm_g@mail.gmail.com>
+Subject: Re: [PATCH] virtio: console: fix use-after-free after failed restore
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>, Amit Shah <amit@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-VSOCK_CMD_DEV_NETNS_SET refuses callers without CAP_NET_ADMIN in the
-init user namespace.
+>
+> On Mon, Dec 14, 2026 at 09:38:39PM +0100, Stjepan Poljak wrote:
+> > On Tue, Dec 09, 2026 at 09:47:55AM -0500, Michael S. Tsirkin wrote:
+> > > Seems way too intrusive. No simpler way to handle this?
+> >
+> > FWIW the same stale port->out_vq is reachable from a simpler trigger
+> > than a failed restore, with no fault injection: unbind virtio_console
+> > (or hot-unplug the device) while a port fd is held open, then splice()
+> > to that fd. virtcons_remove() -> remove_vqs() frees the vqs; the open
+> > fd keeps struct port alive through its kref, but port->out_vq is left
+> > dangling, and port_fops_splice_write() dereferences it in
+> > is_rproc_serial(port->out_vq->vdev).
+> >
+> > KASAN, v7.4-rc1, x86-64, CONFIG_REMOTEPROC=y (without it
+> > is_rproc_serial() short-circuits before the deref). The reproducer
+> > opens a port, unbinds the driver with the fd held open, then splices
+> > to it:
+> >
+> >   BUG: KASAN: slab-use-after-free in port_fops_splice_write+0x431/0x480
+> >   Read of size 8 at addr ffff8880028c8220 by task repro/70
+> >
+> >   Call Trace:
+> >    port_fops_splice_write+0x431/0x480
+> >    do_splice+0x8b8/0x1e90
+> >    __x64_sys_splice+0x146/0x200
+> >    do_syscall_64+0xda/0x4b0
+> >
+> >   Allocated by task 1:
+> >    __vring_new_virtqueue_split ... setup_vq ... init_vqs
+> >    virtcons_probe
+> >
+> >   Freed by task 70:
+> >    kfree ... vp_del_vqs ... remove_vqs
+> >    virtcons_remove
+> >    virtio_dev_remove
+> >    device_release_driver_internal
+> >    unbind_store
+> >
+> > remove_vqs() is the common teardown for both your restore path
+> > (virtcons_freeze -> remove_vqs) and this unplug path (virtcons_remove
+> > -> remove_vqs), so nulling the vq pointers there, as you do, covers
+> > this case too.
+> >
+> > On "simpler": you have already made wait_port_writable() the gate, with
+> >
+> >       if (!port->guest_connected || !port->out_vq)
+> >               return -ENODEV;
+> >
+> > and both the write and splice paths call it. The only reason
+> > splice_write still needs its own
+> >
+> >       if (!port->portdev || !port->out_vq)
+> >               return -ENODEV;
+> >
+> > is that it dereferences port->out_vq in is_rproc_serial() at the top of
+> > the function, before it calls wait_port_writable(). Moving that
+> > is_rproc_serial() check down to after wait_port_writable() -- where the
+> > write path already sits -- makes the dedicated splice guard redundant,
+> > and it can go.
+> >
+> > That is just the one guard, though. splice_write is the only caller
+> > that touches a queue before calling wait_port_writable(); the read,
+> > control and hvc-console paths don't go through it.
+> >
+> > Conversely, one part of the nulling earns its keep beyond guarding
+> > reads: NULLing portdev->in_vqs/out_vqs also closes a latent
+> > double-free. On a failed restore init_vqs() frees those arrays in its
+> > error path, and a later unbind frees them again in remove_vqs();
+> > today neither path clears the pointer, so the second kfree() is a
+> > double-free.
+> >
+> > Having reviewed the whole patch in detail, my own view is that this
+> > breadth is necessary rather than excessive: it is one fix against a
+> > wide, staged teardown surface, not several changes bundled, so I would
+> > not hold it up as too intrusive. Also, any attempt to simplify, like by
+> > using a single flag, simply ended up being more complicated.
+> >
+> > I can post the full reproducer (a ~40-line program + initramfs) and
+> > test whatever shape you settle on.
+> >
+> > Thanks,
+> > Stjepan
+>
+>
+> OK that's more serious to justify the complexity.
+> Let's see what Jia Jia comes up with, though.
+>
 
-Add two tests: one confirms that CAP_NET_ADMIN is required even by a
-privileged user and the other confirms that CAP_NET_ADMIN in an
-unprivileged user ns alone is insufficient.
+I posted v2 earlier, reusing the existing pm_freezing
+state and dropping some checks from v1.
 
-CONFIG_USER_NS is needed to test the CAP_NET_ADMIN + unprivileged user
-ns case.
+It may not be much simpler overall, and I can't
+think of a better approach at the moment.
 
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
----
-Changes in v9:
-- Match the netlink error in the privilege tests so an unshare or setpriv
-  failure cannot pass, and reset the device if an assign succeeds
-  (Sashiko)
+Thanks.
 
-Changes in v6:
-- Require setpriv only for the two privilege tests, not every ns_guest_
-  test (Sashiko)
-
-Changes in v4:
-- Require EPERM in the privilege tests, cli.py does print the errno, and
-  probe unshare -Urn so a setup failure skips (Sashiko)
-
-Changes in v3:
-- Require setpriv only for the ns_guest_ tests, not the whole script
-
-Changes in v2:
-- Assert only that the command fails, not EPERM: ynl's cli.py does not
-  report the errno (Sashiko)
-- Use ynl cli.py for the assign
----
- tools/testing/selftests/vsock/config    |  1 +
- tools/testing/selftests/vsock/vmtest.sh | 60 ++++++++++++++++++++++++++++++++-
- 2 files changed, 60 insertions(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/vsock/config b/tools/testing/selftests/vsock/config
-index 5f0a4f17dfc9..4b31085558fa 100644
---- a/tools/testing/selftests/vsock/config
-+++ b/tools/testing/selftests/vsock/config
-@@ -109,3 +109,4 @@ CONFIG_FS_DAX=y
- CONFIG_MEMORY_HOTPLUG=y
- CONFIG_MEMORY_HOTREMOVE=y
- CONFIG_ZONE_DEVICE=y
-+CONFIG_USER_NS=y
-diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-index bc5c84187648..29884932b26d 100755
---- a/tools/testing/selftests/vsock/vmtest.sh
-+++ b/tools/testing/selftests/vsock/vmtest.sh
-@@ -94,6 +94,8 @@ readonly TEST_NAMES=(
- 	ns_guest_assign_g2h_netns_host_connect_ok
- 	ns_guest_assign_g2h_netns_pins_ns_ok
- 	ns_guest_assign_g2h_netns_old_conn_send_fails
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails
- )
- readonly TEST_DESCS=(
- 	# vm_server_host_client
-@@ -191,6 +193,12 @@ readonly TEST_DESCS=(
- 
- 	# ns_guest_assign_g2h_netns_old_conn_send_fails
- 	"Check connections made before the assign stop sending once they lose the device."
-+
-+	# ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	"Check assigning the guest's vsock device to a namespace needs CAP_NET_ADMIN."
-+
-+	# ns_guest_assign_g2h_netns_unpriv_user_ns_fails
-+	"Check an unprivileged user cannot claim the guest's vsock device via a user ns."
- )
- 
- readonly USE_SHARED_VM=(
-@@ -204,6 +212,8 @@ readonly USE_SHARED_VM=(
- 	ns_guest_assign_g2h_netns_host_connect_ok
- 	ns_guest_assign_g2h_netns_pins_ns_ok
- 	ns_guest_assign_g2h_netns_old_conn_send_fails
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails
- )
- readonly NS_MODES=("local" "global")
- 
-@@ -367,13 +377,22 @@ check_deps() {
- 
- check_ns_guest_deps() {
- 	local tname=$1
-+	local deps="unshare python3"
- 	local dep
- 
- 	if [[ ! "${tname}" =~ ^ns_guest_ ]]; then
- 		return 0
- 	fi
- 
--	for dep in unshare python3; do
-+	# test-specific guest dep checks
-+	case "${tname}" in
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails | \
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails)
-+		deps="${deps} setpriv"
-+		;;
-+	esac
-+
-+	for dep in ${deps}; do
- 		if [[ ! -x $(command -v "${dep}") ]]; then
- 			log_host "no ${dep} for test ${tname}"
- 			return 1
-@@ -1951,6 +1970,45 @@ test_ns_guest_assign_g2h_netns_pins_ns_ok() {
- 	return "${KSFT_PASS}"
- }
- 
-+check_assign_g2h_eperm() {
-+	local wrapper=$1
-+	local out
-+
-+	if out=$(vm_ssh "init_ns" -- "${wrapper}" python3 /root/ynl/cli.py \
-+		--no-schema --spec /root/ynl/vsock.yaml \
-+		--do dev-netns-set 2>&1); then
-+		log_host "assign unexpectedly succeeded under '${wrapper}'"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if [[ "${out}" != *"Netlink error: Operation not permitted"* ]]; then
-+		log_host "no EPERM under '${wrapper}': [${out}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails() {
-+	check_assign_g2h_eperm "unshare -n setpriv --bounding-set=-net_admin"
-+}
-+
-+test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails() {
-+	local unpriv_uid=65534
-+	local unpriv
-+
-+	unpriv="setpriv --reuid=${unpriv_uid} --regid=${unpriv_uid}"
-+	unpriv="${unpriv} --clear-groups"
-+
-+	if ! vm_ssh "init_ns" -- "${unpriv} unshare -Urn true"; then
-+		log_host "unprivileged user namespaces unavailable, skipping"
-+		return "${KSFT_SKIP}"
-+	fi
-+
-+	check_assign_g2h_eperm "${unpriv} unshare -Urn"
-+}
-+
- shared_vm_test() {
- 	local tname
- 
-
--- 
-2.53.1-Meta
-
+> And can you confirm the patch fixes all the cases you saw?
+>
+> --
+> MST
