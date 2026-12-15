@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304899;
-	b=fr6ZOMj6TcvECh8ho6awq6iJQry1dF4hTdgL258kAl4VPLWlRwVGipVtaGRrk3EggY3j
-	 AYBubJ8sxMmewuXekdfVe+sZNSmTkPOEITGJtDfN+7W51kZII/XAhmf7w4ALeHynXW6jv
-	 PcAXbNx0m3Eb3sT7P6Uw+gLzLifqqzUwN2RqJUPxXMhnfIg5sYWEGi2DrI0OZsmEhzMyz
-	 RS7mXbBfLk/nOByx80DPWyuRvL/OxKC05AyeWTXHXbQO5MPM4MDufhtVNf4xqJbukg8bu
-	 ov/hp4OOm5CSN56UND+UCpeX+1yBMXhRj0j53gdBZ33Yk4cJT8xhF5bJYAd98/A4qDQ==
+	t=1797304900;
+	b=Wv6Suy1T22NdqHY6NzdjFrWl/b72VPNQEijhI0VmvKbs9hzsqSUfCbsyaOhruXfjX8zk
+	 Ua8+pwcYyIEfk1g0Y606F4Nuqjvtyuj4ovt82yctmGD1peHXcWwju8YMXNtfUNNWqSkz3
+	 OpzwbGXrRdO46qimQ5AJI9bPdjNMs7U9k5ge9nh5QfxrS8uQJqCVm0SaXyeoPXIVBP4M/
+	 rZ0wdf5f+y3rVxNGB7Wu6k082xdAMtfQHP4jXmMfPNZLVVZ7nrGbV5HsMeg0PSMAXd/lD
+	 ji4wYqlkMZFgfCN89M/W9jmIV5e3Cyl+bUiglxpUEPQdwWNQjZn1NVLW1cOmpJKLPkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304899;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=m6dOWcLDxyIn+gyET3d6dM6DgV0LkkWUR7qojExyLBI=;
-	b=SuZf6KplvohYGko8mb7ln1L1LnGXZ9elji+F/VxHlC2kaD7aj4zWpADOOwJxMlAU3SbB
-	 vHRQ+fdZdzZLGgfst7g/z88j4oZipfMVIoXRduky39xKaoGGq8QIsWhQNeX4A2FjkDTAL
-	 Hu/JA5aHv4zmXO3yTyx+5Lf1BOFILDtkpxWq4m7Aq7M5nDDrLWF3iZYUtEo3Ymc471oYx
-	 E1VZjQ/sztvL9cFstHGs76WHhWHapWmRm7d+wax+wzbP8IdpbXsgiDQVbjEFGq8y4rUry
-	 CuFxt1BuD2xSVqh2yOIGfUQwG75W9haHmoFSAq68+6KqH0FNaNZZA53WgM8hoaKmJrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304900;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=7qkxMQWWSNdfU6Q1yEAZ1M6KjguPfJvwCCMutjD6428=;
+	b=OGG26mVREtHeIgALbAXFc1Q1FhsO+zXGi2Kd5s1tr9oGOGR5UpDbpQte8REP/9PkCzqr
+	 7hLsLLFHEiAHrvFxSz99tf5RrkTGvlZ9VyH3ZrR58ubN67/QLARk1yb/n32doHhVGJdoi
+	 IWhzViMOOSco7lTXyfjVV2wAxrDEuMDimDePYLn2m/b87YbJu6rMfN5C+6AJJIsIA1jwt
+	 uMBqiz4PyDSnd3s5zv70NP3CSiwFnNk/vvJ6vLrnb5Na7CrsCxASpdVFIiPe8ijHu7dWt
+	 vKI+ZTYoAnUYmEpkV9eGn4GlV48de5yeu0tDEPHdQLC0tpBsFrjiewn+8qSF89Dtu+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TTyyNzz8;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Ww1fqfNr;
 	arc=none smtp.remote-ip=67.231.153.30
 Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87760606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 03:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87760606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E602606A322
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 03:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E602606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=TTyyNzz8
-Received: from pps.filterd (m0109331.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IX2m1367272;
-	Mon, 14 Dec 2026 19:21:25 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Ww1fqfNr
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3Iomp1415852;
+	Mon, 14 Dec 2026 19:21:11 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=m6dOWcLDxyIn+gyET3d6dM6DgV0LkkWUR7qoj
-	ExyLBI=; b=TTyyNzz8YRNrTDE/lVIwpEv6JOpQsz2+qcjF4xzmhhOgybRXWioln
-	Xn5vrl0RLSwwMnhWPBHNg369sKv9dlskaF2eiDrzeMpMXwQ9HkIhVUX9jpvBAkbN
-	9VwiF4DRrEC9TQdjKfOWjKFt+nHdYDOtBy2MTEBTebIYyKpM7XVlsK9ezjRWf3+E
-	+OyIjYJ2mb7kiVg7RGn0ZS0D2gScZCVgSQvx+/EFv6SG84dJza4YDWoQwUWartbU
-	PyYq81EDPEphdsvS2ZcJF4Hrrq5gBueo+Bxwmv4lxrF4orSekkEmrP4NomZZmLiM
-	vVShSmMaSggAJxbAixo55sKgYMWQ7J62A==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4yax2yg-2
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=7qkxMQWWS
+	NdfU6Q1yEAZ1M6KjguPfJvwCCMutjD6428=; b=Ww1fqfNrUQOy/lXEIYnBOT1Du
+	BQSFCCmHomc0GnFpoJz303oGtqGae8/EnUSC0xuMn/Y+R3LQUsMVbKHSM8iK//q5
+	AKyp86O2fvpgzsSG7es3ParDwFiWe4KatyXiIC68W0aXfKH1CI/UFE60jWl15rm3
+	NnIS9wp8j2JMccV4aCk8D4uk6DSsJ9zW77OunjVwTJffoZjxT1LWqLcdFcEgkkk+
+	rPi6dI49w4WjnMFOCH7vjsoe5gaZedX0yF+Oc9mQjhEcbLeaazG8XHTDYqulp0H8
+	5TZDGKzlTKuiUD+Ftax53TyE4zZ77+ro5UKVmljIwfcG0gmnSbcKCJ/feqlQQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4vgx583-2
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 19:21:25 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
- 2026 03:21:24 +0000
+	Mon, 14 Dec 2026 19:21:11 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
+ 2026 03:21:09 +0000
 From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 19:20:59 -0800
-Subject: [PATCH net-next v9 5/7] vsock/virtio: support guest device network
- namespace
+Subject: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to a
+ network namespace
+Date: Mon, 14 Dec 2026 19:20:54 -0800
+Message-ID: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -72,9 +72,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+X-B4-Tracking: v=1; b=H4sIABeyIGsC/2XSyW7cMAwG4FcxdB4WFLXPKe8R5KCFSoRi7NZyj
+ AkG8+4B3KI17DPx/VzAh+g8N+7iOjzEzGvrbRrFdQiXQeSPOL4ztCKugyAki15JWPuUf8L7J/c
+ Fxg4FbazayBKtE5dB/Jq5tvsW+CpGXmDk+yLeLoP4aH2Z5q+t0yq3+hYakI6hqwSEEIJRXnGIP
+ r3ceIk/8nTbklbaaTqNtBIg2KBScb4WDnzQ6p+WKM+9FSAkRVq7bG0iddB6pwlPWgMCamfI5Zp
+ zzQdt/muJ6qQNIGgvXUghWZv8QdudlmdtAUE55TJr61TGg3Z77U7aAYJjQ8QxlBKON/c7rc57e
+ 0AwtVZvqCgye/388xYz//5svS1/fyPFzpCn260t1yFmbdGRMVWbarU1OkVXUsyZbK25cCVpnK3
+ i7fn8BuW8Z6izAgAA
+X-Change-ID: 20260831-vsock-guest-ns-d06af451da67
 To: Stefano Garzarella <sgarzare@redhat.com>,
         "David S. Miller"
 	<davem@davemloft.net>,
@@ -110,358 +115,241 @@ CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
         Bobby Eshleman
 	<bobbyeshleman@meta.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX9mMRnrGnSylc
- ybxSaeq+CK7YFAyhGUl8BbiV7J+AnqEbpvIxLi1UkTInTTj7OmCSCMzXHa3LWp/LzTbaPM7s4JN
- tx7eJDKdsVKBKmGXc4GQ+dvedT0QHyo=
-X-Proofpoint-ORIG-GUID: xwSBmy_HVUcAiGc5r5k_4PNepW3gGMjy
-X-Authority-Analysis: v=2.4 cv=AIX9oxsx c=1 sm=1 tr=0 ts=6b20b235 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX/N9hvUvK6kl5
+ lzTx5sQPTg2x322nYoT1x473B73gP6wsWIY4qUGoIYuCU4+qE6yUbIP0OfYldel71Fp1wcKHNIE
+ Rzn0HBaByDug8np+GfA5zz/l/lW3SVI=
+X-Authority-Analysis: v=2.4 cv=GoHXaU1C c=1 sm=1 tr=0 ts=6b20b227 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=wpfVPzegXHpEFt3DAXn9:22 a=VabnemYjAAAA:8
- a=J5Rx3YFY5MJ4in-ODIoA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: xwSBmy_HVUcAiGc5r5k_4PNepW3gGMjy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX5SB+iiB1s7qD
- Uni3ACE3ibgIUkLaxYiUFF0d22dOJ7Zj6HzIc5rR39FADIEl+gS8/L09XhZlcL5pcbK9kiV7bpO
- uOGBWae0ATVH6bQ00fr8FUOZ/mAcmmRWjIJApT4b6m8zclaPVvU3kAcVag6d9mJ6Iu8v2uc5bCD
- bZM5RoDgR+akep1CZ90I5VuAcps01EMKM5ws4o1i2Zr9UiJL8tDZzYeYKO2nwHlA3T+mItkEmOj
- ehiTBzzOPboFgcz2C18jfo10n9AIDMuc4uzeQBkUvZdJCYQriGLyvcbadCRqErJcDyGRLdSNbfN
- 6uHsw3U/nmzVw6C3aoBFfIBIScWR3h4ouL9s8ZkGEylIjkWBPj5qfej9OrSfcBxdVSSesAI+OVR
- vbCLl7g/rG/RQJuLMEInTWbGXvTa57Qd+C0b5B2O+6xAUDVyI+fqVM0LDDAIpmP5y8SOtvuVCWM
- df51FfUYxKAKe50sq/A==
+ a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=20KFwNOVAAAA:8 a=QBm4-mtn7USwhlcR-0cA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX6+99qBca433I
+ hUBey2tTx804a5UXp+aTCQiivSbAxd1rX7qhadubh7rdsalQ5CRBgnuTtltS1HLsVDzRVfTnYEa
+ ZREpNp8FnZOaM9pX1wcpj/IreaBwVuxMl9OZ27a5Kh8x+adAHxDeSwWduFwp+P9harLlppreTyW
+ XvgGzycT+ZAXBCcWN8lOHpo/xYwTSiS9MXnA982Ng9aqb/sANg3t1bs/fleM58BXgTPLI2J04Lb
+ jZNJwvNAehd+N/zIwWrFlo2X1PKcjYro7Z97xqs6RM1CfHykmJQipQG3upP6xgaTD6d04dFhrfe
+ ffJ0zrJZgJd9pdClxW5NwURkP1rT7IzdvFg7fncqyWHv6fPsL7wJPN8WTKFW2pNiQxYM2a5qQ0E
+ Du+/H/Enyn5VYwc0a4gtzs5vdqH51gEuvE60vmyGFHI6dtbxbKwcPiBWct8s4K7YauBHWAyllaP
+ N8mxqfklRuPm2/nY6jA==
+X-Proofpoint-GUID: b_NW2GQY0qAkDguhr0UNdRQLUWqJzLpB
+X-Proofpoint-ORIG-GUID: b_NW2GQY0qAkDguhr0UNdRQLUWqJzLpB
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-virtio-vsock did not have namespace support (the device was always
-accessible to any global namespace).
+vsock network namespaces let a host put each VM in a namespace of its
+own. A guest has no equivalent yet. It has a single G2H device that
+cannot be assigned to a network namespace.
 
-Make the virtio-vsock device assignable to a namespace by setting
-.netns_assign_allow, and allow stream and seqpacket sockets from any
-netns that can reach the device rather than only from global-mode ones.
-The device starts out assigned to init_net, which is hardcoded to global
-mode, so global namespaces see no change until the assign command is
-issued. Local namespaces still cannot use the device.
+This series lets a guest move that device into a network namespace. A
+new generic netlink family, "vsock", supports the command
+VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
+by fd or PID, or else to the namespace the request was sent from. The
+namespace's existing ns_mode then decides who may use it: a "global"
+namespace shares the device with every other global namespace, and a
+"local" namespace keeps the host connection to itself. The device starts
+out in the initial namespace, so until the command is issued global
+namespaces see no change, and local namespaces still cannot use it.
+There is no explicit unassign as assigning the device back to the
+initial namespace is equivalent.
 
-The vsockmon tap follows the assigned netns, so global-mode taps stop
-seeing the device's traffic once it moves into a local-mode netns.
+The command requires CAP_NET_ADMIN in the initial user namespace, so
+that an unprivileged user namespace cannot claim the device.
 
-An assign can land while virtio_transport_rx_work() is draining a
-batch, so the assigned namespace is re-read per packet rather than once
-per batch. Matching the rest of the batch against the namespace the
-device has left would reset connections that belong to the new one.
+Connections that can no longer reach the device after a move are reset,
+so that a namespace which has lost access cannot keep using a socket it
+opened while it still had access. They are reset the same way as when
+the device is removed, so to the old namespace a move looks like an
+unplug. The assignment holds a reference on the namespace, so deleting
+that namespace does not move the device; only another assignment does.
 
-When the device is assigned, VSOCK_CMD_DEV_NETNS_SET resets every
-connected socket that can no longer reach it. A socket that completes
-its handshake at the same time must not slip into the connected table
-behind that sweep, so the listen and connecting receive paths now call
-vsock_maybe_set_connected(), which checks reachability and inserts the
-socket under the lock the sweep walks the table with. If the check
-fails, the handshake is aborted and the host is sent a RST.
+Because a move looks like an unplug, swept sockets share two known
+issues with unplug and replug: connect() can fail with ECONNRESET and
+leave the socket SS_CONNECTED, and shutdown() and credit updates can
+still be sent once the device is reachable again. These will be
+addressed in a separate series.
 
-A socket reset by an assign can still try to send, e.g. a credit
-update from setsockopt(SO_RCVLOWAT) or a shutdown. To stop that,
-virtio_transport_send_pkt_info() now returns -ENETUNREACH without
-sending when the socket's netns cannot reach the device. RSTs sent by
-virtio_transport_reset_no_sock(), such as the one above, do not go
-through it and still reach the host.
+A socket swept while connect() sleeps hits the same connect() vs reset
+race as on unplug, which is fixed separately in net. This series builds
+and applies without it:
+https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
 
+Transports opt in through a new netns_assign_allow flag. Only
+virtio-vsock sets it here, because it is the only guest transport
+that I am able to test against.
+
+Based off of Stefano's original series:
+https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
+
+Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
+Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
 Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
+Changes in v9:
+- Reply to VSOCK_CMD_DEV_NETNS_SET with the target netns's nsid, even if
+  the caller cannot reach the device there (Sashiko)
+- Document that unregistering the g2h transport also undoes an
+  assignment (Sashiko) and skips the CID collision check (Stefano)
+- Document that a connect() in progress when the device moves fails with
+  ETIMEDOUT rather than being reset (Sashiko)
+- Make vsock_find_cid() static, drop an unused include (Stefano)
+- Fix the --skip=29 comment again, and narrow the pins_ns_ok description
+  to what it checks (Sashiko)
+- Match the netlink error in the privilege tests so an unshare or setpriv
+  failure cannot pass, and reset the device if an assign succeeds
+  (Sashiko)
+- Link to v8: https://lore.kernel.org/r/20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com
+
+Changes in v8:
+- When the device moves to a netns that can no longer reach it, model
+  the behavior after a device unplug instead of a peer RST. This
+  simplifies the code by reusing vsock_for_each_connected_socket() and
+  dropping the lock_sock() sweep, vsock_g2h_assign_mutex and the
+  SOCK_DONE/peer_shutdown/TCP_CLOSING juggling
+- Drop cancel_pkt() of swept sockets, so purged skbs no longer leave
+  vvs->bytes_unsent elevated (Sashiko)
+- Swept sockets now behave as after an unplug: recv() returns -ENOTCONN
+  rather than EOF, and SIOCINQ may report bytes that recv() can no longer
+  read (fixing that requires recvmsg() to drain regardless of socket
+  state)
+- Fix stale comments
+- Rebased to latest net-next, the tap netns fix is now merged
+- Link to v7: https://lore.kernel.org/r/20261117-vsock-guest-ns-v7-0-7e522ea9dd9b@meta.com
+
 Changes in v7:
-- Tap with the assigned netns, add vsock_g2h_net_rcu() (Paolo, Sashiko)
-- Fix stale comment and commit message (Sashiko)
+- Post the tap netns fix separately to net:
+  https://lore.kernel.org/all/20261116-vsock-tap-net-v1-1-7e24f45adad3@meta.com/
+- Post the connect() fix separately to net:
+  https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
+- Keep swept sockets in the connected table (Sashiko). Reproduced with
+  an ad-hoc Python test, not included as it isn't realy mergeable
+- Reply to VSOCK_CMD_DEV_NETNS_SET now that the return is meaningful (Sashiko)
+- Fail CID 2 with ENETUNREACH when the g2h device is in another netns,
+  instead of falling back to loopback
+- Cancel queued packets of reset swept sockets to avoid driving a bunch
+  of pkts into the tap device that never actually get sent
+- Keep swept sockets readable until drained, so that the behavior is the same
+  as for sockets that are actually reset by a peer (and so that SIOCINQ
+  doesn't report bytes that are never readable)
+- Fix stale docs and comments
+- Link to v6: https://lore.kernel.org/r/20261113-vsock-guest-ns-v6-0-3737ce4673c0@meta.com
 
 Changes in v6:
-- Move the reachability check from virtio_transport_send_pkt() to
-  virtio_transport_send_pkt_info(), so RSTs sent by
-  virtio_transport_reset_no_sock() still reach the host after an assign
+- New patch 1: move vsock_connect_close() out of the netlink patch, since
+  it also fixes connect() vs transport reset races (Michal)
+- Set swept sockets to TCP_CLOSING instead of TCP_CLOSE, as a peer RST
+  does: they were established, and vsock_connect() handles TCP_CLOSING
+  as such rather than as a failed connect (Sashiko)
+- Accept netns-fd and netns-pid attributes in VSOCK_CMD_DEV_NETNS_SET to
+  name the target namespace, and test the netns-pid one (Stephen)
+- Check reachability in virtio_transport_send_pkt_info() instead of
+  virtio_transport_send_pkt(), so RSTs from
+  virtio_transport_reset_no_sock() reach the host after an assign
   (Paolo, Sashiko)
 - Revert the v5 change that sent the recv_listen()/recv_connecting()
   RSTs to the netns the packet arrived on; sock_net(sk) works again now
   that those RSTs skip the check
 - Export vsock_g2h_reachable_sk() for virtio_transport_send_pkt_info()
-- Rewrite the commit message: drop what the previous patch already does
-  and describe the virtio_transport_send_pkt_info() check (Paolo)
+- Rewrite the commit message of the virtio patch (Paolo)
+- Require setpriv only for the two privilege tests, not every ns_guest_
+  test (Sashiko)
+- Link to v5: https://lore.kernel.org/r/20261103-vsock-guest-ns-v5-0-48179b9b66b8@meta.com
 
 Changes in v5:
+- Rename the uapi header to linux/vsock_netlink.h (Stefano)
+- Drop the VSOCK_CMD_DEV_NETNS_SET reply and rely on the netlink ack
+  (Stefano)
+- Keep vsock_register_mutex static, export vsock_cid_lock() and
+  vsock_cid_unlock() for vhost_vsock_set_cid() instead (Stefano)
+- Replace vsock_g2h_next_unreachable() with a generic
+  vsock_next_connected_socket() next to vsock_for_each_connected_socket(),
+  which cannot be reused because the sweep takes lock_sock() (Stefano)
+- Use rcu_dereference_protected() in vsock_nl_dev_netns_fill(), drop the
+  RCU read lock and allocate the nsid with GFP_KERNEL (Stefano)
+- Point to the vsock_g2h_assign_mutex comment for the lock ordering in
+  vsock_g2h_net_assign() (Stefano)
+- Reverse xmas tree in vsock_dev_do_ioctl() (Stefano)
+- Set SOCK_DONE and peer_shutdown on swept sockets, so recv() returns EOF
+  and send() fails with -EPIPE/-ECONNRESET instead of -ENOTCONN (Sashiko)
+- Only move sock->state back to SS_UNCONNECTED in vsock_connect() if it is
+  still SS_CONNECTING, via the new vsock_connect_close(), so a socket
+  swept while connect() sleeps cannot be connect()ed again and have
+  vsk->trans freed under in-flight skbs (Michal)
 - Send the RSTs in virtio_transport_recv_listen() and
   virtio_transport_recv_connecting() to the netns the packet arrived on,
   not the socket's: after an assign the socket's netns may no longer
   reach the device, so the RST would be dropped by the reachability
   check this patch adds to virtio_transport_send_pkt() (Stefano, Sashiko)
+- Pick up Stefano's RoBs on patches 2 and 3
+- Link to v4: https://lore.kernel.org/r/20261020-vsock-guest-ns-v4-0-047527cfccfc@meta.com
 
 Changes in v4:
-- Drop packets in virtio_transport_send_pkt() from a netns that cannot
-  reach the device, e.g. shutdown() or credit updates on a swept socket
-  (Sashiko)
+- All Sashiko fixes (see individual patch change lists)
+- Link to v3: https://lore.kernel.org/r/20261012-vsock-guest-ns-v3-0-b32447c66b23@meta.com
 
 Changes in v3:
-- Re-read the assigned netns per packet in virtio_transport_rx_work()
-  rather than once per batch, so a mid-batch assign cannot reset the new
-  namespace's connections (Sashiko)
-- Drop the NULL netns reset in virtio_transport_rx_work(), the assigned
-  netns is now pinned
-- Drop the .reset op and the virtio_transport_reset{,_no_sock}() exports,
-  the sweep no longer sends a RST (Sashiko)
+- Lots of fixes for race conditions found by local and upstream Sashiko.
+  Sorry for the delayed reposting, it took significant time to track
+  down and confirm that these were real issues, and come up with a
+  decent solution for each...
+- Pin the assigned netns instead of returning the device to init_net
+  when it is deleted, and refuse an assign that would make the device's
+  CID collide with a nested H2G vhost-vsock with the same CID
+- Drop the idea of sending RST to the peer from the reset sweep. Sending
+  a RST required a lock_sock, which can't be acquired underneath the
+  vsock_table_lock.  Splitting into two phases of locking opened up new
+  races, I couldn't find a solution I was really happy with. Probably
+  not worth the complexity
+- New prep patch passing the netns to ->has_remote_cid(), which is used
+  in a later patch in the series for avoid CID collisions between nested
+  H2G guests and the G2H device
+- Various fixes (see individual patch change lists for more details)
+- Link to v2: https://lore.kernel.org/r/20260921-vsock-guest-ns-v2-0-693bd78fde9e@meta.com
 
 Changes in v2:
-- Export virtio_transport_reset(), wire it to the new .reset op (Stefano)
-- netns_assign_allow is now a bool (Stefano)
-- Pass NULL, not &init_net, in virtio_transport_rx_work(), and
-  comment why (Stefano)
-- Drop the if (net) guard around put_net() (Stefano)
-- Drop the comments at the vsock_maybe_set_connected() call sites,
-  the commit msg seems sufficient
+- Replace the IOCTL_VM_SOCKETS_ASSIGN_G2H_NETNS ioctl with the "vsock"
+  genl family and VSOCK_CMD_DEV_NETNS_SET
+- RST the peer from the reset sweep, v1 only set TCP_CLOSE locally, so
+  the peer waited on a connection the guest had abandoned (Stefano)
+- Drop the vsock_assign_g2h_netns helper patch, the tests use ynl cli.py
+- Note why only virtio-vsock opts in (Stefano)
+- Add a getter to the uAPI
+- Various fixes (see individual patch change list for more details)
+- Link to v1: https://lore.kernel.org/r/20260902-vsock-guest-ns-v1-0-9995383e9a8b@meta.com
+
 ---
- include/net/af_vsock.h                  |  2 ++
- net/vmw_vsock/af_vsock.c                | 14 +++++++++++--
- net/vmw_vsock/virtio_transport.c        | 30 +++++++++++++++++++-------
- net/vmw_vsock/virtio_transport_common.c | 37 ++++++++++++++++++++++++++-------
- 4 files changed, 65 insertions(+), 18 deletions(-)
+Bobby Eshleman (7):
+      vsock: constify the transport in vsock_for_each_connected_socket()
+      vsock: rename the vsock pernet operations
+      vsock: pass the netns to ->has_remote_cid()
+      vsock: add a netlink command to assign the g2h device to a netns
+      vsock/virtio: support guest device network namespace
+      selftests/vsock: test the guest vsock device network namespace
+      selftests/vsock: test the netns assign privilege checks
 
-diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
-index 914631e9e88b..1c8dce02f01f 100644
---- a/include/net/af_vsock.h
-+++ b/include/net/af_vsock.h
-@@ -247,7 +247,9 @@ bool __vsock_find_cid(struct net *net, unsigned int cid);
- void vsock_linger(struct sock *sk);
- struct net *vsock_g2h_net_get(netns_tracker *tracker);
- bool vsock_g2h_net_eq(const struct net *net);
-+struct net *vsock_g2h_net_rcu(void);
- bool vsock_g2h_net_reachable(struct net *net);
-+bool vsock_g2h_reachable_sk(struct vsock_sock *vsk);
- bool vsock_maybe_set_connected(struct vsock_sock *vsk);
- 
- /**** TAP ****/
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 0c1f9ea6821d..769ed729791c 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -128,7 +128,7 @@
-  *       error that propagates to the user (as there is for connection attempts)
-  *       because it is possible for some packet to reach this socket from
-  *       a different transport that *does* support local mode. For
-- *       example, virtio-vsock may not support local mode, but the socket
-+ *       example, hyperv-vsock does not support local mode, but the socket
-  *       may still accept a connection from vhost-vsock which does.
-  *
-  * - A guest has a single vsock device, owned by the guest->host transport.
-@@ -877,6 +877,12 @@ bool vsock_g2h_net_eq(const struct net *net)
- }
- EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
- 
-+struct net *vsock_g2h_net_rcu(void)
-+{
-+	return rcu_dereference(vsock_g2h_net);
-+}
-+EXPORT_SYMBOL_GPL(vsock_g2h_net_rcu);
-+
- bool vsock_g2h_net_reachable(struct net *net)
- {
- 	bool reachable;
-@@ -889,13 +895,17 @@ bool vsock_g2h_net_reachable(struct net *net)
- }
- EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
- 
--static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
-+/* True if @vsk can reach the g2h device, or its transport ignores namespace
-+ * assignment.
-+ */
-+bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
- {
- 	if (!vsock_net_assignable(vsk->transport))
- 		return true;
- 
- 	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
- }
-+EXPORT_SYMBOL_GPL(vsock_g2h_reachable_sk);
- 
- /* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
-  * has moved to a namespace @vsk cannot reach. Returns false without doing
-diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-index 1ddb6839a8fb..ba9081536212 100644
---- a/net/vmw_vsock/virtio_transport.c
-+++ b/net/vmw_vsock/virtio_transport.c
-@@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
- 	if (ret < 0)
- 		return ret;
- 
--	virtio_transport_deliver_tap_pkt(skb, NULL);
-+	rcu_read_lock();
-+	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
-+	rcu_read_unlock();
- 	return 0;
- }
- 
-@@ -542,7 +544,7 @@ static bool virtio_transport_msgzerocopy_allow(void)
- 
- bool virtio_transport_stream_allow(struct vsock_sock *vsk, u32 cid, u32 port)
- {
--	return vsock_net_mode_global(vsk);
-+	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
- }
- 
- static bool virtio_transport_seqpacket_allow(struct vsock_sock *vsk,
-@@ -587,6 +589,7 @@ static struct virtio_transport virtio_transport = {
- 		.seqpacket_has_data       = virtio_transport_seqpacket_has_data,
- 
- 		.msgzerocopy_allow        = virtio_transport_msgzerocopy_allow,
-+		.netns_assign_allow       = true,
- 
- 		.notify_poll_in           = virtio_transport_notify_poll_in,
- 		.notify_poll_out          = virtio_transport_notify_poll_out,
-@@ -616,7 +619,7 @@ virtio_transport_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
- 	struct virtio_vsock *vsock;
- 	bool seqpacket_allow;
- 
--	if (!vsock_net_mode_global(vsk))
-+	if (!vsock_g2h_net_reachable(sock_net(sk_vsock(vsk))))
- 		return false;
- 
- 	seqpacket_allow = false;
-@@ -633,7 +636,12 @@ static void virtio_transport_rx_work(struct work_struct *work)
- {
- 	struct virtio_vsock *vsock =
- 		container_of(work, struct virtio_vsock, rx_work);
-+	struct virtio_transport *t = &virtio_transport;
-+	netns_tracker ns_tracker;
- 	struct virtqueue *vq;
-+	struct net *net;
-+
-+	net = vsock_g2h_net_get(&ns_tracker);
- 
- 	mutex_lock(&vsock->rx_lock);
- 
-@@ -680,12 +688,16 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 			if (payload_len)
- 				virtio_vsock_skb_put(skb, payload_len);
- 
--			virtio_transport_deliver_tap_pkt(skb, NULL);
--
--			/* Force virtio-transport into global mode since it
--			 * does not yet support local-mode namespacing.
-+			/* Only grab a reference if the net changes underneath
-+			 * us.
- 			 */
--			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
-+			if (unlikely(!vsock_g2h_net_eq(net))) {
-+				put_net_track(net, &ns_tracker);
-+				net = vsock_g2h_net_get(&ns_tracker);
-+			}
-+
-+			virtio_transport_deliver_tap_pkt(skb, net);
-+			virtio_transport_recv_pkt(t, skb, net);
- 		}
- 	} while (!virtqueue_enable_cb(vq));
- 
-@@ -694,6 +706,8 @@ static void virtio_transport_rx_work(struct work_struct *work)
- 		virtio_vsock_rx_fill(vsock);
- out_nofill:
- 	mutex_unlock(&vsock->rx_lock);
-+
-+	put_net_track(net, &ns_tracker);
- }
- 
- static int virtio_vsock_vqs_init(struct virtio_vsock *vsock)
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 027fe41c676a..c8049dd80cbc 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -295,6 +295,9 @@ static struct sk_buff *virtio_transport_alloc_skb(struct virtio_vsock_pkt_info *
-  * since a socket assigned to a transport is required.
-  *
-  * Do not use on listener sockets!
-+ *
-+ * This checks that the socket can reach the g2h device, so device-only replies
-+ * such as virtio_transport_reset_no_sock() must keep not using this path.
-  */
- static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
- 					  struct virtio_vsock_pkt_info *info)
-@@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
- 	if (unlikely(!t_ops))
- 		return -EFAULT;
- 
-+	if (!vsock_g2h_reachable_sk(vsk))
-+		return -ENETUNREACH;
-+
- 	src_cid = t_ops->transport.get_local_cid();
- 	src_port = vsk->local_addr.svm_port;
- 	if (!info->remote_cid) {
-@@ -1468,8 +1474,8 @@ void virtio_transport_release(struct vsock_sock *vsk)
- EXPORT_SYMBOL_GPL(virtio_transport_release);
- 
- static int
--virtio_transport_recv_connecting(struct sock *sk,
--				 struct sk_buff *skb)
-+virtio_transport_recv_connecting(struct sock *sk, struct sk_buff *skb,
-+				 struct virtio_transport *t)
- {
- 	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
- 	struct vsock_sock *vsk = vsock_sk(sk);
-@@ -1478,9 +1484,18 @@ virtio_transport_recv_connecting(struct sock *sk,
- 
- 	switch (le16_to_cpu(hdr->op)) {
- 	case VIRTIO_VSOCK_OP_RESPONSE:
--		sk->sk_state = TCP_ESTABLISHED;
-+		if (!vsock_maybe_set_connected(vsk)) {
-+			/* The net arg is required but unused: only g2h can fail
-+			 * vsock_maybe_set_connected(), and g2h
-+			 * virtio_transport_reset_no_sock() ignores the net arg.
-+			 */
-+			virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-+			skerr = ECONNRESET;
-+			err = -ENETUNREACH;
-+			goto close;
-+		}
-+
- 		sk->sk_socket->state = SS_CONNECTED;
--		vsock_insert_connected(vsk);
- 		sk->sk_state_change(sk);
- 		break;
- 	case VIRTIO_VSOCK_OP_INVALID:
-@@ -1498,6 +1513,7 @@ virtio_transport_recv_connecting(struct sock *sk,
- 
- destroy:
- 	virtio_transport_reset(vsk, skb);
-+close:
- 	sk->sk_state = TCP_CLOSE;
- 	sk->sk_err = skerr;
- 	sk_error_report(sk);
-@@ -1736,8 +1752,6 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
- 
- 	lock_sock_nested(child, SINGLE_DEPTH_NESTING);
- 
--	child->sk_state = TCP_ESTABLISHED;
--
- 	vchild = vsock_sk(child);
- 	vsock_addr_init(&vchild->local_addr, le64_to_cpu(hdr->dst_cid),
- 			le32_to_cpu(hdr->dst_port));
-@@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
- 	if (virtio_transport_space_update(child, skb))
- 		child->sk_write_space(child);
- 
--	vsock_insert_connected(vchild);
-+	if (!vsock_maybe_set_connected(vchild)) {
-+		release_sock(child);
-+		/* Only reached for g2h, whose send_pkt() ignores the netns. */
-+		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
-+		sock_put(child);
-+		return -ENETUNREACH;
-+	}
-+
- 	vsock_enqueue_accept(sk, child);
- 	virtio_transport_send_response(vchild, skb);
- 
-@@ -1859,7 +1880,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
- 		kfree_skb(skb);
- 		break;
- 	case TCP_SYN_SENT:
--		virtio_transport_recv_connecting(sk, skb);
-+		virtio_transport_recv_connecting(sk, skb, t);
- 		kfree_skb(skb);
- 		break;
- 	case TCP_ESTABLISHED:
+ Documentation/admin-guide/sysctl/net.rst |  50 +++
+ Documentation/netlink/specs/vsock.yaml   |  97 +++++
+ MAINTAINERS                              |   2 +
+ drivers/vhost/vsock.c                    |  23 +-
+ include/net/af_vsock.h                   |  18 +-
+ include/uapi/linux/vsock_netlink.h       |  30 ++
+ net/vmw_vsock/Makefile                   |   2 +-
+ net/vmw_vsock/af_vsock.c                 | 497 +++++++++++++++++++++++--
+ net/vmw_vsock/virtio_transport.c         |  32 +-
+ net/vmw_vsock/virtio_transport_common.c  |  37 +-
+ net/vmw_vsock/vsock_nl_gen.c             |  44 +++
+ net/vmw_vsock/vsock_nl_gen.h             |  20 +
+ tools/net/ynl/Makefile.deps              |   1 +
+ tools/testing/selftests/vsock/Makefile   |   5 +
+ tools/testing/selftests/vsock/config     |   1 +
+ tools/testing/selftests/vsock/vmtest.sh  | 612 ++++++++++++++++++++++++++++++-
+ 16 files changed, 1402 insertions(+), 69 deletions(-)
+---
+base-commit: ac4607255f45f64654ba7dbacc26ffcdef21576f
+change-id: 20260831-vsock-guest-ns-d06af451da67
 
+Best regards,
 -- 
-2.53.1-Meta
+Bobby Eshleman <bobbyeshleman@meta.com>
 
