@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376816;
-	b=AkPWZmnSO/nc3htQwbpDZ0RWPaBU8/0qbJcCZydC4+2RQ2HY08kzfXgHcMCVIfSCbVtt
-	 h8uBNZ0+05Ez3xCVD6jQPWKrSSmwFsurq5cdDq+xzo3a5c7w9TRQYfSdrPrE7BtZtpgQn
-	 AH5Xx1JtEt6x1HDKFissLwsLnoqBiqqhiF+MVKs0lmrCfN60ZjWJM3a2h9lqTHXsyOo78
-	 QunfghFZdplM2GO0Fa11UZwGURRKahZYwM5Lhg5h8wP7+rSJ11cHC84O2wYQj0n+ye2tQ
-	 O2MhWPS5E5nizJlMAHTFMtRzNN+5lJfU9zfXICkhFMAnXSryuwVK9/md8+BYUoLAuRA==
+	t=1797377032;
+	b=QcskDXXJYlpifG5T0PQlQ2uMxWE3MCvW3TZcHJbkc+Kexuj9zuHA9O4E1jlrVkio7FvO
+	 98ybPqI0v88GMqz4pQIU3U9Iy4ookEDQvJEplrrpGRWb3T5vxNeu02PZ6gW4IpQPGSeRh
+	 HiHV8SHUsTYxr38EHYupPIIv+IBHm6wwzUjZR6ueNe3Q8bfJB0pzj03tMgjeVblq/FdAB
+	 Y48sJYPJDI/SzoOX+cXdM6lyeNYzUI9+QjaoAFrzJQbRiOD1z8xShZRvw5Q+NfjcCFF3E
+	 BIqKNPJs1rYaAATZt+w+4wOkTVh7qOtExs9eTzbDr+XPMCJuOUdNHasJY4tXWnHR+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377032;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
 	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version;
-	bh=GfPKEdzAVTSZ2pQ2PDVBdCuElRk6a4U4F8l5jiDYtd4=;
-	b=LaMGZ5rpKYsZO9CgkrHtcAMJ94Yj32jZXEoOkrZ743dj5ZZfjnZcadnWzqSA3jsKq6TX
-	 Pzm/BSZbMsaFtcTD3cnBFxGpSGNmrR9y7N2FZJ5AEvbYaDjXwZcBUp58QJ2bgwFUsVPF8
-	 4gbxBxT9jyAKsXOxyplRDosmXiLPqIUC72gZGjt90fWcuBrmJecWboOyF4F4cdMkNXqJX
-	 lRj2SIOF+/PKh7rLjQXAjt7UHW/vBegfgbPlPjLC0vFgRXdSCvkP/n09JXxTxOOMyHY9C
-	 2ZyASBx+wDQLVMAyEOPDiDJwz3lE92gLhRAiDd4W3/lFza/Es0Vi1emPCuEbGaaw/Sw==
+	bh=2QOSFe1witWG6lkfnAgFTSaGlz+iZvHrUb1kuDK6iHc=;
+	b=i+05jBz+uMcESiBSKkmiwWnh9mX/717X0n5Pd/t0ZWKjKZF6MjEUx4NjI77cdxyYGxyx
+	 yAyPqwowx71KGu5YHrwqW2Aze4GAvBwkfkgRjlgfD8s9YHgNxhJRdndVg84r5Bx7PsLCi
+	 9AqibvMVUaLbYCFUktQIScjTkw5BC+RioXhhXRVrx3YrTYPXIR0oi9xkEgW1X133Zx73J
+	 qf0ZGgQ2braXz+681tTBMSPugpDRkP9Fc/+2fiyEhgYgJFrfL4j5+lRnWP36dwFziyr4M
+	 d20eJyR3O2wXJvh/JiSku8BlFDdEU2K7D3qL1LG+iM5VMFWBljh0bpTw0t6fE+uOQDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NyZho+Gk;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=S5bRdpmq;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F43606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 23:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F43606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39076606A687
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 23:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39076606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NyZho+Gk
-Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
-	by m0089730.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFwKJ1553849;
-	Tue, 15 Dec 2026 15:20:10 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=S5bRdpmq
+Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLFx3K2404474;
+	Tue, 15 Dec 2026 15:23:48 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=GfPKEdzAVTS
-	Z2pQ2PDVBdCuElRk6a4U4F8l5jiDYtd4=; b=NyZho+GkREYsXaSOgvrjAzEUD2m
-	0h86cWcVFaTAZXFRXeGBJP0DDEY5kaPEaJeEdEJ4ppiEqlKSa9j97/RO+WflC67g
-	W08OMZVsBHnud7Ohj8zdmr13gYQMNjiuw4hXgcz+YGNlJ1eJCb9luVjaqNvZ3/bP
-	JLQZ6pp5YkPCDe9676kCdMUuRB+Ki/to80h8OGAcg6AF3xZEt3Lrrbv456uJWC4m
-	+WGiAH3ZI0fvmlrWF59Q9s/rXuj5oZkxct4u2ZSft/TAe5vqHZFlyX4D9mGnj0b1
-	bIFPMT7vnMa3pn4nVVUePWWGPJDFrBC5ncmG0UIGdF16BMWOGL1U6BHDn7A==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by m0089730.ppops.net (PPS) with ESMTPS id 4jk44t5980-1
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=2QOSFe1witW
+	G6lkfnAgFTSaGlz+iZvHrUb1kuDK6iHc=; b=S5bRdpmq47+dOhAAP/qX2o16MFq
+	nQxfSwyqL63hxmVQlK6RVZ2gWUnAK1JzlxPojqtPL9GFDOutIvCbuaIuxWxMmdq2
+	PUG+Xoo+fu0Dxw+/HgskjZpmSQPKA6ojsCfwY26DrT9k9w07uQhgSkffMfFNmzZA
+	Xv9cfMCmLQ26kJRUBarEGsOLyuzhA8gCbNqy/pdVHTdFi6aW74HlZ93GHTWkapgv
+	5lIFzY3WWtaP2k1fTiL6wh6WpiRaAYr1+BWrr+Tp73xgiv7LQvsAqx1EplOpneCi
+	URmGxPAbRYiH/ZeyBGEnse+ZgVxda5quqoMi4IWBqg9Q3rqTn09NGeuA8vg==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh2f2df5n-6
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:20:10 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+	Tue, 15 Dec 2026 15:23:48 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::2d) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:20:09 +0000
-Date: Tue, 15 Dec 2026 15:20:08 -0800
+ 2026 23:23:48 +0000
+Date: Tue, 15 Dec 2026 15:23:46 -0800
 From: Bobby Eshleman <bobbyeshleman@meta.com>
 To: Michal Luczaj <mhal@rbox.co>
 CC: Stefano Garzarella <sgarzare@redhat.com>,
@@ -72,11 +72,11 @@ CC: Stefano Garzarella <sgarzare@redhat.com>,
 	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
         <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
         <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 1/4] vsock: allow SEQPACKET for local-mode same-ns
- loopback
-Message-ID: <ayHLKFgvK9Ibhh8v@devvm29614.prn0.facebook.com>
+Subject: Re: [PATCH net 2/4] selftests/vsock: parametrize
+ __test_loopback_two_netns()
+Message-ID: <ayHMAvpJCRwXP2Sb@devvm29614.prn0.facebook.com>
 References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
+ <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -88,55 +88,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
-X-Proofpoint-GUID: Qt4YE6kvUCEVo7_zpH2HKC3n-jOCVlnF
-X-Authority-Analysis: v=2.4 cv=F/TC5ahN c=1 sm=1 tr=0 ts=6b21cb2a cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+X-Proofpoint-ORIG-GUID: I898mwUMtsVmW5bb-R1nWa9qghdR3vHK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX5wTGSW1axryO
+ J7MN7Sekqm5HlClV6GkYwAL3CyZrZpFgxqtlyymF9NQ1frQtgGp7QhT7FJJVKjoWcbI9oE/hIvI
+ ASFJkYqzYEZrCY18X2Ccw/cA1DYk6Ss=
+X-Authority-Analysis: v=2.4 cv=Yp6a1IYX c=1 sm=1 tr=0 ts=6b21cc04 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=855S8uPTkML1Oy45N9_h:22 a=VabnemYjAAAA:8
- a=Eecg3RVMHG1F_sEf8XsA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MiBTYWx0ZWRfX+jId0FpSAbLP
- 0nx1QA15xylnT0uEwzyOj7ByXU+35Wg1RYch5zwhEb5GiuP0xQfHPjtX2bD8Jg38OdHnM0MdgFC
- oYOwlTF6QWHadLvrxwoFCM0xT7VIlvfvCfDIW92rEULo3Ycsvrdqxe1nYP+OAdUXjaaUdxn37ye
- 17OcdoXyv6NuHfarYXBfQxMvXyX6L4+iUKUCgDSlVt3ffXl5uorvDLsfNUPGQBxiOncTbpFMvJY
- Usb4pCfC1knK7zq+dMDlNfZGokKfLtO4nTEWVvtJmhDFZjlEfJcsmkLP0/1t4qECnl9oPsjyB3v
- xvuZT0CJtoeSudmj9M6gWER1G4hQFx1TAQa1q9welYQj96ERe0CqscTSHy6VK/k5IaVULLUA/q4
- RRr58yAIt2+3FnS/DeNRSIKCnPw555iYuuZOUDFH3rKurTek+jMC4IvWGFc8WRN8jx0pjLLm5sg
- 9wJjYiyqqaBDPR07J4Q==
-X-Proofpoint-ORIG-GUID: Qt4YE6kvUCEVo7_zpH2HKC3n-jOCVlnF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MiBTYWx0ZWRfX2Qo8Bt/VUOTw
- B74T648zczXqnIkS5qWcin6f89iUSiNKQZASR7lvD2JQIGhC79vD2AXixMlIe+LWs0ccbQVqxd3
- GvSFQR2zY+xfGSkXsNYRok531m4howA=
+ a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22 a=VabnemYjAAAA:8
+ a=_qM4B4zHKbt1hJF8iqgA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: I898mwUMtsVmW5bb-R1nWa9qghdR3vHK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX777EYivvbv63
+ fy8SNSWXijggqnqQ7S4J2a+3nhBCx8EqiwdEL7M0OHmEWF314Y0O5yMCesms79hcHIyQmZmvxmo
+ xrOgtewiaCOk+IwZtt8tdOL/2CdoaVYOiVD/EGVhn0eigTplI6XMh271ateOV9Wr0Mmr80m0Ux4
+ Snn7mn1dPgzKiEWPlCJyLx5a3zcbvtkB8OpM+zPj+c8NtD27+nFrtxPnkj1XHgmrlba4QHrrDyY
+ F0HB+9/U+fpUwvHc00hn7bxCFjCwDOJWDfdQVDpn768IBL0clPiihKyhNB+d5Et77JTWIeKLzSu
+ hBp29VWLPFcPZl+1DZ14u1fXn9RbW1CIeFap3sXmez40oP5p2wxneNGohWaYVwGTAVReWFdoQww
+ kEwVPMrHjmBfsFXAoh6CGqROR2slE1huSftGrujDRE7ZDpxvkCuGV+UVB3k1d67zOrIBkZ/5+B4
+ vWxdvnBrycL7sJ6OnbQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
 
-On Tue, Dec 15, 2026 at 04:58:48PM +0100, Michal Luczaj wrote:
-> Since virtio transports ns support was added, SEQPACKET socks (unlike
-> STREAM ones) have only been allowed in global mode; local-mode same-ns case
-> was broken. Flip the enable switch for SEQPACKET. The actual ns-to-ns
-> validity is checked in vsock_net_check_mode().
+On Tue, Dec 15, 2026 at 04:58:49PM +0100, Michal Luczaj wrote:
+> Run socat with a caller-supplied socket type rather than the default
+> SOCK_STREAM.
 > 
-> Fixes: a69686327e42 ("vsock: add netns support to virtio transports")
-> Suggested-by: Bobby Eshleman <bobbyeshleman@meta.com>
 > Signed-off-by: Michal Luczaj <mhal@rbox.co>
 > ---
->  net/vmw_vsock/vsock_loopback.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  tools/testing/selftests/vsock/vmtest.sh | 21 ++++++++++++++++++---
+>  1 file changed, 18 insertions(+), 3 deletions(-)
 > 
-> diff --git a/net/vmw_vsock/vsock_loopback.c b/net/vmw_vsock/vsock_loopback.c
-> index 8068d1b6e851..f66dcfd6a313 100644
-> --- a/net/vmw_vsock/vsock_loopback.c
-> +++ b/net/vmw_vsock/vsock_loopback.c
-> @@ -117,7 +117,7 @@ static struct virtio_transport loopback_transport = {
->  static bool
->  vsock_loopback_seqpacket_allow(struct vsock_sock *vsk, u32 remote_cid)
->  {
-> -	return vsock_net_mode_global(vsk);
-> +	return true;
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> index e92a5a81539a..cc7e34f721b1 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
+> @@ -1114,9 +1114,10 @@ test_ns_diff_local_vm_connect_to_local_host_fails() {
+>  	return "${KSFT_FAIL}"
 >  }
 >  
->  static void vsock_loopback_work(struct work_struct *work)
+> -__test_loopback_two_netns() {
+> +__test_loopback_two_netns_sotype() {
+>  	local ns0=$1
+>  	local ns1=$2
+> +	local sotype=$3
+>  	local port=12345
+>  	local result
+>  	local pid
+> @@ -1126,12 +1127,16 @@ __test_loopback_two_netns() {
+>  	log_host "Launching socat in ns ${ns1}"
+>  	outfile=$(mktemp)
+>  
+> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
+> +	ip netns exec "${ns1}" \
+> +		socat VSOCK-LISTEN:"${port},socktype=${sotype}" STDOUT \
+> +		> "${outfile}" 2>/dev/null &
+>  	pid=$!
+>  	host_wait_for_listener "${ns1}" "${port}" "vsock"
+>  
+>  	log_host "Launching socat in ns ${ns0}"
+> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
+> +	echo TEST | ip netns exec "${ns0}" \
+> +		socat STDIN VSOCK-CONNECT:1:"${port},socktype=${sotype}" \
+> +		2>/dev/null
+>  	terminate_pids "${pid}"
+>  
+>  	result=$(cat "${outfile}")
+> @@ -1144,6 +1149,16 @@ __test_loopback_two_netns() {
+>  	return 1
+>  }
+>  
+> +__test_loopback_two_netns() {
+> +	local -r SOCK_STREAM=1
+> +	local rc0
+> +
+> +	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+> +	rc0=$?
+> +
+> +	return "$rc0"
+> +}
+> +
+>  test_ns_diff_global_to_local_loopback_local_fails() {
+>  	init_namespaces
+>  
 > 
 > -- 
 > 2.56.1
