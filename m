@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343433;
-	b=bvWM44ykcKsUM3YfQcjDiS62Atn2+B0NhS+0kCYHPyp5z/PRVkAg3qjAawgoekfUUvmp
-	 8ykr8O+lN13qSShu5vNjBTX4I0TadCrSw97SSkJIG7gQiWryGkOkdve7iEMZF+jkJdKs0
-	 M3Rg15D2JBdq/jE6bsXFbYC872b5O1PV37jXziQmaXzYtu/NpElO4Hi+SN/+O8k79Uqps
-	 OUA5BVLN9Smg3kPV8tS7D6lyWtYz8ysME/rutkBe3iDVpHwAnlybzHtqmyOzMAxLe9cU2
-	 I487v5eygpPF/BVzZySc3/F8bY8XEBHWFJsUcnUKSwFrz7TDkCmPaba/Dm0gyDXCMxQ==
+	t=1797343435;
+	b=qoqxFXVjWCLsj61brK7GMoFZ3enDU9BiSG87nD8gVYBPctq2Uacn4rEqvjj4Z7PTn1F8
+	 38CKHXVyCnGrFuWhGEh6aehb8nKI/hgvkxCni51/EiH9Eg7hP9hRwOxQ4WPRkvpTZ3B1+
+	 0re3RSkKZxieIMPOMArGuP+3QyIIJCMacMxtt+UiabjwRNR0Tbnx/CBHz0HvbCl9Ofd7I
+	 GdswI7crtMH1nh4s9qymGNSL4zaS6ltSPQWVzW6pddQidf3zVoO2zqI5U4emr4xlH0YMQ
+	 rSMk80Te0P1oB9jufafcXZ9FNV1uDj3/AQhqWsxxJkcEt6HdkqRwWVtiokjdOSO0dGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343435;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZcgqClmTzCkWVpxFHmZI8r4H7meXLaXo7xQDnTPjfyQ=;
-	b=kTS8GtF16RBZ8CKH+7UGGJHEVXUke4OFxtE3Mn1J0LcD++xmagSOhQeGqSbuIZWWdvx1
-	 gIgreRjiw20e0W+jf0MFhQQUrz9CGhkYTQqXiiv2GGxP+/2ssGrnOoEq0jcKhBs7KO48u
-	 LkgW2Sxzcta41PvwzRFwGf4fq0A4bRCS/xNzDvFqr85cSHm7gjR/4IV7SpeYYe4hbt+rl
-	 ShNyUrR0Qndet3MaVcQau291kqdGP/TLgsRpW/7+s7EsKaPVyLkbf33SRITCCEAzOlIFV
-	 aOKm+1lWKHb2te2yUV59h4I3DRgkeAnhrYzZGF3caZ59c82rBbu2A5OWT6gdFnbPb3Q==
+	bh=WS08WmePfmkJeEDtHLqe+6zYjoXeTdtSKkBAlAau11w=;
+	b=TT0m7yU0sKhgiquO/7gC7RH2nGHEuAshBPmzpj9qIsydMoSQtVruyJm/JM1shh6Ugy/4
+	 GhMPnptME1mrn4MKpGFGzJLA5pOeXrCTqK2VI5El566NvyQhZA9yGR9jh+WpEzPRMB8Bb
+	 zoOeaVcw5u0S6JKr/mvP9nOAlbKXNB07+NTSMUJFq6WaRhApFmMTGPzfwnzVZBnXztMgI
+	 6HxIirHNIIphwU+TnvB+zxY44c1AeQbrZBS3qXKQ94P5WFHh+5LhX+CybX0+cA+PQTZQj
+	 DQKkrmK7rmy2Y1dRkJwDd8Pa0jLP5eWibudoi1+m1s6RSJ1z4bPbcX+KMcn2bWhD03w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F1S/M3Kd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTmleUet;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DAA606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 14:03:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C53606A31D
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 14:03:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1S/M3Kd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465A01F01564;
-	Tue, 15 Dec 2026 14:03:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTmleUet
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E25E1F00936;
+	Tue, 15 Dec 2026 14:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343432;
-	bh=ZcgqClmTzCkWVpxFHmZI8r4H7meXLaXo7xQDnTPjfyQ=;
+	s=k20260515; t=1797343435;
+	bh=WS08WmePfmkJeEDtHLqe+6zYjoXeTdtSKkBAlAau11w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F1S/M3KdyRnjxmqlfm03HkxZsacCp8t/rCLEzkc1hpzwKp4rBpbjgYO037NwChPlq
-	 9wjJZT1zg1/jVxIwmJEDyHPwCogQ51BQ/XlGbE8Zpr5btf6Fhgtqpbf0m/Nn78Uaj9
-	 ovSTFzEU2vFgPBw/rpTvTNVtsXeo34x3wq13KHhUINKBmxS24QZF/tduJyIq3g5FYe
-	 HrCSrIk5KFiIqyXS4f18rXlM2jRyAB6xvdO0yoxZl3cH6uPBn05p/0dZCUQceLK5HO
-	 L8JJ2Q+vXivkZNoFSJfVw45Szwky8oyxjIbDxjutATG2PjgLwBQHakMqb2aHtJGlLi
-	 ewg/D7xdexnyQ==
-Message-ID: <sashiko-outbox-270750@kernel.org>
+	b=PTmleUetEF5iKkh54yreBEh9rSn0+UDKVKgJp5w5+HrTH8icItFMaC1P/aVXxhfBH
+	 yaWarpcRMPJCaCgtO68eNPqgJY1WVVUAV3KZopWA3PTY0OXLDnIRdO/GCgGynkZdEY
+	 z85lWuEQOse1J5tHqA9qYQLNpAP9P54s6HTGI2xadVRWkwEAfdWO05CDrqNNhVGshS
+	 TzHsw6JwhEucAY8pTzKhUqbS8LOZrLO/8a83kfXbnV1oqpWCNJkyjBkEvHDfnHm+Yd
+	 0q/CLtx9zu8RkFe36OLiISdJg/pdjDLo0S85lErWBXUAWLVHIC8G263fLGpb/pdMp6
+	 pUtKlfXyAZl/A==
+Message-ID: <sashiko-outbox-270751@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 02/11] virtio_balloon: submit reported pages as
- individual buffers
+Subject: Re: [PATCH v12 03/11] hibernation: clear PG_reported before saving
+ image
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael S. Tsirkin" <mst@redhat.com>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
@@ -54,19 +54,20 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  Ungerer" <gerg@linux-m68k.org>, "Gregory Price" <gourry@gourry.net>,
  =?utf-8?b?SHVhbmcsIFlpbmc=?= <ying.huang@linux.alibaba.com>, "Lance Yang" <lance.yang@linux.dev>, "Lorenzo
  Stoakes" <ljs@kernel.org>, "Magnus Lindholm" <linmag7@gmail.com>, "Matthew
- Wilcox" <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Zi Yan" <ziy@nvidia.com>, linux-mm@kvack.org, virtualization@lists.linux.dev, "Ruben
- Hakobyan" <hruben@meta.com>, "Alexander Duyck" <alexander.h.duyck@linux.intel.com>, "Jason
- Wang" <jasowangio@gmail.com>, =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Xuan
- Zhuo" <xuanzhuo@linux.alibaba.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
- Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>, =?utf-8?b?Qmo=?=
- =?utf-8?b?w7ZybiBSb3kgQmFyb24=?= <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "Trevor
- Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>, "Daniel
- Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>, "Alexandre
- Courbot" <acourbot@nvidia.com>, =?utf-8?b?T251ciDDlnprYW4=?= <work@onurozkan.dev>
-In-Reply-To: <39aa33d991a37f2f6e99c5922c852dec281394e7.1797256779.git.mst@redhat.com>
+ Wilcox" <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Zi Yan" <ziy@nvidia.com>, linux-mm@kvack.org, virtualization@lists.linux.dev, "Dan
+ Williams" <dan.j.williams@intel.com>, "Dave Hansen" <dave.hansen@intel.com>, "David
+ Hildenbrand" <david@redhat.com>, "Konrad Rzeszutek Wilk" <konrad.wilk@oracle.com>, "Luiz
+ Capitulino" <lcapitulino@redhat.com>, "Michal Hocko" <mhocko@kernel.org>, "Nitesh
+ Narayan Lal" <nitesh@redhat.com>, "Oscar Salvador" <osalvador@suse.de>, "Pankaj
+ Gupta" <pagupta@redhat.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Rik
+ van Riel" <riel@surriel.com>, "Vlastimil Babka" <vbabka@suse.cz>, "Wei Wang" <wei.w.wang@intel.com>, "Yang
+ Zhang" <yang.zhang.wz@gmail.com>, "wei qi" <weiqi4@huawei.com>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Len Brown" <lenb@kernel.org>, "Alexander
+ Duyck" <alexander.h.duyck@linux.intel.com>, "Mel Gorman" <mgorman@techsingularity.net>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <6bc7abf52926173ef5a085c2cac09fc99fe0cd4c.1797256779.git.mst@redhat.com>
 References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
- <39aa33d991a37f2f6e99c5922c852dec281394e7.1797256779.git.mst@redhat.com>
+ <6bc7abf52926173ef5a085c2cac09fc99fe0cd4c.1797256779.git.mst@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -78,150 +79,91 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:03:50 +0000
+Date: Tue, 15 Dec 2026 14:03:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] virtio_balloon: infinite busy-loop on broken reporting_vq
-- [Medium] virtio_balloon: per-buffer IRQ storm in page reporting
-  without EVENT_IDX
-- [Low] virtio_balloon: commit message contradicts code and leaves draft
-  TODO
-- [Low] virtio_ring: missing READ_ONCE in
-  virtqueue_enable_cb_delayed_max_split()
+- [High] PM: hibernate: mark_free_pages() calls undefined
+  ClearPageReported()
+- [Medium] PM: hibernate: cleared PG_reported pages lack post-resume
+  reporting notify
+- [Medium] PM: hibernate: mark_free_pages() clears PG_reported before
+  freeze and on abort
+- [Low] PM: hibernate: mark_free_pages() unconditionally dirties free
+  page->flags
 --
 
-commit 56a2bdf44a2faab3f11ee79f6648a0ba9406f4c5
+commit 16f974d35de8ca1a74cacaeaab9c505630f1e62e
 Author: Michael S. Tsirkin <mst@redhat.com>
 
-virtio_balloon: submit reported pages as individual buffers
+hibernation: clear PG_reported before saving image
 
-This patch changes virtballoon_free_page_report() to submit each reported
-scatterlist entry as a separate virtqueue buffer instead of a single
-multi-descriptor buffer, and disables callbacks on reporting_vq except
-while waiting for completions.
+This commit clears PG_reported on free buddy pages in mark_free_pages() so
+free pages excluded from the hibernation image can be re-reported after
+resume.
 
-> Submit each reported page as a separate virtqueue buffer instead of one
-> buffer with an sg list of all pages.  This also avoids indirect
-> descriptor allocation (kmalloc in the reporting path).
->
-> To avoid multiple buffers causing interrupt storms, keep callbacks
-> disabled while we wait for an event.
->
-> TODO: as an alternative, keep using virtqueue_enable_cb_delayed
-> but add buffers after there's space in the ring.
-
-[Severity: Low]
-Is this part of the commit message accurate?
-
-Callbacks are disabled while adding and polling buffers, but
-virtballoon_free_page_report() re-enables them with
-virtqueue_enable_cb_delayed_max() before sleeping in wait_event().
-
-Also, virtballoon_validate() already clears VIRTIO_RING_F_INDIRECT_DESC
-unconditionally, so indirect descriptor allocation was already avoided.
-The TODO paragraph also looks like a leftover draft note.
-
-> diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_ball=
-oon.c
-> index b30a0ca262926..eb84ed9d93cb5 100644
-> --- a/drivers/virtio/virtio_balloon.c
-> +++ b/drivers/virtio/virtio_balloon.c
-> @@ -205,25 +205,53 @@ static int virtballoon_free_page_report(struct page=
-_reporting_dev_info *pr_dev_i
->  	struct virtio_balloon *vb =3D
->  		container_of(pr_dev_info, struct virtio_balloon, pr_dev_info);
->  	struct virtqueue *vq =3D vb->reporting_vq;
-> -	unsigned int unused, err;
-> +	unsigned int i, err =3D 0;
+> diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+> index d5dba0e50b2eb..2b32d882da5c4 100644
+> --- a/kernel/power/snapshot.c
+> +++ b/kernel/power/snapshot.c
+> @@ -1274,6 +1274,11 @@ static void mark_free_pages(struct zone *zone)
+>  		list_for_each_entry(page, free_list, buddy_list) {
+>  			unsigned long i;
 > =20
->  	/* We should always be able to add these buffers to an empty queue. */
-> -	err =3D virtqueue_add_inbuf(vq, sg, nents, vb, GFP_NOWAIT);
-> +	for (i =3D 0; i < nents; i++) {
-> +		struct scatterlist one;
-> =20
-> -	/*
-> -	 * In the extremely unlikely case that something has occurred and we
-> -	 * are able to trigger an error we will simply display a warning
-> -	 * and exit without actually processing the pages.
-> -	 */
-> -	if (WARN_ON_ONCE(err))
-> -		return err;
-> +		sg_init_table(&one, 1);
-> +		sg_set_page(&one, sg_page(&sg[i]), sg[i].length,
-> +			    sg[i].offset);
-> +		err =3D virtqueue_add_inbuf(vq, &one, 1, &sg[i], GFP_NOWAIT);
-
-[Severity: Medium]
-Can submitting each scatterlist entry as a separate buffer cause up to 32
-interrupts and wakeups per batch when VIRTIO_RING_F_EVENT_IDX is not
-negotiated?
-
-When !vq->event, virtqueue_enable_cb_delayed_max() clears
-VRING_AVAIL_F_NO_INTERRUPT on split rings (or sets
-VRING_PACKED_EVENT_FLAG_ENABLE on packed rings), so the device interrupts
-on every completed buffer.  Each reporting batch can contain up to
-PAGE_REPORTING_CAPACITY (32) entries, turning a single interrupt and
-vb->acked wakeup into up to 32 per batch even when the total batch size is
-well below the 4 GiB descriptor-chain limit.
-
-[ ... ]
-
-> +	if (nents) {
-> +		unsigned int unused;
-> =20
-> -	return 0;
-> +		virtqueue_kick(vq);
-> +
-> +		/* When host has read buffer, this completes via balloon_ack. */
-> +		i =3D 0;
-> +		wait_event(vb->acked, ({
-> +			for (;;) {
-> +				virtqueue_disable_cb(vq);
-> +				while (virtqueue_get_buf(vq, &unused))
-> +					i++;
-> +
-> +				/* Stop waiting if device used all that we added. */
-> +				if (i >=3D nents)
-> +					break;
-> +
-> +				if (virtqueue_enable_cb_delayed_max(vq))
-> +					break;
-> +			}
-> +			i >=3D nents;
-> +		}));
-> +	}
+> +			/*
+> +			 * Free page contents are not preserved across hibernation.
+> +			 */
+> +			ClearPageReported(page);
 
 [Severity: High]
-Can this loop spin forever without yielding if reporting_vq becomes broken?
+Does ClearPageReported() exist?  include/linux/page-flags.h declares this
+flag with __PAGEFLAG(Reported, reported, PF_NO_COMPOUND), which only defines
+PageReported(), __SetPageReported(), and __ClearPageReported().
 
-When vq->broken is set (for example via BAD_RING() in virtqueue_get_buf()
-on a malformed descriptor id, or via virtio_break_device() while used
-entries remain unread), virtqueue_get_buf() returns NULL without advancing
-last_used_idx, leaving i < nents.  Unlike virtqueue_enable_cb_delayed(),
-virtqueue_enable_cb_delayed_max() from commit "virtio_ring: add
-virtqueue_enable_cb_delayed_max" does not return true when vq->broken is
-set, so its split and packed helpers keep seeing the unread used ring
-entry and returning false.
+This breaks compilation when CONFIG_HIBERNATION=3Dy.  Since mark_free_pages=
+()
+already holds zone->lock, __ClearPageReported(page) can be used instead.
 
-Because the inner for (;;) loop never breaks or schedules, this turns the
-pre-existing sleeping wait_event() hang into a CPU soft lockup and RCU
-stall in the reporting kworker.  Returning true on vq->broken in
-virtqueue_enable_cb_delayed_max() would prevent the busy-spin, and
-checking virtqueue_is_broken(vq) here would avoid hanging altogether.
+[Severity: Medium]
+Will clearing PG_reported alone actually trigger page reporting after resum=
+e?
+Once page_reporting_process() finishes before hibernation, prdev->state is
+saved as PAGE_REPORTING_IDLE, and neither hibernation_snapshot() nor the
+balloon restore callbacks (virtballoon_restore(), balloon_resume()) wake it.
+
+Post-probe reporting is only scheduled by page_reporting_notify_free() when=
+ a
+freed block merges to at least page_reporting_order.  If swsusp_free() on
+resume does not coalesce a block of that order, prdev->state stays idle and
+the cleared free pages remain unreported indefinitely.
+
+[Severity: Medium]
+Is mark_free_pages() too early to clear PG_reported?  It is also called via
+hibernate_preallocate_memory() -> count_data_pages() before
+freeze_kernel_threads(), while page_reporting_process() is still active on
+system_freezable_wq.
+
+Clearing the flag there causes subsequent frees in shrink_all_memory() or
+free_unnecessary_pages() to wake page_reporting_process(), which then
+contends on zone->lock and redundantly re-reports already-reported pages.  =
+It
+also triggers unnecessary re-reporting after aborted or test hibernations.
+
+Clearing PG_reported only on restore (!in_suspend in create_image(), alongs=
+ide
+clear_or_poison_free_pages()) would avoid mutating live free pages beforeha=
+nd.
 
 [Severity: Low]
-Does calling virtqueue_enable_cb_delayed_max() on a split ring trigger a
-data race on vq->split.vring.used->idx?
+Should the clear be guarded so mark_free_pages() does not dirty page->flags
+when PG_reported is already clear?  Right now this writes every free buddy
+head page of every order under IRQ-disabled zone->lock, even on systems
+without CONFIG_PAGE_REPORTING or an active reporting driver.
 
-In commit "virtio_ring: add virtqueue_enable_cb_delayed_max",
-virtqueue_enable_cb_delayed_max_split() reads vq->split.vring.used->idx
-directly instead of using vring_read_split_used_idx(vq), which wraps the
-device-writable ring read in READ_ONCE() as all other readers in
-drivers/virtio/virtio_ring.c do.  Exercising it here will trigger KCSAN
-warnings on split virtqueues and leaves the read unprotected against
-compiler reloading or tearing.
+Checking IS_ENABLED(CONFIG_PAGE_REPORTING) && PageReported(page) before
+clearing, similar to __del_page_from_free_list(), avoids unnecessary vmemmap
+cacheline dirtying.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796055726.gi=
-t.mst@redhat.com?part=3D2
+t.mst@redhat.com?part=3D3
