@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343435;
-	b=qoqxFXVjWCLsj61brK7GMoFZ3enDU9BiSG87nD8gVYBPctq2Uacn4rEqvjj4Z7PTn1F8
-	 38CKHXVyCnGrFuWhGEh6aehb8nKI/hgvkxCni51/EiH9Eg7hP9hRwOxQ4WPRkvpTZ3B1+
-	 0re3RSkKZxieIMPOMArGuP+3QyIIJCMacMxtt+UiabjwRNR0Tbnx/CBHz0HvbCl9Ofd7I
-	 GdswI7crtMH1nh4s9qymGNSL4zaS6ltSPQWVzW6pddQidf3zVoO2zqI5U4emr4xlH0YMQ
-	 rSMk80Te0P1oB9jufafcXZ9FNV1uDj3/AQhqWsxxJkcEt6HdkqRwWVtiokjdOSO0dGw==
+	t=1797343437;
+	b=jjV5Jdb5Ji24+YYw7/p21xbnLwZoqKgpn5G4/Mij3NU0l30MqFVfsdYQqJ7ItWnQGJo+
+	 pIA1gDFBbdYwufIsVdY+6CNBr9Xw1w+KouFlIkOPqVRQcE0RzZ90VwaSVkEMbjCGenKhk
+	 A864tHiD54tJ0bieaxe3E3oGA0WYXaoJovB4qOGaPQBYRJUhmqnpOJGhH7XojbI/D4NT1
+	 sQtZRfGMzMHqkQJc59hTzuUvchfY5S5fjkQHYtdY7LOCq9Bp+gZyhOFbY+AQD6CCWlgCt
+	 mGMzggtOQI7tWYPQ9lnNtl1cd1MjPLQNnFp4jF1upXJ/dJX5THtwTVpfi6ongRCKIiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343437;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WS08WmePfmkJeEDtHLqe+6zYjoXeTdtSKkBAlAau11w=;
-	b=TT0m7yU0sKhgiquO/7gC7RH2nGHEuAshBPmzpj9qIsydMoSQtVruyJm/JM1shh6Ugy/4
-	 GhMPnptME1mrn4MKpGFGzJLA5pOeXrCTqK2VI5El566NvyQhZA9yGR9jh+WpEzPRMB8Bb
-	 zoOeaVcw5u0S6JKr/mvP9nOAlbKXNB07+NTSMUJFq6WaRhApFmMTGPzfwnzVZBnXztMgI
-	 6HxIirHNIIphwU+TnvB+zxY44c1AeQbrZBS3qXKQ94P5WFHh+5LhX+CybX0+cA+PQTZQj
-	 DQKkrmK7rmy2Y1dRkJwDd8Pa0jLP5eWibudoi1+m1s6RSJ1z4bPbcX+KMcn2bWhD03w==
+	bh=B6LZVCevYVWDpXWf4Dt7GDtfDWsiZSjElcq8UBEUGJc=;
+	b=V9DiEWnSrJFrRwNdN8SMVeQTathfMUKovV2nMDugNrh2HsTqBm9aMrnuSih3BxglLJiG
+	 FV1GYmSHBQBzHcY8bot5xyqh93nOLkqXGXolex+gA+KnlrGS2zbNkbla+T+fen/X2LHEj
+	 cWYHvHHdECNk18IcnmXIIYeZJKhm2RKUllkGmoe9a+N2cTWu/55gL5eKH1lN9gbGgwG9A
+	 cE+EOs3uyBnmPwK0ywFbYLIeEsG/ZIKMM0d+Psp0nUmbkK5sWWusRMr1un4HDqqOxL1qx
+	 nNyWarzXjs1ubGcDRtzSRKc1tYw6P/frVnF2j1FlezWC2mKuyrbps2KXii2ENqvNoyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTmleUet;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3ak60+5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C53606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 14:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E0D606A31D
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 14:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTmleUet
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E25E1F00936;
-	Tue, 15 Dec 2026 14:03:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3ak60+5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8875A1F00936;
+	Tue, 15 Dec 2026 14:03:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343435;
-	bh=WS08WmePfmkJeEDtHLqe+6zYjoXeTdtSKkBAlAau11w=;
+	s=k20260515; t=1797343436;
+	bh=B6LZVCevYVWDpXWf4Dt7GDtfDWsiZSjElcq8UBEUGJc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PTmleUetEF5iKkh54yreBEh9rSn0+UDKVKgJp5w5+HrTH8icItFMaC1P/aVXxhfBH
-	 yaWarpcRMPJCaCgtO68eNPqgJY1WVVUAV3KZopWA3PTY0OXLDnIRdO/GCgGynkZdEY
-	 z85lWuEQOse1J5tHqA9qYQLNpAP9P54s6HTGI2xadVRWkwEAfdWO05CDrqNNhVGshS
-	 TzHsw6JwhEucAY8pTzKhUqbS8LOZrLO/8a83kfXbnV1oqpWCNJkyjBkEvHDfnHm+Yd
-	 0q/CLtx9zu8RkFe36OLiISdJg/pdjDLo0S85lErWBXUAWLVHIC8G263fLGpb/pdMp6
-	 pUtKlfXyAZl/A==
-Message-ID: <sashiko-outbox-270751@kernel.org>
+	b=A3ak60+5gP0+aWyV3xAxuezwG0f0Y+ciEjjmDoi9SQjJ1w5688ErShPceJ8un0Ec6
+	 K4/TI6QMfBn+ESKH3T/mD6lCSh4qLGaFvO2kZh3cQuny3wVxOPAP0RjtQDKPM2a7aS
+	 6jmryZ7sWMrJBbhflj9ucmSHe+W8a7nFtwxL+E7z6e8f0sWuSEWm38HY1ZWSWn66/9
+	 YsfphppvUzYDngKtKRFBHOmaoc49gwwaRBQuCx0+mT3OLNq+jRLSo2NjHe3y1N4wfl
+	 tDoKfx4gTZiIxkqvtqbjYkZlY8nkON3/4vGmtZFQ8Zf2O4yX0F1wd2dnzaiWtKnPSj
+	 +wmmWkm3/UjoA==
+Message-ID: <sashiko-outbox-270752@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 03/11] hibernation: clear PG_reported before saving
- image
+Subject: Re: [PATCH v12 04/11] mm: add PG_zeroed page flag and buddy merge
+ tracking
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michael S. Tsirkin" <mst@redhat.com>
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Vlastimil
@@ -54,20 +54,13 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  Ungerer" <gerg@linux-m68k.org>, "Gregory Price" <gourry@gourry.net>,
  =?utf-8?b?SHVhbmcsIFlpbmc=?= <ying.huang@linux.alibaba.com>, "Lance Yang" <lance.yang@linux.dev>, "Lorenzo
  Stoakes" <ljs@kernel.org>, "Magnus Lindholm" <linmag7@gmail.com>, "Matthew
- Wilcox" <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Zi Yan" <ziy@nvidia.com>, linux-mm@kvack.org, virtualization@lists.linux.dev, "Dan
- Williams" <dan.j.williams@intel.com>, "Dave Hansen" <dave.hansen@intel.com>, "David
- Hildenbrand" <david@redhat.com>, "Konrad Rzeszutek Wilk" <konrad.wilk@oracle.com>, "Luiz
- Capitulino" <lcapitulino@redhat.com>, "Michal Hocko" <mhocko@kernel.org>, "Nitesh
- Narayan Lal" <nitesh@redhat.com>, "Oscar Salvador" <osalvador@suse.de>, "Pankaj
- Gupta" <pagupta@redhat.com>, "Paolo Bonzini" <pbonzini@redhat.com>, "Rik
- van Riel" <riel@surriel.com>, "Vlastimil Babka" <vbabka@suse.cz>, "Wei Wang" <wei.w.wang@intel.com>, "Yang
- Zhang" <yang.zhang.wz@gmail.com>, "wei qi" <weiqi4@huawei.com>, "Rafael J.
- Wysocki" <rafael@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Len Brown" <lenb@kernel.org>, "Alexander
- Duyck" <alexander.h.duyck@linux.intel.com>, "Mel Gorman" <mgorman@techsingularity.net>, "Eugenio
+ Wilcox" <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "Zi Yan" <ziy@nvidia.com>, linux-mm@kvack.org, virtualization@lists.linux.dev, "Liam
+ R. Howlett" <liam@infradead.org>, "Mike Rapoport" <rppt@kernel.org>, "Brendan
+ Jackman" <brendan.jackman@linux.dev>, "Johannes Weiner" <hannes@cmpxchg.org>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <6bc7abf52926173ef5a085c2cac09fc99fe0cd4c.1797256779.git.mst@redhat.com>
+In-Reply-To: <745dfb0ebae9f8dbb5863e9a6353f708589902a8.1797256779.git.mst@redhat.com>
 References: <3865fc6f563e6cab30e216b472be00003630fe9a.1797256779.git.mst@redhat.com>
- <6bc7abf52926173ef5a085c2cac09fc99fe0cd4c.1797256779.git.mst@redhat.com>
+ <745dfb0ebae9f8dbb5863e9a6353f708589902a8.1797256779.git.mst@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -79,91 +72,246 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 14:03:53 +0000
+Date: Tue, 15 Dec 2026 14:03:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] PM: hibernate: mark_free_pages() calls undefined
-  ClearPageReported()
-- [Medium] PM: hibernate: cleared PG_reported pages lack post-resume
-  reporting notify
-- [Medium] PM: hibernate: mark_free_pages() clears PG_reported before
-  freeze and on abort
-- [Low] PM: hibernate: mark_free_pages() unconditionally dirties free
-  page->flags
+- [Medium] mm: excluding __PG_ZEROED from PAGE_FLAGS_CHECK_AT_PREP
+  weakens mm checks
+- [Medium] mm: hot-path PF_HEAD loads and redundant flag writes in
+  page_alloc
+- [Medium] mm: take_page_off_buddy() leaks PG_zeroed onto HWPoison and
+  guard pages
+- [Medium] mm: non-atomic PG_zeroed updates race with HWPoison in
+  memory_failure()
+- [Low] mm: folio_init_user() calls page_address() spinlock on HIGHMEM
+  without KMSAN
+- [Low] mm: asymmetric PF_HEAD policy and conflicting
+  folio_test_zeroed() API
 --
 
-commit 16f974d35de8ca1a74cacaeaab9c505630f1e62e
+commit 4e4aa09598abbd2fc83a893dd2d1253e87f1361f
 Author: Michael S. Tsirkin <mst@redhat.com>
 
-hibernation: clear PG_reported before saving image
+mm: add PG_zeroed page flag and buddy merge tracking
 
-This commit clears PG_reported on free buddy pages in mark_free_pages() so
-free pages excluded from the hibernation image can be re-reported after
-resume.
+This commit aliases PG_zeroed to PG_private_2 to track free buddy pages with
+known-zero contents across merges and splits, transfers that state to BIT(2)
+of lru.next on allocation, and adds folio_init_user() to skip redundant
+zeroing.
 
-> diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-> index d5dba0e50b2eb..2b32d882da5c4 100644
-> --- a/kernel/power/snapshot.c
-> +++ b/kernel/power/snapshot.c
-> @@ -1274,6 +1274,11 @@ static void mark_free_pages(struct zone *zone)
->  		list_for_each_entry(page, free_list, buddy_list) {
->  			unsigned long i;
+> diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+> index d7aac9de1c8a4..030917cad9b4b 100644
+> --- a/include/linux/highmem.h
+> +++ b/include/linux/highmem.h
+> @@ -303,6 +303,29 @@ static inline void clear_user_highpages(struct page =
+*page, unsigned long vaddr,
+>  #endif
+>  }
 > =20
-> +			/*
-> +			 * Free page contents are not preserved across hibernation.
-> +			 */
-> +			ClearPageReported(page);
+> +#if defined(CONFIG_TRANSPARENT_HUGEPAGE) || defined(CONFIG_HUGETLBFS)
 
-[Severity: High]
-Does ClearPageReported() exist?  include/linux/page-flags.h declares this
-flag with __PAGEFLAG(Reported, reported, PF_NO_COMPOUND), which only defines
-PageReported(), __SetPageReported(), and __ClearPageReported().
+[ ... ]
 
-This breaks compilation when CONFIG_HIBERNATION=3Dy.  Since mark_free_pages=
-()
-already holds zone->lock, __ClearPageReported(page) can be used instead.
-
-[Severity: Medium]
-Will clearing PG_reported alone actually trigger page reporting after resum=
-e?
-Once page_reporting_process() finishes before hibernation, prdev->state is
-saved as PAGE_REPORTING_IDLE, and neither hibernation_snapshot() nor the
-balloon restore callbacks (virtballoon_restore(), balloon_resume()) wake it.
-
-Post-probe reporting is only scheduled by page_reporting_notify_free() when=
- a
-freed block merges to at least page_reporting_order.  If swsusp_free() on
-resume does not coalesce a block of that order, prdev->state stays idle and
-the cleared free pages remain unreported indefinitely.
-
-[Severity: Medium]
-Is mark_free_pages() too early to clear PG_reported?  It is also called via
-hibernate_preallocate_memory() -> count_data_pages() before
-freeze_kernel_threads(), while page_reporting_process() is still active on
-system_freezable_wq.
-
-Clearing the flag there causes subsequent frees in shrink_all_memory() or
-free_unnecessary_pages() to wake page_reporting_process(), which then
-contends on zone->lock and redundantly re-reports already-reported pages.  =
-It
-also triggers unnecessary re-reporting after aborted or test hibernations.
-
-Clearing PG_reported only on restore (!in_suspend in create_image(), alongs=
-ide
-clear_or_poison_free_pages()) would avoid mutating live free pages beforeha=
-nd.
+> +static inline void folio_init_user(struct folio *folio, unsigned long ad=
+dr_hint)
+> +{
+> +	if (folio_is_zeroed(folio)) {
+> +		kmsan_unpoison_memory(folio_address(folio), folio_size(folio));
+> +		return;
+> +	}
 
 [Severity: Low]
-Should the clear be guarded so mark_free_pages() does not dirty page->flags
-when PG_reported is already clear?  Right now this writes every free buddy
-head page of every order under IRQ-disabled zone->lock, even on systems
-without CONFIG_PAGE_REPORTING or an active reporting driver.
+Does folio_init_user() still call out-of-line page_address() on 32-bit
+CONFIG_HIGHMEM kernels without CONFIG_KMSAN?
 
-Checking IS_ENABLED(CONFIG_PAGE_REPORTING) && PageReported(page) before
-clearing, similar to __del_page_from_free_list(), avoids unnecessary vmemmap
-cacheline dirtying.
+When CONFIG_KMSAN is disabled, kmsan_unpoison_memory() is an empty static
+inline function rather than a macro, so C still evaluates its arguments.
+Under HASHED_PAGE_VIRTUAL, folio_address() calls page_address(), which takes
+spin_lock_irqsave(&pas->lock, flags) on page_address_htable[] for every
+pre-zeroed highmem folio only to pass a discarded NULL.  Guarding the call
+with if (IS_ENABLED(CONFIG_KMSAN)) would avoid the spinlock overhead.
+
+[ ... ]
+
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..9b772659ab375 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+
+[ ... ]
+
+> @@ -689,6 +692,16 @@ FOLIO_FLAG_FALSE(idle)
+>   */
+>  __PAGEFLAG(Reported, reported, PF_NO_COMPOUND)
+> =20
+> +/*
+> + * PageZeroed() tracks pages whose contents are known to be zero.
+> + * Set on free-list pages by the balloon driver or page reporting.
+> + * The allocator uses this to skip redundant zeroing.
+> + */
+> +__PAGEFLAG(Zeroed, zeroed, PF_HEAD)
+> +SETPAGEFLAG(Zeroed, zeroed, PF_NO_COMPOUND)
+> +CLEARPAGEFLAG(Zeroed, zeroed, PF_NO_COMPOUND)
+> +#define __PG_ZEROED (1UL << PG_zeroed)
+
+[Severity: Low]
+Should __PAGEFLAG(Zeroed, zeroed, ...) use PF_NO_COMPOUND to match
+SETPAGEFLAG/CLEARPAGEFLAG and PG_reported, rather than PF_HEAD?
+
+PG_zeroed is only valid on non-compound buddy pages, and using PF_HEAD
+disables VM_BUG_ON_PGFLAGS(PageCompound(page), page) on PageZeroed(),
+__SetPageZeroed(), and __ClearPageZeroed().  Testing and clearing PageZeroe=
+d()
+before prep_compound_page() in prep_new_page() would allow PF_NO_COMPOUND
+everywhere.
+
+These macros also implicitly generate folio_test_zeroed() (and set/clear
+variants) operating on PG_private_2 in folio->flags.f, which collides in
+naming with folio_is_zeroed() in include/linux/mm.h operating on BIT(2) of
+folio->lru.next on allocated folios.
+
+[ ... ]
+
+> @@ -1192,7 +1205,7 @@ static __always_inline void __ClearPageAnonExclusiv=
+e(struct page *page)
+>   * alloc-free cycle to prevent from reusing the page.
+>   */
+>  #define PAGE_FLAGS_CHECK_AT_PREP	\
+> -	((PAGEFLAGS_MASK & ~__PG_HWPOISON) | LRU_GEN_MASK | LRU_REFS_MASK)
+> +	((PAGEFLAGS_MASK & ~(__PG_HWPOISON | __PG_ZEROED)) | LRU_GEN_MASK | LRU=
+_REFS_MASK)
+
+[Severity: Medium]
+Does removing __PG_ZEROED from PAGE_FLAGS_CHECK_AT_PREP globally weaken
+PG_private_2 validation on tail pages and break THP split flag stripping?
+
+check_new_pages() calls check_new_page() on every subpage, so omitting
+__PG_ZEROED silently accepts stray PG_private_2/PG_zeroed bits on tail pages
+even though prep_new_page() only clears PG_zeroed on the head page.
+
+In addition, __split_folio_to_order() in mm/huge_memory.c strips
+non-persistent flags from split sub-folios with ~PAGE_FLAGS_CHECK_AT_PREP,
+so a stray PG_private_2 bit would be preserved onto split sub-folios, making
+folio_has_private() true and tripping PAGE_FLAGS_CHECK_AT_FREE on free.
+Keeping __PG_ZEROED in PAGE_FLAGS_CHECK_AT_PREP and masking it only at
+buddy-head check sites would preserve the invariant.
+
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index aa1ed599c7c6b..3fd17dcfae5b7 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -998,10 +998,21 @@ static inline void __free_one_page(struct page *pag=
+e,
+>  			change_pageblock_range(buddy, order, migratetype);
+>  		}
+> =20
+> -		combined_pfn =3D buddy_pfn & pfn;
+> -		page =3D page + (combined_pfn - pfn);
+> -		pfn =3D combined_pfn;
+> -		order++;
+> +		{
+> +			bool page_zeroed =3D PageZeroed(page);
+> +			bool buddy_zeroed =3D PageZeroed(buddy);
+> +
+> +			__ClearPageZeroed(page);
+> +			__ClearPageZeroed(buddy);
+> +
+> +			combined_pfn =3D buddy_pfn & pfn;
+> +			page =3D page + (combined_pfn - pfn);
+> +			pfn =3D combined_pfn;
+> +			order++;
+> +
+> +			if (page_zeroed && buddy_zeroed)
+> +				__SetPageZeroed(page);
+> +		}
+>  	}
+
+[Severity: Medium]
+Can these non-atomic __ClearPageZeroed() and __SetPageZeroed() updates on
+page->flags.f race with TestSetPageHWPoison() in memory_failure() and drop
+PG_hwpoison?
+
+CPU0                              CPU1
+__free_one_page()
+  __ClearPageZeroed(page)
+    load page->flags.f (hwpoison=3D0)
+                                  memory_failure()
+                                    TestSetPageHWPoison(p)
+    store page->flags.f (hwpoison=3D0)  <-- PG_hwpoison lost
+
+memory_failure() holds only mf_mutex (neither zone->lock nor pcp->lock) when
+marking any online PFN with TestSetPageHWPoison().  The same non-atomic
+read-modify-write race applies in split_large_buddy(), expand(),
+__isolate_free_page(), and locklessly in prep_new_page() after
+check_new_pages(), allowing a hardware-corrupted page to be handed out and
+later reused without quarantine.
+
+Note also that include/linux/page-flags.h exposes both atomic and non-atomic
+Zeroed mutators without documenting a locking contract.
+
+[ ... ]
+
+> @@ -1892,6 +1910,13 @@ static void prep_new_page(struct page *page, unsig=
+ned int order, gfp_t gfp_flags
+>  		set_page_pfmemalloc(page);
+>  	else
+>  		clear_page_pfmemalloc(page);
+> +
+> +	if (PageZeroed(page)) {
+> +		__ClearPageZeroed(page);
+> +		set_page_zeroed(page);
+> +	} else {
+> +		clear_page_zeroed(page);
+> +	}
+>  }
+
+[Severity: Medium]
+Does this add unnecessary compound_info loads and redundant flag writes to
+the hot allocation and buddy-merge paths even when PG_zeroed is never used?
+
+Because __PAGEFLAG(Zeroed, zeroed, PF_HEAD) routes every PageZeroed(),
+__SetPageZeroed(), and __ClearPageZeroed() through _compound_head(),
+prep_new_page() executes a volatile READ_ONCE(page->compound_info) right
+after set_page_pfmemalloc()/clear_page_pfmemalloc() wrote the aliased
+page->lru.next word, and then performs a redundant clear_page_zeroed(page)
+RMW even though BIT(2) was just cleared.
+
+Similarly, __free_one_page() performs four volatile compound_info loads and
+two unconditional flag RMWs under zone->lock on every buddy merge even when
+neither page is zeroed, and __isolate_free_page() clears PG_zeroed
+unconditionally.  Using PF_NO_COMPOUND (by handling PG_zeroed before
+prep_compound_page()), dropping the clear_page_zeroed() else branch, and
+guarding __ClearPageZeroed() behind PageZeroed() avoids this overhead.
+
+[ ... ]
+
+> @@ -3156,6 +3181,7 @@ int __isolate_free_page(struct page *page, unsigned=
+ int order)
+>  	}
+> =20
+>  	del_page_from_free_list(page, zone, order, mt);
+> +	__ClearPageZeroed(page);
+> =20
+>  	/*
+>  	 * Set the pageblock if the isolated page is at least half of a
+
+[Severity: Medium]
+Does take_page_off_buddy() miss clearing PG_zeroed after
+del_page_from_free_list() the way __isolate_free_page() does here?
+
+When take_page_off_buddy() removes a PG_zeroed buddy block whose page_head
+is the target page (always true for order-0 pages), break_down_buddy_pages()
+leaves PG_zeroed set across SetPageHWPoisonTakenOff(page).  If
+unpoison_memory() later returns that page via put_page_back_buddy(), it
+calls __free_one_page() directly without __free_pages_prepare(), so the
+formerly poisoned page re-enters the buddy freelist with stale PG_zeroed set
+and a subsequent folio_init_user() will skip zeroing it.
+
+In break_down_buddy_pages(), splitting a PG_zeroed block when
+target >=3D &page[size] can also leave PG_zeroed set on a
+CONFIG_DEBUG_PAGEALLOC guard page if set_page_guard() returns true.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796055726.gi=
-t.mst@redhat.com?part=3D3
+t.mst@redhat.com?part=3D4
