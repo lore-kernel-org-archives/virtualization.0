@@ -1,62 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315477;
-	b=XV2F7PT/vMw3bUUKwl7m95N6e5cy50vCGBYA+2/OssCrVUTKVGuDKZvgmd+2eo9ZR1G8
-	 m1jGZs6R/9Cgwf04CAeImD4Wx3hXUkT3Agnhrm5QkUPuFvbdbaoZ6lEcaZyB5phGpc3oo
-	 naTASwV53SUoah1YWbZhsibcfUqY/JoV2qKLfqMv/S3Ik0ANdebXhJlnOPMeKd6ddkr8x
-	 BNmykdQVbNfxVJp/drB3ldW/NOtEW0ZZYHR0S3xZteL4Dgi8cOA/5thw//UNcBE5c6tb+
-	 0En9tcgd9lgfwzNTvPlz+HtHMWg0kB1RFo1i3ogxV4HU0rH+KeMGdCO8eC86nACZzBg==
+	t=1797317700;
+	b=xEjkhJ8mXDPpu2ulsSQdD41GqMdYezijOtk7GHky7jXBtoWp1Mvby0w2CtoeYrWkfXmE
+	 DTfoV6jKjV7Xk4EHiwdd4+UMVrz8A9waRzuuCOKsQlGwGxFi84qSmNk9fXti/Solp+j1s
+	 a5cYxz8uPtcBNql9FLNqIDQbXxT+vqsBSGrELc6rekhGiAm0LSsGOzeQ+IFFovO9L0SU4
+	 uaMjaLQhVWbY6EzXjmjhJZ3jK5JueND7b+DA91WCthf3oSz7CYri1fB5J94wUgD7nrgAr
+	 lpTrcbkpTLlqTu0Lr/D9ET7EWArxqb97cdgx59MNvNH2MP+YZiPWowU4zpxzewz2XOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315477;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
-	b=ln8qOrDRl+J6iqXlKILAavnAhdqYvt0eoBc/7dNy3Ll1/947ckSrFoxF6dJ2ASXP052I
-	 4zjS8eBSXB3HUrcfMfYI+bcuDWLpg3V1r/3LdlAsZgMWjg2dbPwMEC7IC7pya/tgtCZE/
-	 ZP9iEXYB5cZaH3w2iWo1IwYGr43tPi+5xBRkRutyuA6STPlxZgvdm9ZO2P7C78XVzrr5q
-	 qmk0Ov8JJ3a1Iodup5fBEXdJcL7UdMFCpkmCigz5onoDg4WJ+BUsZD2xkN0GsDirSRdvF
-	 DQsD6MK6wvB2nosJE+M/kxsvUeu7jhzBayASuQBNlQAaI9+qNEmqYG5TFP2ZD+RAVWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
+	b=kLGHxChfGqt6Mo9DjcsCN6SXPsxsXT72/PuGwLZ0IC6o8bi4HcbB7NMQ6qcQF+2fpFCG
+	 UxHnTNgKxEKBzMJtDuCMpEO494FyEluQNwo9ujmIC12TGnQdT1dO+zEOYYwrUIV4kZc3C
+	 TyLwF9pK/iTj/4xFxs/SAbWOIPWVjNF/pFqc5oGcoqBW/vpBGbKXkKyPtra3VHmCApdXR
+	 TxUlRQ2HLEBNBEQ3Oq2ws/BaZkI1mwJrNlHYkUrxTKV8iU0w52/XmZrfZ1Rp1ALO0hvKf
+	 5oT2udq9iYs486+X9uReQIhIs/XEWz9g/GtZpBBWVxiuNdbVcIrccpFatoD2/lpBr6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLrCCbW8;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4095606A31F;
-	Tue, 15 Dec 2026 06:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D030606A31D
+	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 06:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D030606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=otkZgMbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA481F00936;
-	Tue, 15 Dec 2026 06:17:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797315476;
-	bh=p9+MZl1QFnnF2UAUh044lE42JLhLuXbY5YtB/I0E4ag=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=otkZgMbd/QFabBo/Z8fgxtiLuvWH62LoaGHBMihS3rU+PWsGa9sg6rkTO1QGB55It
-	 hmpPTTHkolp7+M1ILyOW9Xd6Pt+HuW6eswRmFI3zdi5JqR2BY0C//mJ/9ZrsnHr1Zd
-	 9Nfa7gXhAfrZgcM0UXiE1xwc5eX9SJULq99kX6jVwEl6IhpolAKPe0L+9cjIWi3n5G
-	 +DWpxZme1fJ/qBJtTUh7xeVJcJrzYLhDDQCmr6qD/XZY1rYRH/BUbrH+yjafMzQwDh
-	 cxj3KErtgxVzeZluEKzIxWzL2AUW0iTwsNX/h+87PlymIRCNLjwUbBpMnE/MBHR7kw
-	 v3fcR8uy+tOxw==
-Subject: Re: [PATCH net-next v9 3/3] vsock/virtio: amortize RX socket locking
- for stream packets
-From: netdev-bot+sashiko@kernel.org
-To: physicalmtea@gmail.com
-Cc: sgarzare@redhat.com, bobbyeshleman@gmail.com, mst@redhat.com,
- jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
- stefanha@redhat.com, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 06:17:55 +0000
-Message-ID: <179731547525.3136.9935476033637926237@kernel.org>
-In-Reply-To: <20261211025655.17892-4-physicalmtea@gmail.com>
-References: <20261211025655.17892-4-physicalmtea@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLrCCbW8
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3874cf7625cso520753eec.0
+        for <virtualization@lists.linux.dev>; Mon, 14 Dec 2026 22:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797317699; x=1797922499; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
+        b=LLrCCbW8cnDgRackoPB0QosdrhL3sb41bHEr3+tWN0Fwa2obZxnTiiX6ZtOGgT06U2
+         T+/mVfpfcYSOn7jYRqnMfjOSS3y2nkrY9uIViaWGKPGYutsuKY8u//IzWYpHgMvbYkkf
+         XtarKDbqWViIXNWB9wvStf7HTh2ujy8mCsF3yGLjB0ce306avxtM4PEqSZVNIG0n3sov
+         QlSDGkQ8tc29OD+p0NE1sNddOmoc83WKGm9Xq26O8x1vx/rkBfkxWltEGvfcqSqTBFoM
+         UQE0VLobKgFczyZNs/hgyRS3vsdp629sr12CKATYoU7lK4z9v0r1aTDXZFrLH6b5NBHI
+         CMaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797317699; x=1797922499;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
+        b=m6BVR8i7sdn/R9hpYD0is7gRH9IfbkpAWCbjT3NZK+HFf/tRhS4c1KOdUnicKSam/x
+         SihoCjY7QgdKPs6cROpzkVRZrvqa5RRGDgOvkec6isGm463c0h2Ns5yMJw/FSsYkuZhs
+         w76gdmIOwJfVWEQnO+08NWRSjvH0Lgfb+AN+dx2rqhNS7PC034m7qID2PlQpoHgbRMrO
+         DNCalGfh1VJIASHuF+lzFvMhsS4ccmNPuSSDgWzyc6oNsZ7fmJEEeIdk+iipwb15zvQG
+         2sxnWUE1sZfXGCaObrvioWKNhScRgVpFCj3lJJmBvjbxKUzvXmUBD67z3RvBiaPQY55d
+         S/Ew==
+X-Forwarded-Encrypted: i=1; AL+hErF5CYkgyNpP3PjE/1EqnzG4+Mn0zxgJJoMtW+4LlsnQf6uRz2yavySiT4jvJIf0XVMTuZIY1B174YjfYTU8XQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHLEoyVQvoeLc1wT0a5wbjt0yT4Omvj7mZYlU7WTsvXnrWAqdeo
+	3Yq5ZB9XJ5cx/j6JPDCAOAsfFZePHxS2uwNM0urVcEONSDR0a7DGVpoa
+X-Gm-Gg: AZFdTZdgET3DC88HlkOoLgF9Tn0CWzDcWg9SkqmuSbfVDf9isqCwNT0OJERS1dlqgnr
+	hcOVdZbx0zJQPzDfYlbIUe50ZRh0WbyO/QhKC9WcNW2efuAb+bUd8RAXW7Q4P5jT2DiIDssXV+9
+	HsTpjQiia2IBKdbkpau8qca0M8TbWVZJdF6BhkTDfZHbWKQOX3LAzn2iNShGxVnnu5t9LuwOOMU
+	KqIwl2i6QrWLLuW0xuuKAqQ6GdtkGvqEFXxHcDms8osXUk8PFZzg7Cjd4uzsqhaMKv0AY8eWUF/
+	2bGzp1laZdVilYgJ+6GQ63eseeDRLj8j95BeVC3ruD1/9g6qS6MEQDBp/HMCKz+HjNLOBBJXsCV
+	cHev/k/yo4fD9xTQ4nRpyP/xAfyztB4h5AxznWH8eryMYIsrQPKXH3QanrClc8rSmqOAm52BB+I
+	mHPtMTAigImPck7WLMZk22wh888mK0eWVuZuLlAhXWrVwp6312H45gByW1Uh5U46ijBW2v1mIKY
+	0xckLFLPqbT/XpwnAy14KmbGKYWEEdxhq7m4qnyGCuF3ngb0Bar0fHJC58/tnPVlAosl7NhJg/1
+	l1QpfrFtHcw8Mj/hhoWPUSpaezKT8nB1/Fnlb06wPXz8Ybdbag==
+X-Received: by 2002:a05:7300:1149:10b0:38a:44df:5d23 with SMTP id 5a478bee46e88-38a44df629amr558157eec.9.1797317699133;
+        Mon, 14 Dec 2026 22:54:59 -0800 (PST)
+Received: from annie-ProLiant-DL380-Gen11.. ([119.204.109.68])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a99329sm2434691eec.29.2026.12.14.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 22:54:58 -0800 (PST)
+From: Annie Kim <pulpannie@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Hyokyung Kim <pulpannie@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] virtio-pci: validate admin virtqueue range
+Date: Tue, 15 Dec 2026 15:52:03 +0900
+Message-ID: <20261215065235.2180912-1-pulpannie@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,213 +99,162 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+From: Hyokyung Kim <pulpannie@gmail.com>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+When VIRTIO_F_ADMIN_VQ is negotiated, admin_queue_index and
+admin_queue_num come from device config. The virtio specification
+requires the admin queue range to start at or beyond num_queues and to
+fit in the 16-bit virtqueue index space.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Without validation, a malicious device can alias the admin virtqueue
+onto a regular virtqueue. vp_is_avq() then misidentifies both queue
+nodes during teardown and vp_del_vqs() can free admin_vq.info twice.
 
-- [Medium] virtio_transport_rx_work() (net/vmw_vsock/virtio_transport.c)
-  now keeps lock_sock() on an established STREAM socket for up to…
-- [Medium] When virtio_transport_rx_work() reaches the 64-packet cap, it
-  calls release_sock(batch_sk) and then, on the next iteration, takes…
-- [Low] When the connected lookup misses,
-  virtio_transport_recv_pkt_batch() runs the same lookup twice.
+Validate the device-provided range in vp_avq_index() before any
+virtqueues are created. setup_vq() skips the num_queues bound check for
+the admin virtqueue index, so a driver that asks for more virtqueues
+than num_queues, or a device that changes num_queues, could still
+create a regular virtqueue at that index. Also compare the admin
+virtqueue index with the number of regular virtqueues that will be
+created, before creating any of them.
 
---
+Clear admin_vq.info when it is freed, so that it does not dangle after
+teardown.
 
-vsock/virtio: amortize RX socket locking for stream packets
+Fixes: af22bbe1f4a5 ("virtio: create admin queues alongside other virtqueues")
+Signed-off-by: Hyokyung Kim <pulpannie@gmail.com>
+---
+Changes in v2:
+- Check the admin virtqueue index against the number of regular
+  virtqueues before any virtqueue is created. In v1 the check ran after
+  the regular virtqueues were created, and its error path crashed in
+  vp_del_vqs() (Sashiko).
+- Clear admin_vq.info when it is freed (Sashiko).
+- Link to v1: https://lore.kernel.org/virtualization/20261208165511.16525-1-pulpannie@gmail.com/
 
-With this commit, the guest virtio-vsock RX worker keeps the connected
-lookup reference and lock_sock() on an established STREAM socket across a
-run of up to 64 RW packets for the same flow. The batch ends on a flow
-change, non-RW traffic, a socket state change, or the 64-packet cap. A
-connected lookup miss falls back to virtio_transport_recv_pkt().
+Tested on v7.4-rc3+ with KASAN, using a modified QEMU backend that
+offers VIRTIO_F_ADMIN_VQ on virtio-net-pci and reports
+admin_queue_index = num_queues - 1.
 
-> diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
-> index 4f9aa9c4c3aa5..a21579c4d2650 100644
-> --- a/net/vmw_vsock/virtio_transport.c
-> +++ b/net/vmw_vsock/virtio_transport.c
-> @@ -22,6 +22,12 @@
->  #include <linux/mutex.h>
->  #include <net/af_vsock.h>
->  
-> +/*
-> + * Bound the number of packets processed while an RX worker owns a socket
-> + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
-> + */
-> +#define VIRTIO_VSOCK_RX_BATCH_MAX	64
+Without the patch, unbinding the device gives:
 
-[Severity: Medium]
+  BUG: KASAN: slab-use-after-free in vp_del_vqs+0x752/0x980
 
-How does this interact with the af_vsock paths that take lock_sock(sk) on
-the same socket?
+With the patch, the device is rejected and there is no KASAN report:
 
-Before this patch, virtio_transport_recv_pkt() took and dropped the socket
-lock once per packet. Now each of these can wait for a whole batch instead
-of one packet:
+  virtio_net virtio0: invalid admin virtqueue range [2, 3)
+  virtio_net virtio0: probe with driver virtio_net failed with error -22
 
-- the connectible branch of vsock_poll()
-- vsock_connectible_sendmsg()
-- __vsock_connectible_recvmsg()
-- vsock_connectible_wait_data(), when it takes the lock again after a
-  wakeup
-- shutdown, setsockopt, getname and release
+With the vp_avq_index() check disabled for testing, the device is
+rejected by the second check, also with no KASAN report:
 
-VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE is SKB_WITH_OVERHEAD(1024 * 4), so 64
-packets is about 237 KB. VSOCK_DEFAULT_BUFFER_SIZE is 256 KB.
+  virtio_net virtio0: admin virtqueue 2 aliases regular virtqueue
+  virtio_net virtio0: probe with driver virtio_net failed with error -22
 
-One batch can therefore queue almost a full receive buffer, and fire its
-sk_data_ready() wakeups, while the woken reader is still blocked in
-lock_sock(). Credit updates driven by the reader's dequeue are delayed by
-the same amount.
+An unmodified virtio-net-pci device still probes and unbinds normally.
+Not tested with a device that implements a valid admin virtqueue.
 
-The commit message only covers cheaper lookup and lock/unlock. Could it
-also describe this trade-off? Latency, request/response, bidirectional or
-poll()-based results would help, since the vsock_perf poll()+read()
-receiver was replaced with a custom blocking recv() receiver.
+ drivers/virtio/virtio_pci_common.c | 36 ++++++++++++++++++++++++++++++++++++
+ drivers/virtio/virtio_pci_modern.c |  9 +++++++++
+ 2 files changed, 45 insertions(+)
 
-The commit message also has this table:
-
-    Fixed-syscall stress test
-    (receiver recv() size = sender write size; Gbit/s):
-
-At 64K it shows:
-
-           recv() calls (baseline/series): 50990/33103
-
-2G/64K is 32768, so the series reader gets almost full-size reads. The
-recv() count is not fixed for payloads of 4K and above.
-
-Could part of the reported gain come from the reader being held off longer
-and reading larger chunks, rather than only from cheaper lookup and
-locking?
-
-[ ... ]
-
-> @@ -685,11 +694,45 @@ static void virtio_transport_rx_work(struct work_struct *work)
-
-[ ... ]
-
-> +			prev_batch_sk = batch_sk;
-> +			if (!virtio_transport_recv_pkt_batch(&virtio_transport,
-> +							     skb, NULL,
-> +							     &batch_sk)) {
-> +				batch_pkts = 0;
-> +				continue;
-> +			}
-> +
-> +			if (batch_sk != prev_batch_sk)
-> +				batch_pkts = 0;
-> +
-> +			if (++batch_pkts >= VIRTIO_VSOCK_RX_BATCH_MAX) {
-> +				release_sock(batch_sk);
-> +				sock_put(batch_sk);
-> +				batch_sk = NULL;
-> +				batch_pkts = 0;
-> +			}
-
-[Severity: Medium]
-
-Does this cap actually let a waiting task take the socket lock?
-
-After release_sock() here, the next loop iteration runs only these steps
-before virtio_transport_recv_pkt_batch() calls lock_sock(sk) on the same
-socket again:
-
-- virtqueue_get_buf()
-- the length checks
-- virtio_transport_deliver_tap_pkt()
-- vsock_find_connected_socket_net()
-
-lock_sock() does not hand ownership to a waiter. A task woken by
-release_sock() still has to be scheduled and recheck ownership:
-
-net/core/sock.c:__lock_sock() {
-	for (;;) {
-		prepare_to_wait_exclusive(&sk->sk_lock.wq, &wait,
-					TASK_UNINTERRUPTIBLE);
-		spin_unlock_bh(&sk->sk_lock.slock);
-		schedule();
-		spin_lock_bh(&sk->sk_lock.slock);
-		if (!sock_owned_by_user(sk))
-			break;
-	}
-	...
-}
-
-If the RX worker already owns the lock again, the waiter goes back to
-sleep. The gap lasts about one packet's processing time, which is often
-shorter than a cross-vCPU wakeup. The loop has no cond_resched() and no
-waitqueue_active(&sk->sk_lock.wq) check.
-
-Before this patch, a waiter got this window after every packet.
-
-Can a blocked recvmsg(), close()/shutdown(), setsockopt(), or vsock
-delayed work such as close_work or connect_work now be kept out until
-rx_work finishes? That happens when the virtqueue is empty, the flow
-changes, or a non-RW packet arrives.
-
-The wait is bounded by the RX buffers posted at entry, because refill only
-happens at the out label. Even so, it can be much longer than the
-64-packet ownership interval the commit message describes.
-
-[ ... ]
-
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-> index bebf63115b263..8764405c07c4b 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-
-[ ... ]
-
-> @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-
-[ ... ]
-
-> +	if (!sk) {
-> +		sk = vsock_find_connected_socket_net(&src, &dst, net);
-> +		if (!sk)
-> +			goto recv_pkt;
-> +
-> +		if (sk->sk_type != SOCK_STREAM) {
-> +			sock_put(sk);
-> +			goto recv_pkt;
-> +		}
-
-[ ... ]
-
-> +recv_pkt:
-> +	virtio_transport_recv_pkt(t, skb, net);
-> +	return false;
-> +}
-
-[Severity: Low]
-
-When the connected lookup misses, or finds a socket that is not
-SOCK_STREAM, does this run the same lookup twice?
-
-virtio_transport_recv_pkt_batch()
-  vsock_find_connected_socket_net()      <- takes vsock_table_lock, misses
-  virtio_transport_recv_pkt()
-    virtio_transport_find_socket()
-      vsock_find_connected_socket_net()  <- same src/dst again
-      vsock_find_bound_socket_net()
-
-So every RW/STREAM packet without a connected match takes vsock_table_lock
-twice. Examples are packets for a flow that was just closed, which get an
-RST reply, and type mismatches.
-
-The commit message says a miss "falls back to the existing receive path"
-but does not mention the repeated lookup. Could the fallback skip the
-connected lookup that was already done, or could the commit message note
-it?
-
+diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
+index 79d3395f3705..0d04e807b47a 100644
+--- a/drivers/virtio/virtio_pci_common.c
++++ b/drivers/virtio/virtio_pci_common.c
+@@ -264,6 +264,9 @@ static void vp_del_vq(struct virtqueue *vq, struct virtio_pci_vq_info *info)
+ 		spin_unlock_irqrestore(&vp_dev->lock, flags);
+ 	}
+ 
++	if (info == vp_dev->admin_vq.info)
++		vp_dev->admin_vq.info = NULL;
++
+ 	vp_dev->del_vq(info);
+ 	kfree(info);
+ }
+@@ -378,6 +381,27 @@ vp_find_one_vq_msix(struct virtio_device *vdev, int queue_idx,
+ 	return vq;
+ }
+ 
++/* The admin virtqueue must not share an index with a regular virtqueue. */
++static int vp_check_avq_index(struct virtio_device *vdev, unsigned int nvqs,
++			      struct virtqueue_info vqs_info[], u16 avq_index)
++{
++	unsigned int i, nr_vqs = 0;
++
++	for (i = 0; i < nvqs; i++) {
++		if (vqs_info[i].name)
++			nr_vqs++;
++	}
++
++	if (avq_index < nr_vqs) {
++		dev_err(&vdev->dev,
++			"admin virtqueue %u aliases regular virtqueue\n",
++			avq_index);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 			    struct virtqueue *vqs[],
+ 			    struct virtqueue_info vqs_info[],
+@@ -400,6 +424,12 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 		err = vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
+ 		if (err)
+ 			goto error_find;
++		if (avq_num) {
++			err = vp_check_avq_index(vdev, nvqs, vqs_info,
++						 avq->vq_index);
++			if (err)
++				goto error_find;
++		}
+ 	}
+ 
+ 	per_vq_vectors = vector_policy != VP_VQ_VECTOR_POLICY_SHARED;
+@@ -478,6 +508,12 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ 		err = vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
+ 		if (err)
+ 			goto out_del_vqs;
++		if (avq_num) {
++			err = vp_check_avq_index(vdev, nvqs, vqs_info,
++						 avq->vq_index);
++			if (err)
++				goto out_del_vqs;
++		}
+ 	}
+ 
+ 	err = request_irq(vp_dev->pci_dev->irq, vp_interrupt, IRQF_SHARED,
+diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+index 922e2df027de..0cfe8c281b5c 100644
+--- a/drivers/virtio/virtio_pci_modern.c
++++ b/drivers/virtio/virtio_pci_modern.c
+@@ -32,6 +32,7 @@ static void vp_get_features(struct virtio_device *vdev, u64 *features)
+ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
+ {
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
++	u16 num_queues;
+ 
+ 	*num = 0;
+ 	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
+@@ -41,6 +42,14 @@ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
+ 	if (!(*num))
+ 		return -EINVAL;
+ 	*index = vp_modern_avq_index(&vp_dev->mdev);
++	num_queues = vp_modern_get_num_queues(&vp_dev->mdev);
++	if (*index < num_queues || (u32)*index + *num > 0x10000) {
++		dev_err(&vdev->dev,
++			"invalid admin virtqueue range [%u, %u)\n",
++			*index, (u32)*index + *num);
++		return -EINVAL;
++	}
++
+ 	return 0;
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025655.17892-1-physicalmtea%40gmail.com
+2.43.0
+
