@@ -1,65 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302876;
-	b=C5ER1xLyGTKItyQ6qz6uAPmix+yG2xMqwZW+3rCIN0/cDHuuqaVYhtEDfNpKtcsxxmer
-	 zkEKoWvxWLhRWVqFQ1Dg7U5jt2H8vEvGr+x3vLmwmkUYCUJqx9jlL/0h6+x7gevu/9C+7
-	 kPX8gdbz1y9lNk7dYMecztskDE0poaC+F3JIp9w50bLpAYxNBJSYVwDF/tJP0ir2S7itD
-	 xzTURRjmY2ge1HYPCb/xF+XCQiILffz/rq3ktKbn4KkrrA10Pj3eDHiCXcl/nnJXirTTZ
-	 xe33EQDFBKEcQagaCmD/YWcDwxfhW/zu25FZXXWW3KMC3pzE/PJhWHjFyRZXrfZ+0kg==
+	t=1797303170;
+	b=fo6AEb7BpEDFkhwq7BskBGRUUKa1yBo+ly/aTC8/rUEmgAZLkjfkA4/DQ3txgF1rVsb6
+	 Bg379qX/OHWLk4VJHe9czRcDED6+3ot/Y+2PVAlGtRpc23P3HJOcLet1qomJc9TO4AE9/
+	 qwKYLPMVWGOwkiiLgXaJmnfj0IhaFRZpblcGgCSmui/0rzoU5qgijMAQOANBO5KjbyqCU
+	 W0xUlzWNW0DgQSGGHhVUf994CAwGmWt27WCC+ZbvjOQDjQbo7Im1Zo440BlcYOVGSMgO9
+	 g8TNI+/DjLAF/wKKU14b4d843UE3QUiXpXxEQcEOc93n4MfeL5MMc3YvrppN8fo4yNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302876;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=aGvDnSP+ZBAcwdCO+W+1xlx0k7WxKKrQ+5Zucxf0StU=;
-	b=PpOhM4DFeE+2KBGbOX8Fs+V9T4GXUHrzQvxwFeUaIlU8pilwrXEKsAzCo7GgT8LuMPmu
-	 ckbs4YSNZd4PY5L+/527Ov7xVXaTdnpy/kNjWUZw640viaaKorW5/232RpZBdGlmFz7i3
-	 lDr0GMM+tWY/6O77QCj/3x+arX3cyoIVYyTwqyA7NimiFJUBNoIGUwZK0BTksGeHsiLcs
-	 CQ5OhvsAIkwZAkej/9i/UqmZLcvtY20mJJyU0D+PP83ozkvDsSZoMpl0EUrz3G1BgdscK
-	 ymd8uNxmPEzLKqpKoKHXkV+zDkr5GH4RgG3TWYlUEQFVXHXBf3o+m2aG1r3CS9uufiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303170;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=lnGQ1q3xiHD7u9nAAHtzlQc+Nueo7hcGdnTKiZYrW2tcBpRO6NevhBKChlZGSe6Dbjt6
+	 un/OPIuK+yikMa+9H2BpS4Sr4ZGyFM8DWXc0kdVjly5JzCByrJLDBxQU4RvrgeWow1ltF
+	 QALMNKM5BSz4bA1XeCJIAEQgs56kGdDU2oFSzAEB57QEJPRCqY2pyW7H6kkzFh90eLTt/
+	 ENMYkC4HKXO2agqMctszrzGvcB4EUkUzo+39U53m/uyp5QJSSfIv8yoEV50a2T+raxNlg
+	 ew0KOvgD7ZZk6LaVJvNFJ3Wlg4wX1I2JfPXfmAahze7qrgfyTofYHICepxm2GFiqXeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=iZ2d3riz;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkiNAip8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776B9606A31D
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 02:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 776B9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D72D606A31F;
+	Tue, 15 Dec 2026 02:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=iZ2d3riz
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF020iA2327504;
-	Mon, 14 Dec 2026 18:47:51 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=aGvDnSP+Z
-	BAcwdCO+W+1xlx0k7WxKKrQ+5Zucxf0StU=; b=iZ2d3rizoGtxZTdi30TXrCuWf
-	wwM8qkuiyPk0pt0LyB9AHMI+jMFFzjvFRo6IurARSUVZXgkB+4aPJYCQDIzAMXug
-	BE4OJtHuxlO4OMs5E2LxvliBmEPOdGHI5KJwfCSXBWPnrhN/kJ4l52oYxSC2zesa
-	dGTu7lZtLmOvvZ1IaLZavirdJ0GtV4940Gpk9SkzpI9dQhe9s1hH9LscgPibPwjr
-	FuhjAvwq22wvtuwaBL4wTex8hxfVqoAtlG0kRTcQcMaE2Ah0GxD7ulbM9YIQzVLZ
-	QawtL74kmOLCdjoPnPW+fhP5HMfLH9E3nk3wgOi2PLiBquLKkJTOS/8yfeN7g==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh6eknpsc-3
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 18:47:51 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
- 2026 02:47:50 +0000
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 18:47:46 -0800
-Subject: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state in
- reset_orphans
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkiNAip8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C181F00936;
+	Tue, 15 Dec 2026 02:52:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303170;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MkiNAip8ZVHc66jttC9pBJ9qaGWmhP1H1+islQDDbL+UtiK5l3byzWqub0Auahbh3
+	 rZxLUQuU+l9zOXtDYtHvZGSq6P3RWWqIlqoCQV+FAZCKUfHBSlleYun+Dc4GtPgH5R
+	 tUA95pqlz+kF4cDjZjjD4BWwYAV7ZMbKCXiIh+BoBbI1Fzz4sT2rX3rV5De6zLBGuR
+	 HpB4wECXCbhBqb+ZvyNxj9q4RVxRhWdx1xKo/Sa7byMC0tqGLTFkpikdOTxmzF2DiD
+	 RwBcLuAJ114mQbLLQng6kO9K5TMZTnEOnrIcV/pCezBDHe8fj1mHB32KTY+3R9CAib
+	 VPQWWGIhHXtzA==
+From: netdev-bot+sinfo@kernel.org
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+Date: Tue, 15 Dec 2026 02:52:49 +0000
+Message-ID: <179730316909.3294.2093993072176788996@kernel.org>
+In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -69,85 +68,26 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-X-B4-Tracking: v=1; b=H4sIAFGqIGsC/x3MQQrDIBAF0KvIX2dAYyrUq5QubDKts9HgDKEQc
- vdC3wHeCeUhrMjuxOBDVHpDdmFyWGtpHybZkB1mP6cQoqejdjUarGzUx15LU1IrxlTuryX59RZ
- jSJgc9sFv+f7vBxobntf1AyrJy7xwAAAA
-X-Change-ID: 20261130-vhost-reset-orphans-state-a9b460c53316
-To: Stefan Hajnoczi <stefanha@redhat.com>,
-        Stefano Garzarella
-	<sgarzare@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>
-CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
-	<pabeni@redhat.com>,
-        Bobby Eshleman <bobbyeshleman@meta.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMCBTYWx0ZWRfXynKZ8ezY2iO+
- JygKsd99rrwynyuShNFF21UwaiYjepgtcL3rPF3vteDINBE3iaO7YnZWAU37pb7/0dp5Gg8SJU0
- TG6nSNFqNVK/NXRVYtLrnuSTVyQWI78=
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b20aa57 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8
- a=M905cZCzUW-1RQNOmxcA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-GUID: oiTvTisLQP_TGrL8tj0ilgGnYoU0jZIx
-X-Proofpoint-ORIG-GUID: oiTvTisLQP_TGrL8tj0ilgGnYoU0jZIx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMCBTYWx0ZWRfXzKR5WeUO+l2H
- jR+VPOOPNWs1cAcG+qDYGj71U4L0IkF805Q0l3rdw5KUI1XjC877GBYOD7Hj4qCb88QRrfaZbrM
- bC11Gf41it/4MWiweY54eiRvsuMjNqaLy394rOnbZPUjb5CN5BgeIgoH6YOgrXsXvs9nMsSHOuq
- MSGXFQaHsG1lQnYb2aQUWes7OwcXbrRGn6qgoOCNn3Lm6K5+sp9J/M/D8uBzzf7KcEMfUM7dgTX
- +UHOjV3s7zEEWN3527vGlKLUjfTQhx7jiXMFi4DBnCuQq5Bq+IXil0EkBuZ+ogTXBhLJQYXMa92
- nzCWB/nOG4hfwinEWeHdX0Sro185bMDtU/Be5Jeu/IzIg3nqR//5mnxcu3LkkVgxnOR/TKfNAtY
- Khfg4xmCSZ0btgVTdr5OUnL+q9rZ33a74t3kc49PvHHobkJi+MHz4EQO9FEZXAONuK0I++FFgo8
- 1BJAo5LFNFCBECdH2QA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
 
-Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
-vhost_vsock_reset_orphans(), which still sets sk_state to
-SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+Hi!
 
-Set sk_state to TCP_CLOSE. Like other cases of the peer going away
-(e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
----
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
----
- drivers/vhost/vsock.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-index 88a310390eb0..fd224f7681d9 100644
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
- 
- 	sock_set_flag(sk, SOCK_DONE);
- 	vsk->peer_shutdown = SHUTDOWN_MASK;
--	sk->sk_state = SS_UNCONNECTED;
-+	sk->sk_state = TCP_CLOSE;
- 	sk->sk_err = ECONNRESET;
- 	sk_error_report(sk);
- }
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
----
-base-commit: 533ec433efdc11196f438da90d683053a57257ff
-change-id: 20261130-vhost-reset-orphans-state-a9b460c53316
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Best regards,
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Bobby Eshleman <bobbyeshleman@meta.com>
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
