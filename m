@@ -1,103 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408731;
-	b=v8tmzmsur55IhZ8JbRC7kLuaztxHN8znc3tJ+mrU9W2FeoJLGXjXntqIN3Vsf/bBwvor
-	 /VxDPLJhLGoi5WnNTMNeAEe5LjaBQmmEL7Q26dC2p0Axe9Awl33gAFrgpC8ujODUqNOnq
-	 yI+znkgC4EADkVkbn1TiSXR3m43RkWITfed1cChH30Gm9ETbtxgAzCW/NIT28WLoqF5+D
-	 JETtdBgL3fJMkAuTrTqsdLkBSm+LOgslo6ebpcUhKfESDYb+bNsx83F29M2jH6SO5Tehd
-	 +Gpoa8/eIlMmxlx6R1RBgjD3R5lHbFeQRS58ULPkx35oSgiGkOXy641q67fBqELeSSQ==
+	t=1797408969;
+	b=ddlr6iR1g5unYdmCRtZa07z1eZ8Zs0gKLjLDjMlPvRZv2nNmgqjEQVh9tMdD7lwxfEhM
+	 J6fkFPFPNZ89qw3nKpZADePyoWqG0vT8JSxlyk1RfiO4vQBU2qRo9NLf6U76Sft2wSROU
+	 c1c1N+XNCRD7ZMvaNj1Iv91mY5AcFDkaEPjWj7rl44IFxgMrgc+Yc66yZtazTl5PH/pJG
+	 Jaybnoc1y0A1x5d1fth4ZlbY2SEyf9RVuG3Do+q2ucZIJrc7wTSw6+jdEuU4iuDLqKoDt
+	 lhCT5QtR1bwyZdB+O/sXz/iwmpoaBgcg88klfpTAxliMV5RVFtMjQhbuvPIzjCEdV3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408969;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=G+Xcy8hFasluYVzlxTdcujjTN6s4PJsNIkSKAra5Vgk=;
-	b=wiCnnsa3rkbtp2MF/Sp0PRSTwv/Qj21mKJ2XfqT7QoZQODuWqqF/KmY0ZTmI8TvCnPF8
-	 orayI35p2yImeejhYPgu/9/7CE22SbieX15B9BIJEmqH0wX4FPPF4GDt7uPnWigO8CIbE
-	 W1hPgmjqQmIa/bNSJ5UH64ATz1dl/SvMNwXk0AWsB9up0wjk0ron6Jxfw3MJgRVbqNNMJ
-	 SRilyWDnuZrcrts8feSkpM3PFRV9i8RsrwPVnw/RZ2k3iratZADPWsR6jElgfou3Dxwjs
-	 8tjQGfQWSJ72eUbxYFknCFAITFTqOF8xoa3IqwrXASMSNH7JbDdv3o0Hat3fVukLGIA==
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=zVQBqvFoWITekjQzJUrsM7toraShLPvf4sVaJX73t4o=;
+	b=A34X1rpo8Ibm0U6QDQuMRWSbJMADtkj1N7X/iriWph2okD+iG/umNZsgS6SAxfl6PipK
+	 f+3KRNJLaDAqURrNhKCq3Ud99yFYOUyQsL/7iWCchtAT39Op/VnMfw0Nskpkoa8Zv7GVV
+	 zH0LUb3AxhcreaOTlUQOQ+Ut6FP+WWZhTklj5cwHMX3+OOhGSW9C1lCWfaW2SESWxFo1a
+	 J7+9r7vJIVs5I2K5hl9qJGap7f6xr+cA25v31+K/reRL6lPUlRfSNWL2FXKg1xsVbALUv
+	 Ar29Z+aIuT8D2+H2AMPTfv4zyKEO/pGP81DiEhKA7v0gUoEteViJduZUkdS6Xcj/nsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VyBOyfTb;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VQAZONIB;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936C3606A691
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 08:12:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 936C3606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E6A606A321
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 08:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E6A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VyBOyfTb
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VQAZONIB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797408729;
+	s=mimecast20190719; t=1797408968;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=G+Xcy8hFasluYVzlxTdcujjTN6s4PJsNIkSKAra5Vgk=;
-	b=VyBOyfTb/L8jhCG85U70W8Kv9cnO2gz18tz2090Y3OI6zCKmMJ/5S+ZT3cI8T8rJFXmyxX
-	ThMtxfKE8FIRazs9aduV76Lg3d9yFtBwmAzJywjaARwcLtn3gUaxfNKfkITh1yCfetHEJS
-	p18vX0R8tH4gAW+weWHNBV+oTzYpjeU=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=zVQBqvFoWITekjQzJUrsM7toraShLPvf4sVaJX73t4o=;
+	b=VQAZONIBLBO3OkNtpjD6DXFpMpWdB1sTLcAyZC6pIDacvl1Dt/fpjwCoLCXKOFzKJCl/hO
+	IeVlAdBfmSFeHKxclb+90PO4vaZFXws4zeu238jSkNPof7MrJK+rtPFYKcKet+L0MiN2Jd
+	sRnEhuAAcNXPXm3PHJuq1Vu6v0kB9Tg=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-265-70B1wYf_OmSgwzUi5C0YIw-1; Wed, 16 Dec 2026 08:12:07 +0000
-X-MC-Unique: 70B1wYf_OmSgwzUi5C0YIw-1
-X-Mimecast-MFC-AGG-ID: 70B1wYf_OmSgwzUi5C0YIw_1797408726
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso1414103f8f.1
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 00:12:07 -0800 (PST)
+ us-mta-134-IQ0n5ssmMxiYRD2qIf53og-1; Wed, 16 Dec 2026 08:16:06 +0000
+X-MC-Unique: IQ0n5ssmMxiYRD2qIf53og-1
+X-Mimecast-MFC-AGG-ID: IQ0n5ssmMxiYRD2qIf53og_1797408965
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbc325f62cso10226985e9.2
+        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 00:16:06 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408726; x=1798013526;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=G+Xcy8hFasluYVzlxTdcujjTN6s4PJsNIkSKAra5Vgk=;
-        b=d5GBTDOQ0UFpunXPQjHctZ7TZFUxfcKs8tQV/ynzAlhaKJJdK3fVie1Bt21BpB88ui
-         5qkL+AvZ3pXMZK7DA9w3N2GCZprSlbvNoloYfC11WKGFx6dJvYUuKGFrB+UUgitRYzKP
-         Kda+FQcVHML4GMME+MrGHwgjsZYbJ6/e0opigtAR4bephLQU5AYAj1JcHXoTZ2exqYmi
-         1iXAvuP9/jtODw34gqXV9wrFSgiJ3GkN84M4C6iB7428O9qqZWkpZ/Vc7pIpljxzQqkV
-         V7/G+qs/yIMfcKbicnNkV8YlbmlW4CSZnysfvFk7xNSKERmFTXTtQeLeKWqGNRYZR07J
-         MzHw==
-X-Forwarded-Encrypted: i=1; AL+hErFzjJH0YoFbV5Ua353p40I+SQzPgGrJls6QrsiJjaPN7mgf8iXhn2SQuc4WFKaK3i9gdxeX+e01YVLxkvPhYg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFbB5cfZ75zBme2orbhWRH3QF1VmH2yoq5jfBbpOqU8qfPMfsdT
-	TX3P7VQL58gXZoRlQ8LM/mEEj3Pi0Ua5uv9ytz7niIg6p3aq5XrACEHcBPHov6IJy6y7Af/Rvm7
-	9omWO6h+77cuqbMTa5s5Tnvi6cBSwnARJq5dMH2omWRKKQ1Inj2nEYiVXydHUs6lOkjlb
-X-Gm-Gg: AZFdTZcvSg2xkH7Fd3c6ykKyONjJFFFE072pZSP098GMjv7xsN/eI8e+YfYaZ7Dg+aK
-	34dKqsJR6gxLcCY3LYrFeRIDPmmTKVDhfGR5smzp03WmknIi9HfPKGmwYQNDt6X5gXitxmwSQYF
-	wgj/ar4tCpGa+5Do6jYl0QkJeXDkdU4IRaGjlTJCI1XydJO4255v8TVLx1MjUrdzQScc5P4k4p3
-	nWHNtaNWYlzSCkxLjptmZqI6l8NNQ/pKzUNbVDXPCk6cILBgs7g28nc8yBSFVU9mUULiseJfYjx
-	dT8sJA+ehOMP/lYV1ZA8IhQvXUx9Dg+Dns1YmdB8NthZCfeCjhqZXGCX3snaeX+IC0dK5ehzGFp
-	TAdvaOnJ/UyZAG/XY+HxbzQQ3AezrY74dnmfwDuoG8vAaLjVGn0FYheSInFm+Ww==
-X-Received: by 2002:a05:6000:26cd:b0:4e4:e549:2317 with SMTP id ffacd0b85a97d-4ea7ecd26bemr2539485f8f.10.1797408726410;
-        Wed, 16 Dec 2026 00:12:06 -0800 (PST)
-X-Received: by 2002:a05:6000:26cd:b0:4e4:e549:2317 with SMTP id ffacd0b85a97d-4ea7ecd26bemr2539413f8f.10.1797408725842;
-        Wed, 16 Dec 2026 00:12:05 -0800 (PST)
-Received: from sgarzare-redhat ([94.32.41.25])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e8c5sm3961350f8f.18.2026.12.16.00.12.03
+        d=1e100.net; s=20260707; t=1797408965; x=1798013765;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zVQBqvFoWITekjQzJUrsM7toraShLPvf4sVaJX73t4o=;
+        b=YsWWtfywtKqzTkqkQSGGNmJ80F/vY4ociTL8QL9uFQy8kcX5mVIrSm+vP7fwy+FUP2
+         KxJG9nnywRlLR6xd6/9yAwsM8X21iHwtiop+/6UYBLPpveqvGgq1HuHB17f0Rymn0Ijs
+         +KKv/y0mi+8z2PzDCJFoPo2CSZRw2wBTu4p6i1H10zCSg/2QWySKfq3uJDucWJabXyjc
+         HnwAP0PYzt3LpbqMrpbvpt7RTFqGqxGoHocB9Kw+kWpDt/wEllG6knKQobq+kNfTik3V
+         eUTpk6b4pwcbgfIc5P7v9dldgGufLtXIf7BpnRAcLqQqHVB18qkYauUTcvzWH0QAAOTT
+         S/Sg==
+X-Forwarded-Encrypted: i=1; AL+hErEHY2A7xkWslM6Qg3T4e5wBdP45MJwJh82UsaqZEvU7Nmr5Z88hGx5Oy6IIboacIrVKewwCGjBR4jjw5PF1sA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFh6FSjRuPnR/ZzjYEGKJRm1urVrtvb6N8NfbDs3npsR/7c+sYo
+	B5YCxlJedJRpgbyhoiT2r6+CiAn1FqPTtxY2XD0mfiGN4Vwc0iAemUtJzZIklgDPi+4kemvg8cT
+	Xfg6+VwU5wP0dDIJ/un2Yz2PJZcV2DpHdKVC2XSV6qi176AGGrgGt1HxOuI5CP6g0td9k33r9JH
+	jI
+X-Gm-Gg: AZFdTZeu6kYFtZzfntIz5UlRRnLH0/nG/noPqAP1AL9sXKXXJ6zvPmQTI2U3tKyeZyr
+	wp8qiWXMCKeaQouxydwD3nlbSStSoxvDqNIuDE4mDhN/ueVwuKqN+qmki/qENzUn/fYTx/GzCaZ
+	On2wvvknGF2wEEgyL6/BMJ3yWSTn6VAWSu6ChihQDxF6KHf4e3i++7f7ohv7TK5QQ1DVFtbtRvr
+	a9UMmZVNk50x/g/W9hazM3dzQ3PypS+meCnpjh3wYTlLhglmkxvnFpX7x6ADVktCz8shKade860
+	tiZSmYoe9X94iUSFY1r5Ij4SVafv50v6vk2zfivqiiblOktE/b5OqY1eIGJNG5Ux89bgS8Jn0yI
+	jXjgnTIaA/qaQHoHG56bMWcSv8DNfsL4qfVLRqhfbQfizQVTdPR7z
+X-Received: by 2002:a05:600c:37cf:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bd92cfd1e7mr34370585e9.10.1797408964929;
+        Wed, 16 Dec 2026 00:16:04 -0800 (PST)
+X-Received: by 2002:a05:600c:37cf:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bd92cfd1e7mr34369795e9.10.1797408964246;
+        Wed, 16 Dec 2026 00:16:04 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm4059532f8f.10.2026.12.16.00.16.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:12:04 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:11:59 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: sashiko-reviews@lists.linux.dev, Michal Luczaj <mhal@rbox.co>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>, kvm@vger.kernel.org, 
-	virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, 
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-Message-ID: <ayJGHRVDJ-4Q4jwv@sgarzare-redhat>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
- <sashiko-outbox-271911@kernel.org>
+        Wed, 16 Dec 2026 00:16:03 -0800 (PST)
+Date: Wed, 16 Dec 2026 03:16:00 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Li Wang <liwang@kylinos.cn>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	German Maglione <gmaglione@redhat.com>,
+	Vivek Goyal <vgoyal@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, virtio-fs@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2] virtiofs: fix lost reply due to unaligned cache line
+ sharing
+Message-ID: <20261216025140-mutt-send-email-mst@kernel.org>
+References: <20261125093908.48619-1-liwang@kylinos.cn>
+ <20261216031939.9219-1-liwang@kylinos.cn>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,170 +110,116 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-271911@kernel.org>
+In-Reply-To: <20261216031939.9219-1-liwang@kylinos.cn>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: udeZv5GTl7dPCyUJ263vpHH2_i_xc9-GwBTrVBHZnRo_1797408726
+X-Mimecast-MFC-PROC-ID: OWdo6fTj9tzKodDlfbz5RUQ1T-InXVRTBJydA_qquTo_1797408965
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 02:48:02AM +0000, sashiko-bot@kernel.org wrote:
->Thank you for your contribution! Sashiko AI review found 5 potential
->issues to consider:
->- [Critical] vhost/vsock: TCP_CLOSE in reset_orphans bypasses
->  vsock_connect() guard
->- [High] vhost/vsock: missing Signed-off-by trailer placed below
->  tear-off separator
->- [High] vhost/vsock: TCP_CLOSE in vhost_vsock_reset_orphans() strands
->  rx_queue data
->- [Medium] vhost/vsock: sk_err ECONNRESET with TCP_CLOSE causes
->  inconsistent recv/poll
->- [Medium] vhost/vsock: lockless sk_state write races with recvmsg() and
->  sendmsg()
->--
->
->commit 00e46cb89929cfb3e748db26cce5bf552e669d92
->Author: Bobby Eshleman <bobbyeshleman@meta.com>
->
->> vhost/vsock: do not use SS_UNCONNECTED for sk_state in reset_orphans
->>
->> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
->> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
->> vhost_vsock_reset_orphans(), which still sets sk_state to
->> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
->>
->> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
->> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
->>
->> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
->
->[Severity: High]
->The Signed-off-by trailer was placed below the "---" separator, so it
->was stripped from the commit message when applied.  Move it above "---"
->alongside the Fixes tag.
->
->> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
->> index 88a310390eb0a..fd224f7681d92 100644
->> --- a/drivers/vhost/vsock.c
->> +++ b/drivers/vhost/vsock.c
->> @@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
->>
->>  	sock_set_flag(sk, SOCK_DONE);
->>  	vsk->peer_shutdown = SHUTDOWN_MASK;
->> -	sk->sk_state = SS_UNCONNECTED;
->> +	sk->sk_state = TCP_CLOSE;
->>  	sk->sk_err = ECONNRESET;
->>  	sk_error_report(sk);
->>  }
->
->[Severity: Critical]
->Can setting sk->sk_state to TCP_CLOSE here bypass the once-established
->guard in vsock_connect() and corrupt vsock_connected_table?
+On Wed, Dec 16, 2026 at 11:19:39AM +0800, Li Wang wrote:
+> Currently virtio_fs_enqueue_req() maps fuse_req::out.h in place for
+> DMA_FROM_DEVICE. The object comes from the fuse_request slab, created
+> with alignment 0, so the allocator only guarantees ARCH_SLAB_MINALIGN.
+> out.h is 16 bytes and therefore shares a cache line with waitq.
+> request_wait_answer() updates waitq while that DMA mapping is active.
 
-This seems fixed now that we have a2966c7be52f ("vsock: only undo 
-SS_CONNECTING when connect() fails") right?
+and this sharing is not allowed by DMA rules.
 
->
->After VIRTIO_VSOCK_OP_RESPONSE, virtio_transport_recv_connecting() sets
->TCP_ESTABLISHED and inserts vsk into vsock_connected_table.  If
->vhost_vsock_dev_release() runs before vsock_connect() rechecks sk_state,
->TCP_CLOSE misses the guard and resets sock->state to SS_UNCONNECTED:
->
->CPU0                              CPU1
->vsock_connect()
->  schedule_timeout()
->  (OP_RESPONSE sets TCP_ESTABLISHED,
->   adds vsk to vsock_connected_table)
->                                  vhost_vsock_dev_release()
->                                    vhost_vsock_reset_orphans()
->                                      sk->sk_state = TCP_CLOSE
->  if (sk_state == TCP_ESTABLISHED ||
->      sk_state == TCP_CLOSING)    <-- missed
->  sock->state = SS_UNCONNECTED    <-- still in vsock_connected_table
->
->Retrying a non-blocking connect() on vhost_transport followed by
->shutdown() clears SOCK_DONE while vsk is still linked, so a second
->VIRTIO_VSOCK_OP_RESPONSE calls list_add() again on vsk->connected_table,
->corrupting the list and leaking a socket refcount.
->
->Retrying connect() on a different transport frees vsk->trans before
->vhost_vsock_stop() and vhost_vsock_flush() drain in-flight TX skbs,
->causing a use-after-free or NULL pointer dereference in
->virtio_transport_consume_skb_sent().
->
->Because sock->state is back to SS_UNCONNECTED, listen() also succeeds
->while vsk remains in vsock_connected_table with a transport assigned.
->
->[Severity: High]
->Does unconditionally setting sk->sk_state to TCP_CLOSE here strand unread
->data in vvs->rx_queue?
+> 
+> On a non-coherent DMA path, unmap of this partial line writebacks the
+> dirty cache line and then invalidates it. The waitq update stays, but
+> the reply the device stored in out.h is overwritten by the previous
+> contents of that line. Those contents are still the initial zeros of
+> the header. virtio_fs_verify_response() rejects the header, and the
+> request finishes with -EIO.
 
-This seems introduced by mistake when we switched to TCP states.
+I'm not sure there is any guarantee the waitq update stays, I think
+invalidation can corrupt waitq in an arbitrary way. It just did that in your
+emulator.
 
-Should we do something similar to virtio_transport_do_close() and change 
-the state only once nothing is left to read?
+> 
+> A virtio-fs device with cache-coherent DMA does not require that cache
+> maintenance. Losing the reply requires the device to write the buffer
+> through non-coherent DMA.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-41eaaf0f-0eb9-4809-99cf-5f83439eb848
+> Signed-off-by: Li Wang <liwang@kylinos.cn>
+> Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
+> ---
 
->
->In __vsock_connectible_recvmsg(), sk->sk_state != TCP_ESTABLISHED with
->SOCK_DONE set returns 0 (EOF) immediately without draining vvs->rx_queue.
->If a guest writes data and exits before host userspace calls recv(), the
->buffered bytes are lost while SIOCINQ and poll() still report them.
->
->By contrast, virtio_transport_do_close() only transitions sk_state when
->vsock_stream_has_data(vsk) <= 0 so queued data can still be read first.
->
->[Severity: Medium]
->Does leaving sk->sk_err = ECONNRESET here contradict the commit message
->and leave EPOLLERR permanently latched?
+Given you kept my Reviewed-by - changelog?
 
-Pre-existing?
 
->
->A SOCK_STREAM thread already blocked in vsock_connectible_wait_data() has
->passed the sk_state check, so sk_error_report(sk) wakes it and
->__vsock_stream_recvmsg() still returns -ECONNRESET rather than EOF,
->unlike VIRTIO_VSOCK_OP_RST which does not set sk->sk_err.
->
->Meanwhile, a post-reset recv() takes the TCP_CLOSE early exit in
->__vsock_connectible_recvmsg() and returns 0 without consuming sk->sk_err,
->leaving vsock_poll() reporting EPOLLERR indefinitely.
->
->[Severity: Medium]
->Can the lockless write to sk->sk_state race with vsock_connectible_sendmsg()
->and __vsock_connectible_recvmsg() and return spurious -ENOTCONN errors?
+> Verified the issue and fix using a helper script that extracts the actual
+> struct fuse_req layout (offsetof, sizeof, alignof, and ARCH_DMA_MINALIGN)
+> from the kernel build configuration and simulates a non-coherent cache-line
+> writeback ("dc civac") when out.h and waitq share a 128-byte granule:
+> without the fix, a dirty line on waitq overwrites the response header;
+> with 128-byte alignment/isolation, the header is preserved.
 
-Ditto?
+Except...  how many people run virtiofs on hardware in non cache
+coherent way?  None at all, right?  In particular, things like
+endian-ness will be broken... So the question is not
+this scenario, the question is whether this somehow triggers with
+a bounce buffer for confidential.
 
-Thanks,
-Stefano
 
->
->vhost_vsock_reset_orphans() runs under vsock_table_lock without
->lock_sock(sk).  Previously SS_UNCONNECTED matched TCP_ESTABLISHED, so the
->store did not change an established socket's state, but writing TCP_CLOSE
->now races with lock_sock(sk) holders:
->
->CPU0                              CPU1
->                                  vsock_connectible_sendmsg()
->                                    lock_sock(sk)
->                                    peer_shutdown & RCV_SHUTDOWN == 0
->vhost_vsock_reset_orphans()
->  vsk->peer_shutdown =
->    SHUTDOWN_MASK
->  sk->sk_state = TCP_CLOSE
->                                    sk->sk_state != TCP_ESTABLISHED
->                                    return -ENOTCONN  <-- instead of -EPIPE
->
->In __vsock_connectible_recvmsg(), the lack of barriers between
->sock_set_flag(sk, SOCK_DONE) and sk->sk_state = TCP_CLOSE also allows a
->weakly ordered CPU to see TCP_CLOSE before SOCK_DONE and return -ENOTCONN
->instead of EOF.
->
->Because vhost_vsock_dev_release() calls vhost_vsock_reset_orphans() before
->vhost_vsock_stop() and vhost_vsock_flush(), virtio_transport_recv_pkt() can
->also read and write sk->sk_state concurrently.
->
->-- 
->Sashiko AI review · https://sashiko.dev/#/patchset/20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com?part=1
->
+> 
+>  fs/fuse/dev.c        | 7 ++++++-
+>  fs/fuse/fuse_dev_i.h | 7 +++++++
+>  2 files changed, 13 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+> index b198cc729cba..6ac1cdf15a21 100644
+> --- a/fs/fuse/dev.c
+> +++ b/fs/fuse/dev.c
+> @@ -2340,9 +2340,14 @@ static struct miscdevice fuse_miscdevice = {
+>  int __init fuse_dev_init(void)
+>  {
+>  	int err = -ENOMEM;
+> +	/*
+> +	 * The DMA group on out.h raises the struct alignment to
+> +	 * ARCH_DMA_MINALIGN where that exists.
+> +	 */
+>  	fuse_req_cachep = kmem_cache_create("fuse_request",
+>  					    sizeof(struct fuse_req),
+> -					    0, 0, NULL);
+> +					    __alignof__(struct fuse_req),
+> +					    0, NULL);
+>  	if (!fuse_req_cachep)
+>  		goto out;
+>  
+> diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
+> index a8eba46a3e51..aa817842ebd5 100644
+> --- a/fs/fuse/fuse_dev_i.h
+> +++ b/fs/fuse/fuse_dev_i.h
+> @@ -12,6 +12,7 @@
+>  #include <linux/wait.h>
+>  #include <linux/workqueue.h>
+>  #include <linux/fs.h>
+> +#include <linux/dma-mapping.h>
+>  
+>  /* Ordinary requests have even IDs, while interrupts IDs are odd */
+>  #define FUSE_INT_REQ_BIT (1ULL << 0)
+> @@ -90,11 +91,17 @@ struct fuse_req {
+>  		struct fuse_in_header h;
+>  	} in;
+>  
+> +	/*
+> +	 * virtiofs maps @out.h in place for DMA_FROM_DEVICE. Keep that
+> +	 * header on its own DMA granule and start @waitq on the next one.
+> +	 */
+> +	__dma_from_device_group_begin(out);
+>  	/** @out: The request output header */
+>  	struct {
+>  		/** @out.h: The request output header */
+>  		struct fuse_out_header h;
+>  	} out;
+> +	__dma_from_device_group_end(out);
+>  
+>  	/** @waitq: Used to wake up the task waiting for completion of request */
+>  	wait_queue_head_t waitq;
+> -- 
+> 2.34.1
