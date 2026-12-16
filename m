@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451599;
-	b=HptKLSCmgDDMb4xsnVGAi0CDRrHtET+Y9AxjYJ9TmXcg7ruX4iF7FphDiMq3Jje6slF9
-	 2SYvgDCYDclc1Lq7ANoId2fLF9hOKlXU9nkGfb/Ps33Y/c9ZGAlJIsC/dDR+pKDgAcsHc
-	 8Y66Xygs4RRIxVNkkAtKDrw87u9PbNV6RFVzEEkLYluYj4ewRVpQ+F57bho8Ll5ird72+
-	 uzRP/FYBeIFz2Q1lKj1QQucnOqloWwEhsTpfceLpG/BfrMzWIMQ9t6dNAGloUeXKATs/V
-	 21dWzOGwohhBSBUwNBYPnAu0kTbsQowVDchPKhIxoR7MUG4d7/Po4gkStV6Aodijgwg==
+	t=1797451972;
+	b=DEBfbY2OARubt/OOSl8LG/4ClEfUd7nr4NvxJmbP4tEy8gAJDGw5Fd0QjC3oa6+8LQEt
+	 I62HRL3fgGBTPuQQlA1mNZhrQD9Et3PYu2/cwjK7yr1JkQ5LrGdM9Q5tVZfMLn1n9QrGe
+	 OpMbPW+xbLb0DOyD2ghZT0VAd3gPKGvnwcOi66IlV0+UwWs0HYFK+xsWqdz6uz6PM/cE/
+	 WonV/U5fFMGuiW3PO6YtN95rx9S9ypHYm/2pQtJkzXSFPneh3cJeSn5X4BAZzdDPBUr4P
+	 1x1A/AxQz58i7+8yYQP7ijHN2fqOwQMOmaIke1bIVvfLAMHSs8mONm/KdPBfw6U3YLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451599;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6lUTWYgUjCq6oNT1ZPe+btllPgrJ3j9VVRy0YTmIVJE=;
-	b=LIiMNCjuRzXrQV08qwmNyft5JO4a1ebWC7p8bIYcMvu7+YS6BJ2XO4q+qWUfRlUzww6i
-	 doSYOCIorutAiF7k+EWGW2dLQWkkBsx3V8OnmwliY3oQeF6Lq82NBqxiETCLzuBA5l9Ph
-	 8KsW19YwDM1zqMhXuy1YdsgCzMHHIHWf6ZTgKeNh3kS4C64qzIktc8g9BqLqMvAcEtYDI
-	 mjp8rkSiORI9QXZd4uxQ3AK1R6Pcd+vnnw0vL3oKGpePqE1wEFOCOHReZZc2gNwn/ZiPs
-	 59DwGA5S9xF9uAOPi0/yjiTWZfnlAqxDmUFUqWE11jhwLQ3Haox0uXHxuZPvHSvEvMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451972;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=txf/cm8SaVaNCple8rie8CtlFpPPfnjZYuQb0SQoiEg=;
+	b=NWbw/Epk0QOjLwAWQWtwtaAcCK+pN6NT1CMz43et7muq011BVhCsuL0p9R83DOhRiMvE
+	 7utecmFhEPrlpe1ruCQ+S/ol06NUFPahnbmpis7husclmi70EzRGW9KHOWgjvDRkS2LiS
+	 G8r8avYyHLVORFpCB2hOzYpA3O/6PSC9uzVJkPGzUzmb5qFBZpbesVGaxLx5DlFdvdPV4
+	 oriQB0Z0bgG8Ky+RjtI5rI93Xfr6wvsfZhs3wvFXrCcTVfDizLUJrB61CPoJ7sjJXtBel
+	 e+1mWmMM9kylxRsflLk1mbhu2N+ikhyLGlzj5BPZbbiG531g9MInsjwuidOKgRUFecQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5weuSo4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYv5i8rD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26014606AC49;
-	Wed, 16 Dec 2026 20:06:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46554606A695
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 20:12:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5weuSo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDDC1F00936;
-	Wed, 16 Dec 2026 20:06:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYv5i8rD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB761F00936;
+	Wed, 16 Dec 2026 20:12:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451598;
-	bh=6lUTWYgUjCq6oNT1ZPe+btllPgrJ3j9VVRy0YTmIVJE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V5weuSo4aGw98EUa1XW9S9UE1WRaMHssjU1GE7fqwmXWFprVkFsGxienaCT3cKaBP
-	 e06zazDG1IFtkBG/Bgur3kkyBLp0R917zEoAA2XwFVxqzBGxbzLkJXJsl2TRgWIvvW
-	 etuGzVxOaoON474s/yBX//NEPYiGxncRZPHQWWxJAU6ch2ubh7eNAjjEevED3zBG+q
-	 f1ETnJlUSNeS1WtNXZTbweqWxqkcMeJNKdxvneL4Isa4FZlxC4SpzkAy5pCVgooMmO
-	 seTySqIYRPSlMV4sG7LMfb5D1whvg5g+FtCEInfNrdxC3Exn21mlgaVBoFBKsmK/lJ
-	 bdYAXBrMQuhog==
-Message-ID: <5cddc0b6-fb6a-4fb1-a8b2-22561a97b577@kernel.org>
-Date: Wed, 16 Dec 2026 21:06:33 +0100
+	s=k20260515; t=1797451972;
+	bh=txf/cm8SaVaNCple8rie8CtlFpPPfnjZYuQb0SQoiEg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iYv5i8rDMIkJGEYQozyDkctJVYg+iQbPNeTarzD3cP6EXAGiJiALNFYzl5BjQSTKs
+	 GyXXocYnqf/1pJkjaT3WPU9/fnw/bwdWXFylJkoarSQhX2Hu1hkmTmdnbnqVO0S6K2
+	 XpYY3B+/upQItpaLFYb54v05UOXEGOhY/ghVEtRnXG+0hvOfn4jbNEu6E52C5ZRkiV
+	 T3N9RrC7GM/Ri16MaLjVzmzfXl1m+A6TnsmJGYYi7olz9GEQWW4tGiPWEXPliYwrt+
+	 6aktIPJIlIPe23jomiuEf2DfhdI6l7z3Qa0t+Llz6iSQK0tmDcmuVCb+OKlJqUTbYQ
+	 +5Zs5cnp7CZeg==
+Message-ID: <sashiko-outbox-273803@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2 3/3] vsock/test: add test for SOCK_STREAM queues
+ over INT_MAX
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ryosuke Iwahashi" <ryosuke@ikotaslabs.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261215201143.1215653-4-ryosuke@ikotaslabs.com>
+References: <20261215201143.1215653-1-ryosuke@ikotaslabs.com>
+ <20261215201143.1215653-4-ryosuke@ikotaslabs.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -51,81 +62,110 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] virtio-mem: use bitmap_empty_from() and
- bitmap_full_from()
-To: Alessio Maroni <alessiomaroni0@gmail.com>, yury.norov@gmail.com,
- akpm@linux-foundation.org, mst@redhat.com, jasowangio@gmail.com,
- eperezma@redhat.com
-Cc: linux@rasmusvillemoes.dk, xuanzhuo@linux.alibaba.com,
- linux-kernel@vger.kernel.org, virtualization@lists.linux.dev
-References: <20261216184008.10246-1-alessiomaroni0@gmail.com>
- <20261216184008.10246-3-alessiomaroni0@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261216184008.10246-3-alessiomaroni0@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Wed, 16 Dec 2026 20:12:51 +0000
 
-On 12/16/26 19:40, Alessio Maroni wrote:
-> Replace the open-coded bit-search checks with
-> bitmap_full_from() and bitmap_empty_from().
-> 
-> Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
-> ---
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] vsock/test: server control_readln() timeout during unguarded
+  client phases
+- [Low] vsock/test: unthrottled SIOCINQ spin contends with
+  vsock_loopback_work()
+--
 
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+commit 591594a2fe1688f25205fe7308645671002bfca1
+Author: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 
-Thanks!
+vsock/test: add test for SOCK_STREAM queues over INT_MAX
 
-This can go through another tree, I don't expect any conflicts in this code any
-time soon.
+This commit adds a vsock_test case that queues INT_MAX + 2 bytes on a
+client-local AF_VSOCK SOCK_STREAM loopback connection and verifies
+MSG_PEEK and SIOCINQ behavior across the INT_MAX boundary.
 
--- 
-Cheers,
+> diff --git a/tools/testing/vsock/vsock_test_large_queue.c b/tools/testing=
+/vsock/vsock_test_large_queue.c
+> new file mode 100644
+> index 0000000000000..7226c82494dbd
+> --- /dev/null
+> +++ b/tools/testing/vsock/vsock_test_large_queue.c
 
-David
+[ ... ]
+
+> +	while (sent < before) {
+> +		unsigned int goal =3D sent + min(before - sent, QUEUE_BATCH);
+> +
+> +		if (sent && !memory_available(QUEUE_MEMORY_MIN - sent))
+> +			goto close_sockets;
+> +		while (sent < goal) {
+> +			size_t n =3D min_t(size_t, goal - sent, sizeof(buf));
+> +
+> +			send_buf(tx, buf, n, 0, n);
+> +			sent +=3D n;
+> +			report_progress(&last);
+> +		}
+> +		/* Limit outstanding work on the sender. The last checkpoint
+> +		 * also verifies the exact count just below the boundary.
+> +		 */
+> +		if (!vsock_ioctl_int(rx, SIOCINQ, goal))
+> +			exit(EXIT_FAILURE);
+> +	}
+
+[Severity: Low]
+Does calling vsock_ioctl_int() after every 32 MiB batch contend heavily
+with vsock_loopback_work()?
+
+vsock_ioctl_int() polls ioctl(SIOCINQ) in a tight loop with no sleep or
+yield between iterations, and each call acquires lock_sock(rx) and
+vvs->rx_lock in vsock_ioctl().  Because vsock_loopback allocates its
+workqueue with WQ_PERCPU, vsock_loopback_work() runs on the sender's CPU
+and needs the same locks to deliver the ~547 skbs in each batch.
+
+Across 64 checkpoints, this busy-spin competes with the loopback kworker
+for both locks and CPU slices, slowing the test and increasing the risk
+of spurious timeouts on single-vCPU or slow VMs.  Adding a short
+timeout_usleep() between retries in vsock_ioctl_int() would avoid
+starving vsock_loopback_work().
+
+> +	send_buf(tx, buf, 3, 0, 3);
+> +	if (shutdown(tx, SHUT_WR)) {
+> +		perror("shutdown");
+> +		exit(EXIT_FAILURE);
+> +	}
+> +	/* Loopback delivers the shutdown after the preceding data. The
+> +	 * receiver has not consumed anything, so exactly INT_MAX + 2
+> +	 * bytes are queued even if SIOCINQ reports a saturated count.
+> +	 */
+> +	vsock_wait_remote_close(rx);
+
+[ ... ]
+
+> +close_sockets:
+> +	close(tx);
+> +	close(rx);
+> +skip:
+> +	control_writeln(passed ? "DONE" : "SKIP");
+> +	return passed;
+> +}
+
+[Severity: Low]
+Can the server time out in control_readln() during the client phases
+that do not call report_progress()?
+
+report_progress() is only invoked inside the inner send_buf() loop with
+a 3-second (TIMEOUT / 3) whole-second threshold, so nearly 3 seconds can
+already have elapsed when a batch finishes.  Outside that loop,
+vsock_ioctl_int(), vsock_wait_remote_close(), and close(rx) all run
+without sending PROGRESS, and each wait helper has its own 10-second
+TIMEOUT budget.
+
+In addition, once tx shuts down, close(rx) synchronously purges up to
+2 GiB of queued skbs in virtio_transport_remove_sock() ->
+__skb_queue_purge() before DONE or SKIP is written.  On slow, emulated,
+or debug/KASAN kernels, the unguarded gap can exceed the server's
+10-second control_readln() timeout and abort the test with EXIT_FAILURE
+even when every client step stays within its own timeout.  Sending
+progress updates around the wait helpers and reporting DONE or SKIP
+before closing rx would avoid these false server timeouts.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215201143.1215=
+653-1-ryosuke@ikotaslabs.com?part=3D3
