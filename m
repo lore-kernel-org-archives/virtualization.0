@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432766;
-	b=kePKv5VZSKKcP6u5+D5qYaArxi1B8QeuuvHfvRY54a45nr7tly1EvdxHOpTsJeNOIFlX
-	 IFSkkesNNFCeaixYdgU8d3qVydIlhK4eNnVpMJsPiFUAkoMyLSERLa9+JhwhRfHGKDzzU
-	 671wzMjtFpf+4Ws1RLsm185Q0ORpQSCpdB4FLxNZPByuiiAfZsMRlcnDvkynabOJVBgvX
-	 lmdqrHh+rS8Bl0kUmRpQgd4PKTl41I/zM3VQ9So/hbcULtOjJoYpZ9l/D6YaWJR6tg+X+
-	 B6o0qxQnUfbg0NhOSK4RR1ZClvkoO6tmoHEVvOiTj6kFPRYCp/3W/Vk0QphOeAqK4rQ==
+	t=1797436791;
+	b=3raMoFdp/rxAdDT18da7bfnVofr3n6TQeFnyWSiopr3B5kzoPlmKRtuipTxewzqtGoxy
+	 8d/J2ZI5oNUtKPCItbyECjRfXfNcwRH36AWp13EOvoK9N8cKgpisnXyvdQAUCOU8H5tJA
+	 1u/3R9BACNYYzbthA7+EmULk3q9jezegWWWZMgZP3Vkx6eEFMh9D5MhCrpUviZwxw0p47
+	 iJ/VZ9u3lFIdSOsNxtjRVFzjkpb0N7nxDM2YczsyH0TIRGHP6U2lRFVlBwup9MhFmDd4U
+	 HrhHBrrByFuv4iWUbWNs80QUh/ler5VJRLg33VTBAgugdgsVVYqfgYJAJRBb92gFzJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432766;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pyVbClbREeWTetw3WclPEe4M5nAqiywzsGDFpGgqc1g=;
-	b=df+988YgudpZclSv6MpB3VVmKy2nZhuQQFhcJKniaG/8J/1YOxnmCVIKs180/ORDnrlR
-	 zdQy7PbfcYCRqESQym3tFH0npvtoeOh8nvuY/BZnDG+IGs4kL7DbW8f6hZwJlMGx/bhn4
-	 FAHA24B0IVSIIYp1U57jmVIPGYZiD1CJiHM1rM/oDm8mjfadCtCM+7OgUs6i0nG2ZJeih
-	 qWXYrX1QT2+OSKZum0sPE7uUl3uemNbhygxtCabM8qx9iqTQgiFWH0+3/fDiJj/EYocu6
-	 wtuXcEJ0Ffvn+34hSiONHEIkbWI4aSzI6oLHwu1gluLJDxNkgGIvAkR35fcK5iy8m2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436791;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=4WKBftlP82DpcoNiN01S3+R3/nKSlHOaeJ6Wcu5Rk/0=;
+	b=M1yGg6HAWYUqgr3U9Dw0I7PZJjrPobES7h7h1Z/mLv22Wkpzg+Svw50NXcX118rJ8iLY
+	 0stKUkpwj+NAQ7EBXzMMmJgqfDokZtea5scFrcQXvLLm+sVnSkIQEUGLV4lssSKhY9bXa
+	 8b9MWY7JwUjaog7jsaOHOigLeuNTw9szmkAYhZMCjvnvMbEfGSn4x25A1sgd6DDw+6UMo
+	 XdHehYKo/Wc0WXwP2mWd3Ly3VstKgaFhiHFY+D27OlqZnAT7DTAYMCcQl+gDK+ZYrbkjo
+	 /7qX1nj/IQrZOBXtkwbcdli97kw0PnC3DJBMaSTz6E+zr/VbOfhQQEgjQlyLXLyGglg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=F2t342hF;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8AB97606A31D
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 14:52:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AB97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/lVjdms";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B35F606A322
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 15:59:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=F2t342hF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=F2t342hFIgPt/DaXN6vA3cuFb0RKn/m+FwXC1XC6ZJfVc//9NotK2JWKqlhRTFV++8a/18vmSRVJ9
-	 5KeeSNrdSdzkn28zu6DCz2CRVz++uLPKAvtAbgsIKUI1HOxrjV4Y0zcRtBE3vZzE75IzyFej6BRebd
-	 /lp4tTo2vd4fA2qw=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b22a5b4855-18399;
-	Wed, 16 Dec 2026 22:52:40 +0800 (CST)
-X-RM-TRANSID:2ee96b22a5b4855-18399
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b22a5b604e-8e9c6;
-	Wed, 16 Dec 2026 22:52:40 +0800 (CST)
-X-RM-TRANSID:2ee56b22a5b604e-8e9c6
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 3/3] virtio_net: keep the XDP program across suspend
-Date: Wed, 16 Dec 2026 06:52:36 -0800
-Message-ID: <20261216145238.10339-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-270202@kernel.org>
-References: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com> <sashiko-outbox-270202@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/lVjdms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2570D1F01572;
+	Wed, 16 Dec 2026 15:59:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436790;
+	bh=4WKBftlP82DpcoNiN01S3+R3/nKSlHOaeJ6Wcu5Rk/0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=J/lVjdmsGL7hufoCFRX+0pMEy3hM0yiGnGctkekgiy9TiIC9XzxCvCSE/Vz/x4Zaq
+	 v/MMH7cMzIGlwa44XmNh3Vhpmcqc0d4shE8AvYxKML2PpCIuK2ZEnwUuOXdTkfzHD4
+	 omyJaLmzimSHDfuHjrPj8F6D7xEWwPe2+IqdYHCF78/z78M2GfJi31EGGoUJIYhzqC
+	 SDFsorZOvQf2VBNaFqPDC8shvUGFTPuyHsyKlGiMP3BRffznxf7lCY//Rwpt+1xw4i
+	 +mf0q9RgjWWek9Qs8j/X+JstW0lU2y9JgGqpWmLhu1soRy89WLI1rFdbLn/UQ8ffap
+	 j8j3gKgOq5T9w==
+Message-ID: <sashiko-outbox-273388@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 2/4] selftests/vsock: parametrize
+ __test_loopback_two_netns()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Michal Luczaj" <mhal@rbox.co>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
+ <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,44 +62,86 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 15:59:49 +0000
 
-Most of these need an XDP attach or detach while the device is frozen.
-Freeze and restore only run during system sleep, after user space has
-been frozen and before it is thawed, so that needs a link release that
-was already queued on a work item when the system went to sleep.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] selftests/vsock: hardcoded SOCK_STREAM=3D1 breaks loopback
+  tests on MIPS
+--
 
-On Tue, Dec 15, 2026 at 08:26:29AM +0000, sashiko-bot@kernel.org wrote:
-> - [Medium] virtio_net: restore error paths drop XDP without resetting
->   driver XDP state
-> - [Medium] virtio_net: virtnet_xdp_set() frozen_xdp_prog guard allows
->   UAF on freed queues
+commit bbc732670a0680e002ede4163fb812ca9cdcc915
+Author: Michal Luczaj <mhal@rbox.co>
 
-The queues were already freed in these states before this patch: after
-a failed restore, or while suspended with no program kept. A failed
-restore also leaves the device unusable anyway.
+selftests/vsock: parametrize __test_loopback_two_netns()
 
-> - [Medium] virtio_net: virtnet_restore_up() enables XDP before
->   virtnet_set_queues()
+This commit extracts __test_loopback_two_netns_sotype() to pass an explicit
+socktype=3D option to socat, and keeps __test_loopback_two_netns() as a wra=
+pper
+passing SOCK_STREAM=3D1.
 
-The device is attached and opened before virtnet_set_queues() too, so
-normal TX has the same short window. This patch does not change the
-order.
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/self=
+tests/vsock/vmtest.sh
+> index 310dfc2a39ad5..b083cd5d24cc7 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
 
-> - [Low] virtio_net: virtnet_restore_xdp() skips clearing guest offloads
->   after reset
+[ ... ]
 
-This is part of the guest offloads not being sent again after a reset,
-which predates this patch. I plan to fix that in a separate patch.
+> @@ -1077,12 +1078,16 @@ __test_loopback_two_netns() {
+>  	log_host "Launching socat in ns ${ns1}"
+>  	outfile=3D$(mktemp)
+> =20
+> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile=
+}" 2>/dev/null &
+> +	ip netns exec "${ns1}" \
+> +		socat VSOCK-LISTEN:"${port},socktype=3D${sotype}" STDOUT \
+> +		> "${outfile}" 2>/dev/null &
+>  	pid=3D$!
+>  	host_wait_for_listener "${ns1}" "${port}" "vsock"
+> =20
+>  	log_host "Launching socat in ns ${ns0}"
+> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}=
+" 2>/dev/null
+> +	echo TEST | ip netns exec "${ns0}" \
+> +		socat STDIN VSOCK-CONNECT:1:"${port},socktype=3D${sotype}" \
+> +		2>/dev/null
+>  	terminate_pids "${pid}"
+> =20
+>  	result=3D$(cat "${outfile}")
+> @@ -1095,6 +1100,16 @@ __test_loopback_two_netns() {
+>  	return 1
+>  }
+> =20
+> +__test_loopback_two_netns() {
+> +	local -r SOCK_STREAM=3D1
+> +	local rc0
+> +
+> +	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+> +	rc0=3D$?
+> +
+> +	return "$rc0"
+> +}
 
-> - [Medium] virtio_net: virtnet_freeze() rtnl gap races xdp detach with
->   virtnet_xdp_xmit()
-> - [Medium] virtio_net: RTNL gap in virtnet_restore_up() deadlocks
->   napi_disable()
+[Severity: Medium]
+Does hardcoding SOCK_STREAM=3D1 break these loopback tests on MIPS?
 
-These need that detach from a work item during system sleep. If the
-maintainers want them closed, I can clear the queues' program under the
-same rtnl section in v4.
+In arch/mips/include/asm/socket.h, SOCK_DGRAM is 1 and SOCK_STREAM is 2.
+Passing socktype=3D1 to socat on MIPS requests a SOCK_DGRAM vsock socket, w=
+hich
+fails immediately in vsock_create() because vsock_loopback has no DGRAM
+transport.
 
+With the listener exiting right away, host_wait_for_listener() stalls for 1=
+80
+seconds.  The positive loopback tests then fail, while negative isolation
+tests such as test_ns_diff_global_to_local_loopback_local_fails() silently
+report KSFT_PASS without ever starting a listener.
 
+Omitting socktype=3D for the default SOCK_STREAM case, or resolving the num=
+eric
+value for the host architecture, would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-vsock-ns-l=
+oopback-seqpack-v1-0-c9a98e4aeb34@rbox.co?part=3D2
