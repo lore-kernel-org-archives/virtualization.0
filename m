@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438149;
-	b=HceyoThj7HX3HGifTWvgfN2CBn8IaDV0bQYHGbtUrb2jCMHUIjRTtLGBaTuIK17lscBZ
-	 OVjRnDa86Z8X8QYfN2l2lbKYvvLfgwzqSn2hYONMtp9YfrvPcGYXWZezccJZJyueQYazD
-	 /k3SOlUzxPGN+2ls6PExM09hrf4OukliuYnMk26vM49sOJpJ6+m9RlCvXV8o+uRLt/QRE
-	 k9ed3jYcafXyYvFMqkqG4boicXJBoMWU++Q8JKFHw4P1AIyVX/V/HCv3mQGdPPzvpvGfe
-	 x6mGmK1xzw7SOM2vdWGc2uHTfy0b7rrRBDFHwfcu5Pl46BFcaXbU2zgt+l8GlEuyXag==
+	t=1797438544;
+	b=jwEfFu6p2TIupo8MHE/egCSr/MigBcXculNolkLoBw6SUof+V/SBRYcJLF+LMAtgILwo
+	 ooezVCzOJZKnzzSvVDPEhRoBMCTFHfnLwEAc6X21q0ldlRI2Hkg1XSp3SgJnMJsR8JuWm
+	 dRqGcBxHDrXcWdY+qZSL4e42tHJ0lNOtEvnvsDSsyWlzO6pGeqIlG3CatukDYn604lBPY
+	 BIdwwa9wTlE7H7DkE81Waw4DqUCzidpScaYoJveX8GPqe6pusQfYZcykRU4ZCJndumLjf
+	 L2GU7moswdoDSLBMTXq1irrdIXK8U0pgTEL+IiZ9RJllTJ0mqgxL9DUSEJBYj43hAkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438544;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BZEWlSpUfCBx4Z74gvsFJHK0zcaoZucRQh2UQ1aJvnE=;
-	b=3lrRYGTRSvUf1srP5PCgmbwPhNhGxwNJk1xcDgCaasENP0HY1sZ+z5VzecXNlePIP7GC
-	 CvXEPLlSFHQkDrzG5mTF1t50rRy1f3hZ7VS+m+rg8EvRaLtka4FcKEXI8lGBwWKed2iNW
-	 amp8kbGEht/XAoCzBodVeJx8QJTeZSYFwug1RFl4w/FdP87qm+qh0AMIb6g1E5+aVBdLF
-	 kAHob/++rx7YrITWRrB8e2RxA7+PKku7d4xcnZjXOn2VLOYzVDzXfdsmZFDo4iyEoU/zu
-	 d+Be3odzfeNZvf5Rn0f0h2GlB/nJb/ztm45jtEisQI6Wz6yeedmKF6jeS8exDcDb1zA==
+	bh=aPbX6hHLQDL8L3FqfCuIAA7R4tRbanokga3Nu2sBFEE=;
+	b=AwboJcOUTn4V2B5aOcOySUY1picidd3GtMBdnTq0yV2FvN5l1WbK49IyrTnJGMaO0Gdq
+	 lbIRpdwVMcDQPHvN9Je3wrNf0G4gqwAGqcjbCjByLyM6JSfxlUO9EW44dTGaOy8MMcbLc
+	 kJ9NUTxZBk4Re44W5+ltDFWzlRlM0lf8tTT/DJM4WcjoXISwORYsFb/YyWUWHf1kQKJFl
+	 eyiph/+OZ5LFsa80RZ1tgDfarOHCFHx1Hya9zCpx2Hz2GsoUwQz8VgzonLJwgE62DPuxn
+	 M8B6hKmjf+uFM5vD4q21Sg2ojr470ZQOE8j9OImCTjPTBDbPj0mGxMbKs2j2Bv7Ki3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXu9FTcm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj1ZJdYA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF74606A31D
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 16:22:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32F1606A31D
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 16:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXu9FTcm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01AA1F00936;
-	Wed, 16 Dec 2026 16:22:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cj1ZJdYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7EA1F00936;
+	Wed, 16 Dec 2026 16:29:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438149;
-	bh=BZEWlSpUfCBx4Z74gvsFJHK0zcaoZucRQh2UQ1aJvnE=;
+	s=k20260515; t=1797438544;
+	bh=aPbX6hHLQDL8L3FqfCuIAA7R4tRbanokga3Nu2sBFEE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LXu9FTcmzPvh7Q1slb2lUM77aBpZgON2l+fzQshLilYIR5vcmE0yH6AcxVOSBb+Kk
-	 JFBj5VkxILAEmJQ5mp9cnuD+lw9LVt4aUwK655YsftcSFlRK6rdKcIkZZLWhD+Izzp
-	 n8gwzcofLqfdxX/th7QuXmM0A8jQ625LUQ0YFFTfSRZBeYqPRiI7tx7xEfM3TOOrQp
-	 aC8VJ4jqUpjAO9PVaG6djKygsadWabzlgtA+nEZ4Au9dmvS6r1mnMlx8cgjLM1MqhW
-	 q+/0lr+CM4sggGhiP8dfMdcw62WMWm0j+4G/i3wiU6TK2t0Ckqji8kLUwi+2dxAqCi
-	 TpCpbVREfCZRQ==
-Message-ID: <sashiko-outbox-273458@kernel.org>
+	b=cj1ZJdYA37FiNORzrEXTybceGtqsd3fIYS4X72oorUbSI6AjwQxVxoFT/KQLKpc93
+	 eYFGBlDnm7L0mzww6kbPzQ1xT08hj1ygsRVi79rVnFpBEWQtL9ZIPUrlXPy5AXX3SU
+	 nopKL55s8yaKtAAvll6MsC1SZt0vIOyxQNIPPrHdP2iC2Mt40PeTtDbADo7bhB9CEn
+	 y06veG4G16cg2goiMI3whRWZtvdwXeSA+b31+yo7qADzxRZXakGgJE0E5Jsg1IymsE
+	 IIQx8tDgmwQmP3rn7slHfUMoF/zqLcqZX5Y3Ghqh7rpcVW9zAy6/pD/BIeSFdeeSMw
+	 KJNnmWU8D8IQA==
+Message-ID: <sashiko-outbox-273475@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/8] drm/ast: Use framebuffer damage iterator
+Subject: Re: [PATCH 5/8] drm/bochs: Use framebuffer damage iterator
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Thomas Zimmermann" <tzimmermann@suse.de>
 Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261216160334.63561-5-tzimmermann@suse.de>
+In-Reply-To: <20261216160334.63561-6-tzimmermann@suse.de>
 References: <20261216160334.63561-1-tzimmermann@suse.de>
- <20261216160334.63561-5-tzimmermann@suse.de>
+ <20261216160334.63561-6-tzimmermann@suse.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,178 +61,132 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:22:28 +0000
+Date: Wed, 16 Dec 2026 16:29:04 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Critical] drm/ast: heap overflow in
-  ast_cursor_plane_helper_atomic_update()
-- [Critical] drm/ast: VRAM ioremap overflow in
-  ast_primary_plane_helper_atomic_update()
-- [Medium] drm/ast: cursor enable skips image and base setup with empty
-  damage clips
-- [Medium] drm/ast: unnecessary cursor conversion and MMIO upload when
-  invisible
-- [Medium] drm/ast: primary plane copies off-screen fb over MMIO without
-  panning
+- [Critical] drm/bochs: out-of-bounds VRAM write when framebuffer
+  exceeds bochs->fb_size
+- [Medium] drm/bochs: stale VRAM on non-modeset pitch, format, or fb
+  changes with damage
+- [Medium] drm/bochs: panning claim contradicted by missing src pan and
+  UAPI clip rules
+- [Medium] drm/bochs: fb damage iterator amplifies WC BAR copies on
+  oversized or hidden fb
 --
 
-commit 418e1926500b16084a4bd255ab828f1082436a47
+commit f2ac1451c98c0585e16c10e53f5f52fcd1d4c78e
 Author: Thomas Zimmermann <tzimmermann@suse.de>
 
-drm/ast: Use framebuffer damage iterator
+drm/bochs: Use framebuffer damage iterator
 
-This commit replaces the plane damage iterator with the framebuffer damage
-iterator in the ast cursor and primary plane atomic_update helpers so that
-all framebuffer damage areas are transferred to video memory regardless of
-plane state.
+This patch switches bochs_primary_plane_helper_atomic_update() from the
+plane damage iterator to the framebuffer damage iterator so that all
+framebuffer damage areas are copied into video memory without clipping to
+the plane geometry.
 
-> diff --git a/drivers/gpu/drm/ast/ast_cursor.c b/drivers/gpu/drm/ast/ast_c=
-ursor.c
-> index 690d4cd1db5ee..c55ae2a595f4a 100644
-> --- a/drivers/gpu/drm/ast/ast_cursor.c
-> +++ b/drivers/gpu/drm/ast/ast_cursor.c
-> @@ -252,7 +252,6 @@ static void ast_cursor_plane_helper_atomic_update(str=
-uct drm_plane *plane,
->  	struct drm_plane_state *plane_state =3D drm_atomic_get_new_plane_state(=
-state, plane);
+> The plane damage iterator therefore reports the entire plane as damaged
+> when the plane changes its source area. This triggers an update of the
+> video memory, but breaks fast hardware panning.
+>
+> Framebuffer damage iterators solve this by ignoring plane state. The
+> driver now transfers all framebuffer damage areas in atomic_update.
+
+[Severity: Medium]
+Can bochs actually perform fast hardware panning with this change?
+
+bochs_primary_plane_helper_atomic_update() never passes plane_state->src
+offsets to bochs_hw_setbase(); it passes plane_state->crtc_x and crtc_y,
+which are always 0 because bochs_primary_plane_helper_atomic_check() sets
+can_position to false.
+
+Even if panning were wired to plane_state->src, userspace cannot submit an
+empty FB_DAMAGE_CLIPS blob: __drm_atomic_helper_plane_duplicate_state()
+resets it to NULL, drm_property_create_blob() rejects zero-length blobs,
+and drm_atomic_plane_check() rejects zero-area rectangles.
+
+A panning commit without pixel changes therefore leaves fb_damage_clips
+NULL, causing drm_atomic_helper_fb_damage_iter_init() to upload the entire
+framebuffer anyway.
+
+> diff --git a/drivers/gpu/drm/tiny/bochs.c b/drivers/gpu/drm/tiny/bochs.c
+> index c24adbcb77a32..4b73eb14277c5 100644
+> --- a/drivers/gpu/drm/tiny/bochs.c
+> +++ b/drivers/gpu/drm/tiny/bochs.c
+> @@ -448,17 +448,16 @@ static void bochs_primary_plane_helper_atomic_updat=
+e(struct drm_plane *plane,
+>  	struct drm_device *dev =3D plane->dev;
+>  	struct bochs_device *bochs =3D to_bochs_device(dev);
+>  	struct drm_plane_state *plane_state =3D plane->state;
+> -	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
+ate(state, plane);
 >  	struct drm_shadow_plane_state *shadow_plane_state =3D to_drm_shadow_pla=
 ne_state(plane_state);
 >  	struct drm_framebuffer *fb =3D plane_state->fb;
-> -	struct drm_plane_state *old_plane_state =3D drm_atomic_get_old_plane_st=
-ate(state, plane);
->  	struct ast_device *ast =3D to_ast_device(plane->dev);
->  	struct drm_rect damage;
->  	u64 dst_off =3D ast_plane->offset;
-> @@ -267,7 +266,7 @@ static void ast_cursor_plane_helper_atomic_update(str=
-uct drm_plane *plane,
->  	 * engine to the offset.
->  	 */
-> =20
-> -	if (drm_atomic_helper_damage_merged(old_plane_state, plane_state, &dama=
-ge)) {
-> +	if (drm_atomic_helper_fb_damage_merged(plane_state, &damage)) {
->  		const u8 *argb4444 =3D ast_cursor_plane_get_argb4444(ast_cursor_plane,
->  								   shadow_plane_state,
->  								   &damage);
-
-[Severity: Critical]
-Can this overflow ast_cursor_plane->argb4444 when the cursor plane is not
-visible?
-
-ast_cursor_plane_helper_atomic_check() returns early before validating the
-cursor framebuffer dimensions when !new_plane_state->visible:
-
-drivers/gpu/drm/ast/ast_cursor.c:ast_cursor_plane_helper_atomic_check() {
-    ...
-	if (ret || !new_plane_state->visible)
-		return ret;
-
-	if (new_fb->width > AST_MAX_HWC_WIDTH || new_fb->height > AST_MAX_HWC_HEIG=
-HT)
-		return -EINVAL;
-    ...
-}
-
-Since drm_atomic_helper_commit_planes() is called with flags=3D0,
-ast_cursor_plane_helper_atomic_update() still runs for an off-screen cursor
-or disabled CRTC.  drm_atomic_helper_fb_damage_merged() ignores
-plane_state->visible and returns damage covering the full framebuffer.
-
-ast_cursor_plane_get_argb4444() then writes past the fixed 8192-byte
-ast_cursor_plane->argb4444 array inside struct ast_device, causing a heap
-buffer overflow.  Immediately after, ast_cursor_calculate_checksum()
-underflows (AST_MAX_HWC_WIDTH - width) * sizeof(u16) and reads out of bound=
-s.
-
-[Severity: Medium]
-Can enabling or resizing the cursor plane with empty FB_DAMAGE_CLIPS skip
-ast_set_cursor_image() and ast_set_cursor_base()?
-
-Previously, drm_atomic_helper_damage_merged() compared plane_state->src
-against old_plane_state->src and forced a full update on enable or resize.
-Without that check, enabling the cursor on an active CRTC with an empty clip
-such as {0, 0, 0, 0} makes drm_atomic_helper_fb_damage_merged() return fals=
-e.
-
-ast_set_cursor_enabled(ast, true) then enables the hardware cursor with
-unprogrammed base address registers and stale cursor data.  Partial clips on
-enable or resize similarly leave the rest of ast_cursor_plane->argb4444
-stale.
-
-[Severity: Medium]
-Does ignoring plane_state->visible here cause unnecessary format conversion
-and MMIO uploads on invisible cursor updates?
-
-When an off-screen cursor plane is updated with fb_damage_clips left NULL
-(for example via legacy cursor moves), drm_atomic_helper_fb_damage_merged()
-now requests a full framebuffer update instead of returning false.
-
-Even for valid cursor framebuffers, every invisible cursor update then runs
-software conversion, checksum calculation, and an 8 KiB PCIe MMIO upload
-while holding ast->modeset_lock.
-
-> diff --git a/drivers/gpu/drm/ast/ast_mode.c b/drivers/gpu/drm/ast/ast_mod=
-e.c
-> index efecc11938874..78bc3130aa1d9 100644
-> --- a/drivers/gpu/drm/ast/ast_mode.c
-> +++ b/drivers/gpu/drm/ast/ast_mode.c
-> @@ -569,7 +569,7 @@ static void ast_primary_plane_helper_atomic_update(st=
-ruct drm_plane *plane,
->  	struct drm_crtc *crtc =3D plane_state->crtc;
->  	struct drm_crtc_state *crtc_state =3D drm_atomic_get_new_crtc_state(sta=
-te, crtc);
->  	struct drm_rect damage;
 > -	struct drm_atomic_helper_damage_iter iter;
 > +	struct drm_atomic_helper_fb_damage_iter iter;
+>  	struct drm_rect damage;
 > =20
->  	if (!old_fb || (fb->format !=3D old_fb->format) || crtc_state->mode_cha=
-nged) {
->  		struct ast_crtc_state *ast_crtc_state =3D to_ast_crtc_state(crtc_state=
-);
-> @@ -580,8 +580,8 @@ static void ast_primary_plane_helper_atomic_update(st=
-ruct drm_plane *plane,
+>  	if (!fb || !bochs->stride)
+>  		return;
 > =20
->  	/* if the buffer comes from another device */
->  	if (drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE) =3D=3D 0) {
-> -		drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state=
-);
-> -		drm_atomic_for_each_plane_damage(&iter, &damage) {
-> +		drm_atomic_helper_fb_damage_iter_init(&iter, plane_state);
-> +		drm_atomic_for_each_fb_damage(&iter, &damage) {
->  			ast_handle_damage(ast_plane, shadow_plane_state->data, fb, &damage,
->  					  &shadow_plane_state->fmtcnv_state);
->  		}
+> -	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
+> -	drm_atomic_for_each_plane_damage(&iter, &damage) {
+> +	drm_atomic_helper_fb_damage_iter_init(&iter, plane_state);
+> +	drm_atomic_for_each_fb_damage(&iter, &damage) {
+>  		struct iosys_map dst =3D IOSYS_MAP_INIT_VADDR_IOMEM(bochs->fb_map);
+> =20
+>  		iosys_map_incr(&dst, drm_fb_clip_offset(fb->pitches[0], fb->format, &d=
+amage));
 
 [Severity: Critical]
-Can this overflow ast->vram when the framebuffer is larger than
-ast_plane->size?
+Can this overflow bochs->fb_map when the attached framebuffer is larger
+than bochs->fb_size?
 
-mode_config allows framebuffers up to 1920x2048 (about 15 MiB at XRGB8888),
-while ast_mm_init() maps as little as 4 MiB of VRAM depending on the card
-and BMC reservation.  ast_primary_plane_helper_atomic_check() does not check
-that fb->height * fb->pitches[0] fits in ast_plane->size.
+bochs_kms_init() allows SHMEM framebuffers up to 8192x8192, while
+bochs_mode_config_mode_valid() only checks CRTC mode dimensions against
+bochs->fb_size and bochs_primary_plane_helper_atomic_check() never checks
+the framebuffer size.
 
-Previously, plane damage iteration clipped copies to plane_state->src (the
-active mode), keeping non-panned standard-pitch framebuffers within VRAM.
-This change copies the full framebuffer via ast_handle_damage(), overwriting
-cursor VRAM and writing past the devm_ioremap_wc() mapping.
+Because drm_atomic_helper_fb_damage_iter_next() now yields unclipped
+rectangles up to (0, 0, fb->width, fb->height), an oversized framebuffer
+(or a large FB_DAMAGE_CLIPS y offset) writes past the devm_ioremap_wc()
+mapping via memcpy_toio().
+
+This triggers a kernel page fault on the guard page or corrupts adjacent
+ioremap/vmalloc memory from a local DRM master without CAP_SYS_ADMIN.
+Should bochs_primary_plane_helper_atomic_check() reject framebuffers whose
+size exceeds bochs->fb_size?
 
 [Severity: Medium]
-Should the primary plane copy off-screen framebuffer regions over PCIe MMIO
-when ast does not support hardware panning?
+Does dropping old_plane_state leave stale data in bochs->fb_map on
+non-modeset commits that supply FB_DAMAGE_CLIPS?
 
-When an attached framebuffer is larger than the active mode (such as a shar=
-ed
-multi-monitor framebuffer), this copies off-screen pixels and damage clips
-into ast->vram on every update while holding ast->modeset_lock, increasing
-PCIe MMIO writes and contention with DDC and DP polling.
+drm_atomic_helper_check_plane_damage() only clears fb_damage_clips when a
+modeset is needed, and drm_atomic_helper_damage_iter_init() previously
+forced a full update whenever plane_state->src changed.
 
-ast never reads plane_state->src and intentionally programs
-ast_set_start_address_crt1() only once in
-ast_primary_plane_helper_atomic_enable() with fixed offset 0 to avoid BMC
-scanout stalls, so the primary plane gets no fast panning benefit here.
+With drm_atomic_helper_fb_damage_iter_init(), a non-modeset commit changing
+plane_state->src along with pitch, format, or framebuffer size only copies
+the partial clips before bochs_hw_setbase() and bochs_hw_setformat() update
+global stride and endianness, corrupting the rest of bochs->fb_map.
+
+[Severity: Medium]
+Will switching to drm_atomic_helper_fb_damage_iter_init() increase copy
+overhead into write-combined VRAM for oversized or invisible planes?
+
+Unlike drm_atomic_helper_damage_iter_init(), the framebuffer damage
+iterator omits the plane_state->visible check and does not clip to
+plane_state->src.
+
+Because fb_damage_clips is cleared to NULL on every commit, page flips
+without FB_DAMAGE_CLIPS on an oversized framebuffer now copy the full
+fb->width x fb->height buffer over the PCI BAR instead of plane_state->src.
+
+Off-screen damage clips and invisible plane updates allowed by
+bochs_primary_plane_helper_atomic_check() also copy into write-combined
+VRAM instead of being skipped.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216160334.6356=
-1-1-tzimmermann@suse.de?part=3D4
+1-1-tzimmermann@suse.de?part=3D5
