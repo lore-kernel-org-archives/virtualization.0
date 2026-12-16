@@ -1,132 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797429626;
-	b=5ZaV45ZT5kezW3ZmaqDODe++AZvSWw0e5S3f5d5BBckCIGxCUxj/qt/zEINuWgTT0CUG
-	 /7k0wfVylWhAFGqYILzmcuvInhAkO9tBzaFzxqbV0LycH28HzGVUtz0m15PxqBeVKqZHi
-	 76xpVDasRc6HT7rAuvzM8iTbV8UUhVG1vv/hgoTeSjCuYAJ0DihnWAaO8b0s2acT+Zyu/
-	 Y4AptoOhX0MjvzmH8hdDMBGgnoN1+oAsxRYO4Yw459BYUO8lDNs8YJq0MnHOs/s3uP9ko
-	 QeT/GR/p6FUkHxhZWezB58JET5mmeT4nXyfuTJrnD5s8SB87ZGzkDc/yCcvURln/iLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429626;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=asTygf6qbE3i3OltYbWrsVw+04OyjL6c25S3pmHCQbo=;
-	b=ss4JS6l2NYzDOSK4sVerdGM8M+gSQa2NfmNHl8DEt0dI9GjECbZRPCn3LkbKjrZ43miK
-	 MKIbLmi+F1rkGJNU3rclcP6a4502eN5p378LRAM13vHZ05c4FNp8xcQIZ52QGjiJjGmx6
-	 mQRo1mqi1AaoFlSqXbzKkGS90oMn19XKOcnNXVSg3r83VmSOtO+KTllp7Hnirn6Ik/7XD
-	 tAz9I4eKAgEJkkV41g4AAHEoL0nLHXqwQc1y7Q9hJHle6CSk4TB9sLCrdQlMpVx4Hp7o4
-	 FZD2n7XiWGYBJjVD6KSh7ClajQKf4UZf3rKeAerrpybgSzAmvjtDDfScNOJCa4WWsLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="LObEKf/+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797429792;
+	b=v38lQjyfSDxcit3suwlRa0zc2yZpIhwto86Z5HPmcofhnQzt9/5adpvCuR78BVVxFvm4
+	 +yFnVk/HhIE43a9K76bsn1F3tLsfY5cydPCKWujShkkM0rA1GTfQH4rjiM6E1vGNDpkkg
+	 cd8tlU+5bV2RHaPwuvD2Y07wX37OAD7tb3R5iNgMopPKPzhB1yaDXfJEzmesdKLbywZe9
+	 6gtfdQgcaTvBmaL6vz5WkorNMiYuO8pbCIvc8anuf4956hQqU9EI2+zBJczs2kG6OS+T/
+	 PUXD+VKkZ9b5IvmxDta+RpMGDEN1TSCPcGoXYU9D0sojS3V7cZrtrOEEDvJtAcdODww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429792;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KXxfr/V3lne8TzDtSzubsTEQGQe46Ov1fSIcL1tm+JA=;
+	b=kQkTUVu1IWTofK54tGbNCow4Y8kZ8YllRtNZLhClzlEmdDnLdMlLTjNvpAk9IuAxK8qO
+	 LCMuBAKKiIlU1YozqEQxaCJniorK3Y+2Ce2T+RM2B2qKw9HeQp2YRtg2vmyH7ZULrcNaP
+	 oFt+38lWdZl19Itf90ccWAGHSN48lW8JXyhPO2iSwlCzOxm0vdTVZ74+3+LTopWLpKryQ
+	 OZywjIo4WSQK1VFH+/y4YKJHN65hwHqpN16w0MESpmHvbMJ56/IgwamPTmcOQ9+adYJsQ
+	 1gtYKaSO5XtZheMpX4SynKkOxYXHQftbV9uR+iIvEyINFQsMpGnXie2ah6J47TajtmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0pQw6g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CD6606A324
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 14:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CD6606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9FB606A331
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 14:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LObEKf/+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797429625; x=1828965625;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=AziYZE3yo6g82o8NFZbmXId7tFf3B6mB93zzgPUo0Wc=;
-  b=LObEKf/+XtPcC9x+JxNZZUe9Fzj5aL/F2J8NawL66xGG1jv8H0wybnHM
-   CDoyk8/qf3HwkZbJUSd+evUhmLr3epTtfclK60ca5VIydfmrR9C2eeT2G
-   +gyWK7T30/VU2t9ZhnfODeDP1wsuTFcV0zQgE5rTkuvxSrz+EjSKT8tnQ
-   2rmHeK9pIxK6lbJbIteTmK1Db8DKiz5+Brbi7dTzEwR4YU61C3rJNLv0o
-   l/WAuA7BaZmQsj+pZtzt+tjYokW/1ew834A2PB38LEX/vPvd1UJBgPsMm
-   /JzKODgDQkf3mqfp8BL+pgNEF01tYGT/1pzPrMSrHgwe4Q1hzZXog4I/5
-   A==;
-X-CSE-ConnectionGUID: FzKeOy36RUSS9vQhztSRbg==
-X-CSE-MsgGUID: XX4JPKn9SKmWHYRZ20WGWg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="720935"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="720935"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:00:25 -0800
-X-CSE-ConnectionGUID: 5fXOl8z9SLqnRbfDndQmTQ==
-X-CSE-MsgGUID: taO3qMNWTtezfAQ0wjte8w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17853277"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:00:25 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 06:00:24 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 06:00:24 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.14) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 06:00:24 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V07zg92F8BeArJrlD2n8g77xWCcPG9p8CC5fRV2K4cSU8a7Ox7Xu8SsenZ4vrDEB0xLJcMFYucsqFsaLSLyEwD+EeMVv0pHFhOWzftTYuLS9XEb6Cv72w6f/DKoMSBtHfePICoZxzFg2QKaYbqnUImZo6my/dk59khuD6DUF/Awc57GF/wAvTX0xUuCNQ1vaKLhyGhuE3NFqzd+3aDKgRLExIvY8trPBnIPnnYDp6hDYwce/Y1XFS5ahND7qipCAShY6lXe4fl8z6DY3Z1FUYgHnPntQwbIO5dKr1/13kBmDUkYqpNMlJpsIKlAsy5HSiv/lh5oA7Ij+cBo6oPjO3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=asTygf6qbE3i3OltYbWrsVw+04OyjL6c25S3pmHCQbo=;
- b=Wgbc/e+aFgmh92DRS8AQmjmDj9MHogzxESS0IORHPxGmw3ArqzOM/JXFu/I9PSKOxkPpxUYiitYnVJ6/7lt8VUPEJtonNx3EsM9zZGopOenl/6PLzK26jcYXSLooOEgQZXpN/z2IkC0EH0jGhdA7eWGJBDKA/8C7vZkUX52yi0V3gbnHvF2JtXkNLCW3XYpT98eP/hZfp5mKq0Odqd0H6xCiTnYOsz9+kTPbvFNfJcATouNzTg63rvpoJC2qdMh9cgYGeYk1MVOc5Fkrv+Ay2vd8CfXjurX5jDVeLvJIlNwxYsickCs5o5NfQew5MJKLIDOd/IXV0bnVVwC6Slm+MA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com (2603:10b6:510:25f::18)
- by EAYPR11MB9969.namprd11.prod.outlook.com (2603:10b6:303:2d7::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 14:00:22 +0000
-Received: from PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92]) by PH8PR11MB8039.namprd11.prod.outlook.com
- ([fe80::42df:f465:90a8:df92%3]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
- 14:00:22 +0000
-Date: Wed, 16 Dec 2026 15:00:17 +0100
-From: Piotr =?utf-8?Q?Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>
-To: <mhonap@nvidia.com>
-CC: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <sumit.semwal@linaro.org>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
-	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linaro-mm-sig@lists.linaro.org>, <linux-cxl@vger.kernel.org>
-Subject: Re: [PATCH v3 5/9] vfio/pci: Pass the excluded range of
- vfio_pci_core_do_io_rw() as a range
-Message-ID: <20261216140017.wsv2gru2rqeunivm@intel.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
- <20261213185557.4160807-6-mhonap@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0pQw6g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0B2E1F01562;
+	Wed, 16 Dec 2026 14:03:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797429792;
+	bh=KXxfr/V3lne8TzDtSzubsTEQGQe46Ov1fSIcL1tm+JA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JD0pQw6gCd/puof/h+YvA+TaNvFwA++dJ4OaM0xFemW+KJ3XvQIZjogaMo1FR5438
+	 ka0GIpPJnVOVjZ9cJJRDF9zEq6mTOLZTtYc9JhugPQSZyBihcpgRrcTY4UDx2u2n6M
+	 HiQ6P3hBMv4UYCz7/GZqR80T6S/7HjV/9Owzz9KanZKWwDsQmrh4YovHfUMCnGYU1w
+	 f7fnhj9gLw4Rw1vPsmZL3unEE/KYOozcTQTPjBuaDVu1qyT8QqtP6ePgySLftRFMVW
+	 b0QRfGydNU9k+iSEUXrSd6xzlR+1l8N9eaFySqrV0ur0gR8XVfx3UN8vEtf4P2mpZg
+	 y3Kj/9NEamB7w==
+Message-ID: <sashiko-outbox-273147@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] drm/qxl: validate relocation destination offsets
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zhou Qiuyue" <n0ps1edzz@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261216134923.1030-1-n0ps1edzz@gmail.com>
+References: <179240154188.24976.18308245375219473922@gmail.com>
+ <20261216134923.1030-1-n0ps1edzz@gmail.com>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213185557.4160807-6-mhonap@nvidia.com>
-X-ClientProxiedBy: VIVP296CA0086.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:800:35b::18) To PH8PR11MB8039.namprd11.prod.outlook.com
- (2603:10b6:510:25f::18)
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -136,231 +61,154 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR11MB8039:EE_|EAYPR11MB9969:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7869d185-30c8-48bd-1e7e-08df5b7ced3d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|4143699003|56012099006|11063799006|22082099003|18002099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261026140227099003|261026121527099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: hJp0Pyt1ZYASIDFw8aHubO7OSb3rsVzHjFCdQOjCroqRZhpME1t7DSarY/ce8JapOxON01NSDmZQBKxaGy6bsgy/B8cdRZkPseIm/bH9+I1Zip4GubfqHLNT0cUsX8xXZcc1pLMOZfjlYh25tlK63IPG6ZTbGAF5Dcbn9BtncqccoxkhzI6Q366+7D1UnxTZ4iPZ4mid/KF3PK8wHuHUCFyoLGikEdtFbaQixhTR5BlQ+z8AQna5AtAFrILkeV0gkgnVjTTebD2E6iwn4YO0MydodqJosD8vWOxi/o7WwinDqMgIDSSGyOnjvKeTYl58z52NV5Uo0HGpLZxzCjmBdhA5E9uJXiA2VZrnxvsw57fuHO1gR8qLhYPdfERvqdrjE+Jmxpa/C/CP5GBP8cTI8XPezgAH7SRFVzNaAIBgKiEHVNbqs2k870LdPvdCfjVs6Bce97Flo0AsiuSKXw1H3ekGXWVstBCr39gqRLCAlQQoCTDzqDzMKZWBxbw1APVwHlyZvZwcO81h2n7Za+01pIIeJrxK+2BgNZxyNNxcEaO6FHGD8nUdBhxbUl3BNGSaRVRNFRZPdCrYcDCHaRYkaVjJzPszkd1phoYZ+IEl4Lwc8hr7zTzUizs3NOiVWPkHSWjR0nnRq372s0jhgCQgBtF+ziDE9fOUFPsqPcQhXQE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR11MB8039.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YjFlczFHUWlCRmJPV3JvVUpyeGhIV0w1M3FJc2xRTks4VnYxczhNT0J0VjVK?=
- =?utf-8?B?MEtZMDl0Z1Z2VUtIOE1uTHNteDRFSUsrSnk2QXZPVUlyTkF4VXlHQWhibnlQ?=
- =?utf-8?B?VkhnWUtmaTRvRlVjUk5ZaDRlMXBZRTc1UWh1eTN1NjAyU2NmSW9PSGJTb2tJ?=
- =?utf-8?B?TXFjdmwvYS9UMDRQMkdDam5oMndGVjdXVldYbWcwUlZVcERDZDBLclNQNlhh?=
- =?utf-8?B?ek9wUmc4U21pOEl2Znc2UGFXcmNoQVlSK1gyTGdoS1ViOUNwWHBMNHpqTkQ0?=
- =?utf-8?B?QmUwekxkNDRUVG1zK0ZtVStOVGcranAyc2VpTk83TUdsM25XcUVGR0NNL3V1?=
- =?utf-8?B?QWVQWlprcFFmSXBUV21MNmswR3JzOE42M3RZYTV4UFYvZFNYbHhvZEFzVE9t?=
- =?utf-8?B?WXUyUklKOWdEa3lXNVZDUkt6cVdHdGtadCtuT1diYmV1cmh1WkJiOUVyeVNG?=
- =?utf-8?B?WHN5UVpnajdNR0o3OGh2U0h4ZE4vMkluUmVtV2NaaDFUYW1OUE5yZjVZNi9v?=
- =?utf-8?B?MjgySVBZRDBRcXZDRGtjYzgydEVEa3dHM1ZpMmZsbVcrY1BnR0tuc2ZLUnVy?=
- =?utf-8?B?VllmNlo0bnFWVm1wc3UzaCtrTC9rMWlqWU96bnV3d3FOem9GRWUzblphajdX?=
- =?utf-8?B?WnREYjJyOTlXUi9CN09vVWkrYTNIT3Y1YlZwUzhIK0Jyck05Y2U1L0dDaVdN?=
- =?utf-8?B?K0RBWm9MNmpWb2gwRGZBQlFOMGNsN2g0MUFidExSYmFxbDkvaXl5cnpFN2lE?=
- =?utf-8?B?bHJwNVVTRWNtK3N1WXI1NDRUQkNRNysyTjcrVUpaelBSNFFFTW5STUwveXBH?=
- =?utf-8?B?Q2VPQm5uOFBmOHJudlI5dGw5dGYyQXJkM3hJUkxYWkgzS2t0NXpDdkVEZS8w?=
- =?utf-8?B?UXhKWGgvT0t1bC9GSU9TUkhZbWJsYWJDNW5tSzN6clJvd0VCV0FPc0FLUFVH?=
- =?utf-8?B?dEtsRzVPbWtqV0tILzQzQ05FYTF4emNodGd2VUs4azlLRDRoQU5aL2orc0lq?=
- =?utf-8?B?NmM5WWpIcEp2bDhCSXk0L3E5dHVXUmlxR1FlRXpmQnJPNDhUM09KNUg5SnM4?=
- =?utf-8?B?ZWY2K2VKVklXR2R4enBhRGNxYWZKVDlodVZzUGJEejZZWElUSWVvUURhWUwz?=
- =?utf-8?B?MGZqWndMeWRvajBIRFdWVXVvb1BtUjZzQ2NGYUtRRDlmSEVOdXFhU0R2bE40?=
- =?utf-8?B?TWhabzlidng0S1FHNmROclFTZDhsUUdnUkNoRHRLWXZsNGVjWDZTTTRIa2gr?=
- =?utf-8?B?Um5nZUJtZUppNkdrUTJvUmhaNnM5SnhQLzYydmdFLzlhb1VsUVIyMEVMNUx5?=
- =?utf-8?B?OG5pWExvNmt1eW1BbWM4VE5QNUx5by9QV294U0VSR1V4MGxxOC84TzdKRmhB?=
- =?utf-8?B?cGFpOW9BK1EyS0JhRzhvUTIyWGJoVjVaanVzQ3lOdWdQVGF5NHdTWGUzY0xa?=
- =?utf-8?B?WFRZQTBReW9Yd2JmWWJOVFo5SW5YWXFhSFB6RnBwQ1QvWkgrNE45YzJiNWpl?=
- =?utf-8?B?VDIzMFI3U0RDQ1hGbnU5eFEreFV6emluUVFDcmdaSDZWQXEzV3F6dk1MZDJK?=
- =?utf-8?B?dldoRTNZZEh4Y2M0anV1ZUZRZEJlSStpdTJOSVRtSnRBMGZ2RnRvQnRBVHFV?=
- =?utf-8?B?ZVJpcTQ2ZzFWOTVMYmVhbWsyeDdweUVwOE1pemhzMU1MNEEwclJQK0w5YXB0?=
- =?utf-8?B?QTVEQTU2aTV1M1VuMEEyMG01RDFxYlN6OXJ6WmRkZ3ZMVnpoU2M0WncwQUVN?=
- =?utf-8?B?aThZUkJ3dmhBekxDd3BFRjZ1eE5zbmUxQlZGM21nNE5TK0ZkVVliRTlEU0FV?=
- =?utf-8?B?cys3Uk5YTXFFRE96QlZJc3Q2NUNWMnJHNTVYRnVlWWpDamFwdTFIRmxiTVBR?=
- =?utf-8?B?ZTlERWxHclRSTE13bWR1RW1NMmpheE5mWkhSWU9NaHBoVFp0K3FGb1RxMXYy?=
- =?utf-8?B?Y3VOZmdiV1BrQXdLV3BzN1MvQ0Q0UGRlWUtJNUpyTytFcEEwVWxBclh3NDkr?=
- =?utf-8?B?T05JOXRwT2Z4R2F1RElXYWJHQTZpTTdKU3dmS0RXblAvRWZraFFlZFlkaE5V?=
- =?utf-8?B?ZGdUWTVNWVpjOUJQcjN4S3J1bXFDUnZQekFCMlJwSVlYeUtwY1hqOXNuN2xy?=
- =?utf-8?B?Zmd6Sk1JOVRzTXRmUmFSUHFoK3liSjZyR2xyR2MyYm96QnFHNzdQQndwTSt5?=
- =?utf-8?B?S3hFVUZ6QWFMcit2L3BOaHpqOHovUXdsUnRWUThtTmlmUEthM2RDYW5Ic1VX?=
- =?utf-8?B?cGJobnErTHBNcDlEdzM4SXpTSk9FckhxN1ppUmlJc2VSams3ZVNWY3JlaEZK?=
- =?utf-8?B?OXBod2wvK2hRSUxUdklUUTR6QzB3RVJMN3pYdy8zb0FGVnVMLzY2OC9Ma3Fs?=
- =?utf-8?Q?DWtuvb2mtGkyE1qA=3D?=
-X-Exchange-RoutingPolicyChecked: jS6cr01XYImH3hRSlr6eK53huxpq3vDI6m58O46ntImQYj9L7auIS2KKLdd8ITtUCw/TJ1xOftifQNUlU2Wdg2Y5AN/u5AC+PwpTv98x76T1UqfPnL9z1Clq1uYuiiHVPcif4g1Wq9sn49W3MuWQc5CcJmHH+v/6W7rr2OJYbz/9tl8rDFnlz9Yh53XDfPOF/mBz2HgQ7SQF5oWLchggPshUSpjAeV4dy77/RQPxMX8sCqAVYsuomXINXDg634HYb17WijCWluTM18Xai1uTsF7ofEif8ZvDyAhLh1WuE4KykHpdwXSYYJzS0goa29hBk0ZpgMGZJHJtT/FNG6m61g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7869d185-30c8-48bd-1e7e-08df5b7ced3d
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR11MB8039.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 14:00:22.5912
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qyZj09m6JIex5YanoSTkx5rNBYzcIVEmLr5QUiEAE4HTnGqtNKffcf5ms32yyjPIt+ZP0/a26o4jHlxu8g1IzZpYTs52R714KE7p/K4xCwo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR11MB9969
-X-OriginatorOrg: intel.com
+Date: Wed, 16 Dec 2026 14:03:11 +0000
 
-mhonap@nvidia.com <mhonap@nvidia.com> wrote on pon [2026-gru-14 00:25:53 +0530]:
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> A BAR of a CXL device can hold the HDM decoder registers as well as
-> the MSI-X table, so vfio_pci_core_do_io_rw() will need more than one
-> excluded range. Replace x_start and x_end with a pointer to a struct
-> range. A caller that does not exclude a range passes NULL.
-> 
-> No functional change.
-> 
-> Signed-off-by: Manish Honap <mhonap@nvidia.com>
-> ---
->  drivers/vfio/pci/nvgrace-gpu/main.c |  4 ++--
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 34 ++++++++++++++++++-----------
->  include/linux/vfio_pci_core.h       |  5 +++--
->  3 files changed, 26 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c b/drivers/vfio/pci/nvgrace-gpu/main.c
-> index 994ff2227bb9..f75d073d740b 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -787,7 +787,7 @@ nvgrace_gpu_map_and_read(struct nvgrace_gpu_pci_core_device *nvdev,
->  		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
->  					     nvdev->resmem.ioaddr,
->  					     buf, offset, mem_count,
-> -					     0, 0, false, VFIO_PCI_IO_WIDTH_8);
-> +					     NULL, false, VFIO_PCI_IO_WIDTH_8);
->  	}
->  
->  	return ret < 0 ? ret : 0;
-> @@ -925,7 +925,7 @@ nvgrace_gpu_map_and_write(struct nvgrace_gpu_pci_core_device *nvdev,
->  		ret = vfio_pci_core_do_io_rw(&nvdev->core_device, false,
->  					     nvdev->resmem.ioaddr,
->  					     (char __user *)buf, pos, mem_count,
-> -					     0, 0, true, VFIO_PCI_IO_WIDTH_8);
-> +					     NULL, true, VFIO_PCI_IO_WIDTH_8);
->  	}
->  
->  	return ret < 0 ? ret : 0;
-> diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c b/drivers/vfio/pci/vfio_pci_rdwr.c
-> index 5cd033b78093..36ad643f7196 100644
-> --- a/drivers/vfio/pci/vfio_pci_rdwr.c
-> +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
-> @@ -127,17 +127,19 @@ VFIO_IORDWR(32)
->  VFIO_IORDWR(64)
->  
->  /*
-> - * Read or write from an __iomem region (MMIO or I/O port) with an excluded
-> - * range which is inaccessible.  The excluded range drops writes and fills
-> - * reads with -1.  This is intended for handling MSI-X vector tables and
-> + * Read or write from an __iomem region (MMIO or I/O port) with an optional
-> + * excluded range which is inaccessible.  The excluded range drops writes and
-> + * fills reads with -1.  This is intended for handling MSI-X vector tables and
->   * leftover space for ROM BARs.
->   */
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
-> -			       loff_t off, size_t count, size_t x_start,
-> -			       size_t x_end, bool iswrite,
-> +			       loff_t off, size_t count,
-> +			       const struct range *excluded, bool iswrite,
->  			       enum vfio_pci_io_width max_width)
->  {
-> +	u64 x_start = excluded ? excluded->start : 0;
-> +	u64 x_end = excluded ? excluded->end + 1 : 0;
->  	ssize_t done = 0;
->  	int ret;
->  
-> @@ -204,7 +206,7 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	struct pci_dev *pdev = vdev->pdev;
->  	loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
->  	int bar = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-> -	size_t x_start = 0, x_end = 0;
-> +	struct range x, *excluded = NULL;
->  	resource_size_t end;
->  	void __iomem *io;
->  	struct resource *res = &vdev->pdev->resource[bar];
-> @@ -224,20 +226,25 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	count = min(count, (size_t)(end - pos));
->  
->  	if (bar == PCI_ROM_RESOURCE) {
-> +		size_t rom_start;
-> +
->  		/*
->  		 * The ROM can fill less space than the BAR, so we start the
->  		 * excluded range at the end of the actual ROM.  This makes
->  		 * filling large ROM BARs much faster.
->  		 */
->  		if (pci_resource_start(pdev, bar)) {
-> -			io = pci_map_rom(pdev, &x_start);
-> +			io = pci_map_rom(pdev, &rom_start);
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] drm/qxl: cmd_bo reloc check uses command_size instead of
+  RELEASE_SIZE
+- [Medium] drm/qxl: page-straddling reloc check breaks packed UAPI and
+  leaks PAGE_SIZE
+- [Low] drm/qxl: missing Fixes tag for 2bcbc706dfa0 in
+  qxl_release_alloc() change
+--
+
+commit 7dc68f6c2534678f940a2a5924df40156737e7cc
+Author: Zhou Qiuyue <n0ps1edzz@gmail.com>
+
+> drm/qxl: validate relocation destination offsets
+>
+> The QXL execbuffer ioctl lets userspace request relocations into a
+> destination buffer object at an arbitrary offset.  The offset is not
+> validated against the size of that object, and it is truncated before
+> being used, so the relocation write can escape the object.
+>
+> Keep the destination offset wide and validate the complete 4- or 8-byte
+> write against the destination object.  QXL protocol structures are
+> packed, so permit unaligned fields while rejecting writes that cross the
+> single mapped page.  Use put_unaligned() when applying valid relocations.
+>
+> For relocations targeting the command BO, validate the relative offset
+> against the current command before adding the release offset, and use
+> check_add_overflow() for that addition.  This prevents writes into the
+> release header or adjacent commands sharing the BO.
+>
+> Finally, make the fallback mapping path treat page_offset as a byte
+> offset, consistently with its callers and the io-mapping path, and
+> propagate mapping failures.
+>
+> Rejected commands free their release before a dma_fence is initialized.
+> Zero-initialize the release allocation as required by
+> dma_fence_was_initialized(), which tests a flag in the embedded fence.
+> Otherwise stale kmalloc contents can make the error path signal an
+> uninitialized fence and spin on a stale lock pointer.
+>
+> OpenAI Codex was used to review the public v3 feedback and prepare the
+> code and changelog.  Its inputs were the v3 patch, the public review,
+> and the affected QXL sources.  Boundary-model tests covered object and
+> command ends, packed fields, and page crossings.  The patch was also
+> reconstructed against the downloaded base sources.
+>
+> The patch passes checkpatch.pl --strict with the sign-off check excluded
+> and builds in a W=3D1 kernel.  QEMU Q35/TCG tests with one and four CPUs
+> bound the QXL driver and rejected four invalid relocations at object,
+> page, wide, and command-header boundaries without a kernel fault.  Full
+> details are recorded in the accompanying validation report.
+>
+> Fixes: f64122c1f6ad ("drm: add new QXL driver. (v1.4)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
+
+[Severity: Low]
+The qxl_release_alloc() kmalloc() to kzalloc() change fixes a regression
+from 2bcbc706dfa0 ("dma-buf: add dma_fence_was_initialized function v2"),
+which replaced the release->base.ops check in qxl_release_free() with
+dma_fence_was_initialized(&release->base).  Should this commit also
+include:
+
+  Fixes: 2bcbc706dfa0 ("dma-buf: add dma_fence_was_initialized function v2")
+
+> diff --git a/drivers/gpu/drm/qxl/qxl_ioctl.c b/drivers/gpu/drm/qxl/qxl_io=
+ctl.c
+> index 591b026ceff9c..6ded25dcf2dfb 100644
+> --- a/drivers/gpu/drm/qxl/qxl_ioctl.c
+> +++ b/drivers/gpu/drm/qxl/qxl_ioctl.c
+
+[ ... ]
+
+> @@ -204,6 +221,9 @@ static int qxl_process_single_command(struct qxl_devi=
+ce *qdev,
+>  	for (i =3D 0; i < cmd->relocs_num; ++i) {
+>  		struct drm_qxl_reloc reloc;
+>  		struct drm_qxl_reloc __user *u =3D u64_to_user_ptr(cmd->relocs);
+> +		u32 reloc_size;
+> +		u64 cmd_size =3D sizeof(union qxl_release_info) +
+> +			       (u64)cmd->command_size;
+
+[ ... ]
+
+> @@ -228,7 +250,27 @@ static int qxl_process_single_command(struct qxl_dev=
+ice *qdev,
+>  			reloc_info[i].dst_offset =3D reloc.dst_offset;
 >  		} else {
->  			io = ioremap(pdev->rom, pdev->romlen);
-> -			x_start = pdev->romlen;
-> +			rom_start = pdev->romlen;
->  		}
->  		if (!io)
->  			return -ENOMEM;
-> -		x_end = end;
-> +		if (rom_start < end) {
-> +			x = DEFINE_RANGE(rom_start, end - 1);
-> +			excluded = &x;
+>  			reloc_info[i].dst_bo =3D cmd_bo;
+> -			reloc_info[i].dst_offset =3D reloc.dst_offset + release->release_offs=
+et;
+> +			if (reloc.dst_offset < sizeof(union qxl_release_info) ||
+> +			    reloc.dst_offset > cmd_size ||
+> +			    reloc_size > cmd_size - reloc.dst_offset ||
+> +			    check_add_overflow(reloc.dst_offset,
+> +					       (u64)release->release_offset,
+> +					       &reloc_info[i].dst_offset)) {
+> +				DRM_DEBUG("reloc dst offset out of bounds\n");
+> +				ret =3D -EINVAL;
+> +				goto out_free_bos;
+> +			}
 > +		}
->  
->  		/*
->  		 * Certain devices (e.g. Intel X710) don't support qword
-> @@ -257,12 +264,13 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	}
->  
->  	if (bar == vdev->msix_bar) {
-> -		x_start = vdev->msix_offset;
-> -		x_end = vdev->msix_offset + vdev->msix_size;
-> +		x = DEFINE_RANGE(vdev->msix_offset,
-> +				 vdev->msix_offset + vdev->msix_size - 1);
-> +		excluded = &x;
->  	}
->  
->  	done = vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM, io, buf, pos,
-> -				      count, x_start, x_end, iswrite, max_width);
-> +				      count, excluded, iswrite, max_width);
->  
->  	if (done >= 0)
->  		*ppos += done;
-> @@ -336,7 +344,7 @@ ssize_t vfio_pci_vga_rw(struct vfio_pci_core_device *vdev, char __user *buf,
->  	 * to the memory enable bit in the command register.
->  	 */
->  	done = vfio_pci_core_do_io_rw(vdev, false, iomem, buf, off, count,
-> -				      0, 0, iswrite, VFIO_PCI_IO_WIDTH_4);
-> +				      NULL, iswrite, VFIO_PCI_IO_WIDTH_4);
->  
->  	vga_put(vdev->pdev, rsrc);
->  
-> diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
-> index 2f3fa2787737..d311534b185d 100644
-> --- a/include/linux/vfio_pci_core.h
-> +++ b/include/linux/vfio_pci_core.h
-> @@ -18,6 +18,7 @@
->  #include <linux/uuid.h>
->  #include <linux/notifier.h>
->  #include <linux/pm.h>
-> +#include <linux/range.h>
->  
->  #ifndef VFIO_PCI_CORE_H
->  #define VFIO_PCI_CORE_H
-> @@ -196,8 +197,8 @@ void vfio_pci_core_disable(struct vfio_pci_core_device *vdev);
->  void vfio_pci_core_finish_enable(struct vfio_pci_core_device *vdev);
->  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool test_mem,
->  			       void __iomem *io, char __user *buf,
-> -			       loff_t off, size_t count, size_t x_start,
-> -			       size_t x_end, bool iswrite,
-> +			       loff_t off, size_t count,
-> +			       const struct range *excluded, bool iswrite,
->  			       enum vfio_pci_io_width max_width);
->  bool __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);
->  bool vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
 
-LGTM:
-Reviewed-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+[Severity: High]
+Can a command-BO relocation still overwrite adjacent commands sharing
+cmd_bo?
 
+qxl_alloc_release_reserved() ignores its size parameter and places
+drawable commands at fixed 256-byte RELEASE_SIZE intervals in the shared
+PAGE_SIZE BO, while qxl_process_single_command() allows cmd->command_size
+up to PAGE_SIZE - sizeof(union qxl_release_info).
 
+A command at release_offset 0 with cmd->command_size =3D 512 and a
+relocation at dst_handle =3D 0, dst_offset =3D 256 passes these checks.  Th=
+at
+lets a DRM_AUTH user overwrite the next slot's union qxl_release_info
+header so qxl_garbage_collect() frees an attacker-influenced release ID.
 
-> -- 
-> 2.53.0
-> 
+Bounding cmd->command_size to RELEASE_SIZE - sizeof(union
+qxl_release_info) would keep each command within its own slot and match
+the commit message.
 
--- 
+> +
+> +		if (reloc_info[i].dst_offset >
+> +			    reloc_info[i].dst_bo->tbo.base.size ||
+> +		    reloc_size > reloc_info[i].dst_bo->tbo.base.size -
+> +				 reloc_info[i].dst_offset ||
+> +		    offset_in_page(reloc_info[i].dst_offset) >
+> +			    PAGE_SIZE - reloc_size) {
+> +			DRM_DEBUG("reloc dst offset out of bounds\n");
+> +			ret =3D -EINVAL;
+> +			goto out_free_bos;
+>  		}
+
+[Severity: Medium]
+Does rejecting page-straddling offsets break valid packed relocations in
+multi-page BOs and expose host PAGE_SIZE in the UAPI?
+
+QXL structures in qxl_dev.h are 1-byte packed, so an in-bounds relocation
+in a multi-page BO (e.g. dst_offset =3D 4092 in an 8192-byte BO) can cross a
+PAGE_SIZE boundary.  These worked on 64-bit contiguous mappings and now
+fail with -EINVAL depending on the host page size.
+
+Splitting a cross-page write across two adjacent mapped pages in
+apply_reloc() and apply_surf_reloc() would preserve UAPI compatibility.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216134923.1030=
+-1-n0ps1edzz@gmail.com?part=3D1
