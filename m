@@ -1,90 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409084;
-	b=qhXKOpdneil6RcT/4RTFKhVUN2MN3N4vDtQ5cgj5NC3FJJ0InsH705RhnB6wcfK8prMq
-	 NijxO5sgp1JBos3HD/xM5Qv9qb+PIfUyOaiOm/57F0c2+wOHY2NMABVpFD2PSUoSKIzve
-	 iLKCEFhwprxz5hDseIoeJqd1K9VX+7rUpcWuCC4nxF2h1C7JRovXGEgt4u3pxaAgcqra3
-	 u5BVHFuzl5zxsfh78qAMAKUg5panyJWi0JVfDaIHjrkMOfwODnz/B2jNgg3t2LXFTqxSC
-	 y2g63CChapP97u8/P+vJ/gb3B5Pew10yo6jzlN1HnGreA+woBRmOC+s/tPRZgdf88nA==
+	t=1797409303;
+	b=QfRdtLfxva7rE5X4YlMcXi7FkK2VYRsF5XVr6tDRCvpdXEl0MByjBembSswMU5Ponu+d
+	 TwplR9D3PV0D0JDZxqlvBpdnfte2i3OVgjDsjr1isy8QqciY9mf2sx4hds0GMQ1SOoJ+l
+	 HfOvuuXEgRSAQI+TnyuAmgXBQaRAJvO6JzJixn3gsp5JLHEiiiJb10Lj1ccBgcpdAAMUN
+	 HGKWj1KEOlRQJGVeqLyUqrYS7ueWa2x/4tGsqiXiggG6Yqp3UGoPzo1NeldSON7idF8UX
+	 MJ6Fcyn2syPxUf5fxXSOMlG3LBzH9xI9PB9CoFQKChw++7lCNDgxt/E7xDaZ7QLD9Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409303;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
 	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-	b=q4KRxtJxIrh9YbJPnJfPCrD5AuhLOFhkcswYFZ2nt0s+XlIwThFo177b+ZU49JhLnTrK
-	 DWB31/2CY7gOvVassudLjtwWBbQACCElkR9DzFVGKsa5gRZ4xYZ6XdfbLzZlE0jQCqjFh
-	 WahuXfQUzRmsq7+nq9IWG4VElHDBsQAnLglsqgseQl6FDoWL9qc/9ypujTZPm/a+KCn2y
-	 pRyytShd039J3g+vH2gzIKXZHpxG5QUHBMt1ky7K6zINXoJzxtev/cq4bd83yiY0+othH
-	 iToauOLkaB46jJSgV9sRvjVjvA4qba1pall5QHLJQ9VsxFwcTFg4Vlk1u5zX0PRKsRg==
+	bh=xVcRJf+8Ua2pTqZ5wgu0ZajmYc1CPiNH+VLK0E8zoM8=;
+	b=JBk6z9pwrZTsZLdSXEeyH0sT+ddeqX//jN2+ydnQMDQRdpf2QdUqIa1DtrE4jFGy6uWa
+	 R8XHIXrVfTxEQtHbwiMm+KruuvLrBSmyDhMepUZDC4fyh7w0vIACauJZ8idpfwiOWDtgR
+	 pd+S7QFYiJYSBJsIh4OILgDINJKYCLAFDcnIIFXJVpEJ6wBOXcwusT58Z25AP8nZWr2nm
+	 eBSs0Dj9iS7m0FLaLlPbuxPAdgPzlZcEswMMOm9Ue/ZCH0KviZARsxp6erYVk8Gg96xFM
+	 J9t+bQj/k6KYKo8ycNQjf122H5uuJuz5p0aqcsE9kQMF51Erz3lCI8Y72u+O5SgSfsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V3vPVRwu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="iMrPZGF/";
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71A8B606A321
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 08:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71A8B606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30F8606A32E
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 08:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F30F8606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V3vPVRwu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iMrPZGF/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797409082;
+	s=mimecast20190719; t=1797409302;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-	b=V3vPVRwu0sOI+mWIG/kpLLr/3BQJsjFL6cQchAr6vtbAm9mt1LC/Uh3bWsUocoCKqDQ1TI
-	6DWNrvdjWO5m52qpmZzw3UMAM3ukOM8h/E0oiLyjNFxvu09yU2PXw6x/5xR4QD1TdwDBQK
-	2g20HBmtlrw+aOWysPR9umj9bHj3cXM=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=xVcRJf+8Ua2pTqZ5wgu0ZajmYc1CPiNH+VLK0E8zoM8=;
+	b=iMrPZGF/8lP3tFYWllF/JJPi+RjELooL4ssJ59IuSSfBDdX9SuHr99qHf9briKvuCSOSNa
+	koUx8eWtQyjUd3uOARfX8tTljMYi9C3LDy6FiZb+XrFgQ7mbQQ26RbMv6VXFbYnRmtyGes
+	npkQuyRm2UvfHXrIXGCaIRm7ZeXUwZo=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-554-osZNyP75OoalsuBHz_uA2w-1; Wed, 16 Dec 2026 08:18:00 +0000
-X-MC-Unique: osZNyP75OoalsuBHz_uA2w-1
-X-Mimecast-MFC-AGG-ID: osZNyP75OoalsuBHz_uA2w_1797409079
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bbe929886dso15603425e9.2
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 00:18:00 -0800 (PST)
+ us-mta-520-o3Gvn60ZNUizLGc2Q8unCA-1; Wed, 16 Dec 2026 08:21:38 +0000
+X-MC-Unique: o3Gvn60ZNUizLGc2Q8unCA-1
+X-Mimecast-MFC-AGG-ID: o3Gvn60ZNUizLGc2Q8unCA_1797409297
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-48e0461e040so1167791f8f.0
+        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 00:21:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797409079; x=1798013879;
+        d=1e100.net; s=20260707; t=1797409297; x=1798014097;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZJ+MxBw4yP0wkb+dNHr/lCCRYxpc2Ey1rcDsuOi79rI=;
-        b=Q94vnNCYio+EwQ6jvYv/D37o6WQC3/XiHeVFYcO0yUt6U6yhN2H2mTIUcv/Y7Shs1U
-         G01mP6anoezP2jcrVOL+3UMUX1Z9tKOPj51Fsqcxd/b5nWp++MpVLl5V1PrMOJuG4g5U
-         /QWMQLGqdnrU85JBaFOoYyFCcwRtJZzNaYlD11m3nlD6n+SoT4M0XFLyIIf9VlzAmT69
-         tl1rH/B02QIRX+QaUgCtymG7zm/O2luAv45ETcqxAViyTdcaS4qy9qwXuaS2gWfbdtdI
-         DhVXaSqHm5wiN3LVOHH3x1lRhVqLp6myJm0t70/B/3kJhV7wSmw/SBQxv6PUJvKXvNCT
-         S6AQ==
-X-Forwarded-Encrypted: i=1; AL+hErF1X2gLxYSWXnCgaXwO+3EYZrFXoCzzNUZkkCe0TStj5k3ZMrmARxI879kU8l62J73i/JWtFBSN2tZyUSABow==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGCUIWF5NNw9wUmXz/jx54IlANv1w/Ru4SEtSB1WEEbpcXZooE9
-	tTm66uZ7IBYKlkDXuIjcC3j6gefgSw7yDsbArizA0Lo6IBPYzIflP2QK2dzh86dYDnqPM6iy9/p
-	HvA21UiqfIVRAqz9wRP2DVwBwKDgYZqs9NRhDHBb2lx0wk4xAWv5K9Ppym9xYjFWKxdk2
-X-Gm-Gg: AZFdTZcKCWo5jPFETdbgNe4paG26UY4tvCKo1/+ceFCzm+ndokwP0p5j1SX2OlQyQPQ
-	EYEiN+SCn9V7CS3y4fka6voi8qQAnVLcIt9e+AyXw1bVHlFSla3/x5STNBJn2uKoztoZV9G7oW9
-	JcD3LRkPqovUi5TnugM9HZwb4o7kuu5nlO0yLKbeKcdlmRW5SP3SLJ6yO9dy/L8MBd4WWzyxuET
-	Pn53pJoMypxoQkpeIzCNP89PJvetpYKuvC/e8s+8j4wlsV4AwPxpdL6lib/dn3P2A95OvJMfe1X
-	bfWIEBf5uK1b5IpDGG/vAo2ltlz/gDJkcs7xfod8ppOtYE7fJMok3gWAz2e2DNmbc9jpux6dDiU
-	V0DolS1MXzKvfx401wrpKcZ/igEgARviHCuCGpIkCqaSkgV/NfytI09fRWix+gA==
-X-Received: by 2002:a05:600c:6610:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bd92bf739dmr33467485e9.0.1797409079427;
-        Wed, 16 Dec 2026 00:17:59 -0800 (PST)
-X-Received: by 2002:a05:600c:6610:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bd92bf739dmr33466905e9.0.1797409078956;
-        Wed, 16 Dec 2026 00:17:58 -0800 (PST)
+        bh=xVcRJf+8Ua2pTqZ5wgu0ZajmYc1CPiNH+VLK0E8zoM8=;
+        b=Up9rosw7SKJ5I8jqZ9HeG9abTeslTLDFmia/zkM1qeR4q+zo9ci0NEh529IRcLQhih
+         3Uwz90lWu9MccxJoKw4pU49Jus0Sl140ikwJAdP8R/YCTR80WYmOo137fXmugpdsuOth
+         VVrDgQborFizgZTleVD40yZd1B4cctOFG/Aia8V6fRvlPLGB6hZbwmj91dSGVyO2wICX
+         w6McsXEeSKZHjVzLOTjID9b1i06clAVaCIctbmBlDnOKeEvcPnU2IKZc+FWhz6U9wSas
+         IF7mLZ3FPeYWaje2ghCIRdJOUA9gMe/UMOwxfAyQb2bS172gPHxtKoWDUoTafIOeOFf3
+         ub1g==
+X-Forwarded-Encrypted: i=1; AL+hErF5HrqEL9gDRep3jNFoyMOr8WO9peKvqAB4K82TT98B3L7GNJNb1xszbYlDXh5cs6DGST1ZQ00+X00KI+0v9w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEaXn6UmcfB6smJoeB305YsMofRj9RA22QRMlvEuVoaXqRB43Ed
+	bd22d8fao6ZSCZRyzFYlHb6hKPb20GAQKBnR/mFONicxwAkxpUec75ItY1oQdaEHK+NLEGqgjq3
+	Tie/WoRReyls6C2nTgsL/CH9P5Yel5ti93Ok/2gQrWaAPpCx9Wbr7H0m37H/d4BOx2Dje
+X-Gm-Gg: AZFdTZe3rCA0TcBQ1P/j6kJKI3BBWtY87GM5NLFotoneVIVmChQfpDnojGfe/q6NDUn
+	tTGLZ4JziKGYvdm62he8Pi9jjOO+3M+XSfoLQXTT6y5Ik5Zh5Ya94G2zawO3BRBDpd18y+hh0BN
+	5cF9XwrjLhiGPSRXlTW45xkapqHqym6gCkGpb6KidQNqrkLPV7Ip3fGwHyaYBMKKiIaZj2fdX9w
+	P8qzvBqD3XFgJYxfUi/6ZCn8Qh9CDV+uR3WUDYysEvYCCvmH9Pw+eIPYeRR2jD2k5P3L8dqFDYu
+	Y68iTEPsissJiWMBx1ZdDk2F3/QkpRqrojIIa+MCH6lV6B7ECjR2BfLN2tOLYtqK8geTsfPzIOM
+	6A3lfgld6NS6KexDiwCnDM9q5CKieWQB38zJS+6fc4o8bQqm/qh4wWJ8f/PwK8A==
+X-Received: by 2002:a05:6000:1888:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4ea7fc2c5a8mr2312618f8f.43.1797409297021;
+        Wed, 16 Dec 2026 00:21:37 -0800 (PST)
+X-Received: by 2002:a05:6000:1888:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4ea7fc2c5a8mr2312578f8f.43.1797409296546;
+        Wed, 16 Dec 2026 00:21:36 -0800 (PST)
 Received: from sgarzare-redhat ([94.32.41.25])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm118813935e9.14.2026.12.16.00.17.56
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6f2sm3899393f8f.27.2026.12.16.00.21.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:17:58 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:17:52 +0100
+        Wed, 16 Dec 2026 00:21:36 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:21:29 +0100
 From: Stefano Garzarella <sgarzare@redhat.com>
 To: Michal Luczaj <mhal@rbox.co>
 Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
@@ -93,11 +93,11 @@ Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
 	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
 	"Michael S. Tsirkin" <mst@redhat.com>, Shuah Khan <shuah@kernel.org>, virtualization@lists.linux.dev, 
 	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net 1/4] vsock: allow SEQPACKET for local-mode same-ns
- loopback
-Message-ID: <ayJJIhfmyZRtZVfc@sgarzare-redhat>
+Subject: Re: [PATCH net 4/4] selftests/vsock: extend loopback tests with
+ SEQPACKET
+Message-ID: <ayJJpnvh_J6aNBVl@sgarzare-redhat>
 References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
+ <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,25 +107,63 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-1-c9a98e4aeb34@rbox.co>
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ZP67SeRBuZtLNEcVPTmRok2N79C8JfqdJNYb44auwHI_1797409079
+X-Mimecast-MFC-PROC-ID: P_GfseGhi9soDzBUGiHCnOwYJoCnwte740vRYpBdVbQ_1797409297
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
 
-On Tue, Dec 15, 2026 at 04:58:48PM +0100, Michal Luczaj wrote:
->Since virtio transports ns support was added, SEQPACKET socks (unlike
->STREAM ones) have only been allowed in global mode; local-mode same-ns case
->was broken. Flip the enable switch for SEQPACKET. The actual ns-to-ns
->validity is checked in vsock_net_check_mode().
+On Tue, Dec 15, 2026 at 04:58:51PM +0100, Michal Luczaj wrote:
+>Test both SOCK_STREAM and _SEQPACKET.
 >
->Fixes: a69686327e42 ("vsock: add netns support to virtio transports")
->Suggested-by: Bobby Eshleman <bobbyeshleman@meta.com>
 >Signed-off-by: Michal Luczaj <mhal@rbox.co>
 >---
-> net/vmw_vsock/vsock_loopback.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
+> tools/testing/selftests/vsock/vmtest.sh | 7 +++++--
+> 1 file changed, 5 insertions(+), 2 deletions(-)
+>
+>diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+>index efa36f56d8ca..761751fd8413 100755
+>--- a/tools/testing/selftests/vsock/vmtest.sh
+>+++ b/tools/testing/selftests/vsock/vmtest.sh
+>@@ -1151,16 +1151,19 @@ __test_loopback_two_netns_sotype() {
+>
+> __test_loopback_two_netns() {
+> 	local -r SOCK_STREAM=1
+>+	local -r SOCK_SEQPACKET=5
+> 	local exp_rc=$1
+>-	local rc0
+>+	local rc0 rc1
+>
+> 	init_namespaces
+> 	shift
+>
+> 	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+> 	rc0=$?
+>+	__test_loopback_two_netns_sotype "$@" "$SOCK_SEQPACKET"
+>+	rc1=$?
+
+ From LLM reviewing:
+
+- M1 (vmtest.sh:1091,1112-1115): The SEQPACKET run binds port 12345 
+   right after the STREAM run. Two things make that racy:
+   - The old listener may still be alive. terminate_pids() only sends 
+     SIGTERM and never waits. The vsock bind table doesn't separate 
+     socket types (__vsock_find_bound_socket_net()), so the SEQPACKET 
+     listener can fail with EADDRINUSE.
+   - The wait for the listener doesn't notice. host_wait_for_listener 
+     checks ss | grep ":12345 ", which also matches the dying STREAM 
+     listener.
+   - Effect: In the *_fails tests the STREAM listener never accepts a 
+     connection, so it is always still alive when it gets SIGTERM. There 
+     the race produces the "expected" rc1=1, so the SEQPACKET check can 
+     pass without testing anything. In the *_ok tests the same race makes 
+     results flaky.
+
+
+@Bobby, @Michal Should we wait for terminations in terminate_pids() ?
+
+That said, this should be a followup, so:
 
 Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 
