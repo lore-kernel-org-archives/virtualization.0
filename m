@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377722;
-	b=lYaQVEdsFoHMdE6uzW6sNfNwqpZf1Ou6zfOA8LVtqTUflDNCq32p4FTmkEIYHxPBlN1F
-	 WbEk8JraE5Vdhiu/xOG2hGR26v5FzUmLZHekT+Y2Wm2/pXezXo/W+3p1EZ3eX96JWFyEh
-	 DwjODXf9eq6SLlaHX9s9rP8aknJFgq4qAlxk0DS6RHMYAHWS9KYM+TvW8doo+crgZyU0w
-	 MkYSBAooZgrUiZnQOaFBzLc1hh2TtvwWkMHnuxnWqyBDjq2O/V2TMaSxXpnVMijlaXgoH
-	 WteW8ndsbF6yeGJ7VQLX6DRfTtrCSgkgicZHFPcU+Q7e71Y9AoU7ckO2P2E/HdhoY7Q==
+	t=1797389283;
+	b=T0das7Ia08KpJSmMXybYf20BrAEfr9ZUDhhhHO7EeabLKPrGQAx747GsVwqJ5JR7jG8D
+	 UxKi6tRUcpP8X63SPw+ON+s3kWHCI6/Cv6c2FLCuDJnuqF37d1v587hU4u5jMYbEnUqBh
+	 cfJ6OtpeFwvI4Dqc8pJdletOXjDyj6tn8hL4l5nk+fW4xXC9hKSBCyYmUtynoDVeC1ReN
+	 YSz1djdjo2B/ouIjMITbDKDe3m5IKcou6Q9E0FQFClEW7PcjbnAagPq/jIuLa8hCHgcB4
+	 p5pfJc7BAfxPmSPxUq6gfUEIAVXntgKfjvX2xQrEJ7LqvSsgc8KYllfMS+Utvz75jBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377722;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=qRqXYrgndtreibFHMLYztdknAzx2UGLVAUmlYWZOmq8=;
-	b=QVVQdi9cekzuOfYVxlTCL1Rwu3Vo5RVmDRPLZtPGjg58J5CM9gFtvBsQOCiPYX6DJKf+
-	 XqO2cPg0o0SnHuk0b+g7WNSdkEUAwtB2w7TLw1zNrzq6wreiJKji5Ijt+WM7pEaLQ26qZ
-	 nVRCoP2E6s93WLPbWDcbh9K5+zj3Ww5i/5eNFi16CkR7737w0zpo99bwJ8tGYLVL3uJtq
-	 6ZyG+qp1jgrVqp1y2YeQvV9yMS2AywccTdIexvoz94557CRKMF8xTe/1yO4qxuN+SWY5v
-	 EinPA+2dn8gjksvJx2VWz/t+a+uXmiy8luSysD+jJu91Cwj9c4YAugyo1BvprWTRNmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389283;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=185pvwuy2+fzYIQ7lTCqzHtDRIAs/0IEFDFxDuD83tI=;
+	b=KAh3Qki+NxsveUUEbLbMJzU7G7JzcuXpwY4Srx28oMgPHKHnrKq4bO+TPCpkCFhm44Yj
+	 qribn90XeEC1AHhEZ6TYjJ+N5SNauu+Fek5NlRRFyjZQoNwWGQZipqXgf5xhhxWQ7gFVS
+	 QCPbZ9Ktac9PmvJAlrrgNbQt60VuF+7QUOozbv2s1l+f8A8kJZwYGaFCWpnkfzUhONFAm
+	 MkSqjAaMLrCs+cwwZky3DYoOwCK2/5R0IiiV7HBRxJneG8pe0uNJPrKo9ar4o4sNG8mDz
+	 klzwX2xr2tFcjfKnsilJUZOf5OeZO4zN/Efnf5c7B5Ez4ZRMjtWtq8R2VSgVbw2Y2Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=am08LKCU;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JarXEwif;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79239606A31F
-	for <virtualization@lists.linux.dev>; Tue, 15 Dec 2026 23:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79239606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEF2606A31D;
+	Wed, 16 Dec 2026 02:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=am08LKCU
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFLGDaG3515250;
-	Tue, 15 Dec 2026 15:35:16 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=qRqXYrgndtr
-	eibFHMLYztdknAzx2UGLVAUmlYWZOmq8=; b=am08LKCUGlp74FfGASZ/z6ePd1y
-	IUXBTMwdCJLobVt36sFb6VJTyj9uNABmMyRJMMHL/MwDP2H4FESC4bffaS4Oy6TI
-	ZRLjIylowJqq9oNepYtP5jwdZ3lqkCFPxPQ7e5DrrvYW49oGYy/UVY+ZYus8toL/
-	aCEEsy21Vd7P1W0um6DjoSdbhqi4JHtJNHcyd3KAq+oo0++aAFypf9UGioFvC1Xn
-	Xq82lbHBHzypoA2Et3EIrpqbjb2k7Rikn8Oa1qXE5/kOTsTKQIk0Ak/3EV3A5qcb
-	q0WolCmYQOa+1YZBD1cmo2t3JGUsDtF9zoW+0Cnt3rFWJBmztBnzsebym2w==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk56v52kf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 15 Dec 2026 15:35:16 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 23:35:15 +0000
-Date: Tue, 15 Dec 2026 15:35:14 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>
-Subject: Re: [PATCH net 4/4] selftests/vsock: extend loopback tests with
- SEQPACKET
-Message-ID: <ayHOshd2bbXa6qvJ@devvm29614.prn0.facebook.com>
-References: <20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34@rbox.co>
- <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JarXEwif
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A291C1F01565;
+	Wed, 16 Dec 2026 02:48:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797389282;
+	bh=185pvwuy2+fzYIQ7lTCqzHtDRIAs/0IEFDFxDuD83tI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JarXEwifD0zuL9kW1ItHODqw3BrkO7NQtoKYjG9zar7xkvODjk0/uGvyUw+3az+dP
+	 Iim3blYSJ4CrY/dvWy4OLLckayZeWe3mu0F1cInvixLFLLJe/O6nR587FegfJP9nsU
+	 3Jv6l2SiFU37wIyrhIAqWFe86LSVPlh6rJ3jCCyKjCw0gyttlxcnRO2x36dSrgzssb
+	 mdYf6clIO/i5N41v/wnbv4emHBFe+tNKpLtAOUj6z6el/CgSCEG7MPhM/aPNA3uWCV
+	 QO8pdaLQsVqLYcHzVaDYTypjO08tj7SNP2Qno4zhnCAsQ0/LYebxxK2n+yGqmfvPBf
+	 N7Y45H6GFI78Q==
+Message-ID: <sashiko-outbox-271911@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bobby Eshleman" <bobbyeshleman@meta.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,73 +61,144 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-4-c9a98e4aeb34@rbox.co>
-X-Proofpoint-GUID: qLCugRMYibGLXhnDKX8U5IDtAZk5b46a
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX5B/myQIpiWA7
- PU/RypmmtdzQBnac4v7/sdrm3EDYHiXCZg1zoEsx0ZVTvuGoCzlOrvArQeOAEw27DGqc1LwkRa7
- mIw+x19dh4Rupcy8yeKOEWvbhGyt02Q=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5MyBTYWx0ZWRfX+Ka0kSnskajE
- srJBgjG4xmy4K8acuh03+eZPqsTN4rJZM7V1LVM5OsDP9BDAZ9kThbez/vsPe4qILvxTqmf7RkV
- zcrYFjMuvz2ixuycxLrIYJrsLPYMBlmac+BR6lVIHhe118cqI8WtJHG3PBAb70/bJhIZp8DWo8F
- YdevMWten/5LqE9wS0E9ZwnlUrk6xTVPNqobYMkcIvhKF80AAsNbAFgrSHZKOo6NRH3O3Rq8pqv
- NOdAsS/U2tQJiObPWReHz6aJ8y4HSnRJMprr5AgXOGdfLyoMVkkYg8oR87LyTnTeHrSRYozXzYX
- qc94z8B5+cfZtx5lGK2/LP4TRJKFIjlJhRlsktGYdMhZqdQKTRySfXUndq9BFpv5lvAP7tyUfsb
- CvSAG8Be5rPzoRwLjJQR/9HTGrzWyEJKYsxj9PJYNHYCJEWtrbdxVtZzjx54nHJVUp10wU2h4BH
- XKUIKLZjlzGFnGlXjPQ==
-X-Proofpoint-ORIG-GUID: qLCugRMYibGLXhnDKX8U5IDtAZk5b46a
-X-Authority-Analysis: v=2.4 cv=Q7BHcI2a c=1 sm=1 tr=0 ts=6b21ceb4 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=VabnemYjAAAA:8
- a=S_926Y73eOJwT-5RjYwA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_04,2026-12-14_01,2025-10-01_01
+Date: Wed, 16 Dec 2026 02:48:02 +0000
 
-On Tue, Dec 15, 2026 at 04:58:51PM +0100, Michal Luczaj wrote:
-> Test both SOCK_STREAM and _SEQPACKET.
-> 
-> Signed-off-by: Michal Luczaj <mhal@rbox.co>
-> ---
->  tools/testing/selftests/vsock/vmtest.sh | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index efa36f56d8ca..761751fd8413 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-> @@ -1151,16 +1151,19 @@ __test_loopback_two_netns_sotype() {
->  
->  __test_loopback_two_netns() {
->  	local -r SOCK_STREAM=1
-> +	local -r SOCK_SEQPACKET=5
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Critical] vhost/vsock: TCP_CLOSE in reset_orphans bypasses
+  vsock_connect() guard
+- [High] vhost/vsock: missing Signed-off-by trailer placed below
+  tear-off separator
+- [High] vhost/vsock: TCP_CLOSE in vhost_vsock_reset_orphans() strands
+  rx_queue data
+- [Medium] vhost/vsock: sk_err ECONNRESET with TCP_CLOSE causes
+  inconsistent recv/poll
+- [Medium] vhost/vsock: lockless sk_state write races with recvmsg() and
+  sendmsg()
+--
 
-nit: would love to best-effort approximate reverse christmas tree and
-move this above SOCK_STREAM. We don't do it perfectly in vmtest.sh
-everywhere so totally not a big deal, not worth resending IMHO.
+commit 00e46cb89929cfb3e748db26cce5bf552e669d92
+Author: Bobby Eshleman <bobbyeshleman@meta.com>
 
->  	local exp_rc=$1
-> -	local rc0
-> +	local rc0 rc1
->  
->  	init_namespaces
->  	shift
->  
->  	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
->  	rc0=$?
-> +	__test_loopback_two_netns_sotype "$@" "$SOCK_SEQPACKET"
-> +	rc1=$?
->  
-> -	if [[ "${rc0}" -eq "${exp_rc}" ]]; then
-> +	if [[ "${rc0}" -eq "${rc1}" ]] && [[ "${rc0}" -eq "${exp_rc}" ]]; then
->  		return "${KSFT_PASS}"
->  	fi
->  
-> 
-> -- 
-> 2.56.1
-> 
+> vhost/vsock: do not use SS_UNCONNECTED for sk_state in reset_orphans
+>
+> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+> vhost_vsock_reset_orphans(), which still sets sk_state to
+> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+>
+> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+>
+> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
 
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+[Severity: High]
+The Signed-off-by trailer was placed below the "---" separator, so it
+was stripped from the commit message when applied.  Move it above "---"
+alongside the Fixes tag.
+
+> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+> index 88a310390eb0a..fd224f7681d92 100644
+> --- a/drivers/vhost/vsock.c
+> +++ b/drivers/vhost/vsock.c
+> @@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
+> =20
+>  	sock_set_flag(sk, SOCK_DONE);
+>  	vsk->peer_shutdown =3D SHUTDOWN_MASK;
+> -	sk->sk_state =3D SS_UNCONNECTED;
+> +	sk->sk_state =3D TCP_CLOSE;
+>  	sk->sk_err =3D ECONNRESET;
+>  	sk_error_report(sk);
+>  }
+
+[Severity: Critical]
+Can setting sk->sk_state to TCP_CLOSE here bypass the once-established
+guard in vsock_connect() and corrupt vsock_connected_table?
+
+After VIRTIO_VSOCK_OP_RESPONSE, virtio_transport_recv_connecting() sets
+TCP_ESTABLISHED and inserts vsk into vsock_connected_table.  If
+vhost_vsock_dev_release() runs before vsock_connect() rechecks sk_state,
+TCP_CLOSE misses the guard and resets sock->state to SS_UNCONNECTED:
+
+CPU0                              CPU1
+vsock_connect()
+  schedule_timeout()
+  (OP_RESPONSE sets TCP_ESTABLISHED,
+   adds vsk to vsock_connected_table)
+                                  vhost_vsock_dev_release()
+                                    vhost_vsock_reset_orphans()
+                                      sk->sk_state =3D TCP_CLOSE
+  if (sk_state =3D=3D TCP_ESTABLISHED ||
+      sk_state =3D=3D TCP_CLOSING)    <-- missed
+  sock->state =3D SS_UNCONNECTED    <-- still in vsock_connected_table
+
+Retrying a non-blocking connect() on vhost_transport followed by
+shutdown() clears SOCK_DONE while vsk is still linked, so a second
+VIRTIO_VSOCK_OP_RESPONSE calls list_add() again on vsk->connected_table,
+corrupting the list and leaking a socket refcount.
+
+Retrying connect() on a different transport frees vsk->trans before
+vhost_vsock_stop() and vhost_vsock_flush() drain in-flight TX skbs,
+causing a use-after-free or NULL pointer dereference in
+virtio_transport_consume_skb_sent().
+
+Because sock->state is back to SS_UNCONNECTED, listen() also succeeds
+while vsk remains in vsock_connected_table with a transport assigned.
+
+[Severity: High]
+Does unconditionally setting sk->sk_state to TCP_CLOSE here strand unread
+data in vvs->rx_queue?
+
+In __vsock_connectible_recvmsg(), sk->sk_state !=3D TCP_ESTABLISHED with
+SOCK_DONE set returns 0 (EOF) immediately without draining vvs->rx_queue.
+If a guest writes data and exits before host userspace calls recv(), the
+buffered bytes are lost while SIOCINQ and poll() still report them.
+
+By contrast, virtio_transport_do_close() only transitions sk_state when
+vsock_stream_has_data(vsk) <=3D 0 so queued data can still be read first.
+
+[Severity: Medium]
+Does leaving sk->sk_err =3D ECONNRESET here contradict the commit message
+and leave EPOLLERR permanently latched?
+
+A SOCK_STREAM thread already blocked in vsock_connectible_wait_data() has
+passed the sk_state check, so sk_error_report(sk) wakes it and
+__vsock_stream_recvmsg() still returns -ECONNRESET rather than EOF,
+unlike VIRTIO_VSOCK_OP_RST which does not set sk->sk_err.
+
+Meanwhile, a post-reset recv() takes the TCP_CLOSE early exit in
+__vsock_connectible_recvmsg() and returns 0 without consuming sk->sk_err,
+leaving vsock_poll() reporting EPOLLERR indefinitely.
+
+[Severity: Medium]
+Can the lockless write to sk->sk_state race with vsock_connectible_sendmsg()
+and __vsock_connectible_recvmsg() and return spurious -ENOTCONN errors?
+
+vhost_vsock_reset_orphans() runs under vsock_table_lock without
+lock_sock(sk).  Previously SS_UNCONNECTED matched TCP_ESTABLISHED, so the
+store did not change an established socket's state, but writing TCP_CLOSE
+now races with lock_sock(sk) holders:
+
+CPU0                              CPU1
+                                  vsock_connectible_sendmsg()
+                                    lock_sock(sk)
+                                    peer_shutdown & RCV_SHUTDOWN =3D=3D 0
+vhost_vsock_reset_orphans()
+  vsk->peer_shutdown =3D
+    SHUTDOWN_MASK
+  sk->sk_state =3D TCP_CLOSE
+                                    sk->sk_state !=3D TCP_ESTABLISHED
+                                    return -ENOTCONN  <-- instead of -EPIPE
+
+In __vsock_connectible_recvmsg(), the lack of barriers between
+sock_set_flag(sk, SOCK_DONE) and sk->sk_state =3D TCP_CLOSE also allows a
+weakly ordered CPU to see TCP_CLOSE before SOCK_DONE and return -ENOTCONN
+instead of EOF.
+
+Because vhost_vsock_dev_release() calls vhost_vsock_reset_orphans() before
+vhost_vsock_stop() and vhost_vsock_flush(), virtio_transport_recv_pkt() can
+also read and write sk->sk_state concurrently.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-vhost-rese=
+t-orphans-state-v1-1-97ceb06b193b@meta.com?part=3D1
