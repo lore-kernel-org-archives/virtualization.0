@@ -1,74 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450056;
-	b=x/Q0qV+rvYNDVg+WpJ4pHyD6TSQ/ld2QHbJfWD0WzUSyN34pMR4kLgL9aVLuVMfZnag/
-	 DgiWbsQPpTtQXhlP++PfojMc7SsBrtf52YkNsQl3PrBHm06fNnHUN24bVXwcdULZqaTqe
-	 HmuP3gT2xoVQGiIqReOBuN1CZ1OY7VLRGFcW/VYSwBAliIQ3WBuvSW6DaFX8f43bOMXBU
-	 moU+xJv/Yl1VgAfin9/Ks+Tgdj/9WIaMO/9FaJtmPPzz1wS6ayBIToeWOtnT50LQdA8Vj
-	 lvjpG2D1mds0wyZ2TJtolE+Qy+gLLdeWZ26gbpuy/aKVYbpWKarid0HAS+BTDM7JQuQ==
+	t=1797451182;
+	b=iBuyxWL+QEVj/uUiYNCeJbsAKvFPyrZ2Lcz5Y4q4KbrEXOPxyXS0hXPEp/GdDXpPNF1X
+	 k0C6L2xaXlNNHCbXdlmD3OFp0hLSt9CUQI22YXGfEX2aD+pcrSN0gUSO1qQ5kMnfJ7jxD
+	 gh6VytcKXyw+jpsBSGGNMoHZUX6iBT/qUBAmwW72rQkOJmWLsyLQSP810lqXwzyyuMcDX
+	 NkysL6lQ4wiStmyf20H7DelvLIslMoz3YRuwJZKIeL0f+YXicfe7KNiE/Umfx7DeuvhVB
+	 MA96djsOQsyh5xIsbvFBcFSb5itMwRdbK7BAfU7YRVzgG7nSwfg4ETHd1wenIY58a1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=52yEoDKLkpnhJZSLE1lELy93M5f9TqQop9gAEQJCduc=;
-	b=A7tkE6pgzNgbfXgDCb2iG8qR9rp1fLULUsKnaxtXM8HfN02etodHbmJG7hC19ZH4RVv8
-	 JXbSi4PFYyM6RgW/121l69Y9SX+ra+ngGC0YxCwLCjMfcoPbzHAT+UOQmc0PU/AqwN/RN
-	 QY4RIJk8yQhgYhnFD0CCrE0eLxhaaHH2eM86DjE1ePGEPz2r3flf2fjshnI5LL+0ZcPhH
-	 fOOZVHg61vqdfwxzFeR69Y/vcdl3U1XZO7KB4U4eFQ1/CfaNU+QTx2LemUVaYOmIXRB4O
-	 dYeg3tmlWI6MwoRQsKUrpXLVZvlP1XuwSTLsO0Dy11kdJ0kJduCbJ7kHCCbB5/R7asw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451182;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LTY94ERVQliyzQGO2LgyjKo4dmf0Z85B8nMBp4n6XgQ=;
+	b=eDVaaPPk1rZJTRxo3PxZvBRNXZTFq8Kv3Rp1eaJQ1QMwhtngQD2FPWMCC+4ZqHZgRJPP
+	 LfrM0lhwWaDbS9qnYa8KwvxwN1upYVWTuNXayM3JVGZGxwBXQG8puyNXY5EZi21iujG4b
+	 kF463/puQqysmDA7ozGiJTtlSk2Jbg76Vx1B9iTe1dkKnde6EsW48IR06TkcTxopCw3ux
+	 757Ze7f+7AsGY8QJH2HoeRPkoEPjHSLVsZnLPfgpkmiYf2xBLJfCi4VHmboT+cyAGD1/W
+	 C08V6vpzbW3vBgpteVJe30f+1+TZ3YwovMBEN7rl34XCXl9w0O21qr0wd+xgfyGWX5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dGuMwBjG;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m1rFZaeG;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66882606A33B
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 19:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66882606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7939E606A31D;
+	Wed, 16 Dec 2026 19:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7939E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dGuMwBjG
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04580de55so21042855ad.0
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 11:40:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m1rFZaeG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797450056; x=1798054856; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=52yEoDKLkpnhJZSLE1lELy93M5f9TqQop9gAEQJCduc=;
-        b=dGuMwBjGVsEXHgJrY4tm3br2YxEXZLanYBaY4ZXJNwUdwKp35MvbLLudk4VbkKJOHH
-         ncFw6RCXoPaWr3mpNTfPWasAwDTYXxFAm5r9SBU9ZaI0IowwPkxvgvYFjJtEicId1dWt
-         DgZDEY+7uHm+5pOrBpSUN8BE+P8OaNIR8T+Sv9tJJ6jrxCqZmdbIBBLxNbc7s9CYq5jM
-         el5rY6Imz3cJkXsvmbrDfNItvqkyq72O4D0ZTsub5TBW1dPrAi4uY21EkbhBtBZImwRb
-         PBv7Nf7ZxcN0dGGJegWtYk9jiMz23h1Dm/u/2e1Vh7ACP5pWzaUFO/4N1e02R5BWnMom
-         /yxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797450056; x=1798054856;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=52yEoDKLkpnhJZSLE1lELy93M5f9TqQop9gAEQJCduc=;
-        b=PgtfZ66+Tb12ehBfzxZAwDUd/wTRXW1PXaMLS9UPl5U4KA/M7MuhK39V+NfTDayvp1
-         BPNSatpV5Kh1121M4OxrzYmuaPNxMxdUjGa4iGYfOJ72iDzqsoG+ZOJgHoa78Y+ZdZhi
-         cZMyF9GuAAi21AWgyWxiOJWH3ynW29Rj2Jjt4APrbSaZEVjRqU1UpBqjULaEYy5fvp15
-         D9TywwcZP9jL0Qk+zXc0WnJ5a8gGI4mEh9SiSbRyb6mhtsLoY0ogEA0uERebtM71XKVH
-         6IcGdNYNC7SK9Uueiiumx6Ymqhg0JhJERI22HagFdo3Js2DEc4Mtwt382i83VlyiH2I5
-         zpDw==
-X-Forwarded-Encrypted: i=1; AL+hErEMmUX2uHoEDkJWX5rnXSTkVXHf4JwL+CXUa3+K0Xyj9k2lJUNDE46l1Bhxk99EBcNLXVklGDPoOhu157W71A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFn7tC16hWx/kIoA64PjCtYx9zl6ZBKhm0Tu7ael1zkIrEE8Tzu
-	5noPG+ZTDMdOslqB7hbbneY3ZRCuAArUsjtY6YrIdMGQW6SrTsP1uyk7VkmwMheovVvR08AFja/
-	3pMdgvA==
-X-Received: from plbmp11.prod.google.com ([2002:a17:902:fd0b:b0:2f0:5e19:1ae9])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:e846:b0:2f0:2250:7abd
- with SMTP id d9443c01a7336-2f52121d701mr33277415ad.10.1797450055401; Wed, 16
- Dec 2026 11:40:55 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:40:54 -0800
-In-Reply-To: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797451182; x=1828987182;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=LTY94ERVQliyzQGO2LgyjKo4dmf0Z85B8nMBp4n6XgQ=;
+  b=m1rFZaeGjtW8C3qxRyPUlKnxUkjpW5/iMniADS2kxDBN99m+E6SZmJfT
+   UW3bsNbYw/f2cQLg7zGjKxre5Vr6zpgud7R54Kaic9VvdGCUCjK2JWCOf
+   zK2eHWBWAII825vfZUkZ9VfT0nB/r/uy5FppZ8/m4q380v+EpZqcedEPF
+   zZbvAVzM2oE47cMHSFo6+xY5rwLrUN/vCjx+fDc5MZ4ItSP7heqvZDkZ9
+   hb7gp5w3LY6mf3MHfwvZ5y6TaHBkhuevUIe86xH8rHE5qjSsQYr/vbSZ9
+   3AtPVApmokLmwqKqS/+6aM0UcBo/k9/zx3EgLTcvVP0giDvVkYEnKVeKt
+   w==;
+X-CSE-ConnectionGUID: 5RPWKh1KTl+FPv+dvvYE7g==
+X-CSE-MsgGUID: ZnCDvz8GT7eVDmSuUck1PA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6503666"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6503666"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:59:41 -0800
+X-CSE-ConnectionGUID: kGHvKXAQTlen3UTzZuAzOg==
+X-CSE-MsgGUID: 97UHYWb0S2iO8q+5Eooiew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17209649"
+Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:59:38 -0800
+Message-ID: <d85fa5be-0361-4e67-a3d3-5bde26e15a9c@intel.com>
+Date: Wed, 16 Dec 2026 11:59:34 -0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -77,54 +72,131 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20260806233609.212337-1-seanjc@google.com> <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com> <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
- <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal> <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
-Message-ID: <ayLpRveuH2VcVJJj@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-From: Sean Christopherson <seanjc@google.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: David Woodhouse <dwmw2@infradead.org>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	"K. Y. Srinivasan" <kys@microsoft.com>, Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
-	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	John Stultz <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
-	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
-	Thomas Gleixner <tglx@linutronix.de>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 11/51] x86/tsc: Add dedicated hypervisor hooks for
+ getting known TSC/CPU frequencies
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-12-seanjc@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20260806233609.212337-12-seanjc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026, Dave Hansen wrote:
-> On 12/16/26 11:11, Sean Christopherson wrote:
-> >> So, how about this: As long as somebody who knows their stuff in this
-> >> area, like:
-> >>
-> >> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-> >> 	M:      John Stultz <jstultz@google.com>
-> >> 	M:      Thomas Gleixner <tglx@kernel.org>
-> >>
-> >> gives a broad thumbs up on this (not a detailed review), we can start
-> >> peeling off the cleanups or other independent, reviewed pieces of this.
-> > I think that's going to fail miserably.  This series is bisection-friendly and so
-> > can be taken in chunks, but in my experience, decomposing this into multiple
-> > independent series is a fool's errand.
-> 
-> What I had in mind was, for example, trying to take the first 10 patches
-> of this and applying them so that you have 41 to deal with instead of 51.
-> 
-> Are you thinking that would be a fool's errand?
+On 8/6/26 16:35, Sean Christopherson wrote:
+>  .../admin-guide/kernel-parameters.txt         |  3 +-
+>  arch/x86/include/asm/acrn.h                   |  5 ----
+>  arch/x86/include/asm/x86_init.h               |  4 +++
+>  arch/x86/kernel/cpu/acrn.c                    | 10 +++++--
+>  arch/x86/kernel/cpu/mshyperv.c                |  6 ++--
+>  arch/x86/kernel/cpu/vmware.c                  |  8 ++---
+>  arch/x86/kernel/jailhouse.c                   |  6 ++--
+>  arch/x86/kernel/kvmclock.c                    |  6 ++--
+>  arch/x86/kernel/tsc.c                         | 29 ++++++++++++++-----
+>  arch/x86/xen/time.c                           |  4 +--
+>  10 files changed, 50 insertions(+), 31 deletions(-)
 
-No, I think I just misunderstood what you were suggesting.  I was saying that
-trying to take this series and split it into 3-5 _independent_ series would be
-a fool's errand.
+I think this needs to be refactored. This is both adding the new
+hypervisor hooks and the code that interacts with the platform hooks.
+Simultaneously, it moves several guests over.
+
+I was also surprised that the TDX/SEV hacks here:
+
+>  	if (cc_platform_has(CC_ATTR_GUEST_SNP_SECURE_TSC))
+>  		known_tsc_khz = snp_secure_tsc_init();
+>  	else if (boot_cpu_has(X86_FEATURE_TDX_GUEST))
+>  		known_tsc_khz = tdx_tsc_init();
+>  
+> +	/*
+> +	 * If the TSC frequency wasn't provided by trusted firmware, try to get
+> +	 * it from the hypervisor (which is untrusted when running as a CoCo guest).
+> +	 */
+> +	if (!known_tsc_khz && x86_init.hyper.get_tsc_khz)
+> +		known_tsc_khz = x86_init.hyper.get_tsc_khz();
+
+never ended up getting replaced by a "x86_init.hyper.get_tsc_khz" even
+later in the series (unless my grepping is failing me).
+
+Some of this:
+
+>  	if (early) {
+> -		cpu_khz = x86_platform.calibrate_cpu();
+> +		if (known_cpu_khz)
+> +			cpu_khz = known_cpu_khz;
+> +		else
+> +			cpu_khz = x86_platform.calibrate_cpu();
+
+looks, to my untrained eye, like it is simply adding functionality for
+(known_)cpu_khz that's already present for tsc_early_khz/tsc_khz. It
+_seems_ like something that deserves its own, separate patch and discussion.
+
+I _think_ I like where this is all going, though. This does start to pay
+off in ~17/51.
