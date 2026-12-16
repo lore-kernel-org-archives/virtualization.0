@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448287;
-	b=1EehKD9Wnu/JTznCve2UPJiZV0rN4s4sP7ODXmFx53LGFS8XVYKYF/puDaoBdRwBZZxm
-	 2tY2nSja05gf1GS3LBg5pPSJhWBYC2a7HZ4SQhprlvzM/RxgU/fp4v1ESANnKWLytIa3H
-	 H8Ja4d324BTG9VHkLO+3elYJfnesL7xBFXhVWM/YevwsSdQzOcJ22THVodwVEGEDcc9TS
-	 RmSwcWWAW6Ge9/6uM01mkm8bPGpKuypGaKCDPncdCEKUzt0paG57HXarqWilAATsF5m5b
-	 dQBd7bnLPC0aYWSDSXbIvvEcn4lPVcSNjeJgV6iHahFFDAlLsKWjSI1bpHHG1e83n6w==
+	t=1797449151;
+	b=RyDMgE7n7ahYh7+fVQpUy0+hCpPpXdaXYtE4iJAhWBO1Nhfc4y0iB/wsXiuz2PvDsxpE
+	 K567pJINbTLSr73CmD5UpEwmhmukmkPuBkeJcx54oyNej7SUw3SBNhWIQwesZgmekF2Wq
+	 RYoAFwgRGgpxNg048frsQaZ7n9dQfFQaZ9eeCAVGumtGXgHNkmL6+4d0ZFsp67H2rxWXE
+	 E7hBHAk8eJgTYDf9Vl2p4YEbzO1I+74JD+LkT11vTo1UHYdhQH9dOcHnGqs7L32lWhez0
+	 +nIjVlcDSoGT7gtHNV7xMkisSsLFbnKj5GiHToj9ATM6TD1CZjO0ZMGxH0QCNgkRVDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=iwiGrftU1nEEUshb4GTCGaQQKvYYEpX0hhH+2nj+lTE=;
-	b=F0Hi3tDov0EYszSywqqBODX72bh+m9cgYbMX9EOD8FiwVaC6s1662YX3tDli2BPeCwI/
-	 6/kqMX0ldv3MaVsB9SOG4JqBvXYPCCRYCdQFH4KqoztTuhediNay1Ztu8RBT9A2B5bGzj
-	 R/uxb6J/a9jrNQA9CEPJMzJZ4i+fSRdjWICus0n+vus8gD+OPMzO3n8rciAlC/PeUKS7m
-	 3q9fXFw/qPQG5zQTRLWa/AYwAt2/54bUwpNsUBkiI9NY7H8HCscxUzLqO8bWyuyCKk/2C
-	 A5ah27JoezE3I1DmfxNbLwdyOQDSllbIt1UNC2m25PE3vzNa+k+AXrxFRtHrvHCCMWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449151;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=bhAM+a7/TY4yP/diD24CaKz+1PUr16+wvB2NIVFjGGg=;
+	b=BLGFgfs72N8sHoZVCeqt0UB1fX861uTeKDnHEUg4pC74nAuF3lZEm1kp01kBpcuOb3P9
+	 GA1+AiNYrv3SzmJWNfDWZWO8x0Dobl7Dp2DYgSW16kIWzl4lua+Ul1XoBYqpgWR7IY8Zd
+	 YX4BepGR44Yix1j1317gr8nH4Eu+0oz/4jiV2a8zFtk5KFmNo/2Myi8vRM6udfwILtUtJ
+	 uf0G4NA6DRAxy74v/19ZG+kzXydikzNra9cu5Gk0HFz9HX7S0XzMt8EvNfRL2pEgcg+d6
+	 2OBsz13rYB81wA9ETVudCucxtcpWwpvwIwV0eKs6B5+SCfifUS2+O2z10823YDoICSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="hcPQb/ty";
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HQleBm1N;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87074606A326
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 19:11:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87074606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2DF606A31D;
+	Wed, 16 Dec 2026 19:25:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD2DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hcPQb/ty
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so2380492a91.3
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 11:11:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797448287; x=1798053087; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iwiGrftU1nEEUshb4GTCGaQQKvYYEpX0hhH+2nj+lTE=;
-        b=hcPQb/tyFML7t/rhidQryDT2bfis+ePa7ULdrHf6bmu0jhd7nAQUJ03lEM8vTckZ83
-         DYLg4hEL+8n4ovSTaVs+Ltufocwzj/Q87wReqzoKa3sQUZDixQc4eXKKbep5bgYOnEZe
-         B8Y50K4hvTnF3rUxSmPnKGVH1HEdvFta2uknP+wujt7e7Ka1yY0wJ7qKemkY3GaJdEs7
-         e81e5PDYJ6IveJH4H3or1Ftgf9f/UPGJQr0/AY73FAkMEm56/dJT2ewRjOq/zgYDyJlE
-         S7s0tDcfXHDY7qAfBiKGoCOBEFrmmqMCG8+Y4QibO5pxEzt6rzBRFCyBrTFJM/eU8cXd
-         rD7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448287; x=1798053087;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iwiGrftU1nEEUshb4GTCGaQQKvYYEpX0hhH+2nj+lTE=;
-        b=UXb+bkdDmY9scYlj2H1x8G0AFEt6VJI+45rPOBG2HjrxF+oQ9jDvf4iji/VNn6Y4/d
-         //wYIkULI88wpA6xRiZ77V/AdxQ6lq/3NZZXVwrJ+1BQnAp244luaQGIEG7iow0vY95n
-         5ab1Sk3dShossgpoQNwU6aVEtalNrV/o8uB5AR6YQbpmePDRcpgG00ExDbXaqi95Suhl
-         ouBSMBw1lWYZTL9k9yX0haYmMwdScYHfA9/2LJZXzrsOfLt2YXx6J2TC57i65U9J/rmg
-         el2QzxyEDMGDpL9BdztawHmrw76fgcZG86J4es/XpI3zoxExQM3tnjWdRB3n9Na0m8Gj
-         +nXg==
-X-Forwarded-Encrypted: i=1; AL+hErHLCV0lRI+D1N8YNSh4wH2Yq+BGcZSZ5KQ3jRLYDf62NfCjae0BM1Nwpbpr7z6tU2WqSpKCMfqA4EoG6n8T1A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHF+3G4jLrD1s1s9WqjPO2/PZeB0TurhNfq0cQrNMuHJ5U5I4vz
-	vnxlDXD2PSULOBATt5ITruPBDTacdJlIHk9ILQ1MIr7mIkq2TlwpP50inYFvry17yrMcpNAXwxq
-	6PYmooA==
-X-Received: from pgam7.prod.google.com ([2002:a05:6a02:2b47:b0:ce1:65c3:4e06])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:530b:b0:3b3:ba43:54bf
- with SMTP id 98e67ed59e1d1-3b94c9a2c09mr2983126a91.27.1797448286721; Wed, 16
- Dec 2026 11:11:26 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:11:25 -0800
-In-Reply-To: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=HQleBm1N
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGH1m8K2441147;
+	Wed, 16 Dec 2026 11:25:49 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=bhAM+a7/TY4
+	yP/diD24CaKz+1PUr16+wvB2NIVFjGGg=; b=HQleBm1NA93Wn4wL2gJgQcfCvb+
+	NgO0xr8J0SgP38cd3qK2m+BsoBtpOwAbWAP0bBSC3Oo+SzCfv1jRl8h9GHP+8RET
+	UpgyCdN/9s+GOXxVd8EXO/KXLf/0VuGx0UCzqDMHVDS9WWNpfX+AWSb+f0CHDthm
+	JVz60SGUVpI8/NYu8Td3AdN2lpkzOXkjh806aYicZMm4z8e6ZvNZDckKAYat4l4i
+	soI5k21nRsRC7+VW8MTJtBFnPSiZEj5DbWJLVmi+cwuT5a/iVxj4Jowj9f6HCGJP
+	dD5c9QTP1mwYFety7oWlh8f3TrDsqD9shiWUJyQi8kfVNnw6+WZc3LbEueA==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk59g3gch-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 16 Dec 2026 11:25:49 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
+ 2026 19:25:47 +0000
+Date: Wed, 16 Dec 2026 11:25:46 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
+        "Michael S.
+ Tsirkin" <mst@redhat.com>,
+        Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <ayLlun2CgD75P285@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+ <sashiko-outbox-271962@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -77,86 +76,161 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20260806233609.212337-1-seanjc@google.com> <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com> <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
-Message-ID: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-From: Sean Christopherson <seanjc@google.com>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: David Woodhouse <dwmw2@infradead.org>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	"K. Y. Srinivasan" <kys@microsoft.com>, Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
-	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	John Stultz <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
-	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
-	Thomas Gleixner <tglx@linutronix.de>
+MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-271962@kernel.org>
+X-Authority-Analysis: v=2.4 cv=cdhHPXDM c=1 sm=1 tr=0 ts=6b22e5bd cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=Y_phxeNpCajFZyDslM0A:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-ORIG-GUID: TRXbeul4enyu0fZ9Eee7ds2VKpI_Op8S
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NyBTYWx0ZWRfX7+NQpl4Y3atu
+ Pll8nqv+Z4orcPd6000VUGgavf8X4C19DTNJKWXoOHjSgB0x+poPCPbVXUAkyDd+uUWXGzOPtXl
+ 7kNgxQWX+ReWXiXrXbxpKNV/ggrU9kj2/vYvM6guzL68w3ZJ9Tq2rRixdl4aD8oVS6vaPJlpCcu
+ 9IRBsldKJn0nz2xqqgbB2z0IwQH22m5UFB209HfiYbikN0izM/xYx93+4B1NV7XPAfpLv5qhO6K
+ V0pyP+4wDVnEefsgDYWlQ9DuMvwRXEaB0h45ZqFA6lxhV78V2BzkGLWXo9rcRfJT3ZKQpJa3GBd
+ gMm60/faZqbC4BpgFbGPIZrvNLTfwvZp7mOWmsYWFE4UTsyGhckt2CND0CiwtXH5g+BfywgmXjO
+ bQ/QCMjQMezKV7D/T9GT6wziAaiXRKiUAREimaqPFB+B2d+TXqMFAYr5i2YwhGA7N7TM0Q7psBX
+ hw83edDy8WKM/1YQpXQ==
+X-Proofpoint-GUID: TRXbeul4enyu0fZ9Eee7ds2VKpI_Op8S
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NyBTYWx0ZWRfXxVPdMtlL9hEg
+ RGC+QsJtA4p6Y///Kdgogv2WWeNMOS6cw3x3oE/e7M+Vqjphn3wTEGpdpknmgQ5ie//8A5eKFt/
+ 1ZZ4EIAc/BEG+6LkQEVEROnEfsKK5Rg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
 
-On Wed, Dec 16, 2026, Dave Hansen wrote:
-> On 11/4/26 11:37, Sean Christopherson wrote:
-> > Note, this also provides meaningful hardening for SNP and TDX.  /me stares intently
-> > in the direction of Dave and Boris.
+On Wed, Dec 16, 2026 at 03:24:00AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] vsock: vsock_g2h_reset_unreachable_sk() TCP_CLOSE races with
+>   vsock_connect()
+> - [Low] vsock: vsock_g2h_net_assign() sends reply before swapping netns
+>   and resetting
+> --
 > 
-> We've got to find a way to do this that doesn't involve applying 51
-> patches to tip in one go. Keep me honest here, but I _suspect_ you've
-> never pulled 51 of someone else's patches into your tree at once,
-> either. I'm a bit surprised you'd expect tip to do that.
-
-I don't care if it takes multiple rounds, but I've been working on this for nearly
-two years, and have heard little more than crickets.  And I put a *lot* of effort
-into ordering the patches such that the more urgent stuff is earlier in the series
-and can be grabbed in stages.
-
-> That said, there does appear to be some good material here, including
-> some no-brainers, like 02/51 and 05/51.
+> commit 571112706689a3e91e24553eef7209503c99df81
+> Author: Bobby Eshleman <bobbyeshleman@meta.com>
 > 
-> I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-> potentially bogus host PV clock. Timekeeping also isn't my strong suit.
-
-There are multiple affected clocks in the kernel: sched_clock, wall time, and
-the clocksources used for core timekeeping.
-
-Each of those clocks has interactions with PV behavior, multiplied by each supported
-hypervisor having different capabilities, behaviors, and bugs.
-
-The crux of the problem is that no one has actively maintained the resulting mess
-for the 10+ years that we've been piling PV hacks on top, probably precisely because
-trying to properly fix anything requires touching three different types of clocks,
-gory TSC quirks, and code for half a dozen hypervisors.
-
-E.g. the whole thing that kicked off my interest in this was a hack to force the
-kernel to use SNP's secure TSC for sched_clock[*].  We've collectively been piling
-on those types of hacks for *years*, all over the place.  So yeah, disentangling
-that in a way that is remotely reviewable and doesn't break existing setups for
-one hypervisor or another takes a ton of patches.
-
-[*] https://lore.kernel.org/all/20250106124633.1418972-13-nikunj@amd.com
-
-> So, how about this: As long as somebody who knows their stuff in this
-> area, like:
+> vsock: add a netlink command to assign the g2h device to a netns
 > 
-> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-> 	M:      John Stultz <jstultz@google.com>
-> 	M:      Thomas Gleixner <tglx@kernel.org>
+> This commit adds the vsock generic netlink family with
+> VSOCK_CMD_DEV_NETNS_SET and VSOCK_CMD_DEV_NETNS_GET to assign the
+> guest-to-host vsock device to a specific network namespace and reset
+> connected sockets that can no longer reach it.
 > 
-> gives a broad thumbs up on this (not a detailed review), we can start
-> peeling off the cleanups or other independent, reviewed pieces of this.
+> Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
+> 
+> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> > index 649bdf48d03bd..ed6df54643660 100644
+> > --- a/net/vmw_vsock/af_vsock.c
+> > +++ b/net/vmw_vsock/af_vsock.c
+> 
+> [ ... ]
+> 
+> > +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
+> > + * device does (see virtio_vsock_reset_sock()).
+> > + */
+> > +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> > +{
+> > +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> > +		return;
+> > +
+> > +	sk->sk_state = TCP_CLOSE;
+> > +	sk->sk_err = ECONNRESET;
+> > +	sk_error_report(sk);
+> > +}
+> 
+> [Severity: Medium]
+> As reported by Michal Luczaj on v4 [1], can setting sk->sk_state to
+> TCP_CLOSE here race with a waking vsock_connect() and reset sock->state back
+> to SS_UNCONNECTED while vsk is still linked in vsock_connected_table?
+> 
+> CPU0                              CPU1
+> vsock_connect()
+>   release_sock(sk)
+>   schedule_timeout()
+>                                   virtio_transport_recv_connecting()
+>                                     vsock_maybe_set_connected(vsk)
+>                                       sk_state = TCP_ESTABLISHED
+>                                       __vsock_insert_connected(vsk)
+>                                     sock->state = SS_CONNECTED
+>                                   vsock_g2h_net_assign()
+>                                     vsock_g2h_reset_unreachable_sk(sk)
+>                                       sk->sk_state = TCP_CLOSE
+>                                       sk->sk_err = ECONNRESET
+>   lock_sock(sk)
+>   sk_state != ESTABLISHED/CLOSING
+>   sock_error(sk) -> -ECONNRESET
+>   sock->state = SS_UNCONNECTED  <-- still in vsock_connected_table
 
-I think that's going to fail miserably.  This series is bisection-friendly and so
-can be taken in chunks, but in my experience, decomposing this into multiple
-independent series is a fool's errand.
+vsock_connect_close() prevents this from happening. CPU1 sets state ==
+SS_CONNECTED, so vsock_connect_close() will not change this to
+SS_UNCONNECTED.
 
-E.g. patch 1 came about based on Sashiko feedback to patch 36/38 of v2 (which is
-now patch 51).
+> 
+> Because vsock_g2h_reset_unreachable_sk() writes TCP_CLOSE without
+> lock_sock(sk), this can happen either before or after vsock_connect()
+> reacquires lock_sock(sk).  vsock_connect() only treats TCP_ESTABLISHED and
+> TCP_CLOSING as already connected, so it falls into the error path and sets
+> sock->state back to SS_UNCONNECTED (or on signal or timeout, also calls
+> vsock_transport_cancel_pkt() on queued OP_RW skbs without updating
+> vvs->bytes_unsent).
+> 
+> A second connect() on the socket then either reuses transport_g2h and
+> double-adds vsk->connected_table in __vsock_insert_connected(), corrupting
+> vsock_connected_table and leaking a sock_hold() reference, or switches
+> transports and frees vsk->trans via virtio_transport_destruct() while TX
+> skbs are still in flight for virtio_transport_consume_skb_sent(), causing a
+> NULL pointer dereference or use-after-free.
+> 
+> [ ... ]
+
+As above, a second connect() will see state == SS_CONNECTED and return
+-EISCONN as expected.
+
+> 
+> > +	/* The caller picked @net, so tell it where the device went even if it
+> > +	 * cannot reach it there.
+> > +	 */
+> > +	ret = vsock_nl_dev_netns_fill(msg, info, net, false);
+> > +	if (ret)
+> > +		goto unlock;
+> > +
+> > +	ret = genlmsg_reply(msg, info);
+> > +	msg = NULL;
+> > +	if (ret)
+> > +		goto unlock;
+> > +
+> > +	old = vsock_g2h_net_swap(net, &old_tracker);
+> > +
+> > +	/* See vsock_maybe_set_connected() comment about synchronizing with
+> > +	 * connecting sockets.
+> > +	 */
+> > +	vsock_for_each_connected_socket(transport_g2h,
+> > +					vsock_g2h_reset_unreachable_sk);
+> 
+> [Severity: Low]
+> As reported by Stefano Garzarella on v4 [2], should genlmsg_reply() be
+> called after vsock_g2h_net_swap() and vsock_for_each_connected_socket()
+> complete?
+> 
+> genlmsg_reply() immediately queues the reply and wakes userspace readers via
+> __netlink_sendskb(), so a concurrent reader can observe
+> VSOCK_CMD_DEV_NETNS_SET as complete while RCU readers still see the old
+> namespace and unreachable sockets are still established.  Sending the reply
+> before the swap also lets a full receive buffer (-EAGAIN) abort the move
+> after peernet2id_alloc() already allocated an nsid.
+> 
+> Since vsock_g2h_net_swap() and the reset sweep cannot fail, moving
+> genlmsg_reply() after releasing vsock_register_mutex avoids both.
+
+Sounds good, will do.
+
+Will wait for human review before revising.
+
+Best,
+Bobby
