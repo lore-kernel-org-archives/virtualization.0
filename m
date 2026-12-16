@@ -1,124 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455126;
-	b=kpEKJLRdDP89hITPo5Ms0oWnELstP4sFq7EuvVm04V6EajGFkv6Zk7gnmqQAFgHjNLI1
-	 NLk29q/axMbCSn24Tegp4aR6HEHLd6YG4yt/5NZ10iDyUp0W6TLnShG8l4bvGXJUwHs5z
-	 JTIiB8Fuj94y8pYW/JY2M7s0P5WWQtiw63jNn537FrK7JT/zXJq0YkytBpnsxe+J9qxuN
-	 sIlGbGKG6WMDeSSOtA6pIyvEI1/isDQ7Vr77uETeyc3uMxUr2e29RfDh3kw46oaawz2M2
-	 /nV/yXuXwe1zc6ipyW108gWm/iiYbF4S+I4kKrN/InnR80fUSFdPLTX+BhpwLitn7ww==
+	t=1797456205;
+	b=Ix0h5HE3gK1boWi6fRDskk1bqOuD+NkB/qESKRdLqDU4e/u0GZjcgxs20A/FzEh6cVW0
+	 XhnCJs2TdvVWEtNivAnLePUJfNP1SSznSwAOSC4cr/4Agd5AIJYYlLN5TE7uFrDpFRxNQ
+	 dM1jWmRa7h3fnLxmj8uGfbzen+RSs8DxIuKbAM7JYfJRkrk05hNN6sjC/FirEkC5QfoOe
+	 Dddqq4BcPDIK3j6fro0k0tzG+yOvoQ1QyJ/I0SCqKIguIfe4lfwAdbtZXcjIlxfajd+Lr
+	 hja7ENyR8F/FRHCoTyqwvaSvJRi5C6Lgranr/sRRhL0yos2YojoDrMXR8lq6S/sADPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455126;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=;
-	b=lyytZgE/q1Jgay6b6uFXvdY0I38SiyKf5NAF3PMvwqTgeW4bI9445YP0YjBGhoBvqxM8
-	 CiYwtBRILl9lBRpY9TcHI5dIoa2Sb1SB3gNmL5e+6kx99XpWe/Ma8oT82NT8Oy7quF8Ci
-	 NweLGisomh4Fr2FiXps2wIhGH6OuGyY1Xax7cZPCjZSlHLbhnZ9NBon/pa1HULmimvWBl
-	 VHWEKpCtxWowzIhgzP+jn2aUm6zsu3HEGWf1DRp32rh20xuA4p5bh6QKqYCq1EPX4n+9W
-	 KAJesf/Vhxjvjhm+ZqpYV8K/+HWucbmXzYVT/AkmniADsR4+seust3XsYYYcMtREewg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456205;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ZBJSOUgf9y6CASOPSE6IrRUcdwWaNqK8dYFCV2VcYME=;
+	b=DPeIOJTVmM1Q54ho9AHvAgb9ctfrukrSVL28waFJn7oJnqI1yZ8QiTY468iLPW1me2AV
+	 V8/wWN7ikRoBc/p9WO5i0vnPWpi49gOmwd4fGOC8VJ1T80LUyptjgnrNjNUruE999peBN
+	 e0q3aY1iA1fLqog2RgljKrpN3U7+Ht0AHFtA6vPiZprqq24LV4P43VXKBr08c1m8NcUCf
+	 nCmWrfIADi0mod/Ft/CykXxyjfCBY7iT0IzVHOOoFDmQ3MSaD5ByVKtQNpcxJDQHo4Zl3
+	 Htbgzcn+TkUlK22TUskj08D63faSpOLprvc6ZV5tyPG/J4KAbLQjQw0Oxbyv7cHLcAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyaAmEJD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95156606D9D2
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 21:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95156606D9D2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2CC606A321;
+	Wed, 16 Dec 2026 21:23:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 1DDDB1D00139
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 16:05:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
-	 x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
-	iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
-	gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
-	099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
-	v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
-	Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
-	XPACQHjlQyanP6PrBa7Lqg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
-	1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
-	8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
-	idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
-	K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
-	XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
-	YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
-	OoZXUGrCKw7N4a0TTOhmg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PHZpcnR1YWxpemF0aW9uQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm3:rsa-sha256:eK31ezVJMYHo3dca4zItOd7RlZIneySkmaBhXkdOIlopsly
-	c1PTqA4blOBtycMae/ZsSf8+HU3B50r2RiLjMsdhHxonwmrODOasli0Z/Lvf0yOk
-	kDmxN4Q8+oKQftAvCCiocARPMCf2o42GV67KbYPp8KRW/exLFPiTspyInUm26vnY
-	biXjXJWF2sB5uXZOT2EE/FIGqUATsR+cOppoMqk/o0U4XqMk1UjZ6fBzML8JgD6X
-	jfuKGR0Bj1prYLq93TQ2okxtw3Zvm/ugEuo6kZHA0vUto6bJIy2oHp0Lck8OIFwt
-	tJm05HAxsm4Ej5eaV/RS25gmd6lapLEeyN4jTFQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
-X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
-    <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
-    Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
-X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
-X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
-    H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
-    4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
-    UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
-    FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
-    y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
-    670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
-    4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
-    Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
-    4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
-X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
-    <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
-    <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
-    <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
-    <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 16:05:21 -0500 (EST)
-Date: Wed, 16 Dec 2026 14:04:38 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: <mhonap@nvidia.com>
-Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
- <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
- <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
- <linux-cxl@vger.kernel.org>, alex@shazbot.org
-Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
-Message-ID: <20261216140438.6ea20fc8@shazbot.org>
-In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
-References: <20261213185557.4160807-1-mhonap@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dyaAmEJD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74F681F00936;
+	Wed, 16 Dec 2026 21:23:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797456204;
+	bh=ZBJSOUgf9y6CASOPSE6IrRUcdwWaNqK8dYFCV2VcYME=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dyaAmEJDsXSTDip0820yhQB3HYxsi3uBQ1ujtZI7a4rekDsmxZCZPgKL+lZJIyjxs
+	 o0s2sMxQE3WiJnKOGYF+4XdfGF2iEx0kZvB/w/8T6Tbw+ClrbXCx+9UWwPNaINlJL2
+	 vkR0LKT9hx6hZoGtKMl43sZbVC+o1ynypt3+rvTdJEC65dhZ8M2rj+zVuOk9BcyfMD
+	 3tQsWtW1WtkskfUZTLIuNjWP8JCjZxWhEfc+dGhi9I1I8TfqrOV2i3PolaIhe2sICK
+	 ZICYpazs9zno9DgYRF0TRhNaOqpwfs2deG3LRsACuCBZiIzM7nTFtOy3K1GeMvbicO
+	 SaZrcojci196g==
+Subject: Re: [PATCH net-next v9 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+From: netdev-bot+sashiko@kernel.org
+To: bobbyeshleman@meta.com
+Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, stefanha@redhat.com, mst@redhat.com,
+ jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
+ shuah@kernel.org, rdunlap@infradead.org, donald.hunter@gmail.com,
+ edumazet@kernel.org, georgezhang@vmware.com, acking@vmware.com,
+ dtor@vmware.com, willemb@google.com, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
+ bobbyeshleman@gmail.com
+Date: Wed, 16 Dec 2026 21:23:23 +0000
+Message-ID: <179745620302.3136.16837259850928421689@kernel.org>
+In-Reply-To: <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+References: <20261214-vsock-guest-ns-v9-4-6b4dce2b822a@meta.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -128,104 +71,310 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon, 14 Dec 2026 00:25:48 +0530
-<mhonap@nvidia.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> From: Manish Honap <mhonap@nvidia.com>
-> 
-> vfio-pci does not let the user access one range of a BAR, the MSI-X
-> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
-> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
-> one generic interface [2]. This series adds it, with the MSI-X table as
-> its first user.
-> 
-> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
-> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
-> Sashiko found in v1.
-> 
-> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
-> into a sorted list of ranges, each excluded from read, write or both.
-> No functional change.
-> 
-> Patch 8 adds a list for each standard BAR, fixed while the device is
-> registered, and puts the MSI-X table on it. The table location is read
-> once, at init, instead of at each open.
-> 
-> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
-> MSI-X test.
-> 
-> The vfio-cxl series adds the HDM decoder registers, and the mmap and
-> dma-buf exclusion with them.
-> 
-> Changes since v2 [3]:
-> - 1/9, 2/9:
->   - Fixes tags dropped
->   - Reviewed-by added; the messages name the later users of the error
->     paths (Yishai, Jonathan).
-> - 3/9:
->   - simpler fix (Alex).
-> - 4/9:
->   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
->     and the one-dword limit of an I/O Request (Richard).
-> - 7/9:
->   - size_t loop variable
->   - the loop runs under a NULL check of the list instead of after an
->     early return (Jonathan)
->   - the MSI-X block moves into the non-ROM branch, so patch 8 only
->     replaces it (Alex).
-> - 8/9:
->   - the message says why the ROM BAR keeps its list on the stack
->   - kernel-doc wording
->   - the registration helpers instead of refcount_read()
->   - u8 bar
->   - a comment on the clip of the table (Alex, Sashiko)
->   - the insertion point in its own variable
->   - the message says that a config read returning all ones also fails
->     the init (Richard).
->   - Blank line before the trailers (Jonathan).
->   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
-> 
-> Changes since v1 [5]:
-> - Patches 1 to 7 reworked after review, with Fixes tags added.
-> - Patch 8 reads the MSI-X table location once, at init, and a config
->   read error fails the init with -EIO; patch 9 removes msix_offset and
->   msix_size. A range added after registration gets -EBUSY.
-> 
-> Testing:
->  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
->    running CUDA/UVM workloads in guest.
-> 
-> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
-> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
-> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
-> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
-> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
-> 
-> Manish Honap (9):
->   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
->   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
->   vfio/nvgrace-gpu: Return 0 for a successful resmem access
->   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
->   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
->     range
->   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
->   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
->   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
->   vfio/pci: Refuse ioeventfds over write-excluded ranges
-> 
->  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
->  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
->  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
->  drivers/vfio/pci/virtio/main.c      |   6 +-
->  include/linux/vfio_pci_core.h       |  18 ++-
->  5 files changed, 269 insertions(+), 77 deletions(-)
-> 
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Applied to vfio next branch for v7.5.  Thanks,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Alex
+- [Medium] vsock: vsock_g2h_reset_unreachable_sk() TCP_CLOSE races with
+  vsock_connect()
+
+--
+
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -742,7 +837,240 @@ bool vsock_find_cid(unsigned int cid)
+>  
+>  	return false;
+>  }
+> -EXPORT_SYMBOL_GPL(vsock_find_cid);
+> +EXPORT_SYMBOL_GPL(__vsock_find_cid);
+> +
+> +static bool vsock_find_cid(struct net *net, unsigned int cid)
+> +{
+> +	bool found;
+> +
+> +	mutex_lock(&vsock_register_mutex);
+> +	found = __vsock_find_cid(net, cid);
+> +	mutex_unlock(&vsock_register_mutex);
+> +
+> +	return found;
+> +}
+> +
+> +/* Return the namespace the g2h device is assigned to, with a reference held.
+> + *
+> + * The assignment itself holds a reference, so the namespace cannot be going
+> + * away here and this never fails.
+> + */
+> +struct net *vsock_g2h_net_get(netns_tracker *tracker)
+> +{
+> +	struct net *net;
+> +
+> +	rcu_read_lock();
+> +	net = rcu_dereference(vsock_g2h_net);
+> +	get_net_track(net, tracker, GFP_ATOMIC);
+> +	rcu_read_unlock();
+> +
+> +	return net;
+> +}
+> +EXPORT_SYMBOL_GPL(vsock_g2h_net_get);
+> +
+> +/* True if @net is still the namespace the device is assigned to. Cheap enough
+> + * to call per packet on the RX path.
+> + */
+> +bool vsock_g2h_net_eq(const struct net *net)
+> +{
+> +	return rcu_access_pointer(vsock_g2h_net) == net;
+> +}
+> +EXPORT_SYMBOL_GPL(vsock_g2h_net_eq);
+> +
+> +bool vsock_g2h_net_reachable(struct net *net)
+> +{
+> +	bool reachable;
+> +
+> +	rcu_read_lock();
+> +	reachable = vsock_net_check_mode(net, rcu_dereference(vsock_g2h_net));
+> +	rcu_read_unlock();
+> +
+> +	return reachable;
+> +}
+> +EXPORT_SYMBOL_GPL(vsock_g2h_net_reachable);
+> +
+> +static bool vsock_g2h_reachable_sk(struct vsock_sock *vsk)
+> +{
+> +	if (!vsock_net_assignable(vsk->transport))
+> +		return true;
+> +
+> +	return vsock_g2h_net_reachable(sock_net(sk_vsock(vsk)));
+> +}
+> +
+> +/* Move @vsk to TCP_ESTABLISHED and into the connected table, unless the device
+> + * has moved to a namespace @vsk cannot reach. Returns false without doing
+> + * either in that case.
+> + *
+> + * The reset sweep walks the same table under the same lock, so an assign
+> + * cannot land between the check and the insert: either the sweep finds @vsk
+> + * and resets it, or @vsk is never added.
+> + */
+> +bool vsock_maybe_set_connected(struct vsock_sock *vsk)
+> +{
+> +	struct list_head *list;
+> +	bool reachable;
+> +
+> +	list = vsock_connected_sockets(&vsk->remote_addr, &vsk->local_addr);
+> +
+> +	spin_lock_bh(&vsock_table_lock);
+> +	reachable = vsock_g2h_reachable_sk(vsk);
+> +	if (reachable) {
+> +		sk_vsock(vsk)->sk_state = TCP_ESTABLISHED;
+> +		__vsock_insert_connected(list, vsk);
+> +	}
+> +	spin_unlock_bh(&vsock_table_lock);
+> +
+> +	return reachable;
+> +}
+> +EXPORT_SYMBOL_GPL(vsock_maybe_set_connected);
+> +
+> +/* Reset @sk if it can no longer reach the g2h device, as an unplug of the
+> + * device does (see virtio_vsock_reset_sock()).
+> + */
+> +static void vsock_g2h_reset_unreachable_sk(struct sock *sk)
+> +{
+> +	if (sk->sk_state == TCP_CLOSE || vsock_g2h_reachable_sk(vsock_sk(sk)))
+> +		return;
+> +
+> +	sk->sk_state = TCP_CLOSE;
+> +	sk->sk_err = ECONNRESET;
+> +	sk_error_report(sk);
+> +}
+> +
+> +/* Point the g2h device at @net, taking the reference that keeps @net alive,
+> + * and return the namespace it leaves behind.
+> + */
+> +static struct net *vsock_g2h_net_swap(struct net *net, netns_tracker *old)
+> +{
+> +	lockdep_assert_held(&vsock_register_mutex);
+> +
+> +	*old = vsock_g2h_net_tracker;
+> +	get_net_track(net, &vsock_g2h_net_tracker, GFP_KERNEL);
+> +
+> +	return rcu_replace_pointer(vsock_g2h_net, net,
+> +				   lockdep_is_held(&vsock_register_mutex));
+> +}
+> +
+> +/* Drop the namespace the device just left, once the readers that may still
+> + * see it in vsock_g2h_net_get() are gone. Runs without the mutex held.
+> + */
+> +static void vsock_g2h_net_release(struct net *old, netns_tracker *tracker)
+> +{
+> +	synchronize_rcu();
+> +	put_net_track(old, tracker);
+> +}
+> +
+> +/* Report @g2h as an nsid relative to the caller. With @hide_unreachable, a
+> + * caller that cannot reach @g2h is told NETNSA_NSID_NOT_ASSIGNED instead.
+> + */
+> +static int vsock_nl_dev_netns_fill(struct sk_buff *msg, struct genl_info *info,
+> +				   struct net *g2h, bool hide_unreachable)
+> +{
+> +	struct net *net = genl_info_net(info);
+> +	bool equal;
+> +	void *hdr;
+> +	s32 id;
+> +
+> +	lockdep_assert_held(&vsock_register_mutex);
+> +
+> +	equal = net_eq(net, g2h);
+> +	if (!equal) {
+> +		if (hide_unreachable && vsock_net_assignable(transport_g2h) &&
+> +		    !vsock_net_check_mode(net, g2h))
+> +			id = NETNSA_NSID_NOT_ASSIGNED;
+> +		else
+> +			id = peernet2id_alloc(net, g2h, GFP_KERNEL);
+> +	}
+> +
+> +	hdr = genlmsg_iput(msg, info);
+> +	if (!hdr)
+> +		return -EMSGSIZE;
+> +
+> +	if (!equal && nla_put_s32(msg, VSOCK_A_NETNS_ID, id)) {
+> +		genlmsg_cancel(msg, hdr);
+> +		return -EMSGSIZE;
+> +	}
+> +
+> +	genlmsg_end(msg, hdr);
+> +
+> +	return 0;
+> +}
+> +
+> +/* Move the g2h device to @net, which keeps @net alive until the device leaves
+> + * again. Returns -ENODEV if no g2h transport is loaded, -EOPNOTSUPP if the
+> + * loaded one cannot be moved, and -EADDRINUSE if a guest in @net already uses
+> + * the device's CID.
+> + */
+> +static int vsock_g2h_net_assign(struct net *net, struct sk_buff *msg,
+> +				struct genl_info *info)
+> +{
+> +	struct netlink_ext_ack *extack = info->extack;
+> +	netns_tracker old_tracker;
+> +	struct net *old;
+> +	int ret;
+> +
+> +	mutex_lock(&vsock_register_mutex);
+> +
+> +	ret = -ENODEV;
+> +	if (!transport_g2h) {
+> +		NL_SET_ERR_MSG(extack, "no guest-to-host transport is loaded");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = -EOPNOTSUPP;
+> +	if (!vsock_net_assignable(transport_g2h)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "the loaded guest-to-host transport does not support namespace assignment");
+> +		goto unlock;
+> +	}
+> +
+> +	if (transport_h2g && !transport_h2g->has_remote_cid) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "the loaded host-to-guest transport cannot check the device's CID");
+> +		goto unlock;
+> +	}
+> +
+> +	ret = -EADDRINUSE;
+> +	if (transport_h2g &&
+> +	    transport_h2g->has_remote_cid(net,
+> +					  transport_g2h->get_local_cid())) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "a guest in the target namespace already uses the device's CID");
+> +		goto unlock;
+> +	}
+> +
+> +	/* The caller picked @net, so tell it where the device went even if it
+> +	 * cannot reach it there.
+> +	 */
+> +	ret = vsock_nl_dev_netns_fill(msg, info, net, false);
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	ret = genlmsg_reply(msg, info);
+> +	msg = NULL;
+> +	if (ret)
+> +		goto unlock;
+> +
+> +	old = vsock_g2h_net_swap(net, &old_tracker);
+> +
+> +	/* See vsock_maybe_set_connected() comment about synchronizing with
+> +	 * connecting sockets.
+> +	 */
+> +	vsock_for_each_connected_socket(transport_g2h,
+> +					vsock_g2h_reset_unreachable_sk);
+> +
+> +	mutex_unlock(&vsock_register_mutex);
+> +
+> +	vsock_g2h_net_release(old, &old_tracker);
+> +
+> +	return 0;
+> +
+> +unlock:
+> +	mutex_unlock(&vsock_register_mutex);
+> +	nlmsg_free(msg);
+> +
+> +	return ret;
+> +}
+>  
+>  static struct sock *vsock_dequeue_accept(struct sock *listener)
+>  {
+
+[Severity: Medium]
+Can this race with a connect() that is just completing?
+
+virtio_transport_recv_connecting() calls vsock_maybe_set_connected(),
+which moves the socket to TCP_ESTABLISHED and links it into
+vsock_connected_table. It then sets sock->state to SS_CONNECTED and
+wakes the sleeper in vsock_connect(). Suppose an assign runs before
+vsock_connect() looks at sk_state again. Then
+vsock_g2h_reset_unreachable_sk() overwrites sk_state with TCP_CLOSE and
+sets sk_err. It does this without lock_sock(), so it can also land
+after vsock_connect() has retaken the lock.
+
+vsock_connect() then fails its TCP_ESTABLISHED/TCP_CLOSING check. It
+leaves through sock_error() (or the signal/timeout branch) and sets
+sock->state back to SS_UNCONNECTED. The socket is still linked in
+vsock_connected_table and still has vsk->transport set, so userspace can
+connect() it again:
+
+- with the same G2H transport, vsock_assign_transport() returns early
+  without calling ->release(). remote_addr is rewritten while the
+  socket is hashed, and __vsock_insert_connected() does a second
+  list_add() of vsk->connected_table. That corrupts the table and leaks
+  the sock_hold() reference.
+
+- with a different transport, ->release() and ->destruct() free
+  vsk->trans while TX skbs queued after the connection was established
+  are still in flight. virtio_transport_consume_skb_sent() then
+  dereferences the freed or NULL vsk->trans.
+
+The signal/timeout branch also calls vsock_transport_cancel_pkt(). That
+may now purge OP_RW data rather than the OP_REQUEST it expects. The
+SS_UNCONNECTED state also lets listen() run on a socket that is still in
+the connected table.
+
+This needs CAP_NET_ADMIN in init_user_ns and a narrow window, but the
+end result is list corruption or a use-after-free. The changelog says
+vsock_connect_close() was split into its own patch to stop exactly this
+sock->state reset, but I can't find it in this series or the base tree.
+Is it meant to be a prerequisite? If not, should vsock_connect() treat a
+socket that already reached SS_CONNECTED as established, instead of
+handling the ECONNRESET as a failed connect?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-vsock-guest-ns-v9-0-6b4dce2b822a%40meta.com
