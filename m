@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445690;
-	b=XGIM6s5nYb8C24JKdVxRTe6jvZ32tG3nZmDKyuNihjxn6zSeZBujWZTA54lkGORSzZwj
-	 i36jDw5oTj+aSf81Yz8il2GZIDlwBMCgWcgJP7Qpnw5FPf82ykb0PwRa0/+dkh2Y2TOD3
-	 gNPCK0e5qqLUIVeSnNynvGJLYksQGNU8DjQ8iz7DNch4zvXbHCY0LY8H9x975lLk2oVri
-	 M7c/C0ktFTFK5dx1k+kHxvxxS5DkJJWW5efSqpT2SaVaxm98t+NiStVLfzHQtnK/S8TuW
-	 lpr87mDDZe+PoU7bqPT3Eghc2vOfNI8lRnhIkP5MgQm85GFEq0MdZlnondiaHEM0Hjw==
+	t=1797446252;
+	b=cct4xJqIK2xmOQZ1CKC+QHjk5wxmAU77CIkI18nGUCDLDlIICohTxV49kpVlVpe47MUq
+	 ZKv2797XZWYhyPiW4CBv7CEYkMFBoEi/vQFl7ih+OmIDlsBGiDOK9y+lzcc3D8gNTdrOi
+	 94K/P1DcxWrPUosDERpfhe5OjgJtYQs3VlWWxk7syEH0akbpwLpyrYTpw84FO3UlyA8Ix
+	 vvcZgrasyfzhbX4P2frCp4ln6pkt6wnUNyFyifh2+oVwlduEVAKhkl84VGEMkmZVLe9k9
+	 /lk/mxySA0r3/mEWzuFKG+KVmDPar6DJI3p7DnYSTZ75HcgQbw5gzUoCaGUxOvr0akg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446252;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JUfIUh3iB/oZsdy3x6k454H6mjLk2WLIu0YNYi2uJoo=;
-	b=WWByErU/64s4SsWflckFq+D+gBJB0ql2kTf1whBT6LGDMYmL2BZ/J9wmcVvE8z5xWAyT
-	 oWV+864SggDqZ7aSBeb6Z+QOtmzCey28IYvqCfKeCuFWFRS2XVE9S5zk2AFGepzM7nE/X
-	 yGRzY/LlK8Zh+rIIl1H2AIB9nEzg/fCwIZ6U+bp3L11kZHLH0l6AOlNTN3kjYd77TEITX
-	 Pn/ZQrJbg6gFzF42eEktNPRRxnzbcAA0aO+/Oe65TBulB7Q1wbXA1vhmbgZOmIKW0NR7F
-	 OlAWiyYGh+CMhqpQkfw+DxAXi3OZK//B8V6GPJLalxqPr8NExXJpdGYfoKPfD2yC/1Q==
+	bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
+	b=I1thd6KWH2TfgaO13QmxvPW5brZBo5MiHwq0vbce7EroA2oVuHpEUIS/+zj4rY87x34H
+	 CrA8aAj65TJRemyEPkBP+uY0CpRMAViVm5HFqRjKmIZwaVd6e+eFGIg1PEY1ipDtAG+AU
+	 3kXkaVakmJZY4XdIuBAhUmYDacRrrDFgU33x/H+de/IHKWA01/RUIsmrsV2Y+iBLQPq1n
+	 8YjNLJDR8vtJt7E4TJ1od+bf67zyQBMv1x07EfJxSUGTZF+hrgNdE5mV4cCLOwUkPvCKr
+	 ebUqhi618HP+6y2h7Z8fxqt9IO7wZDeV58dz6yTu+IKu9fUDsO0W1VQ4N4jKc+8ovKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KOOsm26s;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSsOAK9l;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93812606A320;
-	Wed, 16 Dec 2026 18:28:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93812606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0ED606A31D;
+	Wed, 16 Dec 2026 18:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F0ED606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KOOsm26s
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSsOAK9l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797445690; x=1828981690;
+  t=1797446251; x=1828982251;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=JUfIUh3iB/oZsdy3x6k454H6mjLk2WLIu0YNYi2uJoo=;
-  b=KOOsm26sYimnEhbx87bzuc4Ma8vYc2XtU7EQCZOVyuk+3LhA6bSB3sgJ
-   KTBgvbZXjaDjg9ZJfmz561u0L4xhfGv9OHQgY0OSNXZD1CBFioisctdG5
-   T1ru2YBtoSZkjRcM8W6mMFJ8D+3TE0dRkOHEt2x8m91+5HhwExT5RXwMG
-   Y/80SneLY6ypgoDLqq06Vw73Kjk6wTYg8624gADwtTAJTwvoIYXOSBaYH
-   YyZ9uoVWMpxOkFxm0f1Nj0bXjs9BAH+T7M/90vOv4SSyEM3HSSTi/AxSx
-   h04mwpbah0JXJIWWSU6v4+crZ2goLXLa5/y+d7YJxAEJ39Dv+dU11/xRc
-   A==;
-X-CSE-ConnectionGUID: RZDvUzE2QLybRASknLqz6A==
-X-CSE-MsgGUID: PXtXyTkYSu6thFKqHMaoAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6678494"
+  bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
+  b=lSsOAK9lAsP8EdSghFkkQed86bBkSngZjwbbCrDZUsmVBbEcpQYbda8E
+   GkaUp1nzySQejaqR+CIJb8VOmcnjggWElgS+6To+fgaf5j9C0VKhuEKoO
+   PA98DTxw5T0OqdNG6iZocB7Y0iOceBagmjEZAZ8ZWgRSXw6pvIGbFFFCo
+   QUQxnJsyDACJoBSnOQUzrBIJ/TnafsmKdENkM1Sy++DxwT3ET8+Waw8i0
+   1/rA66NgZ09F4rcNKMiA18htQY8T0IZgsXLjN9dzsnfRROFTUXCw7DZ/6
+   hWkvXBau9Gx0iH6riMhkFXGHAOQSfNYw8YWWVs4F8K9iy3LSTDHP7tmZ/
+   g==;
+X-CSE-ConnectionGUID: Svsol6qISA6yTN6VKu1wvQ==
+X-CSE-MsgGUID: 4wHMbPLSQuiKEv7xdfn3FQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571045"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6678494"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:28:10 -0800
-X-CSE-ConnectionGUID: YEk1wKfNREy1RrtTnzvlRQ==
-X-CSE-MsgGUID: wYaxRSTMTqKRS9F3tM080g==
+   d="scan'208";a="6571045"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:37:30 -0800
+X-CSE-ConnectionGUID: utvnOo9/SVeZGFW7smdTGg==
+X-CSE-MsgGUID: 3tXAH+M/QHGFFG31S1CfHg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17383847"
+   d="scan'208";a="17490601"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:28:06 -0800
-Message-ID: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
-Date: Wed, 16 Dec 2026 10:28:03 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:37:29 -0800
+Message-ID: <ac8af8bf-7106-4bb6-9fda-9396c382fbc3@intel.com>
+Date: Wed, 16 Dec 2026 10:37:25 -0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -74,11 +74,10 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-To: Sean Christopherson <seanjc@google.com>,
- David Woodhouse <dwmw2@infradead.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
+Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
+ timer frequency in hz and khz
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
  Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
  Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
  Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
@@ -88,8 +87,8 @@ Cc: Kiryl Shutsemau <kas@kernel.org>,
  Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
  <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
  Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
  Broadcom internal kernel review list
  <bcm-kernel-feedback-list@broadcom.com>,
  Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
@@ -99,11 +98,10 @@ Cc: Kiryl Shutsemau <kas@kernel.org>,
  linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
  Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
  <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
  Thomas Gleixner <tglx@linutronix.de>
 References: <20260806233609.212337-1-seanjc@google.com>
- <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com>
+ <20260806233609.212337-2-seanjc@google.com>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -149,31 +147,28 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <auuJjiowddGlysWI@google.com>
+In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/4/26 11:37, Sean Christopherson wrote:
-> Note, this also provides meaningful hardening for SNP and TDX.  /me stares intently
-> in the direction of Dave and Boris.
+On 8/6/26 16:35, Sean Christopherson wrote:
+> Add and use APIs to set the local APIC timer period (given a frequency)
+> instead of open coding the subtle HZ math in all external callers, and
+> make lapic_timer_period local to apic.c.  Provide APIs to specify the
+> frequency in both hertz and kilohertz so that Hyper-V and VMware code
+> aren't forced to lose precision.
+> 
+> Opportunistically take the frequency as a u64 to harden against the
+> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
+> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
+> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
+> silently overflow the 32-bit unsigned integer used by most callers.
+> 
+> Print out who set the period to maintain equivalent Hyper-V and VMware
+> functionality, and in general to make it easier to triage/debug issues.
 
-We've got to find a way to do this that doesn't involve applying 51
-patches to tip in one go. Keep me honest here, but I _suspect_ you've
-never pulled 51 of someone else's patches into your tree at once,
-either. I'm a bit surprised you'd expect tip to do that.
+Yeah, wrapping up the div_u64() seems sane to me. I can see plenty of
+ways this could go wrong. Also, I guess if someone uses the _hz vs. _khz
+variant wrongly they'll find out pretty quickly.
 
-That said, there does appear to be some good material here, including
-some no-brainers, like 02/51 and 05/51.
-
-I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-potentially bogus host PV clock. Timekeeping also isn't my strong suit.
-
-So, how about this: As long as somebody who knows their stuff in this
-area, like:
-
-	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-	M:      John Stultz <jstultz@google.com>
-	M:      Thomas Gleixner <tglx@kernel.org>
-
-gives a broad thumbs up on this (not a detailed review), we can start
-peeling off the cleanups or other independent, reviewed pieces of this.
+Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
