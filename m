@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797451291;
-	b=MO2vx47nqjdQfl9v/QQx/9F8vN1wXWjpcw6A5BKdWFKLLU41ND4YeZ7tfXCdY9wWvAL1
-	 QWwO5zFTD5BYKSo/vCy3AxeYVHKXoAjExjser4Al+zY+gmr0LBC3nRmLDWkp0OWZf4szt
-	 z6QtDlUNfqCyyN6Ggw222D72izOFL2AziRvP/hgAqma55HMfS/3X9n9FuZGWQObOxksmr
-	 qd3Fw7RFOr+m8br2ZQkY7cJGwMkMPSYkffl6Uduj45FvwCao3WZrli+dPgVPNedjJrhtj
-	 HDQqBIG2Vcd4SbBF/tHAWWtEvXdeGxAndKYZB+T9/HLcUwlC9qjf93+3PnmlaQndVwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-	b=4H/3CQbZ0fIiJekjICPeRD+ZkOPEjuI87ZS0M6+Mn1q84mXBeq+lVriC8Q6mcaVPfi+s
-	 Sc1/hqsXtuTeUWy54skFdq3+MszhAGoKxuMhleHcHxWxt3BeR878I/q/EpPk7/TmFy3rK
-	 IffTzBJq1ku59NpXoVBhZU0uqEZqrfT6ZdMX5m5sohP0q9CDa0TwB6t/wi9qJWj3ArSq5
-	 0KDT1AIxnF/o6mBk5QMfP4/JkNqPoM40bmRKfjSq6FCehAYdWiuEbM2X0jX33XbgfdW4u
-	 jcGJqDQkDyD95jDHqvoM4JMJP0PsrNiyNG+ZU1Ke0+oSQvNJPm9SRyUl/ab3A57OIFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OaLSi+1Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797451599;
+	b=HptKLSCmgDDMb4xsnVGAi0CDRrHtET+Y9AxjYJ9TmXcg7ruX4iF7FphDiMq3Jje6slF9
+	 2SYvgDCYDclc1Lq7ANoId2fLF9hOKlXU9nkGfb/Ps33Y/c9ZGAlJIsC/dDR+pKDgAcsHc
+	 8Y66Xygs4RRIxVNkkAtKDrw87u9PbNV6RFVzEEkLYluYj4ewRVpQ+F57bho8Ll5ird72+
+	 uzRP/FYBeIFz2Q1lKj1QQucnOqloWwEhsTpfceLpG/BfrMzWIMQ9t6dNAGloUeXKATs/V
+	 21dWzOGwohhBSBUwNBYPnAu0kTbsQowVDchPKhIxoR7MUG4d7/Po4gkStV6Aodijgwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451599;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6lUTWYgUjCq6oNT1ZPe+btllPgrJ3j9VVRy0YTmIVJE=;
+	b=LIiMNCjuRzXrQV08qwmNyft5JO4a1ebWC7p8bIYcMvu7+YS6BJ2XO4q+qWUfRlUzww6i
+	 doSYOCIorutAiF7k+EWGW2dLQWkkBsx3V8OnmwliY3oQeF6Lq82NBqxiETCLzuBA5l9Ph
+	 8KsW19YwDM1zqMhXuy1YdsgCzMHHIHWf6ZTgKeNh3kS4C64qzIktc8g9BqLqMvAcEtYDI
+	 mjp8rkSiORI9QXZd4uxQ3AK1R6Pcd+vnnw0vL3oKGpePqE1wEFOCOHReZZc2gNwn/ZiPs
+	 59DwGA5S9xF9uAOPi0/yjiTWZfnlAqxDmUFUqWE11jhwLQ3Haox0uXHxuZPvHSvEvMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5weuSo4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF404606A321
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 20:01:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF404606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26014606AC49;
+	Wed, 16 Dec 2026 20:06:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OaLSi+1Q
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492690dd5daso1943499f8f.1
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 12:01:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797451289; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NCOqcMyktJoTy1HOmcW4MIxFjeTKhj3oTMh7jumSRjKY1gbAd9carmFgQIs1MoHh3b
-         3ZvEWD1DnjSgF4vNbKbXKfu7rB4VIadjhmPw3ozQaAh2oItJbBw+hmNQWIihYwasKnoQ
-         /bkMOG7uwofu6nLowcGsHZZudeFa+98ikM/KI7LQq09RgfWO1aN2CnxLNhuHtnbzLJHT
-         w8T9tKgsODdoteYalyXu8zKHhfS4S4E+57bfCtP9Pgyg1qJ9ZcZVKLlHG7PxB91yymyj
-         /KD47r6UcB2d532tkioDbUbso+a2J81OJXpeqk0r9fc6RA2wnYi7j2Zb3pUniHjVCIWO
-         HnUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        fh=p2A4KEcD31HvfPNSyqFd8/KBt9N0ygX4pt6OCIr8LrQ=;
-        b=UTMQKOL7T5iPzRYkIulM4P+Hc9Tlb3fASy1TKcScaHo0roYx+UsAeW4TVUw9ZGwk9L
-         EORpcZmc9QsiBSqJO9RJsLojIAXhFCA2qxMWfTIijHDqkwpSVGHp87nIVC6Q7+5VnJit
-         aDgD/lPrX/VJCixBbj/Mb7Z5x1qGjMyYBbkNCxnBqdsJB/m90tJDgfoAb5+tyUWH0mCM
-         AGwKHIKi5aeSOf78Q2dmZEd3e81S+AaMiREuuKs/ze62jKsDkSkUJBOSj8iAYs9p3IRW
-         wseOXYN7BP9F2cZLDBWfb1x0y+46TkU4jJ7je0JFZQU1teajxA7RtG07rsfTXFvFYv6I
-         Pq6A==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797451289; x=1798056089; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        b=OaLSi+1Q7W1pvPaEGNu31YjH0Vh+acAXH1c6Rpod8W2JN/7ThY+YClqYxzCi/ohJIg
-         M5YOPUKZF0SLT5me2I8L94cj6nRGj+27Qa3baA8BaWejYyL0EM6INQsv4CJBDt1DVq+W
-         Vi5j8m8XkgHAyXh16wpvB60KHhifpAPTZbDsamCCscuaiMppmYoMLUuu7f6VaOqsaRs1
-         rLR9E7hoYgrY8J4DQFCeKPy69gjxrnfcla/MZc7PFf0FOxQVZp9s6sEIogknDR3VAV9f
-         UTdmzGu7oaO2raWRZzPA9Ehj2BYxbz3omYxUgwZ8h1OIieupxBlaOS4/09li27WP8QAO
-         Nc0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797451289; x=1798056089;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9JsyxGiQb8tL03x/g1SWCFf7YzjaCltN0Rk2ezTQyCs=;
-        b=htNTIswzpuvRN6LP4k4/CNwbY0DXNGNCHJUDD/nAat+eATs8ttcHRMfGLHsHZHwyxu
-         +FA0VCfUPJWBbA95IU2NCMryftUw0zL8YPHpm3ZrJUnUzGaUMKAzVSJn/JjkXMDl2DLp
-         SZiwwrj9iougxQGTGVt0SN6CK1EXJ5VxGIidukErKMi6ByMlqLnpEx+91Vl0iOcW4G5r
-         gr6QyK95Yt8b1FvuZ4y7G2m+n3ioS4HhjwfMfL99v6CnOGHlOBVoQlQhmTDMzuSO4aBb
-         bvuia4LJ3WLokP7bBsnEL1Xtbz0RS231H8da8TAKEbAOqEzrwKQ5NWRbrRakfeBmUkTX
-         z/MA==
-X-Forwarded-Encrypted: i=1; AL+hErFj7s8+Uzt0qHHNWSNKYVvPL2u9KPaxjwDt4xJGy2am4mEdY9E7t6dOLUduRMfQ5dZKDUbmp6A9PrdlbMjekQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGGxTiM5TXmEN/gZSfFAM8ddckspVJRscPMB68gUDXPOal51ux3
-	jjeMR0J1An6wB8RjXXRqOcVxALSFy4hkJgcEmjA9FEJrxV8AvvI+tr7gEaKt5rde1sjj4o+tDuH
-	9gkIb69CPmDoFRZrAe+XJcYf+X2b7tDGzT+8LhGs=
-X-Gm-Gg: AZFdTZdSeTgjSUDbG0hn0CFTbS+xf8u4g0IdVbC3AGoErJUKpzo31Tgh84Rle33wcCC
-	rvmx+0wDnAcD9jY/oLO63Ehv4M/QHTgzgpjKRHWMCKgcBMRtB0iNlFPB+g7KlgYofdvxiJzBcb/
-	SKS/QH7sacns5LCc4Z80Quio7J0FqG5IgZgJTgCu1y7KbhZvqGp4yaEYsmqzOlVdYLCnwvd54CS
-	QLfQShuh9tg1xYQh1Em3psUuMYs3MMod/I2L3UnpBMvDduEvbOj5dI6eZeBbcJxIrajzV8+HUcn
-	FmKMqQODDn2CgtMO30ISCv0ncRC4DZ2//HB6vd3BB552gWhmaLce8fJBCaSgoW1eoY7hMEmifJ9
-	zFlw2mF0ytxhnsE8g9m35Q2UGJm/15UE+4WlfErFYNTZsN2FNSMRFzXXxdm55mz9InFB4rbH6yn
-	KAcvDbfdxRujcU9b+qFIB5Ah9aMr5woOxmoOw3TxpmgP0nMbjf1F6X3avkY0NasIhizXQpOjswl
-	V2S+Ht1JNI/UPDA+NNzj1RXpVdjeHAFSMAMO54nS2bir64EMT7FsCtzRLjcJhLuIEx43bTT6Dg=
-X-Received: by 2002:a05:6000:2510:b0:4ea:2128:dd59 with SMTP id
- ffacd0b85a97d-4ea7a886b5fmr6985570f8f.6.1797451287882; Wed, 16 Dec 2026
- 12:01:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V5weuSo4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDDC1F00936;
+	Wed, 16 Dec 2026 20:06:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797451598;
+	bh=6lUTWYgUjCq6oNT1ZPe+btllPgrJ3j9VVRy0YTmIVJE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V5weuSo4aGw98EUa1XW9S9UE1WRaMHssjU1GE7fqwmXWFprVkFsGxienaCT3cKaBP
+	 e06zazDG1IFtkBG/Bgur3kkyBLp0R917zEoAA2XwFVxqzBGxbzLkJXJsl2TRgWIvvW
+	 etuGzVxOaoON474s/yBX//NEPYiGxncRZPHQWWxJAU6ch2ubh7eNAjjEevED3zBG+q
+	 f1ETnJlUSNeS1WtNXZTbweqWxqkcMeJNKdxvneL4Isa4FZlxC4SpzkAy5pCVgooMmO
+	 seTySqIYRPSlMV4sG7LMfb5D1whvg5g+FtCEInfNrdxC3Exn21mlgaVBoFBKsmK/lJ
+	 bdYAXBrMQuhog==
+Message-ID: <5cddc0b6-fb6a-4fb1-a8b2-22561a97b577@kernel.org>
+Date: Wed, 16 Dec 2026 21:06:33 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -106,131 +51,81 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20260806233609.212337-1-seanjc@google.com> <aqLv9GwBNymyHs8q@google.com>
- <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
- <auuJjiowddGlysWI@google.com> <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
- <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-In-Reply-To: <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
-From: John Stultz <jstultz@google.com>
-Date: Wed, 16 Dec 2026 12:01:15 -0800
-X-Gm-Features: Aa3M54rkIHlfUMKV0wLwWaVIYOf88X2CP99RDEjAhuRZf58VFItFavR331KPmUc
-Message-ID: <CANDhNCpyzQW_EC-ozoDRXnXuuyQLLqJ6CMXrB8aET1GMnwbhSg@mail.gmail.com>
-Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
-To: Sean Christopherson <seanjc@google.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, David Woodhouse <dwmw2@infradead.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
-	Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
-	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
-	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
-	Thomas Gleixner <tglx@linutronix.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] virtio-mem: use bitmap_empty_from() and
+ bitmap_full_from()
+To: Alessio Maroni <alessiomaroni0@gmail.com>, yury.norov@gmail.com,
+ akpm@linux-foundation.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com
+Cc: linux@rasmusvillemoes.dk, xuanzhuo@linux.alibaba.com,
+ linux-kernel@vger.kernel.org, virtualization@lists.linux.dev
+References: <20261216184008.10246-1-alessiomaroni0@gmail.com>
+ <20261216184008.10246-3-alessiomaroni0@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261216184008.10246-3-alessiomaroni0@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 11:11=E2=80=AFAM Sean Christopherson <seanjc@google=
-.com> wrote:
-> On Wed, Dec 16, 2026, Dave Hansen wrote:
-> > On 11/4/26 11:37, Sean Christopherson wrote:
-> > > Note, this also provides meaningful hardening for SNP and TDX.  /me s=
-tares intently
-> > > in the direction of Dave and Boris.
-> >
-> > We've got to find a way to do this that doesn't involve applying 51
-> > patches to tip in one go. Keep me honest here, but I _suspect_ you've
-> > never pulled 51 of someone else's patches into your tree at once,
-> > either. I'm a bit surprised you'd expect tip to do that.
->
-> I don't care if it takes multiple rounds, but I've been working on this f=
-or nearly
-> two years, and have heard little more than crickets.  And I put a *lot* o=
-f effort
-> into ordering the patches such that the more urgent stuff is earlier in t=
-he series
-> and can be grabbed in stages.
->
-> > That said, there does appear to be some good material here, including
-> > some no-brainers, like 02/51 and 05/51.
-> >
-> > I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
-> > potentially bogus host PV clock. Timekeeping also isn't my strong suit.
->
-> There are multiple affected clocks in the kernel: sched_clock, wall time,=
- and
-> the clocksources used for core timekeeping.
->
-> Each of those clocks has interactions with PV behavior, multiplied by eac=
-h supported
-> hypervisor having different capabilities, behaviors, and bugs.
->
-> The crux of the problem is that no one has actively maintained the result=
-ing mess
-> for the 10+ years that we've been piling PV hacks on top, probably precis=
-ely because
-> trying to properly fix anything requires touching three different types o=
-f clocks,
-> gory TSC quirks, and code for half a dozen hypervisors.
->
-> E.g. the whole thing that kicked off my interest in this was a hack to fo=
-rce the
-> kernel to use SNP's secure TSC for sched_clock[*].  We've collectively be=
-en piling
-> on those types of hacks for *years*, all over the place.  So yeah, disent=
-angling
-> that in a way that is remotely reviewable and doesn't break existing setu=
-ps for
-> one hypervisor or another takes a ton of patches.
->
-> [*] https://lore.kernel.org/all/20250106124633.1418972-13-nikunj@amd.com
->
-> > So, how about this: As long as somebody who knows their stuff in this
-> > area, like:
-> >
-> >       TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
-> >       M:      John Stultz <jstultz@google.com>
-> >       M:      Thomas Gleixner <tglx@kernel.org>
-> >
-> > gives a broad thumbs up on this (not a detailed review), we can start
-> > peeling off the cleanups or other independent, reviewed pieces of this.
->
-> I think that's going to fail miserably.  This series is bisection-friendl=
-y and so
-> can be taken in chunks, but in my experience, decomposing this into multi=
-ple
-> independent series is a fool's errand.
+On 12/16/26 19:40, Alessio Maroni wrote:
+> Replace the open-coded bit-search checks with
+> bitmap_full_from() and bitmap_empty_from().
+> 
+> Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
+> ---
 
-Hey Sean!
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-So first, my apologies! As someone who's been maintaining an 80+ patch
-patch-series and trying to trickle changes in upstream over multiple
-years (and somehow the larger series never seems to shrink!), I can
-understand how difficult and tedious that can be.
+Thanks!
 
-But since I'm already unfortunately overwhelmed with my own work, when
-a 0/50 coverletter shows up, it instantly overflows my review ability.
-I can't even pretend to put it on a todo queue. :(
-(And that's before I glaze over at SNP and TDX, which I have no
-familiarity with - can we maybe point to the LPC discussions - I see
-there have been some - on this to help ramp folks up)
+This can go through another tree, I don't expect any conflicts in this code any
+time soon.
 
-Now, I'll admit to my capacity running too thin to properly justify
-having my name there in the maintainers list these days (Thomas has
-really been carrying all the weight for a long while, and I'd be eager
-to promote others, maybe DavidW to help).
+-- 
+Cheers,
 
-But for reviewers' sake, I'd recommend trying to go with much smaller
-patch sets (a quick patch or two can often be a really nice break from
-whatever of my own troubles I'm currently stumped on).
-
-thanks
--john
+David
