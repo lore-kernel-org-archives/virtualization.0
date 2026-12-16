@@ -1,139 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.133
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797404628;
-	b=CVKZ6Z5VBcxkAiusTc1BUjHMcdn92TBEREKDRytxfhKI5OyZxO8fglmUhPxe4HgZ34MI
-	 BWfb55F3nea3YjWsX5Rh+cojp5RrjruGS1kaacS2iwQEuu/UYbihlgvbdv/rZv9e/VY6R
-	 kpTANg7pOrhcJFn8uW46n3Sct7gh7jZoh819LpUdGEduC0kndJmZ9Zcz86g4aLqdZXKxN
-	 MOxBzzRb9tf1nPTg0SGZScuJL3bdePGmL9y8e917g8Ea5dk+HqoDdhbNkQnFSAWDxBVxg
-	 RlTSPsF7GJjFzttOXXE1n4gBzMvqbgiGaiEomyMhY7MERezenp5VPTmljwYGnkjBTHg==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404628;
-	h=Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:Subject:Message-ID:To:Cc:
-	 In-Reply-To:References:Date:Content-Type:Content-Transfer-Encoding:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vLJM77+7NGmF7PaJQPjhmLCR/WDYQwQAh4xz/vP4DiY=;
-	b=aY9/DK/lutM8Tgd0+1l90ZDuy+VBxOdKbVqIQaqod9AZue5da6EnJT/TIQlmFdMslhvY
-	 yFFXfh+mk/1uC1mJ+CVVnfHTBTDJ+JyOAJ6g6BexkSbMMPR/NjK8gBkaN6JFBZQ595sUy
-	 LAuOANzFckRXxWjVfuD3P9d/mhys/iHWOG9w9aPsVLsDk2ueVwBLbh4xg7nTatcEpEByS
-	 kAxyhLHZxQFrPntpvzV+h1UX46vPmOaIrXA5eW3Pt4xDUhqYeZilIVC0j3V8zw8s74VXt
-	 a7b63r9v/lAEJJbpE2ZyLBYWnsCqyq8OYy9tkUwODZkY0UjCNVkUkcZdh2lQ5eTwdbw==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FevgwzBs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.133
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797408731;
+	b=v8tmzmsur55IhZ8JbRC7kLuaztxHN8znc3tJ+mrU9W2FeoJLGXjXntqIN3Vsf/bBwvor
+	 /VxDPLJhLGoi5WnNTMNeAEe5LjaBQmmEL7Q26dC2p0Axe9Awl33gAFrgpC8ujODUqNOnq
+	 yI+znkgC4EADkVkbn1TiSXR3m43RkWITfed1cChH30Gm9ETbtxgAzCW/NIT28WLoqF5+D
+	 JETtdBgL3fJMkAuTrTqsdLkBSm+LOgslo6ebpcUhKfESDYb+bNsx83F29M2jH6SO5Tehd
+	 +Gpoa8/eIlMmxlx6R1RBgjD3R5lHbFeQRS58ULPkx35oSgiGkOXy641q67fBqELeSSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408731;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=G+Xcy8hFasluYVzlxTdcujjTN6s4PJsNIkSKAra5Vgk=;
+	b=wiCnnsa3rkbtp2MF/Sp0PRSTwv/Qj21mKJ2XfqT7QoZQODuWqqF/KmY0ZTmI8TvCnPF8
+	 orayI35p2yImeejhYPgu/9/7CE22SbieX15B9BIJEmqH0wX4FPPF4GDt7uPnWigO8CIbE
+	 W1hPgmjqQmIa/bNSJ5UH64ATz1dl/SvMNwXk0AWsB9up0wjk0ron6Jxfw3MJgRVbqNNMJ
+	 SRilyWDnuZrcrts8feSkpM3PFRV9i8RsrwPVnw/RZ2k3iratZADPWsR6jElgfou3Dxwjs
+	 8tjQGfQWSJ72eUbxYFknCFAITFTqOF8xoa3IqwrXASMSNH7JbDdv3o0Hat3fVukLGIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VyBOyfTb;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA12F606A31D
-	for <virtualization@lists.linux-foundation.org>; Wed, 16 Dec 2026 07:03:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936C3606A691
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 08:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 936C3606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FevgwzBs
-Received: from localhost (localhost [127.0.0.1])
-	by smtp2.osuosl.org (Postfix) with ESMTP id 638F1400C0
-	for <virtualization@lists.linux-foundation.org>; Wed, 16 Dec 2026 07:03:47 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-X-Spam-Flag: NO
-X-Spam-Score: 1.575
-X-Spam-Level: *
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CXgSykAvtUlT for <virtualization@lists.linux-foundation.org>;
- Wed, 16 Dec 2026 07:03:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 845E94009B
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0 smtp.remote-ip="2a01:111:f403:d405::"
-ARC-Seal: i=2; d=osuosl.org; s=arc; a=rsa-sha256; cv=pass; t=1797404626;
-	b=pY6qZNNbemczpojH+z/SvSktIoqtMHhVBiVfhTtozZm17zPWkFtuPrf5kmnEHjocY6K4
-	 3vgTwu1x4fE7DYB7gcRK6xMTVhGl8MPh/VHYsqQyZrWCT2BsX2kg5iRBtr1VwhTyCqnEE
-	 zYVfdAJf7R05PLgpiOHzsZnv2jrBCt6jdkunPG8sdDHOWLGp7XaamCPl7uC1M0SXprJQX
-	 KVK1xt09hGXsr33TE6xrhYZ52yVKAzogoi0sOcXgJGIId46+2dS0N/CW2CUYgCyuTWHy7
-	 KBJ5aH8FOGi5bqO/0W+2jUaM56VpXhn/UOD2P8Jv9wqmThnA5cxhBoH3cQZd7x282Kw==
-ARC-Message-Signature: i=2; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797404626;
-	h=Received-SPF:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vLJM77+7NGmF7PaJQPjhmLCR/WDYQwQAh4xz/vP4DiY=;
-	b=RNfsD8jm8ZTVCXm42wYc6nvTf9CL3zuLyRUiEiZvWsnJIhXoL3ZoB8GAHOCjH8g8Id6o
-	 BJ/1u95hTBmAWfp2WY/AsVbS+n0FXciZ7Bb38rwftziSoU8sxm9ThzsNkv4axM73xW2Su
-	 Q3QGDlh9vbh+BucSZLdFjGiEuutVudXiW+ZkVOLbUOzsSlBdbjtWtvXsGABLDrvloRhOi
-	 JZnxPZ4GfEEH1gSQCVmnN8fPtKhH7KVqXjMuA7PK/yEJoP2eqlkwnhpGwRePZvvZ02bUn
-	 g13ewZDSHoOVgxnGosUh2N/HNfeKXkOvhQFSXKqqURvzSH4NgbUXV9sd5+Dj2KgnBCg==
-ARC-Authentication-Results: i=2; smtp2.osuosl.org; 
-	dmarc=pass header.from=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FevgwzBs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip="2a01:111:f403:d405::"
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:111:f403:d405::; helo=ty3p286cu002.outbound.protection.outlook.com; envelope-from=fan.jiaming@hotmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp2.osuosl.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=FevgwzBs
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn190100000.outbound.protection.outlook.com [IPv6:2a01:111:f403:d405::])
-	by smtp2.osuosl.org (Postfix) with ESMTPS id 845E94009B
-	for <virtualization@lists.linux-foundation.org>; Wed, 16 Dec 2026 07:03:45 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KNJRwiiUrlENFjw35wvdJV+ZuwXOd7oZqqNRTeHOBph8o920l+o1FwhQfESv7VkUrpXg/yVtuq2Z17e8y1vsY+CKV0uY+Yy2hKHMXAu5OPO3xLkKnOlZE3pYUktfScDfW/d4QH6u5ZDZtw3pC3+H9dViZihD2ASN8QFIebF+Z+XBJWcZiXFGL9UxavLipn8VGikW22oU/SvWXZjdwBQpDc+iJcE9P4ylZqkrXfVjFQPcskWND6peQhOHoyTchkHhGlHBkV1TLAYBhwaboTe4gbrc1f1q2KO1jB6Zy0yWqCmMCfWx0Mp1DocWWAzoj99OXTbbBp0acCVU3dzgajEOiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vLJM77+7NGmF7PaJQPjhmLCR/WDYQwQAh4xz/vP4DiY=;
- b=CaRZnsp/nCQoucByFXjayEQCNOKGli7/Y3cg7pEenmcoRS7iznC6WGi0tQMPWxsgxw4oAhg4TsLLAQDqtXtf6+gxmgKycwW1h3ksre7FNmWLRPob8yuccKpCrDE63/qutdOrGLun3li+fNFAsSdPTDMsCfg9OjoGh+BjpBDVGQhuHqpy7+EerSH0Xj6cIFIFk2cEMRyZ3S140O9VKFFb1Z8aLoXTbHLOdEeiOMB+PW6VTUDzR1ru395m7d7Y1meQFEKx9KNfAcvurnRcn4/D0ByCJ/j5PKpX0U7LE93y4cYMcJqGa6AGEXcgjX8HAZX39l1iIJ+inoL7DIbBs+ucmg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vLJM77+7NGmF7PaJQPjhmLCR/WDYQwQAh4xz/vP4DiY=;
- b=FevgwzBsQvcWZc55uqZDOy0BHbbeca3wz7zCL/v75GrQLz4Vy9H0XRgXJ5K4y+ex4TJ9Bsa13TkIQ/IboDjo81GH2fUajBF5bFcDt1MZ9ztpcqvCzHb+jCwSz0IpMt5QQV/ZKdCPFWfbilalqDVUXa+qUNedaDrvqGoGPy154s04j20e6Qk8L3wbmQArlBVJWUj0l/kGyGtdlPafHCpjg+OVXA3WAHjeHk3y/8lY7oVpSkRnhYdifBqOx7XSdC3yhitRT3M9BZ41AyIYfQZ9+BHa5prARkYRricI34saw6ZJLXfrBvpGQilGmW+BWu/9ICmJlEoGcPPfhczsn8H/eQ==
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
- by TY4PR01MB14107.jpnprd01.prod.outlook.com (2603:1096:405:208::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 07:03:41 +0000
-Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
- ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 07:03:41 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: unsubscribe
-Message-ID:
- <OS3PR01MB1025172057DB75F13A2FC8D76E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-To: <yu.chen@h3c.com>
-Cc: <virtualization@lists.linux-foundation.org>
-In-Reply-To: <8864e1738dad4260a65f7c8d14971e81@h3c.com>
-References: <8864e1738dad4260a65f7c8d14971e81@h3c.com>
-Date: Wed, 16 Dec 2026 07:03:37 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-X-ClientProxiedBy: TP0P295CA0005.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:2::8)
- To OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
-X-Microsoft-Original-Message-ID:
- <01b44ab6-55dc-4b37-834e-8cb6f65c5413@milk.local>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VyBOyfTb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797408729;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G+Xcy8hFasluYVzlxTdcujjTN6s4PJsNIkSKAra5Vgk=;
+	b=VyBOyfTb/L8jhCG85U70W8Kv9cnO2gz18tz2090Y3OI6zCKmMJ/5S+ZT3cI8T8rJFXmyxX
+	ThMtxfKE8FIRazs9aduV76Lg3d9yFtBwmAzJywjaARwcLtn3gUaxfNKfkITh1yCfetHEJS
+	p18vX0R8tH4gAW+weWHNBV+oTzYpjeU=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-265-70B1wYf_OmSgwzUi5C0YIw-1; Wed, 16 Dec 2026 08:12:07 +0000
+X-MC-Unique: 70B1wYf_OmSgwzUi5C0YIw-1
+X-Mimecast-MFC-AGG-ID: 70B1wYf_OmSgwzUi5C0YIw_1797408726
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4cdb04d7ecaso1414103f8f.1
+        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 00:12:07 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797408726; x=1798013526;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=G+Xcy8hFasluYVzlxTdcujjTN6s4PJsNIkSKAra5Vgk=;
+        b=d5GBTDOQ0UFpunXPQjHctZ7TZFUxfcKs8tQV/ynzAlhaKJJdK3fVie1Bt21BpB88ui
+         5qkL+AvZ3pXMZK7DA9w3N2GCZprSlbvNoloYfC11WKGFx6dJvYUuKGFrB+UUgitRYzKP
+         Kda+FQcVHML4GMME+MrGHwgjsZYbJ6/e0opigtAR4bephLQU5AYAj1JcHXoTZ2exqYmi
+         1iXAvuP9/jtODw34gqXV9wrFSgiJ3GkN84M4C6iB7428O9qqZWkpZ/Vc7pIpljxzQqkV
+         V7/G+qs/yIMfcKbicnNkV8YlbmlW4CSZnysfvFk7xNSKERmFTXTtQeLeKWqGNRYZR07J
+         MzHw==
+X-Forwarded-Encrypted: i=1; AL+hErFzjJH0YoFbV5Ua353p40I+SQzPgGrJls6QrsiJjaPN7mgf8iXhn2SQuc4WFKaK3i9gdxeX+e01YVLxkvPhYg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFbB5cfZ75zBme2orbhWRH3QF1VmH2yoq5jfBbpOqU8qfPMfsdT
+	TX3P7VQL58gXZoRlQ8LM/mEEj3Pi0Ua5uv9ytz7niIg6p3aq5XrACEHcBPHov6IJy6y7Af/Rvm7
+	9omWO6h+77cuqbMTa5s5Tnvi6cBSwnARJq5dMH2omWRKKQ1Inj2nEYiVXydHUs6lOkjlb
+X-Gm-Gg: AZFdTZcvSg2xkH7Fd3c6ykKyONjJFFFE072pZSP098GMjv7xsN/eI8e+YfYaZ7Dg+aK
+	34dKqsJR6gxLcCY3LYrFeRIDPmmTKVDhfGR5smzp03WmknIi9HfPKGmwYQNDt6X5gXitxmwSQYF
+	wgj/ar4tCpGa+5Do6jYl0QkJeXDkdU4IRaGjlTJCI1XydJO4255v8TVLx1MjUrdzQScc5P4k4p3
+	nWHNtaNWYlzSCkxLjptmZqI6l8NNQ/pKzUNbVDXPCk6cILBgs7g28nc8yBSFVU9mUULiseJfYjx
+	dT8sJA+ehOMP/lYV1ZA8IhQvXUx9Dg+Dns1YmdB8NthZCfeCjhqZXGCX3snaeX+IC0dK5ehzGFp
+	TAdvaOnJ/UyZAG/XY+HxbzQQ3AezrY74dnmfwDuoG8vAaLjVGn0FYheSInFm+Ww==
+X-Received: by 2002:a05:6000:26cd:b0:4e4:e549:2317 with SMTP id ffacd0b85a97d-4ea7ecd26bemr2539485f8f.10.1797408726410;
+        Wed, 16 Dec 2026 00:12:06 -0800 (PST)
+X-Received: by 2002:a05:6000:26cd:b0:4e4:e549:2317 with SMTP id ffacd0b85a97d-4ea7ecd26bemr2539413f8f.10.1797408725842;
+        Wed, 16 Dec 2026 00:12:05 -0800 (PST)
+Received: from sgarzare-redhat ([94.32.41.25])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e8c5sm3961350f8f.18.2026.12.16.00.12.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:12:04 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:11:59 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: sashiko-reviews@lists.linux.dev, Michal Luczaj <mhal@rbox.co>, 
+	Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+Message-ID: <ayJGHRVDJ-4Q4jwv@sgarzare-redhat>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+ <sashiko-outbox-271911@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -143,104 +107,170 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TY4PR01MB14107:EE_
-X-MS-Office365-Filtering-Correlation-Id: 86402750-4a6f-4501-d27e-08df5b42b6ff
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|41001999006|55001999006|24021099003|39105399006|4140399003|25010399006|25031999004|24121999003|6090799003|20031999006|8060799015|22091999003|5072599009|19110799012|15080799012|24071999003|23021999003|40105399003|25131999003|56899033|440099028|3412199025;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?ZTB6bXAvSUJTaEkvSW5aYzlVSXkxL2EySkVKTmc3OCtEcWkvZFZJZlpWWFND?=
- =?utf-8?B?M1ArR2VXenBaaDRnd0xqdW55T011MHBOcmhBVnlLMmttbmY3WnRiSEdqSDhp?=
- =?utf-8?B?T0tBZUQwN2dRazBpWDc0c0hZRCtGYnNOcDZQdkFYTmVLV2U5dm9sOCtNME5U?=
- =?utf-8?B?OHlzNDB0akZqZzJVT0NaRFRYK1RtTUpKU3p1c3g4RDJyc0FBTEdneXZzVlJm?=
- =?utf-8?B?MGc2cUEyNGZid0lNMjNTQllIT2xkWERqckFyVDRRYU5YQ0tXb0szakxVZFQ0?=
- =?utf-8?B?VzFMY1VCV1U3ditlTEp2SEgvaXQ0WTFYZ0dsaWpaOWdSWksvcjVGZ0hwMDFs?=
- =?utf-8?B?TWw2ZWQwOFB6dFlHMzNrNlZBZ3U5S24yNXp5ZGd6RHhKd1ZzeUdSQmQ0d253?=
- =?utf-8?B?K1I0WjhzTHoyeDJNc2MzT2NNSjdkWExCam9JMnZJNERhdE9xdkNkdUxodlY0?=
- =?utf-8?B?Y3E0L3hTR1pyWENYVG0yT0lzclg5c2Nzc0ExR3gzUVA3dXJ2SXlvUkNReHhF?=
- =?utf-8?B?aUwrUnV4SlNUYlJkS0lYMGs1NlVRckVXb1lyaDVxOEFTc05RekFlVURIZGVO?=
- =?utf-8?B?TFVkeU8yVFNRdzY2OVBPcnEwT1EvNzViY0FSeG5WbnovTmJNVkpqZUtzTTY0?=
- =?utf-8?B?UUJwRS9xMmRKaUJqMXZxWGlYUXgwcVdiZnYxbHR3WFVDcjJhWnFQSzBNU24z?=
- =?utf-8?B?V241NVZpRisyUTRiMDhTdGkwZ08vTlQvS1RoTmNXbVd5bGFNUTF6clFrUmFo?=
- =?utf-8?B?ZnNUR2NnYlh4Y2xzVXgwU1NnUEtzZm1HRGM5WlBHVEJBckpnRnVIR2VIUmJt?=
- =?utf-8?B?RVM4WmVtZ0M0ZXBKVTdTRnNIK2ZJTnl0S3Q3SkFpUnU1SHh4dEtlR0pCMUJC?=
- =?utf-8?B?cENXVDkzdjVhUklzSi85M3F2dzZ3THRuTFM5UGJuNzFVeEF1Q1lielZxNC93?=
- =?utf-8?B?anY0d0ViWnVKODBqR3FmSlh0YnN5OXVCN04yZDhqa0EwWTE2WnplT0lrWVRw?=
- =?utf-8?B?QjR3eGpiRERIamlEcUp3dVpUeTluSjdqSkdsZWhuWUVuTU1STXIrOXVka1dY?=
- =?utf-8?B?VVQ3VFpZK2hNb09ucWdYN1F0TUVnNXdXb2c0bGJqSVhubWIvMFoyQmZIajFo?=
- =?utf-8?B?WjF5dVBjS2JSS0paQzBWS1lVWDh4ZlBrNzVjbzEvVWRQL1A4ZkNUZXBnbWRB?=
- =?utf-8?B?Znc1eHFOejdhS3JHZVJETnJnajBHK2xYdVY4UVhNYmJHcitnZ1ZMN09uSzJQ?=
- =?utf-8?B?Q2ZzZmVwVDZkMnBWc0pIOExIY2E0RHFzSTJPTTd3Qy9rcXZrZGR6SzRpeG5u?=
- =?utf-8?B?WjQySDB1bXNvUlhlUmlmcG9yVUphc1pnWGIrVmdTY3N4OHFlYkFmUUFYbFRY?=
- =?utf-8?B?b2RwNkRlZlRsS0FqMzNhTHhiMGRRazBCMHQ4Y0djc0RhUmRrWXNuOThwdnZ1?=
- =?utf-8?B?QmExSk1QMktaNjkwcWZlQkJuZXh0NEFpYWJjb1VuQWJqL0NNWER4RUVUTlR4?=
- =?utf-8?B?b09GLzBwNVpXVWpiWWZBY3B0Ylo1T3FOaFA2UDdibnBoN0J6YlJCeWIrRVpq?=
- =?utf-8?B?aW81QlFVeGtwWmFNTUhLdTlud1FRZENSem1WUHAvY3BwaU5LZ0FUbFppMmNO?=
- =?utf-8?B?b1ZJY3NobEdSejNLVDJpM0JyS2Jocnc9PQ==?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Tyt6L3cyaUpkZVZFY2RTaGtqK0IvaWlUQWZoM1ZZanRhcFluVVZxR20vdzZq?=
- =?utf-8?B?ZVRQLzVCaCs1MFdMbnBLMUpEUHp5WTM0R0hmYWIyV2ZLTDcwNjZ1WTZxeGw5?=
- =?utf-8?B?L0FSOFpKM2lVdll0U1VKcTRTNzJyUGpiUkFxU2FCenhNZDQ5T3dJMjh6Nndj?=
- =?utf-8?B?by9iRGFyeVhjUnh5THpQb01XVHUvaDN2MndiWHFaNW1NZDh5bEpvOUhhcGhv?=
- =?utf-8?B?TEs4NmVrSEVjMVhNQXMweG9HTDRJbk0rTzhTRDlaNllHbTRCVHdCRHRYRU1i?=
- =?utf-8?B?OWQ4cllpQ3hMMDRibThiTm5wdWtYUHhVVStsallxMndJNWd3Nnd0SVVrUlh5?=
- =?utf-8?B?UjdodGZwMlZoUkpSOHNsNGxPbm1MbmJXZlVUVEEvUlNOdlBlSmp4cUduTGJs?=
- =?utf-8?B?aC96TFFaNDAwS1drL2YxeXFPQzMvdkhCN2lxT294dU1PbkVlNjlHdjRQeDVp?=
- =?utf-8?B?bHprZjhGRkFwcmVmbHMvSFY1b3ZWVjJRSXRVMzV0a3VqVjBGV081OERwZmdW?=
- =?utf-8?B?K2tRTDl4azREZmEzVi9pRGRQRU4ySnBZNVdqOGo4YkVQclAvWGtIYWNiUWVi?=
- =?utf-8?B?QUFuNVM0b0JQUmNnZldibCtFVmJFQ2JrQVlmVWhycnYwRk41VXAzZjNMNGdN?=
- =?utf-8?B?NVhpaWxENVZnRUlDYURieTUrdmllakhsQWhBNnJQaDJXRUIxZkhyTUV3cVFk?=
- =?utf-8?B?L2ZEY1d1bFo3N3FkZGo1azlUVjRGajgzUW1XUmM1WVRIRXBXUWVlTGovdVJw?=
- =?utf-8?B?QjNHVGJTUERKYTZBN21LTTNJKzdUVC84eG1TVDBLN1lMOFdtTmZ2NUxnbFJM?=
- =?utf-8?B?dTk2TFlNY0tQTFlmOGpHNWpXcElTMWdoc201ZWo3cHNPZmVsQXpLdkVSS1VS?=
- =?utf-8?B?NzlxQjZHMlhrZmhrTXJWcGNnbWJxWlB4Zk9tN0FvejN0V0hUc2w4RmR6VEhq?=
- =?utf-8?B?TTA3V1FIS20zYUprUzlnNzkvRzJqK3dIVVZvdUJ0ODY3QUE2Z1VPY1VheEpE?=
- =?utf-8?B?Z2kwMUlsTXBBZ3pnWVpnUlJ4OVB5cEpnSnByNHFieEVZVWQzMzRteGNEem9o?=
- =?utf-8?B?MlpXaHR1UWVaUEIzTkxCNFdiSFhpcUNuSlowVS85eUd5anB6bGFlTGtPTlN1?=
- =?utf-8?B?MkhzZXF6aXJFeUppMEZ5VmtVSFYwUnFoQnZvakhQSGMwNmJyNUhBTU92bEZQ?=
- =?utf-8?B?ZElpU21NS0hyelkrYTJpT0I1WVBobGYxc0srVWFhcTd6Zk9ReHJjNTE1QWxw?=
- =?utf-8?B?WHp0VUVwRXNzTW05OFVhRENNQ3BURjl1dmVkQ3VYcnQwcXZ6eHJkaEVyT2Zq?=
- =?utf-8?B?cSs1ZUN6RW8rbFArUkw1L0JuamVhQitIbWZJUTVPSTJWd2QyZ2dmMHkzMUl5?=
- =?utf-8?B?eVBMb2RXbzN5NEhJWWFiL291aFhKdStOWWR0NEVCQmdvRDQ2eTZqTmV1SkVh?=
- =?utf-8?B?a2ZKbm5hcmJCSXI3Y2RlcVVwc0dheWEvK1NtMFV3UU9wN1JWM25oT2VDeito?=
- =?utf-8?B?QUtiV0xFeHNGYWpQSDBJK3pTVnh6K2dIcEFLbVNMSnlMdnp5V1F2SEN5UktZ?=
- =?utf-8?B?aFZIeWpaRTRQaUhGVzlmczVqT1VLWk5vZS85ZFM2bFAwMjlNcjdHMmV3MHdt?=
- =?utf-8?B?OUdIVDBXMS9MZ3RzSlpDbjl6WnR2S25lU0trakUzalN0amczM2lYb0JaaWpk?=
- =?utf-8?B?Q1VVeEJncHFGZk8yNzBTa0R3NHFnVENoMkl2QjVSdTFVVzkyRXZaMTVlSm1G?=
- =?utf-8?B?SFd4NHhjSTB5eXNReFNTLzV4bzROUnBhRWJ3bFJmaGduUlplTkpzdEhTNXRO?=
- =?utf-8?B?Umh3NEYxdmVROEdzYm9jM2hTM2V5VHQrZTZ5cWkzWGg1R2RLUnpvQmRuMmFY?=
- =?utf-8?Q?IiAsLjvpF3q4n?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 86402750-4a6f-4501-d27e-08df5b42b6ff
-X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 07:03:41.0257
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB14107
+In-Reply-To: <sashiko-outbox-271911@kernel.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: udeZv5GTl7dPCyUJ263vpHH2_i_xc9-GwBTrVBHZnRo_1797408726
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-VGhpcyBpcyB0aGUgbWFpbGluZyBsaXN0LCBub3QgdGhlIHVuc3Vic2NyaWJlIGFkZHJlc3MuCgpU
-aGlzIGlzIHVuc3Vic2NyaWJlIGFkZHJlc3M6IHZpcnR1YWxpemF0aW9uK3Vuc3Vic2NyaWJlQGxp
-c3RzLmxpbnV4LmRldgoKPiB1bnN1YnNjcmliZQo+IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KPiDmnKzp
-gq7ku7blj4rlhbbpmYTku7blkKvmnInmlrDljY7kuInpm4blm6LnmoTkv53lr4bkv6Hmga/vvIzk
-u4XpmZDkuo7lj5HpgIHnu5nkuIrpnaLlnLDlnYDkuK3liJflh7rnmoTkuKrkurrmiJbnvqTnu4Tj
-gIIKPiDnpoHmraLku7vkvZXlhbbku5bkurrku6Xku7vkvZXlvaLlvI/kvb/nlKjvvIjljIXmi6zk
-vYbkuI3pmZDkuo7lhajpg6jmiJbpg6jliIblnLDms4TpnLLjgIHlpI3liLbjgIHmiJbmlaPlj5Hv
-vInmnKzpgq7ku7bkuK3nmoTkv6Hmga/jgIIKPiDlpoLmnpzmgqjplJnmlLbkuobmnKzpgq7ku7bv
-vIzor7fmgqjnq4vljbPnlLXor53miJbpgq7ku7bpgJrnn6Xlj5Hku7bkurrlubbliKDpmaTmnKzp
-gq7ku7bvvIEKPiBUaGlzIGUtbWFpbCBhbmQgaXRzIGF0dGFjaG1lbnRzIGNvbnRhaW4gY29uZmlk
-ZW50aWFsIGluZm9ybWF0aW9uIGZyb20gTmV3IEgzQywgd2hpY2ggaXMgaW50ZW5kZWQgb25seSBm
-b3IgdGhlIHBlcnNvbiBvciBlbnRpdHkgd2hvc2UgYWRkcmVzcyBpcyBsaXN0ZWQgYWJvdmUuCj4g
-QW55IHVzZSBvZiB0aGUgaW5mb3JtYXRpb24gY29udGFpbmVkIGhlcmVpbiBpbiBhbnkgd2F5IChp
-bmNsdWRpbmcsIGJ1dCBub3QgbGltaXRlZCB0bywgdG90YWwgb3IgcGFydGlhbCBkaXNjbG9zdXJl
-LCByZXByb2R1Y3Rpb24sIG9yIGRpc3NlbWluYXRpb24pIGJ5IHBlcnNvbnMgb3RoZXIgdGhhbiB0
-aGUgaW50ZW5kZWQgcmVjaXBpZW50KHMpIGlzIHByb2hpYml0ZWQuCj4gSWYgeW91IHJlY2VpdmUg
-dGhpcyBlLW1haWwgaW4gZXJyb3IsIHBsZWFzZSBub3RpZnkgdGhlIHNlbmRlciBieSBwaG9uZSBv
-ciBlbWFpbCBpbW1lZGlhdGVseSBhbmQgZGVsZXRlIGl0IQ==
+On Wed, Dec 16, 2026 at 02:48:02AM +0000, sashiko-bot@kernel.org wrote:
+>Thank you for your contribution! Sashiko AI review found 5 potential
+>issues to consider:
+>- [Critical] vhost/vsock: TCP_CLOSE in reset_orphans bypasses
+>  vsock_connect() guard
+>- [High] vhost/vsock: missing Signed-off-by trailer placed below
+>  tear-off separator
+>- [High] vhost/vsock: TCP_CLOSE in vhost_vsock_reset_orphans() strands
+>  rx_queue data
+>- [Medium] vhost/vsock: sk_err ECONNRESET with TCP_CLOSE causes
+>  inconsistent recv/poll
+>- [Medium] vhost/vsock: lockless sk_state write races with recvmsg() and
+>  sendmsg()
+>--
+>
+>commit 00e46cb89929cfb3e748db26cce5bf552e669d92
+>Author: Bobby Eshleman <bobbyeshleman@meta.com>
+>
+>> vhost/vsock: do not use SS_UNCONNECTED for sk_state in reset_orphans
+>>
+>> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+>> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+>> vhost_vsock_reset_orphans(), which still sets sk_state to
+>> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+>>
+>> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+>> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+>>
+>> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+>
+>[Severity: High]
+>The Signed-off-by trailer was placed below the "---" separator, so it
+>was stripped from the commit message when applied.  Move it above "---"
+>alongside the Fixes tag.
+>
+>> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+>> index 88a310390eb0a..fd224f7681d92 100644
+>> --- a/drivers/vhost/vsock.c
+>> +++ b/drivers/vhost/vsock.c
+>> @@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
+>>
+>>  	sock_set_flag(sk, SOCK_DONE);
+>>  	vsk->peer_shutdown = SHUTDOWN_MASK;
+>> -	sk->sk_state = SS_UNCONNECTED;
+>> +	sk->sk_state = TCP_CLOSE;
+>>  	sk->sk_err = ECONNRESET;
+>>  	sk_error_report(sk);
+>>  }
+>
+>[Severity: Critical]
+>Can setting sk->sk_state to TCP_CLOSE here bypass the once-established
+>guard in vsock_connect() and corrupt vsock_connected_table?
+
+This seems fixed now that we have a2966c7be52f ("vsock: only undo 
+SS_CONNECTING when connect() fails") right?
+
+>
+>After VIRTIO_VSOCK_OP_RESPONSE, virtio_transport_recv_connecting() sets
+>TCP_ESTABLISHED and inserts vsk into vsock_connected_table.  If
+>vhost_vsock_dev_release() runs before vsock_connect() rechecks sk_state,
+>TCP_CLOSE misses the guard and resets sock->state to SS_UNCONNECTED:
+>
+>CPU0                              CPU1
+>vsock_connect()
+>  schedule_timeout()
+>  (OP_RESPONSE sets TCP_ESTABLISHED,
+>   adds vsk to vsock_connected_table)
+>                                  vhost_vsock_dev_release()
+>                                    vhost_vsock_reset_orphans()
+>                                      sk->sk_state = TCP_CLOSE
+>  if (sk_state == TCP_ESTABLISHED ||
+>      sk_state == TCP_CLOSING)    <-- missed
+>  sock->state = SS_UNCONNECTED    <-- still in vsock_connected_table
+>
+>Retrying a non-blocking connect() on vhost_transport followed by
+>shutdown() clears SOCK_DONE while vsk is still linked, so a second
+>VIRTIO_VSOCK_OP_RESPONSE calls list_add() again on vsk->connected_table,
+>corrupting the list and leaking a socket refcount.
+>
+>Retrying connect() on a different transport frees vsk->trans before
+>vhost_vsock_stop() and vhost_vsock_flush() drain in-flight TX skbs,
+>causing a use-after-free or NULL pointer dereference in
+>virtio_transport_consume_skb_sent().
+>
+>Because sock->state is back to SS_UNCONNECTED, listen() also succeeds
+>while vsk remains in vsock_connected_table with a transport assigned.
+>
+>[Severity: High]
+>Does unconditionally setting sk->sk_state to TCP_CLOSE here strand unread
+>data in vvs->rx_queue?
+
+This seems introduced by mistake when we switched to TCP states.
+
+Should we do something similar to virtio_transport_do_close() and change 
+the state only once nothing is left to read?
+
+>
+>In __vsock_connectible_recvmsg(), sk->sk_state != TCP_ESTABLISHED with
+>SOCK_DONE set returns 0 (EOF) immediately without draining vvs->rx_queue.
+>If a guest writes data and exits before host userspace calls recv(), the
+>buffered bytes are lost while SIOCINQ and poll() still report them.
+>
+>By contrast, virtio_transport_do_close() only transitions sk_state when
+>vsock_stream_has_data(vsk) <= 0 so queued data can still be read first.
+>
+>[Severity: Medium]
+>Does leaving sk->sk_err = ECONNRESET here contradict the commit message
+>and leave EPOLLERR permanently latched?
+
+Pre-existing?
+
+>
+>A SOCK_STREAM thread already blocked in vsock_connectible_wait_data() has
+>passed the sk_state check, so sk_error_report(sk) wakes it and
+>__vsock_stream_recvmsg() still returns -ECONNRESET rather than EOF,
+>unlike VIRTIO_VSOCK_OP_RST which does not set sk->sk_err.
+>
+>Meanwhile, a post-reset recv() takes the TCP_CLOSE early exit in
+>__vsock_connectible_recvmsg() and returns 0 without consuming sk->sk_err,
+>leaving vsock_poll() reporting EPOLLERR indefinitely.
+>
+>[Severity: Medium]
+>Can the lockless write to sk->sk_state race with vsock_connectible_sendmsg()
+>and __vsock_connectible_recvmsg() and return spurious -ENOTCONN errors?
+
+Ditto?
+
+Thanks,
+Stefano
+
+>
+>vhost_vsock_reset_orphans() runs under vsock_table_lock without
+>lock_sock(sk).  Previously SS_UNCONNECTED matched TCP_ESTABLISHED, so the
+>store did not change an established socket's state, but writing TCP_CLOSE
+>now races with lock_sock(sk) holders:
+>
+>CPU0                              CPU1
+>                                  vsock_connectible_sendmsg()
+>                                    lock_sock(sk)
+>                                    peer_shutdown & RCV_SHUTDOWN == 0
+>vhost_vsock_reset_orphans()
+>  vsk->peer_shutdown =
+>    SHUTDOWN_MASK
+>  sk->sk_state = TCP_CLOSE
+>                                    sk->sk_state != TCP_ESTABLISHED
+>                                    return -ENOTCONN  <-- instead of -EPIPE
+>
+>In __vsock_connectible_recvmsg(), the lack of barriers between
+>sock_set_flag(sk, SOCK_DONE) and sk->sk_state = TCP_CLOSE also allows a
+>weakly ordered CPU to see TCP_CLOSE before SOCK_DONE and return -ENOTCONN
+>instead of EOF.
+>
+>Because vhost_vsock_dev_release() calls vhost_vsock_reset_orphans() before
+>vhost_vsock_stop() and vhost_vsock_flush(), virtio_transport_recv_pkt() can
+>also read and write sk->sk_state concurrently.
+>
+>-- 
+>Sashiko AI review · https://sashiko.dev/#/patchset/20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com?part=1
+>
