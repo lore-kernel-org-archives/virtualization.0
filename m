@@ -1,69 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446252;
-	b=cct4xJqIK2xmOQZ1CKC+QHjk5wxmAU77CIkI18nGUCDLDlIICohTxV49kpVlVpe47MUq
-	 ZKv2797XZWYhyPiW4CBv7CEYkMFBoEi/vQFl7ih+OmIDlsBGiDOK9y+lzcc3D8gNTdrOi
-	 94K/P1DcxWrPUosDERpfhe5OjgJtYQs3VlWWxk7syEH0akbpwLpyrYTpw84FO3UlyA8Ix
-	 vvcZgrasyfzhbX4P2frCp4ln6pkt6wnUNyFyifh2+oVwlduEVAKhkl84VGEMkmZVLe9k9
-	 /lk/mxySA0r3/mEWzuFKG+KVmDPar6DJI3p7DnYSTZ75HcgQbw5gzUoCaGUxOvr0akg==
+	t=1797446353;
+	b=bJ6lgm1uUK4418xxGMNSVGiJOvBxRZKWuAbQtaDY43GiD0yfNRKeeFkJkvPzH6Il7tLs
+	 oPzDhSbFv7NcZ071bncrfKcePd90pCHm/NWNtIji7vye5gDOk7ZeTYkwaR/EYPoZR6r3J
+	 dWAztpPtZYE7UcufmhyNBaAWYF39X5oUAEVY0bR0iyKmJHjuW28oc5mKDZpnuEEt+vPO4
+	 bQP7MAmtWn+3eXYeJqkefEoSYzXCer4M6edWapKd5tHEq4dnTuUmA4gvNibSxkaEGx56P
+	 GdPICZ8YAIWz/eq5IaFTpqvsSHWW6HZN3gdEsa+qUMbi6Rr6oBdc5hSHZD57M5uJMRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446353;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
-	b=I1thd6KWH2TfgaO13QmxvPW5brZBo5MiHwq0vbce7EroA2oVuHpEUIS/+zj4rY87x34H
-	 CrA8aAj65TJRemyEPkBP+uY0CpRMAViVm5HFqRjKmIZwaVd6e+eFGIg1PEY1ipDtAG+AU
-	 3kXkaVakmJZY4XdIuBAhUmYDacRrrDFgU33x/H+de/IHKWA01/RUIsmrsV2Y+iBLQPq1n
-	 8YjNLJDR8vtJt7E4TJ1od+bf67zyQBMv1x07EfJxSUGTZF+hrgNdE5mV4cCLOwUkPvCKr
-	 ebUqhi618HP+6y2h7Z8fxqt9IO7wZDeV58dz6yTu+IKu9fUDsO0W1VQ4N4jKc+8ovKg==
+	bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
+	b=zNqUil3nEbVkqbFfihl+TqgsYkEOfarvCOAChH4h2lrGLHPdZ5CWjPPhOD13/LdVqdUp
+	 PiHHxoTmPqY5f/SkHdDvhttGQhyG+mM0+Y3l8znvwSunyXok55dby/ZTKJHxMV37BUSnU
+	 I+cp04UDs0Gt6Dflytx+twgZ21dzWi3MviHGWKp3piTq7vgiHZlAAsVGPflPfO/6AQ7yf
+	 4L55D4qS7VYQunsVvMvw+IdRP6/x6/PJLDsmDwkTxBJFq42FxIHwbMmlNoSmFcL2BOKRG
+	 Uji+6/gvXiZQXbeSFYOQhW7cIKl45x+LzRrhVn2vq4o8C7uhZkn2mLNnjnGkfqxbJIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSsOAK9l;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB;
 	arc=none smtp.remote-ip=198.175.65.18
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0ED606A31D;
-	Wed, 16 Dec 2026 18:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F0ED606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32FC606A31D;
+	Wed, 16 Dec 2026 18:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C32FC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lSsOAK9l
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797446251; x=1828982251;
+  t=1797446353; x=1828982353;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=9d7JEZ51Uz5dY3eDWzN2h4k3n+K4bwGSrsOnnVN0zic=;
-  b=lSsOAK9lAsP8EdSghFkkQed86bBkSngZjwbbCrDZUsmVBbEcpQYbda8E
-   GkaUp1nzySQejaqR+CIJb8VOmcnjggWElgS+6To+fgaf5j9C0VKhuEKoO
-   PA98DTxw5T0OqdNG6iZocB7Y0iOceBagmjEZAZ8ZWgRSXw6pvIGbFFFCo
-   QUQxnJsyDACJoBSnOQUzrBIJ/TnafsmKdENkM1Sy++DxwT3ET8+Waw8i0
-   1/rA66NgZ09F4rcNKMiA18htQY8T0IZgsXLjN9dzsnfRROFTUXCw7DZ/6
-   hWkvXBau9Gx0iH6riMhkFXGHAOQSfNYw8YWWVs4F8K9iy3LSTDHP7tmZ/
-   g==;
-X-CSE-ConnectionGUID: Svsol6qISA6yTN6VKu1wvQ==
-X-CSE-MsgGUID: 4wHMbPLSQuiKEv7xdfn3FQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571045"
+  bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
+  b=PnD6KpgBLBr/4kRDEAZ/7lLsPygZw0lvVqykLDgoqbKmFqKjd7cW0Mm3
+   mkHrtflK5ydU1i8n5qw0bNRKavj5yZemnirwi6m/VU7t18Wk9MBEVOyvu
+   Pk229r/ne6rb40A1w2F8Udjqc5gFK4AJj0SvlnFtnsgUvwK8eaWIGOpX/
+   Mky/v37yZaGyrg1c1RKmJPWetWoJks+AIGRZ0kEvdOKEfCZdCfv3GgK8S
+   PjKM44xGACK0HREPvw+C0NQ9JEfDvrjA1lIbfg97KLLyQEGjIaWk3bh2G
+   aTmCK9JU+7wod6c0k5cCkbbMTHLI7pemQgS+Vjicy1d5ijUztFYPWZRaw
+   A==;
+X-CSE-ConnectionGUID: DKYjZFfaQgqGvzmUGAv5Hw==
+X-CSE-MsgGUID: YTWFNsBkTeSH0kb78BBLpQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571226"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6571045"
+   d="scan'208";a="6571226"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:37:30 -0800
-X-CSE-ConnectionGUID: utvnOo9/SVeZGFW7smdTGg==
-X-CSE-MsgGUID: 3tXAH+M/QHGFFG31S1CfHg==
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:39:11 -0800
+X-CSE-ConnectionGUID: VJ9w5zFSSjqTo+gKTAaHTQ==
+X-CSE-MsgGUID: keG7Jx1LSt61EzgSgv+nDA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17490601"
+   d="scan'208";a="17491233"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:37:29 -0800
-Message-ID: <ac8af8bf-7106-4bb6-9fda-9396c382fbc3@intel.com>
-Date: Wed, 16 Dec 2026 10:37:25 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:39:04 -0800
+Message-ID: <bba6a9d5-55ee-4511-9eb5-25184d896f31@intel.com>
+Date: Wed, 16 Dec 2026 10:38:59 -0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -74,8 +74,8 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
- timer frequency in hz and khz
+Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
+ APIC timer frequency APIs
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
  Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
@@ -101,7 +101,7 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
  David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
  Thomas Gleixner <tglx@linutronix.de>
 References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-2-seanjc@google.com>
+ <20260806233609.212337-3-seanjc@google.com>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -147,28 +147,18 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
+In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 8/6/26 16:35, Sean Christopherson wrote:
-> Add and use APIs to set the local APIC timer period (given a frequency)
-> instead of open coding the subtle HZ math in all external callers, and
-> make lapic_timer_period local to apic.c.  Provide APIs to specify the
-> frequency in both hertz and kilohertz so that Hyper-V and VMware code
-> aren't forced to lose precision.
+> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
+> built without support for a local APIC, and drop #ifdefs in callers that
+> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
 > 
-> Opportunistically take the frequency as a u64 to harden against the
-> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
-> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
-> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
-> silently overflow the 32-bit unsigned integer used by most callers.
-> 
-> Print out who set the period to maintain equivalent Hyper-V and VMware
-> functionality, and in general to make it easier to triage/debug issues.
+> No functional change intended.
 
-Yeah, wrapping up the div_u64() seems sane to me. I can see plenty of
-ways this could go wrong. Also, I guess if someone uses the _hz vs. _khz
-variant wrongly they'll find out pretty quickly.
+I love me some #ifdef removals.
 
 Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+
