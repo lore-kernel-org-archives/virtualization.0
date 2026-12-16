@@ -1,56 +1,150 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389283;
-	b=T0das7Ia08KpJSmMXybYf20BrAEfr9ZUDhhhHO7EeabLKPrGQAx747GsVwqJ5JR7jG8D
-	 UxKi6tRUcpP8X63SPw+ON+s3kWHCI6/Cv6c2FLCuDJnuqF37d1v587hU4u5jMYbEnUqBh
-	 cfJ6OtpeFwvI4Dqc8pJdletOXjDyj6tn8hL4l5nk+fW4xXC9hKSBCyYmUtynoDVeC1ReN
-	 YSz1djdjo2B/ouIjMITbDKDe3m5IKcou6Q9E0FQFClEW7PcjbnAagPq/jIuLa8hCHgcB4
-	 p5pfJc7BAfxPmSPxUq6gfUEIAVXntgKfjvX2xQrEJ7LqvSsgc8KYllfMS+Utvz75jBw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389283;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=185pvwuy2+fzYIQ7lTCqzHtDRIAs/0IEFDFxDuD83tI=;
-	b=KAh3Qki+NxsveUUEbLbMJzU7G7JzcuXpwY4Srx28oMgPHKHnrKq4bO+TPCpkCFhm44Yj
-	 qribn90XeEC1AHhEZ6TYjJ+N5SNauu+Fek5NlRRFyjZQoNwWGQZipqXgf5xhhxWQ7gFVS
-	 QCPbZ9Ktac9PmvJAlrrgNbQt60VuF+7QUOozbv2s1l+f8A8kJZwYGaFCWpnkfzUhONFAm
-	 MkSqjAaMLrCs+cwwZky3DYoOwCK2/5R0IiiV7HBRxJneG8pe0uNJPrKo9ar4o4sNG8mDz
-	 klzwX2xr2tFcjfKnsilJUZOf5OeZO4zN/Efnf5c7B5Ez4ZRMjtWtq8R2VSgVbw2Y2Hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JarXEwif;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797391004;
+	b=MYd7FMpVW+QHboreEWGmX7qyUdlr+49y8FybSem9ETp2Iz6rO4UZ5WIZuuuVbR1yIf+i
+	 kPaXoQXO5zEkAjlwRRA5RjkdbyuTdPSQtak32hbgKzL7cdxgPmxgyEVBUbVDfj9HZUXbq
+	 yTxI2aR3NUD4MZZSNSlJq6DnqVlsF7eEhAe0eW6aiz8e/LOXSjac+UPYJBLLSQ/rsHQ3I
+	 9CS2BgOzSZKwFY5SEfaXOXQzyPgAjS3UWJlIivHkx9I08nGpVjTo1sK6hG07auvdEpkHH
+	 zGDkwokCC1cYJQaPxZRvuKk4bh/mfExcpdI8Jtj0DKSjYzwvAJ8YAgd1ypzQXtwlW+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391004;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5WPyf4Z9hlI6XsLyjRtruzi7fcBgj5EJexS5ymn2lDc=;
+	b=s6Za+nKTUyKVNsF9TyUcRCyM2PQfJKiVv9lNgZZ8rUAKfRdnttSlKMXX/4WKkoBQvjrs
+	 V72cg2DL7/kDTu7SmMXZhpWbmEpZ+ggmyZizTYGuMoWnIo87g0g9YpazB8T6Vw7JneExc
+	 EE/tDMts5cKfavIAUoJcNEtbNbXj1DkDlliwIVdQnWvv0JSGzJmcamXtJx+B3khxp9b5I
+	 pUvnjjpclY6vnqPNpczqFv08rube0tWmD3xquLHmHnleCxrsyyM1pcmm9E4SSoW0AKPSY
+	 71g57K9jVhrTU4uTQNvfcoaxVZqsm7RWKtBbsAOXMbQE6TM1vG4kkTIBxYKiLc8LwoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hBHlv7il;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.55
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011055.outbound.protection.outlook.com [40.107.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEF2606A31D;
-	Wed, 16 Dec 2026 02:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9413B606A321
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 03:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9413B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JarXEwif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A291C1F01565;
-	Wed, 16 Dec 2026 02:48:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797389282;
-	bh=185pvwuy2+fzYIQ7lTCqzHtDRIAs/0IEFDFxDuD83tI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JarXEwifD0zuL9kW1ItHODqw3BrkO7NQtoKYjG9zar7xkvODjk0/uGvyUw+3az+dP
-	 Iim3blYSJ4CrY/dvWy4OLLckayZeWe3mu0F1cInvixLFLLJe/O6nR587FegfJP9nsU
-	 3Jv6l2SiFU37wIyrhIAqWFe86LSVPlh6rJ3jCCyKjCw0gyttlxcnRO2x36dSrgzssb
-	 mdYf6clIO/i5N41v/wnbv4emHBFe+tNKpLtAOUj6z6el/CgSCEG7MPhM/aPNA3uWCV
-	 QO8pdaLQsVqLYcHzVaDYTypjO08tj7SNP2Qno4zhnCAsQ0/LYebxxK2n+yGqmfvPBf
-	 N7Y45H6GFI78Q==
-Message-ID: <sashiko-outbox-271911@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bobby Eshleman" <bobbyeshleman@meta.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hBHlv7il
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=etTMsYMZIc0EXij+bPGOhMKmGL4sn93zLVNSZpvLvfSk7Jdf7CXUFueUG9hELWP4ZtHoUxrxUTesTmfaFaUCmIfLka6TC/Fdb398ainyJHUDuw+xKTuwzIqFp5pMNaDNC4zNNt5bBRGAa7o02tjBFWHXFAu070LDBvo4VvuNzPddUKqiW8j2bQzRBRjF8W3jtbfSlGJ3SOo4Z3e2LH65qPfM4wnrsxSGdRFHGKX6mSi2wKpuOE1xZtdwCVTZp53q+LlS6v4mykp3a5alO1WhUSRFnlFF8aFnK6Gga7isA+Nhf7mD87+ObF3XxRbBwJJJi/m/OsNLb0JvRlYlwKZXGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5WPyf4Z9hlI6XsLyjRtruzi7fcBgj5EJexS5ymn2lDc=;
+ b=c/hHhSCg7j5ZRg9g3EaSHEbopJrDqLDvQbaatO1o249f+Nu31qcl/RV5gDMZLn71RAJ9ZZX0V9U98bM+chF6/SXyyp+bFJj633lbB+WQpXnN8tH1asri3SAiGOG8MArgjdrfdTPFdut/4hpW6IF7R347jk49aZM9faCQqB2uOpDBt07+TjCvoFCO6HL5WRjc+iF5VQxNhCHIVipUodM9jqzWYlHBKj7LCdKZ3cTPA6kupiaRejrwKVNjIdr2B48sUxcsOPH2fGuFAtiFbcniCcYIDEmKFW8SYWkuSrYfwvp3XYzA3AV3x81u9+jNOYZE5TN3zm9UYJ09UQJqY/oksg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5WPyf4Z9hlI6XsLyjRtruzi7fcBgj5EJexS5ymn2lDc=;
+ b=hBHlv7ilrL6tYxwVgEiNS+haAQy1ELyrNW5iE2sUnaboMhSaDcEyKEceznUET0oT9a+Ssh+toWgCmbR09BC0vn6w5pqhkc5/L5CdxpYcSDwo/fwcieEcOdtAIrZDLM+Uo43c5rRMudsd8wuKNRm2A+2fBjeonQSJTzQyRvDrihBiErLniaallHbcJvZ7Akel7YTJ4PX59xivxqtCRwK/vo7ESRdK0Wqxto5hcxqvxTN9y9+H2rd6g+uprLeHBofgW7zUfZj6IgTbp88qHE85JmHWocjWSg6IRVgi8WmMyxjM2zC0kX/UfK9YW8T/0u64Lhuhtv+X9nrXeHZ4gZD7hQ==
+Received: from IA1PR12MB9030.namprd12.prod.outlook.com (2603:10b6:208:3f2::22)
+ by BL1PR12MB5996.namprd12.prod.outlook.com (2603:10b6:208:39c::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ 2026 03:16:37 +0000
+Received: from IA1PR12MB9030.namprd12.prod.outlook.com
+ ([fe80::2c1d:ed27:b53a:97d2]) by IA1PR12MB9030.namprd12.prod.outlook.com
+ ([fe80::2c1d:ed27:b53a:97d2%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 03:16:37 +0000
+From: Manish Honap <mhonap@nvidia.com>
+To: Alex Williamson <alex@shazbot.org>
+CC: "jgg@ziepe.ca" <jgg@ziepe.ca>, Yishai Hadas <yishaih@nvidia.com>,
+	"piotr.piorkowski@intel.com" <piotr.piorkowski@intel.com>,
+	"sumit.semwal@linaro.org" <sumit.semwal@linaro.org>, "kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>, "virtualization@lists.linux.dev"
+	<virtualization@lists.linux.dev>, "linux-media@vger.kernel.org"
+	<linux-media@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>, "linaro-mm-sig@lists.linaro.org"
+	<linaro-mm-sig@lists.linaro.org>, "linux-cxl@vger.kernel.org"
+	<linux-cxl@vger.kernel.org>, "jonathan.cameron@oss.qualcomm.com"
+	<jonathan.cameron@oss.qualcomm.com>, Richard Cheng <icheng@nvidia.com>,
+	Manish Honap <mhonap@nvidia.com>
+Subject: RE: [PATCH v3 7/9] vfio/pci: Take a list of excluded ranges in
+ vfio_pci_core_do_io_rw()
+Thread-Topic: [PATCH v3 7/9] vfio/pci: Take a list of excluded ranges in
+ vfio_pci_core_do_io_rw()
+Thread-Index: AQHdizO+85adkCBT1kKu9iV99E47IrdevU+AgABDrYA=
+Date: Wed, 16 Dec 2026 03:16:37 +0000
+Message-ID:
+ <IA1PR12MB9030FF846F62FB66B4F60D93BD5E2@IA1PR12MB9030.namprd12.prod.outlook.com>
+References: <20261213185557.4160807-1-mhonap@nvidia.com>
+	<20261213185557.4160807-8-mhonap@nvidia.com>
+ <20261215161313.007b7a64@shazbot.org>
+In-Reply-To: <20261215161313.007b7a64@shazbot.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA1PR12MB9030:EE_|BL1PR12MB5996:EE_
+x-ms-office365-filtering-correlation-id: f08a54e9-3336-440c-3d16-08df5b22fee1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|11063799006|4143699003|261021123027099003|261022105027099003|261009223027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|38070700021|10067099003;
+x-microsoft-antispam-message-info:
+ QE6isu0jUsP2A2aEO0O5ZvgAscSf+m/UnHMuNwH1JeSNGBuacTc7khsKn9H8HjB5lj40DVrV9kPhALRjN4V86z8f57HhcCM4+3Rd+cR/ysoCk/QMIcZTOzo1y2UmHwEuIWcRuLxuqIR2irMczF6uaBVbCLg8o2NcDd6JiBe2bP7+Wahv3HBVI361uH3k2svBSLJHf1ri6cyLsg5hqkb7mQ7GjCt7I4PXfejpav7Fu2A9o52wYw5jMqUaLX1WgklrsPmG6kofKTOcyfm1qI10F3oY3AJ5FiD5cy81CuO7d3zXrgAxkKMf28REzo6+x2ArSqVhW4gfQXaKFCf70eRQutNPQzNl6ME0uboQoPbmOqCkq8AucQkggcvz0m1Im7e4Df259qzlq5MyGcSnqLHXxswgizBoTRc9JtlQgGH9TbJ/zMpTNLzy6JOobtWgjnvZIuuz/XQCKkVuWCIr4O5zE+i61tlB1M/m4dR6oeync7Rb/Kw6H0BvfJUOWuUh25j3QXcL3I35XNgP5MC6KHjRVnWjrnP9csPlsWnDFsuLOhz5vNtmDeAyQatnOZ9i1tYqXAYw71SjZh04HU5pPDMmqHmzH+Fh0mHG6k9TihtPNjzLm4FSqyFnS5cVicTMdw0H/AotHULKbdNq7JseRDelysn05uQWErXKfo5W/yY9cU3iHNTXBPE+RQDzJDK/mvMZkGn06NSKGJAolv2y/7+GQejQPZq/aoXQwsMAHP9fkUc=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9030.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(11063799006)(4143699003)(261021123027099003)(261022105027099003)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(38070700021)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?91Pgp5TbxtHqBmDH1XKK9CAvGYxbJlSuOL0a9UOupjByaMVaPafuXzAPdgA1?=
+ =?us-ascii?Q?e/Y3ZUgMXzWG9e4N9Slz/t82hjyLNBa2Y9CjOAGBjZc7svkc+uGO4/C/7wT4?=
+ =?us-ascii?Q?KMp1uJ2iTcYY7Fmb/3IsO7vDU9QqTxN82K/5eft5egRWndzPC/xo5NwWa1g7?=
+ =?us-ascii?Q?VRo3qwewDET2TZDgcqafMP8K+W22usdlKg5vwDBYCg10sioMuf2JL54cz/NG?=
+ =?us-ascii?Q?9aAIJsreN0HVjL4Oa88VYq47yt9JII+oWHQSFnV24BVszXKQ/TKBJ2u4JI4e?=
+ =?us-ascii?Q?6tVPQFc/5iiUBbp4awsFsSK8Ynd5WrF7g1s4m4XJQA9B7+UZ5VlhcOOp6Hbz?=
+ =?us-ascii?Q?83xQkHqPYS+YSShG8GEEwSYFptkP9ZQsaUMjisSQk2e+mieQyIyAwAkmEMjC?=
+ =?us-ascii?Q?KIxt8bmvats25eVUt30QFyA4jWTIF5QulU0o3GfsgBoTYko69y7WCsGBUThM?=
+ =?us-ascii?Q?yR8zS0XWRp9w+ZR7eOavLf7wk91mgySFZC+Ey1QI8X19TDGGtQcgkAUub3Ol?=
+ =?us-ascii?Q?7/KbNc+F5f+vb4v1Tq0wz3atCfEEDtq3HJtX48wRfKnkgOoaOggwlQj1zrdN?=
+ =?us-ascii?Q?ZoYbQf72Pcb/mk7ALa61jRlQRV1TGPpPwVqrN01ZNTQ3JP8/aahxCCvCovWa?=
+ =?us-ascii?Q?AcTZoHfwL7U+wpLCpJciEtP81LqVMjFqGW1T/BW+ix8n6qz9bbhiPnYirbWP?=
+ =?us-ascii?Q?orIfTxiXvdP11WZeXdhnUxiDcJLaWYEx4Fhr7N0vHtY0OAe79VozohsKo45b?=
+ =?us-ascii?Q?yxE8y1vXF6dt0weKtkjvXRSux1OQV/cXoNrRir45w5vFi8d8nr26Jb8giHbS?=
+ =?us-ascii?Q?t8JmdH52WqpmU2hzJdmNpwfLnaPl7gJh9rTQdHgBgD792Htc006nU5lVc3QY?=
+ =?us-ascii?Q?Jjm6Kp80nJxWeoNIhEl32fCoAkxUyn06+cmagj8fFr+H9DTY0zwdeZJ7LQfA?=
+ =?us-ascii?Q?BbCqW6xsmvSxOzzHx6kzw4R2yzPZJl7X6+T5YH4U+U6TxbveKcxF640xHKlJ?=
+ =?us-ascii?Q?C4CNBDQil1ISV7cC7b74K7DpnWrdrljGfo4qRqxq+EJHebD4vbuaTX3ndhIM?=
+ =?us-ascii?Q?+xtHDZrok7qfZOPtQrTJPRBDrK6MXYJJ+Ae04wtqOj/K7lEn+PWslcPmeZqI?=
+ =?us-ascii?Q?qBuLl/wHi/UXcXzQw0eFX9tBQhTUtZJNS60p+YtFiXklcuFNixpSkm7SGJIz?=
+ =?us-ascii?Q?9ZFkUxzNXbvb1m9G/o/l11rgpkU5EMdYZLXEPeSz2h8OciK4i6ZF0LUHZGrI?=
+ =?us-ascii?Q?Pq0LYvy01ki56qUfRzYTWUqECLiZLhG+X0gdiN3LbV6a1oBNDEb5hhNu2WYM?=
+ =?us-ascii?Q?lAcliIqJhz9hgh7hlVhL6JMebOVgKy+uAI0BxJkm4nhtA16hME8NcZ0DtYrz?=
+ =?us-ascii?Q?DYe6M0g9sBTZ+vRytZu7d+qAX0Y7dc7nbT0Mf369+GjCQlylavgZGn5BJiKd?=
+ =?us-ascii?Q?aGiUOJo0jg1Dp5i8VYlRa7vgjhQ1tflWJyQsw4ZpZ8C76rWbNQ7MHm1VzqoA?=
+ =?us-ascii?Q?yFdqkPZ7WZ0BhNNdyc8zzLtciq1+RgkLy073dJFlYEzS7ouiHKEk8yiHpuL+?=
+ =?us-ascii?Q?5hbSsJZ8r74fyNlNHoXqBJyc5h5kGTN7G1ZKCH8MRE9hz6ajSztsgNPMo3s1?=
+ =?us-ascii?Q?rWAEdZjdLCyS6MwirXDVFD3C9AIZwInq+9kMTz3rtMs6NusJvX9g6Ur/RD+b?=
+ =?us-ascii?Q?1JsY/fbhN/tWsisqeF36/7FzS9mfqohsIft8bG8VO0QTpgsc?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -61,144 +155,277 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 02:48:02 +0000
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB9030.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f08a54e9-3336-440c-3d16-08df5b22fee1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 03:16:37.2646
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: dY0QAXB1sY/uqz8cefMkac56/KgMBeqTxaUG+R8ncYzkX278FsvB7dwUogc4ekcYWvJx5EvCVYjYafhhQkWXNw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5996
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Critical] vhost/vsock: TCP_CLOSE in reset_orphans bypasses
-  vsock_connect() guard
-- [High] vhost/vsock: missing Signed-off-by trailer placed below
-  tear-off separator
-- [High] vhost/vsock: TCP_CLOSE in vhost_vsock_reset_orphans() strands
-  rx_queue data
-- [Medium] vhost/vsock: sk_err ECONNRESET with TCP_CLOSE causes
-  inconsistent recv/poll
-- [Medium] vhost/vsock: lockless sk_state write races with recvmsg() and
-  sendmsg()
---
 
-commit 00e46cb89929cfb3e748db26cce5bf552e669d92
-Author: Bobby Eshleman <bobbyeshleman@meta.com>
 
-> vhost/vsock: do not use SS_UNCONNECTED for sk_state in reset_orphans
->
-> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
-> vhost_vsock_reset_orphans(), which still sets sk_state to
-> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
->
-> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
-> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
->
-> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> -----Original Message-----
+> From: Alex Williamson <alex@shazbot.org>
+> Sent: Wednesday, December 16, 2026 4:43 AM
+> To: Manish Honap <mhonap@nvidia.com>
+> Cc: jgg@ziepe.ca; Yishai Hadas <yishaih@nvidia.com>;
+> piotr.piorkowski@intel.com; sumit.semwal@linaro.org; kvm@vger.kernel.org;
+> virtualization@lists.linux.dev; linux-media@vger.kernel.org; dri-
+> devel@lists.freedesktop.org; linaro-mm-sig@lists.linaro.org; linux-
+> cxl@vger.kernel.org; alex@shazbot.org;
+> jonathan.cameron@oss.qualcomm.com; Richard Cheng <icheng@nvidia.com>
+> Subject: Re: [PATCH v3 7/9] vfio/pci: Take a list of excluded ranges in
+> vfio_pci_core_do_io_rw()
+>=20
+> External email: Use caution opening links or attachments
+>=20
+>=20
+> On Mon, 14 Dec 2026 00:25:55 +0530
+> <mhonap@nvidia.com> wrote:
+>=20
+> > From: Manish Honap <mhonap@nvidia.com>
+> >
+> > vfio-cxl will exclude the HDM decoder registers of a CXL device from
+> > writes only, in a BAR that can also hold the MSI-X table.
+> >
+> > Take a list of struct vfio_pci_excluded_range, sorted by start, in
+> > place of the single range. Each entry says whether reads, writes or
+> > both are excluded. vfio_pci_bar_rw() passes a one-entry list built on
+> > the stack; VGA and nvgrace-gpu pass NULL.
+>=20
+> Nit, we pushed the MSI-X branch into the non-ROM BAR branch of
+> vfio_pci_bar_rw(), which I would agree is not a functional change, but de=
+serves
+> an acknowledgment in the commit log since it looks otherwise unrelated.
+> Maybe something like:
+>=20
+>   With the single entry list on the stack in vfio_pci_bar_rw() the MSI-X
+>   exclusion range is pushed into the non-ROM branch to make it
+>   programmatically impossible to corrupt the list.  The MSI-X table is
+>   only valid within a non-ROM BAR anyway.
+>=20
+> I can fold this on when applied, but I do want to give last call for revi=
+ew on this
+> series if Jonathan or Richard (or others) want to have a last opportunity=
+ to find
+> issues or toss in their R-b.  Thanks,
+>=20
+> Alex
+>=20
+> PS - Please Cc your maintainers and active reviewers when posting.
 
-[Severity: High]
-The Signed-off-by trailer was placed below the "---" separator, so it
-was stripped from the commit message when applied.  Move it above "---"
-alongside the Fixes tag.
+Sorry, seems like some issue in my posting script. I will make sure to corr=
+ectly
+CC reviewers and maintainers from next time.
 
-> diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
-> index 88a310390eb0a..fd224f7681d92 100644
-> --- a/drivers/vhost/vsock.c
-> +++ b/drivers/vhost/vsock.c
-> @@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
-> =20
->  	sock_set_flag(sk, SOCK_DONE);
->  	vsk->peer_shutdown =3D SHUTDOWN_MASK;
-> -	sk->sk_state =3D SS_UNCONNECTED;
-> +	sk->sk_state =3D TCP_CLOSE;
->  	sk->sk_err =3D ECONNRESET;
->  	sk_error_report(sk);
->  }
+>=20
+> >
+> > No functional change.
+> >
+> > Signed-off-by: Manish Honap <mhonap@nvidia.com>
+> > ---
+> >  drivers/vfio/pci/vfio_pci_rdwr.c | 85 ++++++++++++++++++++------------
+> >  include/linux/vfio_pci_core.h    | 11 ++++-
+> >  2 files changed, 64 insertions(+), 32 deletions(-)
+> >
+> > diff --git a/drivers/vfio/pci/vfio_pci_rdwr.c
+> > b/drivers/vfio/pci/vfio_pci_rdwr.c
+> > index b5d54b818b29..ea014e981d1f 100644
+> > --- a/drivers/vfio/pci/vfio_pci_rdwr.c
+> > +++ b/drivers/vfio/pci/vfio_pci_rdwr.c
+> > @@ -172,42 +172,61 @@ static ssize_t __vfio_pci_do_io_rw(struct
+> vfio_pci_core_device *vdev,
+> >       return done;
+> >  }
+> >
+> > +static int vfio_pci_fill_reads(char __user *buf, size_t len) {
+> > +     u8 val =3D 0xFF;
+> > +
+> > +     for (size_t i =3D 0; i < len; i++)
+> > +             if (copy_to_user(buf + i, &val, 1))
+> > +                     return -EFAULT;
+> > +
+> > +     return 0;
+> > +}
+> > +
+> >  /*
+> >   * Read or write from an __iomem region (MMIO or I/O port) with an
+> > optional
+> > - * excluded range which is inaccessible.  The excluded range drops
+> > writes and
+> > - * fills reads with -1.  This is intended for handling MSI-X vector
+> > tables and
+> > - * leftover space for ROM BARs.
+> > + * list of excluded ranges, sorted by start and not overlapping.  A
+> > + range
+> > + * excluded from the access drops writes and fills reads with -1.
+> > + This is
+> > + * intended for handling MSI-X vector tables and leftover space for RO=
+M
+> BARs.
+> >   */
+> >  ssize_t vfio_pci_core_do_io_rw(struct vfio_pci_core_device *vdev, bool
+> test_mem,
+> >                              void __iomem *io, char __user *buf,
+> >                              loff_t off, size_t count,
+> > -                            const struct range *excluded, bool iswrite=
+,
+> > +                            struct list_head *excluded, bool iswrite,
+> >                              enum vfio_pci_io_width max_width)  {
+> > +     u32 flag =3D iswrite ? VFIO_PCI_EXCLUDE_WRITE :
+> VFIO_PCI_EXCLUDE_READ;
+> > +     struct vfio_pci_excluded_range *x;
+> >       u64 pos =3D off, end =3D off + count;
+> >       ssize_t ret;
+> >       size_t len;
+> >
+> > -     if (excluded && excluded->start < end && excluded->end >=3D pos) =
+{
+> > -             if (pos < excluded->start) {
+> > -                     len =3D excluded->start - pos;
+> > -                     ret =3D __vfio_pci_do_io_rw(vdev, test_mem, io, b=
+uf, pos,
+> > -                                               len, iswrite, max_width=
+);
+> > -                     if (ret < 0)
+> > -                             return ret;
+> > +     if (excluded) {
+> > +             list_for_each_entry(x, excluded, entry) {
+> > +                     if (!(x->flags & flag) || x->range.end < pos)
+> > +                             continue;
+> > +                     if (x->range.start >=3D end)
+> > +                             break;
+> > +
+> > +                     if (pos < x->range.start) {
+> > +                             len =3D x->range.start - pos;
+> > +                             ret =3D __vfio_pci_do_io_rw(vdev, test_me=
+m, io,
+> > +                                                       buf + pos - off=
+,
+> > +                                                       pos, len, iswri=
+te,
+> > +                                                       max_width);
+> > +                             if (ret < 0)
+> > +                                     return ret;
+> > +                             pos +=3D len;
+> > +                     }
+> > +
+> > +                     len =3D min(end, x->range.end + 1) - pos;
+> > +                     if (!iswrite) {
+> > +                             ret =3D vfio_pci_fill_reads(buf + pos - o=
+ff, len);
+> > +                             if (ret)
+> > +                                     return ret;
+> > +                     }
+> >                       pos +=3D len;
+> >               }
+> > -
+> > -             len =3D min(end, excluded->end + 1) - pos;
+> > -             if (!iswrite) {
+> > -                     u8 val =3D 0xFF;
+> > -                     size_t i;
+> > -
+> > -                     for (i =3D 0; i < len; i++)
+> > -                             if (copy_to_user(buf + pos - off + i, &va=
+l, 1))
+> > -                                     return -EFAULT;
+> > -             }
+> > -             pos +=3D len;
+> >       }
+> >
+> >       if (pos < end) {
+> > @@ -227,7 +246,10 @@ ssize_t vfio_pci_bar_rw(struct
+> vfio_pci_core_device *vdev, char __user *buf,
+> >       struct pci_dev *pdev =3D vdev->pdev;
+> >       loff_t pos =3D *ppos & VFIO_PCI_OFFSET_MASK;
+> >       int bar =3D VFIO_PCI_OFFSET_TO_INDEX(*ppos);
+> > -     struct range x, *excluded =3D NULL;
+> > +     struct vfio_pci_excluded_range x =3D {
+> > +             .flags =3D VFIO_PCI_EXCLUDE_READ | VFIO_PCI_EXCLUDE_WRITE=
+,
+> > +     };
+> > +     LIST_HEAD(excluded);
+> >       resource_size_t end;
+> >       void __iomem *io;
+> >       struct resource *res =3D &vdev->pdev->resource[bar]; @@ -263,8
+> > +285,8 @@ ssize_t vfio_pci_bar_rw(struct vfio_pci_core_device *vdev, ch=
+ar
+> __user *buf,
+> >               if (!io)
+> >                       return -ENOMEM;
+> >               if (rom_start < end) {
+> > -                     x =3D DEFINE_RANGE(rom_start, end - 1);
+> > -                     excluded =3D &x;
+> > +                     x.range =3D DEFINE_RANGE(rom_start, end - 1);
+> > +                     list_add(&x.entry, &excluded);
+> >               }
+> >
+> >               /*
+> > @@ -282,16 +304,17 @@ ssize_t vfio_pci_bar_rw(struct
+> vfio_pci_core_device *vdev, char __user *buf,
+> >                       done =3D PTR_ERR(io);
+> >                       goto out;
+> >               }
+> > -     }
+> >
+> > -     if (bar =3D=3D vdev->msix_bar) {
+> > -             x =3D DEFINE_RANGE(vdev->msix_offset,
+> > -                              vdev->msix_offset + vdev->msix_size - 1)=
+;
+> > -             excluded =3D &x;
+> > +             if (bar =3D=3D vdev->msix_bar) {
+> > +                     x.range =3D DEFINE_RANGE(vdev->msix_offset,
+> > +                                            vdev->msix_offset +
+> > +                                            vdev->msix_size - 1);
+> > +                     list_add(&x.entry, &excluded);
+> > +             }
+> >       }
+> >
+> >       done =3D vfio_pci_core_do_io_rw(vdev, res->flags & IORESOURCE_MEM=
+, io,
+> buf, pos,
+> > -                                   count, excluded, iswrite, max_width=
+);
+> > +                                   count, &excluded, iswrite,
+> > + max_width);
+> >
+> >       if (done >=3D 0)
+> >               *ppos +=3D done;
+> > diff --git a/include/linux/vfio_pci_core.h
+> > b/include/linux/vfio_pci_core.h index d311534b185d..c13d3e5ef6b1
+> > 100644
+> > --- a/include/linux/vfio_pci_core.h
+> > +++ b/include/linux/vfio_pci_core.h
+> > @@ -154,6 +154,15 @@ struct vfio_pci_core_device {
+> >       struct list_head        dmabufs;
+> >  };
+> >
+> > +#define VFIO_PCI_EXCLUDE_READ        BIT(0)
+> > +#define VFIO_PCI_EXCLUDE_WRITE       BIT(1)
+> > +
+> > +struct vfio_pci_excluded_range {
+> > +     struct list_head        entry;
+> > +     struct range            range;
+> > +     u32                     flags;
+> > +};
+> > +
+> >  enum vfio_pci_io_width {
+> >       VFIO_PCI_IO_WIDTH_1 =3D 1,
+> >       VFIO_PCI_IO_WIDTH_2 =3D 2,
+> > @@ -198,7 +207,7 @@ void vfio_pci_core_finish_enable(struct
+> > vfio_pci_core_device *vdev);  ssize_t vfio_pci_core_do_io_rw(struct
+> vfio_pci_core_device *vdev, bool test_mem,
+> >                              void __iomem *io, char __user *buf,
+> >                              loff_t off, size_t count,
+> > -                            const struct range *excluded, bool iswrite=
+,
+> > +                            struct list_head *excluded, bool iswrite,
+> >                              enum vfio_pci_io_width max_width);  bool
+> > __vfio_pci_memory_enabled(struct vfio_pci_core_device *vdev);  bool
+> > vfio_pci_core_range_intersect_range(loff_t buf_start, size_t buf_cnt,
 
-[Severity: Critical]
-Can setting sk->sk_state to TCP_CLOSE here bypass the once-established
-guard in vsock_connect() and corrupt vsock_connected_table?
-
-After VIRTIO_VSOCK_OP_RESPONSE, virtio_transport_recv_connecting() sets
-TCP_ESTABLISHED and inserts vsk into vsock_connected_table.  If
-vhost_vsock_dev_release() runs before vsock_connect() rechecks sk_state,
-TCP_CLOSE misses the guard and resets sock->state to SS_UNCONNECTED:
-
-CPU0                              CPU1
-vsock_connect()
-  schedule_timeout()
-  (OP_RESPONSE sets TCP_ESTABLISHED,
-   adds vsk to vsock_connected_table)
-                                  vhost_vsock_dev_release()
-                                    vhost_vsock_reset_orphans()
-                                      sk->sk_state =3D TCP_CLOSE
-  if (sk_state =3D=3D TCP_ESTABLISHED ||
-      sk_state =3D=3D TCP_CLOSING)    <-- missed
-  sock->state =3D SS_UNCONNECTED    <-- still in vsock_connected_table
-
-Retrying a non-blocking connect() on vhost_transport followed by
-shutdown() clears SOCK_DONE while vsk is still linked, so a second
-VIRTIO_VSOCK_OP_RESPONSE calls list_add() again on vsk->connected_table,
-corrupting the list and leaking a socket refcount.
-
-Retrying connect() on a different transport frees vsk->trans before
-vhost_vsock_stop() and vhost_vsock_flush() drain in-flight TX skbs,
-causing a use-after-free or NULL pointer dereference in
-virtio_transport_consume_skb_sent().
-
-Because sock->state is back to SS_UNCONNECTED, listen() also succeeds
-while vsk remains in vsock_connected_table with a transport assigned.
-
-[Severity: High]
-Does unconditionally setting sk->sk_state to TCP_CLOSE here strand unread
-data in vvs->rx_queue?
-
-In __vsock_connectible_recvmsg(), sk->sk_state !=3D TCP_ESTABLISHED with
-SOCK_DONE set returns 0 (EOF) immediately without draining vvs->rx_queue.
-If a guest writes data and exits before host userspace calls recv(), the
-buffered bytes are lost while SIOCINQ and poll() still report them.
-
-By contrast, virtio_transport_do_close() only transitions sk_state when
-vsock_stream_has_data(vsk) <=3D 0 so queued data can still be read first.
-
-[Severity: Medium]
-Does leaving sk->sk_err =3D ECONNRESET here contradict the commit message
-and leave EPOLLERR permanently latched?
-
-A SOCK_STREAM thread already blocked in vsock_connectible_wait_data() has
-passed the sk_state check, so sk_error_report(sk) wakes it and
-__vsock_stream_recvmsg() still returns -ECONNRESET rather than EOF,
-unlike VIRTIO_VSOCK_OP_RST which does not set sk->sk_err.
-
-Meanwhile, a post-reset recv() takes the TCP_CLOSE early exit in
-__vsock_connectible_recvmsg() and returns 0 without consuming sk->sk_err,
-leaving vsock_poll() reporting EPOLLERR indefinitely.
-
-[Severity: Medium]
-Can the lockless write to sk->sk_state race with vsock_connectible_sendmsg()
-and __vsock_connectible_recvmsg() and return spurious -ENOTCONN errors?
-
-vhost_vsock_reset_orphans() runs under vsock_table_lock without
-lock_sock(sk).  Previously SS_UNCONNECTED matched TCP_ESTABLISHED, so the
-store did not change an established socket's state, but writing TCP_CLOSE
-now races with lock_sock(sk) holders:
-
-CPU0                              CPU1
-                                  vsock_connectible_sendmsg()
-                                    lock_sock(sk)
-                                    peer_shutdown & RCV_SHUTDOWN =3D=3D 0
-vhost_vsock_reset_orphans()
-  vsk->peer_shutdown =3D
-    SHUTDOWN_MASK
-  sk->sk_state =3D TCP_CLOSE
-                                    sk->sk_state !=3D TCP_ESTABLISHED
-                                    return -ENOTCONN  <-- instead of -EPIPE
-
-In __vsock_connectible_recvmsg(), the lack of barriers between
-sock_set_flag(sk, SOCK_DONE) and sk->sk_state =3D TCP_CLOSE also allows a
-weakly ordered CPU to see TCP_CLOSE before SOCK_DONE and return -ENOTCONN
-instead of EOF.
-
-Because vhost_vsock_dev_release() calls vhost_vsock_reset_orphans() before
-vhost_vsock_stop() and vhost_vsock_flush(), virtio_transport_recv_pkt() can
-also read and write sk->sk_state concurrently.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-vhost-rese=
-t-orphans-state-v1-1-97ceb06b193b@meta.com?part=3D1
