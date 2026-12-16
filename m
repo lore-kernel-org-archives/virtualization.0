@@ -1,60 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453596;
-	b=xIfmiD2VIx+DCLRcr2xe4k+A3AwMLPG0fgF9mW9TS+f+rqaSKRU1EDuu+uSnG65Fdfy7
-	 tmGyiO+PjVU1uo7TIiaenhPRF8i8xi4fCWPN0zPPx9cmrFBerWySc4J39XiFtEt3c53QG
-	 S9QAl/AhJeeZDwjw/8pHzaxHWpP9TUkXD+0vKMhh5fnVLHVR0s5zDMBviAYZddOT/1mcI
-	 l11vpdB7fNP9P1dIHO/PeBYyCbUFvSoGMmSJHHsep409hZOgmEBZiuBiYfNbvnq+ea0zw
-	 Cc40SSsn5WOTzTVdulImM7l66qiiWJEaD9YWkDrtqEggff9+0sXQm8c1Piq5Gf9nFkw==
+	t=1797455126;
+	b=kpEKJLRdDP89hITPo5Ms0oWnELstP4sFq7EuvVm04V6EajGFkv6Zk7gnmqQAFgHjNLI1
+	 NLk29q/axMbCSn24Tegp4aR6HEHLd6YG4yt/5NZ10iDyUp0W6TLnShG8l4bvGXJUwHs5z
+	 JTIiB8Fuj94y8pYW/JY2M7s0P5WWQtiw63jNn537FrK7JT/zXJq0YkytBpnsxe+J9qxuN
+	 sIlGbGKG6WMDeSSOtA6pIyvEI1/isDQ7Vr77uETeyc3uMxUr2e29RfDh3kw46oaawz2M2
+	 /nV/yXuXwe1zc6ipyW108gWm/iiYbF4S+I4kKrN/InnR80fUSFdPLTX+BhpwLitn7ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453596;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=mPZ43Kt7q+SiTWAFHTaYElDlkbMuZV3emTCRAn4YhMU=;
-	b=ED9dpqJQqJauBQCd7HwtGI7q8lbm8941qXSsLSyr1zYUiiLjbws+JMTbNJMt8ieok/Iv
-	 sXYH6EPLAjCAq5yQkz2FVAX32MIcx8fMwjOYkLq02SDTWX90aMc4Y5WpY5cYX2NN2hT+A
-	 WMSzyB0/KAO+Fr9VnNtCig5ogrCR7w4/XKziEWkmQ6OJMFGpfEstWTqxJgPfS2VzMaFwM
-	 X67JKdGhqBQgu2GNKyTy51f2cOT3vXCVTzhvw7K53RRUrpmZjxJlW08SZzhIFBXO1ApK+
-	 3VtY1MAp/dTEddvkVjrlPwMVgScxszOfDcOC+x8eRY0nYmntPbssXyvbmop5B2R8tkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455126;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=;
+	b=lyytZgE/q1Jgay6b6uFXvdY0I38SiyKf5NAF3PMvwqTgeW4bI9445YP0YjBGhoBvqxM8
+	 CiYwtBRILl9lBRpY9TcHI5dIoa2Sb1SB3gNmL5e+6kx99XpWe/Ma8oT82NT8Oy7quF8Ci
+	 NweLGisomh4Fr2FiXps2wIhGH6OuGyY1Xax7cZPCjZSlHLbhnZ9NBon/pa1HULmimvWBl
+	 VHWEKpCtxWowzIhgzP+jn2aUm6zsu3HEGWf1DRp32rh20xuA4p5bh6QKqYCq1EPX4n+9W
+	 KAJesf/Vhxjvjhm+ZqpYV8K/+HWucbmXzYVT/AkmniADsR4+seust3XsYYYcMtREewg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7tdrYdf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g;
+	arc=none smtp.remote-ip=202.12.124.150
+Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A82C606A696;
-	Wed, 16 Dec 2026 20:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95156606D9D2
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 21:05:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95156606D9D2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7tdrYdf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B03C1F00936;
-	Wed, 16 Dec 2026 20:39:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453596;
-	bh=mPZ43Kt7q+SiTWAFHTaYElDlkbMuZV3emTCRAn4YhMU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O7tdrYdfn6OmsU7HmnTQWK82fRjBHS0NxVjmeFkaVQsDhbUTvu0gIVvZc+HkZgLtn
-	 lGqR8FLy3mKHknTB0dZbSwtouiFDfdK7oDsaPqnrqnvTX/gz7lxVUhYcAtAHUbc0ZP
-	 c/9vDf3fDiONzPi67eBb4aH+6NQN5hBi0aoAi/4afS6JudwrrTfV7hSGjMVpaJpCGW
-	 KgPCWQ19Hc/28RrV1SbDyw3aTXy4jG0JwcY62J2h/6GPBCGbAU75926JSFx65fGAjB
-	 fOQXasHXJVo1OIgSO9VceA/kX2ENQVBw+9AfktXhg6wSiAqvsK/ZRuTUo4C5YY3zmQ
-	 qE6Hz62ivQ0RA==
-Subject: Re: [PATCH net v2 3/3] vsock/test: add test for SOCK_STREAM queues
- over INT_MAX
-From: netdev-bot+sashiko@kernel.org
-To: ryosuke@ikotaslabs.com
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com
-Date: Wed, 16 Dec 2026 20:39:55 +0000
-Message-ID: <179745359507.3136.5255135093953582399@kernel.org>
-In-Reply-To: <20261215201143.1215653-4-ryosuke@ikotaslabs.com>
-References: <20261215201143.1215653-4-ryosuke@ikotaslabs.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iSJMsgWS;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=D8kdis1g
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 1DDDB1D00139
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 16:05:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:05:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797455122;
+	 x=1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=
+	iSJMsgWSRgBxVoAjytQfT0zizjFN1sjLmmsH/1QsMjDAKhVUjpweOt70ukbtZzCc
+	gXSnU0rXKfk/uw4TrLH4Rj1YydTSepag3JnBOdNKzQw2LYjkh2MgqM06BXATWVGl
+	099ocWAcqK6UZRSCTOJABhF3ooPCKNEjoUG6nwwG81uAU5sFOUtIxn0qrerA/91a
+	v7ZKUq5H09w8Abjr7TUach3kjLWV8irpeTsKiBvSzOSyFrSp1iI7DutrvB61Z4Sy
+	Rstu+9PvnyiDQF/mJ4vZ/NJpv2xHFkhGsyHLEuYTCSryfgJhedkXDTy1UeLMzsed
+	XPACQHjlQyanP6PrBa7Lqg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797455122; x=
+	1797541522; bh=FWM8G+qoV2bgHMt7MnIrYECdSttMk+zsTzzgp1t4Sh4=; b=D
+	8kdis1gwUuzvnUUviXbg/JfuEud7rnw0+RiotDI6uR5w0CoWGxOhA2hQycd/6L7e
+	idFFkDL26EnV+nvowuthEhLs3y3VolbXb6/umAFr2DIxk636264+Ew5EbHeAmWr0
+	K3rkhhkBl8PGBT0nDerFD3tTU9l+jxNlifbMi1H5ASp0bvGMSW+xCyP5IFQ21D/H
+	XmjLWQVaAPafD4LyU9hkHmyUrNZ8uff++JNCuuuf6vI/3r3YV6icAwXn+N5BEs1G
+	YsRPwv/Cmxfoneoofn+8QRtzvXgtglGuKMZsOxQeftrVMLlD4t76GGQltIy0Mu8u
+	OoZXUGrCKw7N4a0TTOhmg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797455122; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PHZpcnR1YWxpemF0aW9uQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm3:rsa-sha256:eK31ezVJMYHo3dca4zItOd7RlZIneySkmaBhXkdOIlopsly
+	c1PTqA4blOBtycMae/ZsSf8+HU3B50r2RiLjMsdhHxonwmrODOasli0Z/Lvf0yOk
+	kDmxN4Q8+oKQftAvCCiocARPMCf2o42GV67KbYPp8KRW/exLFPiTspyInUm26vnY
+	biXjXJWF2sB5uXZOT2EE/FIGqUATsR+cOppoMqk/o0U4XqMk1UjZ6fBzML8JgD6X
+	jfuKGR0Bj1prYLq93TQ2okxtw3Zvm/ugEuo6kZHA0vUto6bJIy2oHp0Lck8OIFwt
+	tJm05HAxsm4Ej5eaV/RS25gmd6lapLEeyN4jTFQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vETn8eDc6u3trYbV6iSQOAOAEEzjnSWLFWUAEbNlqoQ=:058ENYTRtJHO3SzNslC/cyelLaokFrGm4HKiItm2F2c=;
+X-ME-Sender: <xms:Ev0ia3tHMGHJYcvdi4kUxnX-ShJp-ghQnd2FSCMq9o-RK_af-Fkv7w>
+    <xme:Ev0ia1I91V7STmQtsQDbFUyDY1VWJv4Pvw19N-8-qOsbwJ3QzI_JKn5egis-StxZs
+    Xx91YOWL-mIZu8gIWLU_wrELUnAHdi1kcOUyi1t-r_gA8MfiX37ZSc>
+X-ME-Received: <xmr:Ev0ia-qqaBMSegGdvZsAhOzsKzSPLEHZwmadPydEXCmVpD78EaX2HQ1oPBaSkA>
+X-ME-Proxy-Cause: dmFkZTFykI1uaxAerTrBhFFVtOmNctFjFi9Yx67A6G0bh1raexOJ9TsE7IeCni2WXclg2a
+    H1s5fjUE42OYV253wgorxQAnT8mdmGavSvD7EnlUg+7qnJGfCPIAKaQXGDD5xZ36Lbs7bu
+    4WIIf3UnxSSFssM+4k+E8pBR/9ygSySToFjYjhxVKI3K3Vv9WW0+iFGXGZndbtf+zOMYOq
+    UcvmUkCuvY1mXkNSTWJN1bWorxCcyE8z1Kq+Dt6Y6P786sKD5Ie7/ZHa/ZbeBKgljTq9Dz
+    FNJZjachPoVHbl14ADu1eQTrb0IQGkrPYeB+pGxTXQkpMxe32bLPRSMPe6MgKgqpR4xaVO
+    y+Pyvr9WkFh+/9Lhg1L0n0OJZlt0lI352wBkae13/zqvzKZ7GiG2smdLBe3d1b/k4BA+PV
+    670m1qBRRJc/4b4rkmqHXTJOUIH7WaiRYUJiTnrZXyZpLSDfyEfiShUN71ShsOGYz2jHis
+    4dvqh3OF7C74a2+HOcHN06/LrQ9qDUVt4QD1MnYBehnj7z5c7MTqKK9VMZ6moTZSE7YOK7
+    Q6ApMdl8gkVAoN7SD6tQLJGd24ZlmqYKYLKykPwMmPUX0BUfoU56cs2oHbnr+DTcncF1ZG
+    4P2IWJPKvri03FusnIKN4yL+iZUPorRPKYrF5l6WCgDh+lQj45cn3bYb0COQ
+X-ME-Proxy: <xmx:Ev0iawX1nGYERe8Ld6AQMMrQL1ORMEcclA6n5gBzMzmmGNkm2lIiPw>
+    <xmx:Ev0ia70eCrPeiubQYKBCitvEZNBbGj00NtXjumraHVbPru6LDo0o5Q>
+    <xmx:Ev0ia_Qrqb_mMr9aFN667Cqswx4ri50XfDIDAFiIdmolfz5QRn-iAg>
+    <xmx:Ev0ia_R239QgprDZGKro6HbLGZQtCQSKHzmrlRjN1hDqhsz6f5df_g>
+    <xmx:Ev0ia9kwHFsdDtcWGJAdgfxoUvS_UOIzJzTHXmxFrUjOZ44KCGTA4X0z>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 16:05:21 -0500 (EST)
+Date: Wed, 16 Dec 2026 14:04:38 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: <mhonap@nvidia.com>
+Cc: <jgg@ziepe.ca>, <yishaih@nvidia.com>, <piotr.piorkowski@intel.com>,
+ <sumit.semwal@linaro.org>, <kvm@vger.kernel.org>,
+ <virtualization@lists.linux.dev>, <linux-media@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linaro-mm-sig@lists.linaro.org>,
+ <linux-cxl@vger.kernel.org>, alex@shazbot.org
+Subject: Re: [PATCH v3 0/9] vfio/pci: Per-BAR excluded ranges
+Message-ID: <20261216140438.6ea20fc8@shazbot.org>
+In-Reply-To: <20261213185557.4160807-1-mhonap@nvidia.com>
+References: <20261213185557.4160807-1-mhonap@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -64,186 +128,104 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Mon, 14 Dec 2026 00:25:48 +0530
+<mhonap@nvidia.com> wrote:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+> From: Manish Honap <mhonap@nvidia.com>
+> 
+> vfio-pci does not let the user access one range of a BAR, the MSI-X
+> table. vfio-cxl needs the same for the HDM decoder registers of a CXL
+> device, and Piotr's xe RFC [1] for ranges of an xe BAR. Alex asked for
+> one generic interface [2]. This series adds it, with the MSI-X table as
+> its first user.
+> 
+> Patches 1 and 2 release what vfio_pci_core_init_dev() set up on two
+> error paths, which patch 8 needs. Patches 3 and 4 fix the two bugs
+> Sashiko found in v1.
+> 
+> Patches 5 to 7 turn the excluded window of vfio_pci_core_do_io_rw()
+> into a sorted list of ranges, each excluded from read, write or both.
+> No functional change.
+> 
+> Patch 8 adds a list for each standard BAR, fixed while the device is
+> registered, and puts the MSI-X table on it. The table location is read
+> once, at init, instead of at each open.
+> 
+> Patch 9 refuses ioeventfds over write-excluded ranges, in place of the
+> MSI-X test.
+> 
+> The vfio-cxl series adds the HDM decoder registers, and the mmap and
+> dma-buf exclusion with them.
+> 
+> Changes since v2 [3]:
+> - 1/9, 2/9:
+>   - Fixes tags dropped
+>   - Reviewed-by added; the messages name the later users of the error
+>     paths (Yishai, Jonathan).
+> - 3/9:
+>   - simpler fix (Alex).
+> - 4/9:
+>   - The message gives the alignment rule of vfio_pci_core_do_io_rw()
+>     and the one-dword limit of an I/O Request (Richard).
+> - 7/9:
+>   - size_t loop variable
+>   - the loop runs under a NULL check of the list instead of after an
+>     early return (Jonathan)
+>   - the MSI-X block moves into the non-ROM branch, so patch 8 only
+>     replaces it (Alex).
+> - 8/9:
+>   - the message says why the ROM BAR keeps its list on the stack
+>   - kernel-doc wording
+>   - the registration helpers instead of refcount_read()
+>   - u8 bar
+>   - a comment on the clip of the table (Alex, Sashiko)
+>   - the insertion point in its own variable
+>   - the message says that a config read returning all ones also fails
+>     the init (Richard).
+>   - Blank line before the trailers (Jonathan).
+>   - Patch order unchanged: Alex asked to keep the steps from v1 [4].
+> 
+> Changes since v1 [5]:
+> - Patches 1 to 7 reworked after review, with Fixes tags added.
+> - Patch 8 reads the MSI-X table location once, at init, and a config
+>   read error fails the init with -EIO; patch 9 removes msix_offset and
+>   msix_size. A range added after registration gets -EBUSY.
+> 
+> Testing:
+>  - Tested with a passthrough ubuntu guest on VR-NVL72 system with
+>    running CUDA/UVM workloads in guest.
+> 
+> [1] https://lore.kernel.org/all/20261105153738.1938345-1-piotr.piorkowski@intel.com/
+> [2] https://lore.kernel.org/all/20261105085032.679881ff@shazbot.org/
+> [3] https://lore.kernel.org/all/20261206123843.1727988-1-mhonap@nvidia.com/
+> [4] https://lore.kernel.org/all/20261211165312.4db7b52b@shazbot.org/
+> [5] https://lore.kernel.org/all/20261202093250.1683744-1-mhonap@nvidia.com/
+> 
+> Manish Honap (9):
+>   vfio/virtio: Release vfio-pci-core state when legacy I/O setup fails
+>   vfio/pci: Destroy the mutexes when vfio_pci_core_init_dev() fails
+>   vfio/nvgrace-gpu: Return 0 for a successful resmem access
+>   vfio/pci: Refuse ioeventfds at an unaligned BAR offset
+>   vfio/pci: Pass the excluded range of vfio_pci_core_do_io_rw() as a
+>     range
+>   vfio/pci: Split the contiguous access out of vfio_pci_core_do_io_rw()
+>   vfio/pci: Take a list of excluded ranges in vfio_pci_core_do_io_rw()
+>   vfio/pci: Add per-BAR excluded ranges and put the MSI-X table on them
+>   vfio/pci: Refuse ioeventfds over write-excluded ranges
+> 
+>  drivers/vfio/pci/nvgrace-gpu/main.c |   8 +-
+>  drivers/vfio/pci/vfio_pci_core.c    | 151 +++++++++++++++++++++++---
+>  drivers/vfio/pci/vfio_pci_rdwr.c    | 163 +++++++++++++++++++---------
+>  drivers/vfio/pci/virtio/main.c      |   6 +-
+>  include/linux/vfio_pci_core.h       |  18 ++-
+>  5 files changed, 269 insertions(+), 77 deletions(-)
+> 
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Applied to vfio next branch for v7.5.  Thanks,
 
-- [Medium] The PROGRESS keepalive only runs inside the inner send loop of
-  `test_stream_large_queue_client()`…
-- [Medium] The new case is registered in vsock_test's default list
-  (vsock_test.c:2916-2919), and the commit message calls it a "default…
-- [Low] The patch changes the shared vsock test harness, but the commit
-  message never says so.
-
---
-
-vsock/test: add test for SOCK_STREAM queues over INT_MAX
-
-This adds a vsock_test case that queues INT_MAX + 2 bytes on a client-local
-AF_VSOCK SOCK_STREAM loopback connection. It checks MSG_PEEK and SIOCINQ
-saturation around the INT_MAX boundary. It also adds a combined run()
-callback to struct test_case, plus PROGRESS keepalives from the client to
-the server.
-
-> diff --git a/tools/testing/vsock/util.c b/tools/testing/vsock/util.c
-> index 299a4e8ecb634..2065c405ba875 100644
-> --- a/tools/testing/vsock/util.c
-> +++ b/tools/testing/vsock/util.c
-> @@ -529,6 +529,11 @@ void run_tests(const struct test_case *test_cases,
->  		control_cmpln(line, "NEXT", true);
->  		free(line);
->  
-> +		if (test_cases[i].run) {
-> +			printf("%s\n", test_cases[i].run(opts) ? "ok" : "skipped");
-> +			continue;
-> +		}
-> +
-
-[Severity: Low]
-This isn't a bug, but the commit message only describes the new test case.
-This hunk, and the new run member in struct test_case in util.h, change the
-shared harness. vsock_test, vsock_diag_test and vsock_uring_test all use it.
-
-The change adds a third dispatch mode. When .run is set, run_client and
-run_server are bypassed.
-
-It also lets a test print "skipped" after the NEXT barrier has passed.
-Until now, "skipped" was only decided at the NEXT/SKIP barrier, through
-.skip or a peer SKIP. Existing tests that skip at run time (for example
-"Test skipped, SIOCINQ not supported") still print "ok".
-
-Could the commit message describe this harness change, or could the change
-go in its own patch?
-
-[ ... ]
-
-> diff --git a/tools/testing/vsock/vsock_test_large_queue.c b/tools/testing/vsock/vsock_test_large_queue.c
-> new file mode 100644
-> index 0000000000000..7226c82494dbd
-> --- /dev/null
-> +++ b/tools/testing/vsock/vsock_test_large_queue.c
-> @@ -0,0 +1,398 @@
-
-[ ... ]
-
-> +/* A single batch can take longer than the control socket timeout. */
-> +static void report_progress(time_t *last)
-> +{
-> +	struct timespec now;
-> +
-> +	if (clock_gettime(CLOCK_MONOTONIC, &now)) {
-> +		perror("clock_gettime");
-> +		exit(EXIT_FAILURE);
-> +	}
-> +	if (now.tv_sec - *last >= TIMEOUT / 3) {
-> +		control_writeln("PROGRESS");
-> +		*last = now.tv_sec;
-> +	}
-> +}
-
-[ ... ]
-
-> +	while (sent < before) {
-> +		unsigned int goal = sent + min(before - sent, QUEUE_BATCH);
-> +
-> +		if (sent && !memory_available(QUEUE_MEMORY_MIN - sent))
-> +			goto close_sockets;
-> +		while (sent < goal) {
-> +			size_t n = min_t(size_t, goal - sent, sizeof(buf));
-> +
-> +			send_buf(tx, buf, n, 0, n);
-> +			sent += n;
-> +			report_progress(&last);
-> +		}
-> +		/* Limit outstanding work on the sender. The last checkpoint
-> +		 * also verifies the exact count just below the boundary.
-> +		 */
-> +		if (!vsock_ioctl_int(rx, SIOCINQ, goal))
-> +			exit(EXIT_FAILURE);
-
-[Severity: Medium]
-Can the server's control_readln() time out while the client waits here?
-
-report_progress() is only called from the inner send loop, and it sends at
-most one PROGRESS every TIMEOUT / 3 seconds. vsock_ioctl_int() then
-busy-polls SIOCINQ under its own timeout and never writes to the control
-socket:
-
-tools/testing/vsock/util.c:vsock_ioctl_int() {
-    ...
-	timeout_begin(TIMEOUT);
-	do {
-		ret = ioctl(fd, op, &actual);
-		...
-		timeout_check(name);
-	} while (actual != expected);
-    ...
-}
-
-Loopback delivery is asynchronous. vsock_loopback_send_pkt() only queues
-the skb and calls queue_work(), so the backlog from a 32 MiB batch drains
-while the client sits in this wait. The busy-polling ioctl also competes
-with the loopback worker for lock_sock(rx) and for the CPU.
-
-On the server side, each control_readln() arms timeout_begin(TIMEOUT) and
-exits the process when it expires. Suppose the last PROGRESS went out about
-3 seconds before the batch finished, and the drain then takes more than
-about 7 seconds. Would the server then abort the whole vsock_test run,
-while the client is still within its own timeout?
-
-The tail has the same gap. send_buf(), shutdown(),
-vsock_wait_remote_close(rx), the recv/SIOCINQ checks and the close() calls
-all run before DONE is written, with no PROGRESS in between.
-
-The commit message says "A single 32 MiB batch can take longer than the
-control socket timeout". That looks like the case the keepalive was meant
-to cover.
-
-Should PROGRESS also be sent during the SIOCINQ checkpoint and the tail
-phase?
-
-[ ... ]
-
-> +bool test_stream_large_queue(const struct test_opts *opts)
-> +{
-> +	if (opts->mode == TEST_MODE_CLIENT) {
-> +		if (opts->peer_cid != VMADDR_CID_LOCAL) {
-> +			control_writeln("SKIP");
-> +			return false;
-> +		}
-
-[Severity: Medium]
-Does this check make the new case skip in every documented configuration?
-
-The commit message calls this a "default vsock_test case", and it is
-registered in the default test_cases[] list in vsock_test.c. However,
-tools/testing/vsock/README only documents --peer-cid=2 and --peer-cid=3.
-The host/guest runs in tools/testing/selftests/vsock/vmtest.sh use
-${VSOCK_CID} or 2. All of these would hit this SKIP.
-
-The test body never uses the peer CID. Both endpoints are local
-VMADDR_CID_LOCAL sockets, and loopback_listener() already skips on
-EAFNOSUPPORT, EPROTONOSUPPORT and EADDRNOTAVAIL.
-
-The only in-tree path that uses peer CID 1 is test_vm_loopback() in
-vmtest.sh. It runs inside a vng VM, and vmtest.sh does not set a memory
-size for that VM. memory_available(QUEUE_MEMORY_MIN) would likely fail the
-3 GiB check there too.
-
-A skip prints "skipped" and does not fail the suite. In the standard runs,
-coverage for "vsock: avoid narrowing the receive queue length to int" and
-"vsock: clamp SIOCINQ count to INT_MAX" would then be silently missing.
-
-Is the peer_cid check needed, given that loopback_listener() already checks
-whether loopback is available?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215201143.1215653-1-ryosuke%40ikotaslabs.com
+Alex
