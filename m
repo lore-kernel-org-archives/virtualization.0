@@ -1,104 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437160;
-	b=X8qf1tztkoijH6Eni935SDi9KMjc3ohwebjDNc9OogZ1w+VciZ1OYvkvqPbKc4KQCF1o
-	 GRZVHWRAIWgKaLQULNRAGOGb0X0LBm3tSH6b/8Dju+jACgjry1FvlW1NNWS/f7GBgtQFD
-	 RgYBhRH/jYEkHxoeP28WYx9cAnyAGtc7jvKNl8ydSCzjBcJ5p9j5NTJALvAlfgoOnqy07
-	 k4Xov3T4rsVKt78Qq0Nckl/PGthXrI1cVAsj+7ATHd6HCFmVMvpHIUHxa95hSCfd/ZiwW
-	 gxhaWLtKeN4B0KSU4GvfPHbdWx9PwqdnjHGbknU6yQmwa5c1vaBg0p3tz8o0FZ/dQDg==
+	t=1797437540;
+	b=vqzRUClhJDicheQNFfZfWZSASqEuXudiL9NZ2WdflT37mijV9qEEsxXQVtlo3JzW9At1
+	 ReD0sAYFajcDRNsKqOr8qEFLgQ9Q2xQea2nazcDl3Ono6UhE9YczdQxsF28ujkzbay3Gw
+	 YHgi9jHLTkdlR5Z79sDKs5USSF0hPyHqwYty0AV1gsQPrzIFB+4yl7pRzj/5lwqzRGPn4
+	 3ZNUachmmdfhHx7lOP0Psz2PsQbMh1McJfOyLVpnqunEKcrJRPRbYYyU0TPw9ewiCQOeB
+	 YPbuMCc23IBy2rEiqtLYCBaLYfyVjrpApzko3KT9zHsMn+I4vxOFD3gnSxShY5zJSeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dj8kcccyAyrC3jmQPBRVH/b6MxyG6yvdt2SAzVRN/8A=;
-	b=BvjgTDpBm/tZRohGtG4/gt4G4AxOgpqNlT300F1+9NggmXudYqEkKqCBKoyOZtiNBaIK
-	 pD32IpTmK2U1hwWhSoBvKCFsfU0DBu4jEgV0tpbJcJe2ttZOdZDMQMN3UeGETKrr8RPPH
-	 QFGRVyXHaPflbSkAVLhKUJT76N+JQthByU1Jbe/IP8TuRzeWAPwkFCImv6aaeJQ7eJ2IC
-	 bLSayX2w+QPK5MXWwFZPPZLF2ua3OjDxncow4RKfvJ08Bir/qMVfppjQ+z5kHRZEgtJYu
-	 /xX+v3QqGua89zotLP47cOwyUgMHIQ0LumH2lpjnW2cU4JeBhj4TDwWz1SYfxSteajg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437540;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zwor3243LkfSrPVLxI+DUcShRdfw9Zj8CzteB/uZ+M4=;
+	b=kjbI28ufpQVjug24+ztQ2cUXBBguFFBz9ez6wi7PoQdeV1PAXAdYNGEt31jiWxXomHSz
+	 m3mWlDkVTVu9tGTnLBwOceapfLHZvbaIQq281aqZFe0ZMM1o1cj5A5zBdUtjgBaZ34B3I
+	 Tna4oC+2pWfnVlUj/wSDnAys4efZ31miMQ3k8svAYKdSNP5bGClNbpMjblhZAV7VT9W62
+	 BqEnBI62Jt+1KPKVpEz0FhEE53c/nFGhLU9KAPACQlAcyQrJ6TKiThcTVs4WTHXPEgrPZ
+	 AuiLdlAXZjtBNHaVvBstpgktOIcGlz0GAi+4IovphXN3acM/hN2qhbzvEnPwsHdLumA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AE2AfxBw;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4i1nikD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C11606A320
-	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 16:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C11606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38167606A31D;
+	Wed, 16 Dec 2026 16:12:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AE2AfxBw
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so2066529c88.0
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 08:06:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797437160; x=1798041960; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Dj8kcccyAyrC3jmQPBRVH/b6MxyG6yvdt2SAzVRN/8A=;
-        b=AE2AfxBwLuJmB3TgGWLjCTZdfmEeEFnh8CDU+r3y5qPfz4O5e/DSn5YNoj3pqeQGJT
-         6MOPvOtUAKSzbDduB8ifolu1zHhpKB5IjaxJGguWPZZO/scPzOUMpzCDLTzF6hHLt1pY
-         LPNtjff1UpvB+Xr4rJKntqkGF/3EIRe7iy0NlSYF01ZhQE2QFs6P6mZ+qbsWCbjBYNBV
-         sgyG0QM6F4OyzaiHngfOdY3V5Wmpb22bvEU9UlCEU0PW59Htqb3F7nUVpkrJIzPT3QoC
-         6KMuOkdBPmbcpVgSrgnY6SFcZMgX9ml9t6/BCZlmUFv3TozRlCbRIXuDIrYz+HY8hXZV
-         72XQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437160; x=1798041960;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dj8kcccyAyrC3jmQPBRVH/b6MxyG6yvdt2SAzVRN/8A=;
-        b=YNzVIiHenpLSHSJxiP42dlBikpMNtGaiad34R2tSjtAheAaAD/2fcX/2YjB0sn5xu7
-         TInCju68SVtiyCUO20pkP2wREQjnZ3axxsZF1nZzZ8Dy+bXC5j2EEefv++dKuHjFh6d1
-         G8zooNK1INiEWb5Cc7NpfwJIp9Th8ysPMzBPcCjETHJRz/yr4a3B1sYj9e/v0z+Qrx5T
-         BoG0jNy0I5hhLG5smtVAAG8NGFfuBoX3znTxBP6QmHaPpG4oGIsBsVLhrqh3xZAR2HH9
-         pL5Fm7yUf2XTf/pI8bQDlqwYw78mgELvD/yH/rXz6Ig4RwiyXjrkFVe+J4QXMOAa2zHS
-         g+Qw==
-X-Forwarded-Encrypted: i=1; AL+hErHTcre6MOqAbFMizUvGiOvEhtd/84kSdwG4m9KlKPU9fZzGg764nq4mNSpK1T2OxNVUN6U/h7RJjx7InQCRgg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFLIbRddekaN4+q45HfDoIgHafWWJKRigzNs+63DfM2lJ3WVJVd
-	7uPjJSaLO1015VCZLrnT+vUHcvudbMLCzi9rcFzs0HSL16xB7hFVY/F4
-X-Gm-Gg: AZFdTZdUGFXOjGJlfhLhs+9NqGMFgxr4o4WekPyS1GBtDScALaP7pytM5zE6vkEEnq6
-	Q+ENok+0EWeMazSv48+J1N7rtySbJh1sOSZ6vfezdQ2p2FdqSNO7UPaGQc+R1aLmLgMUZbH2c/9
-	gjYWU0VeyuEamm1qbgGXHnzPit5JXizsAP9AkhhEUOaA5oqQDpLN26SenJ02X14NiGWr/RuiIVW
-	LC7v3T5nbLJvKWcg1ouwCyzYzv0TNa5+wxCAH32qP9J/oxoxYP+byFmsch6tAfDiC7v0t4ED7Qb
-	Oez8lfANSVL86E/ooXLojhY7jrs4RhmJ7QbozX690sOZlY8FsGlDvP4oWpDwOuqAVUl/rZl8xcy
-	x3PmyNWv0DKayUxoCCNBGoGRcRHl030VzvMxhOSYXm5Y6JLQJuDJdBN5Yg/db6Dfoy+6TEA9r62
-	GoGSgXW9KduJRtd+sb3FsZiyiAG4aTQqcGfYsHX+wUoFL/AHDzMPdjL6PGu53x/ub64bL6JBwDp
-	qVYSfRwwxVnUbMsSU/hVbSTFXhxN9/gTfYwIDR6G+PRgKqPJrfiqUN0Vy4i0g58rVEBmRXtQl2P
-	rRpnvQpaBkh5CopnC3DsE5e1FtoCxFvzI5Ap1Cm0zDxOMOPGXUfryHb3OSdZDvR19i9TqHOfMde
-	ULTNk6LOhXbY+6wwL0koiJOx1sNCQfxqvxss=
-X-Received: by 2002:a05:7022:b14b:20b0:1b6:2c3a:ad13 with SMTP id a92af1059eb24-1b858f4cedfmr3142152c88.12.1797437159590;
-        Wed, 16 Dec 2026 08:05:59 -0800 (PST)
-Received: from localhost.localdomain (host86.190-225-170.telecom.net.ar. [190.225.170.86])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm11572203c88.2.2026.12.16.08.05.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 08:05:59 -0800 (PST)
-From: Paulneja <paulnejaoff@gmail.com>
-To: mst@redhat.com,
-	jasowangio@gmail.com,
-	michael.christie@oracle.com,
-	mkp@kernel.org
-Cc: pbonzini@redhat.com,
-	stefanha@redhat.com,
-	eperezma@redhat.com,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	Paulneja <paulnejaoff@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] scsi: target: reject malformed passthrough protection scatterlists
-Date: Wed, 16 Dec 2026 13:05:33 -0300
-Message-ID: <20261216160533.26497-3-paulnejaoff@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216160533.26497-1-paulnejaoff@gmail.com>
-References: <20261216160533.26497-1-paulnejaoff@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4i1nikD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3541A1F00936;
+	Wed, 16 Dec 2026 16:12:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437540;
+	bh=zwor3243LkfSrPVLxI+DUcShRdfw9Zj8CzteB/uZ+M4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=E4i1nikDE38Rg0DMycyV+UkldXsKfniac2IT4BGt3liD1tBdyxvbQ9hEqUEk1+xKW
+	 7XOHQkkpNxLAkwAz/SlRRts5nJD9m0Jc6nVAD8FyggiC5s+N1RuOyxe09/ZH3kwH2W
+	 G7ESY2G5Q7T3LD+BsIvK6m+YzMSZBh0wvDjOBA+6RhpmIAxa3m0UBxLjWwfivwuRfq
+	 tFb9CUb3HMxMij6xqkj6KoVA1+B/iItgioRjyqoJjDAGBFEZjjnHtFQqHri2AfQrvN
+	 lWhet40FQu/HYPGpIMMid+O/ZigCooOc+Dj1SOzNbRiKqBVmRpIw7Ag+dV/Wq83BTI
+	 w9+5l9RomxxCw==
+Subject:
+ Re: [PATCH net 2/4] selftests/vsock: parametrize __test_loopback_two_netns()
+From: netdev-bot+sashiko@kernel.org
+To: mhal@rbox.co
+Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, mst@redhat.com, shuah@kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Wed, 16 Dec 2026 16:12:18 +0000
+Message-ID: <179743753868.3136.16097254421691873001@kernel.org>
+In-Reply-To: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+References: <20261215-vsock-ns-loopback-seqpack-v1-2-c9a98e4aeb34@rbox.co>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -108,80 +65,111 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-target_submit_prep() takes the protection scatterlist from the fabric
-without checking it. sbc_dif_generate() and sbc_dif_verify() walk it in
-tuples of 8 bytes and assume each entry holds whole tuples, and iblock
-expects one tuple per protected block and silently builds a short
-integrity payload otherwise. A fabric that forwards untrusted PI
-buffers, like vhost-scsi, can make the target core touch memory past the
-end of a scatterlist entry.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Once the CDB is parsed and cmd->prot_length is known, reject protection
-scatterlists that split a tuple across entries or are shorter than
-cmd->prot_length.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Found with the help of an LLM. Reproduced, and the fix tested, under
-QEMU/KVM with KASAN. Details are in the cover letter.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: def2b339b422 ("target: Add protection SGLs to target_submit_cmd_map_sgls")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paulneja <paulnejaoff@gmail.com>
----
-v2: No changes.
+- [Medium] __test_loopback_two_netns() in
+  tools/testing/selftests/vsock/vmtest.sh hardcodes `local -r…
 
- drivers/target/target_core_transport.c | 33 ++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+--
 
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 4629c9343b..42c9a79c2f 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -1772,6 +1772,35 @@ int target_init_cmd(struct se_cmd *se_cmd, struct se_session *se_sess,
- }
- EXPORT_SYMBOL_GPL(target_init_cmd);
- 
-+/*
-+ * sbc_dif_*() and the backends handle PI one tuple at a time. Check that a
-+ * protection scatterlist from the fabric holds whole tuples and covers
-+ * every protected block.
-+ */
-+static sense_reason_t
-+target_check_prot_sgl(struct se_cmd *cmd, struct scatterlist *sgl,
-+		      u32 sgl_count)
-+{
-+	u32 tuple_size = cmd->se_dev->prot_length;
-+	struct scatterlist *sg;
-+	u64 len = 0;
-+	unsigned int i;
-+
-+	if (cmd->prot_type == TARGET_DIF_TYPE0_PROT || !tuple_size)
-+		return 0;
-+
-+	for_each_sg(sgl, sg, sgl_count, i) {
-+		if (sg->length % tuple_size)
-+			return TCM_INVALID_CDB_FIELD;
-+		len += sg->length;
-+	}
-+
-+	if (len < cmd->prot_length)
-+		return TCM_INVALID_CDB_FIELD;
-+
-+	return 0;
-+}
-+
- /**
-  * target_submit_prep - prepare cmd for submission
-  * @se_cmd: command descriptor to prep
-@@ -1819,6 +1848,10 @@ int target_submit_prep(struct se_cmd *se_cmd, unsigned char *cdb,
- 	 * if present.
- 	 */
- 	if (sgl_prot_count) {
-+		rc = target_check_prot_sgl(se_cmd, sgl_prot, sgl_prot_count);
-+		if (rc)
-+			goto generic_fail;
-+
- 		se_cmd->t_prot_sg = sgl_prot;
- 		se_cmd->t_prot_nents = sgl_prot_count;
- 		se_cmd->se_cmd_flags |= SCF_PASSTHROUGH_PROT_SG_TO_MEM_NOALLOC;
+selftests/vsock: parametrize __test_loopback_two_netns()
+
+This commit renames the loopback helper to
+__test_loopback_two_netns_sotype(). The helper now passes a caller-supplied
+socket type to socat via socktype=. A new __test_loopback_two_netns()
+wrapper calls the helper with SOCK_STREAM.
+
+> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> index 310dfc2a39ad5..b083cd5d24cc7 100755
+> --- a/tools/testing/selftests/vsock/vmtest.sh
+> +++ b/tools/testing/selftests/vsock/vmtest.sh
+
+[ ... ]
+
+> @@ -1077,12 +1078,16 @@ __test_loopback_two_netns() {
+>  	log_host "Launching socat in ns ${ns1}"
+>  	outfile=$(mktemp)
+>  
+> -	ip netns exec "${ns1}" socat VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
+> +	ip netns exec "${ns1}" \
+> +		socat VSOCK-LISTEN:"${port},socktype=${sotype}" STDOUT \
+> +		> "${outfile}" 2>/dev/null &
+>  	pid=$!
+>  	host_wait_for_listener "${ns1}" "${port}" "vsock"
+>  
+>  	log_host "Launching socat in ns ${ns0}"
+> -	echo TEST | ip netns exec "${ns0}" socat STDIN VSOCK-CONNECT:1:"${port}" 2>/dev/null
+> +	echo TEST | ip netns exec "${ns0}" \
+> +		socat STDIN VSOCK-CONNECT:1:"${port},socktype=${sotype}" \
+> +		2>/dev/null
+>  	terminate_pids "${pid}"
+
+[ ... ]
+
+> @@ -1095,6 +1100,16 @@ __test_loopback_two_netns() {
+>  	return 1
+>  }
+>  
+> +__test_loopback_two_netns() {
+> +	local -r SOCK_STREAM=1
+
+[Severity: Medium]
+Is SOCK_STREAM=1 correct on every architecture this script can run on?
+
+MIPS has its own socket type values in arch/mips/include/asm/socket.h:
+
+enum sock_type {
+	SOCK_DGRAM	= 1,
+	SOCK_STREAM	= 2,
+	...
+
+socat passes socktype= straight through as the type argument to socket().
+On a MIPS host, __test_loopback_two_netns_sotype() would therefore run
+"socat VSOCK-LISTEN:12345,socktype=1" and get an AF_VSOCK SOCK_DGRAM
+socket.
+
+listen() fails on that socket. Because stderr goes to /dev/null, nothing
+reports the failure. The connector gets the same wrong type, result is
+never "TEST", and the helper returns 1.
+
+Before this patch, socat used its own built-in SOCK_STREAM default, which
+is correct on every architecture. The script also sets QEMU from uname -m,
+so it looks like non-x86 hosts are meant to be supported.
+
+On MIPS, this would make test_ns_diff_global_to_global_loopback_ok and
+test_ns_same_local_loopback_ok fail. It would also let negative tests
+such as test_ns_diff_global_to_local_loopback_local_fails,
+test_ns_diff_local_to_global_loopback_fails and
+test_ns_diff_local_to_local_loopback_fails pass without testing anything.
+
+The hardcoded value is still there after "selftests/vsock: simplify
+loopback tests" later in the series. In that commit the wrapper also uses
+SOCK_SEQPACKET=5 and requires rc0 == rc1 == exp_rc. SOCK_SEQPACKET is also
+5 on MIPS, so only the stream half breaks there. The *_ok tests would still
+fail on MIPS (rc0=1, rc1=0). The *_fails tests would quietly stop covering
+SOCK_STREAM.
+
+Could the stream case leave out socktype= so socat uses its default? Or
+could the value come from the platform instead, for example
+python3 -c 'import socket; print(socket.SOCK_STREAM)'?
+
+> +	local rc0
+> +
+> +	__test_loopback_two_netns_sotype "$@" "$SOCK_STREAM"
+> +	rc0=$?
+> +
+> +	return "$rc0"
+> +}
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-vsock-ns-loopback-seqpack-v1-0-c9a98e4aeb34%40rbox.co
