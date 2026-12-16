@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416043;
-	b=vr8iswuRUTfHCfQNaUlze3EoKKh/mJFBgYnzBMONDM+ZhzhMkowOBspmw93cxc9vS9Hm
-	 SPuD//L9QAEIHgHn9FMRMbiQtHTJ3m9zLh6iWe07R8zGc1/qkqWfu6SxiQbC/EAASaxxs
-	 VUiNBswYrmPHEETgHiBYBO+OBh7upTYbWfszbvlth7CiLG4qbv75/I8ddxapmPkPBht5Z
-	 lBUW/EqMJpm5D9aYa4u1P4f7tBjMNH8LGlEEekOOJ1/iho8J+oRWZsEKRGp+QENaiQBH8
-	 eOG4ncidonGq+hlS8/V9r/poKdln1/gImlStVB5PRaUZjeeK7SQNpnaut00H3G2f8vw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416043;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
-	b=oDEA3S83vxSmcAwYiVZkkqPy+/XfI8lTEXnn55Km+NxGlqVRHnKh0XOQm25jUiw0ackk
-	 M3sXjmBvlnDNqzzTKxp3hDJXktt4atuS2HTMMluAkoSk1MmpbOKbZaks78KfgaCvjKGnz
-	 JZ3B9X7mMhgk5ST7stpyQlr3kGh0Judj6JOuAfDgLuEPt4x2y2+qOVf9zvLGXcCWnRpfY
-	 hrrbJTKus80E7dYu6IxmlBcwXhUKOPWgXJwxr4bzJkYm+G5Kpx5dNl2rbK9THHopn6c66
-	 MZr98j5FbZGdL1uO56STnhQI0HGZ7N3OQuDkFUDPkuvsksnRKRnTka1QLldkZIIsOOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=maoKRMal;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416060;
+	b=UWua2HzrlWJ2fc67BJ9PZ/Q43hpHpbtPB/MBEVnjWqwUNp6N1kizUSETHJ70CvmLyH/Q
+	 v+ymrDD6xaAOAMd4+jXUpD5B37+UjD6Ko8Xcs+aJpfqDVmBB+z5z+ZBlVhadBM55k5Hyo
+	 84FS4Ua++KS6xR6XA8LE7Cbh6ZlNY9MaP8hGowlW7wBzbNYGjU85cAGrV2N8ie3BRSuZt
+	 srevsSKBhUgE23NBi4Cb0sqSBaS7Qu+IUGpfkcBO98Iw2djC13FcZQGcz/NXCMnhNDEPa
+	 xO3WkfH+m48SBwy6J3oBq7PM4oEuxYNarAFogjqLT8injhn7LA1NS6Adqpf3+H7xTGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416060;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+fQQtApdKw+ZFjr4zpiDsVXGAhtTcwtmZyDFz+94xzE=;
+	b=NSNRC6KTqJgz+pCuwIKBjHgInAenEltXCrns+y38amSJw/jkpAJfmkFsYfk4rOakCTqh
+	 tpRLZzAmdQ8sMcT/RrZaL3eKzlBsIk5f5hOZj3nqggh+HdsqRmpoRsicB2sd8tVeYE5cm
+	 9ictRoTB9NUDkSBMDUJOjWaY/FgHmoTk+POHWzxp4OKJcXJTnRivmjE/lKkQwW/cv/IGg
+	 9gkdDwBo1oj4pw47hvrA1lHQcnwkgOD+7WWWJI029pEnMZo2NiFcGncX502bLcoNCh40e
+	 73LIQbChvgj8bOtmRWyCKHwjmuz9ieBvHoMQuuzWSrGsVR7dBUXWIGy6/0JSiu3H3fA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b="C/5/18YZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.27
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011027.outbound.protection.outlook.com [52.103.66.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251E5606B467;
-	Wed, 16 Dec 2026 10:14:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 251E5606B467
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499B4606A687
+	for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 10:14:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 499B4606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=maoKRMal
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797416043; x=1828952043;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=M2ZcKBvt1lrQHfNrCJB4SK10VM5HYUYejttUSXM8tCY=;
-  b=maoKRMalJTye/hldMSHwKtSmPZSt0JYr3gAz9RmykwCCfCyxL98D+2DJ
-   wQ9GFol1I6uWzm7A9q/7dPRv/4B4RKHjA74p4CC5fqFxms0qtAcjZVmlZ
-   tC7NTWJ4PgZZ5klRQw/fHNNtStTN8hPvVKtkSRtKdveW32EL98zQDmajQ
-   iIHUBwBXD8pMVjFMXEv8TYVllXBEu9dzRcv1oxAe5Aa81cgI0T5Cb6s9w
-   h7z8BjYM9jzpz5flhlUzRD23vwBLvf/HkXpIY/JdN97YMJ3njOUxupjmv
-   19a2UXGpnO8UqqYXxlO+O8FW+hbdOKKyB0HtqyJwlcVCnGn0pkSxnLb7A
-   g==;
-X-CSE-ConnectionGUID: 2BGfPzqJSEaSfjBteuC6ZQ==
-X-CSE-MsgGUID: zasSz+47ShiOettiTpBBeA==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="36967494"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:14:00 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:19298]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.8.157:2525] with esmtp (Farcaster)
- id 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22; Wed, 16 Dec 2026 10:14:00 +0000 (UTC)
-X-Farcaster-Flow-ID: 4faa37db-f6d2-47dc-9e27-cc9c5b39fe22
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:59 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:13:55 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 31/40] nitro_enclaves: Map the doorbell window at probe
-Date: Wed, 16 Dec 2026 09:55:07 +0000
-Message-ID: <de2452d99f4ec8f95eaa1b2f810b9550e97ab8b0.1797067768.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=C/5/18YZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=IDbBt/OpLDEaP9OSwm0CHnRPfxz+A3G5MTPZyaEMY/VBpuG1eE7B7ghURS1Cr2L29PdG6myi1Y8nxNgCc0TcD8qM8jtFENuSycHaz80Mt6vpXQdZHWVRrSlFmONQtXLwfY3hSxnd3FOlTliM179CdhKPjWykDPqHRYdllD28AgOhNq80KAIWipb3iYMHhcPEwYGg8fCQJt8Ak26As7dlHoLmHy6r/fL2Twul1sgeIjq+xTQpOuTW4jB8QmUxTQCP1nHab3Z5Tw0G6R8rE32Ni/Q5OzahRk5Ox8fvinEll9GMEvnrRP++ANfITpxCJphapXDqge2N5n3jDGsN1Whlqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+fQQtApdKw+ZFjr4zpiDsVXGAhtTcwtmZyDFz+94xzE=;
+ b=OP2knkE0qh7lo39YV/fKFSOlLQSb/nstUohRZu+uj21BO+rNknR2seWav0GBRIrCDWbE8aqdd15ZgLNuxnml3vZPPsU7gmmJ95rEVJY9qQ4CwjjTgxodrCdZ34mrvNDwTK9aKGmZtaqUwsyY2nHznx+2A8GcnpX7iGRtFKRtljd1pkMT47I0mWsrjSJ92gITkq3A7lkpfy3YI+izuUotuKN/rqZL5dicilVxyr49dn5KB9FJ4aQWkIKDqgCsLEBEtAgP/1/jtGkgikKZu0rODsTWaPVs25kyaLSsApx/EkWsJjosun22PIYLaiZXD6e2Q+mTo2zXQEw2ruoSn7mCdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+fQQtApdKw+ZFjr4zpiDsVXGAhtTcwtmZyDFz+94xzE=;
+ b=C/5/18YZ4vZQkBOKAz5mkzidqRqLBay8YdRhW0R6roZsgGTjeW72UdmIWe+R2IvaNxebX6ImxtE44Fmi2OWf59PsAyw1qy4LwtS4ASxKUD0fqD7FIjn0kamw8AJ2bPv+/TvLpnnvgmLE7GG/fWh+BaaAJk8Kgq4HTvw77Gav4J26VM66F7CVa78qc6C4re119GVD4nceGPm6K2LWYogDEuf4xk+RJrJnW0AaEOuVmhPkE9pmdshg3MqwiYU6p8Kbe9cMUWi+tv9pRavFQnlHkCZc1leKfxcMwGojCxSvuanyNI/3HTsXMwFYafabW5QOqeFfVGYEQNKZ5qu0Kzw45A==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by TYCPR01MB10912.jpnprd01.prod.outlook.com (2603:1096:400:3a9::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 10:14:13 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 10:14:13 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the virtqueues
+Message-ID:
+ <OS3PR01MB10251276EB49AE072F7A9AD30E75E2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <oss.patchbox@gmail.com>
+Cc: <mst@redhat.com>, <jasowangio@gmail.com>, 
+	<pbonzini@redhat.com>, <stefanha@redhat.com>, 
+	<eperezma@redhat.com>, <xuanzhuo@linux.alibaba.com>, 
+	<axboe@kernel.dk>, <virtualization@lists.linux.dev>, 
+	<linux-block@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+Date: Wed, 16 Dec 2026 10:14:08 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: TP0P295CA0027.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:5::14) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <4d9b13d0-f68b-475b-bf83-c934dde7ff61@milk.local>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -94,111 +98,171 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|TYCPR01MB10912:EE_
+X-MS-Office365-Filtering-Correlation-Id: 28436938-0444-4b58-4273-08df5b5d555d
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|8060799015|24121999003|25031999004|22091999003|23021999003|19110799012|51005399006|5072599009|6090799003|41001999006|15080799012|25010399006|4140399003|55001999006|24021099003|440099028|3412199025|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?N1VlanIrUmQvUzRVSFRpcFVRYmhOZ0JoUUd6MGd5SlFjWGZ3aFJNaXBPSm9s?=
+ =?utf-8?B?U2FZT0xyTEFZM01PZ2Fuc05wR0dwOXVKMWErWXVWdVNpMlZqeXdUd0RpQitq?=
+ =?utf-8?B?U21IK2p0cTU2Y3JWaHJ0N0JoQ0xTUURnSGx6byttSFU4UWtYdnVLTXlZczVY?=
+ =?utf-8?B?cm9vS2dBRFRpM0Z4blNXZ2xhajJJSEszYjBMQ2k1dGRvaWl2TkhRWjB5c29S?=
+ =?utf-8?B?Y3BackVrVXE0aDIvZ1ZwamxpNForQkpwY1VHcVNRWTkwbzFSZDZJc0VUQTBN?=
+ =?utf-8?B?RVdRaGRZSlpMM2R1bFpVb3RaNkM0WHJlRDRJVFBhRVdqVXV2bkNtNDFSUVlZ?=
+ =?utf-8?B?SGRDaUkvRkwxaCtMSFFsRVd5QWQrVGZSL1ZTWDJ1cmI1WXNMSjRLeHo5cmFZ?=
+ =?utf-8?B?b3VROHJaWU9OclRabUpmeWJKWlR1UzV4MU84ZnBPckVpNnh4N1JuclJZVTBL?=
+ =?utf-8?B?MUZrTkxzdEZyUitvZkxwdzlGRTEydTNkbGVQVmxCY3BNTUtxd2ZwTWduSUg4?=
+ =?utf-8?B?ZXBkYURML1JkaTNFNVVBc3plTzNCNmRGSUllWHpIeFN0dmgrUFBXOGtkbVpv?=
+ =?utf-8?B?QnliVk4zN3FMdzNZbWpGUnpEWFZjaU9aOWE0QTBzMzBPN0MxaEs3blVwNUwv?=
+ =?utf-8?B?RHdqcmk1TXZoVEdsV1ZESGxlQzdvZzRlYjZmK1drWXZqWk0vTWtIb3ZUREl6?=
+ =?utf-8?B?YmRjdFltaGExZkFzZ1NVMGc3YXcyZTdYQVNtOGR4L0FvaVQ3STJIdW5KdkJ3?=
+ =?utf-8?B?KzB0dEVRSE43MlBuYUpPS0VtdXVXaTF4QnhtdlJoRWVuWjZ6bVAxRUhzcDBG?=
+ =?utf-8?B?SU01ZUN2cFNPOSsxU3VrWjBUUTJzVmlUc2ZOZ0lHRTNYZmZCRUg5MU5LODF4?=
+ =?utf-8?B?SUJXS1BuTHYxUVZoTDJjSEh4dGtnRVpLVkNQeG5NWWdyVjBBaU1keExkK0pk?=
+ =?utf-8?B?NDVVcGhLNmtmMW16ckJPTE4ydkFnRksvdU9XSU52MUZBMVcvME9UK1E1Y3Ny?=
+ =?utf-8?B?V3YxWWdSYXJoLzdzaUgzK2hHTGFsdXU2aEw1YWNWZnZvZHFWR3JxSzBKVEk4?=
+ =?utf-8?B?VnVjR0tyK01keVlSNkNwMFFCV0NEeVk5WFJjQ09vNmUyTGxQTTJSSTBJalVP?=
+ =?utf-8?B?MllITmo3N3FPUXZzbHBoL3ovcTZITDdBZHpOTVo4TEFzRXVDeXUwblkxQWdW?=
+ =?utf-8?B?WHdRVUt0Uy9QYitrWGUrdnBGUkFwWjRCdzhybVhydndybnBpYXRrZTlFZjU3?=
+ =?utf-8?B?YkZxS2xjbDUwUlBQZy9hMGNHQm55YUNreXFvTHdFYyt2bjhNT2JnQllISk5C?=
+ =?utf-8?B?S1ZEV1FMdDhEOUlvdG1hcUdkaDJWRzNwZ1NxOVJpeXNuNlAvWHBFOEt4OHpi?=
+ =?utf-8?B?aVNZRHhXekFwRDY3RGdqMVZsR1E5ZnlkdVFBYm9RSmhzQnJMN1dvZ0xGbWR5?=
+ =?utf-8?B?WVJ6N1ZPbHU1b29qMUM5NGJlL1lxQ1FrOFo5c0MraWJ4WWM0d2VGVm1pS3lD?=
+ =?utf-8?Q?8QApyk8qGXReEFa9A16XpdcotkK?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZVdWcmRFbjA3WGpmZzA5TzQzSm93MXluT2VkbkpiMTArT3RVY0ViRHZTQUFR?=
+ =?utf-8?B?WDhma2dZaTNLaDRwM0tobkVxN3pkSU5hOENPaEtNQXFqSWlodUdnemdTWnhQ?=
+ =?utf-8?B?ZkYxTEhZekx0amhINXJabjBmZ3lBeExhUDlWQnpWa3JjazBGeEVBT2I2Qmpu?=
+ =?utf-8?B?NzR4b3NRUHpQT1ZUVjJHNEtHOWtBNnJsd0kxT0xxU2tmMEZ3VWlnSlpma1JO?=
+ =?utf-8?B?TWRoYzQzTEN0dEhrU3BNVWlva29tV0p3eFJJVHR5dTEzRWRwbG54QW0zSXV0?=
+ =?utf-8?B?SnJ3MGl1T2xEekY5cnlLenY2bnFDWldkREg3bEdiU1JOdjdhaWF6OWJSRWlo?=
+ =?utf-8?B?Z1BpMktVNlJaRXY2ZFBFS2M4U1BGWnVqcXUzM0NwQVdTUS9tVTdIeWREdGZq?=
+ =?utf-8?B?dW1pSEdBMVFJRUNib1QrM29uOVZNMUFjUm8wVDdkNVRuRE0vWHBpbmJMcXZT?=
+ =?utf-8?B?Vy9BZitZdDFZeFVqZE03OXh6THhPeFA0NWU3R0cyYm5lQkRHelMxS1cxZHVL?=
+ =?utf-8?B?MzBobEk4dXNMZUQrRVdxLzhCdk1XOWkwWHBYUWlZcHVOTjdFQ3lNZENvTmU4?=
+ =?utf-8?B?Y1R5cXNwekVDYnMrSWRydWNlVTE2cVQwRk94dFNXRGVXZWxmdE1KM2h0OTBx?=
+ =?utf-8?B?Y3lXbERGQlRLTEQ2bVNXM3Z5anhBWmxvc2ZCZWRpcCtHdzRBSkQ3aEk4NlpG?=
+ =?utf-8?B?WWFpWFZIQXhxenVvNFBpZXZDejNiOFBlNnpvZCtXbU5nL1IrUEttY2xhclJY?=
+ =?utf-8?B?WkZrcjI1c09sK2UwTjVLREpIeVhhUXNZM1FRMTV2MWxjMEV2UU1JTURzMFFI?=
+ =?utf-8?B?dEU3bnBiZzEya1p2OGIzRWxxOFJGNzNra0VZcjJDYklhSVpvMkQzOWc3NEtw?=
+ =?utf-8?B?eXVZTHdCVlRWSDJZai8yT29PSTFidXlRQjk5bXpEN2JwMWNYZFhsMEg3TUVz?=
+ =?utf-8?B?cmFiSnlhVldOWU1Eb3g0VFhBNE1hQzIxM0haQTVOSE80eXNxTnhjYUo0RUVM?=
+ =?utf-8?B?M1paTXk3Vmt2Y1lKZm9yelZmSDFCS3J1UzZPdkxqazhkYVZDbVBxTXN4TkpG?=
+ =?utf-8?B?M2NSSWMrdWhHbXRKR0JkZkFOSzRuMEp3UHg4QkUzNS9qb24vRjEvbUR1RUZ1?=
+ =?utf-8?B?SWVqOTVmSXlGd1FFSVcyRkJHSlR0TWc2b1JoYmRUdmp1Sy9jZTFvTzQxNTFy?=
+ =?utf-8?B?SEJpWlhRcy85RzBTMmxFNDVMcW1LWmY1WHdib3pocTVzZmtTQUgvTkpMbnFn?=
+ =?utf-8?B?RE1pYVdwT0s0M2lJemtSbUV3dkJYd2NkY2ZqRXF0VTI4dWJqL2U2cEt2US9M?=
+ =?utf-8?B?c0RUVjhVWHprOTNrSXJpZGRBMmZXK1d2clREcjVpN1ZSV3p1ZDhaN1d4N2tj?=
+ =?utf-8?B?NzF2VWxWekV4QVkvSm5HTklCbXBxenFSQmphYmxOV01FZWJSbFJEcS9uOHBB?=
+ =?utf-8?B?QmRLNkh1UW9GM1gwUk1uMW03ZDExaU45RHplWTU5SktlZjBiU1EyR2ptWmNO?=
+ =?utf-8?B?cVRwcGNSMUN4ajFudHd6cVdqU2dWNkhqYXlxTy9zYjdiYmdOelAzSFhheFlp?=
+ =?utf-8?B?Zlh2KytvNjRFOGpsN0w4cnZDRHByNHFqa2prOXNPN0VzeVJkazhqNlZmK0k2?=
+ =?utf-8?B?Sml6UVZzRlpQTWVHUUhRaExJTnZ6OTU3dGdVc0Q3N3Vwd0J1SkxKbXRmN1Er?=
+ =?utf-8?B?ZU5lanhCSnI5Y1B4WlhLY25ud2hQT3ZBTWhSTmdLemZabjBKN2s2dWRvcG1Z?=
+ =?utf-8?B?c1RoYTcvNDlXcEFOK1E0WjFRb3ZBUkEyd0hmQTZYS0ZXU0REaEJrTjRzeWI4?=
+ =?utf-8?B?aTA0eDA0REprczhUZjlpSjdlTEFxMVVMUU1YektDUTV1VEovWVJvQzVRNjhP?=
+ =?utf-8?Q?ZbLSGm3GZxHcT?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 28436938-0444-4b58-4273-08df5b5d555d
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:14:13.6437
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCPR01MB10912
 
-In preparation to support notifying a sandbox virtqueue from the parent,
-map the doorbell window of the NE PCI device. The doorbell window is a
-second MMIO BAR of the device holding an array of two-byte doorbells; a
-write to the doorbell of a virtqueue tells the device that the queue has
-data waiting for the sandbox.
+> init_vq() initializes each queue's lock and records its virtqueue only
+> after virtio_find_vqs() returns, but the virtqueues are live inside it,
+> and vblk->vqs comes from kmalloc. A device that sends a used
+> notification that early (the spec forbids it before DRIVER_OK) makes
+> virtblk_done() take an uninitialized spinlock and pass a garbage
+> pointer to virtqueue_get_buf().
+(the spec forbids it before DRIVER_OK)
 
-A device that does not offer the window serves every enclave operation
-that does not involve a virtqueue, so keep the mapping optional and let
-probe carry on without it. Record the length of the window so that a
-doorbell offset can be bounded against it.
-
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.c | 17 +++++++++++++++++
- drivers/virt/nitro_enclaves/ne_pci_dev.h |  9 +++++++++
- 2 files changed, 26 insertions(+)
-
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-index 096be948cba08..8c70f7cdf35e3 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-@@ -2010,6 +2010,15 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto release_pci_regions;
- 	}
- 
-+	/*
-+	 * A device without a doorbell window serves every enclave operation
-+	 * that does not involve a virtqueue, so carry on without one.
-+	 */
-+	ne_pci_dev->doorbell_base = pci_iomap(pdev, PCI_BAR_NE_DOORBELL, 0);
-+	if (ne_pci_dev->doorbell_base)
-+		ne_pci_dev->doorbell_len =
-+			pci_resource_len(pdev, PCI_BAR_NE_DOORBELL);
-+
- 	pci_set_drvdata(pdev, ne_pci_dev);
- 
- 	atomic_set(&ne_pci_dev->cmd_reply_avail, 0);
-@@ -2128,6 +2137,8 @@ static int ne_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	ne_teardown_msix(pdev);
- iounmap_pci_bar:
- 	pci_set_drvdata(pdev, NULL);
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- release_pci_regions:
- 	pci_release_regions(pdev);
-@@ -2169,6 +2180,9 @@ static void ne_pci_remove(struct pci_dev *pdev)
- 
- 	pci_set_drvdata(pdev, NULL);
- 
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
-+
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- 
- 	pci_release_regions(pdev);
-@@ -2213,6 +2227,9 @@ static void ne_pci_shutdown(struct pci_dev *pdev)
- 
- 	pci_set_drvdata(pdev, NULL);
- 
-+	if (ne_pci_dev->doorbell_base)
-+		pci_iounmap(pdev, ne_pci_dev->doorbell_base);
-+
- 	pci_iounmap(pdev, ne_pci_dev->iomem_base);
- 
- 	pci_release_regions(pdev);
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 3731772b51e6d..ed04f431976a7 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -33,6 +33,10 @@
-  * PCI_BAR_NE - Nitro Enclaves PCI device MMIO BAR.
-  */
- #define PCI_BAR_NE		(0x03)
-+/**
-+ * PCI_BAR_NE_DOORBELL - Nitro Enclaves PCI device virtqueue doorbell BAR.
-+ */
-+#define PCI_BAR_NE_DOORBELL	(0x04)
- 
- /**
-  * DOC: Device registers in the NE PCI device MMIO BAR
-@@ -726,6 +730,9 @@ struct ne_mux_binding {
-  *				could not be made, and the calls that take it
-  *				turn such a pointer down themselves, so it is
-  *				kept as it came.
-+ * @doorbell_base:		Virtqueue doorbell window of the PCI device, NULL
-+ *				on a device that does not offer one.
-+ * @doorbell_len:		Length of the virtqueue doorbell window.
-  * @enclaves_list:		List of the enclaves managed by the PCI device.
-  * @enclaves_list_mutex:	Mutex for accessing the list of enclaves.
-  * @event_wq:			Work queue for handling out-of-band events
-@@ -768,6 +775,8 @@ struct ne_pci_dev {
- 	bool			failed;
- 	wait_queue_head_t	cmd_reply_wait_q;
- 	struct dentry		*debugfs_dir;
-+	void __iomem		*doorbell_base;
-+	resource_size_t		doorbell_len;
- 	struct list_head	enclaves_list;
- 	struct mutex		enclaves_list_mutex;
- 	struct workqueue_struct	*event_wq;
--- 
-2.47.1
-
+why should virtio-blk handle it before DRIVER_OK if the virtio specificatio=
+n explicitly forbids it?
+> Initialize the locks before finding the virtqueues, and let
+> virtblk_done() use the virtqueue it is given.
+>
+> Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per vi=
+rtio-blk device")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> ---
+> An LLM helped write and run this reproduction test.
+>
+> Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
+> KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
+> change posts a used entry and raises the queue interrupt as soon as the
+> driver enables the queue. Without this patch the guest crashes in probe
+> (3/3 with one vCPU, and once more with two):
+>
+>   Oops: general protection fault, probably for non-canonical address 0xdf=
+fffc0000000009: 0000 [#1] SMP KASAN PTI
+>   RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
+>   Call Trace:
+>    <IRQ>
+>    virtblk_done+0x199/0x2f0
+>    vring_interrupt+0x204/0x560
+>    ...
+>    vp_modern_find_vqs+0x7f/0xd0
+>    init_vq+0x425/0x8b0
+>    virtblk_probe+0x464/0x1eb0
+>
+> Here the stale vq pointer happened to be NULL. With the patch, the
+> driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
+> the guest keeps running (3/3, and with two vCPUs). Without the QEMU
+> change, both kernels read the disk normally. A W=3D1 build of the file
+> shows no warnings.
+>
+>  drivers/block/virtio_blk.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+> index 2b462005cdb6..449aadbf854f 100644
+> --- a/drivers/block/virtio_blk.c
+> +++ b/drivers/block/virtio_blk.c
+> @@ -366,7 +366,7 @@ static void virtblk_done(struct virtqueue *vq)
+>  	spin_lock_irqsave(&vblk->vqs[qid].lock, flags);
+>  	do {
+>  		virtqueue_disable_cb(vq);
+> -		while ((vbr =3D virtqueue_get_buf(vblk->vqs[qid].vq, &len)) !=3D NULL)=
+ {
+> +		while ((vbr =3D virtqueue_get_buf(vq, &len)) !=3D NULL) {
+>  			struct request *req =3D blk_mq_rq_from_pdu(vbr);
+>=20
+>  			if (likely(!blk_should_fake_timeout(req->q)))
+> @@ -1025,12 +1025,14 @@ static int init_vq(struct virtio_blk *vblk)
+>  	}
+>=20
+>  	for (i =3D 0; i < num_vqs - num_poll_vqs; i++) {
+> +		spin_lock_init(&vblk->vqs[i].lock);
+>  		vqs_info[i].callback =3D virtblk_done;
+>  		snprintf(vblk->vqs[i].name, VQ_NAME_LEN, "req.%u", i);
+>  		vqs_info[i].name =3D vblk->vqs[i].name;
+>  	}
+>=20
+>  	for (; i < num_vqs; i++) {
+> +		spin_lock_init(&vblk->vqs[i].lock);
+>  		snprintf(vblk->vqs[i].name, VQ_NAME_LEN, "req_poll.%u", i);
+>  		vqs_info[i].name =3D vblk->vqs[i].name;
+>  	}
+> @@ -1065,7 +1067,6 @@ static int init_vq(struct virtio_blk *vblk)
+>  			goto out;
+>  		}
+>=20
+> -		spin_lock_init(&vblk->vqs[i].lock);
+>  		vblk->vqs[i].vq =3D vqs[i];
+>  	}
+>=20
+>
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> --
+> 2.56.1
+>
+>
