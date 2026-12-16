@@ -1,67 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456209;
-	b=BLBu1p6DkLbKanHPmwGT885ResRdvcLRUpmwirNCmQXfCJrUa0Lak2WmHL0ulBFcezRl
-	 VIJ9TVv0W58no9mlnTY5x1c73TaBUreH1ETxRDEO7DM6R1GtX9MGAg9kQE2RfguxS02/g
-	 jJZ6sV1SBJeO4x2a3px2Q2uEjA2zRsYnRTxuVHN4iCFO3sMNiSsodKkZreojI5Mdcs4mp
-	 c2KhhIVWgUYpaBfLh2OneYSquUqK4qbQfgdd0B95QtR+C+4HT60yzzN39RDCnjCVqFreO
-	 HYuuhDkMw+SauDvQioSAS/JwU2jbw5MPd4dkZcE/Je3pYkYTUckUnbuKqgmxN1+w3rw==
+	t=1797456478;
+	b=h6SQqYGeHRR+OG/CzgrMPqt8MgcMkVew9hn04LfJdH4SGT1vQ+JFklCnUxC8wQ+TmB07
+	 BqfnX9K7C0e8bv7wzBIMlU/AsU3NqV6z9dUhljyW+5bTR+vpWOzli6MabvDuus41Vlpq4
+	 89brb7YHBZnTvddL5uEI8MOVVquT5sLKViXoXt1Q/owfJEuwbLT5GRygiIlogWPCwtyZd
+	 JEsG3OBH2hmz5+HxDIIwpoeaxJ7GeqeQ/LlhxnRfUuxdIyfizYoAfDnyotWO721Xs+UXp
+	 vAIIcKtbrKCft6CO/As3YeoZQJNJ7ikbhgzeB/VRDcFIgL199kb44IGNsM2CCWycwXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456209;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=wwFY4S8nReXDGnbeHGhXWKg+hjB9qrgWomNs/5sLulM=;
-	b=TCMeKnRASQ4Fl4lrKOKzG2nkuUiSCWA3Z5ITddWKa9J5Je9Z/WJFUjucT6YfKn23XorF
-	 S/LuvpnHRCH+9rmsYYbKQ8eIJeFHlJfzJlj6hetn2+z22HmRlb5M9DIte6K3bR1d6XIcs
-	 yjVET9qfrh3VdHkMfwJiWoFBFq8k5hbQp1vvs0xh+F2ujdIkwO/GUFaWbjEIFvvQGe79+
-	 gaUFUNsdhalkfmEhWxeHhwbjpw9SmkOjHYOoBs9Retr0Cyw4R47rCT1OXBRwHpUGcoVJB
-	 IS6YCH2C6cjb+2pD/qeMHIyMV7SBdzcIGs0R93XsG6wmayNJGNCZizeq4CGm53f+qig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456478;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=tGYx3OUvTUJoqMLfheZ/Ukj48GkiID3gZU8fKAFmZN8=;
+	b=vktIE+/VrrMsc1dIanP0dZ89WbSmHQc1GzECF2ZxOCiEOxTJw0OxiqHS7Trr3yyXTm7d
+	 UmeN+HL8/Fn5mzRM0lQD/DqsckxsZhKUuZqho7MFNNc+xrotjR1RdckKAlVLPZpLJzHkw
+	 xaBl9b1k4q6cUNeSNyu8+CC2P4AtK6x79kyQBH/1aRk9o0ZP+PH+YHGwVPZGmhsgLk9aW
+	 4MdEpoT7mPwkYnIWecMW65SBDZKsaba0szP3/aJ2UihgeAVKXKB4eBJyVtK6FIeOnv9fx
+	 sC1ezr2XxDrJBe4kXaO7xYZpmJlVw/hyg0wFSZ7bjAui4ORr2DiugtH/lF1e61Okv8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLuTP5BI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="XT/l1vVr";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888CD606A32E;
-	Wed, 16 Dec 2026 21:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79211606A329;
+	Wed, 16 Dec 2026 21:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79211606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLuTP5BI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E80C01F01565;
-	Wed, 16 Dec 2026 21:23:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456209;
-	bh=wwFY4S8nReXDGnbeHGhXWKg+hjB9qrgWomNs/5sLulM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jLuTP5BIiefM0/j7F+VHztwz1vdHwBKHZjXSyHBSaXON532DT/32V1nLPU2YomoGx
-	 B/PAJG5sqMvvEeOC6Pi+NDrc65juu99HVMeLE6ep9qALb8oMV55rhvsq8/OzZXywfJ
-	 ANVXImJoQBL1NI5MyYhy5UEbKRzUWKKhMGNi8YOYa2TZsuUrNsWt9vs+bwScVaSm7L
-	 I6xgm7V5uwlc+vhlndRSlnsZ6RQFP2yA8KWJfjSN4YmuVvvdJtNIgQ/OMr6+oSBDDc
-	 7pgCcCg7nKltjCg4aGI/clpcahLZ3HzFACQuZnnPKF0sV3E6ZcTmRFEpp2+f86yUiJ
-	 v4n68US5+Brdg==
-Subject: Re: [PATCH net-next v9 6/7] selftests/vsock: test the guest vsock
- device network namespace
-From: netdev-bot+sashiko@kernel.org
-To: bobbyeshleman@meta.com
-Cc: sgarzare@redhat.com, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, stefanha@redhat.com, mst@redhat.com,
- jasowangio@gmail.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
- shuah@kernel.org, rdunlap@infradead.org, donald.hunter@gmail.com,
- edumazet@kernel.org, georgezhang@vmware.com, acking@vmware.com,
- dtor@vmware.com, willemb@google.com, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, sargun@sargun.me, jlinbox@meta.com,
- bobbyeshleman@gmail.com
-Date: Wed, 16 Dec 2026 21:23:27 +0000
-Message-ID: <179745620753.3136.9471412025637226038@kernel.org>
-In-Reply-To: <20261214-vsock-guest-ns-v9-6-6b4dce2b822a@meta.com>
-References: <20261214-vsock-guest-ns-v9-6-6b4dce2b822a@meta.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XT/l1vVr
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7KmQ2352219;
+	Wed, 16 Dec 2026 13:27:55 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=tGYx3OUvTUJ
+	oqMLfheZ/Ukj48GkiID3gZU8fKAFmZN8=; b=XT/l1vVrhddOnEyBpjCk4B4nB/L
+	pcWeo/Uh80XBdMlr+q7Pf9a81TBKyoda27+jg3EImzw7QPA8XqmzRbv9uZVEHsfQ
+	4zvgGVKPPTSup+C06oaJk25TzOFatRHOZLI0TPls40LoOHFxPRv4r4N02R6W39Yp
+	oGqThtX24E9MXwA/Hujhx5iZLbmxw/sDF9qE6uWR5lkCYC+4l4qx5v31FsQv1k+D
+	dDtVVEIqf/LX9Y3PW25TRRfdoWH5Ku6OWWYmd/6Z2upfLAxicvlmDgUVA/31j/K/
+	2SbRz9Qt63m9oXq9BsiLoBJ8ZixUkpVU8/laZW42rAJ1Z7zXOii6wnba9gA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk8h3kbh3-8
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 16 Dec 2026 13:27:55 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::c847) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
+ 2026 21:27:54 +0000
+Date: Wed, 16 Dec 2026 13:27:54 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
+        "Michael S.
+ Tsirkin" <mst@redhat.com>,
+        Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <ayMCWv717svBWDrH@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+ <sashiko-outbox-271963@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -71,276 +78,197 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-271963@kernel.org>
+X-Proofpoint-ORIG-GUID: 18hi5toSTUiIj68KUvfvURX76mZ04Y6E
+X-Proofpoint-GUID: 18hi5toSTUiIj68KUvfvURX76mZ04Y6E
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX6Zyonb6KO2Zy
+ 3OXv4scPseT8vRfnLPFWzKE/WBaR3IBLQzkKz2+zDBTvGFgZ/yUbHbY0y5qIb1fL3yyup6wRMWv
+ 7dboqjGJDFf/IP2eTIfIqg6/gwBtdz1NLorIxLJaxbhLbm6EQvPvl6G8SfD/jIQ2qqtkan5fCpk
+ 5jcjkqlKB3fJtNj4tVEVCoJIrb34l+1w3GPwK8TExN7xAIkkxG4Yi0Al8Dpc72ZCHJS8L8GROx2
+ Gr2ZTbR615O4RJSeUQT6cnah2S0gBcVA3mTAzLgXIVrWsGJ5+xm+k7xd5W49dQ2S1nHI5FKzKA3
+ XpmCVjHCHRgKTvqaqSNcnJdDOb0ea76b/jotyAQrgUe3ZqZ5QQX9Kowyh5LBeGqccxWdAhIc0Sr
+ blpYJNQDq1qyApl73qJXhlof2xu85OIUXA6RuNo5I3h8gEj/2wdbLBAAwWsMdMDqup/d9+TphlB
+ vUg/b9O0J1w9fO7uvVQ==
+X-Authority-Analysis: v=2.4 cv=QaHzLcbv c=1 sm=1 tr=0 ts=6b23025b cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=wj4hh0zSqpuIzP7FobUA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX37pn9C3YDDsC
+ aiTs0+JwnW1H/WKTvuMxQIbxP9x4dm/h/0HYaxcV08qG/0ho6F6w21XiT4yYAQsSQ/eNfz1SPKN
+ +gnTXZalVenR2kY9dZck0S7PM8JdAWU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 03:24:00AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] vsock/virtio: recv_listen() ignores send_response()
+>   -ENETUNREACH race
+> - [Medium] vsock/virtio: swept TCP_CLOSE sockets resume sending after
+>   g2h reassign
+> - [Medium] vsock/virtio: virtio_transport_send_skb() taps queued TX into
+>   new netns
+> --
+> 
+> commit 7685a963d8bc235d7bcdda52dd30a2795faa2cb8
+> Author: Bobby Eshleman <bobbyeshleman@meta.com>
+> 
+> vsock/virtio: support guest device network namespace
+> 
+> This commit enables network namespace assignment for the virtio-vsock
+> guest-to-host device, routes RX and tap traffic using the assigned
+> namespace, and gates TX and handshake completion on device reachability.
+> 
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > index 1ddb6839a8fbe..ba90815362120 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+> >  	if (ret < 0)
+> >  		return ret;
+> >  
+> > -	virtio_transport_deliver_tap_pkt(skb, NULL);
+> > +	rcu_read_lock();
+> > +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
+> > +	rcu_read_unlock();
+> >  	return 0;
+> >  }
+> 
+> [Severity: Medium]
+> Can virtio_transport_send_skb() leak queued TX payloads from an isolated
+> local-mode namespace into the newly assigned namespace's vsockmon taps?
+> 
+> When the TX virtqueue is full or tx_lock is contended, TX packets from a
+> local-mode namespace net_A sit on vsock->send_pkt_queue.  Because
+> vsock_g2h_net_assign() swaps vsock_g2h_net without purging queued SKBs,
+> virtio_transport_send_pkt_work() drains them after the device moves to
+> net_B and tags the tap with vsock_g2h_net_rcu() (net_B) instead of
+> sock_net(skb->sk):
+> 
+> CPU0 (kworker)                    CPU1 (VSOCK_CMD_DEV_NETNS_SET)
+>                                   vsock_g2h_net_assign(net_B)
+>                                     vsock_g2h_net_swap(net_B)
+>                                     vsock_g2h_reset_unreachable_sk()
+> virtio_transport_send_pkt_work()
+>   skb = dequeue(send_pkt_queue)   /* skb->sk belongs to local net_A */
+>   virtio_transport_send_skb(skb)
+>     virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu())
+>       <-- taps net_A payload into net_B's vsockmon devices
+> 
+> If net_B is init_net, an unprivileged user with a global-mode userns and
+> vsockmon device can capture private TX data from net_A, and the stale
+> packets are also still transmitted to the host after the move.  Passing
+> skb->sk ? sock_net(skb->sk) : vsock_g2h_net_rcu() to
+> virtio_transport_deliver_tap_pkt() avoids cross-namespace tap delivery,
+> and dropping unreachable queued SKBs on reassignment stops stale TX
+> transmission.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
+Using sock_net(skb->sk) if available sounds reasonable to avoid the tap
+issue, will do in next rev. I don't think we have to worry about the
+queued pkts reaching the host after a net ns reassigment though... if
+the socket had access when the pkts were queued, then it is within
+policy to send them. We could add SKB purging, but this is more
+complexity with no real security win IMHO.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+pw-bot: cr
 
-- [Medium] Refactoring vm_wait_for_listener() into
-  vm_ns_wait_for_listener() makes the guest login shell run bash-only…
-- [Low] setup_home() in tools/testing/selftests/vsock/vmtest.sh adds
-  `chmod -R a+rX ${TEST_HOME}/ynl` and `chmod 755 ${TEST_HOME}`.
-- [Low] Three new negative checks reduce to "the host did not receive the
-  string TEST": test_ns_guest_local_connect_to_host_fails,…
-- [Low] vm_reset_g2h() runs `vm_ns_assign_g2h "init_ns" "" &>/dev/null`,
-  and no caller checks its status, so a failed reset of the guest's…
-- [Low] The ynl CLI calls that assign the device are not redirected, so
-  cli.py output goes to the script's stdout, which is the KTAP result…
-- [Low] vm_ns_start() writes "local" to the guest init_net's
-  /proc/sys/net/vsock/child_ns_mode, which is write-once…
+> 
+> [ ... ]
+> 
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index 027fe41c676aa..c8049dd80cbcd 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> 
+> [ ... ]
+> 
+> > @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+> >  	if (unlikely(!t_ops))
+> >  		return -EFAULT;
+> >  
+> > +	if (!vsock_g2h_reachable_sk(vsk))
+> > +		return -ENETUNREACH;
+> > +
+> >  	src_cid = t_ops->transport.get_local_cid();
+> >  	src_port = vsk->local_addr.svm_port;
+> >  	if (!info->remote_cid) {
+> 
+> [Severity: Medium]
+> Can a socket reset to TCP_CLOSE by a namespace move resume sending
+> control packets if the g2h device is later moved back to a reachable
+> namespace?
+> 
+> vsock_g2h_reset_unreachable_sk() sets sk->sk_state = TCP_CLOSE while
+> leaving sock->state as SS_CONNECTED.  Once the device is reassigned back
+> to init_net (or another namespace reachable by vsk),
+> vsock_g2h_reachable_sk() returns true again, so callers that do not check
+> sk->sk_state, such as vsock_shutdown() or
+> virtio_transport_notify_set_rcvlowat(), pass this guard and transmit
+> VIRTIO_VSOCK_OP_SHUTDOWN or VIRTIO_VSOCK_OP_CREDIT_UPDATE to the host
+> from the dead socket.
 
---
+This is also true of unplug/plug. This should be a separate fix for the
+shutdown/credit update paths.
 
-selftests/vsock: test the guest vsock device network namespace
+> 
+> [ ... ]
+> 
+> > @@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
+> >  	if (virtio_transport_space_update(child, skb))
+> >  		child->sk_write_space(child);
+> >  
+> > -	vsock_insert_connected(vchild);
+> > +	if (!vsock_maybe_set_connected(vchild)) {
+> > +		release_sock(child);
+> > +		/* Only reached for g2h, whose send_pkt() ignores the netns. */
+> > +		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
+> > +		sock_put(child);
+> > +		return -ENETUNREACH;
+> > +	}
+> > +
+> >  	vsock_enqueue_accept(sk, child);
+> >  	virtio_transport_send_response(vchild, skb);
+> 
+> [Severity: Medium]
+> Should virtio_transport_recv_listen() check the return value of
+> virtio_transport_send_response()?
+> 
+> If a g2h namespace assignment lands after vsock_maybe_set_connected()
+> releases vsock_table_lock, the sweep resets child to TCP_CLOSE and the
+> new reachability check in virtio_transport_send_pkt_info() makes
+> virtio_transport_send_response() fail with -ENETUNREACH:
+> 
+> CPU0 (rx_work)                    CPU1 (VSOCK_CMD_DEV_NETNS_SET)
+> virtio_transport_recv_listen()
+>   vsock_maybe_set_connected(vchild)
+>     /* TCP_ESTABLISHED, linked,
+>        vsock_table_lock released */
+>                                   vsock_g2h_net_assign()
+>                                     vsock_g2h_net_swap()
+>                                     vsock_g2h_reset_unreachable_sk()
+>                                       child->sk_state = TCP_CLOSE
+>   vsock_enqueue_accept(sk, child)
+>   virtio_transport_send_response()
+>     -> -ENETUNREACH (ignored)     <-- no OP_RESPONSE or OP_RST sent
+> 
+> Because the error is ignored, the host gets neither OP_RESPONSE nor
+> OP_RST and hangs until connect_timeout expires, while accept() wakes up
+> to return the dead child socket as SS_CONNECTED.  Sending
+> virtio_transport_reset_no_sock() when virtio_transport_send_response()
+> fails and avoiding enqueuing a reset child would prevent the peer from
+> hanging.
 
-This adds vmtest.sh tests that assign the guest vsock device to a network
-namespace. They cover assigning from inside the ns and by PID, the initial
-ns losing access, the device staying pinned after the ns is deleted, and
-old connections losing the device. The tests drive the device through
-ynl's cli.py, which is shipped via TEST_FILES and copied into the guest
-under /root/ynl.
+This is expected, since it is the same behavior as if device unplug
+occurred in the same window. The peer will eventually timeout. We could
+modify the handling of virtio_transport_send_response()'s failure to
+attempt reset_no_sock(), but I'm not sure its really worth the
+complexity when peer timeout ends up in the same end state as OP_RST
+would.
 
-> diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> index 310dfc2a39ad5..bc5c84187648b 100755
-> --- a/tools/testing/selftests/vsock/vmtest.sh
-> +++ b/tools/testing/selftests/vsock/vmtest.sh
-
-[ ... ]
-
-> @@ -401,6 +478,19 @@ setup_home() {
->  	mkdir -p "$(dirname "${SSH_KEY_PATH}")"
->  	ssh-keygen -t ed25519 -f "${SSH_KEY_PATH}" -N "" -q
->  	cp "${VSOCK_TEST}" "${TEST_HOME}"/vsock_test
-> +
-> +	mkdir -p "${TEST_HOME}"/ynl
-> +	if [[ -r "${YNL_CLI}" ]]; then
-> +		cp "${YNL_CLI}" "${TEST_HOME}"/ynl/
-> +		cp -r "${YNL_LIB}" "${TEST_HOME}"/ynl/
-> +		cp "${VSOCK_SPEC}" "${TEST_HOME}"/ynl/
-> +	fi
-> +
-> +	# One of the tests runs the CLI as an unprivileged user, so the CLI
-> +	# has to be reachable by one.
-> +	chmod -R a+rX "${TEST_HOME}"/ynl
-> +
-> +	chmod 755 "${TEST_HOME}"
->  }
-
-[Severity: Low]
-This comment says one of the tests runs the CLI as an unprivileged user.
-In this patch, though, every cli.py call goes through vm_ssh as root. Is
-the comment about a later patch?
-
-The next patch in the series, "selftests/vsock: test the netns assign
-privilege checks", adds test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails.
-That test runs cli.py as uid 65534 via setpriv and needs these permissions
-on /root and /root/ynl. With the whole series applied, the comment and the
-chmods are correct.
-
-Could the comment and the chmods move into that patch instead?
-
-Also, 0711 on TEST_HOME would be enough for uid 65534 to reach /root/ynl.
-That said, 0755 exposes nothing sensitive, since the private key stays
-0600.
-
-[ ... ]
-
-> +# Create a local mode namespace in the VM and echo the pid holding it open.
-> +vm_ns_start() {
-> +	local ns=$1
-> +	local initns
-> +	local nspid
-> +	local newns
-> +	local i
-> +
-> +	local mode=/proc/sys/net/vsock/child_ns_mode
-> +
-> +	if ! vm_ssh "${ns}" -- "echo local > ${mode}" &>/dev/null; then
-> +		return
-> +	fi
-
-[Severity: Low]
-This isn't a bug today, but child_ns_mode is write-once. Writing a
-different value later returns -EBUSY:
-
-net/vmw_vsock/af_vsock.c:vsock_net_child_mode_string() {
-    ...
-		if (!vsock_net_set_child_mode(net, new_mode))
-			return -EBUSY;
-    ...
-}
-
-The ns_guest_* tests run in the shared VM, so the guest init_net's
-child_ns_mode stays "local" for the rest of that VM's lifetime. Nothing
-can restore it.
-
-None of the current shared-VM tests create guest namespaces that expect
-global mode, so nothing breaks now. Would a short comment here help anyone
-who later adds a shared-VM test that expects global child namespaces?
-
-[ ... ]
-
-> +vm_ns_assign_g2h() {
-> +	local ns=$1
-> +	local nspid=$2
-> +
-> +	vm_ns_exec "${ns}" "${nspid}" "python3 /root/ynl/cli.py --no-schema \
-> +		--spec /root/ynl/vsock.yaml --do dev-netns-set"
-> +}
-
-[Severity: Low]
-Does the cli.py reply end up in the KTAP result stream here? For a --do
-operation, cli.py always prints the reply:
-
-tools/net/ynl/pyynl/cli.py:main() {
-    ...
-            reply = ynl.do(args.do, attrs, args.flags)
-            output(reply)
-    ...
-}
-
-Five tests call this as "if ! vm_ns_assign_g2h ..." without redirecting
-stdout. test_ns_guest_assign_g2h_netns_by_pid_ok() also calls cli.py
-directly through vm_ssh with no redirection.
-
-The test functions run via eval without redirection, and check_result()
-prints the "ok N name" lines to the same stdout. So a reply line such as
-{'netns-id': 0} would land among the result lines.
-
-vm_reset_g2h() below redirects the same call with &>/dev/null. Should the
-other call sites redirect too, or send the output through log_host?
-
-> +
-> +vm_reset_g2h() {
-> +	vm_ns_assign_g2h "init_ns" "" &>/dev/null
-> +}
-
-[Severity: Low]
-If moving the device back to init_net fails, nobody notices: both the
-status and the output are discarded, and no caller checks the return
-value.
-
-In test_ns_guest_assign_g2h_netns_pins_ns_ok() the holder is already gone
-when this runs. This call is then the only thing that drops the pinned
-netns.
-
-The only realistic failures are ssh or python errors, because
-vsock_g2h_net_swap() just swaps the pointer and the tracker. Each
-following ns_guest_* test also reassigns the device first. A test that
-depends on init_net would fail visibly rather than pass.
-
-Would it still be worth logging a failed reset with log_host, so the
-later failure is easier to diagnose?
-
-[ ... ]
-
-> @@ -564,17 +730,33 @@ wait_for_listener()
->  	done
->  }
->
-> -vm_wait_for_listener() {
-> +# Runs in the guest's initial namespace when <nspid> is empty.
-> +vm_ns_wait_for_listener() {
->  	local ns=$1
-> -	local port=$2
-> -	local protocol=$3
-> +	local nspid=$2
-> +	local port=$3
-> +	local protocol=$4
-> +	local nsenter=
-> +	local args
-> +
-> +	[[ -n "${nspid}" ]] && nsenter="nsenter -t ${nspid} -n"
-> +	args="${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}"
->
->  	vm_ssh "${ns}" <<EOF
->  $(declare -f wait_for_listener)
-> -wait_for_listener ${port} ${WAIT_PERIOD} ${WAIT_PERIOD_MAX} ${protocol}
-> +export -f wait_for_listener
-> +${nsenter} bash -c "wait_for_listener ${args}"
->  EOF
->  }
-
-[Severity: Medium]
-vm_ssh() runs ssh with no remote command here, so the guest root's login
-shell reads this heredoc. Before this change, the heredoc held only the
-declare -f body and a plain call, which a POSIX sh can run. export -f is
-bash-only.
-
-If root's login shell in the guest is dash or busybox ash, does export -f
-fail and skip the wait entirely? In dash, an error in a special builtin
-makes the non-interactive shell exit. Even without that, bash -c would not
-see the unexported function.
-
-wait_for_listener() always returns 0, and no caller checks the result, so
-this would fail silently.
-
-vm_wait_for_listener() now goes through this path as well. The existing
-callers would also lose their guest listener synchronization, and their
-connects would race the listener.
-
-vm_ns_stop() also feeds a "for ((i = 0; ...))" loop to the same login
-shell.
-
-Would it be safer to name bash explicitly, as host_wait_for_listener()
-does?
-
-		ip netns exec "${ns}" bash <<-EOF
-
-[ ... ]
-
-> +# Send a string from the guest to a host listener and leave what the host
-> +# received in <outfile>.
-> +guest_send_to_host() {
-> +	local ns=$1
-> +	local nspid=$2
-> +	local port=$3
-> +	local outfile=$4
-> +	local cmd="echo TEST | socat -u STDIN VSOCK-CONNECT:2:${port}"
-> +	local pid
-> +
-> +	socat -u VSOCK-LISTEN:"${port}" STDOUT > "${outfile}" 2>/dev/null &
-> +	pid=$!
-> +	host_wait_for_listener "${ns}" "${port}" "vsock"
-> +
-> +	vm_ns_exec "${ns}" "${nspid}" "${cmd}" 2>/dev/null
-
-[Severity: Low]
-Can the negative tests that use this helper pass for the wrong reason?
-Three checks pass as long as the host did not receive TEST:
-test_ns_guest_local_connect_to_host_fails(),
-test_ns_guest_assign_g2h_netns_init_ns_connect_fails() and the first half
-of test_ns_guest_assign_g2h_netns_pins_ns_ok().
-
-	if [[ "${result}" == TEST ]]; then
-		return "${KSFT_FAIL}"
-	fi
-
-The listener wait carries no information here, since wait_for_listener()
-always returns 0. The guest socat's stderr and exit status are also
-discarded.
-
-Several unrelated failures would leave outfile empty, the same result as
-the vsock netns gating blocking the send:
-
-  - the host socat failing to bind
-  - nsenter on a stale nspid
-  - a failed ssh hop
-
-The positive tests use the same plumbing and would catch a broken setup.
-The existing negative tests in this file also follow this convention.
-
-Would checking the guest socat's exit status or error (for example
-ENETUNREACH) make each negative verdict hold up on its own?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-vsock-guest-ns-v9-0-6b4dce2b822a%40meta.com
+Best,
+Bobby
