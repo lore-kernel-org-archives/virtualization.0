@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502792;
-	b=GFgejE/q9dSud2F2cKhIjdkYCEHEIPlbhAinmY1KiIgatq1dbaiyWF7IUbduZH41XvHd
-	 5aipmw4U1hkT4gFn8q2cjgZyAIp8iboVKsFo+9kT6lb8N0q26sRQC/ZhixHCCUsZd3lgC
-	 F0J64m9CLj22Q/qiESrHMx/9ydxxxcmwnWl43T4WWCre5q781kDgH9rHiH5Wjpfues7Gy
-	 Z6n1oWYwTgeFCp6IIKD0kYG4gpyrbd8+DlkWL7fOqXAJTHurwg/4H7y2AftyNAocOAu99
-	 xpeJCLU3n5NlWkSB+f9PsGEk/bt9mESDOOEmA49mEnKCMWxik9ZuksNETTSsmOTYyGQ==
+	t=1797502799;
+	b=BhgtLvjFMOHzKdifKArr8K0sb/TzvcmL4AnKUk4VvobOc+xtHUbA66q0wQ3Vm4Dvixmr
+	 xeAHRoYiL+zCP3ljRUv48OyKajiRVp36weS/rRwtClE1TTZ1wDp845ky9XB+88t7a0i8f
+	 nrQg8tZ1veepaRumh4Y2kMjf4lBFRBNQr59i3fbdPzsBW4r0vpyQ0NMyQ53Gq+28ys+6E
+	 2W6/zRT3zniqol2QLaAbb2ytGDZpJdg+V6Pl6kh6hKQPgh0m1Pa6uu4MU982/lNWkqFyY
+	 lYTFwx8k/C+cLJMM/OABeYEe8uLCiLs448YtTQy0RDuQUtQk9ABKcKdXNSBC2ZLRZ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502799;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RJQSiu2BsZd+CE/TPnivFm2MxRQoFWx2rep1opwFs08=;
-	b=PbB8vTZhiY8+pXwGXJcpm69Xegu4aXwcNzgwfJEwxyNpcdPumazNdzEJvCGHg17xa8pF
-	 zYlMa9UARPmrjreGrq3reIXoy6PFL3LBJPN8qEYwzbQCJWJ74tmzv/7vx06E88b2A8BvG
-	 n585Dhw1vkM1cWLWqLoR1My/4AWLNt2/EW50pTrTIO38KlpOML5dCtbTJf3JARcfFKEbc
-	 CQK4jpI/dz3MlH2dydagohZDOTnkk0VHc5puEGteOqGTVYqamQMdQzK+Kfr3RsVY3dUR0
-	 ixj92gWKm1HZc0GpVq2DboU0zUHr0RKXGYjGVEETuFMlCZNL3y00gVCDJCOs8xvHLUA==
+	bh=/PlVZ8Dok1wBZm1r5CC0xgHaw8mtGzVAXFhz31ev11E=;
+	b=hFJeG0blPVUGtjzhWjWzh3orrJoucwvTRaL9oYu5kEs966CVMDXUpRVyhUVrIizM4g8e
+	 2Nmqu0N0JusQMUtLbv4QEqKej3UE11WT3/a+WU7pmptlAmbH1+LHJXdwJ1nkRHbTmbrI+
+	 yfGcaO3XGdkCHsLD+O74dPx6Acpv1KgJczGsUm+9aO/ZGwR0D8zktDIN952MyJaWqXusj
+	 9D9Jm3k6X1MzGSibmCI/qw5c5eB1Q6jf2DdM/tiSuiUWZlKKM+O/Ku5RK3aSIDqmVC+1f
+	 HLrgUyORlecXW2QN1zr8nT2xWlGtllywzsiUv80zv5N73T8sa3kn+0jh66sNgw7t0Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfUZ0wsa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz1Elku8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84413606A334;
-	Thu, 17 Dec 2026 10:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7421606A33C;
+	Thu, 17 Dec 2026 10:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfUZ0wsa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B6AE1F01567;
-	Thu, 17 Dec 2026 10:19:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dz1Elku8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8411F01565;
+	Thu, 17 Dec 2026 10:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502792;
-	bh=RJQSiu2BsZd+CE/TPnivFm2MxRQoFWx2rep1opwFs08=;
+	s=k20260515; t=1797502799;
+	bh=/PlVZ8Dok1wBZm1r5CC0xgHaw8mtGzVAXFhz31ev11E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mfUZ0wsadRTw05HBLzrjLEjELoFE5fs4GDeFBioy+0pRfDWMvs3Lov5k21YJ0K2X1
-	 7yE9iDjXtiC3MYwgJYf1sxwMGXX1PQp1N52qdbuJojZaDWE9eEYpa3yOPdVY3oOEei
-	 QHxf8EJJ9nlP4eRO7NXeNPEk3RSbNeKA3XDcUAtWGZ5ixjrcvrPt9LVFc0MbJHBtKT
-	 VwqJSXCzYXyO6SxEZ61kbaYJmQFUGjnnBhN+0/w19Rl5dLheKPQd5jwIj9RjeJpExG
-	 he//+/NH2MY7UboYxVVtKimZBMTXutGkmLlBA4esCzUOlEfJrE1aIDbuzk0OyKBi8I
-	 bOxzJEs09grzg==
-Message-ID: <sashiko-outbox-274982@kernel.org>
+	b=Dz1Elku8pWYT1OSNGxIgSnwFDgOseSP9aJMn9zN4gBxdKW5hIJbC2WXAECmyhZpIs
+	 rInrGW/lpjKL4LIHa2UF2LasgsfjB5b425SfYzx0NHtplZGB2tDj93vo5OIl40BifX
+	 B8JA2UJYdgaHQg1yqE9ItO6CY4QlvvSDj/lqUhGTVA/VCb9gNXTN9Xsi+1OIgBsNeF
+	 h0Aic6tr323TW5JBJghDKzVsUO5noNEy1vIcPvmkVnbwGyaTBTNISkFeStXPAAOlvZ
+	 vzJgBoTe1kwWiqjiWafvGTaMShp5Oe3pXE9NaiJE4x6fiDJh/2cmzJRZ6RvvC0IicB
+	 awdFXG4897MfQ==
+Message-ID: <sashiko-outbox-274994@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 10/40] nitro_enclaves: Add NE_CREATE_VM2 with a
- launch flag word
+Subject: Re: [PATCH v2 22/40] nitro_enclaves: Expose slot pool state under
+ sysfs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -55,9 +55,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
+In-Reply-To: <051de8133bf8a687c842d6d5a6d9246cca073fc1.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <988d9332a9e21acffbfb3d19537233900e454fa1.1797067767.git.graf@amazon.com>
+ <051de8133bf8a687c842d6d5a6d9246cca073fc1.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -69,86 +69,247 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:50 +0000
+Date: Thu, 17 Dec 2026 10:19:58 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nitro_enclaves: duplicated locking and dispatch logic in
-  ne_ioctl()
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] nitro_enclaves: 0444 slot_pool sysfs files starve
+  ne_mutex_lock_idle()
+- [Medium] nitro_enclaves: limit_store() violates no-op ABI and command
+  ordering
+- [Medium] nitro_enclaves: cross-section page arithmetic in
+  ne_slot_pool_mem_donate()
+- [Medium] nitro_enclaves: limit_store() holds enclaves_list_mutex
+  across pool growth
+- [Low] nitro_enclaves: slot_pool ABI docs and comment contradict v2
+  sysfs visibility
+- [Low] nitro_enclaves: NE_SLOT_POOL_ATTR locks enclaves_list_mutex for
+  static fields
 --
 
-commit 5336b5505ca434ce23d399a4ef95317a52ff2591
+commit e68ceda87bc3bdc41b79f08fd832309309001165
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_CREATE_VM2 with a launch flag word
+nitro_enclaves: Expose slot pool state under sysfs
 
-This commit adds the extensible NE_CREATE_VM2 ioctl accepting a launch
-flags word alongside the returned slot_uid, rejecting any non-zero flags
-with -NE_ERR_INVALID_FLAG_VALUE for now.
+This commit exposes the Nitro Enclaves slot pool configuration, donation
+state, and in-use count under a new slot_pool/ sysfs group on the misc
+device, and allows root to grow the pool by writing to slot_pool/limit.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
-ro_enclaves/ne_misc_dev.c
-> index 3aa63c09434ed..9b0b31ab6214d 100644
-> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> diff --git a/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_e=
+nclaves b/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclav=
+es
+> index c549364353186..7e70ec25151aa 100644
+> --- a/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
+> +++ b/Documentation/ABI/testing/sysfs-devices-virtual-misc-nitro_enclaves
+> @@ -74,3 +74,162 @@ Description:
 
 [ ... ]
 
-> @@ -2750,7 +2760,44 @@ static long ne_ioctl(struct file *file, unsigned i=
-nt cmd, unsigned long arg)
->  		if (ne_pci_dev) {
->  			rc =3D mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
->  			if (!rc) {
-> -				rc =3D ne_create_vm_ioctl(ne_pci_dev, slot_uid);
-> +				rc =3D ne_create_vm_ioctl(ne_pci_dev, 0, slot_uid);
-> +				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-> +			}
-> +		}
-> +
-> +		up_read(&ne_devs.lock);
-> +
-> +		return rc;
-> +	}
-> +	}
-> +
-> +	/* Extensible Argument ioctls */
-> +	switch (NE_EA_IOCTL(cmd)) {
-> +	case NE_EA_IOCTL(NE_CREATE_VM2): {
-> +		struct ne_create_vm_args args;
-> +		struct ne_create_vm_args __user *uargs =3D (void __user *)arg;
-> +		unsigned int usize =3D _IOC_SIZE(cmd);
-> +		struct ne_pci_dev *ne_pci_dev;
-> +		int rc;
-> +
-> +		if (usize < offsetofend(struct ne_create_vm_args, slot_uid))
-> +			return -EINVAL;
-> +
-> +		rc =3D copy_struct_from_user(&args, sizeof(args), uargs, usize);
-> +		if (rc)
-> +			return rc;
-> +
-> +		rc =3D down_read_killable(&ne_devs.lock);
-> +		if (rc)
-> +			return rc;
-> +
-> +		rc =3D -ENODEV;
-> +		ne_pci_dev =3D ne_devs.ne_pci_dev;
-> +		if (ne_pci_dev) {
-> +			rc =3D mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
-> +			if (!rc) {
-> +				rc =3D ne_create_vm_ioctl(ne_pci_dev, args.flags,
-> +							&uargs->slot_uid);
->  				mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
->  			}
->  		}
+> +		granularity
+> +			size in bytes of one donation to the record pool, or 0
+> +			where the driver turned the geometry the device reported
+> +			down
+
+[ ... ]
+
+> +		-EOPNOTSUPP
+> +			the number is smaller than the number read, or the
+> +			device takes no donation. The device is never told to
+> +			give a slot's worth of memory back, so the pools do not
+> +			shrink
 
 [Severity: Low]
-Can the locking and dispatch sequence for ne_devs.lock,
-ne_pci_dev->enclaves_list_mutex, and ne_create_vm_ioctl() be shared
-between NE_CREATE_VM and NE_CREATE_VM2 instead of duplicating it?  Moving
-the device lookup and locking into a helper (or into ne_create_vm_ioctl()
-itself) avoids keeping two copies in sync in ne_ioctl().
+Do these ABI descriptions still match the v2 visibility rules?
+
+When ne_slot_pool_read_geometry() rejects the device geometry it clears
+slot_pool_max to 0, and ne_slot_pool_group_visible() hides the entire
+slot_pool/ directory whenever slot_pool_max is 0.  As a result, granularity
+never exists to read 0, and writing limit cannot return -EOPNOTSUPP for a
+device that takes no donation.
+
+Meanwhile, ne_slot_pool_donate_base() can return -EOPNOTSUPP when
+NE_SLOT_POOL_BASE_SIZE is zero or not page-aligned, which is not documented
+here.  Separately, the block comment above NE_SLOT_POOL_ATTR in
+drivers/virt/nitro_enclaves/ne_pci_dev.c states that the sysfs files report
+"which allocator served them", though none of the attributes report an
+allocator.
+
+> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
+o_enclaves/ne_pci_dev.c
+> index 3c16c0b7811f7..d2dbad05a6ee8 100644
+> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+
+[ ... ]
+
+> @@ -1360,6 +1362,204 @@ static void ne_slot_pool_release(struct pci_dev *=
+pdev)
+
+[ ... ]
+
+> +#define NE_SLOT_POOL_ATTR(_name, _fmt, _expr)					\
+> +static ssize_t _name##_show(struct device *dev,					\
+> +			    struct device_attribute *attr, char *buf)		\
+> +{										\
+> +	struct ne_pci_dev *ne_pci_dev =3D ne_devs.ne_pci_dev;			\
+> +	ssize_t n;								\
+> +										\
+> +	if (!ne_pci_dev)							\
+> +		return -ENODEV;							\
+> +										\
+> +	n =3D mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);			\
+> +	if (n)									\
+> +		return n;							\
+> +										\
+> +	n =3D sysfs_emit(buf, _fmt "\n", _expr);					\
+> +	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);				\
+> +										\
+> +	return n;								\
+> +}										\
+> +static DEVICE_ATTR_RO(_name)
+> +
+> +NE_SLOT_POOL_ATTR(max, "%u", ne_pci_dev->slot_pool_max);
+> +NE_SLOT_POOL_ATTR(granularity, "%u", ne_pci_dev->slot_pool_gran);
+> +NE_SLOT_POOL_ATTR(base_size, "%u",
+> +		  ioread32(ne_pci_dev->iomem_base + NE_SLOT_POOL_BASE_SIZE));
+> +NE_SLOT_POOL_ATTR(base_donated, "%d", !!ne_pci_dev->slot_pool_base_page);
+> +NE_SLOT_POOL_ATTR(gran_donated, "%u", ne_pci_dev->slot_pool_meta_nr);
+> +NE_SLOT_POOL_ATTR(in_use, "%u", ne_slot_pool_in_use(ne_pci_dev));
+
+[Severity: High]
+Can unprivileged readers of these 0444 attributes starve ne_mutex_lock_idle=
+()
+and hang enclave teardown or driver unbind?
+
+ne_enclave_release() and ne_pci_dev_detach_enclaves() (called from
+ne_pci_remove() and ne_pci_shutdown() before misc_deregister() removes the
+sysfs files) acquire enclaves_list_mutex via ne_mutex_lock_idle(), which
+polls mutex_trylock() every 10 ms without joining the wait queue or setting
+MUTEX_FLAG_HANDOFF.
+
+Concurrent unprivileged threads looping on reads of these 0444 files call
+mutex_lock_killable() and can pass enclaves_list_mutex ownership between
+themselves via optimistic spinning and handoff, starving
+ne_mutex_lock_idle().  In addition, base_size_show() issues a live ioread32=
+()
+MMIO read while holding the mutex, letting any local user widen the mutex
+hold window and trigger unbounded hypervisor MMIO VMEXITs.
+
+[Severity: Low]
+Is enclaves_list_mutex needed for max, granularity, and base_size?
+
+slot_pool_max and slot_pool_gran are set once during ne_pci_probe() before
+misc_register(), and base_size reads a hardware register that
+enclaves_list_mutex does not synchronize.  Taking enclaves_list_mutex here
+causes reads of these attributes to stall for up to 10 minutes
+(NE_FREE_TIMEOUT_MSECS) while ne_enclave_release() waits on
+ENCLAVE_STOP/SLOT_FREE, or while limit_store() grows the pool.
+
+[ ... ]
+
+> +static ssize_t limit_store(struct device *dev, struct device_attribute *=
+attr,
+> +			   const char *buf, size_t count)
+> +{
+> +	struct ne_pci_dev *ne_pci_dev =3D ne_devs.ne_pci_dev;
+> +	struct ne_pci_dev_cmd_reply cmd_reply =3D {};
+> +	u16 target;
+> +	ssize_t rc;
+> +
+> +	if (!ne_pci_dev)
+> +		return -ENODEV;
+> +
+> +	rc =3D kstrtou16(buf, 0, &target);
+> +	if (rc < 0)
+> +		return rc;
+> +
+> +	rc =3D mutex_lock_killable(&ne_pci_dev->enclaves_list_mutex);
+> +	if (rc)
+> +		return rc;
+> +
+> +	rc =3D ne_slot_pool_limits(ne_pci_dev->pdev, &cmd_reply);
+> +	if (rc < 0)
+> +		goto unlock;
+> +
+> +	if (target < ne_slot_pool_effective_limit(&cmd_reply)) {
+> +		rc =3D -EOPNOTSUPP;
+> +		goto unlock;
+> +	}
+> +
+> +	rc =3D ne_slot_pool_grow(ne_pci_dev->pdev, target);
+> +	if (rc < 0)
+> +		goto unlock;
+> +
+> +	rc =3D count;
+> +unlock:
+> +	mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
+> +
+> +	return rc;
+> +}
+
+[Severity: Medium]
+Can writing the current limit value still trigger a base donation instead of
+being a no-op?
+
+When probe-time base donation fails, ne_pci_probe() still registers the misc
+device with slot_pool_base_page left NULL.  If an admin writes 0 when the
+effective limit is 0, limit_store() falls through to ne_slot_pool_grow(),
+which calls ne_slot_pool_donate_base() unconditionally before checking
+effective < target.  That either donates the base run or fails with an erro=
+r,
+violating the ABI guarantee that writing the number already read donates
+nothing and succeeds.
+
+Conversely, if the device rejects SLOT_POOL_GET_LIMITS until the base run is
+donated, calling ne_slot_pool_limits() before ne_slot_pool_grow() prevents
+recovering from a failed probe-time base donation.  Checking
+target > slot_pool_max and short-circuiting target =3D=3D effective would a=
+lso
+avoid redundant SLOT_POOL_GET_LIMITS commands.
+
+[Severity: Medium]
+Now that limit_store() makes ne_slot_pool_grow() reachable, does the direct
+struct page pointer arithmetic in ne_slot_pool_mem_donate() break on
+CONFIG_SPARSEMEM without CONFIG_SPARSEMEM_VMEMMAP?
+
+drivers/virt/nitro_enclaves/ne_pci_dev.c:ne_slot_pool_mem_donate() {
+    ...
+		run->page =3D page + head_pages;
+		run->nr_pages =3D run_pages;
+
+		if (head_pages)
+			ne_contig_free_run(cma, page, head_pages);
+
+		if (tail_pages)
+			ne_contig_free_run(cma, run->page + run_pages,
+					   tail_pages);
+    ...
+}
+
+NITRO_ENCLAVES can be built on X86_32 with CONFIG_SPARSEMEM, where
+CONFIG_SPARSEMEM_VMEMMAP is disabled and struct page arrays are only
+contiguous within a single section (64 MiB non-PAE or 512 MiB PAE).  Since
+ne_slot_pool_mem_donate() allocates a 256 MiB CMA span, adding head_pages or
+run_pages directly to struct page * can cross a section boundary and pass an
+invalid struct page pointer to cma_release() -> __page_to_pfn(), causing an
+out-of-bounds read or silently leaking the tail pages and donated run.  Usi=
+ng
+nth_page() avoids this.
+
+[Severity: Medium]
+Should enclaves_list_mutex be held across the entire ne_slot_pool_grow()
+loop?
+
+Each iteration in ne_slot_pool_grow() can allocate and zero a 256 MiB CMA
+span and issue synchronous PCI commands.  Because enclaves_list_mutex is
+shared with enclaves_list, holding it for the full growth stalls
+ne_event_work_handler() (delaying MSI-X out-of-band events for all running
+enclaves), NE_CREATE_VM/NE_CREATE_VM2, and ne_enclave_release() for seconds
+to minutes.  Separating slot-pool locking from enclaves_list_mutex and
+allocating/zeroing runs outside the lock would avoid stalling active
+enclaves during runtime pool growth.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D10
+t.graf@amazon.com?part=3D22
