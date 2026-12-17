@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516113;
-	b=HrTIXzUF/uF/Q7PfXR6oM2IWisB10AGbLflcUNzq08V4aS/+tSwiGekOyad1nBqzDZAV
-	 1qRQbYABXoT8wsCpqRnvN4AFy+QXGuROlhUDCoLBbLzJAmVxAGpGPaMkAS1c87TOMXO2o
-	 iAdsyy6ay96DQ8pEdtRFqtoQ7OrIzghWK88mMbpnf4i8XL4WRmOSd+1Ceee6Ji1BU1CEd
-	 47eR3JJhPl3urMF/IRQ6Piq7qRllcJ1TVOqe+IXUaXIsuodfYeKeitMw7ZIBmSoqvdMId
-	 5RULrl7YjH9kqoo9ZjGdIry7jujXVu+uNNH5HI9UHroUaUgshPC8pCJzDYXKwR1DFxw==
+	t=1797516754;
+	b=O8s/oZb85+v9v7qf18DFDewkBUcpAwV/ZJK28wUrxNYSKgM7XTKb0bAc/L66pXP9ofTV
+	 lEcXExzQKEQ2ANxFtz1urZEy37XW3s4cfTaIFcyEJZSPG69wQ/yjcNBWf2qLIqZ2GqS01
+	 fZ3d2RTErH9bgwdF2j1gwrR+3VNYfAgM2ONBzK4buW7E9tKczZX9MxCWvSOGvbrL+gAWf
+	 BPJJ73+Ewd5yaCu9sv+LAFWFA9pORaT8njbdNdUXeE8A6ry2k4sZKcmoWjyJfJ+dpq/4Z
+	 sDt6+y8ceYtf6Dr6o/asicIKcshbod0vXC5Mx3NjLzM/pV9ZFkuTD0FX270EFLZfgPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516754;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TKMsjclrOnvXeI7mb5+WuJUfJJg6i6mPLM/01HMv/LQ=;
-	b=kxSGB5Gu91mfe1kD51dbAka+Oog9zP2fchyK69aSt/P1ldhyYItkSs9tpwmw1NP5eKG4
-	 SCTN3AjvF40ugoek4gEZJolswGg3ndNUTCvVr23EXDPfB8nP6yEen2qQ3EiwNf6aUwh0j
-	 D4srE/TzE6Rfpoo6cKjrhxwT5zXW9jCb6wKmIojZnSAQKAH8QK6SntDU/WPl432vzmMa/
-	 nU7T8dE75aQh/cGEqydi2AfEXs0qa25EKPfZoF7H7lE+PrWwgWcxczcLNbhbpFA6np9hN
-	 uOxZixbJih7JrQsP10Okp80MiDr2ynMj6jV2ilBzgNXIQ7o033nhDfuDx1bj7hTuuuQ==
+	bh=UJovk4lNWQppg3DdsYGSw+wovdBz1H/z7cpIYU7D2hg=;
+	b=fX2pgo//UE07JpQbWKxSQHr7EMKubT3nQMhzSU/Ctn1AC9kF6tYRDIZ3UE4i189sR5r3
+	 fBcaZdO343gMjldi9XpnXoDXnPBeeAA8svBFoGbW7mZ18yvyqytnIhkvmEONbzjwliVj/
+	 7WypjcnJWparWCMK9QU2/OcHH3TPtnwc2J28/68v6CILuxLhsB9LBOjpa+LKIivEJgNF8
+	 Y9dKxAGCl26+alw6G61ZKCpXujeA0aH3ls749foN91TOKJxIoSsP0Sf/Ddw3HcWJM3Ij8
+	 RsyQVGsVwasyDmjs89OFJ+eO7kETC/gMwM+bci0aNDIWTheAeQ0wcQ/k6gwq5zCUfag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AK3WRCtH;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ED223606A323
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 14:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED223606A323
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D5OGWU41;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7BC87606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 14:12:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC87606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=AK3WRCtH
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=D5OGWU41
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=AK3WRCtHIZeOdBfLiq7o4yUG6reYnQC26W/VLAZZ7CUx4CNmrwWamlxXIa52lzBk78L+eL4sB39ni
-	 Kt5z+JwJCsgmKqfdsv85Aoe0Xfsf2BNwzeBXPQj7u/bVAIBu5MUmfD4nCklT6SwMo3VAam0b+I9JKy
-	 8bfrTEw6lG6P72C0=
+	b=D5OGWU41JpOl+SnzUYT6D+31dk4gd+xcxNpLQmzYea1P4gPIrHpU9ZSl6RR/G/hcwNnjRdEtNCWmh
+	 J4hZgbdIEyKuWckM7mK+GkxXsJHmVIRZWAhn1N8WCskE86ebWGB/MeX/8+E8JWxcbk+Si7y2z0crKH
+	 klZGg2JUSFtgxVKc=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b23eb450e5-f9f96;
-	Thu, 17 Dec 2026 22:01:41 +0800 (CST)
-X-RM-TRANSID:2ee16b23eb450e5-f9f96
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b23edcc3e0-bdd63;
+	Thu, 17 Dec 2026 22:12:29 +0800 (CST)
+X-RM-TRANSID:2ee86b23edcc3e0-bdd63
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b23eb3b38d-06762;
-	Thu, 17 Dec 2026 22:01:41 +0800 (CST)
-X-RM-TRANSID:2ee26b23eb3b38d-06762
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b23edc5a8f-b7705;
+	Thu, 17 Dec 2026 22:12:29 +0800 (CST)
+X-RM-TRANSID:2ee76b23edc5a8f-b7705
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: Paolo Abeni <pabeni@redhat.com>
+To: David Laight <david.laight.linux@gmail.com>
 Cc: Jason Wang <jasowangio@gmail.com>,
 	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -66,14 +66,14 @@ Cc: Jason Wang <jasowangio@gmail.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	"Michael S. Tsirkin" <mst@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	David Laight <david.laight.linux@gmail.com>
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
 Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
-Date: Thu, 17 Dec 2026 06:01:30 -0800
-Message-ID: <20261217140132.17111-1-yanhaishuang@cmss.chinamobile.com>
+Date: Thu, 17 Dec 2026 06:12:21 -0800
+Message-ID: <20261217141222.17182-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <f1ebbb11-0556-4a83-882c-b5890ce097a2@redhat.com>
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com> <willemb.1b75332dc151b@google.com> <f1ebbb11-0556-4a83-882c-b5890ce097a2@redhat.com>
+In-Reply-To: <20261217103206.556b7e76@pumpkin>
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com> <20261217103206.556b7e76@pumpkin>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,20 +86,9 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/17/26 10:31, Paolo Abeni wrote:
-> this looks like net-next material, am I correct?
+On Thu, 17 Dec 2026 10:32:06 +0000, David Laight wrote:
+> There is no point using unlikely() there.
 
-Yes, I will send v3 to net-next.
-
-> Also sashiko noted a potential behavior change/regression:
->
-> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com
->
-> which looks avoidable.
-
-Agreed. v3 keeps the existing -ENOMEM handling, so only -EINVAL and
--EFAULT from vhost_net_build_xdp() change behaviour.
-
-pw-bot: cr
+Right, dropped in v3. Thanks.
 
 
