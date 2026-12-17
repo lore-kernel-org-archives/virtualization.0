@@ -1,108 +1,95 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499504;
-	b=rplA6E/R6ud/jhAOKXK3nmJ1HlM7wxVcedsxIaU//7+qhNmRZC9DgT+cFmlhNjAtoRNx
-	 0q03+1BI4hfxZuvyBrEO0NcZ8h0sMM8IyP6R/hsx6AhZ2OUbhzlpoLNMDm51QQRG7p0YR
-	 GfxdVAxrQOhYuCU9ZZgxAm1t4qaCkeP6Uo0Kw9JVWGJBvpgU8bSHMWwnbwdPtXdGeEg2j
-	 yaVsrp/Rmuc4OfWDpJ2vV8G0zFRMogBN4o6bu6nCwoyGmnOiZIkajLfAxpqGYor8LbYjH
-	 h2PRexr+HRM4Rkouw5LhAmcGfvpn6f0v0kcXl8aUCvBvrLrF/wxBi1GYSTjnJ4K477w==
+	t=1797499900;
+	b=Wu448tfJVEsNcFH9z5/TRC0nJ/oOrFOuisO5lcMVGk+BP9x5fY+Vh5rvHCEKoWtJ0yuf
+	 U2lecgWMmlHsmFC5DH/2aHOXwqJiKb7X379BvWuzXN4yv1UtgMEDO+8Ixq8F9okvqAUGO
+	 UjcqXxzdYYqDwRbiEHKJIdlbo42DTekl6p3Pz3jkUnHndu13isJVuNg00lc25maWcGnTe
+	 WyDUGyUW8kThkRbQP4SNwWCMMIKocD4CCmpMDc0Yzgu8ZEemLj1JGsI8LptKfV+1EFtG7
+	 VZY8rpjJnA8Y8kdqfC+QliODeNUzx4OrwPfLuFScUPdYCef7ERyoOeAoHNQlfbjzVkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499900;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-	b=zRaTq0iz8ZWCLx9khP39XuZTJt71+WHreRDbKDZzqChxvR2/QojfbLGCgxRBZgscH8Gr
-	 g5quxCd1g1ZmkZ1UCwhxZ7ztcilus/w9tNs/qIWPEd1jKpxbNSoZnX95Q9Fwgo0NfQyVG
-	 byQGJGt3h7RF29ulkjD386pP0T+BILuOzWMIPHxMnlO2baaY0bKJSwCMgVQFoLPf5JLR8
-	 aVkFjQL5o6Xn8fBePHpcHoBnXfRQmJVtNBya/JjZzr1XqpyOnCywmEPUmcLZk5ST4QBMN
-	 kXUVeSe0xOKB1xQ7Bo5xPEVyRhZcm6OvMuHNwzw0yK1rK7zvaouKIwYYLd9w/2WLTWw==
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:From:In-Reply-To:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
+	b=OV4kXJvZJn5Sifg9AdQNnBW0xXal81s78yasMvTr4qngMmYdsRXpYKhWaH1c126jCUM2
+	 srS4Nh8Nm2tMXBbj5Y8gE9voMeS87AWUfTDIjOYAlNwUr+4jq+Y/vigXcoChx5HGmoXQn
+	 jVlXtQDDIRPEYA0rO4ly4yCapJ4O5uEuib6YCSm3bySl/NKc0TT1kpwuPhzvZ2MVUCobx
+	 McNKYXMLDisuyyQprFQEB3r5O+EmjN6oBHfXtdp/j3jBw51PSUZ6S7ByC/eggk2xm8MUA
+	 WTjuc3t9bzHvt7z4Fz0xG06sJ0Ve9lwL2vw3o1cIXJ/0ZyYVMR6D8agynNDQaZLqTcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V9VF7beF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IoNg0Xpt;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0A9606A331
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 09:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0A9606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB35606A329
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 09:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB35606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=V9VF7beF
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IoNg0Xpt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797499503;
+	s=mimecast20190719; t=1797499899;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-	b=V9VF7beFQL7L9BpoQEG7HEa/5G25ihz46hnaQ4Myzfgqb8FM1sDIoRdxdjXb63FCofGocx
-	PJqPbL7q1jjF430DKANO/2vMPOy+A5lsvln32sksrt8UQ+/BclsCfMPOR7H2uPX/Sn6riP
-	ASFl5SLu754i4pw2m8cpmIKt2QIhN1o=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+	bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
+	b=IoNg0Xpt282hkh0lcrk3BUx7AVgAIOAuBwaiH0B2huzQshKPVMZRp+hdFPT97F79ZhZk6q
+	0ekiu6rwY5IdPTmGAprU7iuoPT2YqvHaR8hVWrkHMiyTij6pharmNxH2TxwTzL3AeRVj1F
+	rdPVLiEsW5PFBrZiycX/ji3D3onEc/k=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-9-m91_xuV9O36E2Cb21Y6VAA-1; Thu, 17 Dec 2026 09:25:01 +0000
-X-MC-Unique: m91_xuV9O36E2Cb21Y6VAA-1
-X-Mimecast-MFC-AGG-ID: m91_xuV9O36E2Cb21Y6VAA_1797499500
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bca7de6f4dso5348085e9.3
-        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 01:25:00 -0800 (PST)
+ us-mta-279-rjid6IVTO62dfCHTNkWepg-1; Thu, 17 Dec 2026 09:31:35 +0000
+X-MC-Unique: rjid6IVTO62dfCHTNkWepg-1
+X-Mimecast-MFC-AGG-ID: rjid6IVTO62dfCHTNkWepg_1797499894
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-490c1867460so333801f8f.2
+        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 01:31:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499500; x=1798104300;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A6f0pDbB7V5IpY+PMo1yizA6oHDk/5J6I3VinZK3/xM=;
-        b=fXurHGdevVY5ZxAM3zzzOFeaXJJvBf4iQaIBIm9G/fAdnylvgb1D2y9QZUE9hj0xy6
-         vVkb/nw8aZo1TrRJCPxNeDZsEp3zErxb4hC2URBaLC6sa9hTxetiGlf2PRubakvyMGLX
-         jTrdGdAnQFVUN7ZMjK3JKREwzDkkf89eyhgawZHV1d5w/L3MHyznTqHQO4F76UiUYfqv
-         i5GKrqux+jrigvPMOYOvq5hwqL/Y/31tYWa1SvBpeF50rD3Tqr2lz88AnL8Xnrb28c0l
-         HqAsHbyPR384x2zA5LOkjD7nnNklSNazDF4NY/YffwAAExvBIom/r4k6lM/hhLly88qF
-         z4TQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGA2Iu9qeTkHyIpo4Wv+QEn9BDsD2hetKDqnx09JEh8sZiJ+d+Fsys6Okikwn3UXkAyRn/J9Pwhle0x7eDgA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGewOl9NiA7iw5AwLw791zGpJC9DhHeCMAoyfOfZdRY6iPySn9z
-	nesDJIYo8krYXQkwMKsE0fKep1LcdEphE1IZlYjmDn0J8Dec+1dW6UJzzGt6hdRosolgJgi6dXM
-	UboR3Ysrv/dBIw7vAiUDssZop+x+U1zo6vxpNBYqu9OBfjC8rA8N3li7/bUCXoFxkvGli
-X-Gm-Gg: AZFdTZdsXUddGPDZ6mSm20HQrhjstC/PWczV28AKXexwocLGHes0j7+YKF/wa3sxuBX
-	bcJd2704pXrPKqbZHcO9YSajfhoSfxmmQQfyUfuRyjRGCp41EIGbG6mDUjBwPLhLVqudwafdLc/
-	N9GWR6yEr6SsaOtVLDBOGwoLTNQZH3T+dVNldoHjpFGK+cfvLFkOqs6qlQi+Kgr2NWTcdrJxGk5
-	eqokTafCA1Lz0U5ynHe4pqrarrPrwhvL6KmLijDzV/jz2Z2wVAUhuXrBs+Gr5YpHve/OJjw80Gt
-	icwMdijq3FX5yjYiHk8CoeaQFQk1MZsomkWZORtkzkglrPPyWhFlpbKOoCgiZc6WmMka3KfHkFF
-	Js/+YXPPT6kXbdPlQV8EZ6DSseGsNaX/FNmTwkqbs8v6eSjxviP6O
-X-Received: by 2002:a05:600c:5247:b0:4bd:8377:c230 with SMTP id 5b1f17b1804b1-4bd9df451c4mr21313825e9.4.1797499499582;
-        Thu, 17 Dec 2026 01:24:59 -0800 (PST)
-X-Received: by 2002:a05:600c:5247:b0:4bd:8377:c230 with SMTP id 5b1f17b1804b1-4bd9df451c4mr21313285e9.4.1797499499028;
-        Thu, 17 Dec 2026 01:24:59 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348a0basm87028295e9.2.2026.12.17.01.24.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:24:57 -0800 (PST)
-Date: Thu, 17 Dec 2026 04:24:54 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>, kvm@vger.kernel.org,
-	virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-Message-ID: <20261217040410-mutt-send-email-mst@kernel.org>
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+        d=1e100.net; s=20260707; t=1797499894; x=1798104694;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yjfUWRYItVVeEZrxNnAy52GIn2PtgopHj50/glULCSc=;
+        b=K/GZ2NK3TqXThMN6F120p6a6x0RFAQ8NhPJC/nDLp0/3RlDOs6JP04QtLaULVWHb1s
+         WS3Vkqz6V1nd0FsD+JSLafA2tHeZnmlIG94UAjHhKWK4QAQ73dlS+cmKqIg7qx5ykk4w
+         HHl089a/5MD75b9aGIazS3Kwkhj7ctLI1sM4YjkEs+HE7A3P2J2gn2zRho7Vm9TL6DeW
+         ULpvwdfG0iZqORTcNjBXvDyd7WxS0Uc4BnC5zNVOzIZQ5jaejOqX94o9M/TdZe82TXkl
+         TyEkWKtXGQPfBWA2tpnfh3bZb42DeyuziJKfJJ4Vzf0Sc0TNz3VaNb7xXauXIs7LHUSA
+         qW1Q==
+X-Forwarded-Encrypted: i=1; AL+hErHSv8bMSLx+5RGgK/eriymcpPXN7Ln/39sEHcofxZf+pxGYH8ZLOF2qgTJDHkpx+3i1mWkz7vDHc6EWv7Q6iQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGK1eAUXemu8nTI8IWCXLSm6K2ISWz+aViYTFKDXMHTm5MDmumQ
+	M2wSVSFFy7P7JDfkg0RGFItVGNkKsL66lYGpakfXRjbyXCmDGrHyrRfIEM+GzdKmn/L2sqWGmVE
+	stSdgR85qvA7GWlm/FG89GFQVcwjl/vnJ4gK58LUUzFyyAt833szc4H8B1XZQQehZwtDMrFa2Zy
+	z9
+X-Gm-Gg: AZFdTZeC4hCPQvzPKDTd9NCWstIKVOJJLDXK4rXG5KL3Tw+LjIDaRtKI+xWr1Z9h5w/
+	UU+h2XlgxIlbRTjL92HJ77QoyUhr0LHfnFeFq+hOpKuPyopN6IVoHxqkcgAf4s8M9U2qyeNoy1y
+	HbXeZpBcaR0fiLC4ZrVIhdq7LXFxBSbHZl64wEQx8VinkUmoFLStRL1y6/pB45bmG1WHd0XCZa8
+	XRtDnjnh3VjDaz3uMTI394+k8YgUd9Nn2CfTGYC31+SoGqqeGPOaZzHRRLJluNbVffTbI+eeEhO
+	jjEru6FpgacmA5VBjN0hn/j+CkilRDaGbrktIATu2TtdPWuCBTe0gqhvvp0ZxlcakEXueLYNU7q
+	K9qPCZZ4pJUJScUQ3VtotBOjjfww5U40LQPySIJaK0eBXEy6XjuKlr3HmQGYbqIe0tlGNPhK7Nr
+	m1lhvDbS/G7Dah6fg+1Y11GBOKhAsydcdB1OsCM2jc/enQ/qsVkn2U0+I=
+X-Received: by 2002:a5d:5f45:0:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4ec1a8834f6mr2431397f8f.5.1797499894137;
+        Thu, 17 Dec 2026 01:31:34 -0800 (PST)
+X-Received: by 2002:a5d:5f45:0:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4ec1a8834f6mr2431376f8f.5.1797499893744;
+        Thu, 17 Dec 2026 01:31:33 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm11167866f8f.31.2026.12.17.01.31.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:31:32 -0800 (PST)
+Message-ID: <f1ebbb11-0556-4a83-882c-b5890ce097a2@redhat.com>
+Date: Thu, 17 Dec 2026 10:31:29 +0100
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -112,84 +99,67 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
+ packets like sendmsg()
+To: Willem de Bruijn <willemb@google.com>,
+ Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+ "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>, Jiaming Fan <fan.jiaming@hotmail.com>,
+ Yunjian Wang <wangyunjian@huawei.com>, Zhao Gongyi
+ <zhaogongyi@bytedance.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+ <willemb.1b75332dc151b@google.com>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <willemb.1b75332dc151b@google.com>
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: UH_fEX1T35ors4zgJJ5EE9vidHigHTbI9IcH6aPPaCQ_1797499500
+X-Mimecast-MFC-PROC-ID: s-OxfWDw832xV7FT_LPjdVVeuKJo6Un9WBSs7kqCrSE_1797499894
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 11:58:38PM -0800, Haishuang Yan wrote:
-> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-> e.g. one with a bad virtio-net header, is then retried forever and the
-> TX queue stalls, while on the sendmsg() path tun rejects the same packet
-> and vhost drops it.
+On 12/17/26 01:44, Willem de Bruijn wrote:
+> Haishuang Yan wrote:
+>> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
+>> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
+>> e.g. one with a bad virtio-net header, is then retried forever and the
+>> TX queue stalls, while on the sendmsg() path tun rejects the same packet
+>> and vhost drops it.
+>>
+>> Drop it in the batch path too. -ENOMEM still falls back to the single
+>> packet path.
+>>
+>> Found by code review. Tested with a bad packet followed by a good one on
+>> /dev/vhost-net: the queue stalled before, both packets complete after.
+>>
+>> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
+>> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+>> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+>> ---
+>> v2:
+>> - Drop patch 1, the oversized frame is now rejected in tun [1].
+>> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
+>>    vhost_tx_batch() call before the drop (Sashiko).
 > 
-> Drop it in the batch path too. -ENOMEM still falls back to the single
-> packet path.
-> 
-> Found by code review. Tested with a bad packet followed by a good one on
-> /dev/vhost-net: the queue stalled before, both packets complete after.
-> 
-> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
+> Michael (mst): opinion on v2?
+According to v1 discussion:
 
+https://lore.kernel.org/netdev/20261208044922-mutt-send-email-mst@kernel.org/#t
 
-More like dc9c9e72ff3b?
+this looks like net-next material, am I correct?
 
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> v2:
-> - Drop patch 1, the oversized frame is now rejected in tun [1].
-> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->   vhost_tx_batch() call before the drop (Sashiko).
-> 
-> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/vhost/net.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645..438a0ef11a75 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
->  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
->  			if (!err) {
->  				goto done;
-> -			} else if (unlikely(err != -ENOSPC)) {
-> -				vhost_tx_batch(net, nvq, sock, &msg);
-> -				vhost_discard_vq_desc(vq, 1, ndesc);
-> -				vhost_net_enable_vq(net, vq);
-> -				break;
-> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-> +				/* Bad packet: drop it, as sendmsg() would. */
-> +				pr_debug("Fail to build XDP buff: err %d\n", err);
-> +				goto done;
->  			}
->  
->  			if (nvq->batched_xdp) {
+Also sashiko noted a potential behavior change/regression:
 
-The only issue is that we have an existing buglet:
-sendmsg failures are retried but they increment the
-dropped counter in tun.
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com
 
-With this, it will happen more on -ENOMEM.
+which looks avoidable.
 
+/P
 
-How to fix that? Probably a sendmsg flag saying "do not increment
-on ENOMEM"?
-
-
-
-
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
-> -- 
-> 2.43.0
-> 
-> 
-> 
+  this looks
