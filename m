@@ -1,33 +1,34 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797526459;
-	b=ihIXwR5973LYOZmkXr7U2O6yHu6XIq2WY/3GA+dOwWBfBtQBpwiTSU2DzYfWp6TPIks/
-	 1rX+UtMNOIxXQ487jGrruv+kIPS27qn6oOBwrJcO0FKHm1ZW0oEC1KkWMcEHG7BJCJDhA
-	 Bn2JLqvlPW2pPR77S+/cIT4oWtYWN0Pjd9/mJITW1rN3de75hvHHgz84Z691/ZxqI4C+7
-	 +7tUJD4pRQkRp99KUoMc9kcfjrzzG1uhKQjlXmTq9IoGzcz8LNyiWnAbOBv54GGgcP6ll
-	 F2RCSjdGv9PsxQzf5AxFqbltMFkO3Xx56Mi97ei98sbpZotwIsaKZ8X6qZoKtZYc41A==
+	b=wAJ/mjPyq5BhJ7oDA2RoAo41LMowUjNKT+2raTkfradm0jS7vJvtlbVVDlICXlhYAqvw
+	 5sULSD9YTtsomPV7P0j18lf2Z7ju5YAqLebfI54RUL3r6wLpwksa2JvRo7LTOWjnsMMld
+	 eszLs2r9gFydNXLB3LZyOFqkgBENpz4kbx/D6D7p5rV+94KFl2WAUv+8POFZ6+MoBgOup
+	 OeN4Xkt2mCtCjVhYgyPidoLcDAI/mYQwZzI8lp5aepcUOUVIOEt6CGTW/73nwHF+qSB3M
+	 CPT3EXWUbYfgZ46bpPckEl0R3aRhW1YT3ronuvrKWdI94k5dX9qtKbHV05caxmstdnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797526459;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KtLgOpbls2aj0AOu3cd3CaZ5syK5XKvgSrVx9YKyzAQ=;
-	b=vbjWvGWiAMPzdmE1j4jirkRNi6AY/kZqCAzzP3qr4qrSERJ+ZnoOahj/tR3RuIFY+etA
-	 k+zHsUiPSPV9qo06exKyQO4TxHxkBE8mt0oDkraPjiDrHPpeUDc2xsf8XLAX0RUOBBwqI
-	 hdpCopD1ts30yLDVfShG4rZdEu2FHf3lgHoTorkZEK0s9aqIKOaZU24UqrTn5rAA5B4an
-	 FM0SQfTEGLd78ltXylYaoJsVmgw8Lo8msfUOv3G0+BGkhnvzFz9IS0PNtczyXx0bJ9XO7
-	 BDcRnHas2cj8ZYDyhCN5Hf/qGPfme+onVTU3ltc6PuvGHyba0qgBIdxakYoP9KcxJ6A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9cuoAEDhygEGQXkTSmgTtBJoZt1k+/ZGVpjYZZ3Yo68=;
+	b=ELecF7GJITXQRwnRElRAmEyd8fa6Prdu3eIFHvM9oO4U0TTIX9cg330VrQT2SHm0EeL3
+	 Qc/PbP4yH+REXXdXPZ4YbrFIfoaGNzCQmwvXSmY08yv892rw/0FG6E28xLaaJ2SvmvuZ1
+	 3kAGBQd+DOF6YRYmpAm2e2g4hUw2yKSgBYB9xm68QOywjkNIi0b2jTjxJwAwVM8y5O6MI
+	 EUhVDURJMN8A0YTFjeOaKkszgZ+qQ8qN1464/bbTCeaQpYpVnWSQu844G5fN8ede426WK
+	 Dex9pCA7NtwMWVOHkO/l/mqHwpGBz5eAWnHFqLxQBiuTqsM2szcBD+pneK/JQi9w6NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B0AC606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 960A1606A6BE
 	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0AC606A6B3
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960A1606A6BE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 77D2AC9357; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id B04E0C935C; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -57,9 +58,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 06/15] team: flush senders when a port changes how frames start
-Date: Fri, 18 Dec 2026 01:54:06 +0900
-Message-ID: <20261217165415.20980-7-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 10/15] net: add a sysctl to opt out of virtio net hdr checksum validation
+Date: Fri, 18 Dec 2026 01:54:10 +0900
+Message-ID: <20261217165415.20980-11-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -72,184 +73,287 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A team device takes the type, header_ops and hard_header_len of the
-first port added to it, while it stays up.  The next patches make
-af_packet decide from them how to validate the virtio net header of a
-frame, without RTNL, and for a bond or team also from whether every
-port builds an Ethernet header: an IFF_TUN device that TUNSETLINK made
-ARPHRD_ETHER has the type and builds none.  af_packet holds the RCU
-read lock from there until the frame is queued.  A frame validated as
-Ethernet could then be sent through a port that was just added and
-carries something else, with its checksum offsets never checked against
-what that port parses.
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-dev_has_eth_header() is the question af_packet asks of a device.
+The ingress validation as implemented earlier in this
+series is stricter than what it replaced: GSO
+packets whose checksum metadata matches no transport header are
+dropped, and non-GSO ones get their checksum completed in place.
+Such packets used to pass with the metadata unvalidated,
+and with no overhead.
 
-netdev_flush_senders() is for the master, between making the change
-visible and letting the port transmit; bonding uses it next.  It waits
-for the senders that looked before, and drops what they left in a qdisc
-of the master or of a device stacked on it, where the same frames can
-sit: the master is not deactivated across the change.  Whatever else
-those qdiscs hold goes with them.  A frame taken out of a qdisc just
-before the reset is in the next device down when the wait ends, so
-there is one pass for each level of devices.
+I judge that this should not affect any deployments, but there is still
+some risk that it does.  In case a deployment depends on them anyway,
+provide a per-netns switch to get the old behavior back:
 
-Write the team's fields with WRITE_ONCE() for the lockless readers, and
-flush when the type has changed, or when a port of the same type that
-builds no Ethernet header has been linked, before the port is enabled.
-A port that leaves the answer as it was does not wait.
+echo 0 > /proc/sys/net/core/virtio_net_hdr_validate
 
+The default is validating.
+
+Cc: Björn Töpel <bjorn@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased; virtio_net_tnl_offsets_ok() is not subject to the
+ knob, the tree checks the outer headers unconditionally; the netns is
+ read under RCU, as not every caller is in an RCU section; the knob
+ also covers the frames af_packet does not validate]
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- drivers/net/team/team_core.c | 28 ++++++++++++++++++-----
- include/linux/netdevice.h    | 14 ++++++++++++
- net/core/dev.c               | 43 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 79 insertions(+), 6 deletions(-)
+ Documentation/admin-guide/sysctl/net.rst | 19 ++++++++
+ include/linux/virtio_net.h               | 33 ++++++++++++-
+ include/net/netns/core.h                 |  1 +
+ net/core/dev.c                           |  7 +++
+ net/core/net_namespace.c                 |  1 +
+ net/core/sysctl_net_core.c               | 60 ++++++++++++++++++++++++
+ 6 files changed, 120 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index 65ac25e97ae3..65bcc8461caa 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -2319,13 +2319,14 @@ static void team_setup_by_port(struct net_device *dev,
- {
- 	struct team *team = netdev_priv(dev);
+diff --git a/Documentation/admin-guide/sysctl/net.rst b/Documentation/admin-guide/sysctl/net.rst
+index fe43e8595958..22faaebfcf09 100644
+--- a/Documentation/admin-guide/sysctl/net.rst
++++ b/Documentation/admin-guide/sysctl/net.rst
+@@ -246,6 +246,25 @@ processes are dropped unless socket option SOF_TIMESTAMPING_OPT_TSONLY is set.
+ Default: 1 (on)
  
-+	/* Read without locks by af_packet (packet_vnet_hdr_to_skb()). */
- 	if (port_dev->type == ARPHRD_ETHER)
--		dev->header_ops	= team->header_ops_cache;
-+		WRITE_ONCE(dev->header_ops, team->header_ops_cache);
- 	else
--		dev->header_ops	= port_dev->header_ops ?
--				  &team_header_ops : NULL;
--	dev->type = port_dev->type;
--	dev->hard_header_len = port_dev->hard_header_len;
-+		WRITE_ONCE(dev->header_ops, port_dev->header_ops ?
-+					    &team_header_ops : NULL);
-+	WRITE_ONCE(dev->type, port_dev->type);
-+	WRITE_ONCE(dev->hard_header_len, port_dev->hard_header_len);
- 	dev->needed_headroom = port_dev->needed_headroom;
- 	dev->addr_len = port_dev->addr_len;
- 	dev->mtu = port_dev->mtu;
-@@ -2349,8 +2350,17 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	char *portname = port_dev->name;
- 	int err;
  
--	if (dev->type == port_dev->type)
-+	if (dev->type == port_dev->type) {
-+		/* A port of the team's type that builds no Ethernet
-+		 * header, an IFF_TUN device that TUNSETLINK made
-+		 * ARPHRD_ETHER: the type does not change, what af_packet
-+		 * takes the team for does.  The port is linked and not
-+		 * yet enabled.
-+		 */
-+		if (dev_has_eth_header(dev) && !dev_has_eth_header(port_dev))
-+			netdev_flush_senders(dev);
- 		return 0;
-+	}
- 	if (!list_empty(&team->port_list)) {
- 		netdev_err(dev, "Device %s is of different type\n", portname);
- 		return -EBUSY;
-@@ -2364,6 +2374,12 @@ static int team_dev_type_check_change(struct net_device *dev,
- 	dev_uc_flush(dev);
- 	dev_mc_flush(dev);
- 	team_setup_by_port(dev, port_dev);
-+	/* af_packet decides how to validate a frame from the device type
-+	 * and keeps the RCU read lock until the frame is queued.  The
-+	 * device stays up across the change, unlike a bond, which closes
-+	 * it: leave no frame from before it for the port.
-+	 */
-+	netdev_flush_senders(dev);
- 	call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE, dev);
- 	return 0;
- }
-diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-index 6c0c38d8884a..0ef84dbbd825 100644
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3600,6 +3600,19 @@ static inline bool dev_has_header(const struct net_device *dev)
- 	return dev->header_ops && dev->header_ops->create;
- }
- 
-+/* Does the device build a link layer header with room for an Ethernet
-+ * one?  Its type does not tell: TUNSETLINK can make an IFF_TUN device
-+ * ARPHRD_ETHER, and its frames still start with the L3 header.  For
-+ * readers without RTNL.
-+ */
-+static inline bool dev_has_eth_header(const struct net_device *dev)
-+{
-+	const struct header_ops *ops = READ_ONCE(dev->header_ops);
++virtio_net_hdr_validate
++-----------------------
 +
-+	return ops && ops->create &&
-+	       READ_ONCE(dev->hard_header_len) >= ETH_HLEN;
++When processing packets with a virtio net header (through tun, tap, a
++packet socket or a virtio network device) that request checksum offload
++(VIRTIO_NET_HDR_F_NEEDS_CSUM), validate the packet: complete the checksum
++in software, or drop the packet where the header does not match it.
++
++When disabled, the header is trusted not to corrupt the packet, and the
++checksum is offloaded to hardware (or not verified if it never reaches
++hardware). This is only safe if no protocol is processing the packets.
++
++The setting is per network namespace, but only writable by the host
++root: it is read-only in a network namespace owned by a user namespace
++other than the initial one, so root there cannot disable the validation.
++
++Default: 1 (on)
++
++
+ wmem_default
+ ------------
+ 
+diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+index c77aaec34d29..f002c556004c 100644
+--- a/include/linux/virtio_net.h
++++ b/include/linux/virtio_net.h
+@@ -5,6 +5,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <linux/ipv6.h>
++#include <linux/jump_label.h>
+ #include <linux/netdevice.h>
+ #include <linux/seg6.h>
+ #include <linux/udp.h>
+@@ -89,6 +90,30 @@ static inline struct iphdr *virtio_net_ip4_parse(struct sk_buff *skb,
+ 	return (struct iphdr *)(skb->data + nhoff);
+ }
+ 
++/* Defined in net/core/dev.c, enabled while any network namespace
++ * has net.core.virtio_net_hdr_validate set to 0.
++ */
++DECLARE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
++
++static inline bool virtio_net_hdr_validate_disabled(struct sk_buff *skb)
++{
++	const struct net *net;
++	bool disabled;
++
++	if (!static_branch_unlikely(&virtio_net_hdr_validate_disabled_key))
++		return false;
++
++	/* Not every caller is in an RCU section, and the device can
++	 * change netns while tun_get_user() or packet_snd() run.
++	 */
++	rcu_read_lock();
++	net = dev_net_rcu(skb->dev);
++	disabled = !READ_ONCE(net->core.sysctl_virtio_net_hdr_validate);
++	rcu_read_unlock();
++
++	return disabled;
 +}
 +
- struct numa_drop_counters {
- 	atomic_t	drops0 ____cacheline_aligned_in_smp;
- 	atomic_t	drops1 ____cacheline_aligned_in_smp;
-@@ -5292,6 +5305,7 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
- 				  int (*fn)(struct net_device *upper_dev,
- 					    struct netdev_nested_priv *priv),
- 				  struct netdev_nested_priv *priv);
-+void netdev_flush_senders(struct net_device *dev);
+ /* Where does the L3 header start, and what protocol is it?
+  * With @has_eth, the frame starts with an Ethernet header, possibly
+  * followed by VLAN tags. Otherwise the L3 header starts at the network
+@@ -448,7 +473,12 @@ virtio_net_hdr_to_skb_checked(struct sk_buff *skb,
+ 		return ret;
  
- bool netdev_has_upper_dev_all_rcu(struct net_device *dev,
- 				  struct net_device *upper_dev);
+ 	old_protocol = skb->protocol;
++	/* Failsafe: a namespace opted out of the validation, trust the
++	 * checksum metadata as before.  Checked here, once per packet, and
++	 * in virtio_net_hdr_tnl_to_skb(); the helpers below do not.
++	 */
+ 	if (likely(skb->ip_summed != CHECKSUM_PARTIAL ||
++		   virtio_net_hdr_validate_disabled(skb) ||
+ 		   (can_validate &&
+ 		    virtio_net_csum_partial_ok(skb, has_eth, hdr->gso_type))))
+ 		return 0;
+@@ -836,7 +866,8 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+ 	inner_proto = inner_isv6 ? htons(ETH_P_IPV6) : htons(ETH_P_IP);
+ 
+ 	/* NEEDS_CSUM is set, so this is CHECKSUM_PARTIAL. */
+-	if (unlikely(!virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
++	if (unlikely(!virtio_net_hdr_validate_disabled(skb) &&
++		     !virtio_net_csum_partial_ok_at_offset(skb, gso_inner_type,
+ 							   inner_nh,
+ 							   inner_proto))) {
+ 		/* __virtio_net_hdr_to_skb set the transport header to
+diff --git a/include/net/netns/core.h b/include/net/netns/core.h
+index 9ef3d70e5e9c..02ce232fe9a9 100644
+--- a/include/net/netns/core.h
++++ b/include/net/netns/core.h
+@@ -18,6 +18,7 @@ struct netns_core {
+ 	u8	sysctl_txrehash;
+ 	u8	sysctl_tstamp_allow_data;
+ 	u8	sysctl_bypass_prot_mem;
++	u8	sysctl_virtio_net_hdr_validate;
+ 
+ #ifdef CONFIG_PROC_FS
+ 	struct prot_inuse __percpu *prot_inuse;
 diff --git a/net/core/dev.c b/net/core/dev.c
-index c39a588d9c0a..d45658b90077 100644
+index d45658b90077..cbf013c35497 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -8585,6 +8585,49 @@ int netdev_walk_all_upper_dev_rcu(struct net_device *dev,
- }
- EXPORT_SYMBOL_GPL(netdev_walk_all_upper_dev_rcu);
+@@ -128,6 +128,7 @@
+ #include <linux/if_vlan.h>
+ #include <linux/ip.h>
+ #include <net/ip.h>
++#include <linux/virtio_net.h>
+ #include <net/mpls.h>
+ #include <net/route.h>
+ #include <linux/ipv6.h>
+@@ -2429,6 +2430,12 @@ EXPORT_SYMBOL(tcf_sw_enabled_key);
  
-+static int __netdev_reset_qdiscs(struct net_device *dev,
-+				 struct netdev_nested_priv *priv)
-+{
-+	qdisc_reset_all_tx_gt(dev, 0);
-+	return 0;
-+}
+ DEFINE_STATIC_KEY_FALSE(netstamp_needed_key);
+ EXPORT_SYMBOL(netstamp_needed_key);
 +
-+/**
-+ * netdev_flush_senders - wait out the frames sent to a master before a change
-+ * @dev: master device
-+ *
-+ * For a master that stays up while its lower devices change what a sender
-+ * takes it for; af_packet reads from them whether its frames start with an
-+ * Ethernet header.  A sender decides and transmits in one RCU read side
-+ * section, to @dev or to a device stacked on it.  On return the senders
-+ * that decided before the call are done, and what they left in a qdisc of
-+ * @dev or of a device above it is dropped.  The caller keeps the change
-+ * from taking effect on transmits until then.
++/* Enabled while any network namespace has net.core.virtio_net_hdr_validate
++ * set to 0.
 + */
-+void netdev_flush_senders(struct net_device *dev)
++DEFINE_STATIC_KEY_FALSE(virtio_net_hdr_validate_disabled_key);
++EXPORT_SYMBOL(virtio_net_hdr_validate_disabled_key);
+ #ifdef CONFIG_JUMP_LABEL
+ static atomic_t netstamp_needed_deferred;
+ static atomic_t netstamp_wanted;
+diff --git a/net/core/net_namespace.c b/net/core/net_namespace.c
+index 217021eeab13..8c61892d94c6 100644
+--- a/net/core/net_namespace.c
++++ b/net/core/net_namespace.c
+@@ -401,6 +401,7 @@ static __net_init void preinit_net_sysctl(struct net *net)
+ 	net->core.sysctl_optmem_max = 128 * 1024;
+ 	net->core.sysctl_txrehash = SOCK_TXREHASH_ENABLED;
+ 	net->core.sysctl_tstamp_allow_data = 1;
++	net->core.sysctl_virtio_net_hdr_validate = 1;
+ 	net->core.sysctl_txq_reselection = msecs_to_jiffies(1000);
+ }
+ 
+diff --git a/net/core/sysctl_net_core.c b/net/core/sysctl_net_core.c
+index 473c162736d6..fc4e0e9e865d 100644
+--- a/net/core/sysctl_net_core.c
++++ b/net/core/sysctl_net_core.c
+@@ -18,6 +18,8 @@
+ #include <linux/slab.h>
+ #include <linux/sched/isolation.h>
+ #include <linux/hex.h>
++#include <linux/virtio_net.h>
++#include <linux/jump_label.h>
+ 
+ #include <net/ip.h>
+ #include <net/sock.h>
+@@ -693,6 +695,43 @@ static struct ctl_table net_core_table[] = {
+ 	},
+ };
+ 
++/* Protects changes to virtio_net_hdr_validate_disabled_key and each
++ * net->core.sysctl_virtio_net_hdr_validate.  The packet path reads
++ * the value without a lock.
++ */
++static DEFINE_MUTEX(virtio_net_hdr_validate_mutex);
++
++static int virtio_net_hdr_validate_sysctl(const struct ctl_table *table,
++					  int write, void *buffer,
++					  size_t *lenp, loff_t *ppos)
 +{
-+	struct netdev_nested_priv priv = {};
-+	int i;
++	u8 *value = table->data;
++	u8 old, new;
++	int ret;
 +
-+	ASSERT_RTNL();
-+
-+	synchronize_net();
-+	/* A frame that was dequeued just before its qdisc was reset has
-+	 * reached the next device down by the end of the wait.  One pass
-+	 * for each level of devices, @dev included, leaves it nowhere
-+	 * to be.
++	/* Root in a user namespace must not be able to weaken the
++	 * validation for the network namespace it controls.
 +	 */
-+	for (i = dev->upper_level; i > 0; i--) {
-+		rcu_read_lock();
-+		netdev_walk_all_upper_dev_rcu(dev, __netdev_reset_qdiscs,
-+					      &priv);
-+		rcu_read_unlock();
-+		qdisc_reset_all_tx_gt(dev, 0);
-+		synchronize_net();
-+	}
-+}
-+EXPORT_SYMBOL_GPL(netdev_flush_senders);
++	if (write && !capable(CAP_NET_ADMIN))
++		return -EPERM;
 +
- static bool __netdev_has_upper_dev(struct net_device *dev,
- 				   struct net_device *upper_dev)
- {
++	mutex_lock(&virtio_net_hdr_validate_mutex);
++
++	old = READ_ONCE(*value);
++	ret = proc_dou8vec_minmax(table, write, buffer, lenp, ppos);
++	new = READ_ONCE(*value);
++	if (write && !ret && old != new) {
++		if (new)
++			static_branch_dec(&virtio_net_hdr_validate_disabled_key);
++		else
++			static_branch_inc(&virtio_net_hdr_validate_disabled_key);
++	}
++
++	mutex_unlock(&virtio_net_hdr_validate_mutex);
++
++	return ret;
++}
++
+ static const struct ctl_table netns_core_table[] = {
+ #if IS_ENABLED(CONFIG_RPS)
+ 	{
+@@ -752,6 +791,15 @@ static const struct ctl_table netns_core_table[] = {
+ 		.extra1		= SYSCTL_ZERO,
+ 		.extra2		= SYSCTL_ONE
+ 	},
++	{
++		.procname	= "virtio_net_hdr_validate",
++		.data		= &init_net.core.sysctl_virtio_net_hdr_validate,
++		.maxlen		= sizeof(u8),
++		.mode		= 0644,
++		.proc_handler	= virtio_net_hdr_validate_sysctl,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= SYSCTL_ONE
++	},
+ 	/* sysctl_core_net_init() will set the values after this
+ 	 * to readonly in network namespaces
+ 	 */
+@@ -816,6 +864,16 @@ static const struct ctl_table *netns_core_table_dup(struct net *net)
+ 		if (tbl[i].data == &sysctl_wmem_max)
+ 			break;
+ 
++		/* Only CAP_NET_ADMIN in the initial user namespace may
++		 * turn the validation off.  The write check in the handler
++		 * sees the writer, not the opener: a user namespace root
++		 * could open it and pass the fd on.  So it cannot be
++		 * opened for writing in a namespace that root owns.
++		 */
++		if (tbl[i].data == &init_net.core.sysctl_virtio_net_hdr_validate &&
++		    net->user_ns != &init_user_ns)
++			tbl[i].mode &= ~0222;
++
+ 		tbl[i].data += (char *)net - (char *)&init_net;
+ 	}
+ 	for (; i < table_size; ++i)
+@@ -856,6 +914,8 @@ static __net_exit void sysctl_core_net_exit(struct net *net)
+ 	tbl = net->core.sysctl_hdr->ctl_table_arg;
+ 	unregister_net_sysctl_table(net->core.sysctl_hdr);
+ 	BUG_ON(tbl == netns_core_table);
++	if (!net->core.sysctl_virtio_net_hdr_validate)
++		static_branch_dec(&virtio_net_hdr_validate_disabled_key);
+ #if IS_ENABLED(CONFIG_RPS)
+ 	kfree(net->core.rps_default_mask);
+ #endif
 -- 
 2.54.0 (Apple Git-157)
 
