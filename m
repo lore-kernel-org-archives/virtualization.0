@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525480;
-	b=o2jfgsyajULMS12OoxzS9Yt50Tt0xfmrQD4EJ7D2sP7MnGvJDPG92qdae1cUevLeAgrj
-	 NLUYOzieoKXlNgzu9Mr3DKvTkrd468LIhPNWvbsTfSSQFRltFKEofR4S9Yq5dVQgkxHtV
-	 xBYlNiEYVtuaZ3z11zD4rEcNs5hy4IJPm+SBuM8Wg2LkvS1M5fWvrIhDMAG8MlNseBZu0
-	 ycSiD36A/GtZmJSthg81MxC1OKYn2fvuRaP0fBPT06Kt5q6C1KLW72XfLsVYlYy+p8LhW
-	 SX0kRPVtFxoDe43LalzHPsjKh/v6Jp+fw3vGM0W766Qfsqqb1y3zwV16SSdu18JW3Hg==
+	t=1797525813;
+	b=4ooMCEUhRnNFlhka5v9jAyINpqJiC31+vVHnhPnVmbUyBj1L8onBJdbC9cEbRQQoWQA2
+	 X/UvqvyCNlO/wVCfpo6Ml4D2Fbtun1rhVpzsW/xvEa9z1UBH1VUP8gIXU4ZqaEvjSJKLf
+	 REWsp5RT4SqTWfoq6SlOVONdtuJAj80fVeejVCmTauPdT0gsx+CnvPcrvmC8P30YS23mc
+	 HFcRqyrHBcEa7mYm77caCFKelT3RJwmDl3tq7ICqHu6TpAh74rQJwhIAHfUHTOPyCiB/I
+	 GyyLRVr4BFG6Rie82VA9Eo1f6dHBjksDekb2DdfoJRJ0FQ0xEM0E9TyQ2ErXskt41nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525813;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PfD5wI/SZY6hiXkOdNg/Pq12ny31aLTKTdFrXAQZTlM=;
-	b=nTXpYve6skIEXsXWLF1LtdOHy3lLp1iSq+vXlC0cEY+xBcJBhzcOqtfed7lBWDe4QYQ4
-	 eG4b8yGZPJreZnw+vwklDygo98dwcSvuRXT80UXKQwdp7F4mbdwiXH76Dxyszugk2qhhg
-	 Kld2UzCYSBzNEYAjazpRTNbGjPaYaTFposzJhCW/iguJsUG6QGRvL+ngczEG5xd2e9BLd
-	 jsTgnCrr2MyBt8cLlMmO+sWtWUArbDtNGZGkE4hE45xzVJWpLe0969WxYduBBkuoc2Y+0
-	 Dr06waBxOSe7F+3jZpQd6GCVmhHxgfOfahuCGP0WSkPsyu9yTfO9FvAmhIXpOzi2f2Q==
+	bh=emBHp6wl4+9w1H0sdLy5Molp7Raxtlqw1ZJwFQZcL7g=;
+	b=i1HxZ9UAL2wDDCO3K/166CIhOLNPWHDqUrsmU81mM6obQdEdHUT057rbPt3kzbaWzE9T
+	 YhLomVdvxNUFG6vz+MYzbg90k7KLIBEdBt71O4loNg0HdY+XrefJIAwipsyUtdP0WHwrR
+	 CwMRQwoXbo08+rD6OvZViUhXB4nehFx5PX3Hc6T+R9Bxb9zzNxjfDIZLSJ/oAVyM+P9TZ
+	 uX2sTz9UIsK/DjnaMH5mBTX0RCGrKq+ANzQCGTNdLhDcJnkw0+CKdgSVAP2JtKRFzWKOR
+	 7yqquhH62wXeDaRdXJa0J3ZZZq3caCm2c+Yx3xz7LH5VVLDjH2RUkIGpjowFoZMJ4Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k830f/rg";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKtyjb5t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5D6606A323
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:37:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A44606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k830f/rg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A791F000DA;
-	Thu, 17 Dec 2026 16:37:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKtyjb5t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3C71F000DA;
+	Thu, 17 Dec 2026 16:43:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797525479;
-	bh=PfD5wI/SZY6hiXkOdNg/Pq12ny31aLTKTdFrXAQZTlM=;
+	s=k20260515; t=1797525813;
+	bh=emBHp6wl4+9w1H0sdLy5Molp7Raxtlqw1ZJwFQZcL7g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k830f/rg7l3XiJi2jBHk8HR2EzhWa/jPJD/QkTyggVTLGzLHxlsAM9DvFIVjI4QW0
-	 K7B1kEt3joP/Y40x0Pk6gRHRsuD3wNosyiKX4gKxt1tzM+JXq3jad152kD9di4cOqD
-	 pz6dtvKdkbMYHcQ8Uj3Ao7drfjCTJq2W4ERt+NgMq2+acUhTBjhguraU6xlQzNMN0F
-	 4WW6WFWa3l0WmkEp3e4e1ug9d69V9FP4OLpL5RrPWbIEMAg1pcUG2D6XiKykam36Rw
-	 huONFOpeEDVxkvawf+s1X2lUFha/Bs5BTQHoyue1/E+kOKT+XxyfTX8wqGRnxrirY2
-	 4IJYATca2rt1g==
-Message-ID: <sashiko-outbox-275671@kernel.org>
+	b=EKtyjb5tsVRBPZkujzRCo4TPxnvaSVn8+Nz8Krfc7EvhJiXIzeVuYx4gbfVLBeybh
+	 KDTr2JNxCLlg3RhGx3OErgbVKurgIuS7dpeEwppbuTGj7Xwx5rfIveY2/vFTWqs4ot
+	 kx0TB9sN1cuPguVsDA/ep1Ckn/M3MPV9UcW8dQJ3bYzyPH4uvZDwVNjFzq1DClWuVi
+	 UWUZCI9CtguCSF4GDm8ejbOLAytwAbx4L2lqlzqo2OUfgKGnLf9+yjwp62TfPN0ZBB
+	 Vm4JApX3cNtTtv52ms/g/47sScfk7XuwP0geLqXwlvvomq8Lqh4wPAd+tad6zzsrc4
+	 zZeOKrJVy27lg==
+Message-ID: <sashiko-outbox-275684@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] tools/virtio: add a VDUSE virtio-net control
- virtqueue test
+Subject: Re: [PATCH v3 01/14] virtio_pci: report the length actually mapped
+ for a capability
 Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>
-In-Reply-To: <20261217162201.2446502-2-eperezma@redhat.com>
-References: <20261217162201.2446502-1-eperezma@redhat.com>
- <20261217162201.2446502-2-eperezma@redhat.com>
+To: "Jasper Wise" <jaspwise@amazon.co.uk>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261217161924.1174113-2-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+ <20261217161924.1174113-2-jaspwise@amazon.co.uk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,189 +62,73 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:37:59 +0000
+Date: Thu, 17 Dec 2026 16:43:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] tools/virtio: vduse_net_test uses undeclared
-  VDUSE_F_NET_CTRL_VQ
-- [Medium] tools/virtio: flex-array struct before member in
-  set_net_status()
-- [Medium] tools/virtio: -Werror=3Dsign-compare build error in
-  handle_request()
-- [Low] tools/virtio: silent errors in setup_vq() and process_cvq()
-  deadlock detach()
-- [Low] tools/virtio: bail() and detach() leak persistent kernel
-  VDUSE/vDPA devices
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] virtio_pci: vp_modern_map_capability() clamps length to 0 at
+  BAR end
 --
 
-commit f4214244e3c947401c6431143cec5bfee1283452
-Author: Eugenio P=C3=A9rez <eperezma@redhat.com>
+commit 25de2b4065821c61e7006d14656b30108e5fa805
+Author: Jasper Wise <jaspwise@amazon.co.uk>
 
-tools/virtio: add a VDUSE virtio-net control virtqueue test
+virtio_pci: report the length actually mapped for a capability
 
-This commit adds vduse_net_test, a userspace test that creates a VDUSE
-virtio-net device, binds it to virtio-net via virtio-vdpa, and exercises
-the control virtqueue allowlist, link announcements, and device removal.
+This commit clamps the capability length in vp_modern_map_capability() to
+the remaining bytes of the BAR and writes *len after the BAR range check.
 
-> diff --git a/tools/virtio/vduse_net_test.c b/tools/virtio/vduse_net_test.c
-> new file mode 100644
-> index 0000000000000..a04222d80cba9
-> --- /dev/null
-> +++ b/tools/virtio/vduse_net_test.c
-> @@ -0,0 +1,657 @@
+> diff --git a/drivers/virtio/virtio_pci_modern_dev.c b/drivers/virtio/virt=
+io_pci_modern_dev.c
+> index 413a8c3534638..062053f516bd7 100644
+> --- a/drivers/virtio/virtio_pci_modern_dev.c
+> +++ b/drivers/virtio/virtio_pci_modern_dev.c
 
 [ ... ]
 
-> +static void set_net_status(uint16_t status)
-> +{
-> +	struct {
-> +		struct vduse_config_data hdr;
-> +		__le16 status;
-> +	} data =3D {
-> +		.hdr.offset =3D offsetof(struct virtio_net_config, status),
-> +		.hdr.length =3D sizeof(data.status),
-> +		.status =3D htole16(status),
-> +	};
+> @@ -78,9 +79,6 @@ vp_modern_map_capability(struct virtio_pci_modern_devic=
+e *mdev, int off,
+>  	if (length > size)
+>  		length =3D size;
+> =20
+> -	if (len)
+> -		*len =3D length;
+> -
+>  	if (minlen + offset < minlen ||
+>  	    minlen + offset > pci_resource_len(dev, bar)) {
+>  		dev_err(&dev->dev,
+> @@ -91,6 +89,14 @@ vp_modern_map_capability(struct virtio_pci_modern_devi=
+ce *mdev, int off,
+>  		return NULL;
+>  	}
+> =20
+> +	/* pci_iomap_range() maps no further than the end of the BAR. */
+> +	remaining =3D pci_resource_len(dev, bar) - offset;
+> +	if (length > remaining)
+> +		length =3D remaining;
+> +
+> +	if (len)
+> +		*len =3D length;
+> +
+>  	p =3D pci_iomap_range(dev, bar, offset, length);
 
 [Severity: Medium]
-Does embedding struct vduse_config_data before status break compilation
-with Clang?
+Can this clamp length to 0 when offset equals pci_resource_len(dev, bar)?
 
-struct vduse_config_data ends with a flexible array member (__u8 buffer[]),
-and tools/virtio/Makefile builds vduse_net_test with -Werror without
-disabling -Wgnu-variable-sized-type-not-at-end.  Using a union or a byte
-buffer sized for both avoids the build failure.
+When vp_modern_probe() maps VIRTIO_PCI_CAP_DEVICE_CFG with minlen =3D 0, a
+device reporting length > 0 and offset equal to the BAR size passes the
+range check with remaining =3D=3D 0.  This clamps length to 0, stores
+mdev->device_len =3D 0, and calls pci_iomap_range() with maxlen =3D 0.
 
-[ ... ]
+On s390, pci_iomap_range() in arch/s390/pci/pci.c does not reject
+offset >=3D pci_resource_len(pdev, bar) and returns a non-NULL pointer.
+Probe then installs virtio_pci_config_ops with mdev->device_len =3D=3D 0,
+and vp_get() or vp_set() hits BUG_ON(offset + len > mdev->device_len).
 
-> +	vq->desc =3D iova_to_va(info.desc_addr, info.num * sizeof(*vq->desc));
-> +	vq->avail =3D iova_to_va(info.driver_addr,
-> +			       sizeof(*vq->avail) + info.num * sizeof(uint16_t));
-> +	vq->used =3D iova_to_va(info.device_addr, sizeof(*vq->used) +
-> +			      info.num * sizeof(struct vring_used_elem));
-> +	vq->ready =3D vq->desc && vq->avail && vq->used;
-> +
-> +	/* VDUSE drops the kick eventfd when the device is reset. */
-> +	if (ioctl(dev_fd, VDUSE_VQ_SETUP_KICKFD, &ev))
-> +		bail("VDUSE_VQ_SETUP_KICKFD");
-> +}
-
-[ ... ]
-
-> +static void process_cvq(void)
-> +{
-> +	struct vq *vq =3D &vqs[CVQ];
-> +
-> +	if (!vq->ready)
-> +		return;
-> +	while (vq->last_avail !=3D le16toh(vq->avail->idx)) {
-> +		struct virtio_net_ctrl_hdr *hdr =3D NULL;
-> +		virtio_net_ctrl_ack *ack =3D NULL;
-> +		uint16_t head, i;
-> +
-> +		__atomic_thread_fence(__ATOMIC_ACQUIRE);
-> +		head =3D le16toh(vq->avail->ring[vq->last_avail % vq->num]);
-> +		for (i =3D head;; i =3D le16toh(vq->desc[i].next)) {
-> +			struct vring_desc *d =3D &vq->desc[i];
-> +			void *buf =3D iova_to_va(le64toh(d->addr), le32toh(d->len));
-> +
-> +			if (!buf)
-> +				return;
-
-[Severity: Low]
-Can silently ignoring iova_to_va() failures in setup_vq() and process_cvq()
-deadlock detach()?
-
-If VDUSE_IOTLB_GET_FD fails during virtqueue setup or control virtqueue
-processing, the device still replies VDUSE_REQ_RESULT_OK to
-VDUSE_SET_STATUS and drops the control command without completing it.
-virtnet_send_command_reply() then spins indefinitely waiting for the
-descriptor, and when test_announce() times out and calls detach(),
-VDPA_CMD_DEV_DEL blocks permanently in virtnet_remove() on
-flush_work(&vi->config_work) while holding vdpa_dev_lock.
-
-[ ... ]
-
-> +static void handle_request(void)
-> +{
-> +	struct vduse_dev_response resp =3D { 0 };
-> +	struct vduse_dev_request req;
-> +	int i;
-> +
-> +	if (read(dev_fd, &req, sizeof(req)) !=3D sizeof(req))
-> +		bail("read of a VDUSE request");
-
-[ ... ]
-
-> +	if (write(dev_fd, &resp, sizeof(resp)) !=3D sizeof(resp))
-> +		bail("write of a VDUSE response");
-> +}
-
-[Severity: Medium]
-Do these read() and write() comparisons fail to compile with
--Werror=3Dsign-compare?
-
-tools/virtio/Makefile compiles vduse_net_test with -Wextra -Werror, which
-rejects comparing signed ssize_t return values against unsigned size_t
-sizeof(...) expressions on both GCC and Clang.  Casting sizeof(...) to
-ssize_t fixes both checks.
-
-[ ... ]
-
-> +static void attach(void)
-> +{
-> +	int ret;
-> +
-> +	device_start(BASE_FEATURES);
-> +	ret =3D vdpa_cmd(VDPA_CMD_DEV_NEW);
-> +	if (ret) {
-> +		errno =3D -ret;
-> +		bail("VDPA_CMD_DEV_NEW");
-> +	}
-> +	bind_virtio_vdpa();
-> +	find_netdev();
-> +	ret =3D set_link(true);
-> +	if (ret) {
-> +		errno =3D -ret;
-> +		bail("SIOCSIFFLAGS");
-> +	}
-> +}
-> +
-> +static void detach(void)
-> +{
-> +	vdpa_cmd(VDPA_CMD_DEV_DEL);
-> +	device_stop();
-> +}
-
-[Severity: Low]
-Can bail() in attach() or a failed VDPA_CMD_DEV_DEL in detach() leak
-persistent kernel VDUSE and vDPA devices?
-
-Closing dev_fd on exit only disconnects the backend in vduse_dev_release()
-and leaves the kernel device allocated, so bailing after device_start() or
-VDPA_CMD_DEV_NEW (for instance if virtio_vdpa is unavailable) leaves both
-devices registered.  Similarly, if VDPA_CMD_DEV_DEL fails in detach() or
-test_remove(), device_stop() still calls vduse_destroy(), which silently
-fails with -EBUSY while dev->vdev is attached and causes subsequent tests
-to fail with -EEXIST.
-
-[ ... ]
-
-> +	features =3D BIT_ULL(VDUSE_F_NET_CTRL_VQ);
-> +	if (ioctl(ctrl_fd, VDUSE_SET_FEATURES, &features))
-> +		bail("VDUSE_SET_FEATURES");
-
-[Severity: Medium]
-Is VDUSE_F_NET_CTRL_VQ defined in include/uapi/linux/vduse.h?
-
-Only VDUSE_F_QUEUE_READY and VDUSE_F_SUSPEND are currently defined in
-vduse.h, and vduse_dev.c:features_is_valid() still rejects
-VIRTIO_NET_F_CTRL_VQ for VIRTIO_ID_NET.  Because tools/virtio/Makefile
-adds vduse_net_test to the default test target, this breaks make -C
-tools/virtio until the prerequisite UAPI and kernel VDUSE patches precede
-this commit.
+Rejecting !remaining (or checking offset >=3D pci_resource_len(dev, bar))
+before clamping avoids passing a zero length to pci_iomap_range() and
+fails probe cleanly on s390 as well.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217162201.2446=
-502-1-eperezma@redhat.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217161924.1174=
+113-1-jaspwise@amazon.co.uk?part=3D1
