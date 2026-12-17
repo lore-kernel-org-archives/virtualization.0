@@ -1,75 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517724;
-	b=L4bCdTxPPEKdGHX95fV8sKFxBc/ZsohwbJQOCi9uQ3hZdtWeWQ/juT6PCQKfD8DaZdgr
-	 omEBPFPlbi/pYl6VajQv55LG2IsJZeQoXQu0fwPkvsQDAqWLLDdu6XrnQoUpEjMHvVUNP
-	 bVo8xqawRadhOWbkZ70q0a2XPRZTLrtamdhGRWr4twHUj0G6QDenK0xETxWhGeIv7FmWn
-	 vbyvVchmPsN4o00OIZLLj4t2NI+3mqqzm9DtKdWVHvgUiHjBU9Em3YIxfSAx0JdKAD95W
-	 JZGwI65IB4hDsbwY1mF+9tcQiG7PyO+zgO6//p8YB37V5nEdrAo5gSyZYrQKcet5vww==
+	t=1797519146;
+	b=RCAtXeuqx8qBp2mA0X9eT9kO42aVxB3l7WEpry4TY9khtM4HcnsrWG7YMHAADGWFVtz8
+	 YVOTkQI2KVCGawpyzq7/snaZHscev4A9Dx5x/0XK5AjVmbRajdtXpuZm64rGcxG1keSy6
+	 0AvZojmhtrcaH6MpCa5Lr52KZkOtlA1lsnjM/BcS43jwhdPxwRqvD1UFowzzUaPU/jcIz
+	 2QrVTQiDfXp3eeJCoZRQDKuM9Ix+kNbIkGFzqOzkbo7+8vX6QU2vULKvpD+qM0+R156ZV
+	 b6su7/cFytnlM1San4sVDV3RRw8kdMOzjeKLqjQOghGqJD6MkauGOXMSvcNwPB56w9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517724;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition;
-	bh=rHbMv+7sHlfwMrSkwVG8AAYd1AwxYnnkY67p5O6Mxnc=;
-	b=wJRblERiJdHp2P+ps0p8jiRdyhWfmINC844oLZWIFaogOgdRjrpwQeEOgBrYGT5Qw+tn
-	 N2K71bcNqOwEeotUgtra67ed/K7WosBbIa45Z/WPxcmtvf9vurwirkpt/K9S33G8+KUFg
-	 BtohNJ4rnleoRTGVIh0I4h3BdAuNg1wcfwex1O+lcRiGqJ+HO6r8BXDFMO3XP5w5bK5z9
-	 p8cGEwCbik40WhFLqoyuCrB58WpDbYH6U59/Dbh2Yx7V6NdrAVnRmVfveo80EQ+p5Ry69
-	 6Gd0y4z0zUvFvTCMRpZDDXmruNaWOj5zO70DBgYSYGQX/erNFVMIJ5XXTv6kUv6V+wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519146;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=idDW6kHKepJAhevV2k9/8Uo71lhSd6/Jyuo+uqgeqfE=;
+	b=ohaOicRipbbGjg/jhxzVm42p4n23KItvS4BMaah1i4sdAKZEW22sieODW5LBy1CF0Dhl
+	 gmSYw5gRko+ukr+I9kMG8inUqeR9Vq0Uv557B/OWiF5O9i0c9a3W6ogLtgldu86krjUBC
+	 7GFHqDlm3vlXHo9L4QJVotGDhUNYVSD+ewiPJSHJpPENMMwMzuRHpDSu6RsN/zGUAMwti
+	 P/kQ1YEYibFBQ09tcdXk7hL8qUem8uS5IjVp0sCKrh9X5swugpiLygF7Ldmx8NB5ovByX
+	 lNFK7eamOiWxEPPJmWAEyI29LI//ZQhWYr0qzH/DKO2XQ5vcKLXKg3DJkjZqInJhnWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="IxS9l/HO";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIWBhNOd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7245E606A323
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 14:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7245E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4185606A31D;
+	Thu, 17 Dec 2026 14:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IxS9l/HO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797517722;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rHbMv+7sHlfwMrSkwVG8AAYd1AwxYnnkY67p5O6Mxnc=;
-	b=IxS9l/HOBk51QcOi6t80Q2/J6SLPz3PkEPHGjjcEW9cSRgcCqrU2L9X3FCxZbz+5779lpR
-	MvOyhSKelTFcbMKyhwJOGfSg80uqGkTzLCKOF4KP4zHgZNdCBDy3f2zk7Fj0rHUgdMYOMx
-	VX2VQQHp1gGY61WBdr5aeAeUcitwy/c=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-552-64tUnBBWPFOiRy1wXEagYw-1; Thu,
- 17 Dec 2026 14:28:38 +0000
-X-MC-Unique: 64tUnBBWPFOiRy1wXEagYw-1
-X-Mimecast-MFC-AGG-ID: 64tUnBBWPFOiRy1wXEagYw_1797517717
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7BBDF1800544;
-	Thu, 17 Dec 2026 14:28:37 +0000 (UTC)
-Received: from redhat.com (unknown [10.44.32.31])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E6346180034F;
-	Thu, 17 Dec 2026 14:28:35 +0000 (UTC)
-Date: Thu, 17 Dec 2026 15:28:33 +0100
-From: Kevin Wolf <kwolf@redhat.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [RFC PATCH 3/3] virtio-blk: Support device_id and scsi_name
-Message-ID: <ayPxkUraWh7LOViu@redhat.com>
-References: <20261216220002.165095-1-kwolf@redhat.com>
- <20261216220002.165095-4-kwolf@redhat.com>
- <sashiko-outbox-274091@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIWBhNOd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED401F00936;
+	Thu, 17 Dec 2026 14:52:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519145;
+	bh=idDW6kHKepJAhevV2k9/8Uo71lhSd6/Jyuo+uqgeqfE=;
+	h=From:To:Cc:Subject:Date;
+	b=QIWBhNOdMNDDcAWLGCW2O+Jo3V+lO3cH0KZWGzc9IHgQfFfq6d9t4S1sLt8U6jUfN
+	 TEhjZ4/FFfcdE+NicYvmJCaTnqT6i71ApvR21dTWDok14rKFAmbAkf2EzkME7a0nRK
+	 TZAn7VDXD56YB3T/Ms+CsOnwJoX2u7FhZG+88mVE79Hpod40yU0TW/hFR67WYnpwm/
+	 xRtTvz0KKKEkNvT4A0GO6A1YS8R4LegCiIXqZtv54djnN9sYOMvcsD05m0FOF6Ux79
+	 PefRkXbumE43sYvmOC0MdmxThHyFpKjEaAX7B/DfX3kqm3JPHbQM22lcKtHQ4Wb2Wa
+	 6ClVUICKLzDbA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	Eric Curtin <ericcurtin17@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	Takashi Iwai <tiwai@suse.com>,
+	Ting-Han Hou <ue081723@gmail.com>,
+	virtualization@lists.linux.dev
+Subject: [PATCH v2 0/3] ALSA: pcm / virtio: Synchronise non-atomic buffer ops and message lifetime
+Date: Thu, 17 Dec 2026 14:51:53 +0000
+Message-ID: <20261217145221.2956327-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -79,97 +64,48 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-274091@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: v6NukZT6V7FdAGyfWoMpBMJfnHfu3l1InruqjCeQWYE_1797517717
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Am 16.12.2026 um 23:09 hat sashiko-bot@kernel.org geschrieben:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Critical] virtio-blk: virtblk_attrs_are_visible() reads config before
->   feature check
-> - [Low] virtio-blk: missing Documentation/ABI entries for device_id and
->   scsi_name
-> --
-> 
-> commit df1adb10c4e21510df78d95eb168732b7eeca767
-> Author: Kevin Wolf <kwolf@redhat.com>
-> 
-> virtio-blk: Support device_id and scsi_name
-> 
-> This commit generalizes virtblk_get_id() to take an identifier type and
-> exposes device_id and scsi_name sysfs attributes when
-> VIRTIO_BLK_F_EXT_GET_ID is negotiated and the corresponding length is
-> non-zero.
-> 
-> > diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-> > index 5eefd2ee7df2d..8d55bb8ed9ec6 100644
-> > --- a/drivers/block/virtio_blk.c
-> > +++ b/drivers/block/virtio_blk.c
-> 
-> [ ... ]
-> 
-> > @@ -1220,6 +1254,8 @@ static DEVICE_ATTR_RW(cache_type);
-> >  static struct attribute *virtblk_attrs[] = {
-> >  	&dev_attr_serial.attr,
-> >  	&dev_attr_cache_type.attr,
-> > +	&dev_attr_device_id.attr,
-> > +	&dev_attr_scsi_name.attr,
-> >  	NULL,
-> >  };
-> 
-> [Severity: Low]
-> Should these new sysfs attributes (device_id and scsi_name) be documented
-> under Documentation/ABI?  Documentation/filesystems/sysfs.rst requires
-> all new sysfs attributes to have ABI documentation covering their format
-> and visibility.
+These issues were reported by Sashiko.
 
-I skipped this because none of the existing sysfs attributes in
-virtio-blk are documented there. If documentation is desired, it should
-probably be added for all of them.
+This v2 series expands the original two-patch set to three patches by
+also protecting the sync_ptr ioctls (native and compat) with the PCM
+buffer access gate, and moves the virtio message queue reset inside
+vss->lock.
 
-> > @@ -1230,11 +1266,25 @@ static umode_t virtblk_attrs_are_visible(struct kobject *kobj,
-> >  	struct gendisk *disk = dev_to_disk(dev);
-> >  	struct virtio_blk *vblk = disk->private_data;
-> >  	struct virtio_device *vdev = vblk->vdev;
-> > +	u8 len;
-> >  
-> >  	if (a == &dev_attr_cache_type.attr &&
-> >  	    !virtio_has_feature(vdev, VIRTIO_BLK_F_CONFIG_WCE))
-> >  		return S_IRUGO;
-> >  
-> > +	if (a == &dev_attr_device_id.attr) {
-> > +		virtio_cread(vdev, struct virtio_blk_config, device_id_len,
-> > +			     &len);
-> > +		if (!virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID) || !len)
-> > +			return 0;
-> > +	}
-> > +	if (a == &dev_attr_scsi_name.attr) {
-> > +		virtio_cread(vdev, struct virtio_blk_config, scsi_name_len,
-> > +			     &len);
-> > +		if (!virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID) || !len)
-> > +			return 0;
-> > +	}
-> 
-> [Severity: Critical]
-> Can this call virtio_cread() past the end of the device's config space
-> when VIRTIO_BLK_F_EXT_GET_ID is not negotiated?
-> 
-> virtblk_probe() calls device_add_disk() with virtblk_attr_groups for every
-> device, so virtblk_attrs_are_visible() runs regardless of negotiated
-> features.  Devices without VIRTIO_BLK_F_EXT_GET_ID (or later config
-> fields) can legitimately expose a config space smaller than 60 bytes.
-> 
-> On modern virtio-pci, vp_get() hits BUG_ON(offset + len > mdev->device_len)
-> and crashes the kernel during probe.  Checking virtio_has_feature(vdev,
-> VIRTIO_BLK_F_EXT_GET_ID) before virtio_cread(), or using
-> virtio_cread_feature(), avoids reading past the config space.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - ALSA: pcm (patch 2): new patch protecting snd_pcm_sync_ptr() and all
+   three compat sync_ptr ioctl handlers with SND_PCM_BUFFER_ACQUIRE() so
+   concurrent sync_ptr ioctls cannot race with non-atomic hw_params /
+   hw_free / prepare buffer operations
+ - ALSA: virtio (patch 3): also move vss->msg_count = 0 and
+   virtsnd_pcm_msg_reset(vss) inside vss->lock (with
+   lockdep_assert_held() in virtsnd_pcm_msg_reset())
 
-Will fix.
+Cc: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Anton Yakovlev <anton.yakovlev@opensynergy.com>
+Cc: Eric Curtin <ericcurtin17@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org
+Cc: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
+Cc: Takashi Iwai <tiwai@suse.com>
+Cc: Ting-Han Hou <ue081723@gmail.com>
+Cc: virtualization@lists.linux.dev
 
-Kevin
+Lee Jones (3):
+  ALSA: pcm: Reject drain during non-atomic buffer operations
+  ALSA: pcm: Protect sync_ptr ioctls with buffer access gate
+  ALSA: virtio: Synchronise message allocation and freeing with ack
+    callbacks
+
+ sound/core/pcm_compat.c       |  6 +++++
+ sound/core/pcm_native.c       | 12 +++++++++
+ sound/virtio/virtio_pcm_msg.c | 47 +++++++++++++++++++++++------------
+ sound/virtio/virtio_pcm_ops.c | 27 +++++++++++++++-----
+ 4 files changed, 70 insertions(+), 22 deletions(-)
+
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
