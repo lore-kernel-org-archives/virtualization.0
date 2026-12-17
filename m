@@ -1,81 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524542;
-	b=dJGAaTvjG2jspgJHWwn44yn595ZCR7DleNrQVdgvc0mM4HTs3jA0rVaGYN76zxo5Knjx
-	 K85knTumnQsOT/eiwFdyAF+INo4omCRZ0MdfKKMS8wabcuXkgAo6d7mrXx+mCdf4gBLd7
-	 +RgD/kDKdWe21y++h4xBkBqXOeRfvrHWoVeR2hssS2WieWzjItcbyAiulUPh4P/vzNEgK
-	 33OTas0QrHGmj/2/dCt6U0ibstchSfoHLDN6meUkMyx51eiaU272DqMd0ys9xu9GvxLSy
-	 UKnmIGJQjwezkon9cRiAzrlc+QhIKVUcsqA5o4fRoDY+DBJ4Z9tMuR/4EX7SuU/OtDw==
+	t=1797524553;
+	b=pCnWeSsKVRhpC3/MS84qL19GLObBeb9m+LYXQySzalwuW9aLYi8o9A1/OKFLAiw3luap
+	 AITQDC+lv7AojYd0Ffy4bAUotqkMoiKG8NjC8HLdBzE9q9e8TxCePpNqSfGe8sjLtYc6F
+	 uPu9+iUjxdhE88BYiIimOfeqYeDdIpQZNmaqXybC6gREF3vhrr934SYjZG3CasYnSB32S
+	 fCB8e9qjjaaPDdOfMwCTvZjl4UtuaZdgZd3ydP9Kh1TAYa96ilM17YlVBNejdNM1b1qIy
+	 G0y334EnGPPReCBN5B7pGLRclL//s96IIMnng6RggPUVg4+HOt1YQYxW2TtHvdrReMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524542;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2hRksgo5zMYnKRJrtOO0kniunMxxz53LphnMgPK6AJk=;
-	b=W8u2Z16on0oh3qxtWDE4OpDs7xNvaJmpRJlRLsKzuZCCOfNyTKTSZ3X6pHdXgVdQdTdu
-	 M/Q8jQcRnoiS6jLY11gbpkgyQO/qk97hj0vYHO5mlUg8RqDomsp647G2qi8QvM6BeLv3K
-	 LmqJE31BNu66zZEZh4tYhvVnZgAAkpAke3BvkBjDPXotXCTqieYxSVwlQcVJbmsJNso0h
-	 T+PVlWvvTYs7MTXsKe4pzkzUfHeFQpAO43MFdaLoSBtK3gIOJvwSisGLmKQTVsBIBWNWD
-	 1+QFY71mHVdt/26ky3m99CiLlJAzfse9V174rFJbCFzG3TWqsluIOoJ2fycnBYWZ4/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524553;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=XsG/TzQy1Wx1bsqSbDYOrxNO5CHtLoKuyC2a4jDrf7o=;
+	b=JldtGYQSiRgotIeYFESJzz3u3ScI/qZaP2BlcKj3aw3YxjZ6a+CgLTdcR3gX3cdgHQoC
+	 bcE9qMpqZMJI7L+r1c1m2s1I3Oa/r2rKbQ7Pp4/VziPEbjo2UAP/RR9ifjyVXPiLu75rA
+	 jWFDoXCZ1MPSylIDClmVEB8rVspyFzJKfxC0fPuEwpr3+FjDOXcFjkjcLYzbMIlpFk+ND
+	 A/7gdTY1yapHQ/QZnqxVsLy/PX1qE3Nc3Qj0xDXHrlTRHb1D8gaNXobFy2hCOCwFurxE7
+	 JaiZGWnTz6nYYemA+H0u2FGB3GQlwWV4XQR8J9G4/26J4nIDng/M/h8EpScyhClUkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cqeKWW09;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.co.uk;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=ny499ASk;
+	arc=none smtp.remote-ip=52.12.53.23
+Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35740606A31D
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35740606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ABD606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93ABD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cqeKWW09
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797524541;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2hRksgo5zMYnKRJrtOO0kniunMxxz53LphnMgPK6AJk=;
-	b=cqeKWW09bfB/g1rdw0sKrexgQ264DMZ8vL/zcBf+Vur/pTSDScgBgo08UXeRVVPHWqqlCb
-	wcpcmPzHwIgHLSWwUuzCwaX8OIcpd2By2Cw8FlkE+XMes/pY7Ut15U3iM11YXU5o0P4/TR
-	MArq+3wOaYH3JwWTJK/7DahZsJk7LA4=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-410-NxyJ11fbPD-OKF-1DUHrYQ-1; Thu,
- 17 Dec 2026 16:22:17 +0000
-X-MC-Unique: NxyJ11fbPD-OKF-1DUHrYQ-1
-X-Mimecast-MFC-AGG-ID: NxyJ11fbPD-OKF-1DUHrYQ_1797524536
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D60B9195609E;
-	Thu, 17 Dec 2026 16:22:15 +0000 (UTC)
-Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 417D13001448;
-	Thu, 17 Dec 2026 16:22:13 +0000 (UTC)
-From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-To: mst@redhat.com
-Cc: Jason Wang <jasowangio@gmail.com>,
-	kdutta@redhat.com,
-	lvivier@redhat.com,
-	Dragos Tatulea DE <dtatulea@nvidia.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev,
-	Yongji Xie <xieyongji@bytedance.com>,
-	Maxime Coquelin <mcoqueli@redhat.com>
-Subject: [PATCH 3/3] tools/virtio: test device removal with a held link announcement
-Date: Thu, 17 Dec 2026 17:22:01 +0100
-Message-ID: <20261217162201.2446502-4-eperezma@redhat.com>
-In-Reply-To: <20261217162201.2446502-1-eperezma@redhat.com>
-References: <20261217162201.2446502-1-eperezma@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=ny499ASk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
+  s=amazoncorp2; t=1797524552; x=1829060552;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=XsG/TzQy1Wx1bsqSbDYOrxNO5CHtLoKuyC2a4jDrf7o=;
+  b=ny499ASkp+emCG4HLePQf0iIrgcfxESdlKp+nUyUovn8/xRjhRj0aA99
+   mQlQucan8yq3bBKIcO58qkThO8OlnrxjOFvq3Nff+0L9D/kFAjzRbRbYZ
+   SP899WhFii+YfnfieTflyy1534ESg55NQXhrJbHtxfNlhux8xUEcBefrX
+   D0z7mqHM4WhaFbLdgn4i03+Hl2w2iJkj6LhEH3tn+mkac1arPYrmSuTcp
+   9n4/87faf2NlZpl1loX3SrOI7Ci3tkGtalzEOCIznAQHOffqHg1GbnWxb
+   pIW/c3gX/4Jgp9kC7gtECzI3HvuSwA4mn+MIZKBt8z1Fzs3IHiYpx1Thi
+   g==;
+X-CSE-ConnectionGUID: z+AnOvEcQgiACU1W5c4KJw==
+X-CSE-MsgGUID: 1VxJp72BSVSPzp9KhI44BQ==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37123627"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:22:32 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:10849]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.62.218:2525] with esmtp (Farcaster)
+ id affc2887-610c-48c8-ae1e-7985b283f503; Thu, 17 Dec 2026 16:22:31 +0000 (UTC)
+X-Farcaster-Flow-ID: affc2887-610c-48c8-ae1e-7985b283f503
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:22:31 +0000
+Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 16:22:29 +0000
+From: Jasper Wise <jaspwise@amazon.co.uk>
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
+CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
+	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
+ Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
+	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3 03/14] virtio: drop the sync operations from virtio_map_ops
+Date: Thu, 17 Dec 2026 16:19:13 +0000
+Message-ID: <20261217161924.1174113-4-jaspwise@amazon.co.uk>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -85,108 +87,204 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: oWut_UrzXj2UO5CWFhbG9bUS_TVJV2w-oUJ1lfQ6-7w_1797524536
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Check that removing the device with VDPA_CMD_DEV_DEL, or unbinding it
-from virtio-net, completes while the device holds the acknowledgment of
-a link announcement. Before commit "virtio_net: break the device if an
-announcement blocks removal", virtnet_remove() waits forever for the
-announce work, with the global vdpa_dev_lock held in the first case.
+From: Alexander Graf <graf@amazon.com>
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Eugenio Pérez <eperezma@redhat.com>
+With the map sync API gone, sync_single_for_cpu, sync_single_for_device
+and need_sync in struct virtio_map_ops are members the virtqueue never
+calls. vduse is the only implementation in the tree and provides all
+three, and the next implementer has to decide what to put in them.
+
+Drop the three members and their kernel-doc, and remove the vduse
+functions that provided them. vduse_domain_bounce() stays, because
+vduse_domain_map_page() and vduse_domain_unmap_page() bounce through it
+as well. That way the struct asks an implementation for six operations
+instead of nine.
+
+Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+Assisted-by: Kiro:claude-opus-5 checkpatch
+Signed-off-by: Alexander Graf <graf@amazon.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
 ---
- tools/virtio/vduse_net_test.c   | 33 +++++++++++++++++++++++++++++++--
- tools/virtio/vduse_net_test.rst |  2 ++
- 2 files changed, 33 insertions(+), 2 deletions(-)
+ drivers/vdpa/vdpa_user/iova_domain.c | 20 --------------
+ drivers/vdpa/vdpa_user/iova_domain.h |  8 ------
+ drivers/vdpa/vdpa_user/vduse_dev.c   | 40 ----------------------------
+ include/linux/virtio_config.h        | 20 --------------
+ 4 files changed, 88 deletions(-)
 
-diff --git a/tools/virtio/vduse_net_test.c b/tools/virtio/vduse_net_test.c
-index 0e55fa35a3f4..d7615db772bb 100644
---- a/tools/virtio/vduse_net_test.c
-+++ b/tools/virtio/vduse_net_test.c
-@@ -74,7 +74,7 @@ static bool hold_announce;
- static unsigned int announce_acks, announce_pending;
- 
- static int ntests, nfail;
--static char ifname[IF_NAMESIZE];
-+static char ifname[IF_NAMESIZE], virtio_name[64];
- 
- static void bail(const char *msg)
- {
-@@ -595,13 +595,19 @@ static void bind_virtio_vdpa(void)
- 
- static void find_netdev(void)
- {
-+	char path[PATH_MAX], *p;
- 	glob_t g;
- 
- 	if (glob(VDPA_DEV "/virtio*/net/*", 0, NULL, &g)) {
- 		errno = ENODEV;
- 		bail("virtio-net interface");
- 	}
--	snprintf(ifname, sizeof(ifname), "%s", strrchr(g.gl_pathv[0], '/') + 1);
-+	snprintf(path, sizeof(path), "%s", g.gl_pathv[0]);
-+	snprintf(ifname, sizeof(ifname), "%s", strrchr(path, '/') + 1);
-+	/* virtio_unbind() wants the virtio device name, not the netdev one. */
-+	*strstr(path, "/net/") = '\0';
-+	p = strrchr(path, '/') + 1;
-+	snprintf(virtio_name, sizeof(virtio_name), "%s", p);
- 	globfree(&g);
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 28a977248a0d..194f1808688e 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -439,26 +439,6 @@ static void vduse_domain_free_iova(struct iova_domain *iovad,
+ 	free_iova_fast(iovad, iova >> shift, iova_len);
  }
  
-@@ -634,6 +640,25 @@ static int link_down(void)
- 	return set_link(false);
+-void vduse_domain_sync_single_for_device(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir)
+-{
+-	read_lock(&domain->bounce_lock);
+-	if (dir == DMA_TO_DEVICE || dir == DMA_BIDIRECTIONAL)
+-		vduse_domain_bounce(domain, dma_addr, size, DMA_TO_DEVICE);
+-	read_unlock(&domain->bounce_lock);
+-}
+-
+-void vduse_domain_sync_single_for_cpu(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir)
+-{
+-	read_lock(&domain->bounce_lock);
+-	if (dir == DMA_FROM_DEVICE || dir == DMA_BIDIRECTIONAL)
+-		vduse_domain_bounce(domain, dma_addr, size, DMA_FROM_DEVICE);
+-	read_unlock(&domain->bounce_lock);
+-}
+-
+ dma_addr_t vduse_domain_map_page(struct vduse_iova_domain *domain,
+ 				 struct page *page, unsigned long offset,
+ 				 size_t size, enum dma_data_direction dir,
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.h b/drivers/vdpa/vdpa_user/iova_domain.h
+index e50e55d1396f..66f14764a5db 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.h
++++ b/drivers/vdpa/vdpa_user/iova_domain.h
+@@ -48,14 +48,6 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+ void vduse_domain_clear_map(struct vduse_iova_domain *domain,
+ 			    struct vhost_iotlb *iotlb);
+ 
+-void vduse_domain_sync_single_for_device(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir);
+-
+-void vduse_domain_sync_single_for_cpu(struct vduse_iova_domain *domain,
+-				      dma_addr_t dma_addr, size_t size,
+-				      enum dma_data_direction dir);
+-
+ dma_addr_t vduse_domain_map_page(struct vduse_iova_domain *domain,
+ 				 struct page *page, unsigned long offset,
+ 				 size_t size, enum dma_data_direction dir,
+diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
+index f953353b50b4..307ccb71a4b7 100644
+--- a/drivers/vdpa/vdpa_user/vduse_dev.c
++++ b/drivers/vdpa/vdpa_user/vduse_dev.c
+@@ -1049,34 +1049,6 @@ static const struct vdpa_config_ops vduse_vdpa_config_ops_with_suspend = {
+ 	.free			= vduse_vdpa_free,
+ };
+ 
+-static void vduse_dev_sync_single_for_device(union virtio_map token,
+-					     dma_addr_t dma_addr, size_t size,
+-					     enum dma_data_direction dir)
+-{
+-	struct vduse_iova_domain *domain;
+-
+-	if (!token.group)
+-		return;
+-
+-	guard(vq_group_as_read_lock)(token.group);
+-	domain = token.group->as->domain;
+-	vduse_domain_sync_single_for_device(domain, dma_addr, size, dir);
+-}
+-
+-static void vduse_dev_sync_single_for_cpu(union virtio_map token,
+-					     dma_addr_t dma_addr, size_t size,
+-					     enum dma_data_direction dir)
+-{
+-	struct vduse_iova_domain *domain;
+-
+-	if (!token.group)
+-		return;
+-
+-	guard(vq_group_as_read_lock)(token.group);
+-	domain = token.group->as->domain;
+-	vduse_domain_sync_single_for_cpu(domain, dma_addr, size, dir);
+-}
+-
+ static dma_addr_t vduse_dev_map_page(union virtio_map token, struct page *page,
+ 				     unsigned long offset, size_t size,
+ 				     enum dma_data_direction dir,
+@@ -1154,15 +1126,6 @@ static void vduse_dev_free_coherent(union virtio_map token, size_t size,
+ 	free_pages_exact(vaddr, size);
  }
  
-+static int vdpa_dev_del(void)
-+{
-+	return vdpa_cmd(VDPA_CMD_DEV_DEL);
-+}
-+
-+static int virtio_unbind(void)
-+{
-+	int fd, ret = 0;
-+
-+	fd = open("/sys/bus/virtio/drivers/virtio_net/unbind",
-+		  O_WRONLY | O_CLOEXEC);
-+	if (fd < 0)
-+		return -errno;
-+	if (write(fd, virtio_name, strlen(virtio_name)) < 0)
-+		ret = -errno;
-+	close(fd);
-+	return ret;
-+}
-+
- /* Create the device, bind it to virtio-net and bring its interface up. */
- static void attach(void)
+-static bool vduse_dev_need_sync(union virtio_map token, dma_addr_t dma_addr)
+-{
+-	if (!token.group)
+-		return false;
+-
+-	guard(vq_group_as_read_lock)(token.group);
+-	return dma_addr < token.group->as->domain->bounce_size;
+-}
+-
+ static int vduse_dev_mapping_error(union virtio_map token, dma_addr_t dma_addr)
  {
-@@ -744,6 +769,10 @@ int main(void)
- 	test_allowlist();
- 	test_announce();
- 	test_held_op("link down with a held link announcement", link_down);
-+	test_held_op("device removal with a held link announcement",
-+		     vdpa_dev_del);
-+	test_held_op("driver unbind with a held link announcement",
-+		     virtio_unbind);
- 	test_remove();
+ 	if (unlikely(dma_addr == DMA_MAPPING_ERROR))
+@@ -1180,13 +1143,10 @@ static size_t vduse_dev_max_mapping_size(union virtio_map token)
+ }
  
- 	printf("1..%d\n", ntests);
-diff --git a/tools/virtio/vduse_net_test.rst b/tools/virtio/vduse_net_test.rst
-index 614f276d1c16..b682c6e9446c 100644
---- a/tools/virtio/vduse_net_test.rst
-+++ b/tools/virtio/vduse_net_test.rst
-@@ -38,4 +38,6 @@ The tests cover:
- - A link announcement requested by the device is acknowledged.
- - Bringing the interface down does not wait for a link announcement whose
-   acknowledgment the device holds.
-+- Removing the device, or unbinding it from virtio-net, completes while
-+  the device holds the acknowledgment of a link announcement.
- - A device that answers every command can be removed.
+ static const struct virtio_map_ops vduse_map_ops = {
+-	.sync_single_for_device = vduse_dev_sync_single_for_device,
+-	.sync_single_for_cpu = vduse_dev_sync_single_for_cpu,
+ 	.map_page = vduse_dev_map_page,
+ 	.unmap_page = vduse_dev_unmap_page,
+ 	.alloc = vduse_dev_alloc_coherent,
+ 	.free = vduse_dev_free_coherent,
+-	.need_sync = vduse_dev_need_sync,
+ 	.mapping_error = vduse_dev_mapping_error,
+ 	.max_mapping_size = vduse_dev_max_mapping_size,
+ };
+diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
+index 69f84ea85d71..eb38c876a628 100644
+--- a/include/linux/virtio_config.h
++++ b/include/linux/virtio_config.h
+@@ -157,16 +157,6 @@ struct virtio_config_ops {
+  *      size: the buffer size
+  *      dir: mapping direction
+  *      attrs: unmapping attributes
+- * @sync_single_for_cpu: sync a single buffer from device to cpu
+- *      map: metadata for performing mapping
+- *      map_handle: the mapping address to sync
+- *      size: the size of the buffer
+- *      dir: synchronization direction
+- * @sync_single_for_device: sync a single buffer from cpu to device
+- *      map: metadata for performing mapping
+- *      map_handle: the mapping address to sync
+- *      size: the size of the buffer
+- *      dir: synchronization direction
+  * @alloc: alloc a coherent buffer mapping
+  *      map: metadata for performing mapping
+  *      size: the size of the buffer
+@@ -179,10 +169,6 @@ struct virtio_config_ops {
+  *      vaddr: virtual address of the buffer
+  *      map_handle: the mapping address that needs to be freed
+  *      attrs: unmapping attributes
+- * @need_sync: if the buffer needs synchronization
+- *      map: metadata for performing mapping
+- *      map_handle: the mapped address
+- *      Returns whether the buffer needs synchronization
+  * @mapping_error: if the mapping address is error
+  *      map: metadata for performing mapping
+  *      map_handle: the mapped address
+@@ -197,16 +183,10 @@ struct virtio_map_ops {
+ 	void (*unmap_page)(union virtio_map map, dma_addr_t map_handle,
+ 			   size_t size, enum dma_data_direction dir,
+ 			   unsigned long attrs);
+-	void (*sync_single_for_cpu)(union virtio_map map, dma_addr_t map_handle,
+-				    size_t size, enum dma_data_direction dir);
+-	void (*sync_single_for_device)(union virtio_map map,
+-				       dma_addr_t map_handle, size_t size,
+-				       enum dma_data_direction dir);
+ 	void *(*alloc)(union virtio_map map, size_t size,
+ 		       dma_addr_t *map_handle, gfp_t gfp);
+ 	void (*free)(union virtio_map map, size_t size, void *vaddr,
+ 		     dma_addr_t map_handle, unsigned long attrs);
+-	bool (*need_sync)(union virtio_map map, dma_addr_t map_handle);
+ 	int (*mapping_error)(union virtio_map map, dma_addr_t map_handle);
+ 	size_t (*max_mapping_size)(union virtio_map map);
+ };
 -- 
-2.56.1
+2.50.1
 
