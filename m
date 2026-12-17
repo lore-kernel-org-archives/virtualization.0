@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502812;
-	b=YcrdqIKwKcuUvNz6frT8hjLTGtht+FnVmrVpDp7SUTKGkPNPk3hx5XFkaq5fj4DfwAxv
-	 FtsqNHKD0GsLfJzmfbVPq+6QzrS9I78R9fCqv1So7OkhtuIl2h1IJMaKiFVrl1/1ev1kh
-	 HoKgf4AvKrCzl2k8BDZUqyNcvjRXzUnuVWL+t0ykkAfDTFJEmQmUS7ATnOye0F5hs5vPZ
-	 FSvnFb1AVCP/vL2Mtq+nwiBbdzirU3D9WMXIGkf5cxCps2TaSMp+ZK9r6oEwroGprXLPK
-	 Cu8Wc7ruDxsBa/RLHWHvIUaBhF7WWjWn4V0OwGXwMYbp4e6OYu7QqZXGk4cRZFMcmog==
+	t=1797502814;
+	b=3kJMjRFsKmdt1dhmf3ASUgPvPP2zEK6X+mTUekD+y+0GpgjQB7jgRMmayHOEJUO3R0GT
+	 kvDctYRXJcma3aFrSrg3ZBASjP/dvT8rJzO9xbHcyNNLWSu+gDgCc+mPPA9XenUHlJMia
+	 2UKW4sQFxOjnkr6CTQVEqOAqXhkrDI9AfHwLLZHqtWM6p3yJ+ba4nsKP54Q5PurHyzcPv
+	 r+44UqGmIumnR8wA/iFPVpwRbSt7Gz7NFQHcCfBKLZ3PwJE+nefhsOMMF2CHffx+eF7gm
+	 R9N5Toh4RHioU7I/Y977nIioD8DZ0HmUFZ5hTlN0NEcIBfdrAp3Ws/j2ZDFES0dWUSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502814;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3jJ3tVo9CSvC3wCTcv2XFKbU5mpXd3P4/WCnzSsjDt8=;
-	b=3+EIT8gfx9R3O7Jl1a6fvs+1dyOSqUqOqFAMmJII9gC0hu+bm9tnu8s8vAun7XwWdBZe
-	 tduRRf46+YbKunwsJsUoBrYhQvfYp9Wp8qpwczYGt2E2QRXBAXmx8eOg82cCGMl30dXCt
-	 G96OeGy4amOI6txgM0cTg6BunsV2aQkgc6FxlMi1CB2KTizbybe9Ahy0npNA3+n1q3Zhq
-	 KQrS7uNlV2rzDTwFkM3SEa0HQHZOPSUYaGFmcOLzeWxhrKilVZg5qhc4eZSQygmoNNA8i
-	 WDssPQSjKH6S8Z783j5bVVdNemYrlo2WykL6oIWo4+7bdoxLeQatIAqd7LNKgKXn4PA==
+	bh=hnuSZn7tJnQvCbNQoG7kHwql8jXvdam7i87wolQ5KLI=;
+	b=K575D2YxtqymvXXpUEQZ8VGHZe72kiSG06pFJniJExWq3xWxFS9FAFd1uO5YH+FXstgz
+	 APpIsyRypNtWl4P/vRL6IhxJ7KpPwna+zF7dQAkNXSP6OWb9jO2Or07vlzb1UBEjbBmYR
+	 WjsyghSJD9oKZHtRTyQ1rd16HjIqBnYFgFywL7akApohe8/s691ZcVuO/E5vi8mUKuSA2
+	 W4S1HgtYb2kKSy1KwkrOYwtC4IE5T4m36/l5hgEK5CLaRrh/RSn6PdxkDM0yo0P7xQ9p3
+	 NL9P6/9jmSqsam3oiTFa0QHAK3jAjdyuXrdEw9fhmw2KzJsNnkaewRhpq7LyUjvW7pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auoyp1HH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5o3ZFAR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9089606A684;
-	Thu, 17 Dec 2026 10:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EA0606A699;
+	Thu, 17 Dec 2026 10:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auoyp1HH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FF531F01564;
-	Thu, 17 Dec 2026 10:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5o3ZFAR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0567D1F01565;
+	Thu, 17 Dec 2026 10:20:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502812;
-	bh=3jJ3tVo9CSvC3wCTcv2XFKbU5mpXd3P4/WCnzSsjDt8=;
+	s=k20260515; t=1797502814;
+	bh=hnuSZn7tJnQvCbNQoG7kHwql8jXvdam7i87wolQ5KLI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=auoyp1HHVBf0fcx30uW2nud4SukDbpWzuYnAbZ8Ck+5AxZjio161IMzQuZ4LXDw0V
-	 p33wkvFVv8YmhXTybwO2H5od2pvtCRC8aVM1mlhQwSbzVjXskp8tDRpEEm5OcLDYmD
-	 UR44Kjqv1UM4SkYveTuABbKrnyPjT69Dcq7QWn1faH8NXSJWiwTbLDdfXJwmjB0yVK
-	 NWwULlfzrBOzMEUscZRL+V/d1xSqu0dLGYZe8ImHoiHYrxTqFyPMw7mh1eMEhlZ4GX
-	 NxzkHs+u9jedHkodD74lnHW09oU0qaJW173/JQT6PFWkSfSN2P2SuPVxQJm9MoKquF
-	 58mYJN4u0fw3w==
-Message-ID: <sashiko-outbox-275003@kernel.org>
+	b=T5o3ZFARoK4eOZ7aRHSpma1MpT55KmU/UOcgtjE50xFYCdp0djaBtKKivn/KbYoQ8
+	 5Ipf9EfBeH1oz6QzIXuxe7C1ndOTkvKGV7HgXTdGDLCuVMJnrENYqX76UVqSD9Js+3
+	 +vLPEgMGlKzThT15gOFHjcgKdKaiQGWH9+c+3nKiUr9QZUAluubqOuRP2zRxx1ue6R
+	 wzb2bnEjHttoEtG2baXZHivx/1qZejrooMlO8bWwcQugzljfuBH7bt/tX+EqidP5eP
+	 9ewmoW1altbav/OE5x5LBxQ4DMNF5hMR5Y9NP5wxDo2kZxfHH6WUYI53O4wpI9SqDJ
+	 XixOb1WgIrJbg==
+Message-ID: <sashiko-outbox-275004@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 31/40] nitro_enclaves: Map the doorbell window at
- probe
+Subject: Re: [PATCH v2 32/40] nitro_enclaves: Add NE_SET_VRING_CALL
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -55,9 +54,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <de2452d99f4ec8f95eaa1b2f810b9550e97ab8b0.1797067768.git.graf@amazon.com>
+In-Reply-To: <148d6bb74d15c64c102ef08d5badcb67795862e8.1797067768.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <de2452d99f4ec8f95eaa1b2f810b9550e97ab8b0.1797067768.git.graf@amazon.com>
+ <148d6bb74d15c64c102ef08d5badcb67795862e8.1797067768.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -69,57 +68,83 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:20:11 +0000
+Date: Thu, 17 Dec 2026 10:20:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] nitro_enclaves: silently ignores pci_iomap() failure on
-  doorbell BAR
+- [Medium] nitro_enclaves: undrained eventfd count in ne_doorbell_arm()
+  wedges writes
 --
 
-commit a4fd9fda737ffb540a1572169b16efab0e22067b
+commit 756c6946c9c1c9bf748dda0444f08afd412c9b8c
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Map the doorbell window at probe
+nitro_enclaves: Add NE_SET_VRING_CALL
 
-This commit optionally maps the virtqueue doorbell BAR of the Nitro
-Enclaves PCI device during probe, records its length, and unmaps it on
-probe failure, removal, and shutdown.
+This commit adds the NE_SET_VRING_CALL ioctl to bind an eventfd to an
+enclave virtqueue doorbell so that signalling the eventfd rings the
+doorbell.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
-o_enclaves/ne_pci_dev.c
-> index 096be948cba08..8c70f7cdf35e3 100644
-> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-> @@ -2010,6 +2010,15 @@ static int ne_pci_probe(struct pci_dev *pdev, cons=
-t struct pci_device_id *id)
->  		goto release_pci_regions;
->  	}
-> =20
-> +	/*
-> +	 * A device without a doorbell window serves every enclave operation
-> +	 * that does not involve a virtqueue, so carry on without one.
-> +	 */
-> +	ne_pci_dev->doorbell_base =3D pci_iomap(pdev, PCI_BAR_NE_DOORBELL, 0);
-> +	if (ne_pci_dev->doorbell_base)
-> +		ne_pci_dev->doorbell_len =3D
-> +			pci_resource_len(pdev, PCI_BAR_NE_DOORBELL);
+> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
+ro_enclaves/ne_misc_dev.c
+> index daee939c75e7c..03286cc49551e 100644
+> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> @@ -2272,6 +2272,328 @@ static void ne_enclave_remove_all_notify_binding_=
+entries(struct ne_enclave *ne_e
+
+[ ... ]
+
+> +static void ne_doorbell_arm(struct ne_doorbell_binding *binding,
+> +			    struct file *file)
+> +{
+> +	__poll_t mask =3D 0;
 > +
->  	pci_set_drvdata(pdev, ne_pci_dev);
+> +	init_waitqueue_func_entry(&binding->wait, ne_doorbell_ring);
+> +	init_poll_funcptr(&binding->pt, ne_doorbell_queue_proc);
+> +
+> +	mask =3D vfs_poll(file, &binding->pt);
+> +
+> +	/*
+> +	 * Ring for a signal the eventfd was already carrying. The count stays
+> +	 * on the eventfd for the wake up path to take, which runs with the
+> +	 * lock eventfd_ctx_do_read() needs held.
+> +	 */
+> +	if (mask & EPOLLIN)
+> +		ne_doorbell_write(binding);
+> +}
+
+[ ... ]
+
+> +static void ne_doorbell_disarm(struct ne_doorbell_binding *binding)
+> +{
+> +	remove_wait_queue(binding->wqh, &binding->wait);
+> +
+> +	eventfd_ctx_put(binding->ctx);
+> +}
 
 [Severity: Medium]
-Does this silently ignore a pci_iomap() failure when the device actually
-advertises PCI_BAR_NE_DOORBELL?
+Can leaving ctx->count undrained in ne_doorbell_arm() wedge subsequent
+writes to the eventfd?
 
-pci_iomap() returns NULL both when the BAR is absent and when a present
-BAR fails to map (for instance, if ioremap() fails).  In the latter case
-ne_pci_probe() succeeds without logging anything, leaving virtqueue
-doorbell support silently disabled for the lifetime of the binding.
+In eventfd_write(), wake_up_locked_poll() for EPOLLIN only runs when
+ULLONG_MAX - ctx->count > ucnt.  If the eventfd is already saturated when
+bound, later writes return -EAGAIN or block waiting for EPOLLOUT forever,
+and ne_doorbell_ring() never runs to drain the counter or ring the doorbell.
 
-Checking pci_resource_len(pdev, PCI_BAR_NE_DOORBELL) first would
-distinguish an absent BAR from a mapping failure so probe can either
-fail with -ENOMEM or at least log a warning.
+Similarly, ne_doorbell_disarm() uses remove_wait_queue() instead of
+eventfd_ctx_remove_wait_queue(), leaving any undrained count on the eventfd
+across unbind or rebind without waking blocked EPOLLOUT waiters.
+
+On EFD_SEMAPHORE eventfds, ne_doorbell_ring() also only decrements
+ctx->count by one per wakeup, so writes with ucnt > 1 can accumulate to the
+same stall.
+
+Locking binding->wqh->lock in ne_doorbell_arm() to drain ctx->count with
+eventfd_ctx_do_read() and wake EPOLLOUT waiters when non-zero, together with
+eventfd_ctx_remove_wait_queue() in ne_doorbell_disarm(), would avoid
+leaving stale counts behind.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D31
+t.graf@amazon.com?part=3D32
