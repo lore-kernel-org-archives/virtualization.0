@@ -1,83 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.12.53.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524531;
-	b=PIPK/GwV8ExOcfEXQ1gRUvxOaWS1wClYbOpoZxpOmgX0hQRLWV15RROLgpDAgIGQp143
-	 jSIqulm2d8iZjSO7bTPi1thdPS+O3xBg4s8bytH2WajZTygWOkfcsgmwIzU1zOe3ZQ+6H
-	 xaGUzGwBN19m6Vn7pKbs3tPay0kHx2ZKXyMSyEceUHJf7jWox+4mnwzTX8PjV9kC0tYNH
-	 +FXa+NODsyIcLEM4djQsz3BogHxMb6ifmVR7RvMkmgNm+3FynJgLQwDfCXp6O5TOFmzeo
-	 eh5naVbZSf4iBZRngfOenmfaWFBKUOD84Z0FkiAMy/1Of/Xamt6Klkcqac1gDHVTQrA==
+	t=1797524535;
+	b=nHeYnQ93OakBdcDsNrO4FkELWR6VZYBmg+L1GGQ17KpqpI2RsJlJjYJH3XPK6zU5hkF3
+	 z88ixNMtHUveP+XJcGvbwhzzR7hBq8XeHi6088ncCEokXHPPY6rYPPYzA9Rv4IV97sPcQ
+	 xxSeb5vsFhT5sSkNxrbX5W74lBdoTigNuT7zah18u++Bz64Vmiie65IlWcnlkJNXVnzZW
+	 ImBfa0q10rDXsJb/KpUApAZpXhXuWVrnvyR1mqrteZhTB2mYAeS2crkviZvF5sA0yXLab
+	 udmhfrBJgGiqw03CJMmNvZqTWDEmnYTqmH0iVNrRvHZWw4bAfYtzZYEi9aUwFWODJmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524531;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=2iVOygqW7TRgBoDpBVR/NEt+/hpO4UVn5p9hN5EAYEc=;
-	b=NKXqPtx/bH5hhfpOXA7XV1sHt1RJNFRKfvQXCzusSAUYn13PROMY9YvA9s1ugmtGBl3k
-	 sHErXdSSakLwmr5AaCBiSrqRUE+a6z6DhurqymTCvY27KLiP0ybTpRJhpDldvCrURMnxI
-	 umu2W3VVv2tHnhIADUrt4/8fz3fZsTmU22sBrfXoXXdoEMfLhI4spxml7WreiTrF4+bcB
-	 ueQH6mo6zv8gK18V0/rpxVVjMod3B+HIedpaOLzERqJiKdoXyAi+bAmFJg/txdxTF+cBB
-	 ZNYUxJBYD5VjtEOGBZjR/AO95fqNeqE8rXnAgxQpbA/0tCM072sY4G+1hrifcG89sYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524535;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:X-Scanned-By:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VZAOFxxR+K8Wz2smxWEtDy9iDB9jQ+kXElcsmHCe2aY=;
+	b=F/tu66/+gatpX6S714ltYe2r+JX8CgZGVVVe7efZC+twh6iR3O1GKzndNhNZWBFKohP3
+	 OWea46DjgdtMZEOEawoni5jdaiqQXS7OMI2/2hSIvAxzWVrsQKa6AozlaJWub6dmb5p26
+	 zzrG+nW8YuwXt0iggHFa18fGYp522NFpQUarZMMsr/DEscXV3vVPo7DnRf+iZ9rwvK2Ff
+	 k4kwayyw//wQrG88658unemQ7cnBlQLl7LxlBOHoH9U0L2eq0H3agpdURH7zUGhRYhWHU
+	 68hXEpXrsEsbhpTXaYMfLD2udKoKqy8WOfLG16RZj0A78meSJPkWKsiqUaqkX4cELyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.co.uk;
-	spf=pass smtp.mailfrom=amazon.co.uk;
-	dkim=pass header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=cIvEfm5I;
-	arc=none smtp.remote-ip=52.12.53.23
-Received: from pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.12.53.23])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=boenHLwc;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8223A606A31D
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:22:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8223A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08542606A32F
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08542606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.co.uk header.i=@amazon.co.uk header.a=rsa-sha256 header.s=amazoncorp2 header.b=cIvEfm5I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.co.uk; i=@amazon.co.uk; q=dns/txt;
-  s=amazoncorp2; t=1797524531; x=1829060531;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=2iVOygqW7TRgBoDpBVR/NEt+/hpO4UVn5p9hN5EAYEc=;
-  b=cIvEfm5IltQdDGtx30InqAio4b+vCnwzn/w2mM8r5vIC2wefHGN0MC0Q
-   N+xhbP5QnO+ujWGNW8ifEPR9SG6obj/qEY5WAuRocXgctUz3mbn/Qe5np
-   8+ntDcaF27fORrFu2ydgNH3NzDQiIcl+xGDJXwON/NjKWXEDqrzHGE1K7
-   Mpum5cV2En7ow6RakKhvUWaIej8x4eIk8DUIY1JPdGILou73mcJI/nAKw
-   BbTAFkPKXssTr81XjJKQrVIJa4ma7rovBS4cnknnseF9OnKq14OcsSyd5
-   GDSV5ZrVUBa0EJtrq6S80GgPEqzUojAvKS1VpqDZGhOyMwVLbDfMgFYeG
-   w==;
-X-CSE-ConnectionGUID: WHUv+QIFQXyc9Jr7rWqSGw==
-X-CSE-MsgGUID: ATjeVjx/T0K6c6n8vtyMVQ==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37123589"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-010.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:22:08 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:25199]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
- id 7481ac28-36c1-4a54-94f7-b4fda5e95b12; Thu, 17 Dec 2026 16:22:08 +0000 (UTC)
-X-Farcaster-Flow-ID: 7481ac28-36c1-4a54-94f7-b4fda5e95b12
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:22:06 +0000
-Received: from ip-10-13-227-24.amazon.com (10.13.227.24) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 16:22:04 +0000
-From: Jasper Wise <jaspwise@amazon.co.uk>
-To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>
-CC: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>, Xuan Zhuo
-	<xuanzhuo@linux.alibaba.com>, <virtualization@lists.linux.dev>, "Alexander
- Graf" <graf@amazon.com>, <nh-open-source@amazon.com>, Stefan Hajnoczi
-	<stefanha@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, Parav Pandit
-	<parav@nvidia.com>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 02/14] virtio_ring: remove the unused map sync API
-Date: Thu, 17 Dec 2026 16:19:12 +0000
-Message-ID: <20261217161924.1174113-3-jaspwise@amazon.co.uk>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=boenHLwc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797524534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=VZAOFxxR+K8Wz2smxWEtDy9iDB9jQ+kXElcsmHCe2aY=;
+	b=boenHLwcbmQ6Us5jPyM21tFI5BlVWKNT5B8y+Hxlah0YNeS4thCFtStB+mj8EUO1PDp5dz
+	NQ8z7naipxaJioJ7wpStHnVR2dJI72ttyTe2eCUGoLBINgmn7EMbAadma4HnXJaLEzU6wC
+	KdpsGBbVq8xdkVmW+k79Ft0/cGa8KfQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-653-4Ml7UmoVPJ6WA3EC3p6dFg-1; Thu,
+ 17 Dec 2026 16:22:07 +0000
+X-MC-Unique: 4Ml7UmoVPJ6WA3EC3p6dFg-1
+X-Mimecast-MFC-AGG-ID: 4Ml7UmoVPJ6WA3EC3p6dFg_1797524526
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9393B195608E;
+	Thu, 17 Dec 2026 16:22:06 +0000 (UTC)
+Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 1DFCB30000E7;
+	Thu, 17 Dec 2026 16:22:03 +0000 (UTC)
+From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+To: mst@redhat.com
+Cc: Jason Wang <jasowangio@gmail.com>,
+	kdutta@redhat.com,
+	lvivier@redhat.com,
+	Dragos Tatulea DE <dtatulea@nvidia.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev,
+	Yongji Xie <xieyongji@bytedance.com>,
+	Maxime Coquelin <mcoqueli@redhat.com>
+Subject: [PATCH 0/3] tools/virtio: add a VDUSE virtio-net control virtqueue test
+Date: Thu, 17 Dec 2026 17:21:58 +0100
+Message-ID: <20261217162201.2446502-1-eperezma@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -87,173 +82,48 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 9vmLIA4O-4YJxPB2q-JqnpNwqPyn5iOhtWi9oo6PXSc_1797524526
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Alexander Graf <graf@amazon.com>
+This adds vduse_net_test, a userspace test that creates a VDUSE virtio-net,
+binds it to virtio-net through virtio-vdpa, and checks how the driver uses the
+control virtqueue.  It only uses the UAPI and needs /dev/vduse/control and root
+to run.
 
-virtqueue_map_need_sync(), virtqueue_map_sync_single_range_for_cpu() and
-virtqueue_map_sync_single_range_for_device() are exported, but no driver
-in the tree calls them. They are the only path into the sync members of
-struct virtio_map_ops, so whoever implements that struct next has to
-decide what those members do with no caller to learn it from.
+Patch 1 adds the harness and the basic checks: the virtio feature allowlist, a
+link announcement being acknowledged, and a device that answers every command
+being removable.  The test negotiates VDUSE_F_NET_CTRL_VQ and fails if the
+kernel does not support it.
 
-Remove the three functions, their prototypes and their exports, and the
-DMA sync shims that the virtio userspace harness kept for them. With
-this, virtio_ring no longer exports a way to sync a mapping.
+Patch 2 holds the acknowledgment and brings the interface down: the close path
+must not wait for it while holding rtnl_lock so the driver can recover.
 
-Suggested-by: Michael S. Tsirkin <mst@redhat.com>
-Assisted-by: Kiro:claude-opus-5 checkpatch
-Signed-off-by: Alexander Graf <graf@amazon.com>
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
----
- drivers/virtio/virtio_ring.c     | 89 --------------------------------
- include/linux/virtio.h           |  8 ---
- tools/virtio/linux/dma-mapping.h |  7 ---
- 3 files changed, 104 deletions(-)
+Patch 3 holds the acknowledgment while removing the device with "vdpa dev del"
+or unbinding it from virtio-net: both operations must complete instead of
+waiting forever.
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index ab7f38fd05b0..4b1757900c57 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -3946,94 +3946,5 @@ int virtqueue_map_mapping_error(const struct virtqueue *_vq, dma_addr_t addr)
- }
- EXPORT_SYMBOL_GPL(virtqueue_map_mapping_error);
- 
--/**
-- * virtqueue_map_need_sync - check a dma address needs sync
-- * @_vq: the struct virtqueue we're talking about.
-- * @addr: DMA address
-- *
-- * Check if the dma address mapped by the virtqueue_map_* APIs needs to be
-- * synchronized
-- *
-- * return bool
-- */
--bool virtqueue_map_need_sync(const struct virtqueue *_vq, dma_addr_t addr)
--{
--	const struct vring_virtqueue *vq = to_vvq(_vq);
--	struct virtio_device *vdev = _vq->vdev;
--
--	if (!vq->use_map_api)
--		return false;
--
--	if (vdev->map)
--		return vdev->map->need_sync(vq->map, addr);
--	else
--		return dma_need_sync(vring_dma_dev(vq), addr);
--}
--EXPORT_SYMBOL_GPL(virtqueue_map_need_sync);
--
--/**
-- * virtqueue_map_sync_single_range_for_cpu - map sync for cpu
-- * @_vq: the struct virtqueue we're talking about.
-- * @addr: DMA address
-- * @offset: DMA address offset
-- * @size: buf size for sync
-- * @dir: DMA direction
-- *
-- * Before calling this function, use virtqueue_map_need_sync() to confirm that
-- * the DMA address really needs to be synchronized
-- *
-- */
--void virtqueue_map_sync_single_range_for_cpu(const struct virtqueue *_vq,
--					     dma_addr_t addr,
--					     unsigned long offset, size_t size,
--					     enum dma_data_direction dir)
--{
--	const struct vring_virtqueue *vq = to_vvq(_vq);
--	struct virtio_device *vdev = _vq->vdev;
--
--	if (!vq->use_map_api)
--		return;
--
--	if (vdev->map)
--		vdev->map->sync_single_for_cpu(vq->map,
--					       addr + offset, size, dir);
--	else
--		dma_sync_single_range_for_cpu(vring_dma_dev(vq),
--					      addr, offset, size, dir);
--}
--EXPORT_SYMBOL_GPL(virtqueue_map_sync_single_range_for_cpu);
--
--/**
-- * virtqueue_map_sync_single_range_for_device - map sync for device
-- * @_vq: the struct virtqueue we're talking about.
-- * @addr: DMA address
-- * @offset: DMA address offset
-- * @size: buf size for sync
-- * @dir: DMA direction
-- *
-- * Before calling this function, use virtqueue_map_need_sync() to confirm that
-- * the DMA address really needs to be synchronized
-- */
--void virtqueue_map_sync_single_range_for_device(const struct virtqueue *_vq,
--						dma_addr_t addr,
--						unsigned long offset, size_t size,
--						enum dma_data_direction dir)
--{
--	const struct vring_virtqueue *vq = to_vvq(_vq);
--	struct virtio_device *vdev = _vq->vdev;
--
--	if (!vq->use_map_api)
--		return;
--
--	if (vdev->map)
--		vdev->map->sync_single_for_device(vq->map,
--						  addr + offset,
--						  size, dir);
--	else
--		dma_sync_single_range_for_device(vring_dma_dev(vq), addr,
--						 offset, size, dir);
--}
--EXPORT_SYMBOL_GPL(virtqueue_map_sync_single_range_for_device);
--
- MODULE_DESCRIPTION("Virtio ring implementation");
- MODULE_LICENSE("GPL");
-diff --git a/include/linux/virtio.h b/include/linux/virtio.h
-index f923e42cfd01..6c9987d5a363 100644
---- a/include/linux/virtio.h
-+++ b/include/linux/virtio.h
-@@ -313,14 +313,6 @@ void virtqueue_unmap_single_attrs(const struct virtqueue *_vq, dma_addr_t addr,
- 				      unsigned long attrs);
- int virtqueue_map_mapping_error(const struct virtqueue *_vq, dma_addr_t addr);
- 
--bool virtqueue_map_need_sync(const struct virtqueue *_vq, dma_addr_t addr);
--void virtqueue_map_sync_single_range_for_cpu(const struct virtqueue *_vq, dma_addr_t addr,
--					     unsigned long offset, size_t size,
--					     enum dma_data_direction dir);
--void virtqueue_map_sync_single_range_for_device(const struct virtqueue *_vq, dma_addr_t addr,
--						unsigned long offset, size_t size,
--						enum dma_data_direction dir);
--
- #ifdef CONFIG_VIRTIO_DEBUG
- void virtio_debug_device_init(struct virtio_device *dev);
- void virtio_debug_device_exit(struct virtio_device *dev);
-diff --git a/tools/virtio/linux/dma-mapping.h b/tools/virtio/linux/dma-mapping.h
-index b9fc5e8338e3..eae160ce7142 100644
---- a/tools/virtio/linux/dma-mapping.h
-+++ b/tools/virtio/linux/dma-mapping.h
-@@ -36,16 +36,9 @@ enum dma_data_direction {
- 
- #define sg_dma_address(sg) (0)
- #define sg_dma_len(sg) (0)
--#define dma_need_sync(v, a) (0)
- #define dma_unmap_single_attrs(d, a, s, r, t) do { \
- 	(void)(d); (void)(a); (void)(s); (void)(r); (void)(t); \
- } while (0)
--#define dma_sync_single_range_for_cpu(d, a, o, s, r) do { \
--	(void)(d); (void)(a); (void)(o); (void)(s); (void)(r); \
--} while (0)
--#define dma_sync_single_range_for_device(d, a, o, s, r) do { \
--	(void)(d); (void)(a); (void)(o); (void)(s); (void)(r); \
--} while (0)
- #define dma_max_mapping_size(...) SIZE_MAX
- 
- /*
+The test prints TAP and skips itself when /dev/vduse/control is missing.
+
+The tests apply on top of
+https://lore.kernel.org/lkml/20261217161629.2443530-1-eperezma@redhat.com/
+
+Eugenio Pérez (3):
+  tools/virtio: add a VDUSE virtio-net control virtqueue test
+  tools/virtio: test link down with a held link announcement
+  tools/virtio: test device removal with a held link announcement
+
+ tools/virtio/.gitignore         |   1 +
+ tools/virtio/Makefile           |   7 +-
+ tools/virtio/vduse_net_test.c   | 781 ++++++++++++++++++++++++++++++++
+ tools/virtio/vduse_net_test.rst |  43 ++
+ 4 files changed, 830 insertions(+), 2 deletions(-)
+ create mode 100644 tools/virtio/vduse_net_test.c
+ create mode 100644 tools/virtio/vduse_net_test.rst
+
 -- 
-2.50.1
+2.56.1
 
