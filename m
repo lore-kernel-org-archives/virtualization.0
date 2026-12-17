@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486818;
-	b=qoJNG2lmYPguGC+VzeeMbtQbG7wAEGIjLsIf+uU2ySYNBHQtdFpJNDCWIlu7KCtJU0gc
-	 eCZKtP6fBdeKOrz15CZ0ichi9XEi78pOw41ISMAKF+tsKw+WUdBOiE6WeJVnPzPfWUQ2d
-	 fT8OlweVN/qkKDwSsqysulFPIQskGn2KbP0K5ziUxO5/pWVdBZ8SnLzxMpD8IOtjC4iwl
-	 pZbeAAwQaxzX17PQ3VNn50YVWqAPuRS5BXl7me9mY0xX3eV7vzNqzBwrMvG4jlkAGDh85
-	 zzkwKZgJUVmTsB+UL931YPX+jJbQxtP3zVNttq/v4jH6v1CDr9MbDZICf2/2llKRE5w==
+	t=1797486832;
+	b=b1Sue5sV3seAaQdRs3JoN6dBID0Rh+VNkwjZxaUWpdsXOjTy6PBidToSxUBmRZENROuD
+	 zJKOagQN4pgkq9csPloFGmD7OhmQzNM2MJP3uzghABCoLotVHQcxL8qh5YT7DKdU1XPbp
+	 ys/TUphQcMa5bcE1RB1MtGCxznpZ5m2BmRuyBb9BaR4BxSSQW/aRfYG7bkJDiGyflPOUd
+	 aBjZfHIYGu8+gYrmqz6PCsxxLH98gpbH+mLEJzu5w3Cg6vFVw1R5ZNHMfklMrASSsMBZp
+	 P/x9ClmoyOuoWs6tYK/rO7fccxeFsQ8IBn5s2rUeXMijZH29L1ar6JJr/zM+DymIIPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486832;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=FkM3nfJh19H7l/ejcm8zp7eEd+Oj/l5Ubj4tOv5FpW4=;
-	b=VXYfhI/OVmWwJanE7oN+ElR3mAxpBg5A/TuURulvDbQPicrkF/hvnrDKT+x8/Ikny8K8
-	 31xZjwnTGriVY8cQw5aT9h35ig8YRcOnCOrOjEIun2xTZVwYzXLlGR09ZywEtVMpBk5B/
-	 qeenynJxXn3EtPSKtLz4CW3Se8E5jigKqAE/JOOdL55/hT6EV5H4ykgBc53sGY25JjLWg
-	 uNwovKst3izbmEOT32njjdK2P37ZXn1AIdsu2yeaqcxIpIuIaJTE4rR/tDYYJlMvzF12I
-	 e68f/21D8bnr86gpN9YkgAA3+Xvx77vpQtvH0dWU5GK/SznuyBegQSB7VGp9Of67+hg==
+	bh=AeC3Acm/tKwJbHvrTpiSaOd/uBQiMcEfMjFT7AAwrkc=;
+	b=nxJD0Vpvmq3sXlUC0glQmXwcuerNa0vQbtNVgqLpKIXySbn/wu1rEJecoDpJHvPUytfg
+	 gtQx25vIS/QTKHOU4kLEC8SYD3urJi0vRM4I+b0K8N9jgx2Elk1wc2tYR5QtWWe7AryOl
+	 33hWsL19C4vGDAEVam6VYSCI0c2njodg7ytE6+r/VWvyLD8ssxPI/HjU1xiSZ4Pqpoeua
+	 zLIlksSXXY8LMer+88b5tXeCzNnc6OdCgk3a34/z/QAMCV7K8vK4NrNp5WJvaNvtb2oVU
+	 vn/Hc8fq775Ht9dVAXhkbH/kV1DYZ9HPnpzrSv0Eiliep3Z+ePgz2gBIW0MilXs0nUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu2591He;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWF6TrgV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A16A0606A31D;
-	Thu, 17 Dec 2026 05:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B49606A324;
+	Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qu2591He
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B361F01569;
-	Thu, 17 Dec 2026 05:53:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWF6TrgV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93591F01568;
+	Thu, 17 Dec 2026 05:53:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486818;
-	bh=FkM3nfJh19H7l/ejcm8zp7eEd+Oj/l5Ubj4tOv5FpW4=;
+	s=k20260515; t=1797486832;
+	bh=AeC3Acm/tKwJbHvrTpiSaOd/uBQiMcEfMjFT7AAwrkc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Qu2591HeUjMWke8PMS3zdQin64KZH4hXiPAv8opqs69Ztwm1hA9V7ubA/JLD0gHvo
-	 TxOMxBWBSnQfQXJAbjOBelqUfGYT+vifseisZeSZTg2I/lpaphQRla4QnmmvbK4QHZ
-	 Glrs2lDhqYtqctuBqEyKbkB1zd6gA4oc1iZKDVH5ivhrHCd/9GSkqeUgJ3cNBy8+cX
-	 J5ZCWKbOu+u17SWqIdz7GnzMrsg2v4AijjE85jEDaP3aLluA35QawsgV+LrG0rDYrd
-	 p6hY90wdI8gY/r9piTR8q3RGkknnq7U3pwKmCWxvYT3k2X8+WDKtfNbJA7MkOpvD24
-	 lo8/dWHoy2K3A==
+	b=IWF6TrgV/l3rYI4QNPcYj93L3Z7m1Z9CvLq4Gqfr7V+a+LdeE9tgoUI+dynxW90Zq
+	 UR19goH5nmP04C5KyEMfVOkOdQOGTACPHxTZy+DD9VWimKgyVL0NierDyD0u25Nsyz
+	 27Tl/j8dPzCjeJL+3WG4oW30G7hjjih/DPu1ZX2ACL+5RSP7ixzshoPt+zW1WtbwRM
+	 28WT7vub52oL2GsZwvz6ryEOvKPTku/c1veoxHdmqBDsTzeBIeuFUs43lqe2quQjGN
+	 Qp+FIAhGaOuumORnqYKcx16y2DM5R/4WNIZKMD+QI5CLCWlp0RxprE4pm8TE/2cHjg
+	 khaS25Spr0A5w==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:50 -0600
-Subject: [PATCH v3 07/14] drm/vmwgfx: report the device type
+Date: Wed, 16 Dec 2026 23:52:53 -0600
+Subject: [PATCH v3 10/14] drm/vkms: report the device type
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-7-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -101,22 +101,22 @@ dev_type sysfs attribute reports the device as virtual.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_drv.c | 2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-index 0f101aedb49a0..6f356899c3796 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
-@@ -1643,6 +1643,8 @@ static int vmw_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (ret)
- 		goto out_error;
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+index f851cef4ffa68..56984725a4e5f 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.c
++++ b/drivers/gpu/drm/vkms/vkms_drv.c
+@@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
  
-+	drm_dev_set_type(&vmw->drm, DRM_DEV_TYPE_VIRTUAL);
+ 	vkms_config_register_debugfs(vkms_device);
+ 
++	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
 +
- 	ret = drm_dev_register(&vmw->drm, 0);
+ 	ret = drm_dev_register(&vkms_device->drm, 0);
  	if (ret)
- 		goto out_unload;
+ 		goto out_devres;
 
 -- 
 2.53.0
