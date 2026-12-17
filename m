@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466689;
-	b=dO5/io3GmgGCbA1OTR0M1qUhqB+Cs1CvaAOpGJLmQxKs4uSi4I73jAkh4w7aEI4rctKn
-	 V0EtJr6AqHXTEexigJhUvqDKVS4hc2OcEkMpIndsrmUt4fm4y2hCxEHmhVHIlkTi+A3KD
-	 9C1XF10flbNW+2jMj11Muz/CQ0mjMsQNOh2NzjrzcYLlFxOZYd+/C36albwEI+x2eWHdN
-	 hjikpkM/zSr/Kpr0tS4ltKhpa2LwPEgghkcy8Mfx4NJnHcCELojL1HUfDHWSLKziPw7fS
-	 oFXqVcwkAzpn5ZHixyI/wyNE3dN6OFq0JAHdzqrHGrSNGLVbjgxah8FxJt0Z6eW1KsQ==
+	t=1797466765;
+	b=Krt6atU3H7r7PCMLnfxF3tKN6R+pdyxjfuCMydXbwgji4SePMcMdCBZQF7Vt5kFk+v22
+	 mGqx6oHMTUoS+8gGSK3IhgCqCD0swT2SUsXHMATvwnL3eN+THomnYSusGQI+cV1KFJ8vN
+	 lBEUVbWR5hHbnF1fi29dsLGomfgcdnGEkomuEES0ttKPffFYe8ahWV6TdZkviv9So3WYo
+	 uEM74W7v08uNkmHparP42EIlChg3dgmWX4q/Dw2jCOfFyIE5vAVbYEQeADxAhWa8dd+CC
+	 nrDXFiunURilQJ6ebM2zfgkLqLtkbZqN+QfsIzQrV7PfNbJbeZTQov94Ff4WIrd5NSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466765;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
 	 X-SRS-Rewrite;
-	bh=0J6Q9tsXpsbQhS6+sHnP4Stz2+7ed87zeUIYNjMtN7Y=;
-	b=keluao4N41n+7ga75om3bcSmb9r0z3ZQFMwsjlskE205Q0xKMyTqXwUNAvkZ0sOH7lQk
-	 X7X5l0FNynlCVJeo+7ZJCjVrBZjZdPDoTJbCCivaQiiskQAlqqwVOTSUcafPU289rblJ1
-	 V+xF/oz6dbVomE6VltY+C3op5JnHI+XNCH7WvbZsIb0AtLvsbU2gDN9uHGVNZWN0AKi2f
-	 22VAsbvLayyvl47i7dDh0/LTSUhp9r8lkXOD1aeMdSimj/ALHmydfr066tIUlxxYvo+hB
-	 6PUCK2//WYRHtxaK6DcdnDS2t19Ok6X3qi0QfxHBL0Kk36KiNN7pYJq/l4lmY5D8JEw==
+	bh=a/0uYcfJfz8+YI5Fl+BQRIcJlZUAgwrGSoBjlDfh814=;
+	b=c3JcvfaAtOxLTP4Ob4UtAiWMzBkmwuDRlw0lT3KobQu1zqGaT9p1napvFlFk5/TlmeAp
+	 GrRCp3/XMWb0Iglvw7F0uzQDbLAIZoVft13KO7pXsMXFqx/q6lhF0mDqvCgK67WrWUdtM
+	 gPvgU6Q+cUar2adGnYJNr0Q4V5Mc2TjBHUzXX4nMBpg0JBDfNZUzBpmQs2fvuruDQXKGZ
+	 CHjQnWaWFMVFVzgQQ1ZRAV1FPU6Bzd/k149bdjDh6TdUqsvJeNA3e234K8xImSDwVf/xx
+	 9FEeqAXwo2Tj0EDm40S73SDLjdFCDzUTRJOFRFCblQf83t9+g/Z/sl6QZtO2nFskLiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=K8Bg+0ij;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=I2C46iBj;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385D8606A333;
-	Thu, 17 Dec 2026 00:18:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385D8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88823606A31D;
+	Thu, 17 Dec 2026 00:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88823606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=K8Bg+0ij
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=I2C46iBj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=0J6Q9tsXpsbQhS6+sHnP4Stz2+7ed87zeUIYNjMtN7Y=; b=K8Bg+0ijKhIB16dEbmhkNNue2f
-	bowJDUxOOpeMCxRiIFCso5iryVQt+xN5ihcGbw0aQ0FXzsXvAklm+QGGcopTLaPcjqXjAgQuJ4imB
-	ePMwU/J8cTYDvSL2a9CfPimFQzX/bP6B0dy6fkn4oKo8yPxuvhrq6xyzjFPmIMptWzWohhhU+kuNP
-	RACbmGK49aTDlfiyjulMI5fUEvgAME7S+QhOIxvxKWEjnGBtZVJw5X9ilmnsvzE0uuhe5lG7P32pJ
-	H8u097zDZF/8YM4byQVjDRsJN98bYevLNJqBxJzuIrVk2F97GINz092qDs/BwxrTjxup2HXoyNMg0
-	mEcvyaZw==;
+	bh=a/0uYcfJfz8+YI5Fl+BQRIcJlZUAgwrGSoBjlDfh814=; b=I2C46iBjoJwvxiQQsvKFgL5YST
+	1VfqZFlRvaO9C0cX1mg9rsg5BckkiZ9uEQtP6plNL6XoAio6M6eHT6k8iqxw15MYJoMJlFef+7TfD
+	fcrg9q6hEyEBuG5IFrXRrfHHJpYrirfZe5IEqQU6qFwMBMyuGev6ffayQOHejVDEYYIxPrkr6i7GM
+	vThS7YNUv9EDAGD2driQPo/qZLZAlnOecaHIoiJAdUaZ0JsSBfgp3MoDPzUd/mMltbRNxRvaXRi6y
+	C4E2I/UUvu7iF/Yetgf7MVTBfkTG+bGiqpiZYT9Spc0916VGGQlO5TVHCpTTnCqn66skQ0Num7mcz
+	KmtXJzxQ==;
 Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0] (helo=u09cd745991455d.ant.amazon.com)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdzC6-0000000CNGB-1yZT;
-	Thu, 17 Dec 2026 00:18:02 +0000
-Message-ID: <77433a812a37d430d2dbcb975381643e60e98fac.camel@infradead.org>
-Subject: Re: [PATCH v6 25/51] clocksource: hyper-v: Register sched_clock
- save/restore iff it's necessary
+	id 1xdzDK-0000000CNWm-0s5V;
+	Thu, 17 Dec 2026 00:19:18 +0000
+Message-ID: <72d4107b34c228e1f08a40a5e620b2750e657741.camel@infradead.org>
+Subject: Re: [PATCH v6 26/51] clocksource: hyper-v: Drop wrappers to
+ sched_clock save/restore helpers
 From: David Woodhouse <dwmw2@infradead.org>
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>,  Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo
@@ -71,12 +71,12 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom internal kernel review
 	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, Tom
  Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
  Thomas Gleixner	 <tglx@linutronix.de>
-Date: Thu, 17 Dec 2026 00:18:01 +0000
-In-Reply-To: <20260806233609.212337-26-seanjc@google.com>
+Date: Thu, 17 Dec 2026 00:19:17 +0000
+In-Reply-To: <20260806233609.212337-27-seanjc@google.com>
 References: <20260806233609.212337-1-seanjc@google.com>
-	 <20260806233609.212337-26-seanjc@google.com>
+	 <20260806233609.212337-27-seanjc@google.com>
 Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-ITKmMW13w24OyRMatLSP"
+	boundary="=-yQXUOjyVmQG3IwhrjJCD"
 User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -90,33 +90,16 @@ MIME-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 
---=-ITKmMW13w24OyRMatLSP
+--=-yQXUOjyVmQG3IwhrjJCD
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
-> Register the Hyper-V reference counter (refcounter) callbacks for saving
-> and restoring its PV sched_clock, if and only if the refcounter is
-> actually being used for sched_clock.=C2=A0 Currently, Hyper-V overrides t=
-he
-> save/restore hooks if the reference TSC available, whereas the Hyper-V
-> refcounter code only overrides sched_clock if the reference TSC is
-> available *and* it's not invariant.=C2=A0 The flaw is effectively papered=
- over
-> by invoking the "old" save/restore callbacks as part of save/restore, but
-> that's unnecessary and fragile.
+> Now that all of the Hyper-V reference counter sched_clock code is located
+> in a single file, drop the superfluous wrappers for the save/restore flow=
+s.
 >=20
-> To avoid introducing more complexity, and to allow for additional cleanup=
-s
-> of the PV sched_clock code, move the save/restore hooks and logic into
-> hyperv_timer.c and simply wire up the hooks when overriding sched_clock
-> itself.
->=20
-> Note, while the Hyper-V refcounter code is intended to be architecture
-> neutral, CONFIG_PARAVIRT is firmly x86-only, i.e. adding a small amount o=
-f
-> x86 specific code (which will be reduced in future cleanups) doesn't
-> meaningfully pollute generic code.
+> No functional change intended.
 >=20
 > Reviewed-by: Michael Kelley <mhklinux@outlook.com>
 > Tested-by: Michael Kelley <mhklinux@outlook.com>
@@ -125,11 +108,11 @@ f
 
 Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
 
-Not tonight, but I trust I was awake enough the first time:
-https://lore.kernel.org/all/3b3d39c2293c3c59950509591a6477a912ec8a7a.camel@=
+Ah yeah, I definitely remember this one.
+https://lore.kernel.org/all/b7ba5c1813864d04e0a59ce5e1079af1d0e17915.camel@=
 infradead.org/
 
---=-ITKmMW13w24OyRMatLSP
+--=-yQXUOjyVmQG3IwhrjJCD
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -227,22 +210,22 @@ vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
 MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
 c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
 MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjEyMTcwMDE4MDFaMC8GCSqGSIb3DQEJBDEiBCDY7sQM1Qj1n6Grk60zAN2k8A5QEZWS
-rVIESyHHB+Xu3TCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
+BTEPFw0yNjEyMTcwMDE5MTdaMC8GCSqGSIb3DQEJBDEiBCCBJMR4Qz9GEg8Zl0vEt6Azd9vsrQ4i
+bSclUayJRBee6DCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
 aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
 SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
 CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
 c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAVO9rqFUeFFYbthMXMj41Dy5fGDfUvFn8Jig+zHR/UH9AG2dDtBVK
-3D+J94jdAlo0xg3X+NDE2R3tW3CWmOQeTv7ypr1NOrRjGDgcnB6q9cuGpw1iRjD/CCBP9Cjy3tdk
-30z9VOTb8SUkXeXIVuet3M01TOAlcJMRsnUQ0KZSI0emsYuS9V4xbZqIvEh7ep/KXDh5Eh3z6fCt
-cUHPMJgLhrbWsj5yyNrbyXymsY0FeWAvWdoZ2DAoEtrx9soeb5qcViBMtolanD5ZNMn38ObkNkkF
-YfdmGdsyedK0H9/7uVJbtowOxMG2Kxry+F8teoqG25OODgI+81FCKA068ajjb59D0x3rOY2p1Pi/
-nFU0FMW0ebEDOAhYiOjTn5VbNj9eD8H95d3jrewYPwBcnx3vXOTJT+oH3gzA74ObiC5Z653g6zfq
-nv8FJxYrJm6wG/AJAEXwdWXKVb4UkVh937VUm0xUEGQ84Wxzd0R03zDlBlnIeZT6fY9Fui2D2DZI
-xclsVhviIX/0+UvYa7Lc3hteJkZxj0/LyNixlw1zkvz4RJM1surL7T1MYvesU0eb/yEww9OsVCMq
-Z/XdpC19mhCNKsi6ffc2lFk1X86IbnHhJTmqXTWhxGS4sLARdTTNexfksGOMpXydCxoJXH1c3qYo
-nYafyIO1yTYhtL4xfoQAc5cAAAAAAAA=
+DQYJKoZIhvcNAQEBBQAEggIAvUwL0aEkc1d9PX4FyaINeIX4yoACK9kI4dtIT62MjGRDM+4wXHpV
+EsznjoRQDYv9qONckbjes//tbKHEhVeEap1v9eF362IQIAo2lLzQymC2JRgW8sfM1iyLNZiXwBjA
+tVWfKAdVfiNAvFHGxNcI9pyKeePa56h4F0RuZKTc7kjd+P3CDj/9nFzlJZqSQYI1zltyzrYYi6eK
+mi8bf7BzkhKWSSN5Xr8XYnCplh7lSJEKm2bDG4EeE5wXWZcjTuMz4yoTFzUF10NJr2cGq6fvcA+z
+6Q9oPZtQF+PJZ10FaaRh0toNonUZI1WIL8yJwDg1P3fc1kyOSY/GAaGh4vfncf9LnVSYkiqq3VdA
+9Hwd3zz6amQ01fQcobikMK7eu9p+294mtN4xYJFxgWHZvneFandql5JcvHKTkfxdPMWv87mbUYX2
+FEkgYOgzWZhmff6qH+kA7AHvFvhxI9KvpEuJcr+dFusUuXXk+ZxfyacHqFzDUzUe+CTv/SrVQ6Yz
+KpHyAQRMynaEXoYxuUHbIr6v9XIVifR7IhsMm39mPE2HtABSaFHDgdBBrc0sJsHjUaG3sdV5IWY5
+fhS0fEikzPYQC6XBL6e5M78M/pzmuVck5xoliz1wlcvgm5L+3kzowVpH+laavwSNIClhCfRznCow
+ND7TZU227r/lR/IyyFVcedwAAAAAAAA=
 
 
---=-ITKmMW13w24OyRMatLSP--
+--=-yQXUOjyVmQG3IwhrjJCD--
