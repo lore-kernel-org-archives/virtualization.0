@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468276;
-	b=Es5hNACv4n2ZdyNEvigaeRgGc2j2PgyHv2XO8d+3Cw/jYpBoqbuBt0H2n3WsUDgfZHfX
-	 PTweKsY25l3tlCE1Ia0+AX/bo3KVvrTfklmDva0p+xEbAR+A+zy4oXaMAvO2jaT5XqK4l
-	 Z2QGyb9uSoI8XLaexaTQKXfy0ECMyaIW4Aic3nsQSvpts5GynbTvtiR/H58BuH5C8Hmiw
-	 PE8HII8SN/7/z1YcsXnXXHIzE+/+2JoEhsQgVY0iW0hxYku0DYtwg8iXlJt1EtL/fnmSV
-	 GsgzbfFn+uV0VGc3NbuQnf3pbYpOVeTCx/z9KkMKvdOw04YkNeDJ7FK4BxYZVFkObQg==
+	t=1797477708;
+	b=ad11P5x2Rnsla2jls07cXrdQc9C0qmBZyG1WigouYfkSCMQdDZzh8UbTamRy75PBbJIR
+	 FcQxIn+DRYtfdiLLgGrLFScaKuvPCDJAw8TtacpVj+rubmIHZqxEeRov/WPDcDw0iXXEH
+	 KDLQtgDjhsJexC+6+w+7Xe+XkgmQcU86E/Q/Tnx/ml511ulDYz49dXB+9Mvnp+TqvVRK5
+	 0X71AyISZsoUEol1/fsA2iLJhf9q11qmQcB8wMpHXcFEXfuaFL6SOPhklyTfiqZczGygI
+	 fPtSIcaQjU8bfuNQTt9Vp57AGYdRVN+hoF+O4ArTjT4SG/sCjgfkjOLQiUYfGAbfFsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468276;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
-	b=Fpu7Ck8NfklzEJjYXk4oySBNRm3CS2xUYFF0c30hXecjtlGpiFvSoAIfSnJFpGqTnBp8
-	 2uXh7lmYbbocqO6xu3FJRGa49AfZp3+FX3JwYvRzzHIfmz0Q1vPFFhT1bupzDV6UgIVaW
-	 6zC9bQos4S1dOLJiTJ54FA5BKOGgJ508qOy8vNMzjb4ikgBYEpAha+5oabpbUZ99mNuzG
-	 3YsSGKqXNtrwrQuGFKzYXeDj8dRqMBjzxkvaGAYQfIJ9uugh5Ff+0dyAtRhLpss9mOUJT
-	 oSZ/GpRAx4Fekfut3qpSX1JBvWtCAZQFid7/EJIS7SZ4ut4bdFPrUel2CfX9u/XPLYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797477708;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=N4a0WIm+GPJXHHb4xCKUlqqvgwl0seYtB2Rg9qijn2A=;
+	b=1R9QXZgHl5pdAwWtM9U9x0mLa0LGRiyl5NcExuS75Deada+Dr31Uf/slRLO4tLpof7os
+	 7cCVN5THhWAHEUD3sudQ1spZpwia5T0uHzx3LvcsSx5SDSMsXDNM08x/X0Q/xc5DZphko
+	 OCjMWeuPLMAsiulPJpjPXR4VpHkTh6MVGRbjPPsfHCFBwNm7Nt1uvwg5jAIeBmi8hMFi0
+	 qxFmOHl4gzv+Vr4PBaZ5CoZekunbxFpqklMV0oCe/6D6/H57OsPnoZaq55UGDMaPZHhMx
+	 HBw/Po5UK1KBWEkgROJt42cKnAuqlermpE/gOFUydcnU7SvsoW7uh44h03nKIKmBpIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I5swj49j;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2DF606A322
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 00:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F2DF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=I5swj49j
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94c92342b0dso37292685a.2
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 16:44:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797468274; x=1798073074; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
-        b=I5swj49jmt+ffZrHkSyNCscFN3JIpEBUf4cXb4KxvHtz8ByrjUIpLc1+7l9WUF4Lmb
-         VLTx/jULVl4SVjlKUA87oQ1VMa4SCU0hC2wTSTufmTOI71fCARyDB3Bc/sq1/YJV82KP
-         j3muMDhV5x0w9HTDu9QVbhglYC1nODIvVnuDqz0ZlAa2RZ/z8/dkYRNcTnPXvvpietLe
-         iGYU7sbCexNUo4tbY1uyIDvs1YvvBxNG2cVewqWvhIW6hyMSM1Zq8WViPys8iPdTJ8iG
-         weh3VxRe+bHqvMn7T0LxGu6NI9TlP46YFYn47kjA89Ag9WP5tXyPXJx8gCCR195pT27r
-         utfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797468274; x=1798073074;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0/uzDuUHu0dKPW8wHijNt2r8uuhdcHm2xZG+qO6TyB8=;
-        b=GvCzj2pshDyYo8ATUVIQWTebVP52x2F5JF2Cj5bWV66OPfVEG3OCyDTjH/0fP7YUk8
-         k1/NZByNLs7T6vtyo4woAb+gPlvpdlLsaNp6jy3eFvSZglu47itH9S/wsg+4Ffa3vFpI
-         V0tt4oFF+xr+9m59pG3U3BHbJY1uuLhymzYJBHdrk/k50PNF1iFfZaYtmdgI00zg6M38
-         qU6m+MUMKw6ggKWfN9QJAgQDoDcVMysia6rDMbN9PWXspGTirXzwPX6cbROaWukk+u/o
-         RKoTbraK7qZcjDqHb0FRv3BtGEQRh54cW2dNS8Xzfg3kOHdfTqXuSR1oOVdbF96pY6eR
-         yKtg==
-X-Forwarded-Encrypted: i=1; AL+hErEv3CZapi0jhTKHnolVVFPwsYyJeyBeZaCLRzHujS7vhKASksMIWRhNOR53oHfMa0d2JQeAloZcfASw6jrzVw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF+PRE2k+SmgXrd11BQ0JAbzv/LdFeWJ/FKsi1WSuRUEBdgzfbV
-	kZlTC8UtcptWUGbtodZ+NDYdlM+dtLyDGpB/MTxiB86Gy0ArdQrZc+MKgaNHa+Uv/JQbBsF0vJN
-	lwFFG7xi4Aw==
-X-Received: from qkak3-n1.prod.google.com ([2002:a05:620a:a0c3:10b0:94b:8f6:1555])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:5394:10b0:94a:ea8e:5379
- with SMTP id af79cd13be357-94f12f888f0mr8009385a.81.1797468274115; Wed, 16
- Dec 2026 16:44:34 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:44:33 -0500
-In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B02A606A321;
+	Thu, 17 Dec 2026 03:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B02A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: f824bfc2f9c811f19a56ed5b684f684d-20261217
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:7493075c-e038-4f66-82d5-d7ae401000f5,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:7db8b62,CLOUDID:4e10ac83d61bb5391a1a08ddea46aa6b,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|865|898,TC:nil,Content:0|15|50|99,
+	EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
+	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: f824bfc2f9c811f19a56ed5b684f684d-20261217
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 2072444135; Thu, 17 Dec 2026 11:21:37 +0800
+Message-ID: <cb126765-2281-4cbe-ae21-9724f9f546d2@kylinos.cn>
+Date: Thu, 17 Dec 2026 11:21:34 +0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -77,82 +61,108 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-Message-ID: <willemb.1b75332dc151b@google.com>
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-From: Willem de Bruijn <willemb@google.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>, 
-	"=?UTF-8?B?RXVnZW5pbyBQw6lyZXo=?=" <eperezma@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jiaming Fan <fan.jiaming@hotmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Yunjian Wang <wangyunjian@huawei.com>, 
-	Zhao Gongyi <zhaogongyi@bytedance.com>, kvm@vger.kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
+ sends a FORGET
+To: Chris Down <chris@chrisdown.name>, Miklos Szeredi <miklos@szeredi.hu>,
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kernel-team@meta.com
+References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Haishuang Yan wrote:
-> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-> e.g. one with a bad virtio-net header, is then retried forever and the
-> TX queue stalls, while on the sendmsg() path tun rejects the same packet
-> and vhost drops it.
-> 
-> Drop it in the batch path too. -ENOMEM still falls back to the single
-> packet path.
-> 
-> Found by code review. Tested with a bad packet followed by a good one on
-> /dev/vhost-net: the queue stalled before, both packets complete after.
-> 
-> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> v2:
-> - Drop patch 1, the oversized frame is now rejected in tun [1].
-> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->   vhost_tx_batch() call before the drop (Sashiko).
+Hi Chris,
 
-Michael (mst): opinion on v2?
+On 16/12/2026 17:52, Chris Down wrote:
+> While running memory pressure tests in VMs with a virtiofs root for
+> another series, I saw this warning from both kswapd and direct reclaim:
+...
+>  static void virtio_fs_hiprio_dispatch_work(struct work_struct *work)
+>  {
+>  	struct virtio_fs_forget *forget;
+> +	struct fuse_forget_link *link, *next;
+>  	struct virtio_fs_vq *fsvq = container_of(work, struct virtio_fs_vq,
+>  						 dispatch_work);
+>  	pr_debug("virtio-fs: worker %s called.\n", __func__);
+> +
+> +	spin_lock(&fsvq->lock);
+> +	link = fsvq->deferred_forgets;
+> +	fsvq->deferred_forgets = NULL;
+> +	spin_unlock(&fsvq->lock);
+> +
+> +	for (; link; link = next) {
+> +		next = link->next;
+> +		forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
+> +		virtio_fs_init_forget(forget, link,
+> +				      fuse_get_unique(&fsvq->fud->chan->iq));
+> +		kfree(link);
+> +		spin_lock(&fsvq->lock);
+> +		list_add_tail(&forget->list, &fsvq->queued_reqs);
+> +		spin_unlock(&fsvq->lock);
+> +	}
 
-> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/vhost/net.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645..438a0ef11a75 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
->  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
->  			if (!err) {
->  				goto done;
-> -			} else if (unlikely(err != -ENOSPC)) {
-> -				vhost_tx_batch(net, nvq, sock, &msg);
-> -				vhost_discard_vq_desc(vq, 1, ndesc);
-> -				vhost_net_enable_vq(net, vq);
-> -				break;
-> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-> +				/* Bad packet: drop it, as sendmsg() would. */
-> +				pr_debug("Fail to build XDP buff: err %d\n", err);
-> +				goto done;
->  			}
+The worker allocates all virtio_fs_forget structures from deferred_forgets 
+up front before sending them. For the test case mentioned in the patch, that
+could mean allocating up to 200,000 virtio_fs_forget entries at once.
+Under memory pressure, the worker could end up waiting for a long time.
+Instead, we could allocate and submit one at a time, since the existing
+logic already handles retrying when the vring is full via the completion
+callback.
+
+During unmount, virtio_fs_conn_destroy() sets connected to false on the 
+hiprio queue before calling virtio_fs_drain_all_queues(). The drain waits 
+on in_flight requests, while the worker would still try to allocate all 
+those FORGETs that are going to be dropped anyway. Under low memory, 
+unmount could end up stalling unnecessarily while waiting for allocations.
+
+> +
+>  	while (1) {
+>  		spin_lock(&fsvq->lock);
+>  		forget = list_first_entry_or_null(&fsvq->queued_reqs,
+> @@ -1299,25 +1334,26 @@ static struct virtio_driver virtio_fs_driver = {
+>  static void virtio_fs_send_forget(struct fuse_iqueue *fiq, struct fuse_forget_link *link)
+>  {
+>  	struct virtio_fs_forget *forget;
+> -	struct virtio_fs_forget_req *req;
+>  	struct virtio_fs *fs = fiq->priv;
+>  	struct virtio_fs_vq *fsvq = &fs->vqs[VQ_HIPRIO];
+> -	u64 unique = fuse_get_unique(fiq);
+> -
+> -	/* Allocate a buffer for the request */
+> -	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOFAIL);
+> -	req = &forget->req;
 >  
->  			if (nvq->batched_xdp) {
-> 
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
-> -- 
-> 2.43.0
-> 
-> 
-> 
+> -	req->ih = (struct fuse_in_header){
+> -		.opcode = FUSE_FORGET,
+> -		.nodeid = link->forget_one.nodeid,
+> -		.unique = unique,
+> -		.len = sizeof(*req),
+> -	};
+> -	req->arg = (struct fuse_forget_in){
+> -		.nlookup = link->forget_one.nlookup,
+> -	};
+> +	forget = kmalloc_obj(*forget, GFP_NOFS | __GFP_NOWARN);
+> +	if (!forget) {
+> +		spin_lock(&fsvq->lock);
+> +		if (!fsvq->connected) {
+> +			spin_unlock(&fsvq->lock);
+> +			kfree(link);
+> +			return;
+> +		}
+> +		link->next = fsvq->deferred_forgets;
+> +		fsvq->deferred_forgets = link;
 
+Inserting new forgets at the head of the list reverses the order 
+compared to eviction; preserving the eviction order might be better.
+
+Thanks,
+Li Wang
 
