@@ -1,33 +1,33 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526458;
-	b=QOvoXDFvEn7yz2/IPHai9XG79QBrJOsnKgdPi1nu87KjiAiuAsNMZzzFom6c1OMrkI1l
-	 9cu9UPXQDA5etzelTp+5vIt5+1KwMJIWn3EuQ1UF5N1JBHxGpn57M8Q1l/cpls8KaYLvH
-	 B5piH9ir8SRjUWJ4i5Y8TAbXvse4bgJcTBh/5Jc73a3EukPjkjiSfgpYuQig3HeAcofnk
-	 kLiI3tk49YbuyKlCjUTVzxEq/Nev7ApVon/zsPRP/32aPvXk2/ZO2n2fQR3KQ16EEIyvh
-	 +CbkBADyJzqQVSU4GgRYh5/ti1GoZaywHMav5xdYBTGyaSxA9DS/p9IkHk74C0yybgg==
+	t=1797526459;
+	b=IZvns2xqQ9gJS465h1eV6rDIBhkZeV7DX3MQY7IBl1E5s5KysGrfELdXT4L/tyG5dDSA
+	 QA1U3CiHdWl0htckm66sJ3a+9AV2Aws/TUgmKAtW4+HiVt/x7Y30xOc5eA6KbpjEquw92
+	 SrALeBjah/siF4dTor/8mky1WqubFNYb5bdvtAPZLw3EdMFSHToq8HWivr2YVutdxAkuS
+	 rSgHaqFjBrzTHNZRET+0dZr9Z/R7D3Nw3dOfYkBHUTVEvIWpRFkfeX1IOoX/Mf0lWGuHj
+	 +Fi8ymEZ44rQKsavyiWSRHJ3fpd5X84SreyxVg0t+1+86SYbHcgNl9smLv5TNfVNd4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526459;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zsoQU6EOaeOStE+yozmwhsMV+UOOPjKO3p18K26hz8M=;
-	b=0e2MLI+T2J/0Yji1ChSJBl2yDARV1DoXwfITZgeBd2FZyFMP8ovJc9187/YoE2398xeT
-	 BnMlRoRtK78lNjbWd35CF6k+jWI3dSULaA4+jYRy9WVhrx7wUDf/7ZWOH0KqFzQViT+9B
-	 u6H3V8AHhEa7H5VMsX+XJQKBv2PZ6wn/tAG1ShRPHb70/w5Pf3pa1+k16vi/VoWMq/dZ0
-	 93uZvT6LMe2soWYfNskywyf6crnArVhQs4TyVTqt/aaSxmY+Fp6NNvPQzKGgBsKHmrDDc
-	 rBEEC2LQN4biUKwmMi3QFBv0o+a8//1RhaLL+Ca9WPMVW8Grc27eJkunUejbvjDOPyQ==
+	bh=jCTXtqCIbAX88XAXkMuZzZ5Oj+2TXruOSlLxd7PpJPY=;
+	b=0gkJJVNmuM/Z4yPhoETAq3kyNkHNEtiHP342eLuAjI4g+ZEeP5nXVhp/nFrTnsTxtITX
+	 Nd3NB3Wy+wj26i7A7nitMBhTQ87/VlYI/vSFQhD88YQDavgPJPgqDGIxGd/fUWIK4c0xZ
+	 lfhWApr1ejPmP3UWbq/Dfw+l65qkWmO+K/fHZgFvPCoNufuSfbHr4OjrPjz8lmTlHm/8r
+	 iZIspgHvSJ6Gzb8SE0sAH8W3ZknVZwah3HwkvY+atsJIxO0JgOlb6s3h80S3TOtZ41q0W
+	 ogO9fh4Borws6yyWrlw/XqxS6GqnWRCL2nB07P7pAFkrZgbUEl5Kn37yKMiKCLmXCnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 480F9606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B05F606A6B1
 	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:54:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480F9606A687
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B05F606A6B1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 6C7EBC9344; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+	id 870F0C9358; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
@@ -57,9 +57,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH RFC net v14 05/15] selftests: net: tun: send the pseudo-header sum with NEEDS_CSUM
-Date: Fri, 18 Dec 2026 01:54:05 +0900
-Message-ID: <20261217165415.20980-6-zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 07/15] bonding: flush senders when a slave changes how frames start
+Date: Fri, 18 Dec 2026 01:54:07 +0900
+Message-ID: <20261217165415.20980-8-zakinko@snowrabbit.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
@@ -74,80 +74,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-build_udp_packet_csum() summed udph->len bytes with the length still in
-network byte order and the old checksum in place, and the tunnel tests
-set VIRTIO_NET_HDR_F_NEEDS_CSUM on packets whose inner UDP checksum
-field held that value instead of the pseudo-header sum.  Nothing
-noticed: a CHECKSUM_PARTIAL packet is delivered without being verified.
-When the checksum is completed in software it comes out wrong, and the
-packet is dropped.
+A bond takes the type of its first slave.  The next patch makes
+af_packet decide from the type how to validate a frame, and for a bond
+also from whether every slave builds an Ethernet header, holding the
+RCU read lock from there until the frame is queued.
 
-Sum the datagram, and leave the pseudo-header sum in the inner field
-once the outer checksum has been taken over the completed one.
+bond_ether_setup() changes the type of a device that stays up.
+bond_setup_by_slave() closes the device first, which waits for the
+senders there are, but one that checked IFF_UP earlier and slept can
+still pick up the old type between the dev_close() and the change.
+Either way a frame validated for the old type can be sent through the
+new slave.  Call netdev_flush_senders() after the change and before the
+slave is attached, as team does.
+
+A slave of the bond's type that builds no Ethernet header, an IFF_TUN
+device that TUNSETLINK made ARPHRD_ETHER, changes no type.  af_packet
+sees it once it is linked, and from then on it can be picked to
+transmit: tlb_get_least_loaded_slave() and bond_get_slave_by_id() walk
+the same list.  Link such a slave in the backup state, which
+bond_slave_can_tx() refuses, flush, and then make it active if its mode
+had.  Only such a slave pays for the wait.
 
 Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- tools/testing/selftests/net/tun.c            | 11 ++++++++++-
- tools/testing/selftests/net/tuntap_helpers.h | 11 +++++++++--
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ drivers/net/bonding/bond_main.c | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/tools/testing/selftests/net/tun.c b/tools/testing/selftests/net/tun.c
-index 34de2580e32e..041bba5952cd 100644
---- a/tools/testing/selftests/net/tun.c
-+++ b/tools/testing/selftests/net/tun.c
-@@ -938,7 +938,7 @@ static int build_gso_packet_into_tun(const FIXTURE_VARIANT(tun_vnet_udptnl) *
- 	int tunnel_type = variant->tunnel_type;
- 	int payload_len = variant->data_size;
- 	int gso_size = variant->gso_size;
--	uint8_t *outer_udph, *cur = buf;
-+	uint8_t *outer_udph, *inner_udph, *cur = buf;
- 	void *sip, *dip, *smac, *dmac;
- 	bool is_tap = variant->is_tap;
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 042d7c75548f..079b8b11469b 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1893,6 +1893,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	struct slave *new_slave = NULL, *prev_slave;
+ 	struct sockaddr_storage ss;
+ 	int res = 0, i;
++	bool flush, hold;
  
-@@ -983,11 +983,20 @@ static int build_gso_packet_into_tun(const FIXTURE_VARIANT(tun_vnet_udptnl) *
- 	else
- 		cur += build_ipv6_header(cur, IPPROTO_UDP, 0, pktlen, dip, sip);
+ 	if (slave_dev->type == ARPHRD_CAN ||
+ 	    slave_dev->type == ARPHRD_IEEE802154 ||
+@@ -1986,6 +1987,16 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 			else
+ 				bond_ether_setup(bond_dev);
  
-+	inner_udph = cur;
- 	cur += build_udp_packet(cur, UDP_DST_PORT, UDP_SRC_PORT, payload_len,
- 				inner_family, false);
- 
- 	build_udp_packet_csum(outer_udph, outer_family, false);
- 
-+	/* The virtio header asks for the inner checksum
-+	 * (VIRTIO_NET_HDR_F_NEEDS_CSUM): the field then holds the sum of
-+	 * the pseudo-header, which whoever completes the checksum starts
-+	 * from.  The outer checksum above was taken over the completed
-+	 * inner one, as local checksum offload would have it.
-+	 */
-+	build_udp_packet_csum(inner_udph, inner_family, true);
++			/* af_packet decides how to validate a frame from
++			 * the device type and keeps the RCU read lock until
++			 * the frame is queued.  bond_ether_setup() does not
++			 * close the device, and a sender can wake between
++			 * the dev_close() in bond_setup_by_slave() and the
++			 * change: leave no frame from before it for the
++			 * slave, as team_dev_type_check_change() does.
++			 */
++			netdev_flush_senders(bond_dev);
 +
- 	return cur - buf;
- }
+ 			call_netdevice_notifiers(NETDEV_POST_TYPE_CHANGE,
+ 						 bond_dev);
+ 		}
+@@ -2241,12 +2252,32 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 		goto err_detach;
+ 	}
  
-diff --git a/tools/testing/selftests/net/tuntap_helpers.h b/tools/testing/selftests/net/tuntap_helpers.h
-index d6c0437136ec..6fa213f4d5d1 100644
---- a/tools/testing/selftests/net/tuntap_helpers.h
-+++ b/tools/testing/selftests/net/tuntap_helpers.h
-@@ -334,9 +334,16 @@ static inline void build_udp_packet_csum(uint8_t *buf, int family,
- 	sum = add_csum(buf - 2 * ipalen, 2 * ipalen);
- 	sum += htons(IPPROTO_UDP) + udph->len;
++	/* A slave of the bond's type that builds no Ethernet header, an
++	 * IFF_TUN device that TUNSETLINK made ARPHRD_ETHER: the type does
++	 * not change, what af_packet takes the bond for does, once the
++	 * slave is linked.  From then on the slave can be picked as well:
++	 * tlb_get_least_loaded_slave() walks the list af_packet does.
++	 * Link it in the backup state, which bond_slave_can_tx() refuses,
++	 * until the frames from before the link are gone.  A slave that
++	 * its mode left a backup is not touched: the ARP monitor and the
++	 * 802.3ad mux change that state without RTNL.
++	 */
++	flush = dev_has_eth_header(bond_dev) && !dev_has_eth_header(slave_dev);
++	hold = flush && bond_is_active_slave(new_slave);
++	if (hold)
++		new_slave->backup = BOND_STATE_BACKUP;
++
+ 	res = bond_master_upper_dev_link(bond, new_slave, extack);
+ 	if (res) {
+ 		slave_dbg(bond_dev, slave_dev, "Error %d calling bond_master_upper_dev_link\n", res);
+ 		goto err_unregister;
+ 	}
  
--	if (!csum_off)
--		sum += add_csum(buf, udph->len);
-+	if (csum_off) {
-+		/* Left for the kernel to complete: the field holds the sum
-+		 * of the pseudo-header, not its complement.
-+		 */
-+		udph->check = ~finish_ip_csum(sum);
-+		return;
-+	}
++	if (flush)
++		netdev_flush_senders(bond_dev);
++	if (hold)
++		new_slave->backup = BOND_STATE_ACTIVE;
++
+ 	bond_lower_state_changed(new_slave);
  
-+	udph->check = 0;
-+	sum += add_csum(buf, ntohs(udph->len));
- 	udph->check = finish_ip_csum(sum);
- }
- 
+ 	res = bond_sysfs_slave_add(new_slave);
 -- 
 2.54.0 (Apple Git-157)
 
