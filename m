@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797524209;
-	b=UPTtNU+wsCJw3S4Atl8iJ9FqCaMoXdyCAPEewA2nRUyM4HlK0/732UkLMUNC0Wuwzapp
-	 81LirVDot7GIlUjrObomyff4fNrmrkgHthHdclr57Nd8C81d1CaLj6UHgbUjF+7eGcDfS
-	 DPvfNHbBwuPsKvxHcXGnznBbeNJQrWPysdUAKfnxDSKbWtys63hAVa5TeGHuBAH/mffuZ
-	 UtPL6xQ2vofmA+VYRDEin22NitXsRvVl1THcYpKIedhsgZew2fkUkeWF/bQBd/EIBMCLn
-	 LhUmHfjXFJdpQE+bDesGAsSn/tZ997Ic2yvTVnkf215BD3p1Cc44hDPUxnMQb6jznDw==
+	b=wgKdyHTBqjFro7QD1KF4sXzYEIOua8v9zmcONksDgQCPuJ+ckKzLIfMafVebz4I2iH44
+	 e/riVYSi6gpOABzSpe9apeZjUK2ad6OFxKm8gLJd9hqopaUYoc9Bjuvxfdd00Wsm2wTpJ
+	 RIMbdUYGRUdjErnd7JRMho4t3wGGeOScEk+T6xyK2rzTHjO+tm0C7DWaM2kKxpvcLDA7g
+	 xdXoW49H9K7dmSVF9GrPZnj6fKWqLspBqCTwu4iS6hmgLidjUE+H727EAL3QqplQc/3XJ
+	 N+tPXsS00JvCqeALkPc1oJQmyCRYIb0SbpzHbauci6iyfRaAm6p/mQXGqgNdHiEz/mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797524209;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
@@ -13,54 +13,54 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
 	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=aeQIRYzXHtFapMXjmF1tsbrD0DWHYzPPhwdENSpQbIs=;
-	b=2e1vg0zWTXnfsvP/0Ws/sVdDq8M9yZVqjAjPiBT2QsQIS7GA24sXy8H+MuoV6FqD+Bwe
-	 upc3FMrZgEfEbHNq16D7/K50Z8ChsqUQ93Om01mJmzXIp11p+ErgMtz8JE9danjnnHi/f
-	 HWbigDAqf1An/oMdvCQBTk8617Q0ucuhADytcCVcGjQDuGJIEaZ+yaeg8y0zehoWhu5aK
-	 e8IVx1KPLhQxZJ8ukstUqgmeLHSSetfYHstFTgIWf37bkKzrrDNypiMxinZ39nLgAl/DR
-	 ROC3Pbigsr4lt01MBtHZ03QrZInJEycRFtf3AxcIli/2n68GLaR0Bu+Rw/Zxwecsp3Q==
+	bh=rFRflwDvTL6L+VbZBlrmUAFeCTtN1iqpt6PNJHO9H3c=;
+	b=lhPP4XvtSVvZBJXNMeAQHFDMvBCkN2FxQRFK7A2xQHf4Iak6YNqk4qGqYpXeFPXi4ga9
+	 fSkZWxBcQiwLkDjmb/KT67zk8G8fa5Td9NutlJdzcyKG8tneKist1Z6BR/3Epf4z/4KI7
+	 Q6YCP5gzz/aAI6vLWUBE6XEcvvg7ohCdQfhGqtvVaOL40OGFwuuAizxknwP5+X+RlrZqn
+	 2YQT3iOTeD+8CBWeLC61pVXZr/966tBzLa/EByKeMScn4a9uPjzvYnFOXl2fCpthig/7Q
+	 fPReJHY2SVQkKBm6dtNPd7OZeD14iUBoOhookhyUCejlgY6xqRKSAIq82d7Sy7b1uGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UjqufZue;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AzfqN6e4;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4ED606A338
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:16:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4ED606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654B2606A334
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:16:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 654B2606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UjqufZue
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AzfqN6e4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797524207;
+	s=mimecast20190719; t=1797524208;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=aeQIRYzXHtFapMXjmF1tsbrD0DWHYzPPhwdENSpQbIs=;
-	b=UjqufZueeTDW1Qu1Lpfieism5LouQoJF/UKTJtq+cIuJssh8GG05WYLIgpB470UbBCHp6a
-	Wdz9Yzrn79VRKRS1YS0c25v0HLPtiZGtE7MK8lreLd1yNTE4ygDQ0HQXS0dAI9vULXji8W
-	505KrOh9fn3obEt7if1CgJsHU5a+yl0=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=rFRflwDvTL6L+VbZBlrmUAFeCTtN1iqpt6PNJHO9H3c=;
+	b=AzfqN6e4mXJQLA0L8PhwDxq7lv9bAzANnCbzJfspKwZzZzQP9aTMoeZJ/qLuMGi+qGeBPe
+	6CldJ0yh/jIJzPVgqIzkssQvAJs6EQPWhc/2v3TkIx0DKvJsksn5BQ8U2f9oHOBqNj9SzL
+	FTrS/Nng5kbNYi3zba5HmvNtfC9a8po=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-661-0KDpKU5yPPi3wxjBwjRdxw-1; Thu,
- 17 Dec 2026 16:16:43 +0000
-X-MC-Unique: 0KDpKU5yPPi3wxjBwjRdxw-1
-X-Mimecast-MFC-AGG-ID: 0KDpKU5yPPi3wxjBwjRdxw_1797524202
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-192-qHnW9EclOfWEqp4Z3KbsaQ-1; Thu,
+ 17 Dec 2026 16:16:40 +0000
+X-MC-Unique: qHnW9EclOfWEqp4Z3KbsaQ-1
+X-Mimecast-MFC-AGG-ID: qHnW9EclOfWEqp4Z3KbsaQ_1797524198
 Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DD38B19560BD;
-	Thu, 17 Dec 2026 16:16:41 +0000 (UTC)
-Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EFEA530000E7;
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8A9F1180036E;
 	Thu, 17 Dec 2026 16:16:38 +0000 (UTC)
+Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 85D923001076;
+	Thu, 17 Dec 2026 16:16:35 +0000 (UTC)
 From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
 To: mst@redhat.com
 Cc: virtualization@lists.linux.dev,
@@ -72,9 +72,9 @@ Cc: virtualization@lists.linux.dev,
 	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
 	Dragos Tatulea DE <dtatulea@nvidia.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] virtio_net: break the device if an announcement blocks removal
-Date: Thu, 17 Dec 2026 17:16:28 +0100
-Message-ID: <20261217161629.2443530-3-eperezma@redhat.com>
+Subject: [PATCH 1/3] virtio_net: drain the control virtqueue on removal
+Date: Thu, 17 Dec 2026 17:16:27 +0100
+Message-ID: <20261217161629.2443530-2-eperezma@redhat.com>
 In-Reply-To: <20261217161629.2443530-1-eperezma@redhat.com>
 References: <20261217161629.2443530-1-eperezma@redhat.com>
 X-Mailing-List: virtualization@lists.linux.dev
@@ -87,77 +87,83 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
-X-Mimecast-MFC-PROC-ID: ZkzfbtcyAmOe34jKBO6JGHOd0eqyS6A7eCBVnD0e8rs_1797524202
+X-Mimecast-MFC-PROC-ID: OjXsQx9YN4FDLakqgEPe0Ghz4lJXCxFcB4lmdu74VM4_1797524198
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-virtnet_remove() flushes the announce work, which waits for the device to
-answer VIRTIO_NET_CTRL_ANNOUNCE_ACK.  The control virtqueue is polled
-without a timeout, so a device that never answers blocks the removal
-forever.  For a VDUSE device removed with "vdpa dev del" the removal runs
-with the global vdpa_dev_lock held, so the vdpa management of every other
-device blocks too.  virtnet_freeze_down() flushes the same work, so it has
-the same problem on the transports that support suspend, like virtio-pci
-and virtio-mmio.
+free_unused_bufs() drains the send and receive queues but not the control
+virtqueue.  Once virtio_break_device() has been called, the announce work's
+VIRTIO_NET_CTRL_ANNOUNCE_ACK is abandoned there: virtqueue_get_buf() returns
+NULL as soon as the virtqueue is broken, so the polling loop never consumes
+the buffer, and the !virtqueue_kick() path also leaves the sgs queued.
 
-The config work does not use the control virtqueue, so it can always be
-flushed.  After that the announce work cannot be queued again, as the
-virtio core disables the config change notifications before calling
-remove() or freeze(), and only the config work queues it.  If the announce
-work is still busy at that point it may be waiting for the device, so
-break the device.  The polling loop already stops when the virtqueue is
-broken, and the device is reset and its virtqueues deleted right after.
-A healthy device is only broken if the announce work races with the
-removal, and the only effect is that its acknowledgement fails.
+Detaching is not a no-op for the control queue even though its buffer is
+vi itself: it runs vring_unmap_one_split() and releases the DMA mappings of
+the 2-byte control header and the 1-byte status.  Without it those mappings
+outlive vi->ctrl, which virtnet_free_queues() frees afterwards, so the
+transport keeps translating a freed page.  On VDUSE the stale mapping trips
+the WARN_ON() in vduse_domain_free_kernel_bounce_pages().
+behind an IOMMU, dma-debug reports the pending mappings
 
-Breaking the device can leave the ANNOUNCE_ACK queued on the control
-virtqueue; the control virtqueue buffers are drained in free_unused_bufs()
-by a separate fix so their mappings are not leaked.
+Drain the control virtqueue along with the others.
 
+Reproduced deterministically with a crafted VDUSE device which never
+answers VIRTIO_NET_CTRL_ANNOUNCE_ACK, so removing the device (or
+unbinding it from virtio-net) makes virtnet_remove() break it while the
+command is still on the control virtqueue.  The mappings of the
+abandoned ANNOUNCE_ACK are caught when the VDUSE iova domain is torn
+down:
+
+[   21.587037] ------------[ cut here ]------------
+[   21.587218] WARNING: drivers/vdpa/vdpa_user/iova_domain.c:283 at vduse_domain_release+0x283/0x340, CPU#5: vduse_net_test/342
+[   21.587511] Modules linked in:
+[   21.587622] CPU: 5 UID: 0 PID: 342 Comm: vduse_net_test Tainted: G        W           7.4.0-rc1+ #33 PREEMPT(lazy)
+[   21.587894] Tainted: [W]=WARN
+[   21.588028] Hardware name: Bochs Bochs, BIOS Bochs 01/01/2011
+[   21.588215] RIP: 0010:vduse_domain_release+0x283/0x340
+[   21.589057] RSP: 0018:ffff888117effd78 EFLAGS: 00010213
+[   21.591542] Call Trace:
+[   21.591648]  <TASK>
+[   21.591731]  __fput+0x35d/0xad0
+[   21.592333]  ? trace_hardirqs_on+0x18/0x1a0
+[   21.592631]  task_work_run+0x131/0x240
+[   21.592748]  ? __pfx_task_work_run+0x10/0x10
+[   21.592918]  ? fput_close_sync+0xf2/0x1c0
+[   21.593224]  exit_to_user_mode_loop+0x171/0x560
+[   21.593366]  do_syscall_64+0x423/0x5e0
+[   21.593573]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   21.595934]  </TASK>
+[   21.596031] irq event stamp: 22921
+
+The leak is not specific to VDUSE.  When the virtqueue maps through an
+IOMMU (VIRTIO_F_ACCESS_PLATFORM, for example virtio-pci behind a
+virtio-iommu) the same CVQ buffers are abandoned, and dma-debug should
+report them when the driver is released.  But the window is very
+small to reproduce with unmodified kernel and QEMU.
+
+Fixes: 830a8a976ff2 ("virtio_net: remove send queue")
 Co-Authored-By: Claude Code <noreply@anthropic.com>
 Signed-off-by: Eugenio Pérez <eperezma@redhat.com>
 ---
- drivers/net/virtio_net.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/net/virtio_net.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index b296e91a38db..3516b48ca8a3 100644
+index c2146c394200..b296e91a38db 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -5757,13 +5757,20 @@ static const struct netdev_stat_ops virtnet_stat_ops = {
- 	.get_base_stats		= virtnet_get_base_stats,
- };
- 
-+static void virtnet_flush_config_works(struct virtnet_info *vi)
-+{
-+	flush_work(&vi->config_work);
-+	if (work_busy(&vi->announce_work))
-+		virtio_break_device(vi->vdev);
-+	flush_work(&vi->announce_work);
-+}
+@@ -6463,6 +6463,10 @@ static void free_unused_bufs(struct virtnet_info *vi)
+ 			virtnet_rq_unmap_free_buf(vq, buf);
+ 		cond_resched();
+ 	}
 +
- static void virtnet_freeze_down(struct virtio_device *vdev)
- {
- 	struct virtnet_info *vi = vdev->priv;
++	if (vi->has_cvq)
++		while (virtqueue_detach_unused_buf(vi->cvq))
++			;
+ }
  
- 	/* Make sure no work handler is accessing the device */
--	flush_work(&vi->config_work);
--	flush_work(&vi->announce_work);
-+	virtnet_flush_config_works(vi);
- 	disable_rx_mode_work(vi);
- 
- 	if (netif_running(vi->dev)) {
-@@ -7245,8 +7252,7 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	virtnet_cpu_notif_remove(vi);
- 
- 	/* Make sure no work handler is accessing the device. */
--	flush_work(&vi->config_work);
--	flush_work(&vi->announce_work);
-+	virtnet_flush_config_works(vi);
- 	disable_rx_mode_work(vi);
- 
- 	virtnet_free_irq_moder(vi);
+ static void virtnet_del_vqs(struct virtnet_info *vi)
 -- 
 2.56.1
 
