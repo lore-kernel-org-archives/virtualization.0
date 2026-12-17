@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526032;
-	b=4pvPZqOGyjQtvHpyb/iMIj4mbYClRiJGaqMCJrCoWf0LSRaio7FrruxxCm45N8SiW9Ja
-	 fMtiDrd9rqSqp6cYNoZbmE3qliWTlBYKPJ17kGIupRIE6ZoBoVmOZbcfHPJvR7OPi8YK7
-	 FD68YGMYIVVK8t7w6zvW1yMYLfy44z5E8oqeJ+hgQittfT995X3dTTHxgD6I6fsqZcMkY
-	 /Fjl/ih6mYnptDAaThCfeP3j46eEl//YWevmMY0bRIZk9Q+ls2JqUf/SU7DV5nJbOhkaC
-	 aodpRwCybXumHapjt2ddyXVdqDe15eHtqpwPphfoLRXNHdkHmbzYpNhdNYFuI3AWucQ==
+	t=1797526073;
+	b=Uimr6QETXHpEiJqvq14v4XZVKJA5CL5HmPOlWcn6lWzP5kAWH2m7e5b8B71qTOCeP+Rq
+	 eUKnqoqJi7lv/CLFCy8ORagRmDh0Jjsf6eCb15mhGDNYAp81HRyqFn5877lkZGoYoUX+Q
+	 2jaZ3VdD+9xttqoyqaRqEivmLtkuFKXEAF0nVIVRR0x5BVVK8xXhKsOB30vXMHGZk5XOJ
+	 E7jucFZ6ovqm3MBg6okq7Tb5tpxCIrUGtgbjFS2drRxopaP06xSwgz1T1BMs114541yCO
+	 knOiBbWe4eqGb2UEHc3hFnHg1xy73rzqNwf/vXIr334xCmd/5nvxomuEpvgzBrGm1pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526073;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TZiIdXffXQfhX90ObdhyLEtNN89b8TsEV/xH3xLHi0A=;
-	b=gtLIvpwCGkkeZj2a1MOyRiC+etebaH1RplksqUoKI3iEqBrm2pevo06UIDY0CL614AoC
-	 3Qra2uD2ABcI4Uk7/lscPqSFypnaPGAb6XVpdy8Yae0WNEt4so8vaPdcyunM/lB+bKAIy
-	 8rN4Wnl9+DFFw5g7W8mMalpWnxHbfistkwYa2dCesoEKgBmHvZXtvx6jYIOaKiVA8MK2I
-	 hpubqVntXJA4dr2AExOzHKkDV/Z66jfD3anP2fZjAxb0agYDNgxF20UX9ANs+Fr/ytsMy
-	 PdQ//S7FGx9V7RxTwryD61XebJZfgCsnT5Ix3S3XVuRtJEFI71IlXJk/gZRrut/jVvQ==
+	bh=6h1UjEbEFDCOfZz9ALhFi+BNH+eyAMOvpP8nzdBjwuk=;
+	b=JhfRKAi/Y4AzqjJDF4Kk0/tVPsonptyf4s43bN0fs2Wnwp8UnrRp7nCDf9dHub1eligB
+	 H3gq6BOcJkNVtWIQ2vqzx8vHU9CKFBXolMX4YLYmYGpV0sjMAhP1S00ipZMjmvIXvGIav
+	 cll2gJQ8xEVD7Rzs95djNnkfFKw1aREHcqAXbkMqRxkFiDwzdo5WZLzHZAcjlT9xcroyY
+	 dM/5zEbHNI2cyiwxU6lVWQW6dTPTUr32kDVp2QbaMCmJmBZDhZSPcZokX+3UTonX2AHhK
+	 D/SB0Cbjjcau+kGYSPWSeG2izD8DYwEI3v0VlO3BifCtcVFTueoKMoZRErLtcsf8aiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA0dQKiO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnwCB7gi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72EF7606A31D
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BC5606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:47:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aA0dQKiO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C141F000D9;
-	Thu, 17 Dec 2026 16:47:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnwCB7gi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178AF1F000D9;
+	Thu, 17 Dec 2026 16:47:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526032;
-	bh=TZiIdXffXQfhX90ObdhyLEtNN89b8TsEV/xH3xLHi0A=;
+	s=k20260515; t=1797526073;
+	bh=6h1UjEbEFDCOfZz9ALhFi+BNH+eyAMOvpP8nzdBjwuk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aA0dQKiOw/F1iiGCPGI/6TUPVDJwcl+8PRI9HHRlmdkW8FTIAAvHrVBoYBvVCUNTa
-	 79FNNunNedBMX1pF5PTxj5C4yRnvMNon+f3DzXhXl39RSda2tTBpMdxbL5jw5zX5aC
-	 JALf2UyZljsuKKgEFMCRgooz1K2GYs/VerdC2bGYsNDFVH2Y6+kQ6cx1R2JBTAqFYA
-	 Xjg9s22zXuMb+giYP+yFkJNIQKu1gXGWbz3//sABHpJ5uvDvLnBfaFXbMNPtkMOQe5
-	 ut11FPyFBvZ+O7kwzz+EgMPC2Z5dc1+1TpYEIJvuHdonf3u78E4wZCJul0MiJed8Gb
-	 qfb43+8PhdK/g==
-Message-ID: <sashiko-outbox-275688@kernel.org>
+	b=UnwCB7giHNuwLoe02RvSeAfk22m38bAuDhfK2b7wYlOr5/C/n4IyGyi+oo9xSkc7N
+	 VMENZ7j95JVeDW1kFw4Oe9XN8CrWXvq4Rdk7ywe/e+KZa5AvHYAgwzsvz5E2pTLveL
+	 0UzvhynAD2t2T9ex6oBwdBmtfHYZJoj/hWxHBruzDD/BVKOoQBlMyLG8DAWds+7xnn
+	 S0xTkoFfyFzMqeJmludtGqMLAbavLrJG1r1DORWsgu4khfWeJD89HT94XD4sUgxuUp
+	 QDOacHX4awc6O+VyWhXh8EMe+PBvLlvo0zSJ0TiWrM2ZX84bs7O9k/k1D5YTou8nIy
+	 UNrjCr7vq9fmg==
+Message-ID: <sashiko-outbox-275690@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 14/14] virtio: expose device memory buffer occupancy
- over debugfs
+Subject: Re: [PATCH v3 12/14] virtio: do not apply the DMA quirk to a
+ VIRTIO_F_DMB device
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jasper Wise" <jaspwise@amazon.co.uk>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217161924.1174113-15-jaspwise@amazon.co.uk>
+In-Reply-To: <20261217161924.1174113-13-jaspwise@amazon.co.uk>
 References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
- <20261217161924.1174113-15-jaspwise@amazon.co.uk>
+ <20261217161924.1174113-13-jaspwise@amazon.co.uk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,286 +62,129 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:47:11 +0000
+Date: Thu, 17 Dec 2026 16:47:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] virtio: debugfs init race creates root /dmb and UAFs
-  virtio_dmb
-- [Medium] virtio: concurrent debugfs removal in
-  virtio_dmb_debugfs_exit() UAFs dentry
-- [Medium] virtio: gen_pool_avail() race can latch used_pages_hiwater
-  above nslots
-- [Medium] virtio: false sharing of atomic debugfs counters in struct
-  virtio_dmb
-- [Low] virtio: 32-bit sign-extension and wrap of alloc_failed in
-  debugfs getter
-- [Low] virtio: debugfs_dir in struct virtio_dmb is outside
-  CONFIG_VIRTIO_DEBUG
-- [Low] virtio: unconditional RCU gen_pool walks in virtio_dmb_claim()
-  hot path
+- [Critical] virtio_balloon: virtballoon_validate() does not decline
+  VIRTIO_F_DMB
+- [Medium] virtio_ring: vring_free_queue() ignores latched
+  vq->use_map_api
 --
 
-commit cb189c326a7cb7c5c0b62a906ee63a82c5c02e99
+commit 04d975d491281ecc2426f683ab1c87cb3436230a
 Author: Alexander Graf <graf@amazon.com>
 
-virtio: expose device memory buffer occupancy over debugfs
+virtio: do not apply the DMA quirk to a VIRTIO_F_DMB device
 
-This commit adds a dmb/ debugfs subdirectory per virtio device exposing
-pool size, current occupancy, high-water occupancy, and failed buffer
-mapping counts when CONFIG_VIRTIO_DEBUG is enabled.  It also clears
-dev->debugfs_dir in virtio_debug_device_exit() so teardown skips removing
-dmb/ once the parent directory is gone.
+This commit updates virtio_has_dma_quirk() to treat VIRTIO_F_DMB the same
+as VIRTIO_F_ACCESS_PLATFORM so the DMA bypass quirk does not apply, and
+accepts VIRTIO_F_DMB in virtio_features_ok() under restricted memory
+access.
 
-> diff --git a/drivers/virtio/virtio_dmb.c b/drivers/virtio/virtio_dmb.c
-> index d71168c358ac3..ea76dd3c45d9b 100644
-> --- a/drivers/virtio/virtio_dmb.c
-> +++ b/drivers/virtio/virtio_dmb.c
-
-[ ... ]
-
-> @@ -101,6 +107,11 @@ struct virtio_dmb {
->  	void			*base_va;
->  	u64			 base_off;
->  	unsigned int		 nslots;
-> +#ifdef CONFIG_VIRTIO_DEBUG
-> +	atomic_long_t		 used_hiwater;
-> +	atomic_long_t		 alloc_failed;
-> +#endif
-
-[Severity: Medium]
-Does placing used_hiwater and alloc_failed here introduce cacheline false
-sharing with the read-mostly mapping fields in struct virtio_dmb?
-
-On 64-bit kernels, allocs, base_va, base_off, and nslots share the same
-64-byte cacheline as used_hiwater and alloc_failed.  Under pool
-saturation, every failing virtio_dmb_op_map_page() runs a global
-atomic_long_inc(&dmb->alloc_failed), bouncing that cacheline across cores
-and invalidating the fields that concurrent CPUs read in
-virtio_dmb_resolve() and virtio_dmb_release() while unmapping buffers.
-
-Separating used_hiwater onto its own cacheline and using per-CPU counters
-for alloc_failed summed on read would avoid both false sharing and global
-atomic contention.
-
-> +	struct dentry		*debugfs_dir;
-
-[Severity: Low]
-Should debugfs_dir be inside the #ifdef CONFIG_VIRTIO_DEBUG block above?
-All references to dmb->debugfs_dir are guarded by CONFIG_VIRTIO_DEBUG, so
-leaving it outside keeps an unused pointer in struct virtio_dmb when
-virtio debugging is disabled.
-
->  	u16			 shm_id;
->  };
+> diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
+> index 021e842ceac13..e87f2de2ff475 100644
+> --- a/drivers/virtio/virtio.c
+> +++ b/drivers/virtio/virtio.c
+> @@ -216,9 +216,15 @@ static int virtio_features_ok(struct virtio_device *=
+dev)
+>  			return -ENODEV;
+>  		}
 > =20
-> @@ -114,6 +125,52 @@ static size_t virtio_dmb_pool_size(const struct virt=
-io_dmb *dmb)
->  	return (size_t)dmb->nslots << PAGE_SHIFT;
->  }
-> =20
-> +#ifdef CONFIG_VIRTIO_DEBUG
-> +
-> +/*
-> + * Pages allocated now.  gen_pool_avail() sums its chunks' free counts u=
-nder
-> + * RCU, so this needs no counter of its own and no lock, and it is exact
-> + * between two claims rather than approximate.
-> + */
-> +static unsigned long virtio_dmb_used(struct virtio_dmb *dmb)
-> +{
-> +	return (gen_pool_size(dmb->pool) - gen_pool_avail(dmb->pool))
-> +		>> PAGE_SHIFT;
-> +}
-> +
-> +/*
-> + * Raise the high-water mark to the occupancy a claim has just establish=
-ed.
-> + * Two racing claims each observe a real total and the larger wins, so t=
-he
-> + * figure is a occupancy the pool genuinely held rather than a sum of re=
-adings
-> + * taken at different moments.
-> + */
-> +static void virtio_dmb_note_used(struct virtio_dmb *dmb)
-> +{
-> +	long old =3D atomic_long_read(&dmb->used_hiwater);
-> +	long now =3D virtio_dmb_used(dmb);
-> +
-> +	while (now > old &&
-> +	       !atomic_long_try_cmpxchg(&dmb->used_hiwater, &old, now))
-> +		;
-> +}
+> -		if (!virtio_has_feature(dev, VIRTIO_F_ACCESS_PLATFORM)) {
+> +		/*
+> +		 * VIRTIO_F_ACCESS_PLATFORM and VIRTIO_F_DMB both ensure that
+> +		 * the device does not access guest memory directly, bypassing
+> +		 * the platform DMA topology.
+> +		 */
+> +		if (!virtio_has_feature(dev, VIRTIO_F_ACCESS_PLATFORM) &&
+> +		    !virtio_has_feature(dev, VIRTIO_F_DMB)) {
+>  			dev_warn(&dev->dev,
+> -				 "device must provide VIRTIO_F_ACCESS_PLATFORM\n");
+> +				 "device must provide VIRTIO_F_ACCESS_PLATFORM or VIRTIO_F_DMB\n");
+>  			return -ENODEV;
+>  		}
+>  	}
 
-[Severity: Medium]
-Can concurrent frees and allocations across virtqueues cause
-virtio_dmb_used() to exceed dmb->nslots and permanently latch an
-impossible value into used_hiwater?
+[Severity: Critical]
+Does accepting VIRTIO_F_DMB here and in virtio_has_dma_quirk() allow
+virtio_balloon to probe with DMB enabled?
 
-In lib/genalloc.c, gen_pool_free_owner() clears chunk->bits before
-crediting chunk->avail via atomic_long_add().  On a multi-queue device
-with an 8-page pool holding 4 allocated pages (bits 0..3):
+virtballoon_validate() clears VIRTIO_F_ACCESS_PLATFORM so
+virtio_features_ok() rejects the balloon under restricted memory access
+and vring_use_map_api() stays false.  Because it does not also clear
+VIRTIO_F_DMB, a balloon offering DMB now probes with virtio_dmb_map_ops.
 
-CPU0                      CPU1                      CPU2
-gen_pool_free_owner(4p)
-  bitmap_clear_ll(0..3)
-                          gen_pool_alloc(4p)
-                            bitmap_set_ll(0..3)
-                                                    gen_pool_alloc(4p)
-                                                      bitmap_set_ll(4..7)
-                                                      avail -=3D 4p (0)
-                          avail -=3D 4p (-4p)
-                          virtio_dmb_note_used()
-                            virtio_dmb_used() -> 12 <-- > nslots, latched
-  avail +=3D 4p (0)
+When virtballoon_free_page_report() or get_free_page_and_send() submits
+freed pages via virtqueue_add_inbuf(), virtio_dmb_op_map_page() copies
+residual private guest RAM into the decrypted DMB region and publishes a
+DMB offset instead of a guest physical address (or fails with -ENOMEM).
 
-Because chunk->avail dips negative, unsigned subtraction in
-virtio_dmb_used() wraps to 12 pages and virtio_dmb_note_used() latches it
-into used_pages_hiwater until manually reset.  Even without dipping
-negative, overlapping frees and allocations can double-count pages and
-latch an occupancy the pool never held.
+On completion, virtio_dmb_op_unmap_page() copies host-written DMB bytes
+back into the freed pages.  Under init_on_free=3D1, post_alloc_hook() skips
+zeroing, letting an untrusted host corrupt subsequent __GFP_ZERO
+allocations.
 
-[ ... ]
+Should virtballoon_validate() clear VIRTIO_F_DMB alongside
+VIRTIO_F_ACCESS_PLATFORM, as virtio_gpu_validate() does?
 
-> @@ -181,6 +238,8 @@ static void *virtio_dmb_claim(struct virtio_dmb *dmb,=
- size_t len,
->  	rec->len =3D len;
->  	rec->src =3D src;
-> =20
-> +	virtio_dmb_note_used(dmb);
-> +
->  	*out =3D rec;
->  	return (void *)va;
+> diff --git a/include/linux/virtio_config.h b/include/linux/virtio_config.h
+> index 9b6198fdd3f88..ab0aa9a391b5a 100644
+> --- a/include/linux/virtio_config.h
+> +++ b/include/linux/virtio_config.h
+> @@ -273,8 +273,19 @@ static inline bool virtio_has_dma_quirk(const struct=
+ virtio_device *vdev)
+>  	/*
+>  	 * Note the reverse polarity of the quirk feature (compared to most
+>  	 * other features), this is for compatibility with legacy systems.
+> +	 *
+> +	 * VIRTIO_F_ACCESS_PLATFORM says that the device is subject to the
+> +	 * platform DMA topology and the driver maps every address it
+> +	 * publishes through that topology.  The device performs no direct
+> +	 * guest memory access, so the quirk does not apply.
+> +	 *
+> +	 * VIRTIO_F_DMB says that the device holds the virtqueues and the
+> +	 * buffers they reference in a region it owns, and routes its data
+> +	 * DMA through the IOMMU in front of that region.  The driver maps
+> +	 * through that IOMMU, so the quirk does not apply either.
+>  	 */
+> -	return !virtio_has_feature(vdev, VIRTIO_F_ACCESS_PLATFORM);
+> +	return !(virtio_has_feature(vdev, VIRTIO_F_ACCESS_PLATFORM) ||
+> +		 virtio_has_feature(vdev, VIRTIO_F_DMB));
 >  }
 
-[Severity: Low]
-Does calling virtio_dmb_note_used() unconditionally here add unnecessary
-hot-path overhead on every scatterlist element mapped through DMB?
-
-When CONFIG_VIRTIO_DEBUG is enabled, every vring_map_one_sg() call runs
-two out-of-line RCU list traversals in gen_pool_size() and
-gen_pool_avail(), plus an atomic read or cmpxchg on used_hiwater.
-gen_pool_size() is also redundant for a single fixed-size chunk already
-known as virtio_dmb_pool_size(dmb), and swiotlb gates its hiwater
-tracking behind a default-nop static_call so it costs nothing unless
-opted in.
-
-[ ... ]
-
-> +static int virtio_dmb_alloc_failed_get(void *data, u64 *val)
-> +{
-> +	struct virtio_dmb *dmb =3D data;
-> +
-> +	*val =3D atomic_long_read(&dmb->alloc_failed);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can alloc_failed sign-extend and wrap on 32-bit kernels?
-
-Because alloc_failed is an unbounded atomic_long_t, assigning the signed
-long return of atomic_long_read() to u64 *val sign-extends values from
-2^31 upward (printing 0xffffffff80000000 and above) before wrapping to 0
-at 2^32.  Using atomic64_t avoids both.
-
-> +DEFINE_DEBUGFS_ATTRIBUTE(virtio_dmb_alloc_failed_fops,
-> +			 virtio_dmb_alloc_failed_get, NULL, "%llu\n");
-> +
-> +static void virtio_dmb_debugfs_init(struct virtio_dmb *dmb)
-> +{
-> +	struct dentry *dir;
-> +
-> +	dir =3D debugfs_create_dir("dmb", dmb->vdev->debugfs_dir);
-> +	dmb->debugfs_dir =3D dir;
-
 [Severity: Medium]
-Can racing virtio_dmb_debugfs_init() with unregister_virtio_device()
-create an orphaned /sys/kernel/debug/dmb directory whose files
-use-after-free struct virtio_dmb?
+Can making virtio_has_dma_quirk() depend on VIRTIO_F_DMB cause
+vring_free_queue() to free a DMB-allocated ring with free_pages_exact()?
 
-unregister_virtio_device() calls virtio_debug_device_exit(dev) before
-device_unregister(&dev->dev) and without holding device_lock(&dev->dev),
-so a concurrent driver bind or probe can run virtio_dmb_debugfs_init()
-after dev->debugfs_dir is cleared.  Passing a NULL parent to
-debugfs_create_dir() makes debugfs_start_creating() place "dmb" in the
-debugfs root:
+On a device negotiating VIRTIO_F_DMB without VIRTIO_F_ACCESS_PLATFORM,
+vring_alloc_queue() allocates ring memory from dmb->pool and latches
+vq->use_map_api =3D true.
 
-CPU0                                CPU1
-unregister_virtio_device()
-  virtio_debug_device_exit()
-    debugfs_remove_recursive(...)
-    dev->debugfs_dir =3D NULL
-                                    virtio_dev_probe()
-                                      ...
-                                        virtio_dmb_debugfs_init()
-                                          debugfs_create_dir("dmb", NULL)
-                                            <-- created at debugfs root
-  device_unregister()
-    virtio_dev_remove()
-      virtio_dmb_destroy()
-        virtio_dmb_debugfs_exit()
-          if (vdev->debugfs_dir)    <-- false, skips removal
-        gen_pool_destroy(dmb->pool)
-        kfree(dmb)                  <-- debugfs files now use-after-free
+If virtqueues stay live across resume or reset (as in virtio_nsm_driver,
+which has no .freeze callback) and re-negotiation clears VIRTIO_F_DMB,
+virtio_dmb_init() leaves vdev->map set until driver removal.
 
-Reading or writing the leaked /sys/kernel/debug/dmb/* files then
-dereferences freed dmb and dmb->pool.  If virtio_dmb_debugfs_init()
-instead loads dev->debugfs_dir while virtio_debug_device_exit() is still
-removing it, passing the borrowed parent dentry to debugfs_create_dir()
-can use-after-free the parent dentry.
+When the driver is later unbound, vring_free() calls vring_free_queue(),
+which re-evaluates vring_use_map_api(vdev) instead of using the latched
+vq->use_map_api:
 
-Calling virtio_debug_device_exit(dev) after device_del(&dev->dev) and
-before put_device(&dev->dev), or synchronizing dev->debugfs_dir teardown
-with probe and remove, would prevent this race.
+drivers/virtio/virtio_ring.c:vring_free_queue() {
+	if (vring_use_map_api(vdev))
+		virtqueue_map_free_coherent(vdev, map, size,
+					    queue, map_handle);
+	else
+		free_pages_exact(queue, PAGE_ALIGN(size));
+}
 
-> +
-> +	debugfs_create_u32("pages", 0400, dir, &dmb->nslots);
-> +	debugfs_create_file("used_pages", 0400, dir, dmb,
-> +			    &virtio_dmb_used_fops);
-> +	debugfs_create_file("used_pages_hiwater", 0600, dir, dmb,
-> +			    &virtio_dmb_hiwater_fops);
-> +	debugfs_create_file("alloc_failed", 0400, dir, dmb,
-> +			    &virtio_dmb_alloc_failed_fops);
-> +}
-> +
-> +static void virtio_dmb_debugfs_exit(struct virtio_dmb *dmb)
-> +{
-> +	/* Removing the device's directory has already removed this one. */
-> +	if (dmb->vdev->debugfs_dir)
-> +		debugfs_remove_recursive(dmb->debugfs_dir);
-> +	dmb->debugfs_dir =3D NULL;
-> +}
+With both VIRTIO_F_ACCESS_PLATFORM and VIRTIO_F_DMB clear, this passes the
+memremap() DMB pointer to free_pages_exact(), corrupting the page
+allocator, and leaves the ring allocation in dmb->pool so
+virtio_dmb_destroy() -> gen_pool_destroy() hits BUG_ON().
 
-[Severity: Medium]
-Can virtio_dmb_debugfs_exit() pass a freed or invalidated dmb->debugfs_dir
-dentry to debugfs_remove_recursive() when racing with
-unregister_virtio_device()?
-
-virtio_debug_device_exit() leaves dev->debugfs_dir non-NULL for the
-entire duration of debugfs_remove_recursive(dev->debugfs_dir), which can
-block waiting for open debugfs files to drain.  Because
-debugfs_create_dir() returns a borrowed dentry pointer with no extra
-reference, a concurrent driver unbind can check dev->debugfs_dir while
-the parent removal is tearing down the child:
-
-CPU0                                CPU1
-unregister_virtio_device()
-  virtio_debug_device_exit()
-    debugfs_remove_recursive(dev)
-      __simple_recursive_removal()
-        d_make_discardable(dmb)
-        dput(dmb)                   virtio_dev_remove()
-                                      virtio_dmb_destroy()
-                                        virtio_dmb_debugfs_exit()
-                                          if (vdev->debugfs_dir)
-                                            debugfs_remove_recursive(dmb)
-                                              dget(dmb) <-- use-after-free
-    dev->debugfs_dir =3D NULL
-
-This can cause a dentry use-after-free in dget() or a NULL d_inode
-dereference inside __simple_recursive_removal().
+Should vring_free() pass the latched vq->use_map_api to
+vring_free_queue()?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217161924.1174=
-113-1-jaspwise@amazon.co.uk?part=3D14
+113-1-jaspwise@amazon.co.uk?part=3D12
