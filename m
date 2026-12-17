@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502786;
-	b=RvqaOQn0ObS0WzjpEjY8pJGhsHmGwRdjrndZj4qDgxj3FhFSREsRXATQqGa29Y10C5qH
-	 U87gODE3L/PwRX1hJp57m07Sc2lwwVXobQ08Ky/wlbykUgYW4lxgot1J64X9a4T7qj4sa
-	 y2WhKgq3C0JzzsvrhqBn2ReeXsB8SjBlqcjrf2Aqvhc15VvRmYYjzx5x0e0wMqDLkrcW6
-	 2HOckRla5kpNcZIwHlES5B4HUVBQkD40xzj0EIlq/tCkVP8YRqMixB2dEM3ilT12qwcUa
-	 1WK+VhVprAdcbr8KjL4hPeMnhVaOzWeNtwCH/TD+CtoXc36F2JrhMBSyJsaoGDX9Q1A==
+	t=1797502788;
+	b=bKy67iMNntmm0bw7PMAqVtBluYDEJcz2qx7sc6/LvED0hELZZthpN8PXxMPSZgGUF8Pf
+	 nHEbHpA8yZnVXGuOpuwAyu1htzS2JQvd8e+RpKAZ4CQtAw8mBsryLSKpCu+9yT6zO1sHF
+	 JyhXDSofQmC2h2Nva1MjIVxC35Bv6aalZtVEvfPe0wFLlqh8I0o4lAVB7cggn2UvkvVo6
+	 jNZIAbhYgZcQxbFiBpL31enp8NlJQkEzInqTAztjP2QJQHEL8yBSN7q9YCOwZRTFLwaVD
+	 nbPDcmTk3dFdhGkh786mjZZRC9QLRGOPTf+hN/2ieoRTnIzericWv/jYjPJ1xJm875A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502788;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rNjkiVxC+dI89sinwGpYNsVMLMwZ0oefs0fCX9db50k=;
-	b=QcoQAyQIUlODFaxkYY8AnUdh6K5KuJt+rTVOOtMMtjgVYS3r4fNQbSmMUywzZzsS4Pfr
-	 J+81ir58SGAeVUo3Dp7FeXSGtRw1xiTDCiE7gr8lC4nNKpqTIiqpziGHXgBEooF5/8EOZ
-	 277PH0r3a/eVs1e5oz2xxzEl5FCssh031+s6c69ZYn/brXIJJ/SiHaLNDkpaY3c9sZOiN
-	 kOg/NpYH5bD9kr6Oew1VOuHdkJA2qMijxsWAa5fQNgDBiaB8yGlu/4btSsj5VVvmjImy0
-	 VvQgz/kOogc2bB1Odhg0noLuHqbkzgFehFSqvP8dIGOEvdsciiUfFqNj8ajTmZbRn5Q==
+	bh=onKP16IRQT4RURCBQ91QVMsynkXJMbkvHRsJDWdpzNs=;
+	b=MEO48S5/22cUWT9bJ8ljfzgeJP12wZNgj0eAmc2mR7pkcQvhWS4+9Ikl0dqFpuLol8tK
+	 +I6bLjaja+aOhsSs2DjhilCK8YAnG2u8DyJR6U1koiZRpYlNsWUnn9DFAc5HT28jdV22X
+	 1X0D5wdT1xFmC1FUqrXGpNRAC3hJCyPdb2352dnjFv1h63QTkl7NE0MpnZ1B9WpAD72Fs
+	 zRdfq3QxHcs56XTuab4TA6yv7qjM1NPiXtlSEL2xWG17H8rD7WcUX5UlXO7x4l7OZmJWe
+	 SBCfeYT03NoNpFfa9LMcXqIzNB/e3rFxo8uxqL46d4wiWEWbn9BtTIPib9AdFOCcj1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiJ0zzXY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUl3Ib+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577B9606A32C;
-	Thu, 17 Dec 2026 10:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37307606A32C;
+	Thu, 17 Dec 2026 10:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiJ0zzXY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42BB91F00936;
-	Thu, 17 Dec 2026 10:19:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUl3Ib+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2731F01564;
+	Thu, 17 Dec 2026 10:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502786;
-	bh=rNjkiVxC+dI89sinwGpYNsVMLMwZ0oefs0fCX9db50k=;
+	s=k20260515; t=1797502787;
+	bh=onKP16IRQT4RURCBQ91QVMsynkXJMbkvHRsJDWdpzNs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KiJ0zzXYgBM+T9bryH2Ts6KPs++s7Kk2UqmhdiKUqFHwEv3uLMilxjp56kp5j5sWA
-	 UID/cdkKR6ULnVDA7xKIfX+gm+Hir/rg5T5H2OsKAKScAJA6f6M8KsFUrtNYSTbuHU
-	 pkOXVVa4n49z+u9Qee9ZqXUAeGxC+Zneza8Xdq1lSErISe+Rz5Ja0fs/DWBjX36V5L
-	 TL2ZpfkQccVwTGKeZ+iQ+ZbGWxq7/SrtYY0+Qx1LARZdqc6FTPaD2s/zv6WH5ynGpu
-	 +XksyCVblLsNEz0gC8NTaACLlS/GAtyqMSBBnmeZUMbE8om9P5siIvi/OaoALpRvTh
-	 E9iYUaP+da8kQ==
-Message-ID: <sashiko-outbox-274978@kernel.org>
+	b=KkUl3Ib+BL5Okn49KGzofr/CLZRwoRRFn1gXrUNutcl31+fcsrMLF9eDykubzML8+
+	 cSM5IeIhPHVT1aQKuNcaMz03NhcYkWSA61iiub+zGtIGHqlrLV+i1P8hJPDqf1FC0u
+	 Q2DMtnLpoRuYFlVMXxpaQW3YmCd3q4eEG0/UrYbtQ7nRkW9JAsWdqSy/1DAx7Hd//b
+	 XHrcTuawRf+FqXacUYw1RE4lybzSeKXdCdfpJ8EGw9d0mp5WPtHhiikI9yf7IQFcHH
+	 1ZujIxbUuGp8PFPBgtONklS14+dixiy5aDbBe4MV9Yc0s3VqNqg6ubz46OAa71sRUu
+	 Iz0IWut5T0CtQ==
+Message-ID: <sashiko-outbox-274979@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/40] nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
+Subject: Re: [PATCH v2 07/40] nitro_enclaves: Add NE_MEMORY_SHARED
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -54,9 +54,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <7814c212530ca37e35232f57cbcebf692f1060d1.1797067767.git.graf@amazon.com>
+In-Reply-To: <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <7814c212530ca37e35232f57cbcebf692f1060d1.1797067767.git.graf@amazon.com>
+ <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -68,249 +68,120 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:44 +0000
+Date: Thu, 17 Dec 2026 10:19:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] nitro_enclaves: build failure from undefined
-  PROCESS_PAGES_NON_PREEMPT_BATCH
-- [High] nitro_enclaves: ne_alloc_memory_ioctl() resets CMA chunk size
-  every iteration
-- [High] nitro_enclaves: unbounded CMA run size causes non-preemptible
-  alloc/free
-- [Medium] nitro_enclaves: missing FMODE_ATOMIC_POS in
-  ne_contig_create_file()
-- [Medium] nitro_enclaves: ne_enclave_ioctl() holds ne_devs.lock during
-  CMA alloc/zero
-- [Medium] nitro_enclaves: global ne_contig_search_mutex serializes
-  across NUMA nodes
-- [Low] nitro_enclaves: ne_alloc_memory_ioctl() omits GFP_KERNEL_ACCOUNT
-- [Low] nitro_enclaves: NE_ALLOC_MEMORY UAPI doc contradicts ENODEV and
-  EINTR returns
+- [Medium] nitro_enclaves: 2 MiB CMA align breaks arm64 16K/64K PMD huge
+  faults
+- [Low] nitro_enclaves: unnecessary VMA_HUGEPAGE_BIT and outdated THP
+  comment
+- [Low] nitro_enclaves: PUD_ORDER huge faults defeated by 2 MiB VA and
+  CMA align
 --
 
-commit 908c51ed7505a474dea7372a3ad12f0bb0fd5cf9
+commit d9adec8ef450690a93fe893b392b38b9475e36d3
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_ALLOC_MEMORY ioctl
+nitro_enclaves: Add NE_MEMORY_SHARED
 
-This commit adds the NE_ALLOC_MEMORY ioctl to allocate physically contiguous
-enclave memory from a host NUMA node's CMA area, exposed as a writable
-anonymous file descriptor charged against RLIMIT_MEMLOCK.
+This commit adds the NE_MEMORY_SHARED flag to NE_ALLOC_MEMORY so
+allocations can be mapped via mmap() with demand-faulted VM_PFNMAP
+entries, including PMD and PUD huge faults.
 
 > diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
 ro_enclaves/ne_misc_dev.c
-> index 7ab89f36dd024..7ec6ce2d72f53 100644
+> index 7ec6ce2d72f53..fa4ab67a8d10e 100644
 > --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 > +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> @@ -2167,6 +2204,22 @@ static long ne_enclave_do_ioctl(struct file *file,=
- unsigned int cmd, unsigned lo
->  		return 0;
->  	}
-> =20
-> +	case NE_EA_IOCTL(NE_ALLOC_MEMORY): {
-> +		struct ne_alloc_memory_args __user *uargs =3D (void __user *)arg;
-> +		unsigned int usize =3D _IOC_SIZE(cmd);
-> +		struct ne_alloc_memory_args args;
-> +		int rc;
-> +
-> +		if (usize < offsetofend(struct ne_alloc_memory_args, flags))
-> +			return -EINVAL;
-> +
-> +		rc =3D copy_struct_from_user(&args, sizeof(args), uargs, usize);
-> +		if (rc)
-> +			return rc;
-> +
-> +		return ne_alloc_memory_ioctl(ne_enclave, &args);
-> +	}
+> @@ -2912,6 +2916,82 @@ static int ne_walk_allocs(struct ne_contig_mem *me=
+m, u64 off, u64 len,
+
+[ ... ]
+
+> + * An entry of @order needs that much of one run behind it, at a matching
+> + * physical alignment. A run is a power-of-two multiple of 2 MiB aligned=
+ to at
+> + * least 2 MiB, so a PMD sized entry fits inside one whenever the addres=
+s it
+> + * lands at is aligned too, and anything that does not fit falls back to=
+ the
+> + * next order down.
+
+[ ... ]
+
+> +	pfn =3D page_to_pfn(alloc->page) + ((off - alloc->off) >> PAGE_SHIFT);
+> +	if (!IS_ALIGNED(pfn, len >> PAGE_SHIFT))
+> +		return VM_FAULT_FALLBACK;
 
 [Severity: Medium]
-Should ne_alloc_memory_ioctl() run without holding ne_devs.lock across the
-CMA search and page zeroing?
+Can PMD huge faults silently fall back to base PTEs on arm64 kernels
+with 16K or 64K pages?
 
-ne_enclave_ioctl() holds ne_devs.lock for reading across the entire
-ne_enclave_do_ioctl() call, even though ne_alloc_memory_ioctl() drops
-enclave_info_mutex before the search and touches no enclave or device state
-afterwards.  While a large allocation searches or zeroes for minutes, an
-uninterruptible down_write(&ne_devs.lock) in ne_pci_remove() or
-ne_pci_shutdown() will block, risking hung-task warnings and stalling all
-other ne_devs.lock readers via rwsem writer fairness.
+On arm64, PMD_SIZE is 32 MiB with 16K pages and 512 MiB with 64K pages,
+not 2 MiB as the comment assumes.  ne_alloc_contig_node() always passes
+2 MiB alignment to cma_alloc(), so runs do not reliably land on a
+PMD_SIZE boundary.
 
-[ ... ]
-
-> +/*
-> + * Free every run of an allocation. A 512 GiB allocation made of 2 MiB r=
-uns is a
-> + * quarter of a million entries and cma_release() does not reschedule, s=
-o this
-> + * walk needs a preemption point of its own. It runs from ->release, whi=
-ch can
-> + * land on a workqueue.
-> + */
-> +static void ne_contig_free_allocs(struct ne_contig_mem *mem)
-> +{
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < mem->nr_allocs; i++) {
-> +		cond_resched();
-> +
-> +		ne_contig_free_alloc(&mem->allocs[i]);
-> +	}
-
-[Severity: High]
-Can a single huge CMA run trigger soft lockups or RCU stalls during
-allocation or release on non-preemptible kernels?
-
-ne_alloc_memory_ioctl() does not cap the chunk size passed to cma_alloc(),
-so a large request can produce a single run of tens or hundreds of GiB.
-ne_contig_free_allocs() only calls cond_resched() between runs, while
-cma_release() -> __cma_release_frozen() -> __free_contig_range_common()
-loops over every page calling page_ref_freeze() and free_pages_prepare()
-(including zeroing under init_on_free=3D1) with no cond_resched().
-cma_alloc() similarly walks all pages in split_free_frozen_pages() and
-set_pages_refcounted() without rescheduling.
-
-Capping the maximum single-run chunk size in ne_alloc_memory_ioctl() would
-bound the unpreempted work in both cma_alloc() and cma_release().
+When a run is misaligned, IS_ALIGNED(pfn, len >> PAGE_SHIFT) fails at
+every PMD-aligned address and demotes the whole run to order-0 PTEs,
+multiplying faults, PTE allocations, and TLB misses.  Aligning runs of
+PMD_SIZE or larger to PMD_SIZE would avoid the fallback.
 
 [ ... ]
 
-> +/*
-> + * NE_ALLOC_MEMORY searches the CMA areas for all of its runs under this=
- lock,
-> + * so one request claims everything it needs before the next one searche=
-s.
-> + * Without it, two requests that do not both fit split the free space be=
-tween
-> + * them and both fail.
-> + */
-> +static DEFINE_MUTEX(ne_contig_search_mutex);
-
-[Severity: Medium]
-Should ne_contig_search_mutex be per NUMA node instead of driver-global?
-
-With CONFIG_DMA_NUMA_CMA, dma_get_numa_cma_area() returns a distinct CMA
-area per node, so allocations targeting different nodes cannot split each
-other's free space.  A single global mutex serializes CMA searches and
-failed-search rollbacks across unrelated nodes, degrading parallel enclave
-startup on multi-socket hosts.
-
-[ ... ]
-
-> +static unsigned long ne_zero_span_pages(void)
-> +{
-> +	if (preempt_model_preemptible())
-> +		return NE_ZERO_SPAN_PAGES;
-> +
-> +	return min_t(unsigned long, NE_ZERO_SPAN_PAGES,
-> +		     PROCESS_PAGES_NON_PREEMPT_BATCH);
-> +}
-
-[Severity: High]
-Does this fail to build because PROCESS_PAGES_NON_PREEMPT_BATCH no longer
-exists in the tree?
-
-PROCESS_PAGES_NON_PREEMPT_BATCH is not defined anywhere in the repository,
-breaking compilation of ne_misc_dev.c whenever CONFIG_NITRO_ENCLAVES is
-enabled.  clear_contig_highpages() in mm/memory.c now clears one page at a
-time with cond_resched() on non-preemptible kernels.
-
-[ ... ]
-
-> +	file->f_mode |=3D FMODE_PREAD | FMODE_PWRITE;
-> +	file->f_flags |=3D O_LARGEFILE;
-
-[Severity: Medium]
-Should FMODE_ATOMIC_POS also be set in file->f_mode here?
-
-anon_inode_create_getfile() does not set FMODE_ATOMIC_POS, so
-file_needs_f_pos_lock() returns false and fdget_pos() skips acquiring
-file->f_pos_lock for write(), writev(), and lseek().  Concurrent write()
-calls on a shared descriptor then race on file->f_pos, causing overlapping
-writes into the enclave buffer, lost offset updates, and races against
-lseek(SEEK_CUR) (which only takes file->f_lock in
-generic_file_llseek_size()).
-
-[ ... ]
-
-> +	mem->allocs =3D kvmalloc_array(args->size / NE_MIN_MEM_REGION_SIZE,
-> +				     sizeof(*mem->allocs),
-> +				     GFP_KERNEL | __GFP_NOWARN);
+> +	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order =3D=3D PUD_ORD=
+ER)
+> +		return vmf_insert_pfn_pud(vmf, pfn,
+> +					  vmf->flags & FAULT_FLAG_WRITE);
 
 [Severity: Low]
-Should this allocation use GFP_KERNEL_ACCOUNT | __GFP_NOWARN to match
-ne_set_user_memory_region_ioctl()?
+Can the PUD_ORDER path actually be used for normal mmap(NULL, ...)
+mappings?
 
-mem->allocs is sized from userspace args->size (up to 8 MiB for a 512 GiB
-request) and retained for the lifetime of the file descriptor, so omitting
-GFP_KERNEL_ACCOUNT leaves it uncharged against the caller's memory cgroup.
+ne_contig_fops uses thp_get_unmapped_area(), which in mm/huge_memory.c
+aligns the virtual address only to PMD_SIZE (2 MiB on x86_64), and
+ne_alloc_contig_node() aligns CMA runs only to 2 MiB even for >=3D 1 GiB
+chunks.
 
-[ ... ]
-
-> +	remaining =3D args->size;
-> +	while (remaining) {
-> +		struct ne_contig_alloc *alloc;
-> +		struct cma *cma =3D NULL;
-> +		struct page *page =3D NULL;
-> +		unsigned long chunk;
-> +
-> +		for (chunk =3D remaining; chunk >=3D NE_MIN_MEM_REGION_SIZE;
-> +		     chunk >>=3D 1) {
-> +			if (fatal_signal_pending(current)) {
-> +				rc =3D -EINTR;
-> +				goto err_unlock;
-> +			}
-> +
-> +			chunk =3D rounddown_pow_of_two(chunk);
-> +			page =3D ne_alloc_contig_node(chunk >> PAGE_SHIFT,
-> +						    args->nid, &cma);
-> +			if (page)
-> +				break;
-> +		}
-
-[Severity: High]
-Can resetting chunk to remaining on every outer iteration cause quadratic
-CMA search overhead on a fragmented CMA area?
-
-Once a larger power-of-two cma_alloc() has failed, restarting the inner
-loop from remaining retries every failed larger size on every subsequent
-run.  Each failed cma_alloc() where count <=3D cma->available_count scans t=
-he
-CMA bitmap (one bit per 4 KiB page for dma_pernuma_cma_reserve()) under
-spin_lock_irq(&cma->lock) and can repeatedly trigger
-alloc_contig_frozen_range() isolation, drain_all_pages(), and page
-migration while holding ne_contig_search_mutex.
-
-Tracking the last successful chunk size and starting each iteration at
-min(remaining, max_chunk) avoids retrying sizes that already failed.
-
-> diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nit=
-ro_enclaves.h
-> index e266b8a611c92..317db972c0e37 100644
-> --- a/include/uapi/linux/nitro_enclaves.h
-> +++ b/include/uapi/linux/nitro_enclaves.h
+As a result, 1 GiB PUD faults almost always fail either the VMA bounds
+check or the PFN alignment check and fall back to 2 MiB PMDs.
 
 [ ... ]
 
-> + * * EINTR			- A fatal signal arrived while zeroing.
-> + * * ENODEV			- The kernel has no contiguous allocator.
-> + * * ENOMEM			- No contiguous run of the requested size is
+> @@ -3048,6 +3128,69 @@ struct page *ne_alloc_contig(unsigned long nr_page=
+s, int nid,
+
+[ ... ]
+
+> + * ne_contig_fault_order() populates the mapping as it is touched. The m=
+apping
+> + * asks for VM_HUGEPAGE because a fault on a VM_PFNMAP mapping without i=
+t only
+> + * reaches ->huge_fault where the transparent_hugepage policy is "always=
+".
+
+[ ... ]
+
+> +	desc->vm_ops =3D &ne_contig_vm_ops;
+> +	vma_desc_set_flags(desc, VMA_IO_BIT, VMA_PFNMAP_BIT, VMA_DONTEXPAND_BIT,
+> +			   VMA_DONTDUMP_BIT, VMA_DONTCOPY_BIT, VMA_HUGEPAGE_BIT);
 
 [Severity: Low]
-Are the documented descriptions of ENODEV and EINTR accurate here?
+Is VMA_HUGEPAGE_BIT needed here?
 
-Kconfig unconditionally selects CMA and DMA_CMA, and a node without a CMA
-area returns -ENOMEM in ne_alloc_memory_ioctl() rather than -ENODEV.
-Instead, -ENODEV is returned by ne_enclave_ioctl() when the enclave is
-detached because the NE PCI device went away.
+In mm/huge_memory.c, vma_file_bypass_thp_tuneables() already returns true
+for VM_PFNMAP mappings with ->huge_fault, so huge faults run regardless
+of the global transparent_hugepage policy.
 
--EINTR is also returned if a fatal signal arrives during the CMA search
-loop or while waiting on ne_devs.lock, enclave_info_mutex, or
-ne_contig_search_mutex, not only while zeroing.
+Setting VMA_HUGEPAGE_BIT unconditionally advertises hg in smaps without
+MADV_HUGEPAGE and causes vma_thp_disabled() to override
+PR_THP_DISABLE_EXCEPT_ADVISED.  Dropping VMA_HUGEPAGE_BIT (or updating
+the comment if that override is intended) would keep them consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D6
+t.graf@amazon.com?part=3D7
