@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502795;
-	b=GqxRvoKFPNecJ4f2AL06SjVIerSCnuRnDe88t6qkR2oLqV/GfmeJgW/l2rYn2yZ6sg4i
-	 Bozsg+lKdUoUNfLVJpP7yzKu+diQUMoPD+SzN4V88NbD2vtVX7545dwit6geccnEZlY6i
-	 Q6UfbGm7y4wnhy41xzWKbqxu5Q+bOTnKONBsO1xZ6m/nGTNQGsjDK11UL6Z5Z9dd/hHf9
-	 uQAsUlzHW20Mpls/Lby7MFfFrzEMIPxk6+pFLjzWkDOimzyow8Yb+wg6YZhxzDxcXq8MT
-	 OlKbovq5Ng1nsrS92ALwHyYVuyNFFJ8pdAHc4n63Eg/jLdtOFTmw3u04vcGvfqcS4dQ==
+	t=1797502801;
+	b=3s1eq0UM92eQYeG9KrvxBo6nWJoi5yx95+rXyDyvLpRBh/XXdX/PiQHfDhPHzooQyEyW
+	 VuVBEIA0mfRlkwe+mIrFTjjrpStpVt8yULSAFJbGN26VLVIzBBjusEvG9acZBUZBQgHq5
+	 e22afT89nEUmX8lGxX/6S6JVqyFPmz+Cm+hiaNFyZGktCKDY21b9imxrFh6tLSwM2ZYWP
+	 19HX8+A6kVmpeuZusycRhgPMk6yMBWJunpx9kjbPjxiuSR8P3Uu0+0QTMYapkrilWzsaB
+	 DKF/a/lvEWDsJ0qQ4nTCXNTD3gM85lEqQ9dwqX0aDLZsavUBce0drJJmkREOZN+isew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502801;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Shqr4yKaV6BuYEAvo7ftmlNxcyjZg/b6YBs2+9gxcCY=;
-	b=XXSIWRZ5kLnyMUPl821R5FPnKm5y6pOrH5v79d7ZLZKuPy91Sbg8vP/Fp/Wyb4dTXPSa
-	 WjBZ7k4wOnjVaeQzwIIHLIUgLEUcmsysAfHb32icqQ/JM6OqI/5p49gdJxfPmNQPC16nD
-	 dWlxNpjznLtNikHSAcq8f3cN0M5n0EBgbpz+d5j5Um+U2LoV9Z6P0qRreOQVvQ9HH+muS
-	 r0GYVdodiyqHjm8uRFlVmZShA8Wd9va5WJ90DQ8CvTB5jFj7rRv1ZGlLz0X1RjujOohTj
-	 ECnJ6CnKKIBHzjqUa4+iJof9Zh+WigPUywzM0xKAk3xTswOIl+WSJC9NXv+vF+bRRnw==
+	bh=5jdGbpru1InLOYRkp/qz/8VAvfzrNkAMif2LWRVWUBM=;
+	b=muJs28Mze8SdJhNnhHbpezxUiq4OMrJMpvkBnpFQnfQQ2mfCwYsWCnof0NHZNEPFIhdq
+	 q/sJ6QxmCcfWjNt3+YocnN+sPzKbL9M6LXCVRXDrozwjEiapIlg0tgldup3rgt2E5rQw3
+	 +JiAOZtlXVGlnx8SeCvG3d1i4cPilB2jma2hOqUPEJOHaHJwpl87VU0QBUp963MWRcdg6
+	 qAw3lVM1VbT7LBAc3eGcGtnjCU9SZ5/m/8XfCyW9MF/xD7eOEXeZE++Y+t115gS1ZC3Hh
+	 N9zMlRn2Vur5xExxTsiriY70+Vl/MzGLOPCanHksD+yppc2WzpTagESnDOff+7ziQFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS1bQmIm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AROuOkzq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6F4606A33A;
-	Thu, 17 Dec 2026 10:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE89606A68D;
+	Thu, 17 Dec 2026 10:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CS1bQmIm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C301F01564;
-	Thu, 17 Dec 2026 10:19:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AROuOkzq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4F51F01567;
+	Thu, 17 Dec 2026 10:20:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502795;
-	bh=Shqr4yKaV6BuYEAvo7ftmlNxcyjZg/b6YBs2+9gxcCY=;
+	s=k20260515; t=1797502801;
+	bh=5jdGbpru1InLOYRkp/qz/8VAvfzrNkAMif2LWRVWUBM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CS1bQmImC4IbPOh61OYZRQwIWjDHPunfDGBjIBBCxWpE2ZLj3N3WtjCcM9M2wq1I2
-	 edu/YCN0Vv5C9237J+bbOtbL/iQq/lhZZnlXfq6YxCzQegQRVD5CuuN4jd8M0hFGN4
-	 E5St0KcVPuIuCXg8xXyH3NB+hmwnmrgDXXbgXdw+XHn2PY2CVmJO6GXBhZlk7Y3/8m
-	 MfYVprUBJqyPRqnT3+AZy/IEa4xs19KbbbDfTESC9AB6ooSsZketWDpwnA4mjHcG6q
-	 1/u6tk0V7iEPgTBG6LIT1I8ZaM2A5qN7gikF51fAGMfwwXppl8S1npPU/teC9je0ED
-	 0rzXIHTtQY8Pw==
-Message-ID: <sashiko-outbox-274990@kernel.org>
+	b=AROuOkzqKCzLFGxMg3IxKRMQya7MGV1B5IMq583NbUHOJBBVbk5HmBf4qN95r+51I
+	 R1mtb2Sx4JnbhlO/TdbDA6GmZazrq/lYBEezeUcLDSnzvrwb0JDm1A21CIg8raI6AQ
+	 q/0+R/RQspAsIE7BexFbAkzo4mPuLUDuXfOXV0hZWGk3KKOVywzeFuCBrOfffhxli3
+	 WCbF1Hgf8S9Wwa0M2myRtdqLBpE1isUOoEW51qWNSs1GQMV2pm3ZT5Fx6MRwM7w2zd
+	 jp8fKs2CW20Z07IsrCyrLe9Y9ZwFr9oCMnzTOqTl4gSf21224KIfPykJalrbyC6Zds
+	 VlvEkLoiMawQA==
+Message-ID: <sashiko-outbox-274996@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 18/40] nitro_enclaves: Donate memory for the slot
- pool
+Subject: Re: [PATCH v2 24/40] nitro_enclaves: Add NE_ADD_DEVICE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -55,9 +54,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <386e072b0d4acf728abe8984fd18a3631deb52fd.1797067767.git.graf@amazon.com>
+In-Reply-To: <6bafda85f056c748d99b3421ae499c78114b2b08.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <386e072b0d4acf728abe8984fd18a3631deb52fd.1797067767.git.graf@amazon.com>
+ <6bafda85f056c748d99b3421ae499c78114b2b08.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -69,111 +68,207 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:53 +0000
+Date: Thu, 17 Dec 2026 10:19:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] nitro_enclaves: ne_pci_probe() ignores ne_pci_dev->failed on
-  pool donation
-- [Medium] nitro_enclaves: ne_slot_pool_donate_base() rejects
-  sub-PAGE_SIZE base size
+- [Medium] nitro_enclaves: memdup_array_user() runs before flag checks
+  in NE_ADD_DEVICE
+- [Medium] nitro_enclaves: device regions leaked on pre-submit
+  ne_do_request() error
+- [Medium] nitro_enclaves: memory region leaked on pre-submit
+  SLOT_ADD_MEM failure
+- [Medium] nitro_enclaves: >1280B stack frame in ne_enclave_do_ioctl()
+- [Low] nitro_enclaves: unaligned cast of u8 buffer in
+  ne_add_device_ioctl()
 --
 
-commit 8c21594c933c424b1f3212a8b96f4e50e522a5f5
+commit 438899401c59209d08473cd96bed55cc5c75e804
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Donate memory for the slot pool
+nitro_enclaves: Add NE_ADD_DEVICE
 
-This commit donates base and granularity contiguous memory runs to the
-Nitro Enclaves PCI device slot pool at probe time, and stops and frees
-active enclaves before releasing the slot pool on remove or shutdown.
+This commit adds the NE_ADD_DEVICE ioctl so user space can attach virtio
+devices backed by NE_ALLOC_MEMORY shared allocations to an enclave and
+retrieve the resulting virtqueue wiring from the info page.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
-o_enclaves/ne_pci_dev.c
-> index a4cdc84bfd2cf..6f3f5390713a2 100644
-> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
-
-[ ... ]
-
-> @@ -649,6 +665,281 @@ static void ne_pci_dev_detach_enclaves(struct ne_pc=
-i_dev *ne_pci_dev)
+> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
+ro_enclaves/ne_misc_dev.c
+> index d835fb9ef07bb..e4e74008da52c 100644
+> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> +static int ne_slot_pool_donate_base(struct pci_dev *pdev)
-> +{
-
-[ ... ]
-
-> +	size =3D ioread32(ne_pci_dev->iomem_base + NE_SLOT_POOL_BASE_SIZE);
-> +	if (!size || !IS_ALIGNED(size, PAGE_SIZE)) {
-> +		dev_warn(&pdev->dev, "Slot pool base size=3D%u unusable\n", size);
-> +
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	nr_pages =3D size >> PAGE_SHIFT;
+> @@ -2307,6 +2310,68 @@ static long ne_enclave_do_ioctl(struct file *file,=
+ unsigned int cmd, unsigned lo
+>  		return rc;
+>  	}
+> =20
+> +	case NE_EA_IOCTL(NE_ADD_DEVICE): {
+> +		struct ne_add_device_args __user *uargs =3D (void __user *)arg;
+> +		unsigned int usize =3D _IOC_SIZE(cmd);
+> +		struct ne_shm_region *shm_regions =3D NULL;
+> +		struct ne_add_device_args args;
+> +		int rc;
 
 [Severity: Medium]
-Should this round NE_SLOT_POOL_BASE_SIZE up to PAGE_SIZE instead of
-rejecting unaligned values?
+Can placing struct ne_add_device_args (680 bytes) on the stack here push
+ne_enclave_do_ioctl() past the 1280-byte default CONFIG_FRAME_WARN on 32-bit
+x86 builds?
 
-NITRO_ENCLAVES supports arm64, where PAGE_SIZE can be 16 KiB or 64 KiB.
-If a device reports a 4 KiB-aligned base size smaller than or not aligned
-to PAGE_SIZE, ne_slot_pool_donate_base() returns -EOPNOTSUPP and prevents
-slot pool initialization on those kernels.
+ne_add_device_ioctl() is static with a single caller, so GCC inlines it into
+ne_enclave_do_ioctl(), combining args (680 bytes) with buf (512 bytes) and
+cmd_reply (72 bytes) into one frame over 1280 bytes before locals and
+padding.  Since CONFIG_NITRO_ENCLAVES allows 32-bit x86 builds, this trigge=
+rs
+frame-size warnings and breaks CONFIG_WERROR=3Dy builds.
 
-Since SLOT_POOL_BASE_DONATE only passes donate_req.paddr and
-slot_pool_base_nr_pages tracks the allocated page count for
-ne_slot_pool_release(), using DIV_ROUND_UP(size, PAGE_SIZE) would handle
-any non-zero base size across page sizes.
+Heap-allocating args in this case (and copying one struct ne_vq_wiring at a
+time instead of using a 512-byte stack buffer) would avoid the large frame.
 
 [ ... ]
 
-> @@ -734,6 +1034,29 @@ static int ne_pci_probe(struct pci_dev *pdev, const=
- struct pci_device_id *id)
-> =20
->  	ne_devs.ne_pci_dev =3D ne_pci_dev;
-> =20
-> +	ne_slot_pool_read_geometry(pdev);
-> +
-> +	if (ne_pci_dev->slot_pool_max) {
-> +		const char *stage;
-> +
-> +		mutex_lock(&ne_pci_dev->enclaves_list_mutex);
-> +
-> +		rc =3D ne_slot_pool_donate_base(pdev);
-> +		if (rc < 0) {
-> +			stage =3D "base";
-> +		} else {
-> +			rc =3D ne_slot_pool_donate(pdev);
-> +			stage =3D "granularity";
+> +		if (args.num_shm_regions &&
+> +		    args.num_shm_regions <=3D NE_MAX_BACKING_RANGES) {
+> +			shm_regions =3D memdup_array_user(u64_to_user_ptr(args.shm_regions_pt=
+r),
+> +							args.num_shm_regions,
+> +							sizeof(*shm_regions));
+> +			if (IS_ERR(shm_regions))
+> +				return PTR_ERR(shm_regions);
 > +		}
-> +
-> +		mutex_unlock(&ne_pci_dev->enclaves_list_mutex);
-> +
-> +		if (rc < 0)
-> +			dev_warn(&pdev->dev,
-> +				 "No slot donated to the slot pool [stage=3D%s rc=3D%d]\n",
-> +				 stage, rc);
-> +	}
-> +
->  	rc =3D misc_register(ne_devs.ne_misc_dev);
 
 [Severity: Medium]
-Can ne_pci_probe() bind a permanently unusable device when a slot pool
-donation times out?
+Does running memdup_array_user() before validating args.flags break the
+documented UAPI error codes?
 
-If SLOT_POOL_BASE_DONATE or SLOT_POOL_DONATE times out in ne_do_request(),
-ne_pci_dev->failed is set to true and all later commands return -ENODEV.
-Ignoring ne_pci_dev->failed here still registers /dev/nitro_enclaves,
-occupies ne_devs.ne_pci_dev, and returns 0.
+When user space passes NE_DEVICE_NO_SHM_REGIONS with a non-zero
+num_shm_regions (1..NE_MAX_BACKING_RANGES) and shm_regions_ptr =3D 0,
+memdup_array_user() faults and returns -EFAULT before ne_add_device_ioctl()
+can return the documented -EINVAL.
 
-Unwinding via goto disable_ne_pci_dev when ne_pci_dev->failed is set would
-fail probe cleanly while ne_slot_pool_release() keeps any unanswered pages
-with the device.
+Gating the copy on the stateless flag checks (such as args.flags <
+NE_ADD_DEVICE_MAX_FLAG_VAL and !(args.flags & NE_DEVICE_NO_SHM_REGIONS))
+would keep the copy outside the enclave mutex while honoring the UAPI
+contract.
+
+[ ... ]
+
+> @@ -4004,6 +4070,15 @@ static int ne_add_memory_region_ioctl(struct ne_en=
+clave *ne_enclave,
+>  		return -NE_ERR_MEM_REGION_ALREADY_USED;
+>  	}
+> =20
+> +	list_for_each_entry(held, &ne_enclave->device_regions_list, list) {
+> +		if (held->file =3D=3D fd_file(f)) {
+> +			dev_err_ratelimited(ne_misc_dev.this_device,
+> +					    "The allocation is a device's\n");
+> +
+> +			return -NE_ERR_MEM_REGION_ALREADY_USED;
+> +		}
+> +	}
+
+[Severity: Medium]
+Further down in ne_add_memory_region_ioctl() (introduced in commit
+"nitro_enclaves: Add NE_ADD_MEMORY_REGION"), can linking ne_contig_region
+onto contig_regions_list before the first SLOT_ADD_MEM request permanently
+leak the allocation on a pre-submit error?
+
+drivers/virt/nitro_enclaves/ne_misc_dev.c:ne_add_memory_region_ioctl() {
+    ...
+	ne_contig_region->file =3D get_file(fd_file(f));
+
+	list_add(&ne_contig_region->list, &ne_enclave->contig_regions_list);
+
+	for (i =3D 0; i < phys_contig_mem_regions.num; i++) {
+    ...
+		rc =3D ne_do_request(pdev, SLOT_ADD_MEM,
+				   &slot_add_mem_req, sizeof(slot_add_mem_req),
+				   &cmd_reply, sizeof(cmd_reply));
+		if (rc < 0) {
+    ...
+			return rc;
+		}
+    ...
+}
+
+When ne_pci_dev->failed is already true, ne_do_request() returns -ENODEV on
+the first iteration before calling ne_submit_request(), yet the early return
+leaves the file reference on contig_regions_list and mem->donated set.
+Because ne_pci_dev->failed also makes ne_enclave_free_slot() fail in
+ne_enclave_release() and ne_pci_dev_detach_enclaves(), ne_enclave_free()
+never runs and the CMA runs and RLIMIT_MEMLOCK charge leak until reboot.
+
+[ ... ]
+
+> @@ -4268,6 +4353,394 @@ static int ne_set_info_page_ioctl(struct ne_encla=
+ve *ne_enclave,
+
+[ ... ]
+
+> +	rc =3D ne_do_request(pdev, SLOT_ADD_DEVICE, req, sizeof(*req),
+> +			   &cmd_reply, sizeof(cmd_reply));
+> +	if (rc < 0) {
+> +		dev_err_ratelimited(ne_misc_dev.this_device,
+> +				    "Error in slot add device [rc=3D%d]\n", rc);
+> +
+> +		/*
+> +		 * A negative return does not say whether the device took the
+> +		 * runs. The command may have been turned down, or it may never
+> +		 * have been answered and still be in flight, and one request
+> +		 * carries the runs of every region, so a device that turned it
+> +		 * down may have taken some of them first. The enclave holds
+> +		 * them either way and ne_enclave_free() gives them back after
+> +		 * SLOT_FREE, as the two SLOT_ADD_MEM sites do.
+> +		 */
+> +		list_splice_init(&regions, &ne_enclave->device_regions_list);
+> +
+> +		goto free;
+> +	}
+
+[Severity: Medium]
+Can splicing regions onto device_regions_list on every ne_do_request() error
+permanently leak those allocations when the request was never submitted?
+
+When ne_pci_dev->failed is already true, ne_do_request() returns -ENODEV
+before calling ne_submit_request().  Because ne_pci_dev->failed also causes
+ne_enclave_free_slot() to fail in ne_enclave_release() and
+ne_pci_dev_detach_enclaves(), ne_enclave_free() never runs, so anything mov=
+ed
+to device_regions_list leaks its file reference, CMA runs, and RLIMIT_MEMLO=
+CK
+charge until reboot.
+
+Leaving regions on the local list on pre-submit errors (such as -ENODEV when
+failed or -EINTR from mutex_lock_killable()) would let the free label relea=
+se
+them.
+
+[ ... ]
+
+> +	wiring =3D (const struct ne_vq_wiring *)buf;
+> +
+> +	for (i =3D 0; i < args->num_vqs; i++) {
+> +		args->vq_info[i].msix_vector =3D wiring[i].msix_vector;
+> +		args->vq_info[i].notify_index =3D wiring[i].notify_index;
+> +		args->vq_info[i].msix_entry =3D wiring[i].msix_entry;
+> +		args->vq_info[i].doorbell_offset =3D wiring[i].doorbell_offset;
+> +	}
+
+[Severity: Low]
+Can casting u8 buf[] to const struct ne_vq_wiring * trigger alignment
+undefined behavior?
+
+buf is declared as a u8 array with 1-byte alignment, while struct
+ne_vq_wiring requires 2-byte alignment for its u16 fields, which can produce
+a UBSAN misalignment splat under CONFIG_UBSAN_ALIGNMENT if the compiler
+places buf at an odd stack address.
+
+Declaring wiring directly as struct ne_vq_wiring wiring[NE_MAX_VQS] (or
+copying one struct ne_vq_wiring per iteration) guarantees 2-byte alignment
+and removes the cast.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D18
+t.graf@amazon.com?part=3D24
