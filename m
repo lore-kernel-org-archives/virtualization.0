@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501930;
-	b=oCnXyYOlMA5MYeYkjCZkR0Up+f1SomSrYD4ZARubTZEm93m6apzHhlilwYpoKsQjgNR4
-	 DWCz1QTofLtBTE+yaQOso3zMbZGuwbmhKRiKArTo68O8u2fBoqVneFjb/crGI7PgMf0Ur
-	 Y9mokQUcUcB+nka6scqn+EfAzE9E7gdaiMAL115xbYFBGR3Zr/pug5IYdUhnfKOS4ETbG
-	 qiX4my43L6Y6+zF29Dla6gWuy6RtkiRS/Iq8b/bHkfytJpFmGs4xBHTW9m33ruvrMpv8w
-	 cj9/jjxWeGQymM15bIW5ahww8q1nCtwmWwiiZjDi90v2t7PjismQd+picUCrTNu6jeg==
+	t=1797502097;
+	b=N1vqd+ZUYk3aDaNDue6QNKYay8W4faMFt/db32ech/1t4suXwTmA67DrBFkxm1+cN9Om
+	 NJW/I2MrB6bQdiZs8yGFxhDo+YqpWLWrx80yyb2I1ZJY32qeY1RJ1g53bDyDLCv6/s99v
+	 NB8m9fQUmf3Mf4Wj1fLe6gO9+acfWZUSc61TqTblJ4eKczOKC3dhuv29zsakR69UV0+7v
+	 OuwoBobDOBZJSf72Hz+oAktX8Y8FEx8QPciZNeDgxmnum2LE6jvHkfL80GkClctLDk2I6
+	 mG5+LFhZABUglZRa9KsYEX80WrqrhHP0adjC/5kejDsmy5OnvDK4SUkC+KVOm9es8MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
-	b=JhT7lKd/Q/A0zFTN3GJ7pvpg0vlQZ0JVAOj4WvWGMit7TTyfnITKPxy6KMqujLMRm3Er
-	 rfSJFnXCEIE1k6xtdWcq0+ma1PrWBOL4xj6Xtb7AjUtr3+DafwYpMOJJWYKDDNoBX5pEd
-	 QiTjaXeQ8WOeZLN+m6CYAzsOg3YHqUvijmsG0menuZise9yWhFaUC72jDlMMc7tLRYnBk
-	 jUszuVTGiYmmj0qlirQRMXt5jwKJdl+DxGLmxBKb3kB5UnpmbYsusq9rwBeOHlVhZIKzd
-	 lU2rOf5FimwqfbL+wuOPgt6kFNEtgNnyXfhGAZOxK/TtA++D0IFy93zENIoFJ1PoPhA==
+	bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+	b=2T5aREpNNJAcLkQ9DWWTaZYpMsqOlnloz1/eHEtwYQIx/94+FdtbBt6dcqAs1aPWqXVU
+	 HXqddWZSrjbrpADR1bnK9a5zp1w96jOUDBxpTbI99y6Dmq5fz2amv54LJrR800BC4t+gK
+	 W1BItXcU4DLhF0Vquz3mXUCy6AQERgi3ungsVsJSprJ15vuylvxrA3G22I/AbwfbgjwoZ
+	 /rdRm62B+0GoBhzPGU6C+DlVS0YHn5b5sZGe/m3CgnDRfxNAYBICYMoaiXo9Z+2iGkWsH
+	 renIkmPVT1a76fN9VpyFbmQ9zojF9S8qBVKCLpgyTNBz3tLpBIRBoQIYhSq9M/KSVDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2W1TJzT;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsAKA8v3;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F21606A337
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 10:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95F21606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCAD606A332
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 10:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCAD606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2W1TJzT
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a358881793so342848f8f.0
-        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 02:05:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsAKA8v3
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so320975f8f.3
+        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 02:08:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797501928; x=1798106728; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797502095; x=1798106895; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
-        b=f2W1TJzTG/grM7tegotAUKjoqXxEOdm7OunEKhr+7uHLMcphUgxAS15KGxW/K3eMBA
-         di17cgjJd6PskQiIwSio2LKHMa8tCq0mUyUwX5gx+N1knXy/mplL/ttfD4gRoiohYWtX
-         bpCA7xLPNb3PSv2FttJgN0G9QySgTuA/S1EA6xKe558WzmgEpM8oaoV35kGmMuu5bt7R
-         feenUXfywxhietok08EGSIkmkItBek5Ldc0r3gspP12DaAXiV+yCU9UNJGypge3AB6SS
-         o7gtuOBYrz3D3o5NMbzFPaqOO4w9JFxuHbSVI5kQk6B0rDZeqm1C2FQZwrI+e6YajOGD
-         lQ8A==
+        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+        b=FsAKA8v3Qofdja6ubsmrWjeStD4lugmm7A1YsBTCVr9DgzmqhV7u7Fy3zRMHEydDZG
+         3U6C06rCjZ2uYBF4CRegp7GTrgNE9yVQ9m1Y20rYmcTC9RHX0AuEGU77q7lj+RxB3/KZ
+         xam+h1Hcc+tRTULgK9LdTj9fvl6gclPSgG7xQqJ4+7EiqKLA2Sa0AkvhYyvr987XNJQd
+         JLCD0kfYw4Z9n+7832Q5VM3OvSIdLpfhEbmFcOCWTjM0WKADqCfD24/cuilnMasvqADo
+         /TV+Bl7TPUajcGNJF4X2JJQld4gex1BReuHZGzjXnXxNYu/4A9Jv3sRSmDEiRO+E1BoT
+         hy+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501928; x=1798106728;
+        d=1e100.net; s=20260707; t=1797502095; x=1798106895;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
-        b=R44UgK0rA+0fJnhUR2Df1W1G/E9Vbzac0o1qGOFOAH4P5al9V68joQR+C9xjgjZXVt
-         jA4W26njqgPSbxEa08Wn4VyGYOhFWlTRfYvRDFN3+GYI2EYtG7JohiYQuAKJ9102AYcK
-         BGsP7VT4gAcFPCV1mc0jP8g4manAg5rVqBLWypUSAf1MR+qUTELywsFwL+wthFSpQhcU
-         BqnF6iYAcQrWklySMwO44Tpot/ZMXQ4ZmaqBrIAOkP6TbCu0YFzdZvGzLqG5EVM4TS0h
-         uSHJ8OOCvKFrGpmAby6X1IT1EomwnmTFItOBxksy6IB2Va2Z3DQefIjfgbuw+FM6iQTL
-         2n9A==
-X-Forwarded-Encrypted: i=1; AL+hErEVq7QwfTpSrejDiFiEb0nIaHIMp3V7NjKOisqrem0KIaqQVvvb/0KpMvc/2JrHl+E+2QPB4qoicrDeBaTM6w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHaNM+ws5Y6btqkFHIqaE92ih9BAd7q1KLlfLEO97N7ToKnMynN
-	Zoyl1AAKtOYo/izt1AYB286InMUa4QTJbJqj9pfwj0J05foHImqE6g+p
-X-Gm-Gg: AZFdTZehk27643Ntfqz2fEImscuo1snrZsQCOSOHkfCqxsNaCzETyJ+Yf6avg2RprZq
-	FJWrgcot4S9WOQabTr3rxRKgSNwaHhCKDnqOkNZUmpsFWdpkocZxwRVwa4PVie3Mj/tyfIrdjRL
-	dTAwj4vc4l3tTL+p/ZvWso1orUqVqXeoFs8qPj0HlcE/eIZzkpjaQ4T2ya98hST1zCsoc+/vzKo
-	bU2RNUC5tjzA/hwWIaaqBlwQ+qFm22nfTx+N+mSpnS4tZRCb4bBGPVFn/6vdM1E/FN50aiiJ2Fr
-	JG21nZs2Y4TfiG1b6ShfyzBm3Roj2qGbAm/JkmoFDXizE2aLMHuS7XnP1/12UO7s4DBe4dD8GPV
-	dLBiD3QQg6U4kPcSz1t3Xx7+RYHdzvOq4Vp7BmAiFcIJOhuh2F2Dmw5cMSQ3Hk2k1Y3iWwBYLJD
-	Nm8PRFP8cVXEwcMb8Y0o7z3IHC7hERDf60+6vIsEBhwLzIX/43egVjlucIA3wgwBfGrlwA4qWRL
-	Gki48mUkBXOplZBovGzZegikmWM4sKQ4oK5ZipaFyFw4/6ozmmStQqR84Voc+wFfbQvF2SRkXsh
-	MGEK/ic7MXhAbKdxHm07tyY7Hpccb7lvxzcIllJQJ5F3cPRtp14DyIJkkZ6PTPsIHtxUsWyD3Bo
-	ruGmsdkeKK/vekqSckt5fwtKQHs5BcLkM2exQVQmjR8TsP0qdrflvROrxEBx5+JiT2HWMwF84S4
-	8CRE7mLYj8+k7Efw==
-X-Received: by 2002:a05:6000:1445:b0:4eb:65e7:b4b6 with SMTP id ffacd0b85a97d-4ec1d987fd0mr2318245f8f.44.1797501927657;
-        Thu, 17 Dec 2026 02:05:27 -0800 (PST)
+        bh=4hEo64fURwq519OjRA7n0uB/lUSlrtDw9/xLC9MGr+c=;
+        b=Qb7vhh4xzFUl9FhupgiIxRULHj/ZFaMPJlIddiD/xaQEwb5I9uLg4tIK4le8suyxJv
+         rmwFFc0iJDgad2aSCIzFcjZLEV62x6YDhndrC7jiauc/HGyLfiYD4XFUjwt2zYCiS4vv
+         Grya47B3P02j82cfURV/kVAHU1/v19Q/Ki7N8eTH66EDCDCa7R9Pq4BeRK5zpzXF6pjG
+         a401eaO7EO5B9LL182vEaXqEKHK4jENpsBWcBZ2tzRCtYgUZOP+gJpjIVoihrAH4PtQZ
+         4Xe7FhivqiDCXCcmWr1HZRiQq3f3Thkfu9L780Scg/RWBqSd7STmEvBaKhYdC5igGIZY
+         zifQ==
+X-Forwarded-Encrypted: i=1; AL+hErFs5qcF6H1XfwJ0vzmm6uWDXS/RM+/x+FjTVaGF/RKPnDxe15T3untWSVbpX/LR745XlKt+Ss8MmYPr5Nuo5w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGkIGwHDpRkx9KTZ0Lzg4FbRRiOxTXlRkc2DjVfakMp5g7ay9o4
+	WWnBMt1k4Ob5C93VV8XAvKxEvCVD19ao0L58vVwiKQgziZq3lq0yVNkO
+X-Gm-Gg: AZFdTZdXsreKtqW1ByXRuJbliJi329vpHbDmogyc4RxKjwseI4AskRLmlvNBcILc+53
+	udnG+DwjE9X468h/bpvDQhbd/q+foQFqR/NVgppkbf+OmfkmXekkEhBzPRbcj9rGBpyC/J4sF8v
+	Bop9qOq8SgSF7fPOZv6gFT8kCtqaKK1XCbDaZJ1540+xdIhjpmEedDuFNeQNFToUVT153QUqUo9
+	J1DZs0FQ3ynH4OVF+aWHQ3PkG6/xZfTAdkD8YgeDss/p0NIZh0y30QM0cNz/Uxn71OXTkUcFLpQ
+	RrRkcGIFczQOS6MFXkWhg995MHICYTbVTpttd+031uxzRS4NKEPt48vyKwGfPH68FTTuFSWUEOI
+	FHazaV3XItluW/qsc+QksNMp+GvX4woqHg2macf5ozIJ4xKO/2UQlvtHIShyQOcmPXkfVDw/CLT
+	1r6zFfQmpJDJN+05JvAhlZm5S29BEPVWSgH2ZkUiPb9Yin4+EPllU2xidzZK/W+shZxknfLUsFb
+	fDAtDY4XJV9dR0MXlWsG+bWPY6jblolz/P4Zb05wlfGqAraWoisA6bsIwajNKKI5DJ17jdO9Z7L
+	gvygbNXDKb26BGvDh63qL00lsJQzlOn0CKZJCp3HD1v2Dl0bpMfHnkmkpitVpjfRkhpx3WjFxDd
+	GSt3xrrWkYFfz+ZIz1EmOUBfyVg14G48bz2mLHyIdz73G+ba7jK3N2ybAFBQXMmkaztafWKFgub
+	ErOZezSHfZB4bhDw==
+X-Received: by 2002:adf:e007:0:20b0:4a7:1428:13dd with SMTP id ffacd0b85a97d-4ec1ecd5f7emr1695616f8f.21.1797502094781;
+        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm11514839f8f.41.2026.12.17.02.05.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4648sm254441f8f.48.2026.12.17.02.08.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:05:27 -0800 (PST)
-Date: Thu, 17 Dec 2026 13:05:23 +0300
+        Thu, 17 Dec 2026 02:08:14 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:08:10 +0300
 From: Dan Carpenter <error27@gmail.com>
 To: Richard Cheng <icheng@nvidia.com>
 Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
@@ -103,11 +103,11 @@ Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
 	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
 	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
 	kobak@nvidia.com
-Subject: Re: [PATCH v4 1/7] PCI: Report inaccessible devices during state
- restoration
-Message-ID: <ayOz44xa6bs0y2mW@stanley.mountain>
+Subject: Re: [PATCH v4 2/7] PCI: Propagate state restoration failures through
+ function reset
+Message-ID: <ayO0ilvHXE2GxnY9@stanley.mountain>
 References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-2-icheng@nvidia.com>
+ <20261217091617.24097-3-icheng@nvidia.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -119,29 +119,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217091617.24097-2-icheng@nvidia.com>
+In-Reply-To: <20261217091617.24097-3-icheng@nvidia.com>
 
-On Thu, Dec 17, 2026 at 05:16:11PM +0800, Richard Cheng wrote:
-> In pci_restore_state(), the origin assumption is that the device is
-> accessible throughout restoration process and the caller doesn't know
-> whether it fails or not.
+On Thu, Dec 17, 2026 at 05:16:12PM +0800, Richard Cheng wrote:
+> A successful reset does not guarantee successful state restoration.
+> Currently, PCI function reset interfaces return only the reset result
+> and may report success even when state restoration fails.
 > 
-> A device can become inaccessible at anytime. Continu restoration can
-> trigger additional errors in such case. Plus reset and state restoration
-> can fail independently, they do not guarantee the success or fail of each
-> other.
-> 
+> Return the restoration error if the reset succeeded.
+> Preserve reset error even both operation fail.
 
-What does this look like to the user?  This sounds like a bug fix but
-there isn't a Fixes tag...
+It's unclear what the motivation is for this.  Is this part of an
+incoming feature or does it fix a bug for users or is it just a
+correctness issue that doesn't have a known effect for runtime?
 
-> Check config space accessibility before and after the restoration.
-> Return -EIO if the check fails so the callers can decide how to handle
-> restoration failure.
-> 
-> Signed-off-by: Richard Cheng <icheng@nvidia.com>
+I'm all in favour of correctness fixes, but the commit message
+should be a bit more clear.
 
 regards,
 dan carpenter
-
 
