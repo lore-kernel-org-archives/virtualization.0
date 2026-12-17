@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502788;
-	b=bKy67iMNntmm0bw7PMAqVtBluYDEJcz2qx7sc6/LvED0hELZZthpN8PXxMPSZgGUF8Pf
-	 nHEbHpA8yZnVXGuOpuwAyu1htzS2JQvd8e+RpKAZ4CQtAw8mBsryLSKpCu+9yT6zO1sHF
-	 JyhXDSofQmC2h2Nva1MjIVxC35Bv6aalZtVEvfPe0wFLlqh8I0o4lAVB7cggn2UvkvVo6
-	 jNZIAbhYgZcQxbFiBpL31enp8NlJQkEzInqTAztjP2QJQHEL8yBSN7q9YCOwZRTFLwaVD
-	 nbPDcmTk3dFdhGkh786mjZZRC9QLRGOPTf+hN/2ieoRTnIzericWv/jYjPJ1xJm875A==
+	t=1797502789;
+	b=yr/00Ep7anuifeC7ONEokP6GkBJswR4Sx97rsiK15+xMir1Q8zJduAJMO3PKL6EN1fVz
+	 lmXvfIbmPaQpZroW4QMZEVN4TKBzA5VRlskoauN1IXBlAPy9/B9XMZ2o7ob71lbmaSR4a
+	 RDv4WxriioLt/ztE2RjQaszPt9Fg9UBtd2e1fxnrY632+Fu5uy5rNim7FhbXfBLckenRL
+	 5gw/wSB2n05/zbiPP8FhppicPXWhEQq4GXxdlGIT46tALvfojSIlcgbNiEC4gwKBEEgvX
+	 kWyULi/J0xVB2zowr4r4Ga0mHCwHl4OemrRRu+FiVehn3uGHINLxnBmZbvhPx7oz5jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502789;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=onKP16IRQT4RURCBQ91QVMsynkXJMbkvHRsJDWdpzNs=;
-	b=MEO48S5/22cUWT9bJ8ljfzgeJP12wZNgj0eAmc2mR7pkcQvhWS4+9Ikl0dqFpuLol8tK
-	 +I6bLjaja+aOhsSs2DjhilCK8YAnG2u8DyJR6U1koiZRpYlNsWUnn9DFAc5HT28jdV22X
-	 1X0D5wdT1xFmC1FUqrXGpNRAC3hJCyPdb2352dnjFv1h63QTkl7NE0MpnZ1B9WpAD72Fs
-	 zRdfq3QxHcs56XTuab4TA6yv7qjM1NPiXtlSEL2xWG17H8rD7WcUX5UlXO7x4l7OZmJWe
-	 SBCfeYT03NoNpFfa9LMcXqIzNB/e3rFxo8uxqL46d4wiWEWbn9BtTIPib9AdFOCcj1A==
+	bh=HBU+mtcNOWJdYLGlVr7GpkLM5n+dnL6WX28jsA5F0NA=;
+	b=FnZjSLb5FOq7vbcpJkWMg0Zi8ccyKcXZxnwi1yxV8FBlDWkqMBBSThQLSYXVEnNV6tLl
+	 VtSKZeVpc6ysThteJa2qC2o4deLCmvJSdyvnn4dovnxBwr9zkz11rkgP3JKWUuXR6Ripu
+	 DgmXhniedAgFIxf1eiuK4S60b4zvL1NmAFkgZNs4Q7NFSYKvHposMKsOcgF6DFCXsOS5b
+	 IswyiAsf67HeMANS4ACnyDEg36XE0kignqyGkomIoODJbIDZDBBlgw9IsQ2AAn5Uf/sSI
+	 7GDRmGjchrlEYe09Ah7Si1M2mi1omQk8AHgnJjucpjBqglVpRVCeIT1K7d/kc4XTkvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUl3Ib+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHalDK0h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37307606A32C;
-	Thu, 17 Dec 2026 10:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999FC606A697;
+	Thu, 17 Dec 2026 10:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkUl3Ib+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD2731F01564;
-	Thu, 17 Dec 2026 10:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHalDK0h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC1E1F00936;
+	Thu, 17 Dec 2026 10:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502787;
-	bh=onKP16IRQT4RURCBQ91QVMsynkXJMbkvHRsJDWdpzNs=;
+	s=k20260515; t=1797502789;
+	bh=HBU+mtcNOWJdYLGlVr7GpkLM5n+dnL6WX28jsA5F0NA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KkUl3Ib+BL5Okn49KGzofr/CLZRwoRRFn1gXrUNutcl31+fcsrMLF9eDykubzML8+
-	 cSM5IeIhPHVT1aQKuNcaMz03NhcYkWSA61iiub+zGtIGHqlrLV+i1P8hJPDqf1FC0u
-	 Q2DMtnLpoRuYFlVMXxpaQW3YmCd3q4eEG0/UrYbtQ7nRkW9JAsWdqSy/1DAx7Hd//b
-	 XHrcTuawRf+FqXacUYw1RE4lybzSeKXdCdfpJ8EGw9d0mp5WPtHhiikI9yf7IQFcHH
-	 1ZujIxbUuGp8PFPBgtONklS14+dixiy5aDbBe4MV9Yc0s3VqNqg6ubz46OAa71sRUu
-	 Iz0IWut5T0CtQ==
-Message-ID: <sashiko-outbox-274979@kernel.org>
+	b=dHalDK0hKYspl/8TYC0SMHP0y5GjbITtHRohBGzgInRsDrusfzY9rbQCg5ygpLYLr
+	 Gt3WzQJMdZ3O9nMmm+JNFwQS53oE5iOjGF3MYytLJPvcVU58Q+QH7eoSF06iQFZCc0
+	 k0CRwuX+4gwEAEZ69d0JTv6dIvX70OIP/02ckWsVP02aPng3HrzPrOtjtaQpQ2jzWo
+	 Pk7+RPNbHVifxAzW/yPWug9Ha/HkWD6CsNADFfO5d0Zi3AhtFiNFyablP6qbZ0zJKZ
+	 WpWh6H7v0LHMouawhpKxhvIHRMHSeaOw2XWOwFRFV7KFb1jv83M3oK0YiiDUWH5j+j
+	 kSiuTKdOSHTLg==
+Message-ID: <sashiko-outbox-274980@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/40] nitro_enclaves: Add NE_MEMORY_SHARED
+Subject: Re: [PATCH v2 08/40] nitro_enclaves: Add NE_ADD_MEMORY_REGION
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -54,9 +54,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
+In-Reply-To: <8ccef6a5623092198c5137b7d82f401f2180879f.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
+ <8ccef6a5623092198c5137b7d82f401f2180879f.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -68,120 +68,233 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:46 +0000
+Date: Thu, 17 Dec 2026 10:19:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] nitro_enclaves: 2 MiB CMA align breaks arm64 16K/64K PMD huge
-  faults
-- [Low] nitro_enclaves: unnecessary VMA_HUGEPAGE_BIT and outdated THP
-  comment
-- [Low] nitro_enclaves: PUD_ORDER huge faults defeated by 2 MiB VA and
-  CMA align
+- [Medium] nitro_enclaves: uncapped GFP_KERNEL array in
+  ne_add_memory_region_ioctl()
+- [Medium] nitro_enclaves: missing FMODE_ATOMIC_POS in
+  ne_contig_create_file()
+- [Medium] nitro_enclaves: unaccounted bounce buffer in
+  ne_contig_write_iter()
+- [Medium] nitro_enclaves: dropped non-highmem fast path in
+  ne_write_span()
+- [Medium] nitro_enclaves: per-write 256 KiB kvmalloc churn in
+  ne_contig_write_iter()
+- [Low] nitro_enclaves: mix cleanup.h and gotos in
+  ne_add_memory_region_ioctl()
+- [Low] nitro_enclaves: signed %lld for u64 in
+  ne_add_memory_region_ioctl()
 --
 
-commit d9adec8ef450690a93fe893b392b38b9475e36d3
+commit f320dedbaf47fb563c0fb2995054b3410b90661b
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_MEMORY_SHARED
+nitro_enclaves: Add NE_ADD_MEMORY_REGION
 
-This commit adds the NE_MEMORY_SHARED flag to NE_ALLOC_MEMORY so
-allocations can be mapped via mmap() with demand-faulted VM_PFNMAP
-entries, including PMD and PUD huge faults.
+This commit adds the NE_ADD_MEMORY_REGION ioctl to donate a private
+NE_ALLOC_MEMORY allocation to an enclave and updates ne_contig_write_iter()
+to copy user data through a bounce buffer while serializing writes against
+donation with mem->lock.
 
 > diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
 ro_enclaves/ne_misc_dev.c
-> index 7ec6ce2d72f53..fa4ab67a8d10e 100644
+> index fa4ab67a8d10e..3aa63c09434ed 100644
 > --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 > +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> @@ -2912,6 +2916,82 @@ static int ne_walk_allocs(struct ne_contig_mem *me=
-m, u64 off, u64 len,
-
-[ ... ]
-
-> + * An entry of @order needs that much of one run behind it, at a matching
-> + * physical alignment. A run is a power-of-two multiple of 2 MiB aligned=
- to at
-> + * least 2 MiB, so a PMD sized entry fits inside one whenever the addres=
-s it
-> + * lands at is aligned too, and anything that does not fit falls back to=
- the
-> + * next order down.
-
-[ ... ]
-
-> +	pfn =3D page_to_pfn(alloc->page) + ((off - alloc->off) >> PAGE_SHIFT);
-> +	if (!IS_ALIGNED(pfn, len >> PAGE_SHIFT))
-> +		return VM_FAULT_FALLBACK;
+> @@ -3191,49 +3255,40 @@ static int ne_contig_mmap_prepare(struct vm_area_=
+desc *desc)
+>  static int ne_write_span(void *arg, struct page *page, u64 off, u64 len)
+>  {
+>  	struct ne_write_ctx *ctx =3D arg;
+> -	size_t n =3D 0;
+> +	u64 n =3D 0;
+> =20
+> -	if (!IS_ENABLED(CONFIG_HIGHMEM)) {
+> -		n =3D copy_from_iter(page_address(page) + off, len, ctx->iter);
+> -	} else {
+> -		while (n < len) {
+> -			u64 pos =3D off + n;
+> -			size_t this;
+> -
+> -			this =3D min_t(size_t, len - n,
+> -				     PAGE_SIZE - (pos & ~PAGE_MASK));
+> -			this =3D copy_page_from_iter(page + (pos >> PAGE_SHIFT),
+> -						   pos & ~PAGE_MASK, this,
+> -						   ctx->iter);
+> -			if (!this)
+> -				break;
+> +	while (n < len) {
+> +		u64 pos =3D off + n;
+> +		size_t this =3D min_t(size_t, len - n, PAGE_SIZE - (pos & ~PAGE_MASK));
+> =20
+> -			n +=3D this;
+> -		}
+> -	}
+> +		memcpy_to_page(page + (pos >> PAGE_SHIFT), pos & ~PAGE_MASK,
+> +			       ctx->src, this);
+> =20
+> -	ctx->copied +=3D n;
+> +		ctx->src +=3D this;
+> +		n +=3D this;
+> +	}
+> =20
+> -	return n < len ? -EFAULT : 0;
+> +	return 0;
+>  }
 
 [Severity: Medium]
-Can PMD huge faults silently fall back to base PTEs on arm64 kernels
-with 16K or 64K pages?
+Why drop the !IS_ENABLED(CONFIG_HIGHMEM) fast path here?  On 64-bit x86 and
+arm64 hosts where CONFIG_HIGHMEM is disabled, this splits every contiguous
+CMA span into 4 KiB memcpy_to_page() calls while holding mem->lock.
 
-On arm64, PMD_SIZE is 32 MiB with 16K pages and 512 MiB with 64K pages,
-not 2 MiB as the comment assumes.  ne_alloc_contig_node() always passes
-2 MiB alignment to cma_alloc(), so runs do not reliably land on a
-PMD_SIZE boundary.
-
-When a run is misaligned, IS_ALIGNED(pfn, len >> PAGE_SHIFT) fails at
-every PMD-aligned address and demotes the whole run to order-0 PTEs,
-multiplying faults, PTE allocations, and TLB misses.  Aligning runs of
-PMD_SIZE or larger to PMD_SIZE would avoid the fallback.
+memcpy_to_page() also invokes flush_dcache_page() on every page, which on
+arm64 is an out-of-line exported call touching folio flags.  Keeping the
+!IS_ENABLED(CONFIG_HIGHMEM) branch with a single memcpy() into
+page_address(page) + off avoids that overhead on 64-bit hosts.
 
 [ ... ]
 
-> +	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order =3D=3D PUD_ORD=
-ER)
-> +		return vmf_insert_pfn_pud(vmf, pfn,
-> +					  vmf->flags & FAULT_FLAG_WRITE);
+> @@ -3265,13 +3332,61 @@ static ssize_t ne_contig_write_iter(struct kiocb =
+*iocb, struct iov_iter *from)
+>  	if (pos >=3D mem->size || count > mem->size - pos)
+>  		return -EFBIG;
+> =20
+> -	rc =3D ne_walk_allocs(mem, pos, count, NE_WRITE_SPAN_PAGES, ne_write_sp=
+an,
+> -			    &ctx);
+> +	bounce =3D kvmalloc(min(count, NE_WRITE_CHUNK_SIZE), GFP_KERNEL);
+> +	if (!bounce)
+> +		return -ENOMEM;
+> +
+> +	while (done < count) {
+> +		size_t this =3D min(count - done, NE_WRITE_CHUNK_SIZE);
+> +		struct ne_write_ctx ctx =3D { .src =3D bounce };
+> +		size_t got, copied;
+> +
+> +		got =3D copy_from_iter(bounce, this, from);
+
+[Severity: Medium]
+Should this bounce buffer be allocated with GFP_KERNEL_ACCOUNT?
+/dev/nitro_enclaves is mode 0660, so a non-root user with access can stall
+concurrent write() threads in copy_from_iter() (for example via userfaultfd
+or FUSE) and pin 256 KiB of unaccounted kernel memory per thread outside
+memcg limits, even on an already-donated descriptor.
+
+[ ... ]
+
+> +		rc =3D mutex_lock_killable(&mem->lock);
+> +		if (!rc) {
+> +			if (mem->donated)
+> +				rc =3D -EPERM;
+> +			else
+> +				rc =3D ne_walk_allocs(mem, pos + done, got,
+> +						    NE_WRITE_SPAN_PAGES,
+> +						    ne_write_span, &ctx);
+> +
+> +			mutex_unlock(&mem->lock);
+> +		}
+
+[Severity: Medium]
+Can concurrent write() calls on a shared or duplicated ne-mem descriptor
+race on file->f_pos and overwrite each other?
+
+ne_contig_create_file() sets FMODE_PREAD | FMODE_PWRITE without
+FMODE_ATOMIC_POS, so file_needs_f_pos_lock() returns false and ksys_write()
+reads and updates file->f_pos without holding f_pos_lock.  Because mem->lock
+is only held per 256 KiB chunk, two concurrent write() calls can sample the
+same starting offset, interleave chunks, corrupt the enclave image, and race
+on file->f_pos updates.  Setting FMODE_ATOMIC_POS in ne_contig_create_file()
+enables VFS f_pos_lock serialization.
+
+[ ... ]
+
+> +	kvfree(bounce);
+
+[Severity: Medium]
+Does allocating a 256 KiB bounce buffer with kvmalloc() on every write()
+cause vmalloc fallback churn on fragmented hosts?
+
+NE_WRITE_CHUNK_SIZE is an order-6 allocation, and kmalloc_gfp_adjust()
+strips __GFP_DIRECT_RECLAIM for sizes above PAGE_SIZE, so fragmented parent
+hosts fall back to vmalloc() and vfree(), triggering vmap lock contention
+and periodic cross-CPU flush_tlb_kernel_range() shootdowns during image
+writes.  A 256 KiB chunk also exceeds typical L1d cache size (32-64 KiB) so
+copy_from_iter() evicts early lines before ne_write_span() reads them, and
+re-entering ne_walk_allocs() per chunk repeats bsearch() over mem->allocs.
+Capping the chunk to a low-order L1-sized kmalloc (such as 16-32 KiB) avoids
+the vmalloc fallback and TLB shootdowns.
+
+[ ... ]
+
+> @@ -3596,11 +3714,195 @@ static int ne_alloc_memory_ioctl(struct ne_encla=
+ve *ne_enclave,
+> +	phys_contig_mem_regions.regions =3D kvzalloc_objs(*phys_contig_mem_regi=
+ons.regions,
+> +							mem->nr_allocs);
+> +	if (!phys_contig_mem_regions.regions) {
+> +		rc =3D -ENOMEM;
+> +
+> +		goto free_contig_region;
+> +	}
+> +
+> +	for (i =3D 0; i < mem->nr_allocs; i++) {
+> +		struct ne_contig_alloc *alloc =3D &mem->allocs[i];
+> +
+> +		rc =3D ne_merge_phys_contig_memory_regions(&phys_contig_mem_regions,
+> +							 page_to_phys(alloc->page),
+> +							 (u64)alloc->nr_pages << PAGE_SHIFT);
+> +		if (rc < 0)
+> +			goto free_regions;
+> +	}
+> +
+> +	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
+> +	    ne_enclave->max_mem_regions) {
+
+[Severity: Medium]
+Should phys_contig_mem_regions.regions be bounded by the remaining region
+slots and allocated with GFP_KERNEL_ACCOUNT | __GFP_NOWARN?
+
+Unlike ne_set_user_memory_region_ioctl(), this allocates up to 4 MiB of
+unaccounted GFP_KERNEL memory for the full mem->nr_allocs and merges every
+run before checking max_mem_regions.  Repeated rejected calls on a large
+fragmented allocation can repeatedly trigger multi-MiB unaccounted vmalloc
+and vfree cycles while holding ne_devs.lock and enclave_info_mutex.
+
+> +		dev_err_ratelimited(ne_misc_dev.this_device,
+> +				    "Reached max memory regions %lld\n",
+> +				    ne_enclave->max_mem_regions);
 
 [Severity: Low]
-Can the PUD_ORDER path actually be used for normal mmap(NULL, ...)
-mappings?
-
-ne_contig_fops uses thp_get_unmapped_area(), which in mm/huge_memory.c
-aligns the virtual address only to PMD_SIZE (2 MiB on x86_64), and
-ne_alloc_contig_node() aligns CMA runs only to 2 MiB even for >=3D 1 GiB
-chunks.
-
-As a result, 1 GiB PUD faults almost always fail either the VMA bounds
-check or the PFN alignment check and fall back to 2 MiB PMDs.
+ne_enclave->max_mem_regions is u64, so this should use %llu instead of %lld.
 
 [ ... ]
 
-> @@ -3048,6 +3128,69 @@ struct page *ne_alloc_contig(unsigned long nr_page=
-s, int nid,
+> +	scoped_guard(mutex, &mem->lock)
+> +		mem->donated =3D true;
 
 [ ... ]
 
-> + * ne_contig_fault_order() populates the mapping as it is touched. The m=
-apping
-> + * asks for VM_HUGEPAGE because a fault on a VM_PFNMAP mapping without i=
-t only
-> + * reaches ->huge_fault where the transparent_hugepage policy is "always=
-".
-
-[ ... ]
-
-> +	desc->vm_ops =3D &ne_contig_vm_ops;
-> +	vma_desc_set_flags(desc, VMA_IO_BIT, VMA_PFNMAP_BIT, VMA_DONTEXPAND_BIT,
-> +			   VMA_DONTDUMP_BIT, VMA_DONTCOPY_BIT, VMA_HUGEPAGE_BIT);
+> +free_regions:
+> +	kvfree(phys_contig_mem_regions.regions);
+> +free_contig_region:
+> +	kfree(ne_contig_region);
+> +
+> +	return rc;
+> +}
 
 [Severity: Low]
-Is VMA_HUGEPAGE_BIT needed here?
-
-In mm/huge_memory.c, vma_file_bypass_thp_tuneables() already returns true
-for VM_PFNMAP mappings with ->huge_fault, so huge faults run regardless
-of the global transparent_hugepage policy.
-
-Setting VMA_HUGEPAGE_BIT unconditionally advertises hg in smaps without
-MADV_HUGEPAGE and causes vma_thp_disabled() to override
-PR_THP_DISABLE_EXCEPT_ADVISED.  Dropping VMA_HUGEPAGE_BIT (or updating
-the comment if that override is intended) would keep them consistent.
+ne_add_memory_region_ioctl() mixes cleanup.h helpers (CLASS(fd, f) and
+scoped_guard()) with goto-based error unwinding and three separate kvfree()
+calls for phys_contig_mem_regions.regions.  Per Cleanup API conventions,
+this new function should either convert ne_contig_region and
+phys_contig_mem_regions.regions to __free() cleanup or use explicit
+fdget()/fdput() and mutex_lock()/mutex_unlock() with goto throughout.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D7
+t.graf@amazon.com?part=3D8
