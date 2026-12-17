@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505486;
-	b=EHZ3lrGAnSa1RpUpl4NDcn0FgMiJyKINgRofUz05q7O60TxZFIAGRNema8V4AWmApzl0
-	 TPus4PjixP/NTBMZuJMs9GNvrO/jTeDeYoW0r2NPyE+tDxOp4czIGWYDYvDUF5+bA6Ey6
-	 mtm4ahoQgBcSVZJbWVObBzQ0cp0PZBeAvrswVshCMH+l73APJZNuohkSQrm9dv42cVsEI
-	 tSHnOV2oWxFdkmtakTyi+r26o2vFOOrczBTtX6lFSKHCDpsGUeHffnb+LDbGL6daAjaU3
-	 0G+j3kuTQGVRlFmCk2Lu+TSk7alE4sPuO1r0WwW3B8k2r/nNj5J0KV15c5DJhs+qefQ==
+	t=1797506766;
+	b=qYpd3pbdIOC5XQtBjHM+Dz5XvZzaZgIhvt7+l+jDtDyh75RpYTZcPKzo0F1S7GCRWyCX
+	 ghfU/PvLnUAH7Ebzmoe2rT8gL2FglXvOfYWdkZj3EquW1u7KWUzC8ShtTr3tv9Q7M7pcY
+	 kPaAgjXZw2EVN2huBfU7tj433o9POAABZOBNCxlS1U05au9VgzKl5GrnviUDrer+y7Ex7
+	 5YfUVX8pqo7pF9NbHkdwZeWn/8pWuXtR/SU6HlEUFR0A2Edi98tPQ6+I8Ix+MdCX4eYT3
+	 VJ4e32GAVkODmCQ3EJRxb0SjcKFKQTE0tkWeRq5rhtPOdbC8BwYQW+IDn1NFa0nfPXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505486;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=pgtRcFu63kIfBO0D1AeDurFJo5LrZokl3wPdX79NnOI=;
-	b=y5Z32j3f2iH++bdBEhfcj2fNRU7yHnZ3Jd74lFt/0OsE/AAFCozrxoTGbBEIqnUmAyaN
-	 MYVWF9WS3/TPaTULLjChb6YaCUiNcNBjZj1H70iv3DFs6BF+YdqCD1CFv3y8659wEZMXH
-	 zWQiJg9eL9uMvlgofCw17eU59hJ7Fagqt8B46LnBujcF0qELokS95UeCASD9nmfzLQcsV
-	 g7+Ir2YXTs8xafQ3AtLtNxFIh2B0nwu1qZvMFeLE4AHGZXBmp58/biNWfJM+7Y+Wh+I6b
-	 n50s2YztQybXImKjLxITHARuIlNAwzrx/gqAMmrRqJHO9FmCuNp44XFiu6zP5lfWRvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506766;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Xwrlp+lxu03YphWz7YskycNF8ub1C4qBgeYlViy8Qro=;
+	b=cBExV2WNOyBOVUODZ6yaozg77s/RcS2UW8cu55/rad7vH72AXTMMEGXtNktysjmlUhdq
+	 o/99Q+iPItPrrwEY0B+7290yzXitiaao8LrR0J6k+LhFbyu9BEbfqAUy0ToCivC+pvjlV
+	 f8X8N53DwFd/mopCMYHlPKytUgaUmMeSqPchH5vW3Zefvkan/avL/mQjaGX536cLl84EV
+	 v+RMvPRruY8hJebMV9borAWahsujTryyTinZbOMtlrxA/bCUGzogwzy2tjlOSa7mzAb9H
+	 evVPZUqzTAT4vO6ICeyqDHHROg2VB1PGWx7ii4Q+b0g8I7V8b08FkOzBYOyvp1yasTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=bSMLIJUQ;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T02zUv2B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4846E606A329;
-	Thu, 17 Dec 2026 11:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4846E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1638606A687;
+	Thu, 17 Dec 2026 11:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=bSMLIJUQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=pgtRcFu63kIfBO0D1AeDurFJo5LrZokl3wPdX79NnOI=; 
-	b=bSMLIJUQwOeAXtXoWf8NCJjApduA+9fAI+shtFmQpxiPitJ4ib6Az5DZDXkYWQxYn4OeKqUzhkq
-	VKsEbwKv+JKeU3mUFrB95geMTk64Mexiwo7f4Z9tPPOb70Y5feEqW7b4LahcUt6NM29kQ3i8sgRfb
-	/p7D95qdf02okCVeuVnTcV1I9P9Z/1hT/JSmSVvrC1BjbBQguZdrN5b5QgLT/4WTnfnE9ko3aGSQO
-	YtLxeBpsJBL1/WTgyKEQIhK7rULitMN+nbMl0I6Posddd3MgCGFEpBtLfHVvrNQkNkNAPajHd4fCb
-	Qn70y7KQaV7y+jxy/LG1mX8Ii5tC2y8iBksg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xe9Hq-0000000AITL-35BM;
-	Thu, 17 Dec 2026 19:04:39 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 19:04:38 +0800
-Date: Thu, 17 Dec 2026 19:04:38 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: Olivia Mackall <olivia@selenic.com>,
-	Laurent Vivier <lvivier@redhat.com>, virtualization@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: Re: [PATCH] hwrng: virtio - use the virtqueue passed to
- random_recv_done()
-Message-ID: <ayPBxr2b7C0olw8S@gondor.apana.org.au>
-References: <20261213063400.1522688-2-oss.patchbox@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T02zUv2B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9921E1F00936;
+	Thu, 17 Dec 2026 11:26:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797506766;
+	bh=Xwrlp+lxu03YphWz7YskycNF8ub1C4qBgeYlViy8Qro=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=T02zUv2BqZgxdvIINFfTlJ6es7zGH9ilpsjDXnEtPMYRQVHgQQJRATa/C3sUVDnwZ
+	 ueyMJ5VWpVQ1velCriMtb32jtApwL2/q0MG0C4hqftw9lhg325xL52bCeeWcpUmdcz
+	 Fmmw68AXxUkjc5Or7LO60hnxhqCOENFG4L/P89s9Urh28KtHz4gWTc2sXVNU0MRPyh
+	 vWgwqACK43GuwUk6klstlCAqNbzaLRsWZ2KJTn98LeMu5dugm6ShAMIvvc0wnecGnn
+	 BqgVdQzp+AOKW9h/n51MZU7AJAtiH/e5ciAhrmsgGPCaOBWyTqeQIfN9xOwxInoXx4
+	 sgSTJqnSFgkUg==
+Subject: Re: [PATCH net v3 1/3] virtio_net: restore the MAC address on resume
+From: netdev-bot+sashiko@kernel.org
+To: yanhaishuang@cmss.chinamobile.com
+Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
+ eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev,
+ bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 17 Dec 2026 11:26:05 +0000
+Message-ID: <179750676517.3147.6112824758913859335@kernel.org>
+In-Reply-To: <20261214082314.15115-2-yanhaishuang@cmss.chinamobile.com>
+References: <20261214082314.15115-2-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -67,33 +65,109 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213063400.1522688-2-oss.patchbox@gmail.com>
 
-On Sun, Dec 13, 2026 at 06:33:56AM +0000, Yuho Choi wrote:
->
-> diff --git a/drivers/char/hw_random/virtio-rng.c b/drivers/char/hw_random/virtio-rng.c
-> index 45d87c0614a5..24b661fcb088 100644
-> --- a/drivers/char/hw_random/virtio-rng.c
-> +++ b/drivers/char/hw_random/virtio-rng.c
-> @@ -45,7 +45,7 @@ static void random_recv_done(struct virtqueue *vq)
->  	unsigned int len;
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
+
+Low priority / nit picks for your consideration:
+
+- [Low] In drivers/net/virtio_net.c, virtnet_restore_up() calls the new
+  helper virtnet_send_mac_address(vi, vi->dev->dev_addr) and throws away…
+
+--
+
+virtio_net: restore the MAC address on resume
+
+Suspend resets the virtio-net device, and the reset puts the device MAC
+back to its default. This patch splits virtnet_send_mac_address() out of
+virtnet_set_mac_address(). It then calls the new helper from
+virtnet_restore_up(), before the queues are enabled, so that the user's
+address is sent to the device again.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1cd64f9e12e74..cb336f9cc5b39 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+
+[ ... ]
+
+> @@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
 >  
->  	/* We can get spurious callbacks, e.g. shared IRQs + virtio_pci. */
-> -	if (!virtqueue_get_buf(vi->vq, &len))
-> +	if (!virtqueue_get_buf(vq, &len))
+>  	virtio_device_ready(vdev);
+>  
+> -	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+> +	rtnl_lock();
+> +
+> +	virtnet_send_mac_address(vi, vi->dev->dev_addr);
 
-How about adding a NULL check on vi->vq and treating this as a
-spurious callback?
+[Severity: Low]
+Should the return value of virtnet_send_mac_address() be checked here?
 
-	if (!vi->vq)
-		return;
+The helper returns -EINVAL when VIRTIO_NET_CTRL_MAC_ADDR_SET fails. That
+can happen if the device returns a non-OK status, if virtqueue_add_sgs()
+fails, or if the control virtqueue is broken:
 
-Who knows the host may be trying something funny on us.
+virtnet_send_mac_address() {
+    ...
+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+			dev_warn(&vdev->dev,
+				 "Failed to set mac address by vq command.\n");
+			return -EINVAL;
+		}
+    ...
+}
 
-Thanks,
+When this fails, the reset device still has its default MAC, but
+vi->dev->dev_addr still holds the user's address. Resume goes on anyway.
+virtnet_open() fills the RX rings, and then the end of
+virtnet_restore_up() schedules the rx mode work:
+
+	enable_rx_mode_work(vi);
+	return 0;
+
+The rx mode work turns off the promiscuous mode left over from the reset.
+After that, would the device drop unicast frames sent to the interface's
+MAC, which is the symptom this patch is fixing? The only sign of it would
+be the dev_warn().
+
+virtnet_probe() sends the same command and treats a failure as fatal:
+
+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+			pr_debug("virtio_net: setting MAC address failed\n");
+			rtnl_unlock();
+			err = -EINVAL;
+			goto free_unregister_netdev;
+		}
+
+On this path the outcome is no worse than before the patch. Other cvq
+commands during restore are also unchecked, for example virtnet_set_queues()
+in virtnet_restore(). Failing the whole resume may not be the right fix
+either.
+
+Could the failure at least be handled in some way here, rather than leaving
+dev_addr and the device MAC out of sync?
+
+Later patches in the series ("restore the VLAN filter table on resume" and
+"keep the XDP program across suspend") don't change this. At the end of the
+series the call is still made with its result ignored.
+
+> +
+> +	if (netif_running(vi->dev))
+>  		err = virtnet_open(vi->dev);
+> -		rtnl_unlock();
+> -		if (err)
+> -			goto err_destroy_pools;
+> -	}
+> +	rtnl_unlock();
+> +	if (err)
+> +		goto err_destroy_pools;
+>  
+>  	netif_tx_lock_bh(vi->dev);
+>  	netif_device_attach(vi->dev);
+
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082314.15115-1-yanhaishuang%40cmss.chinamobile.com
