@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502779;
-	b=TvKnW9ACTy34dxZmFdtKs1FQxK2Y42wDmchwCZ9rYYDFcAGINOe2vP4tyYuWDAf3RrzG
-	 ELWmU5lP6NS1w9/NJ2z43Ioghsdl8Ofszr8kRuaaJTLxq02hMg6QQn2zCpokinyjFbm4M
-	 krdLEuS5ZzsGI60G88t5Vfd75e1hJhuho56UyS8Oko6x101G8UXViXsEQPvGBMo2CJW2s
-	 edjmiJMjsXEBgZJmOprz7yN0u+poR2F5P5rBDHctdpJqALHrtStTYb6gQMYKnKg6IO4oC
-	 va0fQonzaWEax42mByQf0Ob4b56odqS1xPxfuJxSLlzp40XsgJiBib5Pwx1BIIGKB6A==
+	t=1797502780;
+	b=Do05DQNDIinNdAmkVw8Zn5+t5HNBsQLabEpCNsvB7hVD1VfU22zdnRqwMC6TaG2O6yFt
+	 ZVJtJeaXNTgG8u5RpZiO5vk3vv211WYYjAqMvUvyUMjI3rHG328+YCe7s7DTfTjMcSHRZ
+	 UlW4JwNWO0e5wNsLaTt6N4SdS93KK2uKiKPWWsqBLWe33KC2A88heLVzENVCkJ276hjco
+	 aCLNESTXyimwTvpgyj418bUoSwxPFZ+pc6/8+COrRSuM2BZf3l34eqOn2xgLLboGuG4tN
+	 NTrCIM01mDo3kJT3x4opASHKshsrpHx3LmCKLhHfR38RGs8IZD41U5cRcxpSt5ORisA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502780;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=6Y7oHWM2fJcHVgIa5v3yEFRqRtqBXeNMzILo55XvqVA=;
-	b=2udx3Eg8b7d8no6lqhtIdOvzz6o6njLgHGwy5xsXdrBxisnsWUN2oQyMxwciSGfa8Ktc
-	 f2i9QlocADKX7eYO2hXCej8MJVyDUemqDx1gMfdI5eeg3CUva6dEI1obFiN8BXy7SOJMn
-	 RNixlQ5IkGHXnswk96ECJDcgNZzTCgJmYzqibwnvcAVyHi21GyTH/uTgIpKR1gh/qYor0
-	 MBReibNxHiBbCfKbQOmX0nDCfeQdzI0kDwKHDZl4rbTuURE1ehsY9Euul40kOnB8IG5E4
-	 q7w5nlTUx2X35pNCnw8v1JnN79yF8EK1U1dpsx6s6lFcuDleZZKcD/oPzq22JlIggzA==
+	bh=9CnNvE/VdDQL5KH016k0LSHUsOsqA97uF9BEBvRqkfI=;
+	b=shFWext0F4KYsbPPvHx7grVVCLxf0G/XKWxV19i3EbEMvIdV8UhyFjysuXOlatpi9007
+	 10jZU5goxmJJo9vh9eu/cNEm1Pl0Uuk7vNSgCGr2zSbaM4B6EwJUbouAjWYrJq1iZKNSe
+	 eJY2sGseIpHXkTLhamRzXt5UsQYCr8VJXV0y9tat5z5lO4F6p6XwjMJmcgOlYAY5Yl6JH
+	 gfXPO+NOkVF7Jvrl1ENGy68n/gIaDXhuR8eJKIW7hrH8HC4X/41UdpN3zU5bnPEQE8GBW
+	 rH+D+nd08wndaFErjmU2BPohOdKQalU1/ds9GKu3wwcX1XrYYDo4xR6KaEbN8JE2etQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epNQJckj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27xnJYG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735B7606A31D;
-	Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A2E606A32F;
+	Thu, 17 Dec 2026 10:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epNQJckj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA3C1F00936;
-	Thu, 17 Dec 2026 10:19:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h27xnJYG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74DA01F01564;
+	Thu, 17 Dec 2026 10:19:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502779;
-	bh=6Y7oHWM2fJcHVgIa5v3yEFRqRtqBXeNMzILo55XvqVA=;
+	s=k20260515; t=1797502780;
+	bh=9CnNvE/VdDQL5KH016k0LSHUsOsqA97uF9BEBvRqkfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=epNQJckjMJY73MGkSCEnrzE8bbKQ4c0+ntI46e5TySdwF55TyD1o/r8yB2s0/aJiZ
-	 g0y09a1aRCJr5Of87SrnQgi6S30Ss51rq3fo3cv7HvEKQtXFpCahpr/QbksysMpzEe
-	 IJMg+Dy23nmEX8Bqjeaaifd6amculVN3frA5SOF656BIiBnYr7QWlDcfc/8q5Is7tS
-	 djBM+mObclqGkYEym1Ddj/FFv9ynDZn/8C/GVDIfb3NV9HIRgst6Ht+7FNvO4VEG2l
-	 66uty4h/XdatE9rPWUIaYa/zWWd8u8y3CZE+eAhOKUlBubZYUc22QfWxix1EqAtVOF
-	 6PUSwZ4zej28w==
-Message-ID: <sashiko-outbox-274973@kernel.org>
+	b=h27xnJYGj2xMFx1gBDPzBb2iHOSC/JLgtgqLZGzT9xkw3APd6gvaVowjCVM2BqtiN
+	 I4DGR1NUqBR5ftXFurNvxYCPf6o5EF0YMxh+fcdBtELODXP4iod2jJ3IvNQMtCAf7c
+	 MogE7fudtZXLmS6bDRTC8TjiILphfR0L20GJQ3YmWPGQf9WAYRUKrmDEk89ifwIVvu
+	 rGymGZ80ou2PfhFF7nTo6K0KvNgB3s6DDxzz1U793j24q0sQ5h0K5VRMPLeK85VPuQ
+	 G85bZDzcZyFiujnZ9bPPG4n1Mis/CLvma5TDdUFOnZrnJjPG8g4U8YyeTzxYF4/A3J
+	 yd14xn4BX1yIg==
+Message-ID: <sashiko-outbox-274974@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/40] nitro_enclaves: Allow the CPU pool to span
- NUMA nodes
+Subject: Re: [PATCH v2 02/40] nitro_enclaves: Add NE_ADD_ANY_VCPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -55,9 +54,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <a9e41994a4e2ea6dc662c31f36bf72236b084723.1797067767.git.graf@amazon.com>
+In-Reply-To: <60eff6bd78ab07ef423375e6f4f86e5cf4ceeb12.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <a9e41994a4e2ea6dc662c31f36bf72236b084723.1797067767.git.graf@amazon.com>
+ <60eff6bd78ab07ef423375e6f4f86e5cf4ceeb12.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -69,69 +68,78 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:37 +0000
+Date: Thu, 17 Dec 2026 10:19:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] nitro_enclaves: ne_cpu_pool static init omits .numa_node =3D
-  NUMA_NO_NODE
+- [Medium] nitro_enclaves: missing core rollback on NE_ADD_ANY_VCPU
+  failure
 --
 
-commit e6033ad4d21f5c2f32f2ee089997e6b706507180
+commit 32a66dce1e878f33792123392ff0d5b40fa932d0
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Allow the CPU pool to span NUMA nodes
+nitro_enclaves: Add NE_ADD_ANY_VCPU
 
-This commit allows the Nitro Enclaves CPU pool to span multiple NUMA
-nodes, recording each core slot's NUMA node and setting
-ne_cpu_pool.numa_node to NUMA_NO_NODE when the pool spans nodes.
+This commit adds the NE_ADD_ANY_VCPU extensible-argument ioctl to allocate
+a vCPU for an enclave from a specific NUMA node (or any node via
+NE_NUMA_ANY) and return the chosen vCPU id to userspace.
 
 > diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
 ro_enclaves/ne_misc_dev.c
-> index 574439ef67de7..18521e68493bb 100644
+> index 18521e68493bb..8c3e8d0354e51 100644
 > --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
 > +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
 
 [ ... ]
 
-> @@ -128,13 +129,27 @@ static const struct kernel_param *ne_cpus_kp;
->   *				from the pool rather than derived from a thread
->   *				count, so a machine whose cores do not all have
->   *				the same number of threads is sized correctly.
-> - * @numa_node:			NUMA node of the CPUs in the pool.
-> + * @numa_node:			NUMA node of the CPUs in the pool, or
-> + *				NUMA_NO_NODE if the pool spans multiple nodes or
-> + *				no pool is set up.
-> + * @core_nid:			The NUMA node of each core slot, indexed the
-> + *				same way as @avail_threads_per_core. Every slot
-> + *				holds a core, so every entry names a node. A slot
-> + *				keeps its node after its core is handed to an
-> + *				enclave, because ne_get_cpu_from_cpu_pool()
-> + *				still reads it when it reuses a sibling of that
-> + *				core. Read while
-> + *				the pool CPUs are still online, before
-> + *				ne_setup_cpu_pool() offlines them, because
-> + *				cpu_to_node() is not documented to answer for an
-> + *				offline CPU.
->   */
->  struct ne_cpu_pool {
->  	cpumask_var_t	*avail_threads_per_core;
->  	struct mutex	mutex;
->  	unsigned int	nr_parent_vm_cores;
->  	int		numa_node;
-> +	int		*core_nid;
->  };
-> =20
->  static struct ne_cpu_pool ne_cpu_pool =3D {
+> @@ -1711,6 +1734,73 @@ static long ne_enclave_do_ioctl(struct file *file,=
+ unsigned int cmd, unsigned lo
 
-[Severity: Low]
-Should ne_cpu_pool also initialize .numa_node =3D NUMA_NO_NODE?
+[ ... ]
 
-The static initializer only sets .mutex, leaving numa_node implicitly 0
-(a valid NUMA node) from module load until the first pool setup or
-detach.  That disagrees with the updated @numa_node comment above and
-with ne_detach_cpu_pool(), which resets it to NUMA_NO_NODE.
+> +	/* Extensible Argument ioctls */
+> +	switch (NE_EA_IOCTL(cmd)) {
+> +	case NE_EA_IOCTL(NE_ADD_ANY_VCPU): {
+
+[ ... ]
+
+> +		rc =3D ne_get_cpu_from_cpu_pool(ne_enclave, &vcpu_id, args.numa_node);
+> +		if (rc < 0) {
+> +			dev_err_ratelimited(ne_misc_dev.this_device,
+> +					    "Error in get CPU from pool [rc=3D%d node=3D%d]\n",
+> +					    rc, args.numa_node);
+> +
+> +			mutex_unlock(&ne_enclave->enclave_info_mutex);
+> +
+> +			return rc;
+> +		}
+> +
+> +		rc =3D ne_add_vcpu_ioctl(ne_enclave, vcpu_id);
+> +		if (rc < 0) {
+> +			mutex_unlock(&ne_enclave->enclave_info_mutex);
+> +
+> +			return rc;
+> +		}
+
+[Severity: Medium]
+Does this leave a newly reserved core stuck in
+ne_enclave->threads_per_core[] if ne_add_vcpu_ioctl() fails?
+
+When no undonated sibling remains on the requested node,
+ne_get_cpu_from_cpu_pool() -> ne_set_enclave_threads_per_core() moves a
+core out of ne_cpu_pool.avail_threads_per_core[] into
+ne_enclave->threads_per_core[].
+
+If ne_add_vcpu_ioctl() then fails (for example, on a SLOT_ADD_VCPU error),
+the core is never returned to ne_cpu_pool and vcpu_id is not set in
+ne_enclave->vcpu_ids.  The core stays unavailable to other enclaves until
+fd close, and ne_start_enclave_ioctl() fails with -NE_ERR_FULL_CORES_NOT_US=
+ED.
+
+Rolling back a freshly claimed core on ne_add_vcpu_ioctl() failure would
+keep the enclave and pool state consistent.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D1
+t.graf@amazon.com?part=3D2
