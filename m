@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502798;
-	b=BjnCwJ/WkTG0uej4Gfxiui2BS1ETcwCbqujQ8bhiyCwLfpIRh3zSQT8d8tC0m9jJqWni
-	 Llhc7n5/SfpJYqeRZWOWHte9l+F7u9hep9Qe9rioErL1x5IO5muJh3OmO4SbgXfNmqPEP
-	 FUkXUKOVjucAHMUbc34OimiPmlL788D6cfc+llXeEvNt3Kgf1oL+X8e52GezDrtkS3KU7
-	 38G546A6w9YCGiHt/c8rtT2wYCdYVFpf3sL3PZddWcly8naWOTRGCM3070/KiZErrew00
-	 1fJrEeb3HnKDHW7whw/rT1SxwizJXaKfU/BfmEYnl4Vc6Zm9XrUedj9ZCT+856pKqvg==
+	t=1797502804;
+	b=yfPhqXuGaRgLEr1ChIUXrnsTm2NtuqsAV1Fu2whPYp7ssaZ3ds5NJziiaHoyRueRqpXL
+	 GiynfthWk313sbXqKqzm181NlVGPmZDd4s7b2RlchsXVxRzyy4Oelp8UIXnoFaOU8O+3G
+	 tYt4ZUwh50BVMmX1l7hRXbsS9MAQ+uNPqiTP9alZ/CSRp+VL6JbRYR8vuzZs5P2HgTQp3
+	 rKAh/UwAE49DadUR3XLxoATJ4+fYGoGvbS880yHwZuGMSK2J8kEbFcEhBGQ9lrmIkmpRw
+	 0Tx5KuVlzfVRpR+McaGNb2MG+5FfbosBzY+R2reouJ47oHpz4cXLZee0FqiXBSr2kPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502804;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=9LoKOnpooVILC9/R4Lsi/3TpAsHUc/TbrsxQRAt5HZA=;
-	b=wGXgbdr/ZtmxJif6h06rP2+Vqhgoui8DwcQv6vYV5U9BkO80NX2EyFMuJgnccJjwdplS
-	 w3+jrAC0cPt0VpcRHFsWRPGCT8BuScqU940bC2M5YIUZrpCs2X4WmgtufZbU9DyMWmlEE
-	 LXJ+IwtMVi0QfckzYIKen/OnTYZCaecRrr94QgxY68yAZ4qC3RYOxY1WdM138L3UsuNg4
-	 ZDuqzOSSH07uv6BudbeeehsH11I8bClMQhFmtEfADACiD33yu5SmSGBeK4okPfg2KY2TW
-	 pJg9IJxl+z65tO3fa09GN/4nUit7ckCF7HiWFepfNygCqcAM0atcI4uQ27GbHcC/SCA==
+	bh=VAdIJwFzQAmAyZgVRyTMGoPMFYMAIAtzWBtS93+wOHA=;
+	b=JpXdAyUDcP3DJAtKMcxiFLf/jiITX+ZXv4F97t5L594E3tHcihAsXBaBWJ5290L5Pr0Y
+	 8Ya0ObvW5WOGcmfu3Fpf8P4HFr9imJM9R5CisCfO59yJLF8JlhD50K4RsuieoEnVoq4OX
+	 yrbjXR07jezcbtAtlryd/k4EEjHqrGyW1OE5p4BSSx/RdfnHLRe79CpNtYEgRm3zRDOrA
+	 O2312DFfQ9dD7XGzIPlO40AJlCPo60xqYQs6zKM957RVtll6QOPz3aTxjgJDhUEldU5+P
+	 ZF3l8TOLn9Ok/a1NAHbYpHM9m+ZP8SG7i462raG5eWE0unsKbfs3f7SjxLbn06Kh/Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtPxzqkq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK4XT9gs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DB7606A32E;
-	Thu, 17 Dec 2026 10:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2713A606A32D;
+	Thu, 17 Dec 2026 10:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtPxzqkq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA4B1F01568;
-	Thu, 17 Dec 2026 10:19:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK4XT9gs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43461F00936;
+	Thu, 17 Dec 2026 10:20:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502798;
-	bh=9LoKOnpooVILC9/R4Lsi/3TpAsHUc/TbrsxQRAt5HZA=;
+	s=k20260515; t=1797502804;
+	bh=VAdIJwFzQAmAyZgVRyTMGoPMFYMAIAtzWBtS93+wOHA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XtPxzqkqb9ELj0VhwvBgBtO1IlGur51xzI1aw/PqH425U7Sty6ixOungb6kbkteD5
-	 o+2wvp+xE3QzVUy7TPj+WjyWDGiG+Ef/e9w2bskObn8itWQzwVU8d72OABaWlM6aN/
-	 gcX4nmwwlvnjPnldxyPohMKgTADUMFHL6lMa79nIpU3b3TQ5onRXAUR7xTyJRgakll
-	 L+s5z3t1m9pcX3T0faHQOi1qnsqaFbjo8gVb3vrpEKLaHFPn4gRISce0twVpwk1r6b
-	 nLhaOfe+CIAxhRcJYE9g47zPFed0To+edudJKoMOP/o1NqnKJ3qcPdjdSfS6J5T4Sw
-	 +tWCxZAtnIssg==
-Message-ID: <sashiko-outbox-274993@kernel.org>
+	b=oK4XT9gstbBGZtLB0OR74lG0t/orga6yXRqo7IGF9+C8Z6aX7aJjTq82PlZGNp79v
+	 AQyj1E/JdrZKYwvOPOTKSJc2mLnFIinYuJXlcayNYjWt1ay8hIRLZ4+I1LAZ5gGTto
+	 nD26msHIEqW3i7fu5BrP7r0Er9NHvUYUWyKW/hDnRfqqOEcExs38mcVjIIzZTK3cMC
+	 DZ6n+D54yTxdlNTMbGxNygg+MsY+TN0oyH+KQF7kz91ms2k//lKLzogi3bY8rBb16U
+	 /V7RuJWK2w8cKukA1/N379dddB7yvqB+ucEYzLIg44nMhWfcziibeqjGGuAgyJZZLq
+	 WVldUj6i1MXFg==
+Message-ID: <sashiko-outbox-274998@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 21/40] nitro_enclaves: Document the slot pool
+Subject: Re: [PATCH v2 26/40] nitro_enclaves: Donate a bitmap page per
+ multiplexed vector
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -54,9 +55,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <e633666e915d6f55a86e2be6ceef96a1f8464d99.1797067767.git.graf@amazon.com>
+In-Reply-To: <250a9f32dd8df1d90f779d01dc544d8d0c9f1041.1797067768.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <e633666e915d6f55a86e2be6ceef96a1f8464d99.1797067767.git.graf@amazon.com>
+ <250a9f32dd8df1d90f779d01dc544d8d0c9f1041.1797067768.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -68,96 +69,134 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:56 +0000
+Date: Thu, 17 Dec 2026 10:20:01 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] docs: nitro_enclaves: slot pool doc omits growth and memory-pool
-  sizing
-- [Low] docs: nitro_enclaves: inaccurate probe parameter and granularity
-  description
-- [Low] docs: nitro_enclaves: inaccurate pool fallback, access, and NUMA
-  description
+- [High] nitro_enclaves: DMA UAF freeing mux bitmaps in
+  ne_mux_teardown()
+- [Low] nitro_enclaves: missing PCI_BAR_NE length check in
+  ne_mux_setup()
+- [Low] nitro_enclaves: raw writeq() on pci_iomap() cookie in
+  ne_mux_setup()
 --
 
-commit 526effc0fdc54c7ce7a822e15117171cfaf89d57
+commit 8711aa1dc37e9620d0f316b4447ff4fd347d9cd0
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Document the slot pool
+nitro_enclaves: Donate a bitmap page per multiplexed vector
 
-This patch adds a Slot pool section to Documentation/virt/ne_overview.rst
-describing the record and memory pools, initial probe donations, and pool
-teardown.
+This commit allocates and donates one zeroed bitmap page per pooled MSI-X
+vector to the Nitro Enclaves PCI device during probe, and writes
+NE_MUX_SHUTDOWN before freeing those pages on teardown.
 
-> Document both halves of the pool: which
-> device asks for them, what probe donates, how they grow, where the
-> memory comes from and when it goes back.
+> diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitr=
+o_enclaves/ne_pci_dev.c
+> index eb4abc995a465..fbee1bca520cc 100644
+> --- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
+> +++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
 
-[Severity: Low]
-Should the commit message drop "how they grow", or should growth be
-documented here?  This patch only describes the initial probe donations and
-leaves out pool growth.
-
-Commit "nitro_enclaves: Expose slot pool state under sysfs" later adds
-slot_pool/limit growth, but memory-pool sizing stays undocumented.
-ne_slot_pool_mem_donate() needs a 256 MiB CMA span for each aligned 128 MiB
-run, rotated round-robin across N_MEMORY nodes by ne_slot_pool_donate_nid().
-
-> diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_o=
-verview.rst
-> index 3cfc50f788433..16d6b4a2771c7 100644
-> --- a/Documentation/virt/ne_overview.rst
-> +++ b/Documentation/virt/ne_overview.rst
-> @@ -215,3 +215,34 @@ An allocation lives until the last of the things hol=
-ding it is gone: its
 [ ... ]
-> +pool carries fewer. Such a device reports the highest number of slots it=
- will
-> +grow to, the size and alignment of one donation to the record pool, the =
-size of
-> +the base donation that pool hangs off, and how many slots one donation t=
-o the
-> +memory pool is worth. A device that holds the records itself reports no =
-slots
-> +and takes no donation.
+
+> @@ -559,6 +560,32 @@ static void ne_teardown_msix(struct pci_dev *pdev)
+>  	pci_free_irq_vectors(pdev);
+>  }
+> =20
+> +/**
+> + * ne_mux_teardown() - Take the interrupt multiplexer bitmaps back from =
+the
+> + *		       device.
+> + * @pdev:	PCI device to take the multiplexer bitmaps back from.
+> + *
+> + * Context: Process context.
+> + */
+> +static void ne_mux_teardown(struct pci_dev *pdev)
+> +{
+> +	struct ne_pci_dev *ne_pci_dev =3D pci_get_drvdata(pdev);
+> +	u32 i =3D 0;
 > +
-> +The driver reads those numbers when it probes and donates the base run t=
+> +	if (!ne_pci_dev->mux)
+> +		return;
+> +
+> +	iowrite32(NE_MUX_SHUTDOWN_ON, ne_pci_dev->iomem_base + NE_MUX_SHUTDOWN);
+> +
+> +	for (i =3D 0; i < ne_pci_dev->mux_nr_vecs; i++)
+> +		free_page((unsigned long)ne_pci_dev->mux[i].bitmap);
+
+[Severity: High]
+Can ne_mux_teardown() free the donated bitmap pages while the device can st=
+ill
+write to them?
+
+When a command times out or ENCLAVE_STOP / SLOT_FREE fails in ne_do_request=
+(),
+ne_pci_dev->failed is set while enclaves may still run.  Unlike
+ne_slot_pool_release(), ne_mux_teardown() ignores ne_pci_dev->failed and ca=
+lls
+free_page() during remove or shutdown, risking DMA use-after-free.
+
+Even on normal teardown, iowrite32(NE_MUX_SHUTDOWN_ON, ...) is an unflushed
+posted write to a write-only register, and ne_mux_teardown() runs before
+ne_pci_dev_disable().  Freeing the pages before shutdown is confirmed and t=
 he
-> +device asked for and one run of the granularity it reported, which is the
-> +record pool an enclave needs to be created at all. Both runs are asked o=
-f the
+device is disabled exposes reallocated pages to in-flight device writes.
+
+Skipping free_page() when ne_pci_dev->failed is set and running teardown af=
+ter
+ne_pci_dev_disable() (with an MMIO readback flush) would avoid returning
+active pages to the allocator.
+
+[ ... ]
+
+> @@ -602,10 +632,54 @@ static int ne_mux_setup(struct pci_dev *pdev)
+
+[ ... ]
+
+> +	for (i =3D 0; i < nr_vecs; i++) {
+> +		u16 donate_err =3D 0;
+> +
+> +		ne_pci_dev->mux[i].bitmap =3D (u64 *)get_zeroed_page(GFP_KERNEL);
+> +		if (!ne_pci_dev->mux[i].bitmap) {
+> +			rc =3D -ENOMEM;
+> +
+> +			goto teardown_mux;
+> +		}
+> +
+> +		/*
+> +		 * On a kernel without a 64-bit MMIO accessor this write is two
+> +		 * 32-bit writes, low half first, so the device sees a complete
+> +		 * address only once the high half has arrived. The device is
+> +		 * expected to take the donation from the high half and not from
+> +		 * the low one, which is also what lets the outcome be read back
+> +		 * right after.
+> +		 */
+> +		writeq(virt_to_phys(ne_pci_dev->mux[i].bitmap),
+> +		       ne_pci_dev->iomem_base + NE_MUX_DONATE_BASE +
+> +		       i * sizeof(u64));
 
 [Severity: Low]
-Does ne_pci_probe() actually read all four listed values?  Probe only reads
-the MMIO geometry registers in ne_slot_pool_read_geometry() and
-NE_SLOT_POOL_BASE_SIZE in ne_slot_pool_donate_base(); it never sends
-SLOT_POOL_GET_LIMITS, and limits.slots_per_donation is never read.
+Can this write past the end of the PCI_BAR_NE mapping if a device reports a
+smaller BAR?
 
-Also, ne_slot_pool_read_geometry() requires both granularity size and
-alignment to be 2 MiB (SZ_2M) and clears slot_pool_max otherwise, rather th=
-an
-accepting an arbitrary reported granularity.
+ne_pci_probe() maps PCI_BAR_NE via pci_iomap(pdev, PCI_BAR_NE, 0) without a
+minimum size check, and ne_mux_setup() does not verify that
+pci_resource_len(pdev, PCI_BAR_NE) covers NE_MUX_DONATE_BASE + nr_vecs *
+sizeof(u64).
 
-> +node the probe runs on first, through the allocator an enclave allocatio=
-n uses,
-> +so a per-node CMA reservation there covers the pool as well as the encla=
-ves. A
-> +run that node cannot serve comes from any node that has memory, because =
-a run
-> +in the pool is read by the device alone. Probing carries on when a donat=
-ion
+Checking the BAR length before the donation loop would prevent out-of-bounds
+MMIO writes on a misconfigured or non-conforming device.
 
 [Severity: Low]
-Can fallback really draw from any node that has memory, and is a pool run
-only read by the device?  ne_slot_pool_alloc_run() -> ne_alloc_contig() ->
-ne_alloc_contig_node() checks ne_numa_cma_area(nid) and returns NULL when a
-node lacks a per-node CMA reservation.
+Should this use iowrite64() instead of writeq() on ne_pci_dev->iomem_base?
 
-The device also writes record-pool pages rather than only reading them, and
-scoping node indifference to "a run in the pool" conflicts with
-ne_slot_pool_donate_nid(), which spreads memory-pool donations round-robin
-across N_MEMORY nodes so one node's enclave zone does not grow alone.
+ne_pci_dev->iomem_base comes from pci_iomap() without an IORESOURCE_MEM
+check, and every other register access in ne_pci_dev.c uses ioread*() and
+iowrite*().  Raw writeq() violates the pci_iomap() contract, faulting if
+BAR 3 were ever IORESOURCE_IO and bypassing kmsan_check_memory() on x86_64.
+
+Since <linux/io-64-nonatomic-lo-hi.h> is already included, iowrite64()
+preserves the same 64-bit and 32-bit lo-hi write behavior.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D21
+t.graf@amazon.com?part=3D26
