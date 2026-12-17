@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525325;
-	b=uyjBiO9FNzOp4ET9x8lPaYHTOLi2DYHpvrfzOlbyc8/HZ8IT99Sy0jlWu5M+2fu1VZb6
-	 Y/idLEwcoameJrPuri7U2JsV/r/oiq+6Uh3vLeg5NFV3DNG4dktWqztaHrOG8mjbzQqcT
-	 LcdBKCwLUe9zvtwq8Yqy9skekEP1d0kXAs/Pk0zIRNqVUKrupbmK7j/8AbwoZvFHtG/ra
-	 YAp2UMGGmwuO59cqlGrFNkgt6Wzv0YT57t2eekBsXV4P+TzUL8P7pCkJAXYmRuMI8M5aw
-	 tBmZc3UkJPMTzCkyAfgdK5rSS3FFFPZaRLpR65MINuFQok/AqS8rzaGoKGI7Jxx5vvA==
+	t=1797525331;
+	b=oRXHng2se4oy39nTYgRshCG2dtlcoaaTPh1BywaC6YYix5IzpY9oNDyLV0x9B6WPOG2L
+	 WhjKpyRedounXgEqIEibsZWepEw7uX7396Hc8BhkptyZ3dhCzfUMqOPUxDOh7lZVhEP5F
+	 Z5HWBDQEJ3UYGEjX47E0WdG4d72aHHUDZMancooHaNqzcchhtSzqgMQf/srbprsK2sjjC
+	 AbPKPXUc7o+zxtqrfhTPTjFTwEg1+WAtu+8r2tamBoCalwtgg5RkhG6CP7rX3AAj4bWgN
+	 7WGwpJxEOZtpFtmok9wI5OTxUqRtmJghEl7LXzoKuDZr3+LPrf/mQj98P29x+xBwkiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525325;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bUjaJgRmkOfgG5ABsGlce2vCmOYHxuMgluVh8CO3k5k=;
-	b=hyIR5MgfOVQhjk49sMmdhJJstU46Da7ykFe+6/JosIlHzQf7xZVsb1xMOTxFAUn+N2cu
-	 6k3iIoU9FC8UncV0lJc+bVtRwzymO0IEztZY0TlpA4eZPvMlY5/qksQwCVhOVzA1XO3v7
-	 KqKf5QQj+/oHUuYLsr3Mr/HxV/qp37ov4NdNiaNHqaQP46p4pz6DGt0awX18gq9ZOH9pK
-	 Z7ZPBrkTU8fE9RyNj/Rg2aeuf/jdzNMW3kzyopoH/KqpUn/e01/tPx6HUntQ+SfTlxxQw
-	 UOE/PR+9QeRu1EgUSZEjxgZVdPpx6y9/YYCXRGd7K1MXQ8KSMPUhNKYumZ79iTi05NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525331;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition;
+	bh=F+ajQ/JX52y3YPODUNcocnrKF3J6d+XjQkv6rjGd+cI=;
+	b=1KpKKZtC39RoVdXDRBpugW/my9DAglIZAEFi9/xqfisiCZuO9vI73/RH/FFXITGqXHD7
+	 Zin1ErBdmpHA9+nX8mBPcORqgcCf2eOUCAQMSMp2uNNyvudZ8nbg0hDubjx9M1KdaorZR
+	 AkKq12NBnMqLkfWWC8cMyc6whwzhxY0WUYo+JL/SQOhuOGTBdTjmzpf5N9/vvFDIk2QdX
+	 c2/tzqpiY58YVNe+tGb/nxQYTmz06B3VxfEAleJJmHEezfd/FteDBpEpvzUeTMdtvke40
+	 Vcmwi7rgmOgujPouTQRz3pkh0kAfb1fAHbljUFJY86w3jNR8w7iGc7x4mT4Rx2hrCTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kObXr8Ot;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0paGTLb;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D931606A31D
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BD8606A323
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:35:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BD8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kObXr8Ot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C3F1F000D9;
-	Thu, 17 Dec 2026 16:35:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797525324;
-	bh=bUjaJgRmkOfgG5ABsGlce2vCmOYHxuMgluVh8CO3k5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kObXr8OtkHOFnxQ7aLa2ETHTlLiRDOb4yknzBTLBLFHeTAe7l4j+XakC+wrAhGpHw
-	 qqtrQ/y28bkPx2UE+E2P7hvkoU6w9vpXk4jNnCxXsjnLMg2LwSy3lBL6WAIzY04ZCq
-	 B8po8DMWqPA2w+do7+Lt8ajztJY2UkI15BsHzIgGwc6uVMvqZ3xYU5wDgj4gb8Ru6G
-	 YOjsoASMj6CNXIRnhIz9AmYwjlL+W3j0TrMLgmOOYikoil8pB9Z2EsxdEAoEZNxLlg
-	 VnL9maj4394D4kpA7bxQ8cBTsQIqkS+PE+7ImxmTXs1iDF90R/d0rOxsTm8frLUtMe
-	 wdgMcLRDuPqQg==
-Message-ID: <sashiko-outbox-275664@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] tools/virtio: test link down with a held link
- announcement
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>
-In-Reply-To: <20261217162201.2446502-3-eperezma@redhat.com>
-References: <20261217162201.2446502-1-eperezma@redhat.com>
- <20261217162201.2446502-3-eperezma@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M0paGTLb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797525329;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=F+ajQ/JX52y3YPODUNcocnrKF3J6d+XjQkv6rjGd+cI=;
+	b=M0paGTLbjqJOBOp30tOUN2GRzvNmYGGZdREfzovPyLxJ7b1evpqdDnVnYKAxWTgjAe+zEJ
+	SQFzuKyj41In4QEYAAxjc0by2kCoE50ZGwGarODt+vsknWManeSdGUMDNAY4Me/jJZ53XT
+	DEMMHH7viT7kKSi4zKNT2dN7efYlZuE=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-458-OAIsdVQsOb6iZPfpOzeEWg-1; Thu,
+ 17 Dec 2026 16:35:22 +0000
+X-MC-Unique: OAIsdVQsOb6iZPfpOzeEWg-1
+X-Mimecast-MFC-AGG-ID: OAIsdVQsOb6iZPfpOzeEWg_1797525320
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0729719560BE;
+	Thu, 17 Dec 2026 16:35:20 +0000 (UTC)
+Received: from localhost (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id C41AC30000E7;
+	Thu, 17 Dec 2026 16:35:18 +0000 (UTC)
+Date: Thu, 17 Dec 2026 11:35:17 -0500
+From: Stefan Hajnoczi <stefanha@redhat.com>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jens Axboe <axboe@kernel.dk>, virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] virtio_blk: set up the queue locks before finding the
+ virtqueues
+Message-ID: <20261217163517.GC18287@shajnocz.csb>
+References: <20261215180458.3089298-1-oss.patchbox@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,177 +83,68 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:35:24 +0000
+In-Reply-To: <20261215180458.3089298-1-oss.patchbox@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+X-Mimecast-MFC-PROC-ID: PAbN2_RwnjBwdqY1DYTYJMARs0Rijr9YgKi9kvMERBI_1797525320
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] tools/virtio: ack_announce() signals completion before CVQ
-  reply
-- [Low] tools/virtio: TOCTOU race in detach() skips wait for held
-  announce
-- [Low] tools/virtio: bail() in run_timed() leaks wedged VDUSE device
---
+On Tue, Dec 15, 2026 at 06:03:59PM +0000, Yuho Choi wrote:
+> init_vq() initializes each queue's lock and records its virtqueue only
+> after virtio_find_vqs() returns, but the virtqueues are live inside it,
+> and vblk->vqs comes from kmalloc. A device that sends a used
+> notification that early (the spec forbids it before DRIVER_OK) makes
+> virtblk_done() take an uninitialized spinlock and pass a garbage
+> pointer to virtqueue_get_buf().
+> 
+> Initialize the locks before finding the virtqueues, and let
+> virtblk_done() use the virtqueue it is given.
+> 
+> Fixes: 6a27b656fc02 ("block: virtio-blk: support multi virt queues per virtio-blk device")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> ---
+> An LLM helped write and run this reproduction test.
+> 
+> Tested on 09a36f3815fa (v7.4-rc6, same virtio_blk.c as this base) with
+> KASAN, in a QEMU/KVM q35 guest with virtio-blk-pci. A test-only QEMU
+> change posts a used entry and raises the queue interrupt as soon as the
+> driver enables the queue. Without this patch the guest crashes in probe
+> (3/3 with one vCPU, and once more with two):
+> 
+>   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000009: 0000 [#1] SMP KASAN PTI
+>   RIP: 0010:virtqueue_get_buf_ctx+0x2d/0x2360
+>   Call Trace:
+>    <IRQ>
+>    virtblk_done+0x199/0x2f0
+>    vring_interrupt+0x204/0x560
+>    ...
+>    vp_modern_find_vqs+0x7f/0xd0
+>    init_vq+0x425/0x8b0
+>    virtblk_probe+0x464/0x1eb0
+> 
+> Here the stale vq pointer happened to be NULL. With the patch, the
+> driver logs "req.0:id 0 is not a head!", the disk returns I/O errors and
+> the guest keeps running (3/3, and with two vCPUs). Without the QEMU
+> change, both kernels read the disk normally. A W=1 build of the file
+> shows no warnings.
+> 
+>  drivers/block/virtio_blk.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 
-commit 4f5180ea2a5459615808e81e58160bd1d2319ef2
-Author: Eugenio P=C3=A9rez <eperezma@redhat.com>
+This doesn't hurt as additional hardening or to avoid confusing LLMs
+that are looking for bugs, but note that the real fix is
+CONFIG_VIRTIO_HARDEN_NOTIFICATION. With that config option, used buffer
+notifications do not invoke vq callbacks until virtio_device_ready() has
+been called.
 
-tools/virtio: test link down with a held link announcement
+In an environment where this bug matters, build the kernel with
+CONFIG_VIRTIO_HARDEN_NOTIFICATION.
 
-This commit adds support for holding link announcement acknowledgments in
-vduse_net_test and adds a test verifying that bringing the interface down
-does not wait for a held announcement.
+Michael: Is it time to make CONFIG_VIRTIO_HARDEN_NOTIFICATION the
+default again? Commit c346dae4f3fbc ("virtio: disable notification
+hardening by default") indicated that not all drivers use
+virtio_device_ready() correctly yet, but that was 4 years ago.
 
-> diff --git a/tools/virtio/vduse_net_test.c b/tools/virtio/vduse_net_test.c
-> index a04222d80cba9..0e55fa35a3f44 100644
-> --- a/tools/virtio/vduse_net_test.c
-> +++ b/tools/virtio/vduse_net_test.c
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
 
-[ ... ]
-
-> @@ -195,13 +196,24 @@ static void process_tx(void)
->  	}
->  }
-> =20
-> -static void ack_announce(void)
-> +/* Returns false if the acknowledgment must be held. */
-> +static bool ack_announce(void)
->  {
-> +	bool hold;
-> +
->  	pthread_mutex_lock(&lock);
-> -	announce_acks++;
-> +	hold =3D hold_announce;
-> +	if (hold) {
-> +		announce_pending =3D 1;
-> +	} else {
-> +		announce_pending =3D 0;
-> +		announce_acks++;
-> +	}
->  	pthread_cond_broadcast(&cond);
->  	pthread_mutex_unlock(&lock);
-> -	set_net_status(VIRTIO_NET_S_LINK_UP);
-> +	if (!hold)
-> +		set_net_status(VIRTIO_NET_S_LINK_UP);
-> +	return !hold;
->  }
-> =20
->  static void process_cvq(void)
-> @@ -235,8 +247,8 @@ static void process_cvq(void)
->  		if (!hdr || !ack)
->  			return;
-> =20
-> -		if (hdr->class =3D=3D VIRTIO_NET_CTRL_ANNOUNCE)
-> -			ack_announce();
-> +		if (hdr->class =3D=3D VIRTIO_NET_CTRL_ANNOUNCE && !ack_announce())
-> +			return;
->  		*ack =3D VIRTIO_NET_OK;
->  		push_used(CVQ, head, sizeof(*ack));
->  		vq->last_avail++;
-
-[Severity: Medium]
-Can ack_announce() wake waiters before the control virtqueue reply is
-actually sent?
-
-When hold_announce is false, ack_announce() clears announce_pending,
-increments announce_acks, and broadcasts cond before calling
-set_net_status(VIRTIO_NET_S_LINK_UP) and before process_cvq() writes *ack,
-calls push_used(), and increments vq->last_avail:
-
-main thread                         dev_thread
-detach()                            process_cvq()
-  set_hold_announce(false)            ack_announce()
-  wait_for(&announce_acks, ...)         announce_acks++
-                                        pthread_cond_broadcast(&cond)
-  vdpa_cmd(VDPA_CMD_DEV_DEL)  <-- CVQ reply not sent yet
-                                      set_net_status(VIRTIO_NET_S_LINK_UP)
-                                      *ack =3D VIRTIO_NET_OK
-                                      push_used(...)
-
-This lets detach() start VDPA_CMD_DEV_DEL while VIRTIO_NET_S_ANNOUNCE is
-still set and virtio-net is waiting for the CVQ reply, which can break
-device removal.  Updating the counters and signaling cond only after
-push_used() and vq->last_avail++ would avoid this.
-
-[ ... ]
-
-> +static int run_timed(int (*fn)(void))
-> +{
-> +	struct timed_op op =3D { .fn =3D fn };
-> +	struct timespec ts;
-> +	pthread_t t;
-> +
-> +	errno =3D pthread_create(&t, NULL, timed_op_thread, &op);
-> +	if (errno)
-> +		bail("pthread_create");
-> +	clock_gettime(CLOCK_REALTIME, &ts);
-> +	ts.tv_sec +=3D TIMEOUT_SEC;
-> +	if (pthread_timedjoin_np(t, NULL, &ts) =3D=3D ETIMEDOUT) {
-> +		set_hold_announce(false);
-> +		pthread_join(t, NULL);
-> +		return -ETIMEDOUT;
-> +	}
-> +	return op.ret;
-> +}
-
-[Severity: Low]
-Does calling bail() here leave the VDUSE device wedged in the kernel when
-pthread_create() fails?
-
-run_timed() runs after hold_announcement() while a VIRTIO_NET_CTRL_ANNOUNCE
-command is held.  bail() exits without calling set_hold_announce(false) or
-detach(), and closing dev_fd only sets dev->connected =3D false in
-vduse_dev_release(), leaving virtnet_send_command_reply() spinning.
-
-Since test_held_op() already handles a negative return from run_timed() and
-calls detach() unconditionally, returning -errno instead of calling bail()
-would answer the held command and tear down the device cleanly.
-
-[ ... ]
-
-> @@ -582,6 +656,13 @@ static void detach(void)
-> =20
->  static void detach(void)
->  {
-> +	unsigned int acks =3D counter_get(&announce_acks);
-> +	bool pending =3D counter_get(&announce_pending);
-> +
-> +	set_hold_announce(false);
-> +	/* Removing the device while the announcement runs breaks it. */
-> +	if (pending)
-> +		wait_for(&announce_acks, acks + 1);
->  	vdpa_cmd(VDPA_CMD_DEV_DEL);
->  	device_stop();
->  }
-
-[Severity: Low]
-Is there a TOCTOU race between sampling announce_pending and clearing
-hold_announce in detach()?
-
-If hold_announcement() times out in test_held_op(), detach() is entered
-with hold_announce still true and announce_pending still 0.  Because
-counter_get() and set_hold_announce() acquire lock separately, dev_thread
-can observe hold_announce =3D=3D true after detach() samples announce_pendi=
-ng:
-
-main thread                         dev_thread
-detach()
-  acks =3D counter_get(...)
-  pending =3D counter_get(...)  // 0
-                                    process_cvq()
-                                      ack_announce()
-                                        lock()
-                                        hold =3D=3D true -> announce_pendin=
-g =3D 1
-                                        unlock()
-  set_hold_announce(false)
-  if (pending)  // false, skipped
-  vdpa_cmd(VDPA_CMD_DEV_DEL)  <-- held announcement still pending
-
-detach() then removes the vDPA device without waiting for the held
-announcement to complete, which can break device removal.  Reading
-announce_acks and announce_pending and clearing hold_announce under a
-single lock acquisition would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217162201.2446=
-502-1-eperezma@redhat.com?part=3D2
