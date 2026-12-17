@@ -1,84 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468045;
-	b=gigmvWVFglKMtCi9ryDxOr7sm2RTqBDTujjCtsiR3Vacwf0FnmtJi52OHlQq6TjwRL8p
-	 mQgxgKIwt1zpuOnUeiAYW7VOWVOr3w5BMJK39/ylktVUWJNefPB8U+EAWwLnn95eJFpdG
-	 v2Nh5BPT9edvTBW7dN2qmcSy8U+2LOfurS5OKzCdnIg1Rc/p7XW1yIWmk9gNYKrpGv1Hw
-	 fzQ2ubX2RsWxrqXNmAO1kwiOg8NDiHZX+Ay8al7hbBL/0kHqJAmQGTO+4VMmsAtxiR4gi
-	 JQxinJ7o04XARrifltoH8KjPuXbG48P9uIREw7KhdI+CRP7slAQZIHAqKAgs4sAzh3w==
+	t=1797468190;
+	b=CTI3f2Xr/J8dSseMnWRvbD0NPoJSw81XWMmLoCychFguOUe+bMz/YkDNrBtjCGMmM305
+	 EyGZfsi6/c06JVJxBvDwANkYqdtSWHCP9/1Oo2boF8emKE+GQYC0/SUdbt0VPtdXxrOjQ
+	 ARbaXUXWefcyZewZ+76MBfiMkRYyMx/mQx8DBQVNcG8ie3H3Yv5TrtrFpL5O3vuuDvbcN
+	 pD2ks6yaPn4IGgI7p5gbWBXTTC3QVmETCJzthEfLuhOpfr9rZe2XCFTgP3iCOoERdeb0I
+	 yQ+UffLlD3lJ1p6wXLA43HdtI4R1qxrRoljomjfr8V86bCckRiszx8iZDB7f31RrGkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468190;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
 	 X-SRS-Rewrite;
-	bh=3vULCC5oCzm+2IT+oymC/vxDvXKn7yKb+EFwFXKLlfI=;
-	b=1IZBYJHj2b/FOQN8KXUCsBhfaojknZpE5W2naiEmYmZ8+TVi0L5LNaj3oPIALhLtVM/a
-	 6tNY1rxiiVNp7oMdEPlu7SBXNqqeLIKDjPLO3THeIzmX7Q1aDAzpmg8/XH+rXZYzyS6gZ
-	 spTjYBB+yboMA/04Yan85eePHBOQR6fw04ZaE24lcdKqj/Rc6bAJpZ6kWo5fqenpeMXcF
-	 e9gyySwUKdV3fZ/twr0jWi3AyoF95IswZSYeLOBN0d6eNzj/PEn94O+AG45I0RGN1Szrp
-	 b0bv+lLpK7AZzsfzrdqLZRM6QLMlOgHydErBjZYvS7+iwur2pUjC3hCNngdTuJTiEKw==
+	bh=/53SiHzaQ1gZ74duJInJIJzTvFMiTfbelGh3L6ri208=;
+	b=Vu1DbPOkZWZjM9Ckjh8Lq0vW7Jl/RSQFIiy4slbEfdhuOYpyKR1/Xz4ZRfdKBGA+hKjI
+	 iSGGh2j81VMPpgDmdI/bYcq6YyLmeEILhWB9aZ31Tt11zTMCxLr/Q3APjakTd4CbuRkei
+	 k7XNvi4SGb0EuW2oDBqTWThFGEU8IRGHMsJ7fsEWr4V24rPVCFbR7KlqWLJ2zXoED9svN
+	 sPPpGRi7nDiOrPDr7YBKlksSA31O8AFW0OV3Y7ESycLkL0Z8xV1/AdlYDiSSJBu8/tmu3
+	 xcgr1xf4wZ2Zeyr2k8e8VbeNSKSVsYdr3sy6b1QufWd8QoHPEBwT1I1PViMANZ2Y//w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="PKtF/3ke";
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=pPnCK6n3;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB317606A31D;
-	Thu, 17 Dec 2026 00:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB317606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3535F606A31D;
+	Thu, 17 Dec 2026 00:43:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3535F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=PKtF/3ke
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=pPnCK6n3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=3vULCC5oCzm+2IT+oymC/vxDvXKn7yKb+EFwFXKLlfI=; b=PKtF/3keWWrnbEUWH/jdMP+1xI
-	wK/TWGbSKjf6/ZK6h9xYsRIo9uAmN9tsUO3NTGNg3PmfUV2sPp2A+GhkCbPjuExNi89QYA9RIt6cB
-	xzEMZIEYKGUpsd03GjoDEd2plX4/UwTOlblpHOgJ41XAD1+qXC+uOsi86eGF9vrCLZNJsNHrLPoVf
-	Xhhc5wzlPqZHJSIMRUVno/kHyYT01dD8KLRA9Td3m+VSNgjft/QfNzQvbvGHZpJOanzH2wLO9tJUU
-	HJpNTLhkeyLboBXjUM93iiwGBR99aaeza3k0erPKjTSiC4UWfgi5fbysyInvGeEx1cwGg2XiL11Ma
-	hQYZf9bA==;
+	bh=/53SiHzaQ1gZ74duJInJIJzTvFMiTfbelGh3L6ri208=; b=pPnCK6n3JpxAk5MsidUHWZ467L
+	Bn4v8zO5LyDxANAt3T2VNYuZO4avVS63uRLUQAhRbEWmDdjt3BINKPJeoWJ2uReLjxP9xnISRfNXC
+	cy0Gc6D3N0wUvCWx7czZXASQkZ0b0EejNWqE/g2gs5tWdCCt67QkcsyrZ2NMTDUNQsMFt3LZ5GF7J
+	QQgv+KtGChHuZJbGb0yMV825xLfyYZ3x+YAqGik2j+viNiMrmtv7653BG4dUm7bjaIxFZPZRFMCwV
+	US9Qq4rXIcQgQbYmTcKWCLdJqtzKwiyr2o6R9DsnepRl1Ii1wo+yb1XTHhOGJgrkYdJPZB9KRd2Mb
+	OVxzbtnQ==;
 Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0] (helo=u09cd745991455d.ant.amazon.com)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdzXv-0000000CXjD-3rnS;
-	Thu, 17 Dec 2026 00:40:36 +0000
-Message-ID: <e97854334c09a327a55834678f44357d94188f4e.camel@infradead.org>
-Subject: Re: [PATCH v6 03/51] x86/tsc: Ensure that TSC recalibration doesn't
- run if TSC frequency is known
+	id 1xdzaJ-0000000CYI5-3uam;
+	Thu, 17 Dec 2026 00:43:04 +0000
+Message-ID: <32d35b6582a5cabbd428140ddb7e7aae333c0646.camel@infradead.org>
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
 From: David Woodhouse <dwmw2@infradead.org>
 To: Dave Hansen <dave.hansen@intel.com>, Sean Christopherson
- <seanjc@google.com>,  Kiryl Shutsemau	 <kas@kernel.org>, Rick Edgecombe
- <rick.p.edgecombe@intel.com>, Paolo Bonzini	 <pbonzini@redhat.com>, "K. Y.
- Srinivasan" <kys@microsoft.com>, Haiyang Zhang	 <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui	 <decui@microsoft.com>, Long Li
- <longli@microsoft.com>, Ajay Kaher	 <ajay.kaher@broadcom.com>, Alexey
- Makhalov <alexey.makhalov@broadcom.com>,  Jan Kiszka
- <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, Andy
- Lutomirski	 <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross	 <jgross@suse.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Thomas Gleixner	 <tglx@kernel.org>, John
- Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, Boris Ostrovsky
- <boris.ostrovsky@oracle.com>,  Stephen Boyd <sboyd@kernel.org>, Miroslav
- Lichvar <mlichvar@redhat.com>, x86@kernel.org, 	linux-coco@lists.linux.dev,
- kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, Tom
- Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- Thomas Gleixner	 <tglx@linutronix.de>
-Date: Thu, 17 Dec 2026 00:40:34 +0000
-In-Reply-To: <8757a2da-e320-427c-aae5-334d30f97109@intel.com>
+ <seanjc@google.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe	
+ <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>, "K. Y.
+ Srinivasan" <kys@microsoft.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>,  Dexuan Cui <decui@microsoft.com>, Long Li
+ <longli@microsoft.com>, Ajay Kaher <ajay.kaher@broadcom.com>,  Alexey
+ Makhalov <alexey.makhalov@broadcom.com>, Jan Kiszka
+ <jan.kiszka@siemens.com>, Dave Hansen	 <dave.hansen@linux.intel.com>, Andy
+ Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano	
+ <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, John Stultz
+	 <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom
+ internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Boris
+ Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd	 <sboyd@kernel.org>,
+ Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, 
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, 	virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, 	xen-devel@lists.xenproject.org, Michael
+ Kelley <mhklinux@outlook.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Nikunj A Dadhania <nikunj@amd.com>, Thomas Gleixner	 <tglx@linutronix.de>
+Date: Thu, 17 Dec 2026 00:43:02 +0000
+In-Reply-To: <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
 References: <20260806233609.212337-1-seanjc@google.com>
-	 <20260806233609.212337-4-seanjc@google.com>
-	 <8757a2da-e320-427c-aae5-334d30f97109@intel.com>
+	 <aqLv9GwBNymyHs8q@google.com>
+	 <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+	 <auuJjiowddGlysWI@google.com>
+	 <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
 Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-V8ut8hA9/Z4jFxHK+1E9"
+	boundary="=-DgbjbB5aKfXNr1XNJk44"
 User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -92,56 +93,51 @@ MIME-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 
---=-V8ut8hA9/Z4jFxHK+1E9
+--=-DgbjbB5aKfXNr1XNJk44
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2026-12-16 at 10:54 -0800, Dave Hansen wrote:
-> On 8/6/26 16:35, Sean Christopherson wrote:
-> > When attempting TSC recalibration post-boot, which is only done for anc=
-ient
-> > CPUS (P4 and K7) on SMP=3Dn kernels, assert that the TSC frequency isn'=
-t
-> > known (explicitly provided by hardware) by way of MSR or CPUID, and bai=
-l if
-> > the impossible happens.=C2=A0 In practice, recalibration and TSC_KNOWN_=
-FREQ are
-> > mutually exclusive, as TSC_KNOWN_FREQ will only be set when running on
-> > hardware that was released decades after recalibration was obsoleted, b=
-ut
-> > but it's hard to see that, especially when looking at just the TSC code=
-.
-> >=20
-> > Note, the WARN can likely be tripped by running in a virtual machine an=
-d
-> > concocting an impossible CPU model, e.g. by combining a P4 signature wi=
-th
-> > CPUID 0x15.=C2=A0 This is working as intended, as such a virtual CPU mo=
-del is
-> > wildly out-of-spec and is not supported.
+On Wed, 2026-12-16 at 10:28 -0800, Dave Hansen wrote:
+> On 11/4/26 11:37, Sean Christopherson wrote:
+> > Note, this also provides meaningful hardening for SNP and TDX.=C2=A0 /m=
+e stares intently
+> > in the direction of Dave and Boris.
 >=20
-> Wow. recalibrate_cpu_khz() is a real gem.
+> We've got to find a way to do this that doesn't involve applying 51
+> patches to tip in one go. Keep me honest here, but I _suspect_ you've
+> never pulled 51 of someone else's patches into your tree at once,
+> either. I'm a bit surprised you'd expect tip to do that.
+
+There were only 16 when it started, almost two years ago :)
+
+> That said, there does appear to be some good material here, including
+> some no-brainers, like 02/51 and 05/51.
 >=20
-> So, practically, this code isn't even *compiled* on UP builds. If
-> killing recalibrate_cpu_khz() broke anything, any SMP=3Dy kernel would be
-> broken on this hardware.
+> I'm not sure why it takes ~51 patches to get TDX/SEV guests to ignore a
+> potentially bogus host PV clock. Timekeeping also isn't my strong suit.
+
+They're all good material. I'm sure we can bikeshed parts of it a bit
+more =E2=80=94 and I already have to a certain extent, while I've held my
+tongue as "good enough" for the parts that aren't quite as I would have
+done them myself.
+
+> So, how about this: As long as somebody who knows their stuff in this
+> area, like:
 >=20
-> The history also makes it sounds like this may have all been to work
-> around buggy BIOSes.
+> 	TIMEKEEPING, CLOCKSOURCE CORE, NTP, ALARMTIMER
+> 	M:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 John Stultz <jstultz@google.com>
+> 	M:=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Thomas Gleixner <tglx@kernel.org>
 >=20
-> How about we just remove recalibrate_cpu_khz() entirely? It seems
-> awfully like effectively dead code anyway.
+> gives a broad thumbs up on this (not a detailed review), we can start
+> peeling off the cleanups or other independent, reviewed pieces of this.
 
-Almost, but by the end of the series it *is* still present for some
-esoteric setups.
+I'm not in that list, although for my sins I appear to be poking at
+timekeeping a lot recently. I'm happy to be added as a reviewer.
 
-Yes, maybe we should kill those setups with fire as a followup, but not
-in a cleanup series that has already grown to 51 patches over 2 years.
+I've just resent a few; I think every patch in *this* series has my
+Reviewed-by now apart from the ones I wrote myself?
 
-Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
-Fair-enough-by: tglx https://lore.kernel.org/all/87a4t86a0l.ffs@fw13/
-
---=-V8ut8hA9/Z4jFxHK+1E9
+--=-DgbjbB5aKfXNr1XNJk44
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -239,22 +235,22 @@ vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
 MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
 c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
 MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjEyMTcwMDQwMzRaMC8GCSqGSIb3DQEJBDEiBCBlmprcZAXhTP9hWsDopz1syMkiMyFV
-Aefm/TGR7rxYADCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
+BTEPFw0yNjEyMTcwMDQzMDJaMC8GCSqGSIb3DQEJBDEiBCAeJmLG0x8JDDgSOhC0mkFnKht4Boxm
+TTDNxzMDZHCRFzCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
 aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
 SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
 CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
 c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAkiEdtL7+uFw2gVjXBt2VZ5n7AJ710g1zJljZT/qlrt1QhMqJ4t0I
-pqH4+exFFvt42EovhROQq/zoUjrt6cN9/QRQ5LMysxyd5K7NImhLfvEjwE8YVZ7B6PKz5BUg8d9o
-sCykZQov9hqaURLwVhieiE68cS7j3oRshEVkx2RkYQ/sI6o81QBE0L5JXc+EwFZsgvV/HhQ3FQyN
-JnVkPKo7ILHYEeGbdkzJ+bvJcNURkSCKzKaSopYojh1MnivwseoClNi2J7b6/MQVEll4oiSi2StJ
-Etq/o0Mi7cwvCKVEdXlw1a0wzrOpwX0W6/ZG/M/ytZv7RcnQtXgqVxvFyFlK1Ni3BbgYZJER5N98
-58w5taYSM7R2mLIvn5yUedJ1J58cLD7db5XbC6UchZ5S+k7ZB35XHm2t9KIdpgO7EDuitpV4X5ac
-1WyI+L9WKhnfzQS5Et1hmqapRrQ2B/B9yWijxgZWaGglTBBAMRTUEPfhzxVlnBLJ/9zifuvzCzlu
-vKtJIFVhRzJo2D0VVWqUVxKmiIYnp+JrsrjTwhdanKHSXqfuFejRZ/89WMzZmXOcmCKdKShw/tdj
-Vi3kk+JK+0duZcFrtP6UGgErhvlbMDvqFhWvWNgSj2ZE/teqJoEkQIvXrrfy9AGBnXfWLYLxYwNX
-7eimxTLgC1i71yv5fKentvoAAAAAAAA=
+DQYJKoZIhvcNAQEBBQAEggIAIgPqYHEcrJmhBy5utR8T+LcD9yiF/iWjI2t+9FqZU5+JquWcukkV
+6d7ijHKyc/Y9YAKELKLfj+Mq9qUydx6JPQE1cnTsKo0soJs4gDleaE4n0FLA3QytuXiDRTcHyUYv
+WtFium+7TgiWVRJnZoTXqG3HzYoffn/nVEMhs9ew+vqohuNuarEWYmgEz4cixGl3y6h5dCKMhu1q
+vAjs+IGefj0jtizgS2L+SnT/Ns9PFIIieAv8oCaSDRQBV/60RFRs0K4CyDprf+nfpNfMhIQw4U3l
+WFwdATLFexnC2D7NJ+lAjeA75cpx5H45Csr2YeTOUDx3THMcyvIaLbY7wF64wDpm/y/JlJMH4xjQ
+heHPHUgIcFaN7xp+ZRznXMBAfPD2FMnlSr+YJhS2TxjJKClA0QS+WhDznqDaBCSxnOkl6jeB4vUc
+YbxQZozGECWS0YCtJ6ArgAVM1Ah2XdiDh+cPYTSx7zevCaE+sFFvOvIRxSYQhT4bEek7lAynL/6u
+/cPo6Fd3CC1Ak1tpmQsNZJdN7CV3XQ6d5/k6H8L3RAyRuV06ZtLWvR5eWIg6axflKqJkP/OVRvyO
+LNVq26Poo0cPZyjtxPPmc0m9me/11hVrVyUM2sTHdC/xPsX2R++jejZPToR+qkHc56EMq/8tL7Vb
+vJCKr19P4kaL7SU1CYicKE8AAAAAAAA=
 
 
---=-V8ut8hA9/Z4jFxHK+1E9--
+--=-DgbjbB5aKfXNr1XNJk44--
