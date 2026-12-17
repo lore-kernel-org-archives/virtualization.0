@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486837;
-	b=ZL1UfWV/MTzrQT1FB5mXdFGAwt6q9L97YYHKdk2GPn2L+7f+9gEpq35cpKAD68onA973
-	 hkwZ03ork2zrSFH5K/gDsRTOsnWxURG24XLFCFfpV+68oVKIApixd4qYpJcspn4ycLmo7
-	 z6C01fsEW5wpQxdA+GP+uhHzyRUy6sLgfsiu7lNXLrzS8EROSFUb+6WrgjQeNPruG9RGU
-	 MKrPQ/aZsAO4Pf5QQu3Y6iMz8CMA9YVthoWtgsHYfVuHREQHq1sbHOTollD9gXDf+TAzB
-	 eqp59IwzITlskZ2WO0nrM0kmJ6HQAQ7kYMkqbeFBB52AqvRYO20C+3Gefwo7grKtIGA==
+	t=1797486846;
+	b=v7zHNqJyGlCcUnKMkmwSEZcELlLVFmO1ou5lPZRP7XBZLCmAUMZqn7jC095R0fm7vHNk
+	 pwxfh7srnwnBf57JHgBlclbIHcGwBEjPbwbC04Fl+B18YBBHjLJds7MBack9y4OSZcCV3
+	 loKyIty4iz6iwBiVE6R5ynTpHGUl1fZ9tT/ySKPNK4/TXYpvpNidx4Z7gio+R5GB5sIPE
+	 0yEOaZ/qhJ3zf+Bm09Pg+oOMlsxgPsMSSxNslkAtluFShZ3ExEWDua6Yb2j/uCZBwAdtu
+	 oZTTy1ytW2H2WV5So1WcahS7JgpOWN7dVhRrHlLdIMaU9yg1+IudRMtQCOAjyfx5AHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797486846;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=MKz+Zyxce3oDLkz4NdkpuSNXJzo56N7VlLg3fI0sZVo=;
-	b=Apnn3+gJlSnVrq0vLdMLCoDGWVbfm4rt1Noq/4jWTQs4/PMZEwedfUoIow8oySpPhfsF
-	 MiNM/GZ8px3kseX95QDSY5XnoZe9Xo6xW7i9nWtpFc2vrOIz5oq0irw7KCwy5NcYaadUp
-	 bC3eZNZX8kyzn2psewvv4IadufWDTpwrCpnOHg9RnCJUZ95RQ6UgJwogNyBQDYIX1lRWk
-	 RfuFyeLaPB9PfHjk7aMlWS/wZXmr0miXywEfDb7jNWTozZu0Ur9lzTxq1czIHtjGYROlJ
-	 hyOi/BAhUS+6sHYsOOhFeKfovSTxpoHovCGwNTmoUV9ylu1Y3JweeH9cdAiJstSgU+g==
+	bh=sVuyQrfQDjW96xgHM4FUlvj0tMLdVggF/b7PMB7uWUk=;
+	b=waSAeTi8UGwYp4rwbcq7PSEVKlTZd+8R3LprN29nqWBHA6u52Eno5Ka5bNbNOyzAwWT5
+	 XDu0vV0ixbNTOFO1ATXJ5oI1fspWA5/o6mQyXQ54DIzdkFmUTlWqmoT1FPl2BpTJZ38ID
+	 uhs2t0sHzk67eF5WDp3rNV5xr5m1TuoNbqaNFKwOQ2rSdIwqKE1ALdEFRhLgQ0f7xGMIG
+	 duaW+Jpe6Es94iUwuo+mptzh9xGa4tKbuZDezZG4EdtHiQmlTlH37Zuy2SwrEy4IuYqyN
+	 i7hL+KGaY1VpIvUYAmVZI4h3ZSF9q/kfW98fqoiMna0HMrP0C0tb3PkCQCAuPajbscg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvT0yjDb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AG3W8ur7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEDF606A31D;
-	Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAAA606A320;
+	Thu, 17 Dec 2026 05:54:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FvT0yjDb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E73F1F0156A;
-	Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AG3W8ur7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0B31F0156F;
+	Thu, 17 Dec 2026 05:54:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486836;
-	bh=MKz+Zyxce3oDLkz4NdkpuSNXJzo56N7VlLg3fI0sZVo=;
+	s=k20260515; t=1797486845;
+	bh=sVuyQrfQDjW96xgHM4FUlvj0tMLdVggF/b7PMB7uWUk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FvT0yjDbq0+C8dCBu5WLVIIR6dcQA/XL4U3RyPvy76BmIdyn6kNX9g575Lp4KZEai
-	 cEN/zPnqUdvwpG3SfmH7YuRRfAKoUrWcK2S6YdJUyogezh9J9uQce2kf7kEfZQYfrf
-	 5mPEb/3iLwCm2nFVMLfxXXQsvxnf6P7vlulYBk594VMHEOmtymvIhDuLlC2V16V9PA
-	 gIy+c41qmDTzNCLcObOa0Fxg+mvkgQ+b5V/FE2K4OoARlLHGVVh65CwCVYUQcy+7qS
-	 oAY1SJeTIiN7yM8JJMNFxz/w9+ffXElQuTqlIOIm2Y9NA8T1+NiTqRHkYk+zpCLX6m
-	 FDr+PP5fP/3PQ==
+	b=AG3W8ur71cDHJWREtVloY86hqCUr9NswLhF288gKqKL4sSy+I8jM3biLpY4kfiEa7
+	 SlLPzSbQ4YNYv6phqwWquZ2Llkmtw6/Y2il4tsspTwkL/QSZU9F76fRctzjfQvgvFF
+	 V/UhDQtBL8dtgJB0fOa+qmf3AWjvXi2GJ/XEdNVUmAMCs0j5zog4ym9IDJq0iw3FnN
+	 ZfYLsNk3P4t6CeHH3h882j3s/nc39PYbFp//6XKNN6hhw2936IJo1KyJmTrdLO8kWQ
+	 Zi0uq9r0yErtM9/Lu1ZAt/vIzyMQd7/9+qoVQG85mdbRntc3KC6RZ0TPNmjZJi1k+V
+	 TqMZDTgJfyznw==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:54 -0600
-Subject: [PATCH v3 11/14] accel/amdxdna: report the device type
+Date: Wed, 16 Dec 2026 23:52:56 -0600
+Subject: [PATCH v3 13/14] drm/nova: report the device type
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-13-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -96,28 +96,28 @@ Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>,
  nova-gpu@lists.linux.dev
 X-Mailer: b4 0.16.0
 
-Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute on the accel node reports the NPU as
-integrated.
+Set the DRM device type via UnregisteredDevice::set_type() so that the
+generic dev_type sysfs attribute reports Nova GPUs as discrete.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/nova/driver.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-index e4688d7c77e10..fed6e883ffa7a 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-@@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto failed_dev_fini;
- 	}
+diff --git a/drivers/gpu/drm/nova/driver.rs b/drivers/gpu/drm/nova/driver.rs
+index 44a52e60b3c76..ec65626ebd3ba 100644
+--- a/drivers/gpu/drm/nova/driver.rs
++++ b/drivers/gpu/drm/nova/driver.rs
+@@ -71,7 +71,8 @@ fn probe<'bound>(
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+         try_pin_init!(Self::Data {
+             reg <- {
+-                let drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
++                let mut drm = drm::UnregisteredDevice::<Self>::new(adev, Ok(()))?;
++                drm.set_type(drm::DeviceType::Discrete);
  
-+	drm_dev_set_type(ddev, DRM_DEV_TYPE_INTEGRATED);
-+
- 	ret = drm_dev_register(ddev, 0);
- 	if (ret) {
- 		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
+                 let reg_data = DrmRegData {
+                     api: NovaCoreApi::of(adev)?,
 
 -- 
 2.53.0
