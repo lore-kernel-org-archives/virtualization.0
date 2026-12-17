@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525813;
-	b=4ooMCEUhRnNFlhka5v9jAyINpqJiC31+vVHnhPnVmbUyBj1L8onBJdbC9cEbRQQoWQA2
-	 X/UvqvyCNlO/wVCfpo6Ml4D2Fbtun1rhVpzsW/xvEa9z1UBH1VUP8gIXU4ZqaEvjSJKLf
-	 REWsp5RT4SqTWfoq6SlOVONdtuJAj80fVeejVCmTauPdT0gsx+CnvPcrvmC8P30YS23mc
-	 HFcRqyrHBcEa7mYm77caCFKelT3RJwmDl3tq7ICqHu6TpAh74rQJwhIAHfUHTOPyCiB/I
-	 GyyLRVr4BFG6Rie82VA9Eo1f6dHBjksDekb2DdfoJRJ0FQ0xEM0E9TyQ2ErXskt41nQ==
+	t=1797525946;
+	b=H3h/hZoL0f0Wv67EfZ88/BvrlLce0p5LZsPtTg3KMnKZi+GV6ibKCIp/91h81zptVR5S
+	 q9zqhE7ia8us/ddQJFPQTBnvb0Ih9vpBHf/OUWt4nYiyXcrOlv3gV93XI9Y3U93pzAHfK
+	 O6mf8ckWlZPv2F8TUPgWLBu3QvtWMJjX9te0k8IvM4oh12KIeclowoEzey4I2W/hygYrx
+	 uYfFnPivd1tW9MwRwPYB25euBEkFOInzw1rxLahKX0crTzczQd35QFXZrKzMk+5l4z5u/
+	 1h950CyIdi1brEIW0p6oKmyXDmG392g9ID/IfNu/oq5hF1ysrh29Y4WrSv1Mb1j07BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525946;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=emBHp6wl4+9w1H0sdLy5Molp7Raxtlqw1ZJwFQZcL7g=;
-	b=i1HxZ9UAL2wDDCO3K/166CIhOLNPWHDqUrsmU81mM6obQdEdHUT057rbPt3kzbaWzE9T
-	 YhLomVdvxNUFG6vz+MYzbg90k7KLIBEdBt71O4loNg0HdY+XrefJIAwipsyUtdP0WHwrR
-	 CwMRQwoXbo08+rD6OvZViUhXB4nehFx5PX3Hc6T+R9Bxb9zzNxjfDIZLSJ/oAVyM+P9TZ
-	 uX2sTz9UIsK/DjnaMH5mBTX0RCGrKq+ANzQCGTNdLhDcJnkw0+CKdgSVAP2JtKRFzWKOR
-	 7yqquhH62wXeDaRdXJa0J3ZZZq3caCm2c+Yx3xz7LH5VVLDjH2RUkIGpjowFoZMJ4Pw==
+	bh=Gfs2R1KZ3LGVszOwTzXcrhINi6sK0/GQLtYugRYJzEk=;
+	b=F4aak2CTvZV2KoJI6jdPRLEiOJTWAPR2BYhsWEYYpoF+hdaxKgXV9R/OtnMhZXRH+x61
+	 yz9MWDMXlzrNkT6Ic46+ITJTFVV90g2n9R6oGJCbdYeSspP7pqeSGi74BQA4/pxWJy8pX
+	 FDDDpF68f8castpMWhcJOESaSN5kvVfe/fL4aoWClKjhYjm9nmYFxQlFdv8nKFbjMPMDE
+	 7Be+m01xbXDJ4XX+Nua8U0ieOwVSfcauBriI8W6HteqhKPWfp8ZOGKpZEE7MWDnYuGyQl
+	 TZdXfpUiD0s6twain+4qlhGeK6ruPNvSBpVsetc+U/FjMwn+uTgyOhLDGGAjTMP8GCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKtyjb5t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj2QZo8r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A44606A31D
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E3E606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKtyjb5t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3C71F000DA;
-	Thu, 17 Dec 2026 16:43:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yj2QZo8r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7B11F000D9;
+	Thu, 17 Dec 2026 16:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797525813;
-	bh=emBHp6wl4+9w1H0sdLy5Molp7Raxtlqw1ZJwFQZcL7g=;
+	s=k20260515; t=1797525446;
+	bh=Gfs2R1KZ3LGVszOwTzXcrhINi6sK0/GQLtYugRYJzEk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EKtyjb5tsVRBPZkujzRCo4TPxnvaSVn8+Nz8Krfc7EvhJiXIzeVuYx4gbfVLBeybh
-	 KDTr2JNxCLlg3RhGx3OErgbVKurgIuS7dpeEwppbuTGj7Xwx5rfIveY2/vFTWqs4ot
-	 kx0TB9sN1cuPguVsDA/ep1Ckn/M3MPV9UcW8dQJ3bYzyPH4uvZDwVNjFzq1DClWuVi
-	 UWUZCI9CtguCSF4GDm8ejbOLAytwAbx4L2lqlzqo2OUfgKGnLf9+yjwp62TfPN0ZBB
-	 Vm4JApX3cNtTtv52ms/g/47sScfk7XuwP0geLqXwlvvomq8Lqh4wPAd+tad6zzsrc4
-	 zZeOKrJVy27lg==
-Message-ID: <sashiko-outbox-275684@kernel.org>
+	b=Yj2QZo8rhacZegT8aDoNjB2nztFW0Hm7mWtkfrseEcPzdXrdbaTFrCvIVUG6EjTk6
+	 4zKBqmm22vQUK9NmbTellmeG4rMpK81e7RTo7JqqPOYHc33D534z7CwNQbhrDKOB6H
+	 etDOE3bQ9kHxWOwdYM7rPCDJCXQ7O6OqMBnWLWK2Hkw094+ixzrnnGTue2k9EU83jg
+	 JlnTGwzjowImdx5HVlluDRd/BcjTN/WrnPeRvAnkZeXIcVKX2c2EBTr3wRGcMFvWPV
+	 MA/efFFkl0QCXPrj/pR7HrZkhijo40emj/l7ywn+Brs8TMglqysbXk8Jl8b+FUUlJR
+	 GAEGzDh4F6j6w==
+Message-ID: <sashiko-outbox-275670@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 01/14] virtio_pci: report the length actually mapped
- for a capability
+Subject: Re: [PATCH v3 05/14] virtio_ring: return -ENOMEM when a packed ring
+ mapping fails
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jasper Wise" <jaspwise@amazon.co.uk>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217161924.1174113-2-jaspwise@amazon.co.uk>
+In-Reply-To: <20261217161924.1174113-6-jaspwise@amazon.co.uk>
 References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
- <20261217161924.1174113-2-jaspwise@amazon.co.uk>
+ <20261217161924.1174113-6-jaspwise@amazon.co.uk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,73 +62,55 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:43:33 +0000
+Date: Thu, 17 Dec 2026 16:37:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] virtio_pci: vp_modern_map_capability() clamps length to 0 at
-  BAR end
+- [Low] virtio_ring: Fixes trailer cites f7728002c1c7 instead of
+  1ce9e6055fa0
 --
 
-commit 25de2b4065821c61e7006d14656b30108e5fa805
-Author: Jasper Wise <jaspwise@amazon.co.uk>
+commit 8ad07629efc451383424fd3f458793a092f69df6
+Author: Alexander Graf <graf@amazon.com>
 
-virtio_pci: report the length actually mapped for a capability
+> virtio_ring: return -ENOMEM when a packed ring mapping fails
+>
+> Commit f7728002c1c7 ("virtio_ring: fix return code on DMA mapping
+> fails") moved virtqueue_add_split() and virtqueue_add_indirect_packed()
+> to -ENOMEM, because virtio_queue_rq() maps -EIO to BLK_STS_IOERR and
+> the request fails. We still return -EIO from virtqueue_add_packed(),
+> and virtqueue_add_packed_in_order() copied that when it was added later.
+>
+> Guests that bounce their I/O through swiotlb (SEV-SNP, TDX, s390 secure
+> execution) run the pool out with enough I/O in flight. On a split ring
+> virtio_queue_rq() reports BLK_STS_RESOURCE and the block layer requeues
+> the request. On a packed ring virtio_queue_rq() reports BLK_STS_IOERR
+> instead and the error reaches the filesystem.
+>
+> Return -ENOMEM from the packed unmap_release paths too. Both are reached
+> from a single goto on a failed mapping, which is where
+> vring_map_one_sg() already produces -ENOMEM.
+>
+> That way every ring layout reports the same errno, and the block layer
+> requeues the request instead of failing it.
+>
+> Fixes: f7728002c1c7 ("virtio_ring: fix return code on DMA mapping fails")
+> Fixes: f6a15d854986 ("virtio_ring: add in order support")
+> Assisted-by: Kiro:claude-opus-5 checkpatch sparse
+> Signed-off-by: Alexander Graf <graf@amazon.com>
+> Acked-by: Eugenio P=C3=A9rez <eperezma@redhat.com>
+> Signed-off-by: Jasper Wise <jaspwise@amazon.co.uk>
 
-This commit clamps the capability length in vp_modern_map_capability() to
-the remaining bytes of the BAR and writes *len after the BAR range check.
+[Severity: Low]
+Should the first Fixes: trailer cite 1ce9e6055fa0 ("virtio_ring:
+introduce packed ring support") instead of f7728002c1c7 ("virtio_ring:
+fix return code on DMA mapping fails")?
 
-> diff --git a/drivers/virtio/virtio_pci_modern_dev.c b/drivers/virtio/virt=
-io_pci_modern_dev.c
-> index 413a8c3534638..062053f516bd7 100644
-> --- a/drivers/virtio/virtio_pci_modern_dev.c
-> +++ b/drivers/virtio/virtio_pci_modern_dev.c
-
-[ ... ]
-
-> @@ -78,9 +79,6 @@ vp_modern_map_capability(struct virtio_pci_modern_devic=
-e *mdev, int off,
->  	if (length > size)
->  		length =3D size;
-> =20
-> -	if (len)
-> -		*len =3D length;
-> -
->  	if (minlen + offset < minlen ||
->  	    minlen + offset > pci_resource_len(dev, bar)) {
->  		dev_err(&dev->dev,
-> @@ -91,6 +89,14 @@ vp_modern_map_capability(struct virtio_pci_modern_devi=
-ce *mdev, int off,
->  		return NULL;
->  	}
-> =20
-> +	/* pci_iomap_range() maps no further than the end of the BAR. */
-> +	remaining =3D pci_resource_len(dev, bar) - offset;
-> +	if (length > remaining)
-> +		length =3D remaining;
-> +
-> +	if (len)
-> +		*len =3D length;
-> +
->  	p =3D pci_iomap_range(dev, bar, offset, length);
-
-[Severity: Medium]
-Can this clamp length to 0 when offset equals pci_resource_len(dev, bar)?
-
-When vp_modern_probe() maps VIRTIO_PCI_CAP_DEVICE_CFG with minlen =3D 0, a
-device reporting length > 0 and offset equal to the BAR size passes the
-range check with remaining =3D=3D 0.  This clamps length to 0, stores
-mdev->device_len =3D 0, and calls pci_iomap_range() with maxlen =3D 0.
-
-On s390, pci_iomap_range() in arch/s390/pci/pci.c does not reject
-offset >=3D pci_resource_len(pdev, bar) and returns a non-NULL pointer.
-Probe then installs virtio_pci_config_ops with mdev->device_len =3D=3D 0,
-and vp_get() or vp_set() hits BUG_ON(offset + len > mdev->device_len).
-
-Rejecting !remaining (or checking offset >=3D pci_resource_len(dev, bar))
-before clamping avoids passing a zero length to pci_iomap_range() and
-fails probe cleanly on s390 as well.
+Commit f7728002c1c7 ("virtio_ring: fix return code on DMA mapping fails")
+only updated virtqueue_add_split() and virtqueue_add_indirect_packed(),
+whereas the -EIO return in virtqueue_add_packed() was introduced with
+packed ring support.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217161924.1174=
-113-1-jaspwise@amazon.co.uk?part=3D1
+113-1-jaspwise@amazon.co.uk?part=3D5
