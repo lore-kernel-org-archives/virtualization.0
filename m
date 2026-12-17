@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526379;
-	b=ka9k2KKWDFYGb2FP2SBxBTlYguoOF5UFnCtSHAMcuDv9DqePcRAeWvloeK2fZtqLSqMc
-	 qtrzY1n7PtSLshCMCGC9m7koI3OWmD6fh9OE2Tw2VW40iebfit0QgxbF+fYQXsJtJyACt
-	 jthNsF80aBMsDDHbFCCfH2dGbCM8FqEVMcygx0CRb64LKuxVytEpDM6IDRozSxs0iV9BJ
-	 4xh/IUK7kRmwIyZwlmtQlZjexlw9syWRvOex/x/4Beu7rLRsrq1XF1IPWIEtrLchKSk+G
-	 aexa7iTAsc7GEjA+xt6HR7xOOgAwX9KprkdEQTyUypFakNzU8c/jSQV9nKlzMmqmlUg==
+	t=1797526457;
+	b=RW48bxAR0uUMVGGHg+FszHUtTAutL056k5fnK80ZSNK6slPPzInA+AbnkHnqEhDLZ3t1
+	 SJJYiKwGlI2EX2RZoQ5aCl31Nu50Jb0KS+2AzsNPc9Rx9Y8Gh27kRaHFqdYKn8dHagCrM
+	 zZQpGSl9jceLSiqntvO8OHKvA0lG0hZY4BqfS89lviE1OI6Smgg31txYerEvcu2m/UAt6
+	 SmCfIjCeuGrSIBUuKBMOg31oZXN66Pr0jsqJjTtHIzWM5VV7tozwwof/hSW3Ky5iWX/zk
+	 gPz2eixHnQlsItJePs/lkz3vMh7BbrFt1/sRy+GmTkBgmZTjiEhJgGasOFEEqhPMrhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526379;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=vOszsMOqU3carH724WdHi+aVVG7+7FnK3cl6qEaOgX8=;
-	b=FqLtu2X2wBhlMiv4TGwllEZ4s6CGnzPQlZpiylbfl7VfB+N5znnotI8WQD7ZZ2pPJMwZ
-	 A3zU4/yZ965T4vq//SM4cPcAbLs1jy13vsMGqxmcaBlO5M2jDqsiX4aSE4EAdgZqyT4ls
-	 F3To6yV8i0XfK9IpzfTRWFSozsFvJK2I+D4EV7sC83cyYrSaVJeUGG76hnD4VjonoO9cB
-	 LQ1n/1UuOqadGPmlbVVqjbf0MH+++jczzuTJiWlX7SVK2hjSahZMmmu9y1qnZOSG84lKj
-	 n64ciX1Cw3hj5q60hgm//WJDy3nyszkEXEO9fSZNdjRL/h/R07aWhdPLFa37Ow8FLGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526457;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=KbjhEvRoAiiW2oq3IYceNEjO/FpPOC/G81frtOMfmw8=;
+	b=L07Agwcio0AEswBbu5G+Tj/BBAGwaTITXhUYIdxMKk+bAY5mrdr7K/4SFIxv+hu9Ullu
+	 ilKR34Qn7OUxKkMVOrigm5ocIPCzNP7LLQoD6zZRS91CgWyLHJH024oRm5VGa8a/LIuIU
+	 mf1io90eXQruknGq+y3NYechUg1PFjh9jJk8789O2uu8cXRLgH47BhPzGK/qGUf/sNlQP
+	 +L6eb6/D+hBlNql678tWAlqtDHXaCshT7piSvdRTKeq7cfm3Mdwsaj3VIO//cYdijPyUA
+	 W5r7BOnP5T1vpXcor2lF33Kkz56wnVKvLfUPmSbycXiR7fyqT853C1+/8YgL8zIpa5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baUzWpEJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65CF606A688
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:52:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baUzWpEJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EC51F000E4;
-	Thu, 17 Dec 2026 16:52:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526379;
-	bh=vOszsMOqU3carH724WdHi+aVVG7+7FnK3cl6qEaOgX8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=baUzWpEJLRIRCTuy47jLaUT3/WqMgSmP0AfYg6pM76TRhBhYNK/fXmIMkR6PNB7ui
-	 5qPx/7HAli176YcrtE+3LE7KalrHp13URhiBgKisIUDB/FFY3OlhYgKV0Y0iyLiu7X
-	 bPFdUZX+I+1ZLngDMn/uc45eL3p57AwAw6xft1fT6OQBidE3Wg2IA9GlXnMA/mSgHe
-	 AQZy0uTdpLn6XJXcdAhw+iuMF2WXVdNY4ClOKOEFEPJQiKIZu6AIpZpSAGzF7N9g4P
-	 bFfcKt9XIkbs4JmxcDv3fiZUzkhCxTnrVmdYEJQfMXc3Smw3xM1resP1Dc4KEeNEa7
-	 8NsEV4jKOtk2A==
-Message-ID: <sashiko-outbox-275704@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 00/14] virtio: support devices that own their
- virtqueue memory
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jasper Wise" <jaspwise@amazon.co.uk>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 97766606A329
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97766606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 57783C9336; Fri, 18 Dec 2026 01:54:15 +0900 (JST)
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Richard Weinberger <richard@nod.at>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Chris Arges <carges@cloudflare.com>,
+	Paulos Yibelo <habte.yibelo@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jay Vosburgh <jv@jvosburgh.net>,
+	virtualization@lists.linux.dev,
+	linux-um@lists.infradead.org,
+	linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH RFC net v14 03/15] um: vector: trim skbs before verifying the header
+Date: Fri, 18 Dec 2026 01:54:03 +0900
+Message-ID: <20261217165415.20980-4-zakinko@snowrabbit.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217165415.20980-1-zakinko@snowrabbit.org>
+References: <20261217165415.20980-1-zakinko@snowrabbit.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,31 +72,67 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 16:52:57 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 14-patch series:
+From: "Michael S. Tsirkin" <mst@redhat.com>
 
-- Patches 2-4, 7, 8, and 11: no issues found.
-- Patch 1 ("virtio_pci: report the length actually mapped for a..."): 1
-  potential issue (1 Medium)
-- Patch 5 ("virtio_ring: return -ENOMEM when a packed ring mappi..."): 1
-  potential issue (1 Low)
-- Patch 6 ("virtio: add the VIRTIO_F_DMB feature bit"): 1 potential
-  issue (1 Low)
-- Patch 9 ("virtio: add a device memory buffer region allocator"): 7
-  potential issues (2 High, 4 Medium, 1 Low)
-- Patch 10 ("virtio: locate the device memory buffer after featur..."):
-  4 potential issues (1 High, 3 Medium)
-- Patch 12 ("virtio: do not apply the DMA quirk to a VIRTIO_F_DMB..."):
-  2 potential issues (1 Critical, 1 Medium)
-- Patch 13 ("virtio_pci: support VIRTIO_F_DMB"): 1 potential issue (1
-  High)
-- Patch 14 ("virtio: expose device memory buffer occupancy over d..."):
-  7 potential issues (4 Medium, 3 Low)
+The vector receive path over-allocates the skb and only trims it
+to the received length after the transport header is verified.
 
-Detailed reviews have been sent as separate replies to patches 1, 5, 6,
-9, 10, and 12-14.
+A follow up patch will complete the packet checksum in software within
+virtio_net_hdr_to_skb so we need the packet trimmed (otherwise the
+checksum would be computed incorrectly over the unreceived tail of the
+buffer).
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217161924.1174=
-113-1-jaspwise@amazon.co.uk
+Trim first, so the import sees the packet as it was received.
+
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[showta: rebased on 7ea2308ccebc ("um: vector: Possible underflow and
+ races fixes"), which changed the conditions around the two calls]
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ arch/um/drivers/vector_kern.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 232e0006a1f7..4f0b84c99942 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -875,6 +875,7 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 
+ 	if (skb != NULL) {
+ 		if (pkt_len > vp->rx_header_size) {
++			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			if (vp->rx_header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					vp->header_rxbuffer, skb, vp);
+@@ -887,7 +888,6 @@ static int vector_legacy_rx(struct vector_private *vp)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb, pkt_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			vp->dev->stats.rx_bytes += skb->len;
+ 			vp->dev->stats.rx_packets++;
+@@ -989,6 +989,8 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 	for (i = 0; i < packet_count; i++) {
+ 		skb = (*skbuff_vector);
+ 		if (mmsg_vector->msg_len > vp->rx_header_size) {
++			pskb_trim(skb,
++				mmsg_vector->msg_len - vp->rx_header_size);
+ 			if (vp->header_size > 0) {
+ 				header_check = vp->verify_header(
+ 					mmsg_vector->msg_hdr.msg_iov->iov_base,
+@@ -1013,8 +1015,6 @@ static int vector_mmsg_rx(struct vector_private *vp, int budget)
+ 					skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 				}
+ 			}
+-			pskb_trim(skb,
+-				mmsg_vector->msg_len - vp->rx_header_size);
+ 			skb->protocol = eth_type_trans(skb, skb->dev);
+ 			/*
+ 			 * We do not need to lock on updating stats here
+-- 
+2.54.0 (Apple Git-157)
+
