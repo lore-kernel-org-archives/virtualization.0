@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797488843;
-	b=VBFkyGBGxl8onUHAz11rD48QP1C1aUb3tTp5q8N8902LY7qvqv40XUv9bmbSpkFu5mjJ
-	 txQUCzznczu9Db6alKi4KSt/7JJKl8tmnUhT7BVlPIoSHEUc8CeXs4k0hJXGz+p83++YY
-	 z/BHPZS4qX0byVIK48iF3SE3g20arQ1ePeONaJG/Lzr12/ouTKJ/rOjFTM2qq9LhB+wtC
-	 Eq10SJJ+3Fdl3+yCbs84UboCDR44BbBakwXUdN867VqtJeDhnmIWfVholcE1Fl2YRmGph
-	 evdSHi0UlbsFCCAbyZHmdXCLcxzC0jjw3VzcU9V2/srbWUJZmnVTBxXC4WfbD96tHvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
-	b=We81BEzLzIehks+PY10021QSBe9YfqYYnsm4DNNzGFRzImSnHlu89/gAJ0R2aWtYV8iS
-	 HfqsfLcFw85gEycYKFwJmSqNMpUjVcBlzYZwdNX4gQV4SdrxoR3Zuzr+ULuOpfmhrAK/H
-	 isPIgc94tcVD8u1l9mNL86oi3fuv+l+kWQy5E1Tq0g6cqX/DEF6fQFRCo11BRFFUhSWRP
-	 8QH58YhQEOBiDULagnHacV+DGHS/3LO3fSlUgD2uI5sAWxcPyLP4TJve3h2cwX25LPp7/
-	 4p7/MUwTpKg93UqjCD2Mq0FqjV5BH/TSOr6bGWx+PgQVR+Bqp0pAsTk4XJgv5qtTFZw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNgxmr2m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.249.96.38
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797489471;
+	b=3q2rDkSLehpLhETxjirGdilJ5IBQlKEaUIl56q3weJBcLfXsEYIlKan9CETZ+bbqG2dR
+	 627E601UikT6MO+2c2/RYfdV9Bc/JunmZYrziJdRrXf3xKXrwnMtSSPoiCjwElDP3z4BG
+	 RLcYY8fJhXsEM9QcK4ALKnhE1JksOIKD1fnP4t4gtUbfZcgf5i4pXXjr61+iBgohalYRt
+	 6Gmn7Uy+iKhSpLBC/MVlDM4b7FcGDnRXHUVRVHtJILMMqTQAsUWFt+lrrejiBBisvXybR
+	 E7T6H9kYXIwEON42sq5rSL1V0cPhHBa0TnNiNFuRAfomXwGM37j9P3eSqh0fS0CJZwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489471;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Original-SENDERIP:
+	 X-Original-SENDERCOUNTRY:X-Original-MAILFROM:X-Original-RCPTTO:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=knjIZkVDllAhP6vEe2V23F2Iuavx9arwvkclxm4MjII=;
+	b=ykMygKuWk5qmEqn554lluIycMG7odrytSwT7Hr3R73joGbV3qSRO/oTDd/y/SFIjQC4r
+	 /rHP/NlR5pIfP6WWpHn32woDUMlIluFQud8AypJtkQiWfOLk40yO1ibGIV99A9CMZXWD+
+	 mQ3mOASoLbtOyCwz1y8fVpwnM96fVuTM5p+zhyrwu3TrRKSS19XSOnma3y8ShIJcU9BJs
+	 3aWnNhh8xQRQyQXa5+DKRaeNea59rFJBRZTFbLqaYRnmf5URZjayddapdv2BAERia+jcz
+	 O1IMYDmYq81TMmc+eojVm/n0LLFjhLP5JDQZ/YUzLiQZn9K5OcscI1ZmVqJSWcbLHcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uos.ac.kr;
+	spf=pass smtp.mailfrom=uos.ac.kr;
+	dkim=pass header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Gq2X2pvn;
+	arc=none smtp.remote-ip=203.249.96.38
+Received: from sniper.uos.ac.kr (sniper.uos.ac.kr [203.249.96.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDAF606A320
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 06:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BDAF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE8B606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 06:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE8B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uos.ac.kr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uos.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNgxmr2m
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-56020306a65so169371cf.1
-        for <virtualization@lists.linux.dev>; Wed, 16 Dec 2026 22:27:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797488842; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p+doI9THOm4mgjg8jUD10zf8P3HXaQ0vastMxplmcvZgYLKCmxIt8QgIkZvVWyOv99
-         LqsNrn2qFrhIkfVbJ05291GRjOhZ7GKSwnZfA+C8+MC9kxeMw7YcNJvzWjEJTuMqdIOA
-         k5IyyunQVSbtfePyA1PBthDvXvkIhNQq3esOJ2hT5ZENLFrIBXEiSESpVIYBur+GTTIG
-         ash8Y7J/GLvQre/cSwv0+4wZEFyLqwx6K+zemVCd/d/LgTWMVnnQGwRoNFdVU6N4dZPM
-         57SousxbGHulcat7FPdFbHWmzRJymnXxgjBBEIv5BcdNNrXYItb7O0TtLy7TLWXplyBd
-         6BCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
-        fh=34NzBx0orgTSIUmokM3qKVWU5oQ3tM9CqRlqoy2KcTE=;
-        b=RndcMk7oMlbBdfKrBnKeKK8W7GE92rqpgd/0hUNe6wJGAfXZQcmPhCftaJmjka22QK
-         D39k/B6nS00mmI8I9Zc74DxhOUAUCKyGqAuayYpCalcpNkJwhmnhDVg9A0wyQNvab/xI
-         KEolRIBB52f4Dc2HAC4AaV0TryUpRp/k6TckIKZ421ECM4MgTxgqQpS5KoICVXOmgcCF
-         cVKtRNptWJbDlfk5K6YVkmEcBXEB83YmvvKEV6ZybG34G4Be7cQGvDwdmw//W8kOh/jK
-         daCI8Zdp8mqY81lH0Nkr57P64xde7geXWyEWaSlOpQZg5uNaGrzLfT2mYxd7jgU+NeKy
-         7iOg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797488842; x=1798093642; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
-        b=KNgxmr2mQa0mlRXtOLgEbdfvYKW37Kqykctb/FIss0gWrnL2MlEGq4Zr6uVaZ8TvOy
-         v/kaxXNImuNZXmu2c3BspbBsnipS2vMaLbZxAANX8AyN4iLE9V9Q3DiZBBA077v8THuJ
-         CHsUPktmAdi6vfZtIPuaf5Xbk651lMOq6xDNiB7+D2VdvYh2Lut2s+igehCiM/3z6ILq
-         +SpLD9cdRwNzHT/p/NFZHuowIPLotOJp38Z4K0yEo+I3eZUl2Bq3/7IMLSoogYX1J3pD
-         s2Ex1NGL/vTPesM3QMi3S9sosF2jMsHpbgwy8vd7sAbGeHnUYXFmA9nVU/DmuVFoo3gZ
-         4Tyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488842; x=1798093642;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
-        b=fKXvt6XbnYRUYYOjfH47TXjQtnFYOU45PHGbMuv4my1N/GOlnOFD5zzcMwI0EkEKUY
-         rBbLAbLzL2S95MAwWuFTHD4b0fluB1qMwKGh3ozsFl2hwS1+P5onuJDtiuwhvd5HxJF0
-         cNXEWrP3dwnAZ7uwRGFH57sT9mhYxQVPCK71Bknh1nSmHJcF75jaEnhCpvSlycI12Fa3
-         IF2qQPOiZEqALtpbad8+IRry2egzWJ7UxAh+MgBaaRfU03/MAquRvSt1+vSiU5Gmn6d5
-         RZ0aBHOa3i2SHXfy2RqyvlZBHE7oSTIC2P4VOJ/rkeNYv4VdHfoczoT1sZvhKm2QurVS
-         1CNA==
-X-Forwarded-Encrypted: i=1; AL+hErEnXLZcrrktgnj5qt4ehosEb9WL+CDfP6QKbmBHWu7lbF+rFI179jVburaMVu8EGIqjgV+6ibP5RsHFeEgy3w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIaaoSAlZIe1wrvAYv5b0ZJ4I/GbYMy/Ou9fsWbMgkHRkvtgLC
-	Afp/Gd2UT0zYGf+GXS7bFFh9K2fjjm9EzAvNpHclyOxo6fsFVzJHKNJb3wZyfbjtrcnJNj0C0K3
-	pYGPkazA5ebJQUFr8J9ALPI+NN9qjnUIDBBbujE+N
-X-Gm-Gg: AZFdTZfDwoojX7795IDPHQ+k3jWqzkq1/nbkUz7lEe0aFF6K+iFgkGN/ree6031jsdt
-	rLw5zY6+49nya579DM6aIETuP3J58nRPfZuMJNlAH+z4mLZT+5zgLheTfQ3eb6+DNCcmcZzWG9S
-	tpK+NHmY0mL3qq50VGfsgagiSa5+PbEgX1ZaCBasPCtkzXiaNSaId9fG/KfkX/Siq7kv8VCBx2g
-	N+I4o3dYV5ix3HgDTi6qAq9GbTYaDw4G8TzfOi8oQsmYPR/A66BtMcwfhV01U/oBHokHzSzx1Dk
-	ms0A/kpBG5r9/LDwL8lKT4F2LQoqSVEhGSeGCQJ/TvJeLeulhKRzzKJzObVB156Bgfo89H6Pz4j
-	Gdn3mvoGXBY5GJlDIltkKKpvdVGWz4gZ38fFY3d5jIbjXzqqeZlzPekGregvClGz7lvllLCsoa8
-	804rd4QX3K62VaF6w1yZ3PduamdSyuyb1BIGmvZG+eg01Fz6+6X3ARp9jaBqUUT5G1kMT/
-X-Received: by 2002:a05:622a:5592:b0:560:2907:1a80 with SMTP id
- d75a77b69052e-5604a1c03d2mr7489861cf.8.1797488841892; Wed, 16 Dec 2026
- 22:27:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=uos.ac.kr header.i=@uos.ac.kr header.a=rsa-sha256 header.s=spamsniper-2026 header.b=Gq2X2pvn
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=uos.ac.kr;
+	s=spamsniper-2026; t=1797489460;
+	bh=vuAyXqamd/lawvcfXkzQnBBbe3zdDIvbpuwXoKCh2ss=; l=4704;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=Gq2X2pvn6gIRIYJdhE1P1EDvTTmrx6EKzQGZ/WzRjTRH/56KSKbSaTT+I6KVDsiAs
+	 3S0RyY8uP7ZUEXVciGvY6DnQLuE+l6SmBmsJlweK/3+7p6MQRt9Z3WJ4r05083NXnm
+	 O9nqe+Nnb/SZzdEcA6wxbXuiNkhs1iX9ngvQYTig=
+Received: from unknown (HELO localhost.taild276f1.ts.net) (love09010224@uos.ac.kr@1.242.174.244)
+	by 203.249.96.38 with ESMTP; 17 Dec 2026 15:37:40 +0900
+X-Original-SENDERIP: 1.242.174.244
+X-Original-SENDERCOUNTRY: KR, South Korea 
+X-Original-MAILFROM: love09010224@uos.ac.kr
+X-Original-RCPTTO: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com,
+	gurchetansingh@chromium.org,
+	olvaffe@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	simona@ffwll.ch,
+	mst@redhat.com,
+	eperezma@redhat.com,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+From: Seojin An <love09010224@uos.ac.kr>
+To: David Airlie <airlied@redhat.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
+	Chia-I Wu <olvaffe@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Eugenio Perez Martin <eperezma@redhat.com>,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 RESEND] drm/virtio: bound execbuffer commands to control queue size
+Date: Thu, 17 Dec 2026 15:37:31 +0900
+Message-ID: <20261217063731.14404-1-love09010224@uos.ac.kr>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,91 +88,108 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214030448.2826328-1-souravpanda@google.com>
- <20261214030448.2826328-6-souravpanda@google.com> <sashiko-outbox-269889@kernel.org>
-In-Reply-To: <sashiko-outbox-269889@kernel.org>
-From: Sourav Panda <souravpanda@google.com>
-Date: Wed, 16 Dec 2026 22:27:10 -0800
-X-Gm-Features: Aa3M54orp5QOt8cXYMSLfbyz80qV50ZkBHz-7r9iUZnkxdxb27Geko1w64Ont68
-Message-ID: <CANruzcQFt3U5emrAM5fDN840sO7Jdp6iR5A4uJrJO7TysKSnYQ@mail.gmail.com>
-Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
-To: sashiko-reviews@lists.linux.dev
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz, 
-	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 7:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] vfs: vfs_fallocate() enforces hosting fs s_maxbytes on
->   character devices
-> --
->
-> commit 6d13bf4529f92542a200a3e47ccb0d1a3df67cb7
-> Author: Sourav Panda <souravpanda@google.com>
->
-> vfs: allow fallocate() on character devices
->
-> This commit allows character devices to pass the file type check in
-> vfs_fallocate() so drivers such as device-dax can implement ->fallocate()=
-.
->
-> > diff --git a/fs/open.c b/fs/open.c
-> > index bb484b07390ac..95ae2d2c1f075 100644
-> > --- a/fs/open.c
-> > +++ b/fs/open.c
-> > @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff=
-_t offset, loff_t len)
-> >       if (S_ISDIR(inode->i_mode))
-> >               return -EISDIR;
-> >
-> > -     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
-> > +     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
-> > +         !S_ISCHR(inode->i_mode))
-> >               return -ENODEV;
-> >
-> >       /* Check for wraparound */
->
-> [Severity: Medium]
-> Should vfs_fallocate() enforce inode->i_sb->s_maxbytes on character
-> devices?
->
-> Right after this check, vfs_fallocate() rejects requests where offset + l=
-en
-> exceeds inode->i_sb->s_maxbytes with -EFBIG.  For a character device node=
-,
-> file_inode(file)->i_sb is the hosting filesystem's superblock rather than
-> the device itself, even in drivers like dax_open() that redirect f_mappin=
-g.
->
-> If a device-dax node lives on a filesystem with a smaller s_maxbytes (suc=
-h
-> as 1 KiB-block ext2), mmap() still allows mapping above that limit via
-> file_mmap_size_max(), but madvise(MADV_REMOVE) or fallocate() on those
-> ranges will fail with -EFBIG before reaching the driver.
->
-> Character devices without ->fallocate() will also return -EFBIG instead o=
-f
-> -EOPNOTSUPP for offsets past the hosting filesystem's s_maxbytes.
->
-> Restricting the s_maxbytes check to regular files would leave device
-> capacity checks to the driver.
+DRM_IOCTL_VIRTGPU_EXECBUFFER accepts a user-controlled command size and
+copies the command with vmemdup_user(). For a vmalloc-backed command,
+virtio-gpu maps each page to one SG entry, then adds a request and response
+entry before submitting the chain to the control virtqueue.
 
-That no longer applies in upcoming v2.  Following Christian's review
-it goes back to letting through only character devices that implement
-fallocate(), so the others get -ENODEV before this check. See:
+With indirect descriptors negotiated, the driver accounts for the chain as
+one free ring descriptor. An unprivileged render client can therefore
+submit more SG entries than the device Queue Size. A sufficiently large
+split-ring command wraps the indirect table's u16 next index. The device
+then consumes a chain different from the one constructed by the driver.
 
-https://lore.kernel.org/linux-mm/20261214-punkrock-befruchten-wahlgang-bd0d=
-71b822a2@brauner/
+Reject command sizes whose vmalloc page count plus the fixed request and
+response exceeds the actual control Queue Size. This execbuffer check does
+not depend on the ring layout and applies to both split and packed
+virtqueues. The driver creates one command SG entry per page even when
+adjacent pages are physically contiguous. Read the queue size inside a
+drm_dev_enter()/drm_dev_exit() section so device unplug cannot free the
+virtqueue during the lookup.
+virtio_gpu_queue_ctrl_sgs() takes a separate lifetime reference for the
+later queue operation.
 
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214030448.28=
-26328-1-souravpanda@google.com?part=3D5
+Perform the size check before command copy, object reservation, fence
+allocation or queue publication. Oversized execbuffers then cannot reach a
+pre-existing error path where virtio_gpu_queue_ctrl_sgs() warns when
+virtqueue_add_sgs() fails, advances sequence and pending-command state, and
+returns success.
+
+In a no-vIOMMU QEMU/virgl guest, the malformed chain let a render client
+substitute RESOURCE_ATTACH_BACKING and obtain guest physical read/write.
+The client then gained initial-namespace uid/euid 0. On a 256-entry control
+queue, 254 command pages continue to complete and 255 pages return E2BIG.
+
+AI tools assisted the source audit, reproducer construction and patch
+drafting.
+
+Fixes: 5edbb5608256 ("drm/virtio: fix ring free check")
+Reported-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Link: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
+Reported-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
+Link: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
+Suggested-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Suggested-by: GEONWOO HAN <gunwoo9643@uos.ac.kr>
+Cc: stable@vger.kernel.org
+Signed-off-by: Seojin An <love09010224@uos.ac.kr>
+---
+Changes in v2:
+- Keep this change in virtio-gpu. Maintainer review concluded with no
+  virtio-ring change for now.
+- Clarify that the driver-side limit covers split and packed virtqueues.
+- Protect the control-virtqueue size lookup with
+  drm_dev_enter()/drm_dev_exit() so it cannot race virtqueue teardown
+  during device unplug.
+
+v1: https://lore.kernel.org/all/20261126080044.2898223-1-love09010224@uos.ac.kr/
+
+tools/virtio exercises virtio_ring, not virtio_gpu_execbuffer_ioctl(), so it
+does not cover this driver-side check. A rejection test in that harness would
+instead test the core rule that maintainers chose not to add for now. The
+Queue Size boundary and exploit-negative case were tested in a QEMU
+virtio-gpu guest.
+
+ drivers/gpu/drm/virtio/virtgpu_submit.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
+index 6580ece658704..64d585bfdf626 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_submit.c
++++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
+@@ -482,7 +482,10 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
+ 	u64 fence_ctx = vgdev->fence_drv.context;
+ 	struct drm_virtgpu_execbuffer *exbuf = data;
+ 	struct virtio_gpu_submit submit;
++	u64 command_sgs;
++	unsigned int max_sgs;
+ 	u32 ring_idx = 0;
++	int idx;
+ 	int ret = -EINVAL;
+ 
+ 	if (!vgdev->has_virgl_3d)
+@@ -491,6 +494,20 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
+ 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
+ 		return ret;
+ 
++	/*
++	 * The command contributes one SG entry per vmalloc page in addition
++	 * to the fixed request and response entries.  Virtio requires both
++	 * direct and indirect descriptor chains to fit the device queue.
++	 * Reject oversized commands before copying or queueing them.
++	 */
++	command_sgs = DIV_ROUND_UP((u64)exbuf->size, PAGE_SIZE);
++	if (!drm_dev_enter(dev, &idx))
++		return -ENODEV;
++	max_sgs = virtqueue_get_vring_size(vgdev->ctrlq.vq);
++	drm_dev_exit(idx);
++	if (max_sgs < 2 || command_sgs > max_sgs - 2)
++		return -E2BIG;
++
+ 	if (exbuf->flags & VIRTGPU_EXECBUF_RING_IDX) {
+ 		if (exbuf->ring_idx >= vfpriv->num_rings)
+ 			return ret;
+-- 
+2.43.0
+
