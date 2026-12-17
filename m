@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502789;
-	b=yr/00Ep7anuifeC7ONEokP6GkBJswR4Sx97rsiK15+xMir1Q8zJduAJMO3PKL6EN1fVz
-	 lmXvfIbmPaQpZroW4QMZEVN4TKBzA5VRlskoauN1IXBlAPy9/B9XMZ2o7ob71lbmaSR4a
-	 RDv4WxriioLt/ztE2RjQaszPt9Fg9UBtd2e1fxnrY632+Fu5uy5rNim7FhbXfBLckenRL
-	 5gw/wSB2n05/zbiPP8FhppicPXWhEQq4GXxdlGIT46tALvfojSIlcgbNiEC4gwKBEEgvX
-	 kWyULi/J0xVB2zowr4r4Ga0mHCwHl4OemrRRu+FiVehn3uGHINLxnBmZbvhPx7oz5jg==
+	t=1797502791;
+	b=WwAmDcfB5iwPQ1EROA4kBtFVsRWiGy741FgTDqsqB9QD7/U448bH9HF9QRRSg/S6j1Ym
+	 1J+cXlJjv5c8KIUZyRiXZHlClqDvmIvAqnIb47TflHxXRzdaV0A5UkcfVVrnircOlCxO1
+	 hlSBM9Dj3PXlJ/qlx16g1mxBVU0BMfNMGRCVwIMp1ZDGTTwps2hjwJy+Cx80JGSLhJLsf
+	 XTzpEOmhPiywUQF3XSJPl+N7fT9Jjq8vP0pW8ZVcUHpKj+Ipkf2Ku5attIYWFlefafEFH
+	 T4Xyvzypp2j+CHXHFtRNuuAeEhCiBWGdTuqYHyG/t4HPkpyPOosmkanhkiPx3vVDrAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797502791;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HBU+mtcNOWJdYLGlVr7GpkLM5n+dnL6WX28jsA5F0NA=;
-	b=FnZjSLb5FOq7vbcpJkWMg0Zi8ccyKcXZxnwi1yxV8FBlDWkqMBBSThQLSYXVEnNV6tLl
-	 VtSKZeVpc6ysThteJa2qC2o4deLCmvJSdyvnn4dovnxBwr9zkz11rkgP3JKWUuXR6Ripu
-	 DgmXhniedAgFIxf1eiuK4S60b4zvL1NmAFkgZNs4Q7NFSYKvHposMKsOcgF6DFCXsOS5b
-	 IswyiAsf67HeMANS4ACnyDEg36XE0kignqyGkomIoODJbIDZDBBlgw9IsQ2AAn5Uf/sSI
-	 7GDRmGjchrlEYe09Ah7Si1M2mi1omQk8AHgnJjucpjBqglVpRVCeIT1K7d/kc4XTkvw==
+	bh=eqDxHnd8hlTJoShdMn0rDk4eQou1fM0ChHZnuuYujYQ=;
+	b=WLA3pzW8PYD6k8+++9I461tCcALodwhamInsepg3tey9nPOqJ2K3VBN9i2/l6x3GCht7
+	 W0H9m8lChj0oIa1FUMxjD69TNqS0CHPvvYF+OLSC3tPM5/y3jfn6XC9gu4XehE8Wc1JjF
+	 2BLG21kA5tJbrVaL6N33pQwqxzwakYhJZaZVGDumDNLi0T5WiDCrle26bH4BSmKhtD6MT
+	 9ynfhPBJ/I1F1l1oDc49qJe+/Wybliy4SPn2LJlA5SgpjUOF24qYI/vVwdRy8Hh9tAxp8
+	 /2ucJS7txn7tF2OWL8vljos43sj/+sEiyf4mVXjIYObbjeL4QzBW4HaolpQ+lzKYFPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHalDK0h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTke6d0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999FC606A697;
-	Thu, 17 Dec 2026 10:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B38606A68C;
+	Thu, 17 Dec 2026 10:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHalDK0h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC1E1F00936;
-	Thu, 17 Dec 2026 10:19:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTke6d0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B005C1F01565;
+	Thu, 17 Dec 2026 10:19:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797502789;
-	bh=HBU+mtcNOWJdYLGlVr7GpkLM5n+dnL6WX28jsA5F0NA=;
+	s=k20260515; t=1797502790;
+	bh=eqDxHnd8hlTJoShdMn0rDk4eQou1fM0ChHZnuuYujYQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dHalDK0hKYspl/8TYC0SMHP0y5GjbITtHRohBGzgInRsDrusfzY9rbQCg5ygpLYLr
-	 Gt3WzQJMdZ3O9nMmm+JNFwQS53oE5iOjGF3MYytLJPvcVU58Q+QH7eoSF06iQFZCc0
-	 k0CRwuX+4gwEAEZ69d0JTv6dIvX70OIP/02ckWsVP02aPng3HrzPrOtjtaQpQ2jzWo
-	 Pk7+RPNbHVifxAzW/yPWug9Ha/HkWD6CsNADFfO5d0Zi3AhtFiNFyablP6qbZ0zJKZ
-	 WpWh6H7v0LHMouawhpKxhvIHRMHSeaOw2XWOwFRFV7KFb1jv83M3oK0YiiDUWH5j+j
-	 kSiuTKdOSHTLg==
-Message-ID: <sashiko-outbox-274980@kernel.org>
+	b=YTke6d0k6Sw7F68mH9DOepMo+NC9F7orEujiMjqN5Wt76t+/fweR0ZqFrPNquppGg
+	 CM97THd20p36K+qfooDLcrepp5IzR8C59C3BhaD0t8m2sgHdmZpwsxqp8BNg96b8Yd
+	 NibluZn8zYrW/CNrMkSehp7wIodti1Mx0VYLUqS+V0CsbacnZL/1BchkyOA3h0s3Df
+	 MyHkTogxhiMNmayeNDz3iSG5GUpQzeC0uhSjm5BenKX/hS51uV0Pt+Z3ZnE8s2jDXA
+	 Ie64Bl4xgs76g3FFY/qakqEVqy1Qrz0kUL4CRAFFk54TAQNtgF1siNChPAtiRLPlTh
+	 dnuq6SKTC3B0g==
+Message-ID: <sashiko-outbox-274981@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/40] nitro_enclaves: Add NE_ADD_MEMORY_REGION
+Subject: Re: [PATCH v2 09/40] nitro_enclaves: Document the memory pool
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Graf" <graf@amazon.com>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Arnd
  Bergmann" <arnd@arndb.de>
@@ -54,9 +54,9 @@ Cc: "The AWS Nitro Enclaves Team" <aws-nitro-enclaves-devel@amazon.com>, "Jonath
  Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Mike
  Rapoport" <rppt@kernel.org>, diapop@amazon.com, mancio@amazon.com, mknaust@amazon.com, nh-open-source@amazon.com, kvm@vger.kernel.org, virtualization@lists.linux.dev, linux-mm@kvack.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <8ccef6a5623092198c5137b7d82f401f2180879f.1797067767.git.graf@amazon.com>
+In-Reply-To: <09a17f1e7bfdde1a19c3bab16b730cb22e6f29f8.1797067767.git.graf@amazon.com>
 References: <cover.1797062402.git.graf@amazon.com>
- <8ccef6a5623092198c5137b7d82f401f2180879f.1797067767.git.graf@amazon.com>
+ <09a17f1e7bfdde1a19c3bab16b730cb22e6f29f8.1797067767.git.graf@amazon.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -68,233 +68,101 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 10:19:47 +0000
+Date: Thu, 17 Dec 2026 10:19:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] nitro_enclaves: uncapped GFP_KERNEL array in
-  ne_add_memory_region_ioctl()
-- [Medium] nitro_enclaves: missing FMODE_ATOMIC_POS in
-  ne_contig_create_file()
-- [Medium] nitro_enclaves: unaccounted bounce buffer in
-  ne_contig_write_iter()
-- [Medium] nitro_enclaves: dropped non-highmem fast path in
-  ne_write_span()
-- [Medium] nitro_enclaves: per-write 256 KiB kvmalloc churn in
-  ne_contig_write_iter()
-- [Low] nitro_enclaves: mix cleanup.h and gotos in
-  ne_add_memory_region_ioctl()
-- [Low] nitro_enclaves: signed %lld for u64 in
-  ne_add_memory_region_ioctl()
+- [Low] docs: nitro_enclaves: cma=3D requires CONFIG_DMA_CMA, not neither
+  option
+- [Low] docs: nitro_enclaves: NUMA check depends on CPU pool, not
+  enclave cores
+- [Low] docs: nitro_enclaves: arm64 hugepage list omits 2 MiB and 1 GiB
+  sizes
 --
 
-commit f320dedbaf47fb563c0fb2995054b3410b90661b
+commit 1accf01cd25de4ff08482aa5d27fb1a4b8793142
 Author: Alexander Graf <graf@amazon.com>
 
-nitro_enclaves: Add NE_ADD_MEMORY_REGION
+nitro_enclaves: Document the memory pool
 
-This commit adds the NE_ADD_MEMORY_REGION ioctl to donate a private
-NE_ALLOC_MEMORY allocation to an enclave and updates ne_contig_write_iter()
-to copy user data through a bounce buffer while serializing writes against
-donation with mem->lock.
+This commit adds a "Memory pool" section to
+Documentation/virt/ne_overview.rst describing CMA reservations, the
+NE_ALLOC_MEMORY and NE_ADD_MEMORY_REGION ioctls, private vs. shared
+allocations, and allocation lifetime.
 
-> diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nit=
-ro_enclaves/ne_misc_dev.c
-> index fa4ab67a8d10e..3aa63c09434ed 100644
-> --- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-> +++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-
-[ ... ]
-
-> @@ -3191,49 +3255,40 @@ static int ne_contig_mmap_prepare(struct vm_area_=
-desc *desc)
->  static int ne_write_span(void *arg, struct page *page, u64 off, u64 len)
->  {
->  	struct ne_write_ctx *ctx =3D arg;
-> -	size_t n =3D 0;
-> +	u64 n =3D 0;
-> =20
-> -	if (!IS_ENABLED(CONFIG_HIGHMEM)) {
-> -		n =3D copy_from_iter(page_address(page) + off, len, ctx->iter);
-> -	} else {
-> -		while (n < len) {
-> -			u64 pos =3D off + n;
-> -			size_t this;
-> -
-> -			this =3D min_t(size_t, len - n,
-> -				     PAGE_SIZE - (pos & ~PAGE_MASK));
-> -			this =3D copy_page_from_iter(page + (pos >> PAGE_SHIFT),
-> -						   pos & ~PAGE_MASK, this,
-> -						   ctx->iter);
-> -			if (!this)
-> -				break;
-> +	while (n < len) {
-> +		u64 pos =3D off + n;
-> +		size_t this =3D min_t(size_t, len - n, PAGE_SIZE - (pos & ~PAGE_MASK));
-> =20
-> -			n +=3D this;
-> -		}
-> -	}
-> +		memcpy_to_page(page + (pos >> PAGE_SHIFT), pos & ~PAGE_MASK,
-> +			       ctx->src, this);
-> =20
-> -	ctx->copied +=3D n;
-> +		ctx->src +=3D this;
-> +		n +=3D this;
-> +	}
-> =20
-> -	return n < len ? -EFAULT : 0;
-> +	return 0;
->  }
-
-[Severity: Medium]
-Why drop the !IS_ENABLED(CONFIG_HIGHMEM) fast path here?  On 64-bit x86 and
-arm64 hosts where CONFIG_HIGHMEM is disabled, this splits every contiguous
-CMA span into 4 KiB memcpy_to_page() calls while holding mem->lock.
-
-memcpy_to_page() also invokes flush_dcache_page() on every page, which on
-arm64 is an out-of-line exported call touching folio flags.  Keeping the
-!IS_ENABLED(CONFIG_HIGHMEM) branch with a single memcpy() into
-page_address(page) + off avoids that overhead on 64-bit hosts.
+> diff --git a/Documentation/virt/ne_overview.rst b/Documentation/virt/ne_o=
+verview.rst
+> index 223ee7fdec51b..4c4b7febaff0a 100644
+> --- a/Documentation/virt/ne_overview.rst
+> +++ b/Documentation/virt/ne_overview.rst
 
 [ ... ]
 
-> @@ -3265,13 +3332,61 @@ static ssize_t ne_contig_write_iter(struct kiocb =
-*iocb, struct iov_iter *from)
->  	if (pos >=3D mem->size || count > mem->size - pos)
->  		return -EFBIG;
-> =20
-> -	rc =3D ne_walk_allocs(mem, pos, count, NE_WRITE_SPAN_PAGES, ne_write_sp=
-an,
-> -			    &ctx);
-> +	bounce =3D kvmalloc(min(count, NE_WRITE_CHUNK_SIZE), GFP_KERNEL);
-> +	if (!bounce)
-> +		return -ENOMEM;
-> +
-> +	while (done < count) {
-> +		size_t this =3D min(count - done, NE_WRITE_CHUNK_SIZE);
-> +		struct ne_write_ctx ctx =3D { .src =3D bounce };
-> +		size_t got, copied;
-> +
-> +		got =3D copy_from_iter(bounce, this, from);
-
-[Severity: Medium]
-Should this bounce buffer be allocated with GFP_KERNEL_ACCOUNT?
-/dev/nitro_enclaves is mode 0660, so a non-root user with access can stall
-concurrent write() threads in copy_from_iter() (for example via userfaultfd
-or FUSE) and pin 256 KiB of unaccounted kernel memory per thread outside
-memcg limits, even on an already-donated descriptor.
+> @@ -124,3 +125,79 @@ online when the device was probed. A node the pool h=
+olds nothing on
 
 [ ... ]
 
-> +		rc =3D mutex_lock_killable(&mem->lock);
-> +		if (!rc) {
-> +			if (mem->donated)
-> +				rc =3D -EPERM;
-> +			else
-> +				rc =3D ne_walk_allocs(mem, pos + done, got,
-> +						    NE_WRITE_SPAN_PAGES,
-> +						    ne_write_span, &ctx);
-> +
-> +			mutex_unlock(&mem->lock);
-> +		}
-
-[Severity: Medium]
-Can concurrent write() calls on a shared or duplicated ne-mem descriptor
-race on file->f_pos and overwrite each other?
-
-ne_contig_create_file() sets FMODE_PREAD | FMODE_PWRITE without
-FMODE_ATOMIC_POS, so file_needs_f_pos_lock() returns false and ksys_write()
-reads and updates file->f_pos without holding f_pos_lock.  Because mem->lock
-is only held per 256 KiB chunk, two concurrent write() calls can sample the
-same starting offset, interleave chunks, corrupt the enclave image, and race
-on file->f_pos updates.  Setting FMODE_ATOMIC_POS in ne_contig_create_file()
-enables VFS f_pos_lock serialization.
-
-[ ... ]
-
-> +	kvfree(bounce);
-
-[Severity: Medium]
-Does allocating a 256 KiB bounce buffer with kvmalloc() on every write()
-cause vmalloc fallback churn on fragmented hosts?
-
-NE_WRITE_CHUNK_SIZE is an order-6 allocation, and kmalloc_gfp_adjust()
-strips __GFP_DIRECT_RECLAIM for sizes above PAGE_SIZE, so fragmented parent
-hosts fall back to vmalloc() and vfree(), triggering vmap lock contention
-and periodic cross-CPU flush_tlb_kernel_range() shootdowns during image
-writes.  A 256 KiB chunk also exceeds typical L1d cache size (32-64 KiB) so
-copy_from_iter() evicts early lines before ne_write_span() reads them, and
-re-entering ne_walk_allocs() per chunk repeats bsearch() over mem->allocs.
-Capping the chunk to a low-order L1-sized kmalloc (such as 16-32 KiB) avoids
-the vmalloc fallback and TLB shootdowns.
-
-[ ... ]
-
-> @@ -3596,11 +3714,195 @@ static int ne_alloc_memory_ioctl(struct ne_encla=
-ve *ne_enclave,
-> +	phys_contig_mem_regions.regions =3D kvzalloc_objs(*phys_contig_mem_regi=
-ons.regions,
-> +							mem->nr_allocs);
-> +	if (!phys_contig_mem_regions.regions) {
-> +		rc =3D -ENOMEM;
-> +
-> +		goto free_contig_region;
-> +	}
-> +
-> +	for (i =3D 0; i < mem->nr_allocs; i++) {
-> +		struct ne_contig_alloc *alloc =3D &mem->allocs[i];
-> +
-> +		rc =3D ne_merge_phys_contig_memory_regions(&phys_contig_mem_regions,
-> +							 page_to_phys(alloc->page),
-> +							 (u64)alloc->nr_pages << PAGE_SHIFT);
-> +		if (rc < 0)
-> +			goto free_regions;
-> +	}
-> +
-> +	if ((ne_enclave->nr_mem_regions + phys_contig_mem_regions.num) >
-> +	    ne_enclave->max_mem_regions) {
-
-[Severity: Medium]
-Should phys_contig_mem_regions.regions be bounded by the remaining region
-slots and allocated with GFP_KERNEL_ACCOUNT | __GFP_NOWARN?
-
-Unlike ne_set_user_memory_region_ioctl(), this allocates up to 4 MiB of
-unaccounted GFP_KERNEL memory for the full mem->nr_allocs and merges every
-run before checking max_mem_regions.  Repeated rejected calls on a large
-fragmented allocation can repeatedly trigger multi-MiB unaccounted vmalloc
-and vfree cycles while holding ne_devs.lock and enclave_info_mutex.
-
-> +		dev_err_ratelimited(ne_misc_dev.this_device,
-> +				    "Reached max memory regions %lld\n",
-> +				    ne_enclave->max_mem_regions);
+> +Enclave memory must be physically contiguous, in chunks of at least 2 Mi=
+B,
+> +and, for an enclave whose cores all sit on one node, on that node. It has
+> +traditionally come from hugetlbfs [2], which provides the hugepage sizes=
+ the
+> +architecture has -- 2 MiB and 1 GiB on x86, and 32 MiB, 512 MiB or 16 Gi=
+B on
+> +arm64 depending on the page size -- and needs the hugepage count managed=
+ out
+> +of band.
 
 [Severity: Low]
-ne_enclave->max_mem_regions is u64, so this should use %llu instead of %lld.
+Does this arm64 list omit 2 MiB and 1 GiB hugepages?  Per
+Documentation/arch/arm64/hugetlbpage.rst, arm64 supports 2 MiB hugepages
+on 4K, 16K, and 64K base page sizes and 1 GiB on 4K and 16K, in addition
+to 32 MiB, 512 MiB, 16 GiB, and 64 KiB.
 
 [ ... ]
 
-> +	scoped_guard(mutex, &mem->lock)
-> +		mem->donated =3D true;
-
-[ ... ]
-
-> +free_regions:
-> +	kvfree(phys_contig_mem_regions.regions);
-> +free_contig_region:
-> +	kfree(ne_contig_region);
-> +
-> +	return rc;
-> +}
+> +Reaching a reserved area takes CONFIG_DMA_CMA, which NITRO_ENCLAVES sele=
+cts,
+> +so the driver always has it. numa_cma=3D and cma_pernuma=3D need
+> +CONFIG_DMA_NUMA_CMA on top of that, which a host with more than one onli=
+ne
+> +node enables to name the node a reservation lands on. cma=3D needs neith=
+er, so
+> +on a host with one online node the driver's own select is the whole
+> +requirement.
 
 [Severity: Low]
-ne_add_memory_region_ioctl() mixes cleanup.h helpers (CLASS(fd, f) and
-scoped_guard()) with goto-based error unwinding and three separate kvfree()
-calls for phys_contig_mem_regions.regions.  Per Cleanup API conventions,
-this new function should either convert ne_contig_region and
-phys_contig_mem_regions.regions to __free() cleanup or use explicit
-fdget()/fdput() and mutex_lock()/mutex_unlock() with goto throughout.
+Does "cma=3D needs neither" contradict CONFIG_DMA_CMA being required for
+cma=3D?  early_cma() in kernel/dma/contiguous.c is the sole parser for cma=
+=3D,
+and kernel/dma/Makefile builds contiguous.o only under CONFIG_DMA_CMA.
+
+Saying cma=3D needs neither also conflicts with the rest of the sentence
+pointing to the driver's select of CONFIG_DMA_CMA; cma=3D only omits
+CONFIG_DMA_NUMA_CMA.
+
+[ ... ]
+
+> +It returns a file descriptor for the allocation. For an enclave whose co=
+res
+> +all sit on one node the ioctl refuses any other node, so name the same n=
+ode
+> +here and in NE_ADD_ANY_VCPU. An enclave built out of a pool that spans n=
+odes
+> +has no node of its own and takes memory from any of them.
+
+[Severity: Low]
+Does NE_ALLOC_MEMORY really check where the enclave's cores sit rather than
+whether the CPU pool sits on one node?  ne_create_vm_ioctl() copies
+ne_enclave->numa_node from ne_cpu_pool.numa_node once at creation, and
+adding vCPUs never updates it.
+
+Because ne_alloc_memory_ioctl() checks only ne_enclave->numa_node, an
+enclave whose cores all sit on one node inside a multi-node CPU pool still
+has NUMA_NO_NODE and can allocate memory from any node.  The opening
+sentence of this section has the same wording.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797062402.gi=
-t.graf@amazon.com?part=3D8
+t.graf@amazon.com?part=3D9
