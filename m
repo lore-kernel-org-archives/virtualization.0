@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503530;
-	b=PISAezHL1hvE7rEwbnutiQgTwxMe1kMxyoJYZ//3dSqOinEfi9QiptHksaiV1uhYr3dx
-	 i81I5CZYPov/ozf/3Smbp59hGFB62KiGGrTtuo9j25047Ef5rZPSGYr3urIadlY7fp7mQ
-	 9N29CmRfR/aBLj746y6WRWEH92AG0nhYvenlUtP/1VGPfg5Q/yneCDr5xZZgg7jxCAIme
-	 UIajy5Hq7kqII4C8G5svwJN/E1lyiOz5MILtkV0GOpT3SewznjiSSVwOp3IsCHOVy5Iii
-	 Tzk+E54iMMDSRblhtbOTot7lVYE85ACQavkieZrxCUygKj+vTLBwfjNxNfQGyfUTt6w==
+	t=1797503679;
+	b=B1V9I1TJV6SzcuiV9nswjm2zp+p9E0AFRlc+BQJo4RAh4S4MaiiX9fK8Sft+Dy1cotPH
+	 mk5I2OQGg6e4TvUO/6qI7t8yiOVX9Qwxj1yunXocIA4KDk0D8YdeYvVrWUSnpo9JlOikf
+	 LcItQ/1zeAACunkdF+KpQNEGCboMXi6dvX8PHYaLj/23OoFq6+NOI3RAOLvAIAYQ7Z8HB
+	 +u/V/TPyqBtFJFD5XR17hfUuqSBwNFg8Y4J1kyOHHNfsxpJ/XTjkXHQ/ufy5lx+MA7vZg
+	 O5+ytZ0C7L/ABjIjOnQP1829uNzLQqA6jD0oeWS0lNSJSxlywsTr6OcklEQSNXkZiuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503679;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GQOMN9EVvhoR4yxTSpzU/hJV7EqMgnWF1Q56wNE6fyM=;
-	b=ES2qytgeOkvtoS2r+Jr4Lh+V2xCh1i46Az6IrpNhDxl/sQsrPi9+vMtAKd8Iet+TGJes
-	 +t8fe4/Kf2zMELmyRtBqBd932F1WvBb2862/Dp3cFraSrVs7kKw/M3Zwc9/uLtcqXR0Z/
-	 9Z6sEp5kwx1NWlpjzq3i9oV1zK8ZoxGppcUkilq3AAHG5YALVMtx9S2YvRnEJG7rDOVmJ
-	 bTu/PMvXw0WGW3Okd8PuTtbtEIklupHSHJGwVmk513xknY9P0WahAnSMre/JBsFLQWmbh
-	 eavtXR9yAeHEqpwqi7ecmY+tfdfaCasTS0/h1eQCCO+qMbdcWXfXp9O56YOpwqm/vXg==
+	bh=lfj6AsLIW/HKZ8GZTtr+yOG3na0VybzWvXw6g+PIIqI=;
+	b=4wepSI7JVAUaIw+x5qfg1bY7O8MZMOeV6zhTs90ztysPr9X0k/aaXLzFtcYl2ucf/m6c
+	 q21MsYkxqfuCErh7glsRPY7ZLrcoXsmIg1yhtZLuyHDcoE94fy6egXLZVTeZStSCUd6gb
+	 SWbma75rv0/TGFqv24hAqOIJFumNCthBjCf/O6IicetPgeBtakR1Y/0vgWUR1obZf5LTM
+	 DVTwmE4Y4yaCPabmeyQHggaUqJWYze2+lA2RxrV9A0XbI1Cke8hx/zPHZWRUjYs2ZWBYC
+	 4KpfncysOQmEd3XRp6sBClDRo5aS1XiklBE6YYVI6zTlHhQTg+l0cuAccqjly1QYpAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MISj3wFt;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSr6cZOE;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC4606A32E
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 10:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAC4606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCA2606A31D
+	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 10:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CCA2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MISj3wFt
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso4476685e9.1
-        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 02:32:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSr6cZOE
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ec2361c706so279400f8f.3
+        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 02:34:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503528; x=1798108328; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797503678; x=1798108478; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GQOMN9EVvhoR4yxTSpzU/hJV7EqMgnWF1Q56wNE6fyM=;
-        b=MISj3wFtJmr2kyQ7+hOGgJyjsm/7grWf81sdxoxB8L16F4OHzBX/PeEj/T7adZ+bgY
-         oF5l/Gh0QwjkrD3e2xTOWZxPVt9Bt1QL4skESmyXMBtpDowfHUfJ0o7pWuCIdvpZHSzO
-         UINVrBsr4Wa6lXbVcyg2CAoMnfOnzR689VRBSd1akc5QktWm9P6D5WDlZBgN81Q4IFIc
-         6T13BEescD7+TLNX6ovHkPa7+zSprn6nOaZQ6W5pFxXp0ZAWbvaOsiB3v/dUpM402T8m
-         Uela9Z1D7/Onk+4KnHLX+d8nZv9ISAm2oIElJbqvnuDVUnQY7X/aum6tDMEX4XDZX0/A
-         6d6Q==
+        bh=lfj6AsLIW/HKZ8GZTtr+yOG3na0VybzWvXw6g+PIIqI=;
+        b=lSr6cZOEuFk/gluAyLiU/FuuwjFmRoyJ1HVED7keV6b5CLXk1CkzPBekQwjuzpOurB
+         vrU4UK4NSxZD390Hh1D4hLeU2BDDjp2B1aTCLjgBpojrB9nrRAsNM0TjpEfU72NZINa2
+         e+E5sEFxqLKFGK6tnLsDGlLQyZDaoxj8gT/1i6WXNaonBhgc9y4Z/skeLIYHUYNRMc/m
+         6uLXB6eJKErJVYl9O9WWaeXvRXD8UolBuWKfQXvoGlgJa70Szw9yAcu3EnJkdBAauVzN
+         x3Lfb4TbXj1LvHnhVfUeLmRWWQmxsUH1USW+nlNcF6Arr9gKZ3qmdKRY/Z0Bob2abYMW
+         N/QA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503528; x=1798108328;
+        d=1e100.net; s=20260707; t=1797503678; x=1798108478;
         h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GQOMN9EVvhoR4yxTSpzU/hJV7EqMgnWF1Q56wNE6fyM=;
-        b=Jy9tbbQ3iGYcLLvzqfnlTjLq9LnrS8lzUuQ1LHOPG2uYrEmL7eif5VH71+GRNyUL5l
-         rOVuHzTD7+1KxomV1ktkTtxZxh/Wj2es1cfFHHkib4AILoP7AVDeLS01hUWeRjTc+y2R
-         xrsOPd8Xbaw3qgFebHp2EZ2JFQc/jxE1FgD4KKb1gY5pMZQa6z4J4QzemWwOkQi8Y4Bq
-         DWsRiBZ+bhtPiDvpz6c3pDS8gBMffASa6apNL6him6I2mZ/1l2ZSxWfuKmLJcU1HeBdo
-         QCeipcr2Ys+x5/vdpxA9U+WiGXIx3Nqzcp00Ef8bPLdwWegaCRkfyWAFQ/zrdD7XKMah
-         U75Q==
-X-Forwarded-Encrypted: i=1; AL+hErHrYoQn//NsJDs0ikgO2Whz3gX73rVOmvuwtDQJ0Agq4siXgPJ6OM99fkJbb8WyhrL16EbDKKtgReX7FC0Cfw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG/Fj5GUrBHuG99T31ggOFcwpwW6ZrUHaLCyhepcJQUjIY2sEJ0
-	Mfs16ngvFDTuASHxoM6VmgniYnkOzb762kl7fTme90q7Tz9x9z/O0CvD
-X-Gm-Gg: AZFdTZfJBECUtUFAxjVtCuA9VnuLfxtWc9k/6FQw385mIyCsfmyHOFWt+iSgAiipPY3
-	xYI1xzWN5qKofAYq2E7ZpL9dNhN0ZVHwwyB1bEgM/+xhdh+sUwwa0NwUXyx1SbMBIdrdEdajDtM
-	YJhtF7iFzZ+ETegqGHhcOhEekjep9G8DdvnDV1LA73FlZLnZCzK7gQ9JXB7x3YGIQdIDP5da1Xj
-	hELOfDMXgzpQDmO1eFMgzFyg/K07au8AY/0V7n0dk5dNflEKzO31+q6oYnHI6iV/dFpQ6QLdA7g
-	wxV37ZxCUKXFRwgC4xGxdAzxJDpIBnN44vX8l5RbD5yMkOLLy6/fFgsaVCVsDQz8/rCo4304qNR
-	eHQBt7WdPTC8R6MdljX8Gu5i3tAAtFIganPxtJeMRbWgiTmWQo4w1bQsook/UOtx6AkNsVa9ztD
-	ZWned1ggFnlItTBwvteZT+ShtsI96KF407SOs0rQDzbIM7AGUt1D3bnvu6Nm7O2KGmuqPc0UTZl
-	O4HmFai8rX5nOgWzu3vMKD0TV+jU/TdXnQD6IDWLs5HnRz+giolga4pbIJAW3fu1Odgkfst4X0F
-	3IHlbNoi3w+qfW4gT5s0qLKvdbLF8sLHpIWDTd77Tqz0Bk+ePT3L0J/0q6Lz5jWZek5BWZTCt1c
-	chPzbRdapVjFkSZo1tFkHmlP0ifbaETIh
-X-Received: by 2002:a05:600c:698d:b0:4bd:812a:56e with SMTP id 5b1f17b1804b1-4bd9e069888mr22206545e9.4.1797503527930;
-        Thu, 17 Dec 2026 02:32:07 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm255897575e9.2.2026.12.17.02.32.07
+        bh=lfj6AsLIW/HKZ8GZTtr+yOG3na0VybzWvXw6g+PIIqI=;
+        b=e/YjgsQIxCQOk8fTSP8iyZ1MNYqovllphOPcFNWV2YOcxanUvOwbK4OahnFHvSz06r
+         AcPn3cNOcbPT9NlZ6xFS8/MwOn3V9NWqm+N2vstGm+FjF3Z9RTeDIWaFVmM12M3kY4Di
+         P5aZp/y6bMxeX40Yj/C1bCCqsL1AmL4rmlNjgE6+EW7YZFZdfkNPLN6cJ+4dNOzCo8KR
+         fzL3ZPbZFfCGmlQvAgVPg3285+rYNb6OEotWn2namVHKqKqyXl+EIq6KCUnQAve6WQaD
+         tjtvrYKrlP9075NslXxPoDboJLYzIR5FdfP+RhznJFaJ7ijxtM6TH+b4U+MnthQqLcFs
+         cWgA==
+X-Forwarded-Encrypted: i=1; AL+hErH1WXZSidS7pbGNKwQlgP/mFBzxBpjUdXdD1+ybQX9OEmfqvXXr5TIFgZpxvQrhmKxd6Z+DmtVZiHIgbMdXmw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEtET+QjdrQKeooGVJleEB95CvQIdozWyQ4YnySIN1kj1wCdFox
+	tK0Dxq792TC4kaELswQY/534ld/2u3b5Opi+rPsYqz8zHlrE8HBiYNBM
+X-Gm-Gg: AZFdTZciP3g3XmMPigNcnAEHLbLTPiSeyPXsMyu2D/VDz+WyMSoroLhTZrzpD0iwmAQ
+	uAmgIT84CTBUyaWXWQ2MCZGpPD7ml0UPTJZ7TVyWUTD2Jpk5TuxNgLB8oa4j41qdA4KEAp82o9m
+	lb04VFPsjobM2a3W+bmUqJh15hO/i1pjEJkw1+f468KQCbcc9lGsp4O8I+wX599Oqhr81cv+LnF
+	zw8kKarpul/CMRxMvA65yTwyrctdQYthdJiyOUjuaFRpQ3ZAuTO1Y6ZzNp0l3pd76SgsUnRtnMC
+	3Z9L1OANL7h19TBVUAO+T95z8Xv/Ae8rx6W7jfSw8SMewAZMGiVPah3BzE9w6ZudsrIMRMxtDB1
+	vfhDtxYKovs3j2ZoxYVuTkvnLdgUMIwXp+iSHX+IPD+MkIbWTbQ1G0g5jh2nGgFWw2VGieSUbs6
+	+xifRocDRyDExoEmInvpSbNjieCn5b48f5ut/it2sDGqSeLbnTTobE9drbt4PB5cOqYZopfzRKn
+	JGW03llabiwUCb9WhmNe91PthzzLy4/ZVCNtntxdsrunovsXh1W8DksEGckTQRv6j+AOGvl2PIP
+	G4vY04bXsyQN9FPb5ll7JFXKFQZ9I8tM5xCQ73BfE/XqFbFl7yXaYdXr
+X-Received: by 2002:adf:e004:0:10b0:4eb:4466:be40 with SMTP id ffacd0b85a97d-4ec1d0db526mr1846599f8f.23.1797503677455;
+        Thu, 17 Dec 2026 02:34:37 -0800 (PST)
+Received: from gmail.com ([2a00:1bb8:11c:be97:2f01:d976:1373:7a63])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm14191002f8f.29.2026.12.17.02.34.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:32:07 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:32:06 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
- <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Jiaming Fan
- <fan.jiaming@hotmail.com>, Willem de Bruijn <willemb@google.com>, Yunjian
- Wang <wangyunjian@huawei.com>, Zhao Gongyi <zhaogongyi@bytedance.com>,
- kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX
- packets like sendmsg()
-Message-ID: <20261217103206.556b7e76@pumpkin>
-In-Reply-To: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Thu, 17 Dec 2026 02:34:36 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: Mike Bazov <mikeba@sentinelone.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	bpf@vger.kernel.org,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev
+Subject: Re: [RFC PATCH 0/2] vsock: Let the host load BPF programs into the guest
+Date: Thu, 17 Dec 2026 11:34:28 +0100
+Message-ID: <20261217103431.1027392-1-stjepan.poljak@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215155318.112500-1-mikeba@sentinelone.com>
+References: <20261210185254.555018-1-stjepan.poljak@gmail.com> <20261210213738.GC401640@shajnocz.csb> <DNHN2Z755OUN.2QULFUXG20N3C@gmail.com> <20261215155318.112500-1-mikeba@sentinelone.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -107,69 +105,40 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue,  8 Dec 2026 23:58:38 -0800
-Haishuang Yan <yanhaishuang@cmss.chinamobile.com> wrote:
+On Tue, Dec 15, 2026 at 05:53:14PM +0200, Mike Bazov wrote:
+> Would you be open to supporting externally backed BPF ring buffers,
+> following a similar memory ownership model to Andrea's work, rather
+> than exporting pages from existing maps?
+>
+> The goal is to preserve the existing bpf_ringbuf_* helpers while
+> allowing host userspace to consume events directly, without involving
+> guest userspace in the data path.
 
-> With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-> A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-> e.g. one with a bad virtio-net header, is then retried forever and the
-> TX queue stalls, while on the sendmsg() path tun rejects the same packet
-> and vhost drops it.
-> 
-> Drop it in the batch path too. -ENOMEM still falls back to the single
-> packet path.
-> 
-> Found by code review. Tested with a bad packet followed by a good one on
-> /dev/vhost-net: the queue stalled before, both packets complete after.
-> 
-> Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-> Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-> ---
-> v2:
-> - Drop patch 1, the oversized frame is now rejected in tun [1].
-> - Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
->   vhost_tx_batch() call before the drop (Sashiko).
-> 
-> v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-> [1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-> 
-> The issue was found with the help of an AI coding assistant.
-> 
->  drivers/vhost/net.c | 9 ++++-----
->  1 file changed, 4 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index 4b325e771645..438a0ef11a75 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
->  			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
->  			if (!err) {
->  				goto done;
-> -			} else if (unlikely(err != -ENOSPC)) {
-> -				vhost_tx_batch(net, nvq, sock, &msg);
-> -				vhost_discard_vq_desc(vq, 1, ndesc);
-> -				vhost_net_enable_vq(net, vq);
-> -				break;
-> +			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
+Hi Mike,
 
-There is no point using unlikely() there.
-Not only is it already an error path but the compiler can't actually generate
-a 'fall through' path for the 'likely' case.
-A 'likely' on the !err check higher up would make sense.
+This would cover the data path half of my RFC and I'd be glad to see it
+go this way rather than through map_get_pages. I tried a few variants
+before that one: an earlier version had ringbuf.c hand out the pages'
+physical addresses directly, which was simpler but more intrusive.
+Another used a dedicated virtio device, which in my opinion fits better
+logically than vsock, but needs its own device ID and VMM support.
 
-David
+The RFC suggests the ringbuf protocol needs no changes for a host
+consumer: the host read the records and advanced the consumer position
+directly in guest memory, with the helpers unchanged.
 
-> +				/* Bad packet: drop it, as sendmsg() would. */
-> +				pr_debug("Fail to build XDP buff: err %d\n", err);
-> +				goto done;
->  			}
->  
->  			if (nvq->batched_xdp) {
-> 
-> base-commit: d7125270506fc835861b11c289d2202fea9fc777
+One thing worth settling early is wakeups. irq_work and poll mean
+nothing to a host consumer; in the RFC the host just polled the
+producer position every 100 ms. If the host should be notified, that
+probably belongs in the ownership model from the start. I kept the RFC
+as simple as possible, so I went with polling instead of notifying the
+host.
 
+Happy to review and test on x86-64 once there is something to try.
+Please Cc me when you post the patches.
+
+Thanks,
+Stjepan
