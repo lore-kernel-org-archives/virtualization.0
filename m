@@ -1,82 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797565642;
-	b=df2nR0fPfa0exIhmJtJEp1qRRLv8q94jmCZ0HTjfMmAj3gTsJhn6qDYQwZ4HvqtLkVjI
-	 v2YykQRe8jgPXBrr34zF7b2GLI2YKbLqXHbjXyKoDSuy1I+L6Ib9HDpuN96ihVMmqZ1Ft
-	 eyXgfPIZx8i08l/zC9HhsPPUilfiz9V5pyuAqJKTq1jvX3Bme60z+2AEucK4Ql7KRj7SI
-	 uB4U5tINns4Jrbm4Y5KnoqopwLmFIaqghMCEGIMDe82E18pAowosxxguRDXWQveDnRWCK
-	 ehRqivBKO+yMOmbbO+dEcaGWQMyJZYPwi1mAoXB7yDOmKTyoMJsJZS1k1Fo4FJA3Hsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797565642;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7dPoToi7wqDqD/cLD6+V9OsYASUpbwH1+CIUPKKfxPM=;
-	b=4/2CQlRqgdogOgqilWBRUZhwUKQvaGq9CquBdPQbb8fIuCQtmGjF6qTZDPxb6e3KwHZ8
-	 OFQ6sMx0iGGfYdo7r2FY5Z0gw0w3YS1CN0Yv/P5EgDXcdlmqegupYPA3HCgVQiYsf/Dq+
-	 1yIIWmNK3AWSFAx/ZvHpUAORO9laUi6cK0o6dT7yITQxl5gpo0LzZfazimLvUmlrRXgCv
-	 4aTTKoNh0TxQ4PRRb2Aoenb5OzrVjuzoio9krKI+XuTNK8SmqBk4z3wQffYvhTqwyMl28
-	 VeHHYaUr1e5xjgUF5J2LH3nN+goUbFcYvqHjHnRB4BAXHnlM+eNT2jCDaXcNK9q5ubg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXClp9QP;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797568927;
+	b=TqnFuUMFDc2X5ANMnxWgk/YOJtj4skB2dEaK9JItmrFDTmlxM2LPK+SRQo0iYBC5X85f
+	 6Y0IfnQwMf88woxxs0iXIWmnEGFRlt41fa4fkJVXni3Itzf0OUhSmyAFeiD28K4Ye4C/6
+	 /rmyX5toai7wQspxnA6LenMf7AoSGhLWgIXEoSmppzcOM8b4yaTGS5XFplDsqnVax0UmE
+	 /QoPO+PHjTNahsJMkQtH6bIW5FT5igaiAGNj/ppaO3TF0tTtPHt/uC6SnhVmeqHWT5JTM
+	 y2ieedy2ZwCfim/MZXclhUwwwwUtollMImIhFpsBHRzzfZhKhTvvqUwF6sbqIlL0Q7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568927;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
+	b=4ignZeG5dNlSz9SUaimtBR1VDuYg0hyoCbDgm9v/fjKKsdNBCYfamtJLon8FCGLSQczP
+	 T1FD+xnnMA5n5Rx8HUG1fEvX5p9XfZNIJZNLxbL69ZpfbxH4VfUdQCz/2zFV8kvY3mSXL
+	 pNmLRMRHppP2Ffrx1kwHYYK9kFE6XGdyR/rfgio3OREXGVNqb6dt8+vvIn8xuoWubEj+G
+	 Oiedvk2fzG7onaIi4cZWdZbrvjJe3QL0N6mtvjOl2vPVtbNpQTbi7M+QTsmRw4samEo2r
+	 CgQto3ipYU0xCkJTd/vfWyw0CM8jRdxw5S10zF2es/UlVDzvY6694/wq3wbPZPEFKYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WDdswVs/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842BA606A31D
-	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 03:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842BA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A761B606A31D
+	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 04:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A761B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kXClp9QP
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI0vEt42378589;
-	Fri, 18 Dec 2026 03:47:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=7dPoTo
-	i7wqDqD/cLD6+V9OsYASUpbwH1+CIUPKKfxPM=; b=kXClp9QPE+q9mzWypvRCAS
-	wTeMSiCa47IOBYbM01tqFDlOh0ow3GfgYA/pDkkiAAYom9S5B7d2Vw2nQKkjilPY
-	Hv/1H3hiZvp6yEn5UB34mnjxOk7IIVsEag2FURYZ/z98qwW4ZTddOwN4hzGMjy8X
-	vkHJ048UoJkR5x9qtHhTV77+7Cad7KETgu5RyLUcberq1GSvTEZrXKqEJltf0LAN
-	Sm80BWG1UGtPedDA2PnMngsc+Wv2YFeuShMQPOjlnsqX9DjTD5ZaXc1VvVJ2Mxo8
-	mRXq2yCvsVkgnH/2dgdwMaoRM/OEiCMgdcQWQwiGa5ILRCOplvWKrwn5nWVLqXOg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemx9me-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 03:47:20 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3hAKU1359772;
-	Fri, 18 Dec 2026 03:47:19 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmw5x808s-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 03:47:19 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BI3lI9Q63832450
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 03:47:18 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7E74D5805E;
-	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5464B5805A;
-	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
-Received: from [9.61.249.199] (unknown [9.61.249.199])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 03:47:18 +0000 (GMT)
-Message-ID: <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
-Date: Thu, 17 Dec 2026 21:47:18 -0600
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WDdswVs/
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1ae7fc5681dso3462c88.1
+        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 20:42:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797568926; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eGnzVmiydyiN33ZTrvmoeZLZwpx6xZZvlvZifWiq9UuLb3/k5azEnsaYrOVU8U/piQ
+         QMiqlB/5DW1DGmiO9rVIJNBGSUsobnnZRf5yMV2Kojn/Z67FooXcke8yiR7Prc+RH0f8
+         DLfUA3a+jgxQShNT6bEAIyTYX02QNsY6Xbj6IhRG6sG690etWU+FgAPWRUOyOSzKlSR4
+         jfZzlBEQxjptES2Z95mCV9RUnjIQTXd4NlYXTcVKNud5ybL54ThuynbB+R6BBCPnXWeL
+         W/EvaKWxrr4YTARu3kwiO5IZlnYPAfKcIcCtOBCpQmJyQEH7QUY19CXQcvNaPyjGjeZa
+         LKRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
+        fh=yELvJA7mylfiMC6Cy9C6wjb+IogzwNRFCqgHniUZQz8=;
+        b=Wz0/NSe+KofnDOza9O1CJjgHXiaV/SNo9/7NzG0hXGk6IKmsiKp8BzNUzoz0WY0+lq
+         38c0EhOXgmRQybXuyrI+SMS0VDzCJ9Gc+GsRVEwr4bxZPblLPBqbByVoR9mMjSh5OQ5b
+         Suojw6AOSiTlL6fOV3La7u0+dpwvKQ4dLfbznPVVMA2o679cCbhqRq0Fug8wE949kYS5
+         zScHMIkZItLFXxeH9TFK10/YYB4yp2CwQv2FXSGQbrBmvcwTM08e02xOGM4JlAcMJkEQ
+         9I2485bFA42s+lQRBmhJpRlocwD4nWaMKNRLxUv6MMXyaNaKOeamyXNu4h3TTHvnWx/P
+         c+0Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797568926; x=1798173726; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
+        b=WDdswVs/NZF/lyEJo0bsWgyFCGTtLdjDjKxwI47EF09wsEwQVFYDhI7pcQL1wJbMwV
+         EGjpp8T6jMKuTnnk4qOpLPm6le8oxmDc+njSQj/zrrOr44HBraGxYG50jOq/h5QbZ7Hg
+         l/JT6/mAQH78M+XKKri/nCDldesE+S6mT01OZYBrGNPPfiz0nmfotE+a+9ihcay/rO3T
+         ktAvL8bWmdnNqDO//831ixAAtHoHRwSOnjE5k+M7ebOSWAMEW8Oqa6QoHt5D+Rllubki
+         DnsuKd8srzZNonlMgLlnFzxAcDB1cG4Mc2Jq5FLbXj7ch7TwTeY9EIaHFbYONPjy+s6N
+         VNTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797568926; x=1798173726;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
+        b=A84g7gPisnF26UgRjKraiBF85jw/GBlrzKL6/SsH25+cspAQ3rczw60myzvnoY9bVU
+         ozA/n6XdFx3YDSE+9Zt5bL2L1w81ZTDs7neVOU/qP+EoFqZR9RcGjF5qUz6H0bBxfxjG
+         RfWUXdkSN+rdpSK4eAtjpmSL/5gNwfV6uAwbY+c5lLJpWu71stvzam5tsEPSbhI9jrUT
+         +/+F+0U70GOsMYB5T2eel6aGjWA2Xo5ZAou3jLNkuY/wMe2d9XdvmiwV1nJQywRZ5c7h
+         MZPHi46g8jrAx1F+O+cr8hTvYr+pplvGKLiLGSu8TFnAX5DS5gOhLa2yVqF3imYTyzfJ
+         s6WA==
+X-Forwarded-Encrypted: i=1; AL+hErG9cFQHNDXwmYMxZ29VyJRy0ZT+Tfkxic1dw260Dw6u9tLAQ536oPIkRpSi138FFW9W9/DbQyJ9c8drG3uWIA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGHAWyilMp0GrpHgQtybyhXjoq1/BYv35h0K5GIp5Dq693cr/HH
+	w3QuLo7+oowbEYDCOAMcFuSdgBhv2+1+OAzz1WkdOGjrISuUSyGz1QW3f/so+KFTIDyBxl0kUhn
+	Qr8XJNgpvBp4MwqeT+ui+BsXsCFlh9C+JBFCMb3JN
+X-Gm-Gg: AZFdTZd1WbbZp7n/IVeD/agAy0FSHCxQ/gfna1mg8CrYv1/srQRJ000vIBccYMRnk7S
+	lJ4mbX3ZqMIbMijnsKvqtIHcMpv057txDFpuXlpAsXfaCoM+4pK8z6wEflu2QU/je6kZYdkEaVm
+	wEBPGTFPK2ZK/vkC57yU69384msfKBmLhRy6gjxhbpnpkSqf5Rmly8enV4ZgRB3gn/EfjGjJjlx
+	mxnpapQjp8gWIKJBDqPH6zPYeSfKUCtV7sFvi+RAkXa7A+RQ9/0fkzE1YAEiLCawSJ35QmgdWoe
+	ghFoU+DAkfoWx7OYmfrkQv9BpygarDI0irMBROM+/ETBoi3rA2TJjh0/niklWmooeBLLu8ihlLY
+	Vn5C5SiTl+ocfkJXV/kb3pfUFBPC24UibuNOfTWaQ5sZAJQlDArsPILAuMCcUV0Fv4G+fqAwqM7
+	HVKDNobMd8U2gdX3hYZo+u2Q0/8RzVLQq2l8zCbU4XYuYxiX2s1ZU4hi+Cbrh+wGHNkdk7Bdied
+	DbHRRzBFVy8TdLwMCDzfaNvblmmWw==
+X-Received: by 2002:a05:7022:420:b0:12c:be9:7ce with SMTP id
+ a92af1059eb24-1bddbdf84f5mr466046c88.2.1797568924624; Thu, 17 Dec 2026
+ 20:42:04 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,81 +106,141 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        davem@davemloft.net, kvm@vger.kernel.org,
-        virtualization@lists.linux.dev, netdev@vger.kernel.org,
-        michael.christie@oracle.com, mjrosato@linux.ibm.com
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Language: en-US
-From: Konstantin Shkolnyy <kshk@linux.ibm.com>
-In-Reply-To: <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfX92F4ZUsv/XOV
- FY5+41ZJuVoXx2FiqjDgyQdVqBy4dAOlMhz9jocS/xVpBYLnqUiXjNTKnmgdYIkf+FZWc0ELpgs
- E3DpIKLE9JbyRcdMtvHoZF9hArj3RrE=
-X-Proofpoint-GUID: SD7CqBuSRYvrLRW4eNyxosw-fE7XlOeW
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b24acc9 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=JmNXbkE1y8DAgYOhQWEA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: WPsQ1ATDVdPBd7-XS5P7ukVCno1rkm0w
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxMyBTYWx0ZWRfXxb/yNbs5QCHg
- 1k6O+bJwoThagrSAfwkhUpiU8P2+OdGSOiLzBtGiyXaCYTWy1S1w/UTxEPcRQX9fXWccFteCRft
- WbHMC8I2XVBq51T2FoQHDmYonhJofDtlsoYrjy2S+PHlQNfWuhYJWVHAfffWANjiNienDMbQPCE
- UkxSwhj1+In6YBkmQA/Vown1KgH96/R2Z6GVHlqTEbIghkLgdZUviSwU93k+2or32AhOTsotcYC
- 3es+1s0pwOhwuNdQp3BOALxvGuvxBNRZTKCmYVkOYjKXw6gnFwZHWFScjDiJSWOqVBf6GZ9+aAq
- GGn5Z0PmjSGt85FmREy1wP3lrPIEgdqWmjafJfI0sFDuWulmG3H8gJ+/+3RfMkpIrJEzWYQMr+2
- 3qLsEbdBBbR787pKqAi7J1/15dxkZtx0UKKdQOw4JvoWWmeQGTgZZcTOB6kpT8SxitWmCmZQTvE
- 2hKE3YJM5jwOJi6bZcQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180013
+References: <20261209164510.4145983-1-keiichiw@google.com> <SJ0PR12MB6806F874413EDD3F720FB634DC5D2@SJ0PR12MB6806.namprd12.prod.outlook.com>
+In-Reply-To: <SJ0PR12MB6806F874413EDD3F720FB634DC5D2@SJ0PR12MB6806.namprd12.prod.outlook.com>
+From: Keiichi Watanabe <keiichiw@google.com>
+Date: Fri, 18 Dec 2026 13:41:50 +0900
+X-Gm-Features: Aa3M54ppW_02COk7UlsUEoZo1JJbY30RxMy8LiWuh7Jh7VgFHidM9RKXvxYw-7Y
+Message-ID: <CANb2CJEZkj5z-hVA3UPyyCY8SiYpWssS5R7=9MSUpn_ednUF5A@mail.gmail.com>
+Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
+ VIRTIO 1.4
+To: Parav Pandit <parav@nvidia.com>
+Cc: "virtio-dev@lists.linux.dev" <virtio-dev@lists.linux.dev>, 
+	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>, 
+	"qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, Joe Hattori <hattorij@google.com>, 
+	Jonathan Protzenko <protz@google.com>, Andrew Walbran <qwandor@google.com>, Dmitry Torokhov <dtor@google.com>, 
+	Will Deacon <will@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Jason Wang <jasowang@redhat.com>, 
+	Anatol Belski <anbelski@linux.microsoft.com>, Dylan Reid <dgreid@gmail.com>, 
+	Daniel Verkamp <drv@meta.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 261217 06:18, Jiaming Fan wrote:
-> I don't understand what this fix does.
-> 
-> is it simply fixing a return value that no one is receiving?
-> 
-> maybe this cannot be a bugfix and carry `Fixes` ?
-> 
-I agree, this patch is no good. After spending more time with 
-log_write_hva() I have more questions than answers.
+Hi Parav,
 
-The function is passed a HVA range as hva and len and its job is to call 
-log_write() for corresponding GPA ranges.
+On Thu, Dec 17, 2026 at 6:42=E2=80=AFPM Parav Pandit <parav@nvidia.com> wro=
+te:
+>
+> Hi Keiichi,
+>
+> > From: Keiichi Watanabe <keiichiw@google.com>
+> > Sent: 09 December 2026 10:15 PM
+> >
+> > Hi everyone,
+> >
+> > We are announcing lean-virtio [1], an open-source, executable Lean 4
+> > specification of OASIS VIRTIO 1.4 CS01. It currently covers
+> > Split/Packed virtqueues, Modern PCI/MMIO transports, and
+> > Console/Entropy devices, and we plan to expand coverage going forward.
+> > We also publish a side-by-side HTML viewer [2] mapping the OASIS text
+> > to Lean (no Lean installation required):
+> >
+> > Repo:   https://github.com/google/lean-virtio
+> > Viewer: https://google.github.io/lean-virtio/
+> >
+> > We see three main benefits to this approach:
+> >
+> > 1. Improving spec clarity and correctness through formalization
+> >    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
+> >    omissions, and spec bugs [3] -- for example, a missing read barrier
+> >    in the Split used-ring consumer pseudocode (=C2=A72.7.8.3 / =C2=A72.=
+7.14). We
+> >    are happy to discuss them here and also plan to upstream
+> >    clarification proposals to virtio-comment@. Proving theorems and
+> >    witnesses over the formalization further shows that, at the spec
+> >    level, the rules are mutually consistent once those issues are
+> >    resolved.
+> >
+> > 2. Formal verification of implementations (WIP)
+> >    Using Aeneas [4] to translate Rust to Lean 4, we are verifying both
+> >    a guest driver (virtio-drivers [5]) and a VMM (crosvm [6]). Beyond
+> >    spec conformance, we aim to prove safety under adversarial peers:
+> >    e.g., that a VMM stays safe against a malicious guest (such as
+> >    panic-freedom and termination, depending on the VMM and verifier),
+> >    as well as driver safety under an untrusted host.
+> >
+> > 3. Using the spec as an executable oracle
+> >    Because the Lean spec is executable, it compiles into a standalone
+> >    oracle for differential testing. The repo includes a lightweight C99
+> >    trace recorder and offline auditor (with a QEMU walkthrough [7], and
+> >    no Lean linkage in the VMM/device under test). While existing
+> >    fuzzing mostly targets crashes, this also catches subtler spec
+> >    violations. It complements frameworks like virtio-villain [8];
+> >    running its in-scope tests against lean-virtio helped cross-validate
+> >    both the spec and a few edge-case test assumptions.
+> >
+> >
+> > We have also run preliminary tests against several open-source VMMs and
+> > guest drivers. We have started reporting the issues we found and will
+> > continue reporting the rest to each project as we go.
+> >
+> > Feedback is very welcome!
+> >
+> Indeed, an interesting project for us too.
+> The main part missing is device type specification validation, such as fo=
+r virtio net, blk, console.
+> Any plans to extend the project for those extensions?
+> Would it be of your interest to accept contributions of such extension?
 
-The outer loop, at the end of each iteration, increments hva and 
-decrements len by the same amount.
-Then it does the next iteration on the resulting, now smaller, HVA range 
-- a "tail" of the previous range.
-This continues until len drops to 0.
+Thanks for the interest!
 
-Inside each iteration, an inner loop walks a list of HVA ranges 
-umem->list and, for each, intersects it with the above (hva, len) range, 
-then translates the intersection to a GPA range and calls log_write() on 
-it. This part I understand.
+Yes to both.
 
-But I don't understand the purpose of the outer loop - why do we need to 
-iterate on an ever-shrinking HVA range?
-Wouldn't the very first iteration already call log_write() for every 
-existing intersection and completely finish the work already?
+In the current version, we have already formalized the console and
+entropy (rng) devices as starting points. Both specifications are built
+on a shared device framework (LeanVirtio/Spec/Device/Framework.lean),
+which is designed to be reusable for other device types. Going forward,
+we definitely plan to add broader device-type coverage, including widely
+used devices such as virtio-blk and virtio-net.
 
-Another question - what, if anything, needs to be done if intersections 
-with umem->list don't completely cover the HVA range passed to the 
-function? Right now it returns -EFAULT only when absolutely no 
-intersections exist, otherwise it just silently processes whatever 
-intersections exist.
+We would also very much welcome external contributions, whether for new
+device specifications, device-level conformance checks, or improvements
+to the existing layers and tooling. Contribution guidelines and
+verification checks are documented in CONTRIBUTING.md on GitHub, and we
+are happy to collaborate on the design or review PRs.
 
+Longer term, if this proves useful to the community and the VIRTIO TC,
+we would love to explore making it a shared resource officially adopted
+alongside the OASIS VIRTIO specification (e.g., as a companion formal
+spec or validation reference). As a precedent, WebAssembly officially
+adopted SpecTec [1] to maintain a machine-checked formal specification
+alongside its prose specification. Likewise, having a machine-checkable
+specification for VIRTIO would be valuable for ensuring new device types
+and extensions are well-defined, catching ambiguities early, and
+validating implementations.
+
+If you have specific device types or spec extensions in mind that you
+would be interested in prioritizing or contributing to, we'd love to
+hear about them.
+
+Best regards,
+Keiichi
+
+[1] https://webassembly.org/news/2025-03-27-spectec/
+
+
+>
+>
+> > Best regards,
+> > Keiichi Watanabe and Joe Hattori
+> >
+> > [1] https://github.com/google/lean-virtio
+> > [2] https://google.github.io/lean-virtio/
+> > [3] https://google.github.io/lean-virtio/?view=3Dambs
+> > [4] https://github.com/AeneasVerif/aeneas
+> > [5] https://github.com/rcore-os/virtio-drivers
+> > [6] https://github.com/google/crosvm
+> > [7] https://github.com/google/lean-virtio/blob/main/conformance/auditor=
+/QEMU_GUIDE.md
+> > [8] https://github.com/weltling/virtio-villain
+>
