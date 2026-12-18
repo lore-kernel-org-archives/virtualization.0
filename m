@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621911;
-	b=HC+0Dn9L9fU2wxBV+xb+dzHDLeVl3r8EhQWe7qX8ebZy0aMMNF2JsifRBLMLz5+yrP2T
-	 X89wpp9bEckmdGe+PXoSM4fC0+fpgAXbsV4CEOpObQY8slXDVBtc2PB++S0PFCcBvy1aS
-	 mKt0JH0m56KQdvkZluBFsTkaN3RKQtdG3svndJdTIm+GGdY2efhIU0Ghg7hsm+guTjdCi
-	 4indIaO9WUxUXqpNT12HbdqAdCP+h+redYkyz+XXa1PbiuTnZUPujXICBDMMqABIFeuCN
-	 7yMaKXNM9o2H3mC7sRIyRmRW52k1vnhXgsMxAy5XoDjEwxi351rZ9fk8iwlIRWH9/Ww==
+	t=1797621921;
+	b=ymgWdvQZEB3ffkEr7BqRN3mGi/BHBO/FTD293rpqXd/TPjsKKLiKzCtsBjJJiR46EooQ
+	 9c6UqyI2bFQXY+++onb9ubTj03foKVDHekvPrbvZxJS1eswWx7zzl0bXXiWYnnHor69YM
+	 9LRM2696OUlRrpPOJQXguT/BQDrYHuVwRsZSRQIhzuy0hxIjruLgvJI1hKzV59fZ4g1cw
+	 uVsQIdoIxpKmr6trRTFrzzFMNFHryv8A7k2oby/KJkmV+KqfnupTv1c3SNoxWB11DZcoh
+	 GGzhKiFzIL8ByVZW/MNTQs+HAx8sPNr06W64Pr06SXKtxyHgKog/VRXSPc+AsyQu0rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621921;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=k85TP2V4FkJAzzJlIBoOof9p2KQvL6Zai6gg9yOVg7E=;
-	b=zVM/+VSd0tOpDUwj+bvy/71J0pAjUoOvWOX/J+PHMdtivVRBya1w59BpgXkdF5OoC8xg
-	 muyFAUDY7j4FHIueHH9HHsIR7k2YM9VaZxSI9rWdy8VH8eCxpGHN/Ava0OpsnqvWy3xQY
-	 KvZxubOlVU23p1doQORX0lzfLep/1aI9hABZ5S7KgN2xTtNgW/PDUuEYcPMALFO71sW6R
-	 SRWpgXAB2KD0155Vzq7hF0cLq5YvM6Dm9XjP7VGrOU0qtkA/nyk/hK4cLORe8HrGqOcSz
-	 JlkrrSaK4+4JUiRQlsw82j0jxmGT4vKKi3Ub9159exuP0aUFNC0GQDDn3HZHbkpRqKg==
+	bh=WDBZhxxT41Hq2JNrNsQeaAZhyeZzUgimShLgekVVByI=;
+	b=SPa0mp86k2NjhL3EsOGtZJJbyFdyvDLRVq3E3JG3aX7QZ/CTCw2vY/YimKWF7B9SekEM
+	 HFfGZYtGoKh3VYSjYSDL9gloizZMXjaio6mNY78hKllWlgiZzigOtEpGLLo+/bJA6bd5k
+	 JMLSeoduKWRo+uUL9ZOzOg7QXPrY6ZeadQMSNz2f3GyMi8omIDIhVDpxTEMIDGS+dqtv6
+	 F4wrtah5YqyT4dQmZJhubG9TAqv5MfipMdSlx9lmJvcbdritTb52W4sqPpPu9AR7bJGq1
+	 5Bu3M0w1q+8sDMfCsfyjMPIkrwGaZ/XKoPr8IqqmpDQQ9FqVzoVJQl4KlH3i9+7OriA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvPwuXHo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI2Y3kR7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0838606A32E;
-	Fri, 18 Dec 2026 19:25:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD74F6073A0E;
+	Fri, 18 Dec 2026 19:25:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvPwuXHo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321FD1F000D9;
-	Fri, 18 Dec 2026 19:25:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OI2Y3kR7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10C4B1F000DB;
+	Fri, 18 Dec 2026 19:25:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621911;
-	bh=k85TP2V4FkJAzzJlIBoOof9p2KQvL6Zai6gg9yOVg7E=;
+	s=k20260515; t=1797621921;
+	bh=WDBZhxxT41Hq2JNrNsQeaAZhyeZzUgimShLgekVVByI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YvPwuXHo3ezw6lcKuazxjrfXZFXKIzNQlwD2JK4fEmkdMZtEQE+dOvuBZFBG/fGpb
-	 rXsG37I4q3haYQS4mF10knGPY9RT+LBx93Ut96qX2mtF/uAJ25PBGVPVwN8aAmpjG0
-	 I59w2RF8tEg6lmIThNKlhUtbfUVUINTpWoN6Ntl7DaGCwJ+ygUAvDDzaRKoqJjw0ZE
-	 K/X9ldOgAaJSyWdAzhe/zLyHL5ijN2GPokvhiXfcZK4yNgrGNXc8jCePtNx4UmvJbb
-	 CyoNWO9D3+O4lXjWP/G/NwrOQRkVL1Ndg54iQ+CAYbZonZFaQd1LAyVPzrW7JKyCPH
-	 m/KYKjHWBnmYA==
+	b=OI2Y3kR7TKvSI3pZV65WFY0hRF2EIJl4MUGaTr5uMyKAKeYh4I8O5DXvFcOctGAWC
+	 j/mTpcd6XV4wQpSr5gGWAqNxVsYk5u1gRhwtVGW7pP0duRmKv8d9ujbvq7UuVI+cUh
+	 NrsZWLAfZbRRPVFbOhEBliXNilFsjlX0gSo0+gNCvC2vh/P/g/ULc1PNFjmkyJ5dJ2
+	 5ACTXjdq7l/+q6WGZIQAlClPX8AK0gzNxPEiZ0NEG2QatLM/UTyPWSCMz54f45JEbx
+	 D/d5wmS22OxDnMMMuG+bgCFv4nuJI9scUZBvfpJl/VXgZaMNBQa0xJRzqLqFK2FZXm
+	 CqPGzZfV/dw5w==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:17:13 +0100
-Subject: [PATCH RFC 75/83] selftests/splice: test splice() out of a pipe,
- tee() and vmsplice()
+Date: Fri, 18 Dec 2026 20:17:15 +0100
+Subject: [PATCH RFC 77/83] selftests/pipe: test page faults on the memory
+ used for pipe I/O
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-75-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-77-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,960 +71,2121 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=27360; i=brauner@kernel.org;
- h=from:subject:message-id; bh=Fa7sw1wiaoQBtIUMc9HOzy0ANxFH6KkfCYdKKyMmGiU=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcX4Wwrt/+H0Y3BFykduhUX7DLMqIEtjFCtG
- HKR3bVUzDKJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHFwAKCRCOsFbVPuyx
- LSGHEADen+Hrh5bGTHJ995grhSQhpsq0+xthc+LFcatesDoxs7dP4HtUcAufxzkxhBWYKNCXVUI
- QI+POaB0vE5amnZBPfAI9DAG0Kcwbi9ZKUUPTZyRFK98l2EXK/XB9UIXUUxv7sc8MYt7qE0c4n3
- qUVv3TSewb124ExmWA2vg0W9EhDk1cGymKDFx5UMmy3bbwwiusymmWRs6moBqzJicNUgjYn7PQc
- LSblkMFppRfnKgSwlIp2FzzNrzUQc0OR14Bt7UXDPApu9c57QqlmItToqfZ7+hV4Ytcw8Ash/5R
- OagtUzvjEQ4cPSj//RgWlC3UjlJRXAw/g0WpQlj4W/LSV6vcnh7fPAabv+WjhGJtGmCarrIwIzt
- bt7GG0290X46vNAhFDHUC1Kc6bGKhdXORLdY3+rS96vmAAUaeaXjmeJ+ABb55WsrGzO2pU/oXRM
- S8VzYjoPjyJIjAX926QWCt33mqLGYU/4vQ0y3tlRtbMT5ppwvXqdx3ri2rvlFtUUITquhD/aut6
- WELXx21SsZBhlohLPLCQSxe7m0qVN4fmMAmuCaKRCdUVOsY6xDqP13LXTslqv1CvaT0aLVl9DYb
- AJbtUi22/mbS20O0h6oqfFGieFfvNRHkH+q/sZ14aw2G/TloA6kD3xnryywqt5hTIwepbBGaVGA
- EIq76Qgpfo9GHng==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=64411; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=HQ/stqdvK40/XBPRADM7aNtp4oaBtmk6/5xWephiOw8=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcbMdpTFp3Qu8+QCedMX7/R+NTF76ECFHv6W
+ j61ZF4b55mJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHGwAKCRCOsFbVPuyx
+ LaAXD/46XWEXe7WSesahYt5bmZMxEX9pn8fWWZyIoyIC7ZAfJUJbgLHgXeuc2qVthjP6f73DxyX
+ TtDQlPqLvKrEjHiM9UxxYSVuNNsgxiwxipm1I8VT3AcEfUJmoj13g27869omajKeJsaQtUPIKhw
+ NgpDa1KRselVOsT2nIHFMlW2UlN5RSNfJYp8eTA7IUmAu56EW6oWfU9EUFwRDPrFBWIhwDQ8Jr9
+ qmOoKJEoNohwKCCFqD4RRMeRBY0k3HrC2TLpe8OLN+J6CppQ7kSb54gbBj0eKEENxhZh8byi5FH
+ uGGWlmtyLa/Vv6OMiETm8YNclUEuoQU8gynC5KAKRDtRXsybawO2ikzEn6KQdROper1BDRSBXav
+ 24q1gnSn2DUFzM1Xr/urkmZxQucOKZnp5SS+JNgCa9FJN7mqAaJ2S5zZrLK/k/S4Z4rIGez0wob
+ Ru3vvs59i/YB0w8t3XqfDga7Im4/zq6i90cmWkg8r7aVOJPP1UQEsq/F9eise4lVAWY7CS/Beby
+ V2Xoo4E1tjdWo+ZhAEPAEsIzASGdSbaG/CWoevYvCRhlYl1mOT/sbj6nX1uk9n27+wpzSbBs7pu
+ gDgsvyMhzlPK60FizLnWo/2VbrkFme9xZv824Vr2V3EJWVCITbWx3CpaYxAPhZ/YJ+J7fqdcOj8
+ 3+5wCmILPP7Mb+Q==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Check what splice() from a pipe into a file, a unix socket, a TCP socket
-and a terminal returns and when it blocks:
+Add tests for read(), write() and vmsplice() with memory that needs a
+page fault or isn't there:
 
-- complete and partial transfers and what is left in the pipe
-- an empty pipe with and without writers
-- a sink that is full, with O_NONBLOCK, with SO_SNDTIMEO and with a
-  signal
-- a socket whose peer is gone
-- a reader and a tee() next to a splice that is tried again as soon as
-  SO_SNDTIMEO ends it, also when they slept on the empty pipe first
-- a tee() that waits behind a splice and takes a signal
-- the position of a file and O_APPEND
-- a pipe that a writer keeps filling, where no splice takes more than
-  the pipe can hold
-- a megabyte in whatever pieces the sink takes
+- memory that isn't faulted in, anonymous and file backed, also in the
+  middle of a big write()
+- -EFAULT and partial counts for unmapped and read-only memory
+- memory that ends in the middle of what is in the pipe, with what was
+  copied gone from the pipe and nothing else
+- read() and vmsplice() of more than a full pipe taking only what was in
+  it while writers wait with more
+- vmsplice() and write() keeping their space from a writer that doesn't
+  block while they wait for a page fault
+- a write() that doesn't block on a full pipe and a write() to a pipe
+  without readers, both from memory that would need a page fault,
+  failing immediately without touching the memory
+- a splice() to a file getting the data of a write() that waits for a
+  page fault with all of the space set aside
+- a vmsplice() that comes up short while a reader makes space, and its
+  caller being woken when it then waits for space
+- a reader woken for all of a write() that needs two page faults
+- a write() that goes behind the last buffer and then faults showing up
+  whole
+- small writes going in whole or not at all and being added to the last
+  buffer
+- a reader killed while it waits for a page fault and one behind it
+  taking a signal
+- the stack growing for a page fault below it
+- packets, one per read() and gone as a whole
+- the loss notification of a watch queue
+- readers behind a read() that copies in batches: not woken for every
+  batch, served in order and SIGIO when the tail is handed on, with and
+  without a page fault in the next reader
+- a reader that was woken for the tail losing it to one more read() and
+  getting it before the one after that
 
-Also add basic tests for tee(), for splice() between two pipes and for
-vmsplice() in both directions.
-
-A terminal takes more a moment after it was full once its line
-discipline has the data. So fill_fd() fills until a pass adds nothing.
-It goes into pipe_util.h.
+All of them but the SIGIO ones pass without the changes to pipes and
+splice() as well.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- tools/testing/selftests/pipe/pipe_util.h     |  22 +
- tools/testing/selftests/splice/.gitignore    |   1 +
- tools/testing/selftests/splice/Makefile      |   2 +-
- tools/testing/selftests/splice/splice_sink.c | 849 +++++++++++++++++++++++++++
- 4 files changed, 873 insertions(+), 1 deletion(-)
+ tools/testing/selftests/pipe/.gitignore   |    1 +
+ tools/testing/selftests/pipe/Makefile     |    2 +-
+ tools/testing/selftests/pipe/config       |    4 +
+ tools/testing/selftests/pipe/pipe_fault.c | 2015 +++++++++++++++++++++++++++++
+ 4 files changed, 2021 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/pipe/pipe_util.h b/tools/testing/selftests/pipe/pipe_util.h
-index a0f437e030f0..99f55274c425 100644
---- a/tools/testing/selftests/pipe/pipe_util.h
-+++ b/tools/testing/selftests/pipe/pipe_util.h
-@@ -84,4 +84,26 @@ static inline void sigalrm(int sig)
- {
- }
+diff --git a/tools/testing/selftests/pipe/.gitignore b/tools/testing/selftests/pipe/.gitignore
+index 7b29baeeb492..e469ed84caa9 100644
+--- a/tools/testing/selftests/pipe/.gitignore
++++ b/tools/testing/selftests/pipe/.gitignore
+@@ -1,2 +1,3 @@
+ pipe_bench
++pipe_fault
+ pipe_splice_users
+diff --git a/tools/testing/selftests/pipe/Makefile b/tools/testing/selftests/pipe/Makefile
+index 31bd6572dfe4..ef37ab35e9d7 100644
+--- a/tools/testing/selftests/pipe/Makefile
++++ b/tools/testing/selftests/pipe/Makefile
+@@ -4,7 +4,7 @@
  
-+/*
-+ * Write until @fd takes no more. A terminal hands what it took to its line
-+ * discipline a moment later and has space again. So wait and try again until
-+ * a pass adds nothing.
-+ */
-+static inline void fill_fd(int fd)
-+{
-+	char buf[4096];
-+	int fl = fcntl(fd, F_GETFL);
-+	bool more;
-+
-+	memset(buf, 'f', sizeof(buf));
-+	fcntl(fd, F_SETFL, fl | O_NONBLOCK);
-+	do {
-+		more = false;
-+		while (write(fd, buf, sizeof(buf)) > 0)
-+			more = true;
-+		usleep(50 * 1000);
-+	} while (more);
-+	fcntl(fd, F_SETFL, fl);
-+}
-+
- #endif /* PIPE_UTIL_H */
-diff --git a/tools/testing/selftests/splice/.gitignore b/tools/testing/selftests/splice/.gitignore
-index a519a72f8d00..35c814b94607 100644
---- a/tools/testing/selftests/splice/.gitignore
-+++ b/tools/testing/selftests/splice/.gitignore
-@@ -2,4 +2,5 @@
- default_file_splice_read
- splice_file
- splice_read
-+splice_sink
- splice_socket
-diff --git a/tools/testing/selftests/splice/Makefile b/tools/testing/selftests/splice/Makefile
-index 5012a33030b2..8c2ee7345e4d 100644
---- a/tools/testing/selftests/splice/Makefile
-+++ b/tools/testing/selftests/splice/Makefile
-@@ -2,7 +2,7 @@
  CFLAGS += -O2 -Wall -pthread $(KHDR_INCLUDES)
  
- TEST_PROGS := default_file_splice_read.sh short_splice_read.sh
--TEST_GEN_PROGS := splice_file splice_socket
-+TEST_GEN_PROGS := splice_file splice_sink splice_socket
- TEST_GEN_PROGS_EXTENDED := default_file_splice_read splice_read
- LOCAL_HDRS += ../pipe/pipe_util.h
+-TEST_GEN_PROGS := pipe_bench pipe_splice_users
++TEST_GEN_PROGS := pipe_bench pipe_fault pipe_splice_users
+ LOCAL_HDRS += pipe_util.h
  
-diff --git a/tools/testing/selftests/splice/splice_sink.c b/tools/testing/selftests/splice/splice_sink.c
+ include ../lib.mk
+diff --git a/tools/testing/selftests/pipe/config b/tools/testing/selftests/pipe/config
+index 7a055eca30b3..2c88b438155a 100644
+--- a/tools/testing/selftests/pipe/config
++++ b/tools/testing/selftests/pipe/config
+@@ -1,4 +1,8 @@
+ CONFIG_CGROUPS=y
++CONFIG_KEYS=y
++CONFIG_KEY_NOTIFICATIONS=y
+ CONFIG_PROC_FS=y
+ CONFIG_UNIX=y
+ CONFIG_UNIX98_PTYS=y
++CONFIG_USERFAULTFD=y
++CONFIG_WATCH_QUEUE=y
+diff --git a/tools/testing/selftests/pipe/pipe_fault.c b/tools/testing/selftests/pipe/pipe_fault.c
 new file mode 100644
-index 000000000000..76be893e983d
+index 000000000000..22d02e73327c
 --- /dev/null
-+++ b/tools/testing/selftests/splice/splice_sink.c
-@@ -0,0 +1,849 @@
++++ b/tools/testing/selftests/pipe/pipe_fault.c
+@@ -0,0 +1,2015 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Test what splice() out of a pipe, tee() and vmsplice() return and when they
-+ * block, for files, sockets, terminals and pipes as the other side.
++ * Test read(), write() and vmsplice() on a pipe with user memory that has to
++ * be faulted in first or that isn't there at all.
 + */
 +#define _GNU_SOURCE
 +#include <errno.h>
 +#include <fcntl.h>
-+#include <limits.h>
++#include <poll.h>
 +#include <pthread.h>
-+#include <pty.h>
 +#include <sched.h>
 +#include <signal.h>
-+#include <stdbool.h>
++#include <stdint.h>
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <string.h>
-+#include <termios.h>
 +#include <time.h>
 +#include <unistd.h>
-+#include <arpa/inet.h>
-+#include <netinet/in.h>
++#include <linux/keyctl.h>
++#include <linux/types.h>
++#include <linux/userfaultfd.h>
++#include <sys/epoll.h>
 +#include <sys/ioctl.h>
 +#include <sys/mman.h>
-+#include <sys/socket.h>
-+#include <sys/stat.h>
-+#include <sys/time.h>
++#include <sys/resource.h>
++#include <sys/syscall.h>
 +#include <sys/types.h>
 +#include <sys/uio.h>
++#include <sys/wait.h>
 +
 +#include "../kselftest_harness.h"
-+#include "../pipe/pipe_util.h"
-+
-+#define QUICK_MS	100
-+#define SNDTIMEO_MS	200
++#include "pipe_util.h"
 +
 +static void fill(char *buf, size_t len, unsigned char seed)
 +{
 +	size_t i;
 +
 +	for (i = 0; i < len; i++)
-+		buf[i] = seed + i * 7;
++		buf[i] = seed + i * 13;
 +}
 +
-+static int tcp_pair(int sv[2])
++/*
++ * The @valid pages before the address that this returns are there and the page
++ * at it isn't.
++ */
++static char *map_edge(size_t valid)
 +{
-+	struct sockaddr_in addr = {
-+		.sin_family = AF_INET,
-+		.sin_addr.s_addr = htonl(INADDR_LOOPBACK),
-+	};
-+	socklen_t len = sizeof(addr);
-+	int ls = socket(AF_INET, SOCK_STREAM, 0);
++	char *p;
 +
-+	if (ls < 0 || bind(ls, (struct sockaddr *)&addr, sizeof(addr)) ||
-+	    listen(ls, 1) || getsockname(ls, (struct sockaddr *)&addr, &len))
-+		return -1;
-+	sv[0] = socket(AF_INET, SOCK_STREAM, 0);
-+	if (sv[0] < 0 || connect(sv[0], (struct sockaddr *)&addr, sizeof(addr)))
-+		return -1;
-+	sv[1] = accept(ls, NULL, NULL);
-+	close(ls);
-+	return sv[1] < 0 ? -1 : 0;
++	p = mmap(NULL, (valid + 1) * page_size, PROT_READ | PROT_WRITE,
++		 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (p == MAP_FAILED)
++		return NULL;
++	if (munmap(p + valid * page_size, page_size))
++		return NULL;
++	return p + valid * page_size;
 +}
 +
-+FIXTURE(sink)
++/* Memory that no page has been faulted in for yet. */
++static char *map_fresh(size_t len)
 +{
-+	char path[PATH_MAX];
-+	int pipe[2];
-+	/* Where the pipe is spliced to and where that can be read back. */
-+	int out, back;
++	char *p;
++
++	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	return p == MAP_FAILED ? NULL : p;
++}
++
++/* A mapping of a file with @len bytes of data whose pages aren't mapped. */
++static char *map_file(size_t len, unsigned char seed)
++{
++	char *p;
++	int fd;
++
++	fd = memfd_create("pipe_fault", 0);
++	if (fd < 0 || ftruncate(fd, len))
++		return NULL;
++	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	close(fd);
++	if (p == MAP_FAILED)
++		return NULL;
++	fill(p, len, seed);
++	if (madvise(p, len, MADV_DONTNEED))
++		return NULL;
++	return p;
++}
++
++static int pipe_bytes(int fd)
++{
++	int n;
++
++	if (ioctl(fd, FIONREAD, &n))
++		return -1;
++	return n;
++}
++
++FIXTURE(fault)
++{
++	int rd, wr;
++	char *data;
++	size_t len;
 +};
 +
-+enum sink_kind {
-+	SINK_FILE,
-+	SINK_UNIX,
-+	SINK_TCP,
-+	SINK_TTY,
-+};
-+
-+FIXTURE_VARIANT(sink)
++FIXTURE_SETUP(fault)
 +{
-+	enum sink_kind kind;
-+	/* It can fill up and then blocks or fails with -EAGAIN. */
-+	bool fills;
-+	/* It is a socket so there is SO_SNDTIMEO and -EPIPE. */
-+	bool socket;
-+};
-+
-+FIXTURE_VARIANT_ADD(sink, file)
-+{
-+	.kind = SINK_FILE,
-+};
-+
-+FIXTURE_VARIANT_ADD(sink, unix_stream)
-+{
-+	.kind = SINK_UNIX,
-+	.fills = true,
-+	.socket = true,
-+};
-+
-+FIXTURE_VARIANT_ADD(sink, tcp)
-+{
-+	.kind = SINK_TCP,
-+	.fills = true,
-+	.socket = true,
-+};
-+
-+FIXTURE_VARIANT_ADD(sink, tty)
-+{
-+	.kind = SINK_TTY,
-+	.fills = true,
-+};
-+
-+FIXTURE_SETUP(sink)
-+{
-+	int sv[2];
++	int p[2];
 +
 +	signal(SIGPIPE, SIG_IGN);
-+	ASSERT_EQ(pipe(self->pipe), 0);
-+	self->path[0] = 0;
-+	switch (variant->kind) {
-+	case SINK_FILE:
-+		snprintf(self->path, sizeof(self->path), "/tmp/splice_sink.%d", getpid());
-+		self->out = open(self->path, O_RDWR | O_CREAT | O_TRUNC, 0600);
-+		ASSERT_GE(self->out, 0);
-+		self->back = open(self->path, O_RDONLY);
-+		ASSERT_GE(self->back, 0);
-+		break;
-+	case SINK_UNIX:
-+		ASSERT_EQ(socketpair(AF_UNIX, SOCK_STREAM, 0, sv), 0);
-+		self->out = sv[0];
-+		self->back = sv[1];
-+		break;
-+	case SINK_TCP:
-+		ASSERT_EQ(tcp_pair(sv), 0);
-+		self->out = sv[0];
-+		self->back = sv[1];
-+		break;
-+	case SINK_TTY: {
-+		struct termios tio;
-+
-+		ASSERT_EQ(openpty(&self->back, &self->out, NULL, NULL, NULL), 0);
-+		ASSERT_EQ(tcgetattr(self->out, &tio), 0);
-+		cfmakeraw(&tio);
-+		ASSERT_EQ(tcsetattr(self->out, TCSANOW, &tio), 0);
-+		break;
-+	}
-+	}
++	ASSERT_EQ(pipe(p), 0);
++	self->rd = p[0];
++	self->wr = p[1];
++	/* A few buffers and a bit. */
++	self->len = 3 * page_size + 100;
++	self->data = malloc(self->len);
++	ASSERT_NE(self->data, NULL);
++	fill(self->data, self->len, 1);
 +}
 +
-+FIXTURE_TEARDOWN(sink)
++FIXTURE_TEARDOWN(fault)
 +{
-+	close(self->pipe[0]);
-+	close(self->pipe[1]);
-+	close(self->out);
-+	close(self->back);
-+	if (self->path[0])
-+		unlink(self->path);
++	close(self->rd);
++	close(self->wr);
++	free(self->data);
 +}
 +
-+static int read_full(int fd, char *buf, size_t len)
++/* The destination of a read is faulted in. */
++TEST_F(fault, read_fresh)
 +{
-+	while (len) {
-+		ssize_t n = read(fd, buf, len);
++	char *to = map_fresh(self->len);
 +
-+		if (n <= 0)
++	ASSERT_NE(to, NULL);
++	ASSERT_EQ(write(self->wr, self->data, self->len), self->len);
++	ASSERT_EQ(read(self->rd, to, self->len), self->len);
++	ASSERT_EQ(memcmp(to, self->data, self->len), 0);
++	ASSERT_EQ(pipe_bytes(self->rd), 0);
++}
++
++/* A buffer that can't be copied out completely isn't read at all. */
++TEST_F(fault, read_efault)
++{
++	char *edge = map_edge(1);
++	char in[100];
++
++	ASSERT_NE(edge, NULL);
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	ASSERT_EQ(read(self->rd, edge - 50, 100), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(read(self->rd, edge, 100), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(pipe_bytes(self->rd), 100);
++	ASSERT_EQ(read(self->rd, in, sizeof(in)), 100);
++	ASSERT_EQ(memcmp(in, self->data, 100), 0);
++}
++
++/* What was copied before the fault is returned, the rest stays in the pipe. */
++TEST_F(fault, read_partial)
++{
++	char *edge = map_edge(1);
++	char in[100];
++
++	ASSERT_NE(edge, NULL);
++	/* A buffer that is full and one that isn't. */
++	ASSERT_EQ(write(self->wr, self->data, page_size), page_size);
++	ASSERT_EQ(write(self->wr, self->data + page_size, 100), 100);
++	ASSERT_EQ(read(self->rd, edge - page_size, page_size + 100), page_size);
++	ASSERT_EQ(memcmp(edge - page_size, self->data, page_size), 0);
++	ASSERT_EQ(pipe_bytes(self->rd), 100);
++	ASSERT_EQ(read(self->rd, in, sizeof(in)), 100);
++	ASSERT_EQ(memcmp(in, self->data + page_size, 100), 0);
++}
++
++/*
++ * Test more buffers than can be copied out before the memory ends. What was
++ * copied completely is returned and is gone from the pipe. All the rest stays,
++ * whether the memory ends where a buffer starts or inside of one, and nothing
++ * is read twice. The same for vmsplice().
++ */
++TEST_F(fault, read_partial_many)
++{
++	size_t len = 8 * page_size + 100, valid = 3, expect, i;
++	char *out = malloc(len), *in = malloc(len), *edge, *to;
++	struct iovec iov;
++	ssize_t n;
++
++	ASSERT_NE(out, NULL);
++	ASSERT_NE(in, NULL);
++	fill(out, len, 21);
++
++	for (i = 0; i < 3; i++) {
++		/* Pages that still need a fault and nothing behind them. */
++		edge = map_edge(valid);
++		ASSERT_NE(edge, NULL);
++		to = edge - valid * page_size;
++		expect = valid * page_size;
++		ASSERT_EQ(write(self->wr, out, len), len);
++
++		/* Nothing can be copied so nothing is read. */
++		ASSERT_EQ(read(self->rd, edge, len), -1);
++		ASSERT_EQ(errno, EFAULT);
++		ASSERT_EQ(pipe_bytes(self->rd), len);
++
++		switch (i) {
++		case 0:
++			n = read(self->rd, to, len);
++			break;
++		case 1:
++			/* The last buffer with memory for it doesn't fit. */
++			to += 100;
++			expect -= page_size;
++			n = read(self->rd, to, len);
++			break;
++		default:
++			iov.iov_base = to;
++			iov.iov_len = len;
++			n = vmsplice(self->rd, &iov, 1, 0);
++			break;
++		}
++		ASSERT_EQ(n, expect);
++		ASSERT_EQ(memcmp(to, out, expect), 0);
++		ASSERT_EQ(pipe_bytes(self->rd), len - expect);
++		ASSERT_EQ(read(self->rd, in, len), len - expect);
++		ASSERT_EQ(memcmp(in, out + expect, len - expect), 0);
++		ASSERT_EQ(pipe_bytes(self->rd), 0);
++	}
++	free(out);
++	free(in);
++}
++
++/*
++ * A read() of more than a full pipe holds returns what is in the pipe even
++ * when its memory needs a fault for every page and a writer waits for space
++ * with more. That goes for a pipe of any size and for vmsplice() as well.
++ */
++TEST_F(fault, read_full_pipe)
++{
++	int def = fcntl(self->wr, F_GETPIPE_SZ), size, status, i;
++	struct iovec iov;
++	char *out, *to;
++	size_t got;
++	ssize_t n;
++	pid_t pid;
++
++	ASSERT_GT(def, 0);
++	out = malloc(4 * def);
++	ASSERT_NE(out, NULL);
++
++	for (i = 0; i < 4; i++) {
++		size = i < 2 ? def : 4 * def;
++		ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, size), size);
++		to = map_fresh(4 * size);
++		ASSERT_NE(to, NULL);
++		fill(out, size, 31);
++		ASSERT_EQ(write(self->wr, out, size), size);
++
++		pid = fork();
++		ASSERT_GE(pid, 0);
++		if (!pid) {
++			fill(out, size, 32);
++			_exit(write(self->wr, out, size) == size ? 0 : 1);
++		}
++		/* It doesn't matter whether the writer sleeps already. */
++		usleep(100 * 1000);
++
++		if (i & 1) {
++			iov.iov_base = to;
++			iov.iov_len = 4 * size;
++			n = vmsplice(self->rd, &iov, 1, 0);
++		} else {
++			n = read(self->rd, to, 4 * size);
++		}
++		ASSERT_EQ(n, size);
++		ASSERT_EQ(memcmp(to, out, size), 0);
++
++		fill(out, size, 32);
++		for (got = 0; got < (size_t)size; got += n) {
++			n = read(self->rd, to + size + got, size - got);
++			ASSERT_GT(n, 0);
++		}
++		ASSERT_EQ(memcmp(to + size, out, size), 0);
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		ASSERT_TRUE(WIFEXITED(status));
++		ASSERT_EQ(WEXITSTATUS(status), 0);
++		munmap(to, 4 * size);
++	}
++	free(out);
++}
++
++/*
++ * A reader is killed while it waits for a page fault in the middle of what it
++ * reads. What it had copied at that point is gone from the pipe, all the rest
++ * is still there and the pipe goes on working.
++ */
++TEST_F(fault, read_killed)
++{
++	size_t nr = 8, len = nr * page_size, done = 2 * page_size;
++	char *out = malloc(len), *in = malloc(len);
++	int ready[2], status;
++	pid_t pid;
++	char c;
++
++	ASSERT_NE(out, NULL);
++	ASSERT_NE(in, NULL);
++	fill(out, len, 41);
++	ASSERT_EQ(write(self->wr, out, len), len);
++	ASSERT_EQ(pipe(ready), 0);
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid) {
++		struct uffdio_api api = { .api = UFFD_API };
++		struct uffdio_register reg = {
++			.mode = UFFDIO_REGISTER_MODE_MISSING,
++		};
++		char *to = map_fresh(len);
++		int uffd;
++
++		/* We don't resolve the fault on the third page. */
++		uffd = syscall(SYS_userfaultfd, O_CLOEXEC);
++		if (!to || uffd < 0 || ioctl(uffd, UFFDIO_API, &api))
++			_exit(77);
++		reg.range.start = (unsigned long)to + done;
++		reg.range.len = page_size;
++		if (ioctl(uffd, UFFDIO_REGISTER, &reg))
++			_exit(77);
++		if (write(ready[1], "r", 1) != 1)
++			_exit(1);
++		read(self->rd, to, len);
++		_exit(2);
++	}
++	close(ready[1]);
++	if (read(ready[0], &c, 1) != 1) {
++		ASSERT_EQ(waitpid(pid, &status, 0), pid);
++		ASSERT_TRUE(WIFEXITED(status));
++		ASSERT_EQ(WEXITSTATUS(status), 77);
++		SKIP(return, "no userfaultfd");
++	}
++	ASSERT_EQ(wait_asleep(pid), 0);
++
++	ASSERT_EQ(kill(pid, SIGKILL), 0);
++	ASSERT_EQ(waitpid(pid, &status, 0), pid);
++	ASSERT_TRUE(WIFSIGNALED(status));
++
++	ASSERT_EQ(pipe_bytes(self->rd), len - done);
++	ASSERT_EQ(read(self->rd, in, len), len - done);
++	ASSERT_EQ(memcmp(in, out + done, len - done), 0);
++	ASSERT_EQ(write(self->wr, out, 100), 100);
++	ASSERT_EQ(read(self->rd, in, len), 100);
++	close(ready[0]);
++	free(out);
++	free(in);
++}
++
++/* Try to read into a destination that can't be written to. */
++TEST_F(fault, read_readonly)
++{
++	char *to = map_fresh(page_size);
++	char in[100];
++
++	ASSERT_NE(to, NULL);
++	ASSERT_EQ(mprotect(to, page_size, PROT_READ), 0);
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	ASSERT_EQ(read(self->rd, to, 100), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(read(self->rd, in, sizeof(in)), 100);
++	ASSERT_EQ(memcmp(in, self->data, 100), 0);
++}
++
++/* The source of a write is faulted in, anonymous memory and a file. */
++TEST_F(fault, write_fresh)
++{
++	char *from = map_fresh(self->len);
++	char *file = map_file(self->len, 7);
++	char *in = malloc(self->len);
++	size_t i, zeroes = 0;
++
++	ASSERT_NE(from, NULL);
++	ASSERT_NE(file, NULL);
++	ASSERT_NE(in, NULL);
++
++	ASSERT_EQ(write(self->wr, from, self->len), self->len);
++	ASSERT_EQ(read(self->rd, in, self->len), self->len);
++	for (i = 0; i < self->len; i++)
++		zeroes += !in[i];
++	ASSERT_EQ(zeroes, self->len);
++
++	ASSERT_EQ(write(self->wr, file, self->len), self->len);
++	ASSERT_EQ(read(self->rd, in, self->len), self->len);
++	fill(self->data, self->len, 7);
++	ASSERT_EQ(memcmp(in, self->data, self->len), 0);
++	free(in);
++}
++
++/*
++ * Test a big write whose memory is there at the start and needs faults
++ * further on, from anonymous memory and from a file, into a pipe with space
++ * for all of it.
++ */
++TEST_F(fault, write_fresh_big)
++{
++	size_t len = 40 * page_size + 100, there = 20 * page_size, i;
++	char *anon = map_fresh(len);
++	char *file = map_file(len, 11);
++	char *in = malloc(len);
++	char *expect = malloc(len);
++	unsigned int sum = 0;
++
++	ASSERT_NE(anon, NULL);
++	ASSERT_NE(file, NULL);
++	ASSERT_NE(in, NULL);
++	ASSERT_NE(expect, NULL);
++	ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, 64 * page_size), 64 * page_size);
++
++	memset(expect, 0, len);
++	fill(anon, there, 3);
++	fill(expect, there, 3);
++	ASSERT_EQ(write(self->wr, anon, len), len);
++	ASSERT_EQ(pipe_bytes(self->rd), len);
++	ASSERT_EQ(read(self->rd, in, len), len);
++	ASSERT_EQ(memcmp(in, expect, len), 0);
++
++	/* Looking at a page of a file maps the ones around it as well. */
++	for (i = 0; i < 16 * page_size; i += page_size)
++		sum += (unsigned char)file[i];
++	fill(expect, len, 11);
++	ASSERT_NE(sum, 0);
++	ASSERT_EQ(write(self->wr, file, len), len);
++	ASSERT_EQ(pipe_bytes(self->rd), len);
++	ASSERT_EQ(read(self->rd, in, len), len);
++	ASSERT_EQ(memcmp(in, expect, len), 0);
++	free(in);
++	free(expect);
++}
++
++/* A small write goes in completely or not at all. */
++TEST_F(fault, write_efault)
++{
++	char *edge = map_edge(1);
++
++	ASSERT_NE(edge, NULL);
++	fill(edge - 100, 100, 3);
++
++	/* Into a new buffer. */
++	ASSERT_EQ(write(self->wr, edge - 100, 200), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(write(self->wr, edge, 100), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(pipe_bytes(self->rd), 0);
++
++	/* Appended to the last buffer. */
++	ASSERT_EQ(write(self->wr, self->data, 10), 10);
++	ASSERT_EQ(write(self->wr, edge - 100, 200), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(pipe_bytes(self->rd), 10);
++}
++
++/* A small write is added to the last buffer, page fault or not. */
++TEST_F(fault, write_merge_fresh)
++{
++	char *fresh = map_fresh(page_size);
++	char *file = map_file(2 * page_size, 9);
++	char in[400], expect[100];
++	int size, n;
++
++	ASSERT_NE(fresh, NULL);
++	ASSERT_NE(file, NULL);
++
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	ASSERT_EQ(write(self->wr, fresh, 100), 100);
++	ASSERT_EQ(write(self->wr, file, 100), 100);
++	ASSERT_EQ(write(self->wr, file + page_size, 100), 100);
++	ASSERT_EQ(pipe_bytes(self->rd), 400);
++
++	/* One buffer holds all of it so the others are still free. */
++	size = fcntl(self->wr, F_GETPIPE_SZ);
++	ASSERT_GT(size, 0);
++	ASSERT_EQ(fcntl(self->wr, F_SETFL, O_NONBLOCK), 0);
++	for (n = 0; write(self->wr, self->data, page_size) == (ssize_t)page_size; n++)
++		;
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(n, size / (int)page_size - 1);
++
++	ASSERT_EQ(read(self->rd, in, sizeof(in)), sizeof(in));
++	ASSERT_EQ(memcmp(in, self->data, 100), 0);
++	memset(expect, 0, sizeof(expect));
++	ASSERT_EQ(memcmp(in + 100, expect, 100), 0);
++	fill(expect, sizeof(expect), 9);
++	ASSERT_EQ(memcmp(in + 200, expect, 100), 0);
++	fill(expect, sizeof(expect), 9 + page_size * 13);
++	ASSERT_EQ(memcmp(in + 300, expect, 100), 0);
++}
++
++/* A big write returns what went in before the fault. */
++TEST_F(fault, write_partial)
++{
++	char *edge = map_edge(2);
++	char *in = malloc(2 * page_size);
++
++	ASSERT_NE(edge, NULL);
++	ASSERT_NE(in, NULL);
++	fill(edge - 2 * page_size, 2 * page_size, 5);
++	ASSERT_EQ(write(self->wr, edge - 2 * page_size, 3 * page_size), 2 * page_size);
++	ASSERT_EQ(pipe_bytes(self->rd), 2 * page_size);
++	ASSERT_EQ(read(self->rd, in, 2 * page_size), 2 * page_size);
++	ASSERT_EQ(memcmp(in, edge - 2 * page_size, 2 * page_size), 0);
++	free(in);
++}
++
++/* The same rules for copying out of the pipe with vmsplice(). */
++TEST_F(fault, vmsplice_to_user)
++{
++	char *to = map_fresh(self->len);
++	char *edge = map_edge(1);
++	struct iovec iov;
++
++	ASSERT_NE(to, NULL);
++	ASSERT_NE(edge, NULL);
++
++	ASSERT_EQ(write(self->wr, self->data, self->len), self->len);
++	iov.iov_base = to;
++	iov.iov_len = self->len;
++	ASSERT_EQ(vmsplice(self->rd, &iov, 1, 0), self->len);
++	ASSERT_EQ(memcmp(to, self->data, self->len), 0);
++
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	iov.iov_base = edge - 50;
++	iov.iov_len = 100;
++	ASSERT_EQ(vmsplice(self->rd, &iov, 1, 0), -1);
++	ASSERT_EQ(errno, EFAULT);
++	ASSERT_EQ(pipe_bytes(self->rd), 100);
++
++	/* A buffer that is full and one that isn't. */
++	ASSERT_EQ(read(self->rd, to, 100), 100);
++	ASSERT_EQ(write(self->wr, self->data, page_size), page_size);
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	iov.iov_base = edge - page_size;
++	iov.iov_len = page_size + 100;
++	ASSERT_EQ(vmsplice(self->rd, &iov, 1, 0), page_size);
++	ASSERT_EQ(memcmp(edge - page_size, self->data, page_size), 0);
++	ASSERT_EQ(pipe_bytes(self->rd), 100);
++}
++
++/* The pages for vmsplice() into the pipe are faulted in. */
++TEST_F(fault, vmsplice_to_pipe)
++{
++	size_t len = 3 * page_size;
++	char *file = map_file(len, 9);
++	char *edge = map_edge(2);
++	char *in = malloc(len);
++	struct iovec iov;
++
++	ASSERT_NE(file, NULL);
++	ASSERT_NE(edge, NULL);
++	ASSERT_NE(in, NULL);
++
++	iov.iov_base = file;
++	iov.iov_len = len;
++	ASSERT_EQ(vmsplice(self->wr, &iov, 1, 0), len);
++	ASSERT_EQ(read(self->rd, in, len), len);
++	fill(self->data, len, 9);
++	ASSERT_EQ(memcmp(in, self->data, len), 0);
++
++	/* What can be had goes in. */
++	fill(edge - 2 * page_size, 2 * page_size, 11);
++	iov.iov_base = edge - 2 * page_size;
++	iov.iov_len = 3 * page_size;
++	ASSERT_EQ(vmsplice(self->wr, &iov, 1, 0), 2 * page_size);
++	ASSERT_EQ(read(self->rd, in, len), 2 * page_size);
++	ASSERT_EQ(memcmp(in, edge - 2 * page_size, 2 * page_size), 0);
++
++	iov.iov_base = edge;
++	iov.iov_len = page_size;
++	ASSERT_EQ(vmsplice(self->wr, &iov, 1, 0), -1);
++	ASSERT_EQ(errno, EFAULT);
++
++	/* There are no readers. That comes before the memory is looked at. */
++	close(self->rd);
++	self->rd = -1;
++	ASSERT_EQ(vmsplice(self->wr, &iov, 1, 0), -1);
++	ASSERT_EQ(errno, EPIPE);
++	free(in);
++}
++
++struct vmsplice_call {
++	int fd;
++	struct iovec iov;
++	ssize_t ret;
++};
++
++static void *vmsplice_thread(void *arg)
++{
++	struct vmsplice_call *call = arg;
++
++	call->ret = vmsplice(call->fd, &call->iov, 1, SPLICE_F_NONBLOCK);
++	return NULL;
++}
++
++struct read_call {
++	int fd;
++	char *buf;
++	size_t len;
++	ssize_t ret;
++};
++
++static void *read_thread(void *arg)
++{
++	struct read_call *call = arg;
++
++	call->ret = read(call->fd, call->buf, call->len);
++	return NULL;
++}
++
++/*
++ * vmsplice() sets aside the space that the pipe has before it gets at its
++ * pages. A reader makes more space while it waits for a page. The call returns
++ * what there was space for when it started, and a task that takes that short
++ * count for a full pipe and waits for space is told that there is some.
++ */
++TEST_F(fault, vmsplice_short_room)
++{
++	struct epoll_event ev = { .events = EPOLLOUT | EPOLLET };
++	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
++	struct uffdio_api api = { .api = UFFD_API };
++	struct pollfd pfd = { .events = POLLIN };
++	struct vmsplice_call call = { .fd = self->wr };
++	struct read_call rd = { .fd = self->rd };
++	char *from = map_fresh(5 * page_size);
++	char *page = malloc(page_size);
++	struct uffdio_copy copy = {};
++	pthread_t writer, reader;
++	struct timespec until;
++	struct uffd_msg msg;
++	int slots, ep, uffd, i;
++	bool read_done;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	rd.len = 4 * page_size;
++	rd.buf = malloc(rd.len);
++	ASSERT_NE(rd.buf, NULL);
++	uffd = syscall(SYS_userfaultfd, O_CLOEXEC);
++	if (uffd < 0 || ioctl(uffd, UFFDIO_API, &api))
++		SKIP(return, "no userfaultfd");
++	slots = fcntl(self->wr, F_GETPIPE_SZ) / page_size;
++	ASSERT_GT(slots, 6);
++
++	/* Space for two more pages. That there is space is reported once. */
++	memset(page, 'p', page_size);
++	for (i = 0; i < slots - 2; i++)
++		ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	ep = epoll_create1(0);
++	ASSERT_GE(ep, 0);
++	ASSERT_EQ(epoll_ctl(ep, EPOLL_CTL_ADD, self->wr, &ev), 0);
++	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 1);
++	ASSERT_EQ(epoll_wait(ep, &ev, 1, 0), 0);
++
++	/* Five pages. Getting at the first one waits for us. */
++	memset(from + page_size, 'v', 4 * page_size);
++	reg.range.start = (unsigned long)from;
++	reg.range.len = page_size;
++	ASSERT_EQ(ioctl(uffd, UFFDIO_REGISTER, &reg), 0);
++	call.iov.iov_base = from;
++	call.iov.iov_len = 5 * page_size;
++	ASSERT_EQ(pthread_create(&writer, NULL, vmsplice_thread, &call), 0);
++	pfd.fd = uffd;
++	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
++	ASSERT_EQ(read(uffd, &msg, sizeof(msg)), sizeof(msg));
++	ASSERT_EQ(msg.event, UFFD_EVENT_PAGEFAULT);
++
++	/*
++	 * It has looked at the pipe by now. A reader takes four pages. A
++	 * kernel that gets at the pages with the pipe locked makes the reader
++	 * wait for that.
++	 */
++	ASSERT_EQ(pthread_create(&reader, NULL, read_thread, &rd), 0);
++	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
++	until.tv_sec++;
++	read_done = !pthread_timedjoin_np(reader, NULL, &until);
++
++	copy.dst = (unsigned long)from;
++	copy.src = (unsigned long)page;
++	copy.len = page_size;
++	ASSERT_EQ(ioctl(uffd, UFFDIO_COPY, &copy), 0);
++	ASSERT_EQ(pthread_join(writer, NULL), 0);
++	if (!read_done)
++		ASSERT_EQ(pthread_join(reader, NULL), 0);
++	ASSERT_EQ(rd.ret, 4 * page_size);
++
++	/*
++	 * The call returns what there was space for when it looked and we are
++	 * told that there is space.
++	 */
++	ASSERT_EQ(call.ret, 2 * page_size);
++	ASSERT_EQ(epoll_wait(ep, &ev, 1, 1000), 1);
++	ASSERT_TRUE(ev.events & EPOLLOUT);
++
++	close(ep);
++	close(uffd);
++	free(rd.buf);
++	free(page);
++}
++
++/*
++ * Write a page to the pipe @fd in a child that doesn't block, on its own file.
++ * The child exits with 0 if it was told to retry.
++ */
++static pid_t start_nonblock_writer(int fd, const char *page)
++{
++	char path[64];
++	pid_t pid;
++
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", fd);
++	pid = fork();
++	if (pid)
++		return pid;
++	fd = open(path, O_WRONLY | O_NONBLOCK);
++	if (fd < 0)
++		_exit(2);
++	if (write(fd, page, page_size) != -1)
++		_exit(1);
++	_exit(errno == EAGAIN ? 0 : 3);
++}
++
++/* Fill the pipe @fd with 'p' and leave space for two more pages. */
++static int leave_two_slots(int fd, char *page)
++{
++	int slots = fcntl(fd, F_GETPIPE_SZ) / page_size, i;
++
++	if (slots < 4)
++		return -1;
++	memset(page, 'p', page_size);
++	for (i = 0; i < slots - 2; i++)
++		if (write(fd, page, page_size) != (ssize_t)page_size)
 +			return -1;
-+		buf += n;
-+		len -= n;
++	return slots - 2;
++}
++
++/*
++ * Set up two pages whose first one waits for us when it is faulted in. @from
++ * is registered with userfaultfd for the first page and the second one is 'v'.
++ */
++static int stall_first_page(char *from, int *uffd)
++{
++	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
++	struct uffdio_api api = { .api = UFFD_API };
++
++	/* poll() only waits for a fault if the descriptor doesn't block. */
++	*uffd = syscall(SYS_userfaultfd, O_CLOEXEC | O_NONBLOCK);
++	if (*uffd < 0 || ioctl(*uffd, UFFDIO_API, &api))
++		return -1;
++	memset(from + page_size, 'v', page_size);
++	reg.range.start = (unsigned long)from;
++	reg.range.len = page_size;
++	return ioctl(*uffd, UFFDIO_REGISTER, &reg);
++}
++
++/* Wait until the first page of @from is faulted in, then put 'u' there. */
++static int release_first_page(int uffd, char *from, char *page)
++{
++	struct pollfd pfd = { .fd = uffd, .events = POLLIN };
++	struct uffdio_copy copy = {};
++	struct uffd_msg msg;
++
++	if (poll(&pfd, 1, 10000) != 1 || read(uffd, &msg, sizeof(msg)) != sizeof(msg) ||
++	    msg.event != UFFD_EVENT_PAGEFAULT)
++		return -1;
++	memset(page, 'u', page_size);
++	copy.dst = (unsigned long)from;
++	copy.src = (unsigned long)page;
++	copy.len = page_size;
++	return ioctl(uffd, UFFDIO_COPY, &copy);
++}
++
++/*
++ * vmsplice() sets aside the space for its pages before it gets at them so no
++ * other task gets it while it waits for a page. A writer that doesn't block is
++ * told to retry and the call gets all of its pages in. A kernel that gets at
++ * the pages with the pipe locked makes the writer wait instead and tells it to
++ * retry afterwards.
++ */
++TEST_F(fault, vmsplice_room_kept)
++{
++	struct vmsplice_call call = { .fd = self->wr };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	struct pollfd pfd = { .events = POLLIN };
++	int uffd, nr, other, i;
++	pthread_t thread;
++	pid_t pid;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_first_page(from, &uffd))
++		SKIP(return, "no userfaultfd");
++	nr = leave_two_slots(self->wr, page);
++	ASSERT_GT(nr, 0);
++
++	call.iov.iov_base = from;
++	call.iov.iov_len = 2 * page_size;
++	ASSERT_EQ(pthread_create(&thread, NULL, vmsplice_thread, &call), 0);
++	pfd.fd = uffd;
++	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
++	ASSERT_TRUE(pfd.revents & POLLIN);
++
++	pid = start_nonblock_writer(self->wr, page);
++	ASSERT_GE(pid, 0);
++	other = wait_exit(pid);
++
++	ASSERT_EQ(release_first_page(uffd, from, page), 0);
++	ASSERT_EQ(pthread_join(thread, NULL), 0);
++	if (other == -1)
++		other = wait_exit(pid);
++	ASSERT_EQ(other, 0);
++	ASSERT_EQ(call.ret, 2 * page_size);
++
++	/* Make sure that nothing went in between. */
++	for (i = 0; i < nr; i++)
++		ASSERT_EQ(read(self->rd, page, page_size), page_size);
++	ASSERT_EQ(read(self->rd, page, page_size), page_size);
++	ASSERT_EQ(page[0], 'u');
++	ASSERT_EQ(read(self->rd, page, page_size), page_size);
++	ASSERT_EQ(page[0], 'v');
++
++	close(uffd);
++	free(page);
++}
++
++struct write_call {
++	int fd;
++	char *buf;
++	size_t len;
++	ssize_t ret;
++	int err;
++};
++
++static void *write_thread(void *arg)
++{
++	struct write_call *call = arg;
++
++	call->ret = write(call->fd, call->buf, call->len);
++	call->err = errno;
++	return NULL;
++}
++
++/*
++ * The same for a write() whose memory needs a page fault. It keeps the space
++ * that it needs while it waits for the page and goes in whole.
++ */
++TEST_F(fault, write_room_kept)
++{
++	struct write_call call = { .fd = self->wr };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	struct pollfd pfd = { .events = POLLIN };
++	int uffd, nr, other, i, ret;
++	struct timespec until;
++	pthread_t thread;
++	pid_t pid;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_first_page(from, &uffd))
++		SKIP(return, "no userfaultfd");
++	nr = leave_two_slots(self->wr, page);
++	ASSERT_GT(nr, 0);
++
++	call.buf = from;
++	call.len = 2 * page_size;
++	ASSERT_EQ(pthread_create(&thread, NULL, write_thread, &call), 0);
++	pfd.fd = uffd;
++	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
++	ASSERT_TRUE(pfd.revents & POLLIN);
++
++	pid = start_nonblock_writer(self->wr, page);
++	ASSERT_GE(pid, 0);
++	other = wait_exit(pid);
++
++	ASSERT_EQ(release_first_page(uffd, from, page), 0);
++	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
++	until.tv_sec += 3;
++	ret = pthread_timedjoin_np(thread, NULL, &until);
++	if (ret) {
++		/* It lost its space and waits for more so let it finish. */
++		fcntl(self->rd, F_SETFL, O_NONBLOCK);
++		for (i = 0; i < 1000 && pthread_tryjoin_np(thread, NULL); i++) {
++			while (read(self->rd, page, page_size) > 0)
++				;
++			usleep(1000);
++		}
++	}
++	ASSERT_EQ(ret, 0);
++	if (other == -1)
++		other = wait_exit(pid);
++	ASSERT_EQ(other, 0);
++	ASSERT_EQ(call.ret, 2 * page_size);
++
++	for (i = 0; i < nr; i++)
++		ASSERT_EQ(read(self->rd, page, page_size), page_size);
++	ASSERT_EQ(read(self->rd, page, page_size), page_size);
++	ASSERT_EQ(page[0], 'u');
++	ASSERT_EQ(read(self->rd, page, page_size), page_size);
++	ASSERT_EQ(page[0], 'v');
++
++	close(uffd);
++	free(page);
++}
++
++/*
++ * Let a write() of 100 bytes from the first page of @from run and wait for it.
++ * Returns 0 if the page didn't have to be brought in for it. If it waits for
++ * the page it gets it after a while and 1 is returned.
++ */
++static int write_untouched(struct write_call *call, int uffd, char *from,
++			   char *page)
++{
++	struct pollfd pfd = { .fd = uffd, .events = POLLIN };
++	struct timespec until;
++	pthread_t thread;
++
++	call->buf = from;
++	call->len = 100;
++	if (pthread_create(&thread, NULL, write_thread, call) ||
++	    clock_gettime(CLOCK_REALTIME, &until))
++		return -1;
++	until.tv_sec += 3;
++	if (pthread_timedjoin_np(thread, NULL, &until)) {
++		if (release_first_page(uffd, from, page) ||
++		    pthread_join(thread, NULL))
++			return -1;
++		return 1;
++	}
++	return poll(&pfd, 1, 0) ? 1 : 0;
++}
++
++/*
++ * A write() that the pipe has no space for doesn't get at its memory. If it
++ * doesn't block it is told to retry immediately whatever it takes to bring the
++ * page in. A kernel that faults the memory in before it looks at the pipe waits
++ * for the page first.
++ */
++TEST_F(fault, write_full_untouched)
++{
++	struct write_call call = { .fd = self->wr };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	int uffd, slots, i;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_first_page(from, &uffd))
++		SKIP(return, "no userfaultfd");
++
++	/* Use whole pages so that the last buffer doesn't take another byte. */
++	slots = fcntl(self->wr, F_GETPIPE_SZ) / page_size;
++	memset(page, 'p', page_size);
++	for (i = 0; i < slots; i++)
++		ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	ASSERT_EQ(fcntl(self->wr, F_SETFL, O_NONBLOCK), 0);
++
++	ASSERT_EQ(write_untouched(&call, uffd, from, page), 0);
++	ASSERT_EQ(call.ret, -1);
++	ASSERT_EQ(call.err, EAGAIN);
++	ASSERT_EQ(pipe_bytes(self->rd), slots * page_size);
++
++	close(uffd);
++	free(page);
++}
++
++static volatile sig_atomic_t nr_sigpipe;
++
++static void count_sigpipe(int sig)
++{
++	nr_sigpipe++;
++}
++
++/*
++ * The same for a pipe that has no readers anymore. The write() gets
++ * SIGPIPE and EPIPE and doesn't wait for the page.
++ */
++TEST_F(fault, write_no_reader_untouched)
++{
++	struct write_call call = { .fd = self->wr };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	int uffd;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_first_page(from, &uffd))
++		SKIP(return, "no userfaultfd");
++
++	close(self->rd);
++	self->rd = -1;
++	ASSERT_NE(signal(SIGPIPE, count_sigpipe), SIG_ERR);
++
++	ASSERT_EQ(write_untouched(&call, uffd, from, page), 0);
++	ASSERT_EQ(call.ret, -1);
++	ASSERT_EQ(call.err, EPIPE);
++	ASSERT_EQ(nr_sigpipe, 1);
++
++	close(uffd);
++	free(page);
++}
++
++struct splice_call {
++	int in, out;
++	size_t len;
++	ssize_t ret;
++	pid_t tid;
++};
++
++static void *splice_thread(void *arg)
++{
++	struct splice_call *call = arg;
++
++	__atomic_store_n(&call->tid, syscall(SYS_gettid), __ATOMIC_RELEASE);
++	call->ret = splice(call->in, NULL, call->out, NULL, call->len, 0);
++	return NULL;
++}
++
++/*
++ * A write() that waits for a page fault has all the space of an empty pipe
++ * reserved while a splice() to a file starts. The splice gets what the write
++ * put in, not 0 as if there was no writer anymore.
++ */
++TEST_F(fault, splice_from_reserved)
++{
++	struct write_call call = { .fd = self->wr };
++	struct splice_call sp = { .in = self->rd };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	struct pollfd pfd = { .events = POLLIN };
++	pthread_t writer, splicer;
++	struct timespec until;
++	int uffd;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_first_page(from, &uffd))
++		SKIP(return, "no userfaultfd");
++	/* Space for the two pages of the write and nothing else. */
++	ASSERT_EQ(fcntl(self->wr, F_SETPIPE_SZ, 2 * page_size), 2 * page_size);
++	sp.out = memfd_create("pipe_fault", 0);
++	ASSERT_GE(sp.out, 0);
++
++	call.buf = from;
++	call.len = 2 * page_size;
++	ASSERT_EQ(pthread_create(&writer, NULL, write_thread, &call), 0);
++	pfd.fd = uffd;
++	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
++	ASSERT_TRUE(pfd.revents & POLLIN);
++
++	sp.len = 2 * page_size;
++	ASSERT_EQ(pthread_create(&splicer, NULL, splice_thread, &sp), 0);
++	while (!__atomic_load_n(&sp.tid, __ATOMIC_ACQUIRE))
++		usleep(1000);
++	ASSERT_EQ(wait_asleep(sp.tid), 0);
++
++	ASSERT_EQ(release_first_page(uffd, from, page), 0);
++	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
++	until.tv_sec += 3;
++	ASSERT_EQ(pthread_timedjoin_np(writer, NULL, &until), 0);
++	ASSERT_EQ(call.ret, 2 * page_size);
++	ASSERT_EQ(pthread_timedjoin_np(splicer, NULL, &until), 0);
++	ASSERT_EQ(sp.ret, 2 * page_size);
++
++	ASSERT_EQ(pread(sp.out, page, page_size, 0), page_size);
++	ASSERT_EQ(page[0], 'u');
++	ASSERT_EQ(pread(sp.out, page, page_size, page_size), page_size);
++	ASSERT_EQ(page[0], 'v');
++
++	close(sp.out);
++	close(uffd);
++	free(page);
++}
++
++/* Register @len bytes at @from with userfaultfd. Nothing is there yet. */
++static int stall_range(char *from, size_t len, int *uffd)
++{
++	struct uffdio_register reg = { .mode = UFFDIO_REGISTER_MODE_MISSING };
++	struct uffdio_api api = { .api = UFFD_API };
++
++	*uffd = syscall(SYS_userfaultfd, O_CLOEXEC);
++	if (*uffd < 0 || ioctl(*uffd, UFFDIO_API, &api))
++		return -1;
++	reg.range.start = (unsigned long)from;
++	reg.range.len = len;
++	return ioctl(*uffd, UFFDIO_REGISTER, &reg);
++}
++
++/* Wait for the next page fault on @uffd and put a page of @c there. */
++static int release_fault(int uffd, char *page, char c)
++{
++	struct pollfd pfd = { .fd = uffd, .events = POLLIN };
++	struct uffdio_copy copy = {};
++	struct uffd_msg msg;
++
++	if (poll(&pfd, 1, 10000) != 1 || read(uffd, &msg, sizeof(msg)) != sizeof(msg) ||
++	    msg.event != UFFD_EVENT_PAGEFAULT)
++		return -1;
++	memset(page, c, page_size);
++	copy.dst = msg.arg.pagefault.address & ~(page_size - 1);
++	copy.src = (unsigned long)page;
++	copy.len = page_size;
++	return ioctl(uffd, UFFDIO_COPY, &copy);
++}
++
++struct drain_call {
++	int fd;
++	size_t want;
++	size_t got;
++	pid_t tid;
++};
++
++/* Read until @want bytes came, blocking for each. */
++static void *drain_thread(void *arg)
++{
++	struct drain_call *call = arg;
++	char buf[4096];
++	ssize_t n;
++
++	__atomic_store_n(&call->tid, syscall(SYS_gettid), __ATOMIC_RELEASE);
++	while (__atomic_load_n(&call->got, __ATOMIC_ACQUIRE) < call->want) {
++		n = read(call->fd, buf, sizeof(buf));
++		if (n <= 0)
++			break;
++		__atomic_add_fetch(&call->got, n, __ATOMIC_RELEASE);
++	}
++	return NULL;
++}
++
++/*
++ * Test a write() of two pages that both need a page fault into a pipe with
++ * space for one. A reader takes what is in the pipe and sleeps for more while
++ * the write waits for its first page. The pages come one after the other. The
++ * reader is woken for all of it.
++ */
++TEST_F(fault, write_faults_wake_reader)
++{
++	struct write_call call = { .fd = self->wr };
++	struct drain_call drain = { .fd = self->rd };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	pthread_t writer, reader;
++	struct timespec until;
++	long long end;
++	int uffd, slots, i;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_range(from, 2 * page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	slots = fcntl(self->wr, F_GETPIPE_SZ) / page_size;
++	ASSERT_GT(slots, 2);
++	memset(page, 'p', page_size);
++	for (i = 0; i < slots - 1; i++)
++		ASSERT_EQ(write(self->wr, page, page_size), page_size);
++
++	call.buf = from;
++	call.len = 2 * page_size;
++	ASSERT_EQ(pthread_create(&writer, NULL, write_thread, &call), 0);
++
++	/*
++	 * The reader empties the pipe and sleeps. A kernel that takes the
++	 * fault with the pipe locked keeps it out until the write is done.
++	 */
++	drain.want = (slots + 1) * page_size;
++	ASSERT_EQ(pthread_create(&reader, NULL, drain_thread, &drain), 0);
++	end = now_ms() + 1000;
++	while (__atomic_load_n(&drain.got, __ATOMIC_ACQUIRE) < (slots - 1) * page_size &&
++	       now_ms() < end)
++		usleep(1000);
++	while (!__atomic_load_n(&drain.tid, __ATOMIC_ACQUIRE))
++		usleep(1000);
++	wait_asleep(drain.tid);
++
++	ASSERT_EQ(release_fault(uffd, page, 'a'), 0);
++	ASSERT_EQ(release_fault(uffd, page, 'b'), 0);
++	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
++	until.tv_sec += 3;
++	ASSERT_EQ(pthread_timedjoin_np(writer, NULL, &until), 0);
++	ASSERT_EQ(call.ret, 2 * page_size);
++	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
++	until.tv_sec += 3;
++	if (pthread_timedjoin_np(reader, NULL, &until)) {
++		/* Wake it up, it slept on data it wasn't told about. */
++		close(self->wr);
++		self->wr = -1;
++		pthread_join(reader, NULL);
++		ASSERT_TRUE(false) {
++			TH_LOG("the reader slept on %zu bytes",
++			       (slots + 1) * page_size - drain.got);
++		}
++	}
++	ASSERT_EQ(drain.got, (slots + 1) * page_size);
++
++	close(uffd);
++	free(page);
++}
++
++/*
++ * Test a write() whose first bytes go behind the data in the last buffer and
++ * whose page after them needs a page fault into a pipe with space for that
++ * page. It fits so nothing of it is to be seen before all of it is in.
++ */
++TEST_F(fault, write_merge_whole)
++{
++	struct write_call call = { .fd = self->wr };
++	struct read_call rd = { .fd = self->rd };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
++	size_t old, len = page_size + 100, i;
++	struct timespec until;
++	pthread_t writer, reader;
++	bool read_done;
++	int uffd, slots;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	if (stall_range(from + page_size, page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	slots = fcntl(self->wr, F_GETPIPE_SZ) / page_size;
++	ASSERT_GT(slots, 2);
++	memset(page, 'p', page_size);
++	for (i = 0; i < (size_t)slots - 2; i++)
++		ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	memset(page, 'm', 100);
++	ASSERT_EQ(write(self->wr, page, 100), 100);
++	old = (slots - 2) * page_size + 100;
++
++	/* 100 bytes of 'h' that are there, then a page that isn't. */
++	memset(from + page_size - 100, 'h', 100);
++	call.buf = from + page_size - 100;
++	call.len = len;
++	ASSERT_EQ(pthread_create(&writer, NULL, write_thread, &call), 0);
++
++	/* Read whatever we can while the write waits for its page. */
++	rd.len = old + len;
++	rd.buf = malloc(rd.len);
++	ASSERT_NE(rd.buf, NULL);
++	usleep(100 * 1000);
++	ASSERT_EQ(pthread_create(&reader, NULL, read_thread, &rd), 0);
++	ASSERT_EQ(clock_gettime(CLOCK_REALTIME, &until), 0);
++	until.tv_sec++;
++	read_done = !pthread_timedjoin_np(reader, NULL, &until);
++
++	ASSERT_EQ(release_fault(uffd, page, 'u'), 0);
++	ASSERT_EQ(pthread_join(writer, NULL), 0);
++	ASSERT_EQ(call.ret, len);
++	if (!read_done)
++		ASSERT_EQ(pthread_join(reader, NULL), 0);
++
++	/* We must get all that was there before or that and the whole write. */
++	if (rd.ret == (ssize_t)old) {
++		ASSERT_EQ(read(self->rd, rd.buf + old, len), len);
++	} else {
++		ASSERT_EQ(rd.ret, old + len);
++	}
++	for (i = 0; i < 100; i++) {
++		ASSERT_EQ(rd.buf[old - 100 + i], 'm');
++		ASSERT_EQ(rd.buf[old + i], 'h');
++	}
++	for (i = 0; i < page_size; i++)
++		ASSERT_EQ(rd.buf[old + 100 + i], 'u');
++
++	close(uffd);
++	free(rd.buf);
++	free(page);
++}
++
++/*
++ * A reader waits behind a read() that waits for a page fault and takes a
++ * signal without SA_RESTART. Its handler runs and it goes on waiting. It
++ * gets what is behind the other read, and not EINTR while that is there.
++ */
++TEST_F(fault, read_signal_behind_fault)
++{
++	struct read_call rd = { .fd = self->rd };
++	char *to = map_fresh(page_size);
++	char *page = malloc(page_size);
++	struct uffdio_copy copy = {};
++	struct uffd_msg msg;
++	pthread_t thread;
++	int go[2], uffd;
++	pid_t pid;
++	char c;
++
++	ASSERT_NE(to, NULL);
++	ASSERT_NE(page, NULL);
++	if (stall_range(to, page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	nr_signals = mmap(NULL, sizeof(*nr_signals), PROT_READ | PROT_WRITE,
++			  MAP_SHARED | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(nr_signals, MAP_FAILED);
++	memset(page, 'a', page_size);
++	ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	memset(page, 'b', page_size);
++	ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	ASSERT_EQ(pipe(go), 0);
++
++	pid = fork();
++	ASSERT_GE(pid, 0);
++	if (!pid) {
++		struct sigaction sa = { .sa_handler = count_signal };
++		ssize_t n;
++
++		close(go[1]);
++		if (sigaction(SIGUSR1, &sa, NULL) || read(go[0], &c, 1) != 1)
++			_exit(1);
++		n = read(self->rd, page, page_size);
++		if (n == -1 && errno == EINTR)
++			_exit(2);
++		_exit(n == (ssize_t)page_size && page[0] == 'b' &&
++		      page[page_size - 1] == 'b' ? 0 : 3);
++	}
++	close(go[0]);
++
++	/* The first page goes to memory that waits for us. */
++	rd.buf = to;
++	rd.len = page_size;
++	ASSERT_EQ(pthread_create(&thread, NULL, read_thread, &rd), 0);
++	ASSERT_EQ(read(uffd, &msg, sizeof(msg)), sizeof(msg));
++	ASSERT_EQ(msg.event, UFFD_EVENT_PAGEFAULT);
++
++	/*
++	 * A kernel that keeps the pipe locked for the fault holds the handler
++	 * off until then.
++	 */
++	ASSERT_EQ(write(go[1], "g", 1), 1);
++	ASSERT_EQ(wait_asleep(pid), 0);
++	ASSERT_EQ(kill(pid, SIGUSR1), 0);
++	usleep(100 * 1000);
++
++	memset(page, 'u', page_size);
++	copy.dst = (unsigned long)to;
++	copy.src = (unsigned long)page;
++	copy.len = page_size;
++	ASSERT_EQ(ioctl(uffd, UFFDIO_COPY, &copy), 0);
++	ASSERT_EQ(pthread_join(thread, NULL), 0);
++	ASSERT_EQ(rd.ret, page_size);
++	ASSERT_EQ(to[0], 'a');
++	ASSERT_EQ(to[page_size - 1], 'a');
++	ASSERT_EQ(wait_exit(pid), 0);
++	ASSERT_EQ(*nr_signals, 1);
++	ASSERT_EQ(pipe_bytes(self->rd), 0);
++
++	close(go[1]);
++	close(uffd);
++	munmap(nr_signals, sizeof(*nr_signals));
++	free(page);
++}
++
++struct handoff_read {
++	int fd;
++	char *buf;
++	size_t len;
++	ssize_t ret;
++	pid_t tid;
++};
++
++static void *handoff_read_thread(void *arg)
++{
++	struct handoff_read *call = arg;
++
++	__atomic_store_n(&call->tid, syscall(SYS_gettid), __ATOMIC_RELEASE);
++	call->ret = read(call->fd, call->buf, call->len);
++	return NULL;
++}
++
++/* Wait until the thread of @call sleeps in its read(). */
++static int handoff_read_asleep(struct handoff_read *call)
++{
++	long long end = now_ms() + TASK_WAIT_MS;
++	pid_t tid;
++
++	while (!(tid = __atomic_load_n(&call->tid, __ATOMIC_ACQUIRE))) {
++		if (now_ms() > end)
++			return -1;
++		usleep(1000);
++	}
++	return wait_asleep(tid);
++}
++
++static bool got_sigio(int ms)
++{
++	struct timespec ts = {
++		.tv_sec = ms / 1000,
++		.tv_nsec = (ms % 1000) * 1000000L,
++	};
++	sigset_t set;
++
++	sigemptyset(&set);
++	sigaddset(&set, SIGIO);
++	return sigtimedwait(&set, NULL, &ts) == SIGIO;
++}
++
++/*
++ * A read() claims three pages and a bit and waits for a page fault. We are
++ * turned away from the claimed data and request SIGIO, more is written
++ * behind the claim and a second read() sleeps behind it. When the first
++ * read() is done only the second one is woken for the tail. The SIGIO for
++ * what the claim left behind still has to come even if the second read()
++ * takes a page fault and claims the tail anew.
++ */
++static void handover_sigio(struct __test_metadata *_metadata, int rd, int wr,
++			   bool fresh)
++{
++	struct handoff_read first = { .fd = rd }, second = { .fd = rd };
++	char *page = malloc(page_size);
++	pthread_t t1, t2;
++	sigset_t set;
++	char path[64];
++	int nb, uffd;
++
++	ASSERT_NE(page, NULL);
++	sigemptyset(&set);
++	sigaddset(&set, SIGIO);
++	ASSERT_EQ(sigprocmask(SIG_BLOCK, &set, NULL), 0);
++	snprintf(path, sizeof(path), "/proc/self/fd/%d", rd);
++	nb = open(path, O_RDONLY | O_NONBLOCK);
++	ASSERT_GE(nb, 0);
++
++	memset(page, 'a', page_size);
++	ASSERT_EQ(write(wr, page, page_size), page_size);
++	ASSERT_EQ(write(wr, page, page_size), page_size);
++	ASSERT_EQ(write(wr, page, page_size), page_size);
++	ASSERT_EQ(write(wr, page, 100), 100);
++
++	/* The second page of the first read() waits for us. */
++	first.len = 3 * page_size + 100;
++	first.buf = map_fresh(4 * page_size);
++	ASSERT_NE(first.buf, NULL);
++	memset(first.buf, 0, page_size);
++	memset(first.buf + 2 * page_size, 0, 2 * page_size);
++	if (stall_range(first.buf + page_size, page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	second.len = page_size;
++	second.buf = map_fresh(page_size);
++	ASSERT_NE(second.buf, NULL);
++	if (!fresh)
++		memset(second.buf, 0, page_size);
++
++	ASSERT_EQ(pthread_create(&t1, NULL, handoff_read_thread, &first), 0);
++	ASSERT_EQ(handoff_read_asleep(&first), 0);
++
++	/* We are turned away as what is there is claimed. */
++	ASSERT_EQ(read(nb, page, page_size), -1);
++	ASSERT_EQ(errno, EAGAIN);
++	ASSERT_EQ(fcntl(rd, F_SETOWN, getpid()), 0);
++	ASSERT_EQ(fcntl(rd, F_SETFL, fcntl(rd, F_GETFL) | O_ASYNC), 0);
++	memset(page, 'm', 50);
++	ASSERT_EQ(write(wr, page, 50), 50);
++	ASSERT_TRUE(got_sigio(2000));
++
++	ASSERT_EQ(pthread_create(&t2, NULL, handoff_read_thread, &second), 0);
++	ASSERT_EQ(handoff_read_asleep(&second), 0);
++
++	/* The first read() gets its page and ends its claim. */
++	ASSERT_EQ(release_fault(uffd, page, 'u'), 0);
++	ASSERT_EQ(pthread_join(t1, NULL), 0);
++	ASSERT_EQ(first.ret, first.len);
++	EXPECT_TRUE(got_sigio(2000));
++
++	ASSERT_EQ(pthread_join(t2, NULL), 0);
++	EXPECT_EQ(second.ret, 50);
++	EXPECT_EQ(second.buf[0], 'm');
++	EXPECT_EQ(pipe_bytes(rd), 0);
++
++	close(uffd);
++	close(nb);
++	free(page);
++}
++
++TEST_F(fault, read_handover_sigio)
++{
++	handover_sigio(_metadata, self->rd, self->wr, false);
++}
++
++TEST_F(fault, read_handover_sigio_fault)
++{
++	handover_sigio(_metadata, self->rd, self->wr, true);
++}
++
++/* How often the thread @tid went to sleep or gave up the CPU by itself. */
++static long nr_sleeps(pid_t tid)
++{
++	char path[64], line[256];
++	long n = -1;
++	FILE *f;
++
++	snprintf(path, sizeof(path), "/proc/self/task/%d/status", tid);
++	f = fopen(path, "r");
++	if (!f)
++		return -1;
++	while (fgets(line, sizeof(line), f))
++		if (sscanf(line, "voluntary_ctxt_switches: %ld", &n) == 1)
++			break;
++	fclose(f);
++	return n;
++}
++
++#define HERD_READERS	8
++#define HERD_PAGES	256
++
++/*
++ * A read() of a big pipe into memory that isn't there takes a page fault,
++ * claims what it copies and copies it in batches. Readers that sleep behind
++ * the claim have nothing to do until the read is done. They are woken when
++ * it is, not for every batch.
++ */
++TEST_F(fault, read_batches_let_waiters_sleep)
++{
++	struct handoff_read first = { .fd = self->rd }, herd[HERD_READERS] = {};
++	size_t len = HERD_PAGES * page_size;
++	pthread_t t1, th[HERD_READERS];
++	long before[HERD_READERS], woken = 0;
++	char *page = malloc(page_size);
++	char *data = malloc(len);
++	int uffd, i;
++
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(data, NULL);
++	if (fcntl(self->wr, F_SETPIPE_SZ, len) < 0)
++		SKIP(return, "no pipe of %d pages", HERD_PAGES);
++	fill(data, len, 5);
++	ASSERT_EQ(write(self->wr, data, len), len);
++
++	/* The first page of the big read() waits for us. */
++	first.len = len;
++	first.buf = map_fresh(len);
++	ASSERT_NE(first.buf, NULL);
++	if (stall_range(first.buf, page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	ASSERT_EQ(pthread_create(&t1, NULL, handoff_read_thread, &first), 0);
++	ASSERT_EQ(handoff_read_asleep(&first), 0);
++
++	for (i = 0; i < HERD_READERS; i++) {
++		herd[i].fd = self->rd;
++		herd[i].len = page_size;
++		herd[i].buf = malloc(page_size);
++		ASSERT_NE(herd[i].buf, NULL);
++		memset(herd[i].buf, 0, page_size);
++		ASSERT_EQ(pthread_create(&th[i], NULL, handoff_read_thread,
++					 &herd[i]), 0);
++	}
++	for (i = 0; i < HERD_READERS; i++) {
++		ASSERT_EQ(handoff_read_asleep(&herd[i]), 0);
++		before[i] = nr_sleeps(herd[i].tid);
++		ASSERT_GE(before[i], 0);
++	}
++
++	/* The big read() goes on, one batch after the other. */
++	ASSERT_EQ(release_fault(uffd, page, 'u'), 0);
++	ASSERT_EQ(pthread_join(t1, NULL), 0);
++	ASSERT_EQ(first.ret, len);
++	ASSERT_EQ(memcmp(first.buf, data, len), 0);
++
++	/* The pipe is empty so every reader was told once and sleeps again. */
++	for (i = 0; i < HERD_READERS; i++) {
++		ASSERT_EQ(handoff_read_asleep(&herd[i]), 0);
++		woken += nr_sleeps(herd[i].tid) - before[i];
++	}
++	TH_LOG("%d readers went to sleep %ld times while %d pages were read",
++	       HERD_READERS, woken, HERD_PAGES);
++	/* Once at the end of the read and again if they meet at the lock. */
++	EXPECT_LE(woken, 4 * HERD_READERS);
++
++	close(self->wr);
++	self->wr = -1;
++	for (i = 0; i < HERD_READERS; i++) {
++		ASSERT_EQ(pthread_join(th[i], NULL), 0);
++		EXPECT_EQ(herd[i].ret, 0);
++		free(herd[i].buf);
++	}
++	close(uffd);
++	free(data);
++	free(page);
++}
++
++#define TURN_READERS	4
++
++/*
++ * A read() claims the first page of a pipe and waits for a page fault. Four
++ * more go to sleep behind it, one after the other. They are woken in the
++ * order in which they came and get the pages behind it in that order.
++ */
++TEST_F(fault, read_waiters_in_order)
++{
++	struct handoff_read first = { .fd = self->rd }, next[TURN_READERS] = {};
++	pthread_t t1, th[TURN_READERS];
++	char *page = malloc(page_size);
++	int uffd, i;
++
++	ASSERT_NE(page, NULL);
++	for (i = 0; i <= TURN_READERS; i++) {
++		memset(page, 'a' + i, page_size);
++		ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	}
++
++	/* The page of the first read() waits for us. */
++	first.len = page_size;
++	first.buf = map_fresh(page_size);
++	ASSERT_NE(first.buf, NULL);
++	if (stall_range(first.buf, page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	ASSERT_EQ(pthread_create(&t1, NULL, handoff_read_thread, &first), 0);
++	ASSERT_EQ(handoff_read_asleep(&first), 0);
++
++	/* Each one sleeps before the next one comes. */
++	for (i = 0; i < TURN_READERS; i++) {
++		next[i].fd = self->rd;
++		next[i].len = page_size;
++		next[i].buf = malloc(page_size);
++		ASSERT_NE(next[i].buf, NULL);
++		memset(next[i].buf, 0, page_size);
++		ASSERT_EQ(pthread_create(&th[i], NULL, handoff_read_thread,
++					 &next[i]), 0);
++		ASSERT_EQ(handoff_read_asleep(&next[i]), 0);
++	}
++
++	ASSERT_EQ(release_fault(uffd, page, 'u'), 0);
++	ASSERT_EQ(pthread_join(t1, NULL), 0);
++	ASSERT_EQ(first.ret, page_size);
++	EXPECT_EQ(first.buf[0], 'a');
++	for (i = 0; i < TURN_READERS; i++) {
++		ASSERT_EQ(pthread_join(th[i], NULL), 0);
++		EXPECT_EQ(next[i].ret, page_size);
++		EXPECT_EQ(next[i].buf[0], 'b' + i);
++		free(next[i].buf);
++	}
++	EXPECT_EQ(pipe_bytes(self->rd), 0);
++
++	close(uffd);
++	free(page);
++}
++
++#define ROW_READS	3
++
++/* Do the reads of @arg one right after the other. */
++static void *read_row_thread(void *arg)
++{
++	struct handoff_read *call = arg;
++	pid_t tid = syscall(SYS_gettid);
++	int i;
++
++	for (i = 0; i < ROW_READS; i++) {
++		__atomic_store_n(&call[i].tid, tid, __ATOMIC_RELEASE);
++		call[i].ret = read(call[i].fd, call[i].buf, call[i].len);
++	}
++	return NULL;
++}
++
++struct spinner {
++	int cpu;
++	bool spins;
++	bool stop;
++};
++
++/* Keep a CPU busy until told to stop. */
++static void *spin_thread(void *arg)
++{
++	struct spinner *spin = arg;
++	cpu_set_t one;
++
++	CPU_ZERO(&one);
++	CPU_SET(spin->cpu, &one);
++	if (sched_setaffinity(0, sizeof(one), &one))
++		return NULL;
++	__atomic_store_n(&spin->spins, true, __ATOMIC_RELEASE);
++	while (!__atomic_load_n(&spin->stop, __ATOMIC_ACQUIRE))
++		;
++	return NULL;
++}
++
++static int start_spinner(struct spinner *spin, pthread_t *thread, int cpu)
++{
++	long long end = now_ms() + TASK_WAIT_MS;
++
++	spin->cpu = cpu;
++	spin->spins = spin->stop = false;
++	if (pthread_create(thread, NULL, spin_thread, spin))
++		return -1;
++	while (!__atomic_load_n(&spin->spins, __ATOMIC_ACQUIRE)) {
++		if (now_ms() > end)
++			return -1;
++		usleep(1000);
 +	}
 +	return 0;
 +}
 +
-+/* What is in the pipe is written out unchanged and is gone from the pipe. */
-+TEST_F(sink, basic)
++static int stop_spinner(struct spinner *spin, pthread_t thread)
 +{
-+	char out[10000], in[10000];
-+	int avail;
-+
-+	fill(out, sizeof(out), 1);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 1 << 20, SPLICE_F_NONBLOCK),
-+		  sizeof(out));
-+	ASSERT_EQ(read_full(self->back, in, sizeof(in)), 0);
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+	ASSERT_EQ(ioctl(self->pipe[0], FIONREAD, &avail), 0);
-+	ASSERT_EQ(avail, 0);
-+}
-+
-+/* Only what was requested is taken, the rest stays in the pipe. */
-+TEST_F(sink, partial)
-+{
-+	char out[10000], in[10000];
-+
-+	fill(out, sizeof(out), 2);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 3000, 0), 3000);
-+	ASSERT_EQ(read_full(self->back, in, 3000), 0);
-+	ASSERT_EQ(memcmp(out, in, 3000), 0);
-+	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), 7000);
-+	ASSERT_EQ(memcmp(out + 3000, in, 7000), 0);
++	__atomic_store_n(&spin->stop, true, __ATOMIC_RELEASE);
++	return pthread_join(thread, NULL);
 +}
 +
 +/*
-+ * An empty pipe means EOF without writers and -EAGAIN with SPLICE_F_NONBLOCK
-+ * or O_NONBLOCK.
++ * A reader takes three pages with a read() each, one right after the other.
++ * Its first read() claims the tail and waits for a page fault and a second
++ * task goes to sleep behind it. That waiter is on a busy CPU where it only
++ * runs while nothing else wants to.
++ *
++ * So when the first read() is done and the waiter is woken the second read()
++ * of the reader claims the tail first and waits for a page fault as well. The
++ * waiter gets to run and finds the tail claimed again. It has lost the tail
++ * once so when the second read() is done the tail is handed off to it. The
++ * third read() of the reader comes first again and has to wait for the waiter.
++ *
++ * If the waiter gets to the tail before the second read() there is nothing to
++ * check and the test is skipped.
 + */
-+TEST_F(sink, empty)
++TEST_F(fault, read_waiter_loses_tail_once)
 +{
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+
-+	set_nonblock(self->pipe[0]);
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+
-+	close(self->pipe[1]);
-+	self->pipe[1] = -1;
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), 0);
-+}
-+
-+static void *write_later(void *arg)
-+{
-+	int fd = (long)arg;
-+	char out[500];
-+
-+	fill(out, sizeof(out), 3);
-+	usleep(QUICK_MS * 1000);
-+	if (write(fd, out, sizeof(out)) != sizeof(out))
-+		perror("write");
-+	return NULL;
-+}
-+
-+/* A blocking splice() waits for data in the pipe. */
-+TEST_F(sink, wait_for_data)
-+{
-+	char out[500], in[500];
-+	long long t0 = now_ms();
-+	pthread_t thread;
-+
-+	fill(out, sizeof(out), 3);
-+	ASSERT_EQ(pthread_create(&thread, NULL, write_later, (void *)(long)self->pipe[1]), 0);
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), sizeof(out));
-+	ASSERT_GE(now_ms() - t0, QUICK_MS - 10);
-+	pthread_join(thread, NULL);
-+	ASSERT_EQ(read_full(self->back, in, sizeof(in)), 0);
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+}
-+
-+/*
-+ * A splice() into a full sink must fail with -EAGAIN if the sink is
-+ * non-blocking and the data stays in the pipe.
-+ */
-+TEST_F(sink, full_nonblock)
-+{
-+	char out[1000], in[1000];
-+
-+	if (!variant->fills)
-+		SKIP(return, "can't be filled");
-+
-+	fill_fd(self->out);
-+	set_nonblock(self->out);
-+	fill(out, sizeof(out), 4);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+}
-+
-+/* SO_SNDTIMEO limits the wait for a full socket. */
-+TEST_F(sink, sndtimeo)
-+{
-+	struct timeval tv = { .tv_usec = SNDTIMEO_MS * 1000 };
-+	char out[1000], in[1000];
-+	long long t0;
-+
-+	if (!variant->socket)
-+		SKIP(return, "not a socket");
-+
-+	fill_fd(self->out);
-+	ASSERT_EQ(setsockopt(self->out, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv)), 0);
-+	fill(out, sizeof(out), 5);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	t0 = now_ms();
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	/* SO_SNDTIMEO is counted in ticks and can end up to one tick early. */
-+	ASSERT_GE(now_ms() - t0, SNDTIMEO_MS - 10);
-+	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+}
-+
-+/* A signal ends the wait for a full sink and the data stays in the pipe. */
-+TEST_F(sink, full_signal)
-+{
-+	struct itimerval it = { .it_value.tv_usec = QUICK_MS * 1000 };
-+	struct sigaction sa = { .sa_handler = sigalrm };
-+	char out[1000], in[1000];
-+
-+	if (!variant->fills)
-+		SKIP(return, "can't be filled");
-+
-+	fill_fd(self->out);
-+	fill(out, sizeof(out), 6);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(sigaction(SIGALRM, &sa, NULL), 0);
-+	ASSERT_EQ(setitimer(ITIMER_REAL, &it, NULL), 0);
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), -1);
-+	ASSERT_EQ(errno, EINTR);
-+	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+}
-+
-+/* Splice @fd into @out on @cpus for as long as that only gets -EAGAIN. */
-+static pid_t start_retrier(int fd, int out, size_t len, cpu_set_t *cpus)
-+{
-+	pid_t pid = fork();
-+
-+	if (pid)
-+		return pid;
-+	if (sched_setaffinity(0, sizeof(*cpus), cpus))
-+		_exit(1);
-+	while (splice(fd, NULL, out, NULL, len, 0) == -1 && errno == EAGAIN)
-+		;
-+	_exit(2);
-+}
-+
-+/*
-+ * Get @len bytes like @expect from @fd on @cpus, where it only runs while
-+ * nothing else wants to. This is done with read() or with tee() into its own
-+ * pipe. Exits with 0 if that worked.
-+ */
-+static pid_t start_idle_taker(int fd, const char *expect, size_t len,
-+			      bool use_tee, cpu_set_t *cpus)
-+{
++	struct handoff_read row[ROW_READS] = {}, waiter = { .fd = self->rd };
++	struct pollfd pfd = { .events = POLLIN };
++	char *from = map_fresh(2 * page_size);
++	char *page = malloc(page_size);
 +	struct sched_param sp = {};
-+	char in[1000];
-+	int p[2];
-+	pid_t pid;
-+
-+	pid = fork();
-+	if (pid)
-+		return pid;
-+	if (sched_setaffinity(0, sizeof(*cpus), cpus) ||
-+	    sched_setscheduler(0, SCHED_IDLE, &sp) || pipe(p))
-+		_exit(1);
-+	if (use_tee) {
-+		if (tee(fd, p[1], len, 0) != (ssize_t)len)
-+			_exit(2);
-+		fd = p[0];
-+	}
-+	_exit(read(fd, in, len) == (ssize_t)len &&
-+	      !memcmp(in, expect, len) ? 0 : 3);
-+}
-+
-+/*
-+ * A splice() into a full socket is tried again as soon as SO_SNDTIMEO ends it.
-+ * A reader or a tee() waits behind it on the same CPU, where it only runs
-+ * while the splice waits for the socket. It still gets the data between two
-+ * tries, as it got the pipe lock between them before. First it comes when the
-+ * splice has the data, then it sleeps on the empty pipe before the data comes.
-+ */
-+static void between_retries(struct __test_metadata *_metadata, int *fds,
-+			    int sock, bool use_tee)
-+{
-+	struct timeval tv = { .tv_usec = SNDTIMEO_MS * 1000 };
-+	int rd = fds[0], wr = fds[1];
-+	char out[1000], left[1000];
-+	size_t len = sizeof(out);
-+	pid_t splicer, taker = -1;
++	struct spinner spin;
++	pthread_t tr, tw, ts;
 +	cpu_set_t all, one;
-+	int cpu, ret, i;
++	int uffd, cpu, i;
 +
-+	/* Both run on the last CPU we may use and we stay out of their way. */
++	ASSERT_NE(page, NULL);
++	ASSERT_NE(from, NULL);
++	for (i = 0; i <= ROW_READS; i++) {
++		memset(page, 'a' + i, page_size);
++		ASSERT_EQ(write(self->wr, page, page_size), page_size);
++	}
++
++	/* The pages of the first two reads of the reader wait for us. */
++	for (i = 0; i < ROW_READS; i++) {
++		row[i].fd = self->rd;
++		row[i].len = page_size;
++	}
++	row[0].buf = from;
++	row[1].buf = from + page_size;
++	row[2].buf = malloc(page_size);
++	waiter.len = page_size;
++	waiter.buf = malloc(page_size);
++	ASSERT_NE(row[2].buf, NULL);
++	ASSERT_NE(waiter.buf, NULL);
++	memset(row[2].buf, 0, page_size);
++	memset(waiter.buf, 0, page_size);
++	if (stall_range(from, 2 * page_size, &uffd))
++		SKIP(return, "no userfaultfd");
++	/* poll() only waits for a fault if the descriptor doesn't block. */
++	set_nonblock(uffd);
++	pfd.fd = uffd;
++	ASSERT_EQ(pthread_create(&tr, NULL, read_row_thread, row), 0);
++	ASSERT_EQ(handoff_read_asleep(&row[0]), 0);
++	ASSERT_EQ(pthread_create(&tw, NULL, handoff_read_thread, &waiter), 0);
++	ASSERT_EQ(handoff_read_asleep(&waiter), 0);
++
++	/* The waiter goes to the last CPU we may use, and we stay off it. */
 +	ASSERT_EQ(sched_getaffinity(0, sizeof(all), &all), 0);
 +	for (cpu = CPU_SETSIZE - 1; cpu > 0 && !CPU_ISSET(cpu, &all); cpu--)
 +		;
 +	CPU_ZERO(&one);
 +	CPU_SET(cpu, &one);
 +	CPU_CLR(cpu, &all);
-+	if (CPU_COUNT(&all))
++	ASSERT_EQ(sched_setaffinity(waiter.tid, sizeof(one), &one), 0);
++	ASSERT_EQ(sched_setscheduler(waiter.tid, SCHED_IDLE, &sp), 0);
++	if (CPU_COUNT(&all)) {
++		ASSERT_EQ(sched_setaffinity(row[0].tid, sizeof(all), &all), 0);
 +		ASSERT_EQ(sched_setaffinity(0, sizeof(all), &all), 0);
-+
-+	fill_fd(sock);
-+	ASSERT_EQ(setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv)), 0);
-+	fill(out, sizeof(out), 9);
-+
-+	for (i = 0; i < 2; i++) {
-+		bool taker_first = i;
-+
-+		if (taker_first) {
-+			taker = start_idle_taker(rd, out, len, use_tee, &one);
-+			ASSERT_EQ(wait_asleep(taker), 0);
-+		} else {
-+			ASSERT_EQ(write(wr, out, len), len);
-+		}
-+		/* It waits for the socket with the data in hand or for data. */
-+		splicer = start_retrier(rd, sock, len, &one);
-+		ASSERT_EQ(wait_asleep(splicer), 0);
-+		if (taker_first) {
-+			ASSERT_EQ(write(wr, out, len), len);
-+		} else {
-+			taker = start_idle_taker(rd, out, len, use_tee, &one);
-+			ASSERT_GE(taker, 0);
-+		}
-+
-+		ret = wait_exit(taker);
-+		kill(splicer, SIGKILL);
-+		waitpid(splicer, NULL, 0);
-+		if (ret == -1) {
-+			kill(taker, SIGKILL);
-+			waitpid(taker, NULL, 0);
-+		}
-+		ASSERT_EQ(ret, 0) {
-+			TH_LOG("the %s %s", use_tee ? "tee()" : "reader",
-+			       taker_first ? "slept on an empty pipe" :
-+					     "came with the data taken");
-+		}
-+		/* A tee() leaves the data in the pipe. */
-+		if (use_tee)
-+			ASSERT_EQ(read(rd, left, len), len);
 +	}
-+}
++	ASSERT_EQ(start_spinner(&spin, &ts, cpu), 0);
 +
-+TEST_F(sink, reader_between_retries)
-+{
-+	if (!variant->socket)
-+		SKIP(return, "not a socket");
-+	between_retries(_metadata, self->pipe, self->out, false);
-+}
++	/* The reader gets its first page and goes on before the waiter runs. */
++	ASSERT_EQ(release_fault(uffd, page, 'u'), 0);
++	ASSERT_EQ(poll(&pfd, 1, 10000), 1);
++	ASSERT_EQ(pfd.revents, POLLIN);
++	/* The waiter runs and sleeps again. Then its CPU is busy again. */
++	ASSERT_EQ(stop_spinner(&spin, ts), 0);
++	wait_asleep(waiter.tid);
++	ASSERT_EQ(start_spinner(&spin, &ts, cpu), 0);
 +
-+TEST_F(sink, tee_between_retries)
-+{
-+	if (!variant->socket)
-+		SKIP(return, "not a socket");
-+	between_retries(_metadata, self->pipe, self->out, true);
++	/* The reader gets its second page and goes on. */
++	ASSERT_EQ(release_fault(uffd, page, 'v'), 0);
++	/* It sleeps behind the waiter now or is done. Let the waiter run. */
++	wait_asleep(row[0].tid);
++	ASSERT_EQ(stop_spinner(&spin, ts), 0);
++	ASSERT_EQ(pthread_join(tr, NULL), 0);
++	ASSERT_EQ(pthread_join(tw, NULL), 0);
++
++	for (i = 0; i < ROW_READS; i++)
++		ASSERT_EQ(row[i].ret, page_size);
++	ASSERT_EQ(waiter.ret, page_size);
++	EXPECT_EQ(row[0].buf[0], 'a');
++	if (row[1].buf[0] != 'b')
++		SKIP(return, "the waiter got to the tail first");
++	EXPECT_EQ(waiter.buf[0], 'c');
++	EXPECT_EQ(row[2].buf[0], 'd');
++	EXPECT_EQ(pipe_bytes(self->rd), 0);
++
++	close(uffd);
++	free(row[2].buf);
++	free(waiter.buf);
++	free(page);
 +}
 +
 +/*
-+ * A tee() waits behind a splice() that has the data in hand and takes a
-+ * signal without SA_RESTART. Its handler runs and it goes on waiting. When
-+ * the splice goes away without having sent anything the tee() gets all of it
-+ * and not EINTR while the data was there.
++ * Where the stack mapping of this process starts and where the mapping
++ * below it ends.
 + */
-+TEST_F(sink, tee_signal_behind_splice)
++static int stack_bounds(unsigned long *start, unsigned long *below)
 +{
-+	char out[1000], in[1000];
-+	pid_t splicer, teer;
++	unsigned long s, e, prev = 0;
++	char line[512];
++	int ret = -1;
++	FILE *f;
++
++	f = fopen("/proc/self/maps", "r");
++	if (!f)
++		return -1;
++	while (fgets(line, sizeof(line), f)) {
++		if (sscanf(line, "%lx-%lx", &s, &e) != 2)
++			continue;
++		if (strstr(line, "[stack]")) {
++			*start = s;
++			*below = prev;
++			ret = 0;
++			break;
++		}
++		prev = e;
++	}
++	fclose(f);
++	return ret;
++}
++
++/* An address in the part of the stack that hasn't been grown into yet. */
++static char *below_stack(void)
++{
++	unsigned long start, below, gap = 256UL << 10;
++	struct rlimit rl;
++
++	if (stack_bounds(&start, &below) || getrlimit(RLIMIT_STACK, &rl))
++		return NULL;
++	/* Stay clear of the limit and of whatever is mapped below. */
++	if (rl.rlim_cur != RLIM_INFINITY && rl.rlim_cur < (8UL << 20))
++		return NULL;
++	if (start - below < (64UL << 20))
++		return NULL;
++	return (char *)(start - gap);
++}
++
++/*
++ * A page fault below the stack grows it. That has to keep working for the
++ * memory that pipe data is copied to and from.
++ */
++TEST_F(fault, stack)
++{
++	unsigned long start, below;
++	struct iovec iov;
++	char in[100];
++	char *p;
++
++	p = below_stack();
++	if (!p)
++		SKIP(return, "no room below the stack");
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	ASSERT_EQ(syscall(SYS_read, self->rd, p, 100), 100);
++	ASSERT_EQ(stack_bounds(&start, &below), 0);
++	ASSERT_LE(start, (unsigned long)p);
++	ASSERT_EQ(memcmp(p, self->data, 100), 0);
++
++	p = below_stack();
++	ASSERT_NE(p, NULL);
++	ASSERT_EQ(syscall(SYS_write, self->wr, p, 100), 100);
++	ASSERT_EQ(read(self->rd, in, sizeof(in)), 100);
++	ASSERT_EQ(in[0] | in[50] | in[99], 0);
++
++	p = below_stack();
++	ASSERT_NE(p, NULL);
++	ASSERT_EQ(write(self->wr, self->data, 100), 100);
++	iov.iov_base = p;
++	iov.iov_len = 100;
++	ASSERT_EQ(syscall(SYS_vmsplice, self->rd, &iov, 1, 0), 100);
++	ASSERT_EQ(memcmp(p, self->data, 100), 0);
++}
++
++/* A packet that can't be copied out stays in the pipe. */
++TEST(packet_efault)
++{
++	char *edge, out[100], in[100];
 +	int p[2];
 +
-+	if (!variant->socket)
-+		SKIP(return, "not a socket");
-+
-+	nr_signals = mmap(NULL, sizeof(*nr_signals), PROT_READ | PROT_WRITE,
-+			  MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(nr_signals, MAP_FAILED);
-+	fill_fd(self->out);
-+	fill(out, sizeof(out), 10);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(pipe(p), 0);
-+
-+	splicer = fork();
-+	ASSERT_GE(splicer, 0);
-+	if (!splicer)
-+		_exit(splice(self->pipe[0], NULL, self->out, NULL,
-+			     sizeof(out), 0) < 0);
-+	ASSERT_EQ(wait_asleep(splicer), 0);
-+
-+	teer = fork();
-+	ASSERT_GE(teer, 0);
-+	if (!teer) {
-+		struct sigaction sa = { .sa_handler = count_signal };
-+		ssize_t n;
-+
-+		if (sigaction(SIGUSR1, &sa, NULL))
-+			_exit(1);
-+		n = tee(self->pipe[0], p[1], sizeof(out), 0);
-+		if (n == -1 && errno == EINTR)
-+			_exit(2);
-+		_exit(n == sizeof(out) ? 0 : 3);
-+	}
-+	/* A kernel that keeps the pipe locked for the splice holds it off. */
-+	ASSERT_EQ(wait_asleep(teer), 0);
-+	ASSERT_EQ(kill(teer, SIGUSR1), 0);
-+	usleep(QUICK_MS * 1000);
-+
-+	ASSERT_EQ(kill(splicer, SIGKILL), 0);
-+	waitpid(splicer, NULL, 0);
-+	ASSERT_EQ(wait_exit(teer), 0);
-+	ASSERT_EQ(*nr_signals, 1);
++	edge = map_edge(1);
++	ASSERT_NE(edge, NULL);
++	ASSERT_EQ(pipe2(p, O_DIRECT), 0);
++	fill(out, sizeof(out), 4);
++	ASSERT_EQ(write(p[1], out, sizeof(out)), sizeof(out));
++	ASSERT_EQ(write(p[1], out, 10), 10);
++	ASSERT_EQ(read(p[0], edge - 50, 100), -1);
++	ASSERT_EQ(errno, EFAULT);
 +	ASSERT_EQ(read(p[0], in, sizeof(in)), sizeof(in));
 +	ASSERT_EQ(memcmp(in, out, sizeof(in)), 0);
-+
++	ASSERT_EQ(read(p[0], in, sizeof(in)), 10);
 +	close(p[0]);
 +	close(p[1]);
-+	munmap(nr_signals, sizeof(*nr_signals));
 +}
 +
 +/*
-+ * A splice() to a socket whose other end is gone must fail with -EPIPE and the
-+ * data stays in the pipe.
++ * Packets are read one at a time, even into memory that needs a fault, and
++ * what a read() doesn't take of a packet is gone.
 + */
-+TEST_F(sink, peer_gone)
++TEST(packet_fresh)
 +{
-+	char out[1000], in[1000];
++	char out[300], *buf;
++	int p[2];
 +
-+	if (!variant->socket)
-+		SKIP(return, "not a socket");
++	buf = map_fresh(page_size);
++	ASSERT_NE(buf, NULL);
++	ASSERT_EQ(pipe2(p, O_DIRECT), 0);
++	fill(out, sizeof(out), 6);
++	ASSERT_EQ(write(p[1], out, 100), 100);
++	ASSERT_EQ(write(p[1], out, 200), 200);
++	ASSERT_EQ(write(p[1], out, 300), 300);
 +
-+	close(self->back);
-+	self->back = -1;
-+	fill(out, sizeof(out), 7);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	/* TCP only learns about it from the reset the first send triggers. */
-+	if (variant->kind == SINK_TCP) {
-+		ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+		ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, sizeof(out), 0),
-+			  sizeof(out));
-+		usleep(QUICK_MS * 1000);
-+	}
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4096, 0), -1);
-+	ASSERT_EQ(errno, EPIPE);
-+	ASSERT_EQ(read(self->pipe[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
++	ASSERT_EQ(read(p[0], buf, page_size), 100);
++	ASSERT_EQ(memcmp(buf, out, 100), 0);
++	ASSERT_EQ(madvise(buf, page_size, MADV_DONTNEED), 0);
++	ASSERT_EQ(read(p[0], buf, 150), 150);
++	ASSERT_EQ(memcmp(buf, out, 150), 0);
++	ASSERT_EQ(madvise(buf, page_size, MADV_DONTNEED), 0);
++	ASSERT_EQ(read(p[0], buf, page_size), 300);
++	ASSERT_EQ(memcmp(buf, out, 300), 0);
++	ASSERT_EQ(pipe_bytes(p[0]), 0);
++	close(p[0]);
++	close(p[1]);
 +}
 +
-+/* A file is written at its position or at the offset given. */
-+TEST_F(sink, position)
-+{
-+	char out[10000];
-+	loff_t off = 20000;
-+	struct stat st;
++/* From <linux/watch_queue.h> which doesn't go together with <fcntl.h>. */
++#ifndef O_NOTIFICATION_PIPE
++#define O_NOTIFICATION_PIPE O_EXCL
++#endif
++#define IOC_WATCH_QUEUE_SET_SIZE	_IO('W', 0x60)
++#define WATCH_TYPE_META			0
++#define WATCH_TYPE_KEY_NOTIFY		1
++#define WATCH_META_LOSS_NOTIFICATION	1
++#define WATCH_INFO_LENGTH		0x0000007f
 +
-+	if (variant->kind != SINK_FILE)
-+		SKIP(return, "not a file");
-+
-+	fill(out, sizeof(out), 8);
-+	ASSERT_EQ(write(self->pipe[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 4000, 0), 4000);
-+	ASSERT_EQ(lseek(self->out, 0, SEEK_CUR), 4000);
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, &off, 6000, 0), 6000);
-+	ASSERT_EQ(off, 26000);
-+	ASSERT_EQ(lseek(self->out, 0, SEEK_CUR), 4000);
-+	ASSERT_EQ(fstat(self->out, &st), 0);
-+	ASSERT_EQ(st.st_size, 26000);
-+
-+	/* O_APPEND is rejected. */
-+	ASSERT_EQ(write(self->pipe[1], out, 100), 100);
-+	fcntl(self->out, F_SETFL, fcntl(self->out, F_GETFL) | O_APPEND);
-+	ASSERT_EQ(splice(self->pipe[0], NULL, self->out, NULL, 100, 0), -1);
-+	ASSERT_EQ(errno, EINVAL);
-+}
-+
-+struct drain {
-+	int fd;
-+	size_t len;
-+	unsigned long sum;
++struct watch_notification {
++	__u32 type:24;
++	__u32 subtype:8;
++	__u32 info;
 +};
 +
-+static void *drain_thread(void *arg)
-+{
-+	struct drain *d = arg;
-+	unsigned char buf[65536];
-+	size_t got = 0, i;
-+
-+	while (got < d->len) {
-+		ssize_t n = read(d->fd, buf, sizeof(buf));
-+
-+		if (n <= 0)
-+			break;
-+		for (i = 0; i < (size_t)n; i++)
-+			d->sum += buf[i] * ((got + i) % 251 + 1);
-+		got += n;
-+	}
-+	return NULL;
-+}
-+
-+/* Send a megabyte through the pipe in whatever pieces the sink takes. */
-+TEST_F(sink, stream)
-+{
-+	size_t len = 1 << 20, done = 0, written = 0, i;
-+	struct drain d = { .fd = self->back, .len = len };
-+	unsigned long sum = 0;
-+	unsigned char *data;
-+	pthread_t thread;
-+
-+	data = malloc(len);
-+	ASSERT_NE(data, NULL);
-+	for (i = 0; i < len; i++) {
-+		data[i] = (i * 31 + 7) >> 3;
-+		sum += data[i] * (i % 251 + 1);
-+	}
-+	if (variant->kind != SINK_FILE) {
-+		ASSERT_EQ(pthread_create(&thread, NULL, drain_thread, &d), 0);
-+	}
-+
-+	set_nonblock(self->pipe[1]);
-+	while (done < len) {
-+		ssize_t n;
-+
-+		if (written < len) {
-+			n = write(self->pipe[1], data + written, len - written);
-+			if (n > 0)
-+				written += n;
-+			else
-+				ASSERT_EQ(errno, EAGAIN);
-+		}
-+		n = splice(self->pipe[0], NULL, self->out, NULL, len, 0);
-+		ASSERT_GT(n, 0);
-+		done += n;
-+	}
-+
-+	if (variant->kind == SINK_FILE)
-+		drain_thread(&d);
-+	else
-+		pthread_join(thread, NULL);
-+	ASSERT_EQ(d.sum, sum);
-+	free(data);
-+}
-+
-+/* Keep filling the pipe until its read end is closed. */
-+static void *refill_thread(void *arg)
-+{
-+	static char buf[4096];
-+	int fd = *(int *)arg;
-+
-+	while (write(fd, buf, sizeof(buf)) > 0)
-+		;
-+	return NULL;
-+}
-+
-+/* Take everything out of the sink until its other end is shut down. */
-+static void *discard_thread(void *arg)
-+{
-+	static char buf[65536];
-+	int fd = *(int *)arg;
-+
-+	while (read(fd, buf, sizeof(buf)) > 0)
-+		;
-+	return NULL;
-+}
++#define NR_UPDATES	40
 +
 +/*
-+ * Test a splice out of a pipe that a writer keeps filling. The writer adds to
-+ * the pipe while the splice writes to the sink without the pipe lock. Still no
-+ * splice takes more than the pipe held when it started which is never more
-+ * than the pipe can hold.
++ * A watch queue that overflows reports the loss before the next
++ * notification or on its own, and not behind the last notification that a
++ * read() takes. That report is copied out like the rest.
 + */
-+TEST_F(sink, takes_what_was_there)
++TEST(watch_queue_loss)
 +{
-+	pthread_t writer, reader;
-+	ssize_t n, most = 0;
-+	int p[2], size, i;
++	int p[2], i, seen = 0, lost = 0, reads = 0;
++	char *buf;
++	long key;
 +
-+	if (variant->kind == SINK_TTY)
-+		SKIP(return, "a terminal takes too little at a time");
-+	ASSERT_EQ(pipe(p), 0);
-+	size = fcntl(p[0], F_GETPIPE_SZ);
-+	ASSERT_GT(size, 0);
-+	ASSERT_EQ(pthread_create(&writer, NULL, refill_thread, &p[1]), 0);
-+	if (variant->socket) {
-+		ASSERT_EQ(pthread_create(&reader, NULL, discard_thread,
-+					 &self->back), 0);
++	if (pipe2(p, O_NOTIFICATION_PIPE | O_NONBLOCK))
++		SKIP(return, "no notification pipes");
++	/* Space for less than what is going to happen. */
++	ASSERT_EQ(ioctl(p[0], IOC_WATCH_QUEUE_SET_SIZE, 8), 0);
++	key = syscall(SYS_add_key, "user", "pipe_fault", "x", 1,
++		      KEY_SPEC_PROCESS_KEYRING);
++	if (key < 0)
++		SKIP(return, "no keys");
++	ASSERT_EQ(syscall(SYS_keyctl, KEYCTL_WATCH_KEY, key, p[0], 1), 0);
++	for (i = 0; i < NR_UPDATES; i++)
++		ASSERT_EQ(syscall(SYS_keyctl, KEYCTL_UPDATE, key, "y", 1), 0);
++
++	buf = map_fresh(page_size);
++	ASSERT_NE(buf, NULL);
++	for (;;) {
++		ssize_t len, off = 0;
++
++		/* Every read() has to fault its memory in. */
++		ASSERT_EQ(madvise(buf, page_size, MADV_DONTNEED), 0);
++		len = read(p[0], buf, page_size);
++		if (len < 0) {
++			ASSERT_EQ(errno, EAGAIN);
++			break;
++		}
++		ASSERT_GT(len, 0);
++		reads++;
++		while (off < len) {
++			struct watch_notification *n = (void *)(buf + off);
++			ssize_t size = n->info & WATCH_INFO_LENGTH;
++			unsigned int type = n->type;
++
++			ASSERT_GE(size, sizeof(*n));
++			ASSERT_LE(off + size, len);
++			if (type == WATCH_TYPE_META &&
++			    n->subtype == WATCH_META_LOSS_NOTIFICATION) {
++				/* Nothing was posted behind it. It is alone. */
++				ASSERT_EQ(off, 0);
++				ASSERT_EQ(size, len);
++				ASSERT_EQ(reads, 2);
++				lost++;
++			} else {
++				ASSERT_EQ(type, WATCH_TYPE_KEY_NOTIFY);
++				seen++;
++			}
++			off += size;
++		}
 +	}
-+
-+	for (i = 0; i < 200 && most <= size; i++) {
-+		loff_t pos = 0;
-+
-+		n = splice(p[0], NULL, self->out, variant->socket ? NULL : &pos,
-+			   64 * (size_t)size, 0);
-+		ASSERT_GT(n, 0);
-+		if (n > most)
-+			most = n;
-+	}
-+	EXPECT_LE(most, size);
-+
++	ASSERT_GT(seen, 0);
++	ASSERT_LT(seen, NR_UPDATES);
++	ASSERT_EQ(lost, 1);
 +	close(p[0]);
-+	pthread_join(writer, NULL);
 +	close(p[1]);
-+	if (variant->socket) {
-+		shutdown(self->out, SHUT_WR);
-+		pthread_join(reader, NULL);
-+	}
-+}
-+
-+TEST(tee_duplicates)
-+{
-+	char out[5000], in[5000];
-+	int a[2], b[2];
-+
-+	ASSERT_EQ(pipe(a), 0);
-+	ASSERT_EQ(pipe(b), 0);
-+
-+	/* There is nothing to duplicate yet. */
-+	ASSERT_EQ(tee(a[0], b[1], 4096, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+
-+	fill(out, sizeof(out), 9);
-+	ASSERT_EQ(write(a[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(tee(a[0], b[1], 1 << 20, 0), sizeof(out));
-+	/* Both pipes have it now. */
-+	ASSERT_EQ(read(b[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+	ASSERT_EQ(read(a[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+
-+	/* No writers and nothing left means EOF. */
-+	close(a[1]);
-+	ASSERT_EQ(tee(a[0], b[1], 4096, 0), 0);
-+
-+	/* Without readers tee() must fail with -EPIPE. */
-+	signal(SIGPIPE, SIG_IGN);
-+	ASSERT_EQ(pipe(a), 0);
-+	ASSERT_EQ(write(a[1], out, 100), 100);
-+	close(b[0]);
-+	ASSERT_EQ(tee(a[0], b[1], 4096, 0), -1);
-+	ASSERT_EQ(errno, EPIPE);
-+}
-+
-+/* Fill @fd with full buffers. Returns how many went in. */
-+static int fill_pipe(int fd, const char *page, int page_size)
-+{
-+	int n = 0, fl = fcntl(fd, F_GETFL);
-+
-+	fcntl(fd, F_SETFL, fl | O_NONBLOCK);
-+	while (write(fd, page, page_size) == page_size)
-+		n++;
-+	fcntl(fd, F_SETFL, fl);
-+	return n;
-+}
-+
-+TEST(pipe_to_pipe_moves)
-+{
-+	int page_size = sysconf(_SC_PAGESIZE);
-+	char out[5000], in[5000];
-+	int a[2], b[2], i, n;
-+	char *junk;
-+
-+	junk = calloc(1, page_size);
-+	ASSERT_NE(junk, NULL);
-+	ASSERT_EQ(pipe(a), 0);
-+	ASSERT_EQ(pipe(b), 0);
-+
-+	ASSERT_EQ(splice(a[0], NULL, b[1], NULL, 4096, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+
-+	fill(out, sizeof(out), 10);
-+	ASSERT_EQ(write(a[1], out, sizeof(out)), sizeof(out));
-+	ASSERT_EQ(splice(a[0], NULL, b[1], NULL, 3000, 0), 3000);
-+	ASSERT_EQ(splice(a[0], NULL, b[1], NULL, 1 << 20, 0), 2000);
-+	ASSERT_EQ(read(b[0], in, sizeof(in)), sizeof(in));
-+	ASSERT_EQ(memcmp(out, in, sizeof(in)), 0);
-+
-+	/* A full pipe at the other end. */
-+	n = fill_pipe(b[1], junk, page_size);
-+	ASSERT_GT(n, 0);
-+	ASSERT_EQ(write(a[1], out, 100), 100);
-+	ASSERT_EQ(splice(a[0], NULL, b[1], NULL, 4096, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	for (i = 0; i < n; i++)
-+		ASSERT_EQ(read(b[0], junk, page_size), page_size);
-+
-+	/* No writers and nothing left means EOF. */
-+	close(a[1]);
-+	ASSERT_EQ(read(a[0], in, 100), 100);
-+	ASSERT_EQ(splice(a[0], NULL, b[1], NULL, 4096, 0), 0);
-+	free(junk);
-+}
-+
-+TEST(vmsplice_both_ways)
-+{
-+	int page_size = sysconf(_SC_PAGESIZE);
-+	const size_t len = 3 * page_size;
-+	char *out, *in, *bad, *junk;
-+	struct iovec iov;
-+	int p[2], i, n;
-+
-+	signal(SIGPIPE, SIG_IGN);
-+	ASSERT_EQ(pipe(p), 0);
-+	junk = calloc(1, page_size);
-+	in = malloc(len);
-+	ASSERT_NE(junk, NULL);
-+	ASSERT_NE(in, NULL);
-+	/* Use whole pages so that a page is a pipe buffer. */
-+	out = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(out, MAP_FAILED);
-+	iov.iov_base = out;
-+	iov.iov_len = len;
-+
-+	/* Into the pipe. */
-+	fill(out, len, 11);
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), len);
-+	ASSERT_EQ(read(p[0], in, len), len);
-+	ASSERT_EQ(memcmp(out, in, len), 0);
-+
-+	/* Out of the pipe. */
-+	ASSERT_EQ(write(p[1], out, len), len);
-+	memset(in, 0, len);
-+	iov.iov_base = in;
-+	ASSERT_EQ(vmsplice(p[0], &iov, 1, 0), len);
-+	ASSERT_EQ(memcmp(out, in, len), 0);
-+	ASSERT_EQ(vmsplice(p[0], &iov, 1, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+
-+	/*
-+	 * Only what there is space for goes in and a full pipe doesn't block
-+	 * with SPLICE_F_NONBLOCK.
-+	 */
-+	n = fill_pipe(p[1], junk, page_size);
-+	ASSERT_GT(n, 2);
-+	ASSERT_EQ(read(p[0], junk, page_size), page_size);
-+	ASSERT_EQ(read(p[0], junk, page_size), page_size);
-+	iov.iov_base = out;
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), 2 * page_size);
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, SPLICE_F_NONBLOCK), -1);
-+	ASSERT_EQ(errno, EAGAIN);
-+	for (i = 0; i < n; i++)
-+		ASSERT_EQ(read(p[0], junk, page_size), page_size);
-+
-+	/* Memory that isn't there means -EFAULT or what went in before it. */
-+	bad = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(bad, MAP_FAILED);
-+	ASSERT_EQ(munmap(bad + page_size, page_size), 0);
-+	iov.iov_base = bad + page_size;
-+	iov.iov_len = page_size;
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), -1);
-+	ASSERT_EQ(errno, EFAULT);
-+	iov.iov_base = bad;
-+	iov.iov_len = 2 * page_size;
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), page_size);
-+	ASSERT_EQ(read(p[0], junk, page_size), page_size);
-+
-+	ASSERT_EQ(write(p[1], out, page_size), page_size);
-+	iov.iov_base = bad + page_size;
-+	iov.iov_len = page_size;
-+	ASSERT_EQ(vmsplice(p[0], &iov, 1, 0), -1);
-+	ASSERT_EQ(errno, EFAULT);
-+
-+	/* Without readers vmsplice() must fail with -EPIPE. */
-+	close(p[0]);
-+	iov.iov_base = out;
-+	ASSERT_EQ(vmsplice(p[1], &iov, 1, 0), -1);
-+	ASSERT_EQ(errno, EPIPE);
-+	free(junk);
-+	free(in);
 +}
 +
 +TEST_HARNESS_MAIN
