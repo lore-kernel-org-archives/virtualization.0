@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797612970;
-	b=jJCA31MmHSgS1ZYVwTW7FGL5eWHdvbn2QC8IkK7VSNEm5dzPemNyeyXbQoceUFGtQpMu
-	 McUCH4tWo24gRgp+dEWG5B8FXNikyoa9JTyG3nogi4y0s3ivy6/p7sHdeVqhC378WQPdh
-	 qcAmUkHJ0AR3BQF0iLOOyPfE6rem34p29KUWK3Ixu8IzqGAcQGzxt4yQ6vomv2u8451ol
-	 BCJKWoyBEiasc7xBdxDUCA1ueqoCfmdNgoOuylTJ8SERnMf0jod1xzq9UvnyrOkxrhrWx
-	 yy9KvL6QToTqe/gD//n7rAmd5EHRZK2kTLUM9V7atMnr5f9rGHIgSEym0ZUF8/r5wxA==
+	b=sGYjxT8oBWwcvj7aKkQ2HF2Umbw3uoByGMWWv9LC1zuUr7c87qfyQqMlRSYYc5vmNGrg
+	 Y2SOsApUO9HeuY7oIZGcUUFm1xVdeBmYvMjk02F0e5TchKq4AVppg+VDz4sUfzAyUvEvh
+	 48TtDKEEghqO/2fDsmus4JSmKhnsy9jGdtgrbDwUjnuroDAMePl4no+gfiqWiFTWiSQpD
+	 mVbAo08edEDOCGt5iXLGEDcj8Gozms2imyuJQhJndSGDrPdfzwZ9ISo93CDorDxjXFG+5
+	 ZBRMQkrH6M01sOZeaWnCv50j4Ssoa6nLgeCZpY0tuChJPai6LH0JGQchjPEWtdcEJ+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797612970;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XZDU9Ife6hqJ97xDm2i5uyc9u/S+u37EeuGLGmQ6Jug=;
-	b=ykX6WCNgZ0WOY70mm1YFtHOdPiBF4NuahUjPVFZXtaNcMIEKN3xgltjh+VgVfPitFKZY
-	 MSNiZr2kMotwgaKh/CfBcce9JQvRMephfhkfojy15gysqnWrbKy+BVjHRLZY+6ca7tdKm
-	 1dlX1J+yGGvoDG2pphTGS9Pms4IiZgzQjcDKRqdZmyn/9wGAXvadPmZRwq/BNeLkH0ump
-	 f0Xtt10u0TyQoUACD5EybYe+bOayFFymf8L//cNwQkbkvOH40ZmF8yEEuWmUwUnVH5YaS
-	 Z9Lxat4hpu30lCzOC2AnBkmjbMXzNxaSLexFUEjBMp6Qzo0hitNJ5pj2E5DXmTJqkug==
+	bh=TDZFDdCxrZ6YVo6tDRMhSzuF+mfZV0UfkqXnSu33pP0=;
+	b=CmebEvAiO4DVtnSeUCmeBFggkcJVcJaLBr395gj1LBbjNSm2k1KFXEjXOHS3WySNzaaD
+	 TrrEkhZfz35M+I/TN6vr1FargZoaXmH03rTW8mMLAeerFeB02LjZZMZMe1dR23O3o2x9G
+	 l1zDdHqI03RkOctPjqgxTy/HzeuUSLuvvrTO5mqpDap6qQm+EWIBDT5O02IuXIxWftIWi
+	 dKPlgnVXzLFIFHemzisW/KVu8n4MtNXjcYFLRmrdlGR/x01E6V6wQlgP5op6+93JfqxUV
+	 wNmZ9AKHRq59gAHMkK8aL7GHDYrSsUPk7DHydEMbfLRcCqXxA9ssOVrIj4LVhtxE5Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ioB/2CIK";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+EgwYPi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D199606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD14606A333
 	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 16:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioB/2CIK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D771F000DE;
-	Fri, 18 Dec 2026 16:56:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+EgwYPi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609481F000DB;
+	Fri, 18 Dec 2026 16:56:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612969;
-	bh=XZDU9Ife6hqJ97xDm2i5uyc9u/S+u37EeuGLGmQ6Jug=;
+	s=k20260515; t=1797612970;
+	bh=TDZFDdCxrZ6YVo6tDRMhSzuF+mfZV0UfkqXnSu33pP0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ioB/2CIKTY+0BEFsB3oPXCfCp7LBnZtFMomcV63LcHukxjx4UfDkbMBcDpz2GkRZl
-	 5m0KvhPIFFR6YxoHirTrU31XcsbVYl4XpBrO+IbuFjaT/vx8hMYHdBxj8AhSPDlq4x
-	 ALkFiprg+bi/mrDKu2JV1Vxa+M84jHy/YqOEDvIWG56ZYtwg0kePGQ6kMfRk74+Hpd
-	 NASlJGQTDAlvgiCYLinUEGh8MQ8j3u41bp8a2cBOcnndMyvqvpaJ6UODg/zT7N0Tm3
-	 i9xhtOWxEn23qgd5WebjsNgueKTA8uoCVtnjlrWO6LNQMaLSHG5IpZR1p2ihupT3MJ
-	 V5USm2NSDJeUQ==
-Message-ID: <sashiko-outbox-278225@kernel.org>
+	b=a+EgwYPi2+Es5WMniQv5GdGs9dwqSXScPSvmyL65cR0EDTGSy105FN+hLnYGKn2ck
+	 N7O+FJvdqKvBdarEnQve0+qfRO75lB/C0MJz8J3lQXuvjzA9PxmYQYF5fuD6FbZ/zH
+	 NNruApqxVib0obvGEsIQkbwGRCmmh2MsKkBMyO3W/G90wRX/iOzmbGwrvKG3/Y+hfz
+	 /lmZFuCB47fDb+iQ4haoww/yY3vIU8PJWHPubp1AHPxbIUMzToZfWElMWLm+75XKAu
+	 /GSQqsL3mcMWxixyP2Ghnz/rsYpGBX5jRl7RQegPwrLvSJ3qaIrl00n9cNHLIegbRu
+	 2WiHOvvQBtWJQ==
+Message-ID: <sashiko-outbox-278226@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net v14 12/15] virtio_net: check inner_nh_offset
- against the tunnel header
+Subject: Re: [PATCH RFC net v14 13/15] virtio_net: accept the inner checksum
+ of plain encapsulated packets
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Showta Ishizaki" <zakinko@snowrabbit.org>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261217165415.20980-13-zakinko@snowrabbit.org>
+In-Reply-To: <20261217165415.20980-14-zakinko@snowrabbit.org>
 References: <20261217165415.20980-1-zakinko@snowrabbit.org>
- <20261217165415.20980-13-zakinko@snowrabbit.org>
+ <20261217165415.20980-14-zakinko@snowrabbit.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,268 +62,193 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 16:56:09 +0000
+Date: Fri, 18 Dec 2026 16:56:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] virtio_net: dropping nested UDP tunnels breaks double
-  encapsulation GSO
-- [High] virtio_net: VXLAN-to-GENEVE header confusion in
-  virtio_net_udp_tnl_hdr_inner()
-- [Medium] virtio_net: GENEVE/VXLAN heuristics falsely drop AMT and
-  MPLS-over-UDP GSO
-- [Medium] virtio_net: virtio_net_udp_tnl_hdr_inner() skips IP check
-  after TEB
-- [Medium] virtio_net: exact UDP length check in
-  virtio_net_ip_hdr_whole() bypassed
-- [Medium] virtio_net: TEB parse failure in
-  virtio_net_udp_tnl_hdr_inner() bypasses check
-- [Medium] virtio_net: VXLAN-GBP check uses VXLAN_GBP_MASK instead of
-  VXLAN_GBP_USED_BITS
-- [Medium] virtio_net: missing BIG TCP zero-length handling in tunnel
-  offset checks
-- [Medium] virtio_net: GENEVE OAM flag bypasses
-  virtio_net_tnl_inner_nh_check()
+- [Medium] virtio_net: virtio_net_encap_inner() ignores IP header
+  lengths in min_end
+- [Low] virtio_net: inner TCP header length checked against skb->len,
+  not min_end
+- [Low] virtio_net: port-based UDP tunnel heuristic allows payload csum
+  mutation
 --
 
-commit 425976396647017a90eff5c984cb19ca4a931050
+commit 27c31efc308dea3b9ba45e7027a71c59f1dc7336
 Author: Showta Ishizaki <zakinko@snowrabbit.org>
 
-virtio_net: check inner_nh_offset against the tunnel header
+virtio_net: accept the inner checksum of plain encapsulated packets
 
-This commit validates inner_nh_offset in virtio_net_hdr_tnl_to_skb() against
-the tunnel header behind the outer UDP header for VXLAN, GENEVE, and bareud=
-p,
-while falling back to frame-length checks for GSO packets using other UDP
-tunnel headers.
+This commit extends virtio_net_csum_partial_ok() to follow up to two levels
+of IPIP, GRE, and IANA-port VXLAN or GENEVE encapsulation for non-GSO
+packets whose csum_start lies past the outer transport header.
 
 > diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
-> index 485caa7ddd0df..c51cd49f36adc 100644
+> index c51cd49f36adc..9b899f668af65 100644
 > --- a/include/linux/virtio_net.h
 > +++ b/include/linux/virtio_net.h
 
 [ ... ]
 
-> @@ -316,6 +318,141 @@ virtio_net_csum_partial_ok_at_offset(struct sk_buff=
- *skb, u8 hdr_gso_type,
->  	}
+> @@ -407,8 +432,42 @@ static inline bool virtio_net_geneve_inner(struct sk=
+_buff *skb,
 >  }
-
-[ ... ]
-
-> +	if (flags =3D=3D VXLAN_HF_VNI) {
-> +		*proto =3D htons(ETH_P_TEB);
-> +	} else if (flags & VXLAN_HF_GBP &&
-> +		   (flags & ~(VXLAN_HF_GBP | cpu_to_be32(VXLAN_GBP_MASK))) =3D=3D
-> +		   VXLAN_HF_VNI) {
-> +		*proto =3D htons(ETH_P_TEB);
-
-[Severity: Medium]
-Should this GBP check use VXLAN_GBP_USED_BITS instead of VXLAN_GBP_MASK?
-
-vxlan_nl2conf() configures a VXLAN-GBP device with
-used_bits.vx_flags |=3D VXLAN_GBP_USED_BITS, which allows all 24 lower flag
-bits (0x00ffffff), whereas VXLAN_GBP_MASK only covers 0x0048ffff.
-
-A VXLAN-GBP packet with any bit in 0x00b70000 set is accepted and
-decapsulated by vxlan_rcv(), yet virtio_net_vxlan_inner() returns false.
-virtio_net_tnl_inner_nh_check() then returns 0, letting GSO packets bypass
-the inner_nh_offset check via virtio_net_tnl_unknown_ok() and demoting
-non-GSO packets to software checksum completion.
-
-[ ... ]
-
-> +static inline bool virtio_net_geneve_inner(struct sk_buff *skb,
-> +					   unsigned int *off, __be16 *proto)
+> =20
+>  /* Where does the tunnel header behind the UDP header at @th put the
+> - * inner network header of a packet the sender says is a UDP tunnel (a
+> - * tunnel GSO type in the virtio header)?  The port does not say what
+> + * inner network header?  Only the IANA ports of VXLAN and GENEVE are
+> + * known.  Returns 1 with *@off and *@proto set, 0 for another port,
+> + * -EINVAL if the tunnel header is truncated or not one that is followed
+> + * here.
+> + */
+> +static inline int virtio_net_udp_tnl_inner(struct sk_buff *skb,
+> +					   unsigned int th, unsigned int *off,
+> +					   __be16 *proto)
 > +{
-> +	const struct genevehdr *gnvh;
+> +	const struct udphdr *uh;
 > +
-> +	if (!pskb_may_pull(skb, *off + sizeof(*gnvh)))
-> +		return false;
-> +	gnvh =3D (const void *)(skb->data + *off);
-> +	if (gnvh->ver !=3D 0 || gnvh->oam)
-> +		return false;
-
-[Severity: Medium]
-Does rejecting gnvh->oam here let a sender bypass
-virtio_net_tnl_inner_nh_check() on any GENEVE GSO packet?
-
-Unlike geneve_gro_receive(), geneve_udp_encap_recv() only checks
-geneveh->ver !=3D GENEVE_VER, and geneve_rx() still decapsulates and delive=
-rs
-packets with gnvh->oam set.  Setting gnvh->oam makes
-virtio_net_tnl_inner_nh_check() return 0 instead of -EINVAL, so
-virtio_net_hdr_tnl_to_skb() falls back to virtio_net_tnl_unknown_ok() and
-accepts a spoofed inner_nh_offset with CHECKSUM_PARTIAL.
-
-> +	*off +=3D sizeof(*gnvh) + gnvh->opt_len * 4;
-> +	*proto =3D gnvh->proto_type;
-> +	return true;
-> +}
-
-[Severity: Medium]
-Can these GENEVE and VXLAN-GBP parsers misidentify AMT and MPLS-over-UDP
-headers and drop valid GSO packets?
-
-amt_send_multicast_data() writes wire bytes 0x06 0x00 right after the UDP
-header, which parses as GENEVE ver =3D=3D 0, opt_len =3D=3D 6, oam =3D=3D 0=
-.  For an AMT
-IPv6 GSO packet whose first two bytes are 0x65 0x58 (ETH_P_TEB),
-virtio_net_geneve_inner() and virtio_net_skip_teb() succeed with the wrong
-offset, so virtio_net_tnl_inner_nh_check() returns -EINVAL instead of 0 and
-drops the packet rather than calling virtio_net_tnl_unknown_ok().
-
-The same false drop happens for MPLS-over-UDP labels whose bytes collide
-with GENEVE (such as 0x00 0x01 0x65 0x58) or with VXLAN-GBP (0x88 followed
-by 0x00, 0x08, 0x40, or 0x48 and a zero byte at offset 7).
-
-[ ... ]
-
-> +	if (!virtio_net_vxlan_inner(skb, off, proto) &&
-> +	    !virtio_net_geneve_inner(skb, off, proto))
-> +		return false;
-
-[Severity: High]
-Can a valid VXLAN header fall through virtio_net_vxlan_inner() and be
-misinterpreted as GENEVE?
-
-On a VXLAN-GBP device, VXLAN_GBP_USED_BITS clears all lower 24 bits of
-cfg->reserved_bits.vx_flags, so vxlan_rcv() accepts an 8-byte header with
-vx_flags =3D cpu_to_be32(0x08000800) (VXLAN_HF_VNI set, VXLAN_HF_GBP clear,
-low 16 bits equal to ETH_P_IP) and strips only VXLAN_HLEN.
-virtio_net_vxlan_inner() rejects that header because flags !=3D VXLAN_HF_VNI
-and VXLAN_HF_GBP is clear, falling through to virtio_net_geneve_inner().
-
-virtio_net_geneve_inner() then reads byte 0 (0x08) as ver =3D=3D 0, opt_len=
- =3D=3D 8
-(32 bytes of options) and bytes 2..3 as proto_type =3D htons(ETH_P_IP),
-advancing *off 32 bytes inside the real inner Ethernet frame.
-virtio_net_tnl_inner_nh_check() returns 1 for a spoofed inner_nh_offset,
-retaining CHECKSUM_PARTIAL and skb->encapsulation at an attacker-chosen
-offset on both GSO and non-GSO packets.
-
-> +	if (*proto =3D=3D htons(ETH_P_TEB))
-> +		return virtio_net_skip_teb(skb, off, proto);
-
-[Severity: Medium]
-Should a virtio_net_skip_teb() failure here return -EINVAL rather than
-falling back to the unknown-tunnel path?
-
-Once virtio_net_vxlan_inner() or virtio_net_geneve_inner() has identified
-the tunnel header as VXLAN or GENEVE carrying ETH_P_TEB, returning false
-when the inner Ethernet frame has more than VLAN_MAX_DEPTH VLAN tags (or is
-truncated) makes virtio_net_tnl_inner_nh_check() return 0.
-virtio_net_hdr_tnl_to_skb() then falls back to virtio_net_tnl_unknown_ok()
-and accepts a spoofed inner_nh_offset on GSO packets, while vxlan_rcv() and
-geneve_rx() still decapsulate frames with more than 8 VLAN tags.
-
-> +	return *proto =3D=3D htons(ETH_P_IP) || *proto =3D=3D htons(ETH_P_IPV6);
-> +}
-
-[Severity: Medium]
-Doesn't returning virtio_net_skip_teb() directly on the line above skip this
-IP EtherType check?
-
-For a VXLAN or GENEVE GSO packet carrying Ethernet over MPLS or NSH over IP,
-virtio_net_skip_teb() returns true with *proto set to ETH_P_MPLS_UC or
-ETH_P_NSH, so virtio_net_tnl_inner_nh_check() returns -EINVAL and drops the
-packet instead of falling back to virtio_net_tnl_unknown_ok().  Skipping
-this check also lets false-positive ETH_P_TEB matches on AMT or
-MPLS-over-UDP succeed for arbitrary EtherType bytes.
-
-[ ... ]
-
-> @@ -744,6 +881,121 @@ virtio_net_ip6_final_dst(struct sk_buff *skb, unsig=
-ned int nhoff,
->  			     dst, sizeof(*dst));
->  }
-
-[ ... ]
-
-> +	/* 16 bits: the length of a GSO packet wraps, see
-> +	 * __skb_udp_tunnel_segment().
-> +	 */
-> +	return (u16)(ntohs(ip6h->payload_len) + sizeof(*ip6h) + sizeof(*uh)) =
-=3D=3D
-> +	       ntohs(uh->len);
-> +}
-
-[Severity: Medium]
-Can a sender bypass this exact length check on bareudp IPv6 GSO packets?
-
-ip6_rcv_core() accepts any packet with payload_len + sizeof(*ip6h) <=3D
-skb->len and trims trailing bytes via pskb_trim_rcsum().  Setting
-ip6h->payload_len to the per-segment payload length (or adding trailing
-padding in uh->len) makes virtio_net_ip_hdr_whole() return false, so
-virtio_net_tnl_inner_nh_check() returns 0 and virtio_net_hdr_tnl_to_skb()
-accepts a spoofed inner_nh_offset via virtio_net_tnl_unknown_ok() while
-ip6_rcv_core() still accepts every segment.
-
-> +static inline int
-> +virtio_net_tnl_inner_nh_check(struct sk_buff *skb, unsigned int outer_th,
-> +			      unsigned int inner_nh, __be16 inner_proto)
-> +{
-> +	unsigned int off;
-> +	__be16 proto;
+> +	*off =3D th + sizeof(*uh);
+> +	if (!pskb_may_pull(skb, *off))
+> +		return -EINVAL;
+> +	uh =3D (const void *)(skb->data + th);
 > +
-> +	if (!virtio_net_udp_tnl_hdr_inner(skb, outer_th, &off, &proto))
+> +	switch (ntohs(uh->dest)) {
+> +	case IANA_VXLAN_UDP_PORT:
+> +		if (!virtio_net_vxlan_inner(skb, off, proto, false))
+> +			return -EINVAL;
+> +		break;
+> +	case GENEVE_UDP_PORT:
+> +		if (!virtio_net_geneve_inner(skb, off, proto))
+> +			return -EINVAL;
+> +		break;
+> +	default:
 > +		return 0;
-> +	if (off =3D=3D inner_nh && proto =3D=3D inner_proto)
-> +		return 1;
-> +	/* One nibble is all that said "an IP header right behind the UDP
-> +	 * header", and other headers start with it: an MPLS label from
-> +	 * 0x40000 on, a GENEVE header of a version to come.
-> +	 */
-> +	if (off =3D=3D outer_th + sizeof(struct udphdr) &&
-> +	    !virtio_net_ip_hdr_whole(skb, outer_th, off, proto))
-> +		return 0;
-> +	return -EINVAL;
-> +}
-
-[Severity: High]
-Won't returning -EINVAL here drop valid double-encapsulated VXLAN and GENEVE
-GSO packets?
-
-When a double-encapsulated VXLAN or GENEVE packet is built with
-NETIF_F_GSO_PARTIAL (vxlan_build_skb() / geneve_build_skb() ->
-udp_tunnel_handle_partial()), validate_xmit_skb() has already set the
-intermediate IP and UDP headers to per-segment wire lengths and kept
-skb->inner_network_header at the innermost IP header.
-__skb_udp_tunnel_segment() then produces valid wire segments, contrary to
-the comment above, which double_udp_encap.sh tests.
-
-The same regression hits GENEVE GRO with IFLA_GENEVE_GRO_HINT, where
-geneve_gro_complete() -> geneve_sk_gro_hint_off() advances past
-gro_hint->nested_hdr_len to the innermost IP header and
-geneve_post_decap_hint() fixes up nested lengths on receive.  Because
-virtio_net_udp_tnl_hdr_inner() only parses the outermost tunnel header, off
-points to the middle network header instead of inner_nh and these packets
-are dropped with -EINVAL.
-
-[ ... ]
-
-> +	left =3D skb->len - inner_nh;
-> +	if (inner_proto =3D=3D htons(ETH_P_IP)) {
-> +		iph =3D (const void *)(skb->data + inner_nh);
-> +		len =3D ntohs(iph->tot_len);
-> +		return len >=3D iph->ihl * 4 && len <=3D left;
 > +	}
 
+[Severity: Low]
+Can matching uh->dest against IANA_VXLAN_UDP_PORT and GENEVE_UDP_PORT leave
+CHECKSUM_PARTIAL set inside a non-tunnel UDP payload?
+
+An untrusted guest can send a regular UDP packet to port 4789 or 6081 whose
+payload mimics a plain VXLAN or GENEVE header and inner IP/L4 headers.
+Because encapsulation is inferred solely from packet bytes, CHECKSUM_PARTIAL
+survives host firewall or BPF hooks and egress completion mutates 2 bytes.
+
+[ ... ]
+
+> @@ -453,11 +512,72 @@ static inline bool virtio_net_udp_tnl_hdr_inner(str=
+uct sk_buff *skb,
+>  	return *proto =3D=3D htons(ETH_P_IP) || *proto =3D=3D htons(ETH_P_IPV6);
+>  }
+> =20
+> +/* Where is the inner network header of an IPIP, IPv6-in-IP, GRE, or
+> + * VXLAN or GENEVE (IANA port) packet whose transport header is at
+> + * @th?  Each is worked out from the headers in the packet, not from
+> + * anything the sender claims.
+> + */
+> +static inline bool virtio_net_encap_inner(struct sk_buff *skb,
+> +					  unsigned int th, int ip_proto,
+> +					  unsigned int *off, __be16 *proto,
+> +					  unsigned int *end)
+> +{
+> +	const struct udphdr *uh;
+> +	const __be16 *greh;
+> +	unsigned int ulen;
+> +	__be16 flags;
+> +
+> +	*end =3D skb->len;
+> +	switch (ip_proto) {
+> +	case IPPROTO_IPIP:
+> +		*off =3D th;
+> +		*proto =3D htons(ETH_P_IP);
+> +		return true;
+> +	case IPPROTO_IPV6:
+> +		*off =3D th;
+> +		*proto =3D htons(ETH_P_IPV6);
+> +		return true;
+> +	case IPPROTO_GRE:
+> +		if (!pskb_may_pull(skb, th + 4))
+> +			return false;
+> +		greh =3D (const void *)(skb->data + th);
+> +		flags =3D greh[0];
+> +		/* As gre_parse_header(): no routing, version 0
+> +		 * (RFC 2784 2.1); checksum, key and sequence number
+> +		 * (RFC 2890) are 4 bytes each.
+> +		 */
+> +		if (flags & (GRE_VERSION | GRE_ROUTING))
+> +			return false;
+> +		*proto =3D greh[1];
+> +		*off =3D th + 4 + (flags & GRE_CSUM ? 4 : 0) +
+> +		       (flags & GRE_KEY ? 4 : 0) + (flags & GRE_SEQ ? 4 : 0);
+> +		if (*proto =3D=3D htons(ETH_P_TEB))
+> +			return virtio_net_skip_teb(skb, off, proto);
+> +		return true;
+> +	case IPPROTO_UDP:
+> +		if (virtio_net_udp_tnl_inner(skb, th, off, proto) <=3D 0)
+> +			return false;
+> +		/* The length is from the frame: the datagram can end
+> +		 * before the frame does, and what is behind it is not
+> +		 * the inner packet.
+> +		 */
+> +		uh =3D (const void *)(skb->data + th);
+> +		ulen =3D ntohs(uh->len);
+> +		if (ulen < sizeof(*uh) || ulen > skb->len - th)
+> +			return false;
+> +		*end =3D th + ulen;
+> +		return true;
+> +	default:
+> +		return false;
+> +	}
+> +}
+
 [Severity: Medium]
-Does this reject IPv4 BIG TCP GSO packets over unfollowed UDP tunnels?
+Should min_end also be bounded by the enclosing IPv4 tot_len or IPv6
+payload_len?
 
-For IPv4 BIG TCP packets over 64 KiB, iph_set_totlen() sets iph->tot_len =
-=3D 0
-and ip_rcv_core() uses iph_totlen(), which treats tot_len =3D=3D 0 as
-skb->len - nhoff for TCP GSO.  Unlike the IPv6 branch below, this requires
-len >=3D iph->ihl * 4 and drops valid IPv4 BIG TCP GSO packets with -EINVAL.
+Neither virtio_net_l4_start() nor virtio_net_encap_inner() checks the IP
+header length: IPIP, IPv6-in-IP, and GRE leave *end at skb->len, and UDP
+only checks uh->len against skb->len - th.
 
-Similarly, virtio_net_ip_hdr_whole() checks exact 16-bit equality against
-uh->len, which fails when ip6h->payload_len is 0 (IPv6 BIG TCP) or when
-udp_set_len() sets uh->len to 0 for datagrams over 64 KiB, causing
-virtio_net_tnl_inner_nh_check() to return 0 instead of -EINVAL on a spoofed
-inner_nh_offset.
+An untrusted guest can send a non-GSO encapsulated frame with a short outer
+IP length and fake inner headers in trailing L2 padding.  The frame keeps
+CHECKSUM_PARTIAL pointing past the IP packet, allowing egress checksum
+completion to mutate 2 trailing bytes after bridge, TC, or BPF inspection.
+
+Folding each layer's IPv4 tot_len or non-zero IPv6 payload_len into min_end
+would close this.
+
+[ ... ]
+
+> +	for (depth =3D 0; depth < VIRTIO_NET_ENCAP_MAX_DEPTH; depth++) {
+> +		if (!virtio_net_encap_inner(skb, thoff, ip_proto, &inner,
+> +					    &proto, &end) ||
+> +		    !virtio_net_l4_start(skb, inner, proto, &thoff, &ip_proto))
+> +			return false;
+> +		min_end =3D min(min_end, end);
+> +		if (skb_checksum_start_offset(skb) > thoff)
+> +			continue;
+> +		/* The checksum field is in the inner packet the outer
+> +		 * headers describe, not behind it.
+> +		 */
+> +		return virtio_net_csum_partial_ok_l4(skb, hdr_gso_type, proto,
+> +						     thoff, ip_proto) &&
+> +		       skb_checksum_start_offset(skb) + skb->csum_offset +
+> +		       sizeof(__sum16) <=3D min_end;
+> +	}
+
+[Severity: Low]
+Does this accept an inner TCP header truncated to 18 or 19 bytes inside the
+UDP datagram?
+
+virtio_net_csum_partial_ok_l4() checks sizeof(struct tcphdr) (20 bytes)
+against skb->len, while the check here only bounds up to the checksum field
+(18 bytes).  With 1-2 bytes of trailing frame padding, a VXLAN or GENEVE
+packet missing urg_ptr still retains CHECKSUM_PARTIAL at ingress.
+
+Passing min_end into virtio_net_csum_partial_ok_l4() would close this
+2-byte mismatch.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217165415.2098=
-0-1-zakinko@snowrabbit.org?part=3D12
+0-1-zakinko@snowrabbit.org?part=3D13
