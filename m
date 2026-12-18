@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621834;
-	b=U1QjEMMzC+KPXq7WeLfS0XjC6aEGPosrjMhh/1GvFRAmMdSbiZU2xiKjBQjbLpUJCtEy
-	 lfWfQjs8e62ucTcpZWJCJWP2VsQ6fGx+unRKkdSfC8x+WqnPzXyIEU1Gko2+Jwmy3u4n0
-	 MukoJRBK9PulUMj8RuXAd+WGv4Bed4XidcK3b/eHnrkQ+PX+l8nskKf2eI064tCbwLhgY
-	 dOqlmg0pE9Yh85c41qQkEbqGfq/qm3B3d/LRbaZRYGnPPg0hE7kszngikvJeEqiIu7Rbu
-	 H6bz+QLZNYND28Ad6BW/IAmSnJPhnOJfpvcBo+DI6vTCFFDZSz1aFgnNBcm8ZqUuG8w==
+	t=1797621853;
+	b=j0pyw6BmLbagYsBBFKn9ECqBBxJjMkkT+l0cRCSOgY8Wfwzws9jiQBGtoaX84EB/PAAs
+	 25oYut5hb1U6oAJiAD1OkN7ebfHKryr+CIVJrX6zKe1+SoD/FACHOryOJAikj9PCmf1Nf
+	 LRujxx5YGYVHdywCzYhsPhpC0DD1iRKTVbs4uWoPMZSlBw6N7Zcam8rov9wq2IJEwK86Z
+	 SFGIOSxAEu7Smdpv04BLBuPm8AZnMGHF8dpLh5+L08s6tKe0a0Y7Uic0kyTVPqAECMr8L
+	 7YwakeFUb7kErj69xd1D6jVx++0D20OKTInb8i33Zaf348sAxcYpHAisNKEXYND7aEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621853;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CLVqSvt2+HQxEzixg9oKroLCHQ+AUJ9AOmx/deXmUxQ=;
-	b=qsbyXiip+4T1YkdAP5BIoMQrzUsJpkssLZ0ttGkaAm6NzCW6RZjYVfgiyE8lU3INLrye
-	 jeYYJO0ovGwJ4iU6VLNHULnFNqladcRj8hp1RKixEoGimXipmRDRcY4rwdCTRcnSH6wUf
-	 XnRg1fsUXi/ZyFInykJeV18Hw4feiA2WakSh97EITF1coA7eMuBoouxogjB5CRHz1PXw5
-	 yPGRL2f4Lv5uJ+G7FN7RUcDqsyMmN/H5kOtckDc7dTm0rAczI7TgEQ3/412UNUB9v68UJ
-	 7wxGuIDWeIWLbbH+p8XjITGZXRnzkV+sEvMv7B3qb8g/SFGUeIGeQ95jurSBFQNDuYw==
+	bh=LDJPPzuuGy8Lz2RSti9KSM6IxqLeOSNa7/QFVLiE6J4=;
+	b=jBBO8jh+kDOS8cXs0HR2iV83iR89yKSA1Aims+B0zuXLjKD3OE/Z/yECl7gyRbozhHLx
+	 8gzmQ1HDnX9EfzYfZBcBlcshMCYcWPwhje31ioFI+2zx1HPPN+GHFaJ/yZCMQZ3BPN8Gc
+	 JVRRdi6JxwoPux6vgHnwRb8jHcZFZSYyEQDenwQvCzDvPa0OIa94X3V4VlnifgruvzDbi
+	 N3Dmn0+EFOV+UocVxsp/q/JXuS/c203i3JESXDonRwukHez7saQFUeAYt+10apOdxHoDl
+	 66Pa5rrMuvPqo6A/623Za3gAN/gN1fbo+3EqORQfjfNq9uStPudYEXhxSBRktMgJ9pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtvfXPuc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gDe7gEy/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5CC606A33C;
-	Fri, 18 Dec 2026 19:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2212606B9EA;
+	Fri, 18 Dec 2026 19:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtvfXPuc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4011F000D9;
-	Fri, 18 Dec 2026 19:23:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDe7gEy/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4577F1F000D9;
+	Fri, 18 Dec 2026 19:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621834;
-	bh=CLVqSvt2+HQxEzixg9oKroLCHQ+AUJ9AOmx/deXmUxQ=;
+	s=k20260515; t=1797621853;
+	bh=LDJPPzuuGy8Lz2RSti9KSM6IxqLeOSNa7/QFVLiE6J4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=OtvfXPucFEDKloQGNaYP+9O6BD6mADfDCG6jS8jwwoQ0x/ipOidRR/RKhFaErq888
-	 LOtGEnrmXOuLtgY6yh4awmoVg1vpxlccK5S9J8NlcJSbmgob00HXKmj9XlxsfyH+7S
-	 iGei2YPxWNH+qSO1fKDNjnc4GlsO7m7F0kr2D3kxYTH7JacW5s2Odjk7yt14Y1jE53
-	 YRGp/FQCd+PRTQQUyhcrEkoWz5a+Q5IUq0U0hnqneXpBqATY5CYqsTfw7HmO8q7AyO
-	 l7ezg5GNNgnrm0D4vYi8VRbkdErb4xdQd2rwu9O1t+y6GMQLPChiXWkDlW7QKf4tr9
-	 JX7BE1RNqDdWQ==
+	b=gDe7gEy/bUalLa2c6nuSOa22YFkLe12wNieKgr5mlbncEF8VnmdzfLGKFqVxYqAX8
+	 +hhf9mi0jDauLnTqEuCYdIF5EX0FQnkjqcA/i/OCjbyLCepzRspItT08erDCqMf/+F
+	 4xrjAMI5155TIUhhiwM6XlUBZZ+M2gPyK3NZqgMG0JM1r9Jd0zcRz/CDh5gHOIoPF3
+	 70ayL98I2pgnWXJd3PaF+pCTBmoFP+LKDUEeJ6cjylSJLvsh4jyTkOz8U+tQ5m9vSo
+	 J3+M+nDzYd89ToAa25PlOSVx7ptAHRS/pfKSM8xLjO9YutH+nOHeVf6wjRGQJ0bY+A
+	 Rg+o2374naQKQ==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:57 +0100
-Subject: [PATCH RFC 59/83] splice: don't grow iter_file_splice_write()'s
- vector
+Date: Fri, 18 Dec 2026 20:17:01 +0100
+Subject: [PATCH RFC 63/83] pipe: don't allow ->release() to sleep
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-59-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-63-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,110 +70,127 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2803; i=brauner@kernel.org;
- h=from:subject:message-id; bh=KFqNdB5gJEBdHP4/SUUsHQd+u2YRtEubqWbTyI6NBCs=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb90OcqJBDzTZXueI03qntymMZwAaRSVhDzE
- BpIu4zy4weJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG/QAKCRCOsFbVPuyx
- LeIBD/4paVudzi/oRyna2ePALYP061AIdsT5wEqU7LMycqP4Yotb+zUj99ipjho2UgwQtMVG0/0
- Kkjo035r2iL6WiyyhD3QQLnkXSVz8IUrAUjyTBXJjaTfCkjWPonNEHAa4p2JZQid/dOm/z3i+FI
- xrCisakRgIoTpaVYZ4LVxIllZmE9sYC/QvhyknRd6+Psvw8LH22mNye7yTCWiRjjw2hQCoLq9am
- ph35S5//eXQuuj5jbabClgdbQrRz2zF/RjH+hkTeaWtN21TsBd93T1KJck4ZxngeL7fnC4RZo0a
- hdNBJwStlwSaLruZrHIwPYpRAwzirneSGKpxgHlmlO8Pn9KqX0PQm5PaLYSpeSIVfa9v7nupeH+
- /xeFm2aRt35mvqOjdr8mCC5NRMmvp+L3yUXmx1gIod0ybSjHmIUqbkLHSvt09enkz2dsC/sICW+
- wWoSZcp5ven2+lOpOjZwkb9U6NjLJsMmeLE3Z53b+cwrK8rWbujWDkU3RJkf3gCgHD1HZ2DBAH1
- dKhzp859rDCgod5W+QxK5Lx96Bhzf71IPekFJRRe2zQrTbVdc+0Bx1n5k9S5MRJ56vTaK7rk0DH
- OaQQwRs12IT26tgIW9KWiL3y5uBZH4tpovPARVVYnxE1YB/dzk7lL2Ftx5RLoLu+zAsWnI7Iyn1
- S+xO15Nx2plSanA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4055; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=jfvdyvei+ZyijzBkJOKH0UnCZIOpF8H94J0jPvdIOuo=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYcEA2tkXF47v23n0yFYv7SXcRNajlxaIpbtw
+ hr7C4sfgduJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWHBAAKCRCOsFbVPuyx
+ LcplD/0XgdeWBoP+mVTryo4Y03EZaLscAgWpbErihZQAgU9ipAORXZd1vDhyYM6oYItjVh2bi7q
+ xUUW6N0VvUOidG2U2kw4mBpFbIfdUjP5Z4s+kBxE+irJUWNuChur40BZycQ/nwUvGOdfZeJcAXl
+ wOiNFAiABSWBuvUuJ7ooCz30tT42qf4lAJsiq6d4p1UUGHbygIyF4jrBOe8ZUcXsc28cKt0Vlfi
+ gv0Bto9YZ808Goo7QXRW3LNrmGiWMs81tuqXQRH4Tz3t+LgMplaC2dB4LacErJNnpoI3AV6FFbq
+ BeDoMpSrXvdDmQhJrDJJJs/F8X7/iSVpsbGLrQOJpSee4dk6L9GrlaX36oJbv4I0dBqj66coLL8
+ ZFDmUleODaB47hW+zP/bamaQCVhhoqGNovuQH1spazCYbN0oXD/OwW/fYFdZnq+0zM4LLgSUtkO
+ htfhGXAtwAleN4CSnSWXdaQipzwk871hIUfvt9w3KxE+AkiBrwfY4svBsrirYSaD/5iSfe2HkkZ
+ x8HsfM88X6VV1NGUeS84aK9ik7wMpAb36i7qZxci36i6ozwHXM/xyE9ToGj8+oeijSJK8wk7WhI
+ G1n5axjV62L35I8/yrvlPLEukpx52/b3mWP4FIa5MVjP4VeaU8C2WhUohhSdcTQupHEXVrCU/hD
+ mbBDXHRNXM9AG0w==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-iter_file_splice_write() allocates a bio_vec for each slot of the pipe.
-If the pipe grew in the meantime it allocates a bigger array with the
-pipe locked.
+A consumer calls the ->release() of a buffer with the pipe locked. If it
+sleeps there all other tasks that want the pipe have to wait for it. The
+only ->release() that did was the one of SMC and it doesn't anymore.
 
-Instead, size the array once before the pipe is locked. If the pipe
-grows in the meantime the splice takes more than one write. For a pipe
-of the default size we use an array on the stack like the one that
-splice_to_socket() has so we don't need to allocate anymore.
+A later patch turns the pipe lock into a spinlock so we can't allow
+->release() to sleep at all. Document that in pipe_fs_i.h and let
+pipe_buf_release() check it with non_block_start() and non_block_end()
+like the mmu notifiers do it for the callbacks that they don't allow to
+block. With CONFIG_DEBUG_ATOMIC_SLEEP a ->release() that calls anything
+that might sleep is reported. This also works where ->release() is
+called without the pipe lock, for the last close of a pipe and for the
+private pipe of a task.
 
-A bigger pipe gets an array of 4 KiB for up to PIPE_HOLD_BUFS buffers.
-This is what the biggest pipe of an unprivileged user has so nothing
-changes up to that size. A splice() out of a bigger pipe needs more than
-one write.
+pipe_buf_release() stays inline as read() calls it for every buffer that
+it uses up. Only a kernel with CONFIG_DEBUG_ATOMIC_SLEEP calls
+__pipe_buf_release_nosleep() in fs/pipe.c for the check. This way
+pipe_fs_i.h doesn't have to include linux/sched.h for it.
 
-While at it, don't zero the array and only free it once the pipe lock is
-dropped.
+These are all ->release() methods that we have:
+
+  anon_pipe_buf_release()         fs/pipe.c
+  generic_pipe_buf_release()      fs/pipe.c
+  buffer_pipe_buf_release()       kernel/trace/trace.c
+  watch_queue_pipe_buf_release()  kernel/watch_queue.c
+  zero_pipe_buf_release()         mm/shmem.c
+  smc_rx_pipe_buf_release()       net/smc/smc_rx.c
+
+They put a page, free memory, set a bit or queue work.
+pipe_buf_release() is the only caller of ->release().
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ fs/pipe.c                 | 13 +++++++++++++
+ include/linux/pipe_fs_i.h | 15 +++++++++++++--
+ 2 files changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 20ada9fe6310..8f3120d6f9d8 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -734,16 +734,25 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		.pos = *ppos,
- 		.u.file = out,
- 	};
--	int nbufs = READ_ONCE(pipe->max_usage);
--	struct bio_vec *array;
-+	/* For a pipe of the usual size. The loop below fills it in. */
-+	struct bio_vec stack[PIPE_DEF_BUFFERS] __uninitialized;
-+	struct bio_vec *array = stack;
-+	/* If the pipe grows in the meantime it takes more than one write. */
-+	unsigned int nbufs = READ_ONCE(pipe->ring_size);
- 	ssize_t ret;
+diff --git a/fs/pipe.c b/fs/pipe.c
+index e91b27c1dc2b..e5758b750c61 100644
+--- a/fs/pipe.c
++++ b/fs/pipe.c
+@@ -329,6 +329,19 @@ void generic_pipe_buf_release(struct pipe_inode_info *pipe,
+ }
+ EXPORT_SYMBOL(generic_pipe_buf_release);
  
- 	if (!out->f_op->write_iter)
- 		return -EINVAL;
++#ifdef CONFIG_DEBUG_ATOMIC_SLEEP
++/* What pipe_buf_release() calls to check that ->release() doesn't sleep. */
++void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
++				struct pipe_buffer *buf,
++				const struct pipe_buf_operations *ops)
++{
++	non_block_start();
++	ops->release(pipe, buf);
++	non_block_end();
++}
++EXPORT_SYMBOL_GPL(__pipe_buf_release_nosleep);
++#endif
++
+ static const struct pipe_buf_operations anon_pipe_buf_ops = {
+ 	.release	= anon_pipe_buf_release,
+ 	.get		= generic_pipe_buf_get,
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 72e11b2ec08f..7858773452ed 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -168,7 +168,8 @@ struct pipe_buf_operations {
  
--	array = kzalloc_objs(struct bio_vec, nbufs);
--	if (unlikely(!array))
--		return -ENOMEM;
-+	if (nbufs > ARRAY_SIZE(stack)) {
-+		/* Only what one lock hold walks. */
-+		nbufs = min(nbufs, PIPE_HOLD_BUFS);
-+		array = kmalloc_objs(struct bio_vec, nbufs);
-+		if (unlikely(!array))
-+			return -ENOMEM;
-+	} else {
-+		nbufs = ARRAY_SIZE(stack);
-+	}
+ 	/*
+ 	 * When the contents of this pipe buffer has been completely
+-	 * consumed by a reader, ->release() is called.
++	 * consumed by a reader, ->release() is called. It must not sleep
++	 * as the reader holds the pipe lock.
+ 	 */
+ 	void (*release)(struct pipe_inode_info *, struct pipe_buffer *);
  
- 	pipe_lock(pipe);
+@@ -331,10 +332,17 @@ static inline __must_check bool pipe_buf_get(struct pipe_inode_info *pipe,
+ 	return buf->ops->get(pipe, buf);
+ }
  
-@@ -757,16 +766,6 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		if (ret <= 0)
- 			break;
++void __pipe_buf_release_nosleep(struct pipe_inode_info *pipe,
++				struct pipe_buffer *buf,
++				const struct pipe_buf_operations *ops);
++
+ /**
+  * pipe_buf_release - put a reference to a pipe_buffer
+  * @pipe:	the pipe that the buffer belongs to
+  * @buf:	the buffer to put a reference to
++ *
++ * ->release() must not sleep. With CONFIG_DEBUG_ATOMIC_SLEEP that is checked
++ * for every caller, also for one that doesn't hold the pipe lock.
+  */
+ static inline void pipe_buf_release(struct pipe_inode_info *pipe,
+ 				    struct pipe_buffer *buf)
+@@ -342,7 +350,10 @@ static inline void pipe_buf_release(struct pipe_inode_info *pipe,
+ 	const struct pipe_buf_operations *ops = buf->ops;
  
--		if (unlikely(nbufs < pipe->max_usage)) {
--			kfree(array);
--			nbufs = pipe->max_usage;
--			array = kzalloc_objs(struct bio_vec, nbufs);
--			if (!array) {
--				ret = -ENOMEM;
--				break;
--			}
--		}
--
- 		/* build the vector */
- 		splice_batch_fill(pipe, &sd, &b, array, nbufs);
- 		iov_iter_bvec(&from, ITER_SOURCE, array, b.nr, b.len);
-@@ -805,10 +804,11 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 			sd.need_wakeup = true;
- 		pipe_unclaim(pipe);
- 	}
--	kfree(array);
- 	splice_from_pipe_end(pipe, &sd);
+ 	buf->ops = NULL;
+-	ops->release(pipe, buf);
++	if (IS_ENABLED(CONFIG_DEBUG_ATOMIC_SLEEP))
++		__pipe_buf_release_nosleep(pipe, buf, ops);
++	else
++		ops->release(pipe, buf);
+ }
  
- 	pipe_unlock(pipe);
-+	if (array != stack)
-+		kfree(array);
- 
- 	if (sd.num_spliced)
- 		ret = sd.num_spliced;
+ /**
 
 -- 
 2.53.0
