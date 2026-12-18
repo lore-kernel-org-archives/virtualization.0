@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621611;
-	b=VxOjoLiOcu5Lwuc+f0jIt6BRaRzzjdhU9xxpO8mxfjL2oDxgAhS50CNh5+hCrg5bcXrF
-	 TOooyIUM2ksthOXl0XTsCKSEPUtDS5Vbrgv4wq7G/yi1W3lg6JyDLZlj7sfxxCHubbYZz
-	 FgEc41Ujojz4opBwFNiBQZ30IjtRNIBGQ5GoJuBMY4STTyRWnw7rzo2EqNQ9WYHShQZxp
-	 A6V1/O9kQ8FykTQwSjCUXEhbSqET0OM3hv+jyxYnKFB9ZveRn9Alu+0QNaU9PlRePlsmF
-	 XTV4D5d6UbLmAdFtZSEyq25rcyjY2Ba4r1mothbHm8BmXyJh5Syziw9sVumr30ARuzw==
+	t=1797621620;
+	b=f57PQrwWoBofvj/GtATewfIpYt/JzuweXWQ9TE2HMD1iUa/OFkb5wAtaRY5hvuSLs9o7
+	 IQfJ9uupOMaZpkflAtWXMr3L9ExE8gZa/n02tQDOlraPeH22bm94pyf5yFmQZxTB7VRJQ
+	 7CVY7TVu4YoDvsbX3Yg1eWeF8tK2Jh9j/m4Cj/iGrNVVdRuQNWdEoFFDi5l5JyXb0LFIi
+	 Trvls5KQBwJtr3HQ2QB92vQGz3BnlgDDdBgAgLZkZsCG+P8qkip4qVxsEXNpBBXIN/J+S
+	 lUmOMQZC6mVp6VROJncQ6VqTNlF9J8hT4l7dEN56+58HQ7qyd/aA6PocSr81hikxkiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621620;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xKphHX/T6TLEv1Vay1nosBUjnr8AmOVKF7eB4acBaiE=;
-	b=pm7WdSvO8w7pRHtS3T5brLOR0oqkhrdFDKkIgXT9S22n0QpEawxGertE6lJhmjj5oy4j
-	 ESmXOQXqQ2d4wWAkTg3K0Jh7OyRSLytOS8xsMUGjpE3IjYAse7FiQbitmJuSyTefAj9hE
-	 yhhWB29u7+l6O0xL7iciyVok1v6jVYMWgoFl6Z9kJo1ZF3vyMfSKtq4vxAfHCB106vKFx
-	 vEmBAiM0v+wEBpZbtAnbrQ4U/wv2h1YgMNBZ1NJJm08zOjC2wlFBfcOsX3AP12gWwGN1Y
-	 Pewk++M3DuviajfrLw+cNA/sdVH1+BAP4dhbFZEckfR2wE2ahXjqCj71CH6OlCfG81Q==
+	bh=27CaOuRLekJuA/zbrLtHeKQvLi4Is3PdLjXK8oGfZAs=;
+	b=AuRYBHhT1X8rF8YiGuRaaOC8vNXtp3Gew0CMt6Lm+aySX8wx61SBY+5ym9RbG7llVDaB
+	 4X6qxD9rL1jNHY+L9udjG04mzHUrXU0roXysCctVCfKWqr8U1S9TeoVx0fxcCNAAjq9Rd
+	 CnoR2bgUbsgN0L7tHiT3L2RBh70IU/Q5s/GnN+aQ9GKe5nWO0Eqf9cviJMpiHzD6uU8lf
+	 zKmx5al9e/+ETIV5Y4A6c8QtfVJtHmjo4Lr3lydMzHOAEIQsXNFiftG+XWyeZaOCp7wb6
+	 Dula9/dxD4cbPFLDsadFaPmGeWhZG810KGV3y+PcMN8Pbgn2Y0A6nIyYB18SD5lDx6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tbt6REbV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTcIeD5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E588B606A332;
-	Fri, 18 Dec 2026 19:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27195606A338;
+	Fri, 18 Dec 2026 19:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tbt6REbV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4623E1F000DB;
-	Fri, 18 Dec 2026 19:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VtTcIeD5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DDF1F000D9;
+	Fri, 18 Dec 2026 19:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621610;
-	bh=xKphHX/T6TLEv1Vay1nosBUjnr8AmOVKF7eB4acBaiE=;
+	s=k20260515; t=1797621620;
+	bh=27CaOuRLekJuA/zbrLtHeKQvLi4Is3PdLjXK8oGfZAs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Tbt6REbV1JeZWQDvXpIVi1CHSqJ0Nvl809rRbCL3Er96Kdf2S/co3L7xVVWUROqYF
-	 jNzmB7XT8y11EUIypGsTRE2tp+WJKSf2y/GztVE6wzVu2RK6Cv/CB5bsVNjZR4cu78
-	 AAbRy3YCvQyXUlUKpVoftlvBzpx+ey7t2a8MYu77AHNvgjvbxdbweLX35z0/R8x1h4
-	 8UxjAkdGrJ4HxAJxi4CRiplVAS72cszB8CUVNO7jYWlGQdkA45esU4la1OczwUWzYo
-	 y24I8sy0VdusdwcKnmv4Q2n83amFZ+vc7Ow/mDxj+kLR7qhhiaiWOSAXUegVnoa0Uf
-	 k+2U0dsZpEg7A==
+	b=VtTcIeD5nhfdCl6q3z1auKr5QiyeSHlwOLLU+ugk0KsLGHIN6FPaizxD8YGIvaicn
+	 mv+LTYfKfchIh2idn842yZPlHI+dqU0CU0UU+mgmVZOE31k988SbepltQufzMl8Cxy
+	 Lto959iqh1H+ok6bR8ULONfD41mNpMZlWSvg55jICDACVgQOO/4f+ykgqFjWJYAAIR
+	 53I53YjKuvl3Tckxx/tJ5x7n+HeUdLlJsPeU3Ndrx8rzfZLCBcPOUqgCXuAKfjfb0b
+	 IlOrXoCrCwNUHM+appWylD/Wd5iJeelBnWEIrEAVuOtyUkbi2A4i0j5fSdtPvbLop3
+	 UZAALF7q1R+qw==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:10 +0100
-Subject: [PATCH RFC 12/83] pipe: don't needlessly zero the page arrays of
- the pool
+Date: Fri, 18 Dec 2026 20:16:12 +0100
+Subject: [PATCH RFC 14/83] pipe: top up the page pool when a write has
+ waited for space
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-12-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-14-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,58 +71,67 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1471; i=brauner@kernel.org;
- h=from:subject:message-id; bh=HYEwEBNtxszB3iJynmk8uISZHpPDkVCCmNODOpcsYk4=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaxVup3K/8dAF4G1K88kstCFFzRRO9GIq06e
- K84HtIIvZ2JAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGsQAKCRCOsFbVPuyx
- LbI+EAC9rGIbfej4otWZ34omH9KlLV8SIUdA+j8u023GtOm56HcSA9Sb8q9rbeNQThtZ+OZmPLr
- 2pXVFOYrq15YsYzAeU8Ie0NBYcAlIthIwuYbuEoSPPoI/+e2MgvmQw4rJrUKSTV1FJaGgazQSAo
- RivH2nY+Ue5TMewtNCq8Hn8+M79tHSUHED3ExofupIpTCq/ATzC0sOEdSx2BvzTqWDHATfV/hv1
- 6Y8Ufv/rBQWioGgUnvBjyma4p4BrYGtH4h+wsIrmFZpk7Z/5JchBYOdD6afFAkCX1j9aMHw1NtF
- qLk5MtyXtKN8sPlu7r++9oEYM1XxY72OqslHrmy8Fiv9Pst91jmqCpJPxJlQIJHFRjg68m4tsU/
- TyxM7AzWkp31m6wVaxUWUJ2LuJPzbyF42QyU2HPJKIWm6otFLBBDss/MjXtqFIersv2kXDAaxc7
- RIsWL39bPl8iFhpyGXLkWtHfARd3rRvxJfNEoaM9JcsbxOIlnGC1rqLg/bCwKXypA3PkzKRSkvv
- r4px6Eb3AjPHdFVYNejmkEy1odC9WrxQf1XbdMb5mKpUaKaBXmc4LzQ1X82/tnbImDyWIm1Qfau
- O0iBbF3X/R7Ktrps+G9fajbwxtqHgeqFqIoUS9GASZmQgx5BkflLJbLGZ+/8kGjA8747ASwbhqT
- poeh9vCJ2fZ6DYQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2058; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=aGNvimc+OP4jVZeWXnT8y+nR8oB7UedHGNpzjnDHuaQ=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYa07XasULLXNq/6Z1KYx6JDmjwJIask70o84
+ 1l8XiyNwVCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGtAAKCRCOsFbVPuyx
+ LdCvD/4xYImIyAOksZIwHmf9sWJ51CijkfufyHCfV6dtXYMfk4zGU1R9y02KMlAnKfNfwLB/RWx
+ raVKKEkIrDqSodSF5May+ld/EMM58q8FkSUqPROZKR3gXMCJvldN3+72tkZYAHfvw7iKFRgnSU7
+ aYO6co5a4ykIiGJEVpFeXGooF4sk93zk3MnvvhJdC7+DeUJUUCAlpYdEG8NXxzLLE6QxoCtX3GE
+ TR1+YEi/YMmAnuTSF/ur4IvUGBC1+Ad9YS92sCrtAq+LXkGJFKfjVjxxlJzq7q1w2kIAwZm+E9I
+ G9/GRgjWSU/etPpXAwtSQVjjPGtP9OcCR+lJXUgTdLhEZ8hQYhPwok9fvVzpeFBeFHq6PGYH+Ku
+ tKkEnPo101woAAOeeIEDvjEKfgIorpW6V+LPnCbvAudbZXaOFTTWvHefNBl+uUtkgfQRSvjRWtT
+ jtwDQFevFLkFiTb+FOW2ccm0WyZ4lE1UwWzsJsczwm1K78+GjIirqUIQrlsfN5Gfkzs1t7RchBf
+ 5O5R/iDoKUEPxVoZEdSd2sBjeWWiBG3FikcFk6JpUs1durPSKE9nq9Gg0UX47Ey2Rb9EckHv5nQ
+ d+W25QWccbI+Jhpk9pzz3AQmYX2hRbe04P8QQ238k5KD/75mGAsJq57d4DHBa1hP6zUDAqQUN5P
+ 1rCLwsg0B50XIkw==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-anon_pipe_prefill_and_lock() and anon_pipe_trim_and_unlock() both keep
-an array of pages on the stack. With CONFIG_INIT_STACK_ALL_ZERO that is
-initialized to zero on every call. So that happens once when a write
-starts and once when a read or a write is done. Both only look at the
-entries that they have set before. So mark both as __uninitialized.
+A write() tops up the page pool of the pipe before it takes the pipe
+lock. But it only does that when it starts. After it has waited for
+space it just takes the pipe lock again. At that point the read() that
+made the space has trimmed the pool to PIPE_PREALLOC_KEEP pages. So a
+write() that is bigger than the pipe allocates all pages but the first
+two of each round with the pipe locked. That's 14 of them when a pipe of
+the default size was emptied.
 
-This gets rid of 41 instructions for a write() and the read() of it.
+Top up the pool after a wait as well.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/pipe.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/pipe.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/fs/pipe.c b/fs/pipe.c
-index b5eea3a991c9..d0903aa16a84 100644
+index 1517cc492381..ab00d4d822c7 100644
 --- a/fs/pipe.c
 +++ b/fs/pipe.c
-@@ -140,7 +140,7 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
+@@ -138,12 +138,12 @@ static bool anon_pipe_prealloc_push(struct anon_pipe_prealloc *prealloc,
+  * lock/unlock cycle. anon_pipe_get_page() drains the pool instead of allocating
+  * under the lock.
   */
- static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t total_len)
+-static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t total_len)
++static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t len)
  {
--	struct page *pages[PIPE_PREALLOC_MAX];
-+	struct page *pages[PIPE_PREALLOC_MAX] __uninitialized;
+ 	struct page *pages[PIPE_PREALLOC_MAX] __uninitialized;
  	unsigned int want, have, need, n = 0;
  
- 	want = min_t(unsigned int, DIV_ROUND_UP(total_len, PAGE_SIZE),
-@@ -180,7 +180,7 @@ static void anon_pipe_prefill_and_lock(struct pipe_inode_info *pipe, size_t tota
-  */
- static void anon_pipe_trim_and_unlock(struct pipe_inode_info *pipe)
- {
--	struct page *excess[PIPE_PREALLOC_MAX];
-+	struct page *excess[PIPE_PREALLOC_MAX] __uninitialized;
- 	unsigned int nexcess = 0;
- 
- 	while (pipe->prealloc.count > PIPE_PREALLOC_KEEP)
+-	want = min_t(unsigned int, DIV_ROUND_UP(total_len, PAGE_SIZE),
++	want = min_t(unsigned int, DIV_ROUND_UP(len, PAGE_SIZE),
+ 		     PIPE_PREALLOC_MAX);
+ 	/* Unlocked read; the pool is refilled under the lock below. */
+ 	have = min_t(unsigned int, READ_ONCE(pipe->prealloc.count), want);
+@@ -606,7 +606,8 @@ anon_pipe_write(struct kiocb *iocb, struct iov_iter *from)
+ 			wake_up_interruptible_sync_poll(&pipe->rd_wait, EPOLLIN | EPOLLRDNORM);
+ 		kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ 		wait_event_interruptible_exclusive(pipe->wr_wait, pipe_writable(pipe));
+-		mutex_lock(&pipe->mutex);
++		/* The read that made space has trimmed the pool. */
++		anon_pipe_prefill_and_lock(pipe, iov_iter_count(from));
+ 		was_empty = pipe_is_empty(pipe);
+ 		wake_next_writer = true;
+ 	}
 
 -- 
 2.53.0
