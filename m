@@ -1,76 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546755;
-	b=Vs/eZhtwIClVP5Z/HTDSlg4AA5cwVXpjC+GnpSSo2xGL8qthbfQiC2NWYwRdmRbat2q+
-	 HGmY2rvi+qFjwLNQueZ0F0SeAJcmggeev6vNFgi+ndzMd7s+Vc/h2Ws45pXYFEowGzmcn
-	 6BxWt8L++bqkRFXuBiaegR1NZw+SqMQ1bYUWRjiO4gkMImCHg0FmhjojlIhYB/RiD+u6N
-	 AdtM+AtrHVzQPnSL25zKccXKrcoIaMTjUsL3eKnQw/vLs1yst/GFr1tqiWRfI/kHWLA8Z
-	 CJJZVaA/ktz7xMqMfewrRevye7GMquJQr0GB95flW5VHtwi/AIwq/L3lVKYd19gciQw==
+	t=1797553589;
+	b=ulW6raIS3dizUVuZxK4JkW6IIZYWsdENwoAaiQn4wk5UxOzTHZ6mBZt01tmEFPMuMtke
+	 NPoHVBs9wHYwCy4us8vm+zkElxnIDsR5Rq+tKQiqauwVmFNPHHohvGKK4pbno+4NoWXHo
+	 pJLKgRjlBWZvf1pf6oaQ+R/M2QIvHIksZL1nSl2ING8oWNvD5LzBEz74GOTwCelyzJRML
+	 ZKwwbubz8yiDeJbEWpLlOCSk1vPn7sgyyW28o4d6C0qqczvraKnZqd1/NGRAkmjJnJcri
+	 RScLT1Gg4sm+8D51KtLOH7w/7/xJC9UGOdU+S3dVKypU1/HcfRHnaZcmGNE5Jp3Y2ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546755;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version;
-	bh=kXcq5bulL6og4mhZhBeL3vfx+kVgd3gOlH+k8GHItOI=;
-	b=g5siMVoLQJM60PRbGTtOE0ad7nZNIlqaOgc+oFwd3n5Nxs+M7pMHL9NApcUBOoCqyU+M
-	 ZONZqQ1rwIA+noLz0qHNf6oUjPAUqXXyohibz2xgCBRfgX6XP/E95Lk48rajCKwbPPVVk
-	 NeZya5WqBxRU4mTVqCV18yAHE+VPNcG42RwfAVjs27ysGkBn15+QKY4XOeWDwU8b1qdRp
-	 GbgIW3O3u09yuILfB0cb0LSgNkxbtH8iZsytfrSbJd5VbTGR8LAyhRMCRBBb3XQbKl5Ay
-	 coBy5WrqUobZFcTi7qwr1keXOUvETKeMEc1aRp/dp2trZbK56rFla681VcMgsVfO/CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797553589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zYWyiSvCHcqE5FLcZJmCfaplNM+vTXIU3r1YBst8t3w=;
+	b=O9MSNuwzqWMzLCKqsXxeGNuhhtTLQw/lprgIq9cHDPa7dNaofMrYccW8oOUPslJF5Sxa
+	 RC2rsM5vHbKP2irtd5cl844VfyxoVPP7dJfQdT4lgNMbwVBlTB2gP3E+UQLzimsDhB+jN
+	 yHvQJguPwoNaDmFmU9Z6IFh9tvjhu0vLPYHKdspSRXEBz6dBa7j9nl/C/v2Vxitr+Rgau
+	 iRFQ9RE0PSbYkEl6Ps9tbqk503eoonYsKDwREZoIwVqfs7ytiwiufkIZ2wP4PuV6XmIY2
+	 a2uZyWIjPEXirKfmpxbIQ/r3naX3R6iV5hvDhHJygq5CpUuZOZvfuuCTNXLj7HHudlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=baArimes;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=JTvhZYCJ;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A99606A31D
-	for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 22:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A99606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6928606A323
+	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 00:26:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6928606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=baArimes
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHMMPn4109558;
-	Thu, 17 Dec 2026 14:32:30 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=kXcq5bulL6o
-	g4mhZhBeL3vfx+kVgd3gOlH+k8GHItOI=; b=baArimesdXb8IGJZWKSasY1Pjmv
-	r68qGTvU/HUUaU2g8/BT3LM+aN/hSeXnBdxps2Qpxop3S9KI/nAaFOP+pst6/HU9
-	3kSYQy828zoZ3jYb2oNog+973SenCgScZ9pBtK71TFCU9oBNXUu4fkISY/pSN5Sm
-	zkyREt7C4TfSNXBk3hLnZVrfst+v50ZWD/vaKBJHw3m4ozBZWUXLDB4l8MFIQVgV
-	KgqYty/c/J1DO3Y7r+BWX62yV9D/W8ScONhMXWjdbsXhyMtLLS1LIs0A4xIia59O
-	UF2p+Npr3eYTMsxyCR4Agrrkvpdcbq5kCi3UjapKRlMWvctBy2m4PP/hPyQ==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jkh83q1gn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Thu, 17 Dec 2026 14:32:30 -0800 (PST)
-Received: from localhost (2620:10d:c08b:7f::c847) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Thu, 17 Dec
- 2026 22:32:29 +0000
-Date: Thu, 17 Dec 2026 14:32:29 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefano Garzarella <sgarzare@redhat.com>, Shuah Khan <shuah@kernel.org>,
-        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kselftest@vger.kernel.org>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo
- Abeni <pabeni@redhat.com>,
-        Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH net-next 0/3] selftests/vsock: support virtme-ng >= 1.41
- in vmtest.sh
-Message-ID: <ayRi/fVczH3MQ2n4@devvm29614.prn0.facebook.com>
-References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
- <514eb697-ae40-48aa-95df-97ab292bfae2@rbox.co>
+	dkim=pass (2048-bit key) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=JTvhZYCJ
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38699cf08dfso1992216eec.1
+        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 16:26:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ikotaslabs.com; s=google; t=1797553588; x=1798158388; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zYWyiSvCHcqE5FLcZJmCfaplNM+vTXIU3r1YBst8t3w=;
+        b=JTvhZYCJ2S2vzuoSYJR4FfAZ4QmdGJXaAKqFycp7vT3Q+uB5EnXIup8/5dXgMaEj3a
+         rUbPD+838XwadhHbae4a3FFQh6dO73wfp4GIPg753VYwrrYRMsvAsxtwGujmH8OM0YlL
+         iC5tt9YySJmbulI4xPWNnrDgTifBsCimq4FCEapx9+Y4lEw/bquqUZk+mT0aI1c0c/u8
+         vOxHjoJwi2KIc4XxXMF8Ru+yb2d4ClQSdKnXMCevu/daJgV5ndDmfWqK71BxrUqeCBBX
+         KdBSoTfKAAZNXYIHd0LOzN4CICyPTprl7HOPXEA+TBT80QNTAqiNByvyD2JOcXVpXhRN
+         iC4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797553588; x=1798158388;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zYWyiSvCHcqE5FLcZJmCfaplNM+vTXIU3r1YBst8t3w=;
+        b=BbeO1mAiBojvm4nc1FbpRZTy7wPSpsQJL3hLqf1wfkAJi3+ZoJpk2k22TXyc3QxlNs
+         30L3vIesqK8sF19DKm3yv0l4KcinmefRfl8/ThuANP5s7M/b69xqwNY1zeSIfW6lFTUP
+         Sd1/mA4XLr5iBD4Fu8wg66/HFcTBfdpt/BymV5Gd4JJc5EX/zUlMqdkvRch9J+6dvvZX
+         PWF/KR5QnTHaGDpfpOiLTxPvhL0WReCssSt/C8HN4nD0bWbfRmzqbJ/REFZNXHt4RN2X
+         0GCKS3o6S3o6HLXo7GMOSZGLQ5ZeYITZWMF4MRMI9TPcOtonsJGZqnelo/dnJQeZWeO7
+         /i+w==
+X-Forwarded-Encrypted: i=1; AL+hErHrcuFfqPZXvKIFIVW7XUjO4uu7y4x40MEDZnPFbwYv2hjLe5ME6e/bfRjs/Gzz/vDBW/COzjQzTEBWRjNHXA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG+d5Gh9rN8LHh3L8nP85QYRR6VzzPpZJM6F3bDr4Qq+HONU4v5
+	GW1MEBsPN5LsUIYK/Bpd5Y6gbpG56FwiynjU1QFefIfS46V+WdgqoPQIhqJSItNb/8fl
+X-Gm-Gg: AZFdTZcb6OONiaD0NkO9odrQRtC05nFRG8MvatbzZLbQiy1CGWRxCu6KxUnp7bQXGyT
+	uCoTUuMOFzUckaldZJKpl/i5zzU2OndqJFh7zS/Ty6UTE+Ffth8nvy1RMH8Kppw7V22Kki3c7uU
+	tiyQq4aR1a2MIia9ighm5b4WPcpJbj7O9FH3Ld09OzjkWzeYXm7VvG+mpvE8XIsCy+LYXGxjEc3
+	2N9NjHReVyhoe4OgYKMeVuSofD01KLOtirnmNgeBoBWxo3Pb7Zqqc8tKycEbFOqm2p4PcPzruHS
+	1XEdTmuQTZ2dj5wUlyU0wFblK4hpJPKOT6e+997vS7M38TkgkixaBlRBq8cbvr6HKuv9JqLPrx2
+	zc93rXiOFsserTrNzWi6cGfBXMX4w4XVrMFT4M01Jpe6HK2u65dF8prT57IS0MZFaRrk4uDLRKA
+	9cYYHCDN9EZ1z/Qj7ENvp8hvJGh1CpTmJvqj1Lk0ooKuGSlgtuMvVmO7ELg84ZA3kIxeZaPHlyH
+	dx6sWODDuYckzytAfX/q2mZOjloeMCX5Y5Y2cNB63QDHXDfMWzCl6/Cj43kDyUZPfdILFM9TYkg
+	ws4kI/c9OTacXuQICyWmBdZ1MiB25EHkWSnYwTNnguSYSCJ9CQkg6Li+epTxJRgvr3Yd8R+b9QB
+	4nW7LcXybeL6NeeGmMsjQhXnR6Ry2xOTLupVXR0fB4cMLd2FByMuA+GkT9NQE4NnTa4piCyD+iS
+	f/2xjUp1tPVedesXhhlARwTjIm3uhei77l
+X-Received: by 2002:a05:7300:8b15:b0:387:51ce:d2df with SMTP id 5a478bee46e88-38a72633ca9mr4188847eec.26.1797553587864;
+        Thu, 17 Dec 2026 16:26:27 -0800 (PST)
+Received: from gx81.localdomain ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm22515815eec.28.2026.12.17.16.26.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 16:26:27 -0800 (PST)
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+To: bobbyeshleman@meta.com
+Cc: sgarzare@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com,
+ leonardi@redhat.com, niuxuewei.nxw@antgroup.com
+Subject: Re: [PATCH net v3 3/3] vsock/test: add test for SOCK_STREAM queues
+ over INT_MAX
+Date: Fri, 18 Dec 2026 09:26:21 +0900
+Message-ID: <179755358177.2566576.3943961112439505646@ikotaslabs.com>
+In-Reply-To: <ayRg1M/xW2G4hxuU@devvm29614.prn0.facebook.com>
+References: <20261217001330.2669971-1-ryosuke@ikotaslabs.com>
+ <20261217001330.2669971-4-ryosuke@ikotaslabs.com>
+ <ayRg1M/xW2G4hxuU@devvm29614.prn0.facebook.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -81,51 +106,13 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <514eb697-ae40-48aa-95df-97ab292bfae2@rbox.co>
-X-Authority-Analysis: v=2.4 cv=fe04WEQF c=1 sm=1 tr=0 ts=6b2462fe cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=8elwO82fXORLTBIkMd32:22 a=VabnemYjAAAA:8
- a=m8j3ItAjtsq9JDymNfoA:9 a=CjuIK1q_8ugA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-ORIG-GUID: HkKlRJgHcYbHgz5wkHasfjDCfcXQz76n
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX2K7TOZaw3Ztd
- Go5Btm+yIJBvehlcv0FY9cRKGPqwHMy1QSmr7wTHl8WzXZtWtWt3T0EDfiRAjpEJjgFqxmhRd1s
- LdhCNSfBwe9OkvrxGPZuLdp+Ye0eiBwAfpM/xXqdt02YgGURxPBAIikAoXywrSRGm2ScVP8ymEA
- RdDkKzN99yc1M3gOcRO1bv6iHOoiyhALa4ZDokDO+LlX04ZCt/UbFSvtmDV/++DPRusKtjFAXHT
- rvy/sjACmhsMd1lvVJ6xUNGeijx9hhhH4W+wUvfnI7lxvilXIhUKFexaErnsrIrbaq1avEzI2hB
- jMtM6siig6c8nYCj6NXzDf3WEQywTfYQx9Sr3Sw39rc+fGJlFpMKFb+iCjuiuF0zx7FITSN0XdS
- bJ0s5lyb7y6HQTlCsDIpepZ1g1WbrqmKp9vN7+lXXDVCEVZwq6IAuTd4GIB2CLE3IOioFYLXeML
- LiPc4bjlmV/uW0c0f7w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX4VAeFP1jFkQN
- sfZs3n2n4hMbiLen9s+7gGNem/bLLDXCGP2GClVsqGABD8lhv1H8Esh+hwf9ZuWt1TjdP2vuuOw
- XbhRU7K8flyAx1oSWTG4B4iVJcYtWoo=
-X-Proofpoint-GUID: HkKlRJgHcYbHgz5wkHasfjDCfcXQz76n
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 05:00:06PM +0100, Michal Luczaj wrote:
-> On 12/8/26 02:19, Bobby Eshleman wrote:
-> > vmtest.sh doesn't work with virtme-ng 1.41 and later. It sets up guest
-> > ssh by hand using virtme-ng's private kernel cmdline variables, which
-> > 1.41 changed, so no sshd starts in the guest and every test that needs
-> > a VM times out waiting for ssh.
-> > 
-> > This series makes vmtest.sh work with 1.41 and later by switching to
-> > virtme-ng's own ssh support. virtme-ng sets up the guest ssh server
-> > ("--ssh --ssh-tcp") and vm_ssh() connects with "vng --ssh-client", so
-> > vmtest.sh no longer depends on virtme-init internals. The vsock_test
-> > control port gets a slirp network of its own. Older virtme-ng versions
-> > keep the existing path.
-> > 
-> > Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> 
-> Works great under 1.42.
-> 
-> Tested-by: Michal Luczaj <mhal@rbox.co>
-> 
+> After seeing it, I agree with your original suggestion to
+> just skip by default, that way we can leave out the memory_available() /
+> cgroup helpers?
 
-Thanks for testing it!
+Agreed. Making the test opt-in lets us drop those helpers.
 
--Bobby
+Thanks,
+Ryosuke
