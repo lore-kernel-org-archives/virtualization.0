@@ -1,67 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623204;
-	b=Qi0394JKIvom+C1uSVQdimCUbfZwnsnPxl4j1vGomABFGtQEmFg3msCN4DCDsN7Z6Kdo
-	 Gsg77G5nI4Hq2HN84Xi9ubMc7nF4zilvKTmRhZNsj2cMgKunHxDdgX3D5c7odFzn/0Gua
-	 ExKpZD1ejNB900YxkzQSpSwKGb5d/FTZmgTOK530T0yN8yRcBZSiQwsWHpRJaZi/nFamC
-	 yPVJOVGdQC6HjiPuqbEi1T2mwLnKj9PNGQibGC6s8Upvpba8CFQF/xJ1Ql69Z0ftlvUXW
-	 NsUtU6fgVeAxM3CmdR7E+nq/u10cirz5pdbWy5iDFwZpF62SIz7beeqcJ7KsEDIqPEQ==
+	t=1797623215;
+	b=D8aa1kmSvSiqx7TZU34Ha+Qdnatj726asXTMqwckzURFhaqAUuqHplnkB1vTNQCLgLpw
+	 DaKJjrwqSRsohs6L4IwXdjKVdcK6oQV4LRd//vrCNqBr7TZsCrC1L2YusWUJaNhAHqVYW
+	 EUc3ZHXhGZ9eZh+zAKXi2NQmhKY+mqWjkWW2qeGQCKZTqbxA45tN5/9aXPnKStbjSJ5PR
+	 88J5aYoIwdwBwquGgK5UvwOT3l76G0gBoqs3jZONtmsdHVTIHr/dL80iqoUDemwbV34fF
+	 iKxI3v0fGZoNn4cWp3pmiCdxx992+C5o0Be4acH+ZxMk0sKkN7t33MHVrW9rL7kB0Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623204;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xFQDPf9aL++fLp01vkyJcKafN/Qa221XSrB+PXO2L0I=;
-	b=hZSyvIAbLl19rSYm/vTlLXlmIqTTnEc+3mAxWc9fbO3Uior4ied+6BNl+jWRFalqkrP1
-	 wKmE3Yu10g9+sh3GDcxDp9KUL+tZGabrDjZ3Nx6csTxOIoN5fY3ivyP4sztnGATg6XROe
-	 jBN303Q1VcP6qiRPj//xfpkaobKkKC3o74nIjnGgdLgbbMUChmPflkR+0EuTZ3YRGLzPp
-	 YM5cwemVplEb+kvwQ3nNsN6cmmuwlDggMKUox/LM4JRlZTm7UNzi07uGjIxdgwp3F56vd
-	 c14yrodRVqP6UETIRHq3G4DTRgGm14bT3or786A6tb5ycrDXODJe2xD9TSWb6JxVjDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623215;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=o1MpVsjjKoBBfhiwzIOuTOKehwVy+wskhnUIhe+vFGk=;
+	b=bsOPjxcQK5cu0WVgqyE5KWxGwamiqMsSNp4TA1XLGiJO9gdIU/iIIf7Txrtzxq/DRhUA
+	 j0Nq8bLjoCxrQBFygeLjJuKrMOyaiJfdEEVGnDI5urIcPrBlhTV+OQP5AagALp66CTYFw
+	 4lu8ZlmzXBZPm8z2EQ766m5ZNoFJXuRTeqzPkqX8u4r7w+mrSkxJ9GOM12ooGVhqHg+2g
+	 KcHo/y6nlG5n7yktLNwKJcZhO1wJd/9pNOxHECYReBEwWGurQ0R4WngUzcdqq3sihG3cF
+	 lT5VhCawBwt/3S9h3NcyuSFcpCZ/0l0FrGQuPs/yYSGhTzDOcWSoxTvlwzkCT5q0PYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhP4UnQf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yuim79v0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71EC2606A32D;
-	Fri, 18 Dec 2026 19:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D268606A32E;
+	Fri, 18 Dec 2026 19:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EhP4UnQf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 482141F000D9;
-	Fri, 18 Dec 2026 19:46:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yuim79v0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89AB81F000DA;
+	Fri, 18 Dec 2026 19:46:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623204;
-	bh=xFQDPf9aL++fLp01vkyJcKafN/Qa221XSrB+PXO2L0I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EhP4UnQfjgZTMViWu6z1zHsf5RFH3efIGAyF93KhNdvKa/bChLzcAhDapM91li7dE
-	 0MBzq4Mbovxz3KeRMxCEQoPZG7lOkLRY2sNESp6TUzbObNrOFdvZ1K+Bm//KrE99OV
-	 e37c5Cl1jB+e1ZAalHOUB2ITczjwIacbVdkv6DmaB/eAVFTtOuy7q12vDxd862l69C
-	 aFTgrELNh/OenaV2v2aD+OsYdk5SbdiveB8tKxcjqGsbbROTOFRW2Fg5eud5J1s6eo
-	 PDV3zSgO9UhytjJuIS8xchOTqS1Sedpga7yfmmVHYaU2BDLjbTxZw/iHNXQU7V4NKD
-	 Z50pXd6C7J2iQ==
-Date: Fri, 18 Dec 2026 11:46:44 -0800
-From: Kees Cook <kees@kernel.org>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	virtualization@lists.linux.dev, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 3/3] virtio_net: keep the XDP program across
- suspend
-Message-ID: <1797516113.b8b27b3b58cfdb84@kernel.org>
-References: <20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com>
- <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com>
+	s=k20260515; t=1797623215;
+	bh=o1MpVsjjKoBBfhiwzIOuTOKehwVy+wskhnUIhe+vFGk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Yuim79v0pTP4dfGMdZUVeTTCid3T1ZGu3NCRcDXJ86Hku2Qg3Zm3aH3t4iDiWwC25
+	 on4Sr9bBxN2mn8dwQODzSupUtLy0hDAcSsOXae/lQ1/VPlZpfSTo12NUX7OG/7c3xw
+	 D4SaVXf3/yN9mbxAUNlVh0kMJ6E79wIQmBJUREmOT3JBPg+k2fTemy2N9jwuaItcq2
+	 CxzyEjGDKdcHZTz/HKssaOJ7sw+E0uUTq5RrMsHUnFF4Wd8p4WzVuYm/JYF8JYKyMI
+	 9hFOxNqsQ6ng5NgF38r7LD3a3qHgipkP5TrsBVRiPuARS1pJgP2qE31yXO/TRXLt33
+	 OW9sQsGF8T/Mw==
+Message-ID: <sashiko-outbox-278573@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 32/83] splice: don't fault with the pipe locked in
+ vmsplice_to_pipe()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christian Brauner" <brauner@kernel.org>
+Cc: "Linus Torvalds" <torvalds@linux-foundation.org>, "Jeff Layton" <jlayton@kernel.org>, "Chris
+ Mason" <mason@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, "David
+ Hildenbrand" <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>, virtualization@lists.linux.dev, bpf@vger.kernel.org, linux-mm@kvack.org, "Jens
+ Axboe" <axboe@kernel.dk>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
+ Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
+ Borntraeger" <borntraeger@linux.ibm.com>, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-32-363587629cf2@kernel.org>
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-32-363587629cf2@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -71,35 +68,71 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214082314.15115-4-yanhaishuang@cmss.chinamobile.com>
+Date: Fri, 18 Dec 2026 19:46:54 +0000
 
-On Mon, Dec 14, 2026 at 12:23:11AM -0800, Haishuang Yan wrote:
-> virtnet_freeze() drops the XDP program with the receive queues, and
-> virtnet_restore() never installs it again.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] splice: vmsplice_get_pages_fast() misses fast path on leading
+  empty iovec
+--
 
-This also fixes three bugs that an LLM found for me on linux-next. The
-freeze leaves xdp_queue_pairs as it was, and without a program, "ethtool
--L" isn't refused after the resume. If that sets 4 channels or fewer on a
-machine with 4 CPUs:
+commit 2d1c3963a5a746aedd77ebbee7da776a07e3c205
+Author: Christian Brauner <brauner@kernel.org>
 
-- is_xdp_raw_buffer_queue() takes all Tx queues for XDP ones, so normal
-  packets are never completed: "NETDEV WATCHDOG: transmit queue 0 timed
-  out".
-- With 3, no program can be attached any more: "Fail to set num of queue
-  pairs to 65535".
-- With 4 and RSS, detaching the next program divides by zero in
-  virtnet_rss_update_by_qpairs().
+splice: don't fault with the pipe locked in vmsplice_to_pipe()
 
-With your series, "ethtool -L" is refused after a resume, as it is before
-a suspend, and all three are gone under QEMU, with rss=on and with
-rss=off. Since one of them is an oops, a "Cc: stable@vger.kernel.org"
-would be good here, too.
+This commit adds a fast path to vmsplice_to_pipe() using
+get_user_pages_fast_only() under the pipe lock, and falls back to
+reserving pipe slots and faulting pages without holding the pipe lock
+when a page is not resident.
 
-Tested-by: Kees Cook <kees@kernel.org>
+> diff --git a/fs/splice.c b/fs/splice.c
+> index bcb35643fcc8f..e8889b998ea79 100644
+> --- a/fs/splice.c
+> +++ b/fs/splice.c
+> @@ -1394,49 +1394,140 @@ static ssize_t __do_splice(struct file *in, loff=
+_t __user *off_in,
+>  	return ret;
+>  }
+> =20
+> -static ssize_t iter_to_pipe(struct iov_iter *from,
+> -			    struct pipe_inode_info *pipe)
+> +/*
+> + * iov_iter_get_pages2() for the pages that are there. It takes no page =
+fault
+> + * and no mmap_lock so the pipe may stay locked. It stops at the first p=
+age that
+> + * isn't there.
+> + */
+> +static ssize_t vmsplice_get_pages_fast(struct iov_iter *from,
+> +				       struct page **pages,
+> +				       unsigned int maxpages, size_t *start)
+>  {
+> -	struct pipe_buffer buf =3D {
+> -		.ops =3D &user_page_pipe_buf_ops,
+> -	};
+> -	size_t total =3D 0;
+> -	ssize_t ret =3D 0;
+> +	size_t len =3D min(iter_iov_len(from), iov_iter_count(from));
+> +	unsigned long addr =3D (unsigned long)iter_iov_addr(from);
+> +	int got;
+> +
+> +	if (!len)
+> +		return 0;
 
--Kees
+[Severity: Low]
+Can a leading zero-length iovec segment force vmsplice_to_pipe() onto the
+slow path even when all pages are resident?
 
--- 
-Kees Cook
+When vmsplice() is called with multiple iovecs and iov[0].iov_len is 0,
+__import_iovec() keeps that empty segment in the ITER_IOVEC iterator.
+vmsplice_get_pages_fast() then returns 0, which vmsplice_link_fast()
+treats as a fault, falling back to pipe_reserve() and a second pipe_lock().
+
+Skipping leading empty segments (as first_iovec_segment() does in
+iov_iter_get_pages2(), or via iov_iter_advance(from, 0)) would keep these
+calls on the fast path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
+mutex-legible-spinlock-v1-0-363587629cf2@kernel.org?part=3D32
