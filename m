@@ -1,82 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617345;
-	b=vfQh+WZ/s0kMIGviEcgcGEfObz2p9FVtUr/3ZMymGYC0x2OOWKvLrKVHQy2sUMD3ImoE
-	 xy3F692vIVtRtWPR2sUN6cM/zj29cOCCu4fSO/Yan+vYl9JJvkmSnUbj1rmYAVEV0fC/g
-	 rEwCE0AZ9ZTOUXgJhiqCjfcvfqM3zPl+ErIAV+w+CcNjI70mD4eaqOdNS/72KGIRo8kLf
-	 UnTFUzlZLmG5ZD2x0D5c2pGLSdkW8o3NCozKTuFRji730VwueueHPrcbnaCcLdhg+oTed
-	 i9cBWML09hQcSw+QKVoQVzO++PQNdRoJiUqIlvrLhcI0r21o8b7ySxJo4Qbessbu8Yw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617345;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LA1zekCb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=;
-	b=vUm9627Z1TdaWPAD1yF5oHsgJd2nutwb8wqvpObUg17Y0GW/2g0HfOezofiE5g3p/UcZ
-	 CMB6A4g1tdofFigr/Vaniru4tcQVEf2KPzK2sBlhUcmpoNZRVzIwTNxQWseXepHHAUrdN
-	 F6NrnTJDEU7jsQb3P1AtOS/v1WrBgTRXr4Zu0CwnE9T5QeyNfRhrXwHtbkO2trxtDZXUJ
-	 Q5cXt8D9LvJD+jOFRhqvu7rd03lPmAXNgNaQFmGOP9fnxvHL0Lp62VqJXI3v3phFeHTVh
-	 I3hE67X0X4AkVMbexCuqiSD/+We0MmXIyd1SeZ18ig4SATKXcacNwA+xDIBb2T9nkpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797617507;
+	b=VIzV6BRnYTX4clAFB/ZpjrFGlebrefk/Wf8dXHT3u4pmoZMgvOO9T0Ad33lQ1fpR4eTE
+	 HMMh7+Czpvt6Gpw6hVmf8ILToYY/KVL1CBBj04JAy1K52EVdRKAxTJ0BCFdHUvayFIpmp
+	 6Fk7NNo+P46ALQQh7gwGmW8sbxz8g0kxh58HIvbKhLhMCKTjMG4KMHBQq17mRUmYZSg36
+	 PoGQ6C+mayKXQwLxrkGM0FLBsZN4GH0Gjy7tE/oHQ4+bykS7ufcRYZ1gOgiZIIrP5HRjQ
+	 xN2t0g+sFZAn0yVWBrM3nr3+tJyLaOAtssLStNm4a0UwnqmH2gPLvE+JWYS+VjhZlAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617507;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gTMvhNARy5CqcHyRNjmvG8X+rfrHKqvhi2eYCAZtH0M=;
+	b=TW0TTkIYGx4YqRCKGKNOWNng2rx8G0JPtg01offtDRMAbJlx/5FG3zRRNIeLI+tmInRy
+	 ocF7XFuKkcFwhlmTOpRsHwN07tz73PmMLD8EhvzATN07m85KQezKxtK68Bm4lZ73Cznx4
+	 XzQRqyFZWi9GUqR9fedc6M4r1ebe6GqVAEpsAuN7dX3UgVv1zuCt8GELH1PH55b1cEeP1
+	 /XMbtycs1TxPScLbrIbGy0z8bXOocp9nJ88C2XumUHu+60PhLpuD7tUU1iuGJsVjkxASk
+	 xJK+kw8633jDIQ+ODzF/9bl22OeFLLOoGy7yduaG84XqoSPxFpkg2JAiMuOqx6bVnjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OppRS0H4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.58
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012058.outbound.protection.outlook.com [52.101.43.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C548606A32D
-	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 18:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C548606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AC9606A32E;
+	Fri, 18 Dec 2026 18:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62AC9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0778082135;
-	Fri, 18 Dec 2026 18:09:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LA1zek
-	Cb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=; b=gqlNAjK+oNgIBtE13tlxnf
-	J28yN55zdGGmzm8dGb6G3StfRWyE7ObFR7BFwnPPRiEAWMwVYEKFPrWe2XIoRrgX
-	zt4Kz1CEYmZ/3DmK/cEzryPu52OPJy+xSbgsJd9WR//+3rPlajSGlaoXwmtBhNKR
-	U4DnKL3/zJYMy4EhZEYCGroQ4Kp6tIboscTw/GfG5FQ3XNxk54O+n9xtZ2hgsGuO
-	+c5U1jUIl/vyLaJuWPjxqddxNT56yPwWq8gz2g0QVY6vUFsno26Hjv1fdOSBNVzM
-	lxAmmHouroHB3nEJGu6xNDctSRhXrw/j+TJU8wWpZkZozPEOf9QAOA++/jpJnazg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen26rb-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 18:09:03 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4Mh13284621;
-	Fri, 18 Dec 2026 18:09:02 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmhp95b6u-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 18:09:02 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BII87wa12518042
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 18:08:07 GMT
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7318E58055;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3B17D58061;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Received: from [9.61.240.249] (unknown [9.61.240.249])
-	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
-Message-ID: <42686e91-9b9d-4605-b59d-125490578e98@linux.ibm.com>
-Date: Fri, 18 Dec 2026 12:09:01 -0600
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OppRS0H4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mIFWDFGM1jDL+v0GLB4h5QOOucUX0NSm2lTpZD3SAmB4lf1V4HUuQffM/qZrU9I0iLcgCEkRHkXR3ZSqJsn9HbQvt6ij09WddCdX62ar4UPQkxgq+e/fhH8lxkKcDQWIN0SwQXKc2fDnaLQGFn7gx/NcmR3qqSQGD3Fxq2gWC+HcINVTLNcWG7PVkOfRqVg3VH/TmmbfsIdpPbjo1QTMNDxmgRIECRyBsioGeAVxc2x/DdhLflx2VSmjfl3rjyKW6xLZu3wuYfrQkhboiRLnEFrSE7HHB4hzaEpZytJxEMTwVfgs9VhLE6RW4cHPtkPqWmx8ZB2nCKZHlRy4p7CYvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gTMvhNARy5CqcHyRNjmvG8X+rfrHKqvhi2eYCAZtH0M=;
+ b=I7ilG4rSv2T7yPrXX5OypWP299syCPkB9Tu5c7dkuU1JJ4fSG/DJglrC/vHULq3MqkqqxFHGLlf6SMBWhQoNMH4555GgjeXTA/exMwzAdh4E0NYo67L2cYmGmLS3fB1A7r3h0nu6mu1ZU7B2OqX7Eidawpjp2J/FIIQyKaL/zqxdSEDsCBgvKQSmk2xyigNIIbNCPDqPXLBO4ePUpatZyFTj38qbfawSoTJW9Dwmzjs3J0pw2MsaWaNH+7YuYg3g/k/IyRc6ifuolLociq+0VcQwyw7aRkP514DCykB+jCJlkCYd1MtuuaLy+/07Xo/06hE2bguBNELesc/u9kupHg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gTMvhNARy5CqcHyRNjmvG8X+rfrHKqvhi2eYCAZtH0M=;
+ b=OppRS0H4wY9/FFnmaASYza9lgTvW8y7UXYYXa9sidG6FmK8C5h0JY/RrnpBVsyN61UBz0mSTRywgly2NV6EP7Q0WAEoXfNjlQYo4pE7CT0idt1wqXqnqC1c4pP6LNvgOTBHm/ebpxp3+zVXsWQf4stb1ZpJKOfd61rDAhDlPTbU=
+Received: from BN9PR03CA0569.namprd03.prod.outlook.com (2603:10b6:408:138::34)
+ by PH7PR12MB9103.namprd12.prod.outlook.com (2603:10b6:510:2f5::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 18:11:39 +0000
+Received: from BN3PEPF00022BD0.namprd03.prod.outlook.com
+ (2603:10b6:408:138:cafe::71) by BN9PR03CA0569.outlook.office365.com
+ (2603:10b6:408:138::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 18:11:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BN3PEPF00022BD0.mail.protection.outlook.com (10.167.248.166) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 18:11:39 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 12:11:39 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Fri, 18 Dec
+ 2026 10:11:39 -0800
+Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 18 Dec 2026 12:11:35 -0600
+Message-ID: <0d2b8f8d-2260-d14b-1913-5928d71c48e8@amd.com>
+Date: Fri, 18 Dec 2026 10:11:35 -0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,125 +105,97 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH v3 11/14] accel/amdxdna: report the device type
 Content-Language: en-US
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        davem@davemloft.net, kvm@vger.kernel.org,
-        virtualization@lists.linux.dev, netdev@vger.kernel.org,
-        michael.christie@oracle.com, mjrosato@linux.ibm.com
-References: <20261216213207.455768-1-kshk@linux.ibm.com>
- <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
- <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
- <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-From: Konstantin Shkolnyy <kshk@linux.ibm.com>
-In-Reply-To: <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: Mario Limonciello <superm1@kernel.org>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?Q?Christian_K=c3=b6nig?= <christian.koenig@amd.com>, Jani Nikula
+	<jani.nikula@linux.intel.com>, Joonas Lahtinen
+	<joonas.lahtinen@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>, Matthew Brost
+	<matthew.brost@intel.com>, =?UTF-8?Q?Thomas_Hellstr=c3=b6m?=
+	<thomas.hellstrom@linux.intel.com>, Lyude Paul <lyude@redhat.com>, "Danilo
+ Krummrich" <dakr@kernel.org>, Zack Rusin <zack.rusin@broadcom.com>, "Broadcom
+ internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>, "David
+ Airlie" <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, "Dmitry
+ Osipenko" <dmitry.osipenko@collabora.com>, Gurchetan Singh
+	<gurchetansingh@chromium.org>, Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet
+	<louis.chauvet@bootlin.com>, Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>,
+	Min Ma <mamin506@gmail.com>, Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda
+	<ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo
+	<gary@garyguo.net>, =?UTF-8?Q?Bj=c3=b6rn_Roy_Baron?=
+	<bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, "Trevor
+ Gross" <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+	<acourbot@nvidia.com>, =?UTF-8?Q?Onur_=c3=96zkan?= <work@onurozkan.dev>
+CC: Lijo Lazar <lijo.lazar@amd.com>, Ian Forbes <ian.forbes@broadcom.com>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<amd-gfx@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+	<intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>,
+	<virtualization@lists.linux.dev>, <spice-devel@lists.freedesktop.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>
+References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
+ <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261216-amd-staging-drm-next-v3-11-d86f404866f2@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfXyizV1OSGOk6W
- tQAxFKr5+C6QbYJ9aZVqwXUw84uu8b4/tXpgu05HR7BtBKUgqsYqhvS8KzGHw3OAU7/wq6hcNo5
- PV15aKzQV9PP9wbKcWBJ643FETP1v0M=
-X-Proofpoint-GUID: 4EMP86t5vJCutfrjTvbxe5JGwgSGy8_M
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2576c0 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=S0uuDp5ZTJSeLfBImG4A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: KNLT63rthJL9zF80jvQ-VSvBc9uCULGl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfX1dw6BFV5AZ4j
- YV5e6ckw2fsdBsvh6Q6g1LDjR6qozJEf8r+qmJdKA0ifXSjdMSwtmK0xvhm/Z0nHpJFypLeZuHA
- wp8vgdY/D5C5b6KPiMDfeWmVhQyW0zVR+eSHxN4KDDtDmHbpvBxIN8z9qLKOpftLMWQwTO859Ql
- Y6vikxvlv8+He5IUM1EdXcV4LO12y5d2oBHPiWULutMe07KO+jfcm50LweDuy+D2F01CG1xAqtH
- 0LQF7bNrcDYYZ6I2PjoLcgexTJU/+ZWnwJeLYKfOoF8E34l2htJ4d5oZisgjJGC+p63JNrDPF5p
- t8Sepod5wLr4MUF3eUfGU3mUy6/JX41Qh0l6ywNlGdbaBjUx76nSh2AObKslA0hV2Ch/Tdw/O9a
- 3VSnZ/pZ203PMH0f0/RpV2g/172OPuN/ZaSq5v5hVHXpGDOAvrKgpm3rNjAaxN5EDURZTq9pr7/
- jhcsL4KeSKD38wewxYw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180071
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD0:EE_|PH7PR12MB9103:EE_
+X-MS-Office365-Filtering-Correlation-Id: 00e0413c-56d9-434e-a358-08df5d325cd9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|23010399003|7416014|376014|4143699003|11063799006|56012099006|921020|18002099003|22082099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	+tiXIMCBrOBYyE2+F9JxqLQ2+Z3yoM6CuRejkkqvs4azDzC6l92pF3Tb4qNFReAUD2hMrpotDSFUpbcu4Sm68jTVOy1d324nxf9R3WgOXTCIRWPDN0d2ZzwlRr8sVZ4V+K9VZQTZUDF3cwY8LTO6C6sinC7mmmPYS8w+god2K8qnbz7yT0wEFsh+BNYaNnjSLaPFxbexYRzyxxemwXOYPX1MeE3VZyDVjznJUGTSebEGtp6pYKJHPDbKlO7HbqE7/QWrLbenH9lqPQm0XKaDHTX0To7vR1J3mLgEP7MUyzWf0v4BKTGKcU97fRpJJWSgk7AOjqc/Nu2nY5CYc74JDzFaOV1SUAce5O7hlRiS59BuTJZsp8k/jERUk/N9km57X7UcUNjuy9DlqetqkwOQ2E0oRCjnkcJySPY4/k/Gnsdqjn18ZzYgMrvqOvphM7qsJDFNpPa5ZLZH83IaRqY1Fliz0cH0AADldYhbvYDCsk8jbR44kH3P05xsDzM8OeYUTJNofBRqGxIJYjLFSUPWUrfltT2//zPepBaPl/Vkj2/bRRcPm3JOsi5IjXFTeJqLMpEyr5IRnfydSkXSu2/YRjhuMg6RUjuh1AfJgTsW1KhCLFqInxDTCKBo9HLhgcquK0ka1Cx4Coskw8Rqz0gDjBpFYirXcA69Ahj53GwDzt2iQkfqkgjomX8YFgOf0i56GAvETh4jhvPhlDC/wEZrXcwWpbHCKMrNpDxv/vJld+krzStDfHWW2qo/Ur1cuS3X
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(7416014)(376014)(4143699003)(11063799006)(56012099006)(921020)(18002099003)(22082099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	yYyIuPcbrVnndm/GqPuVeVlafgxvVEoem8lHikCBA+cXOJiMAlNMvPMpK9eDTT0zAtppx3ELj9+JN8oL0bn+npWa78VvexeTc2VQyxPxcE8O2yo/jGbVB3DXjqTDtyUsc8k5lKinAjNQxn53x1flvj7o/uZnEqRzA6kJixvoR3ZrxXrXDQ1CwPhX9zNQaL/XCxkGPkwHqZehSgjRqxJUm5N49WPrQ1r5tt+aovp/JOj/U7ffPuICKLihZxekzR78r9B2ld+KgJU+9yKLpK+46TPFq5xrVEavwTCjNO0+XYpCbmZ2o5k4X1TezPV0JYArx1bW8pBzxQjY2d2sC0Tw/ly6BYqyWdboB7pMHQ1hZ3P8bEI8ENHdkjHCXMYkX8Nk/0wv+xFN//qTYD84LQCZmWXuISHHQ9/qUiYJ5CqAwr49q5ysKbNw9ZC4ZYO0n8Xy
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:11:39.6918
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 00e0413c-56d9-434e-a358-08df5d325cd9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BD0.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9103
 
-On 261218 04:02, Jiaming Fan wrote:
->> On 261217 06:18, Jiaming Fan wrote:
->>> I don't understand what this fix does.
->>>
->>> is it simply fixing a return value that no one is receiving?
->>>
->>> maybe this cannot be a bugfix and carry `Fixes` ?
->>>
->> I agree, this patch is no good. After spending more time with
->> log_write_hva() I have more questions than answers.
->>
->> The function is passed a HVA range as hva and len and its job is to call
->> log_write() for corresponding GPA ranges.
->>
->> The outer loop, at the end of each iteration, increments hva and
->> decrements len by the same amount.
->> Then it does the next iteration on the resulting, now smaller, HVA range
->> - a "tail" of the previous range.
->> This continues until len drops to 0.
->>
->> Inside each iteration, an inner loop walks a list of HVA ranges
->> umem->list and, for each, intersects it with the above (hva, len) range,
->> then translates the intersection to a GPA range and calls log_write() on
->> it. This part I understand.
->>
->> But I don't understand the purpose of the outer loop - why do we need to
->> iterate on an ever-shrinking HVA range?
-> There ?
-> 
-> MST requested that, and v4 added the loop:
-> 
-> https://lore.kernel.org/all/20190114125357-mutt-send-email-mst@kernel.org/
-> https://lore.kernel.org/all/20190116085442.3836-1-jasowang@redhat.com/
->> Wouldn't the very first iteration already call log_write() for every
->> existing intersection and completely finish the work already?
->>
->> Another question - what, if anything, needs to be done if intersections
->> with umem->list don't completely cover the HVA range passed to the
->> function? Right now it returns -EFAULT only when absolutely no
->> intersections exist, otherwise it just silently processes whatever
->> intersections exist.
->>
->>
 
-OK, according to your links, the initial implementation (v2) of 
-log_write_hva() didn't have the outer loop.
-
-Michael S. Tsirkin commented on it:
-   "But there's one point left here: if len crosses a region boundary,
-   but doesn't all fall within a region, we don't consistently report 
--EFAULT.
-
-   So I suspect we need to start by finding a region that contains hva.
-   If there are many of these - move right to the end of the
-   leftmost one and then repeat until we run out of len
-   or fail to find a region and exit with -EFAULT."
-
-(It sounds like he wants -EFAULT whenever the HVA range passed to 
-log_write_hva() has any area not covered by ranges in umem->list.)
-
-In response, v3 added the outer loop, with a "check and log the case of 
-range overlap" comment. But, it looks like this new v3 (still the 
-current implementation) is identical to v2 in when it returns -EFAULT. 
--EFAULT is still only returned when there is no coverage at all, and v3 
-still forgives partial coverage.
-
-It looks like trying to combine log_write()'s with coverage checking in 
-the same pass results in complicated code.
-
-Maybe it would be easier to do all log_write()'s as a first step 
-(exactly as v2 does), and then follow with coverage checking as a 
-separate step?
-
-But introducing an exhaustive check now might break something...
-A minimal cleanup could be to just return it to v2 - it'd be simpler and 
-produce the same effects faster.
-
+On 12/16/26 21:52, Mario Limonciello wrote:
+> Set the DRM device type via drm_dev_set_type() so that the generic
+> dev_type sysfs attribute on the accel node reports the NPU as
+> integrated.
+>
+> Signed-off-by: Mario Limonciello <superm1@kernel.org>
+> ---
+>   drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
+>   1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+> index e4688d7c77e10..fed6e883ffa7a 100644
+> --- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
+> +++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+> @@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>   		goto failed_dev_fini;
+>   	}
+>   
+> +	drm_dev_set_type(ddev, DRM_DEV_TYPE_INTEGRATED);
+> +
+Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
+>   	ret = drm_dev_register(ddev, 0);
+>   	if (ret) {
+>   		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
+>
