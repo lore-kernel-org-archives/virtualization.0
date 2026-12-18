@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621820;
-	b=qE13oRY/JYZcpOa5sSbXiBwbxW07hPRDL/MOC/N+LKdU9oRi592wNrfbKkEVWd50g+Tp
-	 4UfgkSm2EAAUgYX71HvjtBZnMyUC6U46E0Yo/mJQTqKa/sxWZ8wAoxTuWsJz9Ql0PVSlv
-	 O80pcoFbNwb/yxUBwWe6s106aPcNVtPdJDSY/K5JxJIrhulTrRHZwUdmgjhCRJdO7atZA
-	 StH9RD491u/JEVk0uNA+MiIxxU1QxceBgrR3Etw3orUcky/GmZ/o/6hvzESkc5ksU1NDp
-	 l3Qg687887EUmb+NGhh5LNmDDqLfgX2PHs1GYk0nBOfaaldIbdo8HxJC3HntIdg2H1g==
+	t=1797621839;
+	b=HMh3FcwGkd0/4a2DpCSsRVDZhoNZN/qLY62J9ralXqe0XkIgq/cijA2jaNUgsRofdfUk
+	 M39tuZ+h7uJAuVbhclAb6Q/cGRB6NRzUkaun7Vy9zjLIodJ3IoD9AQBG0qUjvyZjofkxq
+	 dLVq2RQtzTWS6Y7XEzqAYjH+plCJrVd8ZBG8A1MrMlRXfOkoeKwwFGv/XBpw5/8ej6g0h
+	 WNyZy4AQ1CQiTdVhymbmNCVPmwE70k9Aw1lKNQLawbYDFZ+SIdFZCJu525TYxgLbET13Q
+	 h5MQnTQSWyD3MHriT0g12WbH3R5cr2ou9zWfaD0eu2r0uS4fre/nrMNyNcamZCtRAyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621839;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YRH6LeclC+9O9+ur0bL3JLKFCH/Qsr2lyeJ5DL092kQ=;
-	b=rug0NODDdtAqcCgWnCNC8Zp5YCazY0i9/ndbEAprqhAmTkJ4fJuIweRShcUX7xczReV6
-	 Ny+A4a4kK/itC+ZdblVs0iX2qBCNH652XW/9dttHq5lIVukQIPq/1sOTAtXMvvNGuw5Kc
-	 pA1YGUBHKdZnKKXSA0T17wEpAYoyB7F64fXF2yF+et3be2lJiEDppIw7oIQxfpNr+szW3
-	 NSSQGwDktZVyAW4aO+t++7eoheXKfHRbsbN+REUkwMromJDl0WXh7eORhTwoivzjY/Y6p
-	 XiLid3r3EnFpYmhUe2SNbDFNeH5O52OZE3Kjau6dl2gaO+mIWLOFJALc5eDeIahlvoA==
+	bh=tQzN1dguMOCIMO31FR6ybOoMwwNvwZX4ozCLBcPIdjU=;
+	b=bln+iuR8gloPzeKl+MRXT2gLCC6xT+Q0VFWEuHxvv3KKXzMyVIHAXddayGktosmz0vti
+	 anBAW7BzqMcqQz7JBNcevIRJh8reF0/SNQC66lC8b40WfVK9CzDKn5Z/tp8mufDMtfKaD
+	 t3UhSQsQ1W5YwKaRoTHwHIcHC/XELZvcDB2/UbAcUC2aC6jPTx/uS/gY7xPUBl4zzfEXs
+	 eIo7BU2kzRNY+gCDJR2EGGWz2Z+Q1reY/2J6WbozfRN2bm1XpufdSjS3KRm6Z6m8rdKPE
+	 uIqpginBF2HFas6KhJapB6UPGHIwot6/u9SHG6wivhF/JZqxv2ziu+q8W+Vur5kgJkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FjQkNBb/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+MfzWUz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D61606A6B2;
-	Fri, 18 Dec 2026 19:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E11C60704E3;
+	Fri, 18 Dec 2026 19:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQkNBb/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA481F000DA;
-	Fri, 18 Dec 2026 19:23:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+MfzWUz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F661F000D9;
+	Fri, 18 Dec 2026 19:23:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621820;
-	bh=YRH6LeclC+9O9+ur0bL3JLKFCH/Qsr2lyeJ5DL092kQ=;
+	s=k20260515; t=1797621839;
+	bh=tQzN1dguMOCIMO31FR6ybOoMwwNvwZX4ozCLBcPIdjU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FjQkNBb/KiiH1kVU1NZ8UdUGTsQcVwnZ9jewRkrru0cwF03eh6WE0F5Hswq3Ph+VV
-	 /BY6JVOfUetGC7BnZBTGle+6eLXB+bkQmgp3DzVIWD2EHnxxy6NVa+/4NAQHej68Hv
-	 AI72PiH+Rr0Lg+xxPySgTF+2QtGCf9h9o7qPafKDNKmoJ3Ctz+hgBV9lkhdIXH4ifn
-	 rHx1sdpzg207DHj6v178QzPBWq6WNlnwLaX2s6NHqnoFsBWX2yWLrkoaBFFFQRDt80
-	 57LaIV/df7dr71ipEO+wUaNB7mda6lghqBm6DFlIGWc9RuA0BoTFiRIS96jhhS0T6E
-	 GKZBdI02dE1YA==
+	b=c+MfzWUzrpGf0mEwVuBOcsWA2UAjAICZIz7IUIWfx4bk+LvyfT9YvahEbeOBw4YJs
+	 RmWeb38dRpJL3vopGy6Q+xqXRyX8mUZ6YVC5WCThcG5GJBw3qE0sosIO0UTqDrs737
+	 oGX3uOExSw5gc8ou7NYoGL2J1XDB5LiFzKpY1Z3GgEkq8S9960mlJl/pWiUtotNxM4
+	 7L7jGAfkRgHHEMW3uQVCRMmVDzGOWQpqcy2bRP4r97HbqR7n2Qq47D7N8NLMZBOSxJ
+	 L87nNpemXUHw1w2t80V5UhujqyLNCH+qiz8swn+CaLd6UR8xA5ZkbG8v9RiiT9HVX/
+	 /il7YOgNhhMBA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:16:54 +0100
-Subject: [PATCH RFC 56/83] splice: confirm buffers without the pipe lock
+Date: Fri, 18 Dec 2026 20:16:58 +0100
+Subject: [PATCH RFC 60/83] fuse: allocate the buffers of a splice without
+ the pipe lock
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-56-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-60-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -70,279 +71,139 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8950; i=brauner@kernel.org;
- h=from:subject:message-id; bh=iniPVwWEtALM/37aG0H1YBu8w/6kNqRPQ57EtucxbiA=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb5C9+dZjEO/QqyB1h3a4b71Yt2KOJDO486f
- GWWSMxZUcmJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG+QAKCRCOsFbVPuyx
- Lbt6EACpbSo097wel09Bhu2S1+jOZRk9l7eeeg7MHh8effcmBOPiIDhIMi/pY/anKiPP62bBeci
- /1CK+h6mlQubn8X1+gqJicqQIPQJ9j7GRr8X82hPh8YpUbLGC0jPvUJcYolEBwNFzp5uAMaoC2x
- v3gM3AA2L3m128aTiXxOhyGy+KEuYeJxuRwimQwiQUbQUHe+2JycIyQUcvPwDzCp1XPs79mfNMl
- xniijZrDmgX5P7hMt/t6CSUH8Du89vCDDSBjT93bMNT7FiOdMOWGypuy0k15+Q7inLPG9i9ScaP
- dGqxqxnilNT0U+gcMs9Z8N59OqE5PuwmIkHKMxlj5HPraUYDbeFzH2ABkJSF0nT53GhQVgcwr/b
- Whms5FMGhR/n36p1Kp3suyqZOUuwe/wxGTZQywPxvThBqq59EnEUxmZ/rTEquOlAUW56PpVxp5T
- A8B8X9pJzo9oylz8EMmztIfT3agJbECGV9TG+uGbofZqMoHEllElKpEnyRVv3ZFb5qaLrBNdKj3
- ig6+0QFDyUBnoZz850beIUSgxn+OZvPUuJche+Fto4PAsYbhCQzAPZfO7VOdhM0H+FTpVRe0tqu
- JnnRyREhy8XAMQH/m2oDPOibiKQKVbSGnR6kjWPskS2Hdkj6wEKiuvQcyyTZe4zBvTaqV38jD1j
- 9dbsWUSlgpJM2tA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3696; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=CGValEbTHiAHQ061cdI/9Px2j5CtbXLm8y7fVByTCU4=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYb/cFe3Dz+87DTv8ZzhKNIO5+6weapkpb/AD
+ DAZfp3pw8mJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWG/wAKCRCOsFbVPuyx
+ LYOQEACD8Wesw2ZwqAqrE5/vZPqAf9+NmR+L3MW15+iWX3vuZWwvFGu+mugZsIzTawMD1KPkDaG
+ GsLrJmF9d6ffgZmjCnO5r5qKuUk/7F9BVYrwJ8bBqwSBcn7ziksou5H8uMqE562vfoOsf3ThQBi
+ AILyB0zRGntSXVffIxX63Xj7RLysjrLmiPMYHzpOeMIyziAmcuQA34ypSpvIMsKUIff5ttIKZqP
+ EfzD8zYLCf3fj1kjITK6L/b0MJkVGZE4/vp34e50HrBC4Z2hI8uSew8JgEPDefUL7s9T3sYl+OK
+ Fr7QlJgwc/oVxBxYQt/g/pHN4kUvEqhZIV2FuIhsYFBmTQz+H/PQ3PIqjIKeByinFlBJ9D2YG09
+ 00IAquQVF2kgVzLcWPad6NtA7Ppmt092Bl5k8TNj4Pzu/1tSfcfdSu8vGcW4kbvUq8zDnQkKE2h
+ utLGomro4Il2wlIL3mro0aXFyNe+bzehGh1fxWzIWDcpB7rfRBu+G8PDAGfN9ktvs0atEj6WY+x
+ Ij74F1ogxC6Q3M9Sy1lOa8DCXI6xMUB1653GV9tp2ToAf0Y4rKY/6EMpBmgO64IxsXOxzl42MKx
+ 1D9d0DOsJpxLIS+jF9qctlDZvIIQrU9Cv6aG0ZkeN6eTDX4Bl3d0/h5BfiGhOy65tk3rGYrXPmh
+ P1GkFN2tfXVrFjg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-splice() out of a pipe confirms buffers with the pipe locked as well.
-Let's do what read() does. Only use pipe_buf_try_confirm() with the pipe
-locked. A buffer that it doesn't confirm is claimed and confirmed
-without the pipe lock.
+fuse_dev_splice_write() allocates the array that it moves the pipe
+buffers to with the pipe locked. Allocate it before the pipe is locked
+for what is in the pipe at that point. If there's more once the pipe is
+locked we drop the lock, allocate a bigger one and look again. An
+allocation that failed is reported after waiting for a claim as before.
 
-splice_from_pipe_feed() claims just that buffer and takes the pipe lock
-back before it hands the buffer to the actor so the actors still run
-with the pipe locked.
-
-iter_file_splice_write() and splice_to_socket() drop the pipe lock for
-the write anyway. A buffer that has to wait can only be the first of
-what they write in one go. Otherwise the batch ends before it. We
-confirm it right before the write and if that fails the splice ends
-there. splice_batch_fill() and the new splice_batch_unlock() do that for
-both of them. The batch has a copy of that buffer which is only filled
-in and looked at if it is needed. So mark the batch __uninitialized to
-not zero it for every write.
-
-When a buffer fails to be confirmed a splice to a file now writes the
-buffers before it first and ends at it as read() and a splice to a
-socket already do. So far a splice to a file never wrote them.
-
-__splice_from_pipe() can claim a buffer now and it drops the pipe lock
-for it. Similar to all other consumers that do that it only takes what
-was in the pipe when it started. splice_from_pipe_feed() goes up to the
-head that splice_from_pipe_next() remembered.
+Add pipe_buf_usage_lockless() for the estimate.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- fs/splice.c | 118 +++++++++++++++++++++++++++++++++++++++---------------------
- 1 file changed, 78 insertions(+), 40 deletions(-)
+ fs/fuse/dev.c             | 48 +++++++++++++++++++++++++++++------------------
+ include/linux/pipe_fs_i.h | 13 +++++++++++++
+ 2 files changed, 43 insertions(+), 18 deletions(-)
 
-diff --git a/fs/splice.c b/fs/splice.c
-index 5d8192b6f006..20ada9fe6310 100644
---- a/fs/splice.c
-+++ b/fs/splice.c
-@@ -357,6 +357,26 @@ static inline void splice_unlock(struct pipe_inode_info *pipe,
- 	}
- }
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index a93dd7f6fa88..aa67a16c6224 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -1903,28 +1903,41 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+ 	if (!fud)
+ 		return -EPERM;
  
-+/*
-+ * Confirm the buffer at the tail of @pipe without the pipe lock as that may
-+ * wait. @pipe is locked when we are called and the buffer is claimed in the
-+ * meantime.
-+ */
-+static noinline int splice_confirm_tail(struct pipe_inode_info *pipe,
-+					struct splice_desc *sd)
-+{
-+	/* We use a copy as the ring may be resized in the meantime. */
-+	struct pipe_buffer buf = *pipe_buf(pipe, pipe->tail);
-+	int ret;
-+
-+	pipe_claim(pipe, 1);
-+	splice_unlock(pipe, sd);
-+	ret = pipe_buf_confirm(pipe, &buf);
-+	pipe_lock(pipe);
-+	pipe_unclaim(pipe);
-+	return ret;
-+}
-+
- /*
-  * Take @bytes out of the claimed buffers at the tail of @pipe, which is locked.
-  * The last one keeps what @bytes doesn't take of it. Returns whether the
-@@ -409,7 +429,7 @@ static bool __pipe_consume_claimed(struct pipe_inode_info *pipe, size_t bytes)
- static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_desc *sd,
- 			  splice_actor *actor)
- {
--	unsigned int head = pipe->head;
-+	unsigned int head = sd->end;
- 	unsigned int tail = pipe->tail;
- 	int ret;
+-	pipe_lock(pipe);
++	/* For what is in the pipe now, allocated without the pipe lock. */
++	count = pipe_buf_usage_lockless(pipe);
++	bufs = kvmalloc_objs(struct pipe_buffer, count);
  
-@@ -420,11 +440,15 @@ static int splice_from_pipe_feed(struct pipe_inode_info *pipe, struct splice_des
- 		if (sd->len > sd->total_len)
- 			sd->len = sd->total_len;
+-	/*
+-	 * This doesn't wait for data but another task may still be at
+-	 * the tail.
+-	 */
+-	ret = pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
+-	if (ret)
+-		return ret;
++	for (;;) {
++		pipe_lock(pipe);
  
--		ret = pipe_buf_confirm(pipe, buf);
--		if (unlikely(ret)) {
--			if (ret == -ENODATA)
--				ret = 0;
--			return ret;
-+		if (unlikely(pipe_buf_try_confirm(pipe, buf))) {
-+			ret = splice_confirm_tail(pipe, sd);
-+			if (ret) {
-+				if (ret == -ENODATA)
-+					ret = 0;
-+				return ret;
-+			}
-+			/* The ring may be a different one now. */
-+			buf = pipe_buf(pipe, tail);
- 		}
- 
- 		ret = actor(pipe, buf, sd);
-@@ -620,26 +644,29 @@ ssize_t splice_from_pipe(struct pipe_inode_info *pipe, struct file *out,
- 
- /* The buffers at the tail of a pipe that a splice writes out in one go. */
- struct splice_batch {
--	unsigned int nr;	/* segments */
--	unsigned int tail;	/* behind the last buffer */
--	size_t len;		/* bytes in the segments */
-+	unsigned int nr;		/* segments */
-+	unsigned int tail;		/* behind the last buffer */
-+	size_t len;			/* bytes in the segments */
-+	bool confirm;			/* @first has to be confirmed */
-+	struct pipe_buffer first;	/* a copy of the first buffer then */
- };
- 
- /*
-  * Note in @bvec what the buffers at the tail of @pipe hold, for a write of up
-  * to @sd->total_len bytes that ends at @sd->end. We take up to @max segments
-- * and skip zero-length buffers. Returns the error of a buffer that can't be
-- * confirmed. @b has the buffers before that one in that case.
-+ * and skip zero-length buffers. A buffer that has to wait to be confirmed can
-+ * only be the first one. @b has a copy of it for splice_batch_unlock() in that
-+ * case.
-  */
--static __always_inline int
-+static __always_inline void
- splice_batch_fill(struct pipe_inode_info *pipe, const struct splice_desc *sd,
- 		  struct splice_batch *b, struct bio_vec *bvec,
- 		  unsigned int max)
- {
- 	unsigned int tail = pipe->tail, n;
- 	size_t left = sd->total_len;
--	int ret = 0;
- 
-+	b->confirm = false;
- 	for (n = 0; !pipe_empty(sd->end, tail) && left && n < max; tail++) {
- 		struct pipe_buffer *buf = pipe_buf(pipe, tail);
- 		size_t this_len = buf->len;
-@@ -649,9 +676,16 @@ splice_batch_fill(struct pipe_inode_info *pipe, const struct splice_desc *sd,
- 			continue;
- 		this_len = min(this_len, left);
- 
--		ret = pipe_buf_confirm(pipe, buf);
--		if (unlikely(ret))
--			break;
+-	head = pipe->head;
+-	tail = pipe->tail;
+-	count = pipe_occupancy(head, tail);
+-	/* Writers only wait for space if the pipe is full. */
+-	was_full = pipe_full(head, tail, pipe->max_usage);
 +		/*
-+		 * A buffer that has to wait to be confirmed can only be the
-+		 * first one.
++		 * This doesn't wait for data but another task may still be at
++		 * the tail.
 +		 */
-+		if (unlikely(pipe_buf_try_confirm(pipe, buf))) {
-+			if (n)
-+				break;
-+			b->first = *buf;
-+			b->confirm = true;
-+		}
++		ret = pipe_wait_unclaimed(pipe, flags & SPLICE_F_NONBLOCK);
++		if (ret)
++			goto out_unlocked;
  
- 		bvec_set_page(&bvec[n], buf->page, this_len, buf->offset);
- 		left -= this_len;
-@@ -660,7 +694,20 @@ splice_batch_fill(struct pipe_inode_info *pipe, const struct splice_desc *sd,
- 	b->nr = n;
- 	b->tail = tail;
- 	b->len = sd->total_len - left;
--	return ret;
-+}
+-	bufs = kvmalloc_objs(struct pipe_buffer, count);
+-	if (!bufs) {
++		head = pipe->head;
++		tail = pipe->tail;
++		if (bufs && pipe_occupancy(head, tail) <= count)
++			break;
 +
-+/*
-+ * Claim the buffers of @b and drop the pipe lock for the write. We do the
-+ * wakeup that is due for the splice. A first buffer that has to wait to be
-+ * confirmed is confirmed here. Returns 0 if the batch can be written.
-+ */
-+static __always_inline int
-+splice_batch_unlock(struct pipe_inode_info *pipe, struct splice_desc *sd,
-+		    struct splice_batch *b)
-+{
-+	pipe_claim(pipe, b->tail - pipe->tail);
-+	splice_unlock(pipe, sd);
-+	return b->confirm ? pipe_buf_confirm(pipe, &b->first) : 0;
++		/*
++		 * It filled up in the meantime so allocate a bigger one and
++		 * check again.
++		 */
++		count = pipe_occupancy(head, tail);
+ 		pipe_unlock(pipe);
+-		return -ENOMEM;
++		kvfree(bufs);
++		bufs = kvmalloc_objs(struct pipe_buffer, count);
++		if (!bufs)
++			return -ENOMEM;
+ 	}
+ 
++	/* Writers only wait for space if the pipe is full. */
++	was_full = pipe_full(head, tail, pipe->max_usage);
++
+ 	nbuf = 0;
+ 	rem = 0;
+ 	for (idx = tail; !pipe_empty(head, idx) && rem < len; idx++)
+@@ -1981,14 +1994,13 @@ static ssize_t fuse_dev_splice_write(struct pipe_inode_info *pipe,
+ 			pipe_buf_release(pipe, buf);
+ 	}
+ 	pipe_unlock(pipe);
+-
+ 	/* Like a read(), tell the writers about the buffers that were taken out. */
+ 	if (taken) {
+ 		if (was_full)
+ 			wake_up_interruptible_sync_poll(&pipe->wr_wait, EPOLLOUT | EPOLLWRNORM);
+ 		kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
+ 	}
+-
++out_unlocked:
+ 	kvfree(bufs);
+ 	return ret;
+ }
+diff --git a/include/linux/pipe_fs_i.h b/include/linux/pipe_fs_i.h
+index 556c8b3a88f8..72e11b2ec08f 100644
+--- a/include/linux/pipe_fs_i.h
++++ b/include/linux/pipe_fs_i.h
+@@ -276,6 +276,19 @@ static inline bool pipe_is_full_lockless(const struct pipe_inode_info *pipe)
+ 	return pipe_full(idx.head, idx.tail, max_usage);
  }
  
++/**
++ * pipe_buf_usage_lockless - The number of buffers without the pipe lock
++ * @pipe: the pipe
++ *
++ * Like pipe_is_empty_lockless(), for an estimate.
++ */
++static inline unsigned int pipe_buf_usage_lockless(const struct pipe_inode_info *pipe)
++{
++	union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
++
++	return pipe_occupancy(idx.head, idx.tail);
++}
++
  /**
-@@ -702,7 +749,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 
- 	splice_from_pipe_begin(&sd);
- 	while (sd.total_len) {
--		struct splice_batch b;
-+		struct splice_batch b __uninitialized;
- 		struct kiocb kiocb;
- 		struct iov_iter from;
- 
-@@ -721,13 +768,7 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		}
- 
- 		/* build the vector */
--		ret = splice_batch_fill(pipe, &sd, &b, array, nbufs);
--		if (unlikely(ret)) {
--			if (ret == -ENODATA)
--				ret = 0;
--			goto done;
--		}
--
-+		splice_batch_fill(pipe, &sd, &b, array, nbufs);
- 		iov_iter_bvec(&from, ITER_SOURCE, array, b.nr, b.len);
- 		init_sync_kiocb(&kiocb, out);
- 		kiocb.ki_pos = sd.pos;
-@@ -736,9 +777,11 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 		 * The write can take a long time so don't keep the pipe locked
- 		 * for it.
- 		 */
--		pipe_claim(pipe, b.tail - pipe->tail);
--		splice_unlock(pipe, &sd);
--		ret = out->f_op->write_iter(&kiocb, &from);
-+		ret = splice_batch_unlock(pipe, &sd, &b);
-+		if (likely(!ret))
-+			ret = out->f_op->write_iter(&kiocb, &from);
-+		else if (ret == -ENODATA)
-+			ret = 0;
- 		pipe_lock(pipe);
- 
- 		sd.pos = kiocb.ki_pos;
-@@ -762,7 +805,6 @@ iter_file_splice_write(struct pipe_inode_info *pipe, struct file *out,
- 			sd.need_wakeup = true;
- 		pipe_unclaim(pipe);
- 	}
--done:
- 	kfree(array);
- 	splice_from_pipe_end(pipe, &sd);
- 
-@@ -806,19 +848,13 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 
- 	splice_from_pipe_begin(&sd);
- 	while (sd.total_len) {
--		struct splice_batch b;
-+		struct splice_batch b __uninitialized;
- 
- 		ret = splice_from_pipe_next(pipe, &sd);
- 		if (ret <= 0)
- 			break;
- 
--		/* What comes before a buffer that can't be confirmed is sent. */
--		ret = splice_batch_fill(pipe, &sd, &b, bvec, ARRAY_SIZE(bvec));
--		if (!b.nr) {
--			if (ret == -ENODATA)
--				ret = 0;
--			break;
--		}
-+		splice_batch_fill(pipe, &sd, &b, bvec, ARRAY_SIZE(bvec));
- 
- 		msg.msg_flags = MSG_SPLICE_PAGES;
- 		if (flags & SPLICE_F_MORE)
-@@ -834,9 +870,11 @@ ssize_t splice_to_socket(struct pipe_inode_info *pipe, struct file *out,
- 		 * The socket can take a long time so don't keep the pipe locked
- 		 * for it.
- 		 */
--		pipe_claim(pipe, b.tail - pipe->tail);
--		splice_unlock(pipe, &sd);
--		ret = sock_sendmsg(sock, &msg);
-+		ret = splice_batch_unlock(pipe, &sd, &b);
-+		if (likely(!ret))
-+			ret = sock_sendmsg(sock, &msg);
-+		else if (ret == -ENODATA)
-+			ret = 0;
- 		pipe_lock(pipe);
- 
- 		if (ret <= 0) {
+  * pipe_buf_usage - Return how many pipe buffers are in use
+  * @pipe: the pipe
 
 -- 
 2.53.0
