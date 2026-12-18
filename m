@@ -1,102 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797568927;
-	b=TqnFuUMFDc2X5ANMnxWgk/YOJtj4skB2dEaK9JItmrFDTmlxM2LPK+SRQo0iYBC5X85f
-	 6Y0IfnQwMf88woxxs0iXIWmnEGFRlt41fa4fkJVXni3Itzf0OUhSmyAFeiD28K4Ye4C/6
-	 /rmyX5toai7wQspxnA6LenMf7AoSGhLWgIXEoSmppzcOM8b4yaTGS5XFplDsqnVax0UmE
-	 /QoPO+PHjTNahsJMkQtH6bIW5FT5igaiAGNj/ppaO3TF0tTtPHt/uC6SnhVmeqHWT5JTM
-	 y2ieedy2ZwCfim/MZXclhUwwwwUtollMImIhFpsBHRzzfZhKhTvvqUwF6sbqIlL0Q7w==
+	t=1797579387;
+	b=P6366ynELLfuWMbx5llLXPzesVjfny85nA1k0a7A7Q43zKl/AbI8At+unU9Ee3Ya+bNe
+	 628Ce2OmsoDWzlagXXTJd+3hRTeR+aDyS7bPlgvrWVGNUqCrGPwzIXEsiAFdrNgQscm4q
+	 jIL881r5XQeZFKT24HQpCGL6KRhd8zN4l3asEKDVI75XOIWACXyzxSMd4D2q3TuaSdaCd
+	 mdzfGfA7tHTN5+aow831RfIq+POFeJXNyivhHntVTXnwGE7CZlGbjUjm5FBjNacgV1e3e
+	 5vpoF77oMATQmmXcL691QBCizj75x2ivhzIpR1ZDxMqTxFAYZ9jZ3/ueYoGdEh7cvqw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
-	b=4ignZeG5dNlSz9SUaimtBR1VDuYg0hyoCbDgm9v/fjKKsdNBCYfamtJLon8FCGLSQczP
-	 T1FD+xnnMA5n5Rx8HUG1fEvX5p9XfZNIJZNLxbL69ZpfbxH4VfUdQCz/2zFV8kvY3mSXL
-	 pNmLRMRHppP2Ffrx1kwHYYK9kFE6XGdyR/rfgio3OREXGVNqb6dt8+vvIn8xuoWubEj+G
-	 Oiedvk2fzG7onaIi4cZWdZbrvjJe3QL0N6mtvjOl2vPVtbNpQTbi7M+QTsmRw4samEo2r
-	 CgQto3ipYU0xCkJTd/vfWyw0CM8jRdxw5S10zF2es/UlVDzvY6694/wq3wbPZPEFKYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579387;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t3kC6xPSHInAKQPiOA2JDFNUeLFyNO0W8vQSPsL3XF8=;
+	b=cManLTA4ZbJghWbzrGFN+OnTIaM2ZSqfymrLN0L4g3yPncolIZscmGfbOT3uQ+0PaWT4
+	 psuz8jXGPzBt+RMPuXWTMCQ+82HvKMl87XxNZWrQuulRs4aJnRVMgtgn50KLZN0MqZD2r
+	 RusvVD4u4x3xYBNxv/nxRDYQHJlaOYbM6xlOAVtEInrmIfqfdR2Ne9oVa2ZibxjRYLwh3
+	 H612yae8dclMHzjlOEaJSbVjfeRR7WNxPlGq/bzlT05dpDPO5YnZLSkWJtj7ozY/w/En6
+	 /bg0SYxug+mBf8RL+KtQ+lXr032wH3T0/cXwHEQulK97H3u1Fw3G1IcAJ5n1Ho6Dvaw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="WDdswVs/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bGhXv0/9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98586606A32D;
+	Fri, 18 Dec 2026 07:36:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGhXv0/9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797579387;
+	b=t6wLAc/BPW/JFTM/DDNxwK79o1+yziId1FoOJVZQWpKBsqTfPt8POHuUCe/btJif9dVf
+	 SgRHKHvk+5hX5u6ucQ78xBqUHpjx873a6HNuWSswUVFNT6bzpBxgXNJq/ZJMLB/c2pX8u
+	 7ti8Pl7NZdcR2iaNSES8T8SruRMTIrNRB4MSC8b8aNs+TPLnZheItkbbnom0MVLptSJlZ
+	 VH6L8oGCxgIMbIhIpmq33cwtJse50KthtmJAlkwO7+jIMaKn5ZjQ6nh8NXhz4PP8opTn8
+	 WXMAS+Q6YosPweNyrLu+1EC2nP7vmibmi41msTTk3xUozBt4Pyww0wwzMGMKqltESWw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797579387;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=t3kC6xPSHInAKQPiOA2JDFNUeLFyNO0W8vQSPsL3XF8=;
+	b=ECIxDY2lTirOWhcl8N983G1mO/JDsiMy5sniRBDDi70fxsg/ow5MZXSn0Qozj0yWm/Gp
+	 FJrCR63A1qeOS3i2AocTeI44EMqT1RchfLKKqfmhJDsvOlAhVjbwckXsLuLlv2VikwSVC
+	 uUn72r6YZpUextCG8Vj3ipDg1LwmrsRD/iwPHME+Hx/MqtlGjP4DVlc3ZEn+dqDG2cGU7
+	 3bGg2mRLkZVZPJ5xliLcCS+vuhEH9f+HzHOwekgthWvXn1kryqX5vXaZ9myj4ZPBXXdVI
+	 4Veq80EryufI8PR75Ms2wxxyW7+DPh/4tvadmayvjVurxKGvzXwJQoBVg9mSCnSSiBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A761B606A31D
-	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 04:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A761B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WDdswVs/
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1ae7fc5681dso3462c88.1
-        for <virtualization@lists.linux.dev>; Thu, 17 Dec 2026 20:42:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797568926; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eGnzVmiydyiN33ZTrvmoeZLZwpx6xZZvlvZifWiq9UuLb3/k5azEnsaYrOVU8U/piQ
-         QMiqlB/5DW1DGmiO9rVIJNBGSUsobnnZRf5yMV2Kojn/Z67FooXcke8yiR7Prc+RH0f8
-         DLfUA3a+jgxQShNT6bEAIyTYX02QNsY6Xbj6IhRG6sG690etWU+FgAPWRUOyOSzKlSR4
-         jfZzlBEQxjptES2Z95mCV9RUnjIQTXd4NlYXTcVKNud5ybL54ThuynbB+R6BBCPnXWeL
-         W/EvaKWxrr4YTARu3kwiO5IZlnYPAfKcIcCtOBCpQmJyQEH7QUY19CXQcvNaPyjGjeZa
-         LKRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
-        fh=yELvJA7mylfiMC6Cy9C6wjb+IogzwNRFCqgHniUZQz8=;
-        b=Wz0/NSe+KofnDOza9O1CJjgHXiaV/SNo9/7NzG0hXGk6IKmsiKp8BzNUzoz0WY0+lq
-         38c0EhOXgmRQybXuyrI+SMS0VDzCJ9Gc+GsRVEwr4bxZPblLPBqbByVoR9mMjSh5OQ5b
-         Suojw6AOSiTlL6fOV3La7u0+dpwvKQ4dLfbznPVVMA2o679cCbhqRq0Fug8wE949kYS5
-         zScHMIkZItLFXxeH9TFK10/YYB4yp2CwQv2FXSGQbrBmvcwTM08e02xOGM4JlAcMJkEQ
-         9I2485bFA42s+lQRBmhJpRlocwD4nWaMKNRLxUv6MMXyaNaKOeamyXNu4h3TTHvnWx/P
-         c+0Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797568926; x=1798173726; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
-        b=WDdswVs/NZF/lyEJo0bsWgyFCGTtLdjDjKxwI47EF09wsEwQVFYDhI7pcQL1wJbMwV
-         EGjpp8T6jMKuTnnk4qOpLPm6le8oxmDc+njSQj/zrrOr44HBraGxYG50jOq/h5QbZ7Hg
-         l/JT6/mAQH78M+XKKri/nCDldesE+S6mT01OZYBrGNPPfiz0nmfotE+a+9ihcay/rO3T
-         ktAvL8bWmdnNqDO//831ixAAtHoHRwSOnjE5k+M7ebOSWAMEW8Oqa6QoHt5D+Rllubki
-         DnsuKd8srzZNonlMgLlnFzxAcDB1cG4Mc2Jq5FLbXj7ch7TwTeY9EIaHFbYONPjy+s6N
-         VNTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797568926; x=1798173726;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tSAgu86qF0rJ6rJR+ZzwuB9sOou60ATowbSfVLTE9sc=;
-        b=A84g7gPisnF26UgRjKraiBF85jw/GBlrzKL6/SsH25+cspAQ3rczw60myzvnoY9bVU
-         ozA/n6XdFx3YDSE+9Zt5bL2L1w81ZTDs7neVOU/qP+EoFqZR9RcGjF5qUz6H0bBxfxjG
-         RfWUXdkSN+rdpSK4eAtjpmSL/5gNwfV6uAwbY+c5lLJpWu71stvzam5tsEPSbhI9jrUT
-         +/+F+0U70GOsMYB5T2eel6aGjWA2Xo5ZAou3jLNkuY/wMe2d9XdvmiwV1nJQywRZ5c7h
-         MZPHi46g8jrAx1F+O+cr8hTvYr+pplvGKLiLGSu8TFnAX5DS5gOhLa2yVqF3imYTyzfJ
-         s6WA==
-X-Forwarded-Encrypted: i=1; AL+hErG9cFQHNDXwmYMxZ29VyJRy0ZT+Tfkxic1dw260Dw6u9tLAQ536oPIkRpSi138FFW9W9/DbQyJ9c8drG3uWIA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGHAWyilMp0GrpHgQtybyhXjoq1/BYv35h0K5GIp5Dq693cr/HH
-	w3QuLo7+oowbEYDCOAMcFuSdgBhv2+1+OAzz1WkdOGjrISuUSyGz1QW3f/so+KFTIDyBxl0kUhn
-	Qr8XJNgpvBp4MwqeT+ui+BsXsCFlh9C+JBFCMb3JN
-X-Gm-Gg: AZFdTZd1WbbZp7n/IVeD/agAy0FSHCxQ/gfna1mg8CrYv1/srQRJ000vIBccYMRnk7S
-	lJ4mbX3ZqMIbMijnsKvqtIHcMpv057txDFpuXlpAsXfaCoM+4pK8z6wEflu2QU/je6kZYdkEaVm
-	wEBPGTFPK2ZK/vkC57yU69384msfKBmLhRy6gjxhbpnpkSqf5Rmly8enV4ZgRB3gn/EfjGjJjlx
-	mxnpapQjp8gWIKJBDqPH6zPYeSfKUCtV7sFvi+RAkXa7A+RQ9/0fkzE1YAEiLCawSJ35QmgdWoe
-	ghFoU+DAkfoWx7OYmfrkQv9BpygarDI0irMBROM+/ETBoi3rA2TJjh0/niklWmooeBLLu8ihlLY
-	Vn5C5SiTl+ocfkJXV/kb3pfUFBPC24UibuNOfTWaQ5sZAJQlDArsPILAuMCcUV0Fv4G+fqAwqM7
-	HVKDNobMd8U2gdX3hYZo+u2Q0/8RzVLQq2l8zCbU4XYuYxiX2s1ZU4hi+Cbrh+wGHNkdk7Bdied
-	DbHRRzBFVy8TdLwMCDzfaNvblmmWw==
-X-Received: by 2002:a05:7022:420:b0:12c:be9:7ce with SMTP id
- a92af1059eb24-1bddbdf84f5mr466046c88.2.1797568924624; Thu, 17 Dec 2026
- 20:42:04 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E21E1F000DA;
+	Fri, 18 Dec 2026 07:36:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797579387;
+	bh=t3kC6xPSHInAKQPiOA2JDFNUeLFyNO0W8vQSPsL3XF8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bGhXv0/9aoD8WDO6XqDpro60Qg5u+63ehy/FvU1kEuu/1gTVOiophbIGqnNMaUwYX
+	 edb7rM5CR/5bVESLh4Bh4r4sPu9TwSoelBwUYIQD/V+d8hsgjdsdILql6wq8j7JnjR
+	 UXHvTF8R4P5RV7P2Lm8Fn0ewrbdmlGMCqaJrEocTDV1g83Zl/VAMkOZOxVvwX8O6IS
+	 f4GVFMkljf3X0cpwd+oArarCD+aOOzLGxCFHM+l4+I4bdo0cRwDFqMSI8RcLbWyUHz
+	 hebxdmL0PYUMLu5HA2rnvVcK1qnO9zX41r0Z/RlywjI7kUqA6aLc8OEeCL4bvkK6tq
+	 B/tdJwhLHXw1Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 20FFF49666;
+	Fri, 18 Dec 2026 07:36:26 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 14:36:26 +0700
+Subject: [PATCH] fuse: propagate SB_RDONLY and SB_SYNCHRONOUS to submounts
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -106,141 +82,119 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209164510.4145983-1-keiichiw@google.com> <SJ0PR12MB6806F874413EDD3F720FB634DC5D2@SJ0PR12MB6806.namprd12.prod.outlook.com>
-In-Reply-To: <SJ0PR12MB6806F874413EDD3F720FB634DC5D2@SJ0PR12MB6806.namprd12.prod.outlook.com>
-From: Keiichi Watanabe <keiichiw@google.com>
-Date: Fri, 18 Dec 2026 13:41:50 +0900
-X-Gm-Features: Aa3M54ppW_02COk7UlsUEoZo1JJbY30RxMy8LiWuh7Jh7VgFHidM9RKXvxYw-7Y
-Message-ID: <CANb2CJEZkj5z-hVA3UPyyCY8SiYpWssS5R7=9MSUpn_ednUF5A@mail.gmail.com>
-Subject: Re: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
- VIRTIO 1.4
-To: Parav Pandit <parav@nvidia.com>
-Cc: "virtio-dev@lists.linux.dev" <virtio-dev@lists.linux.dev>, 
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>, 
-	"qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, Joe Hattori <hattorij@google.com>, 
-	Jonathan Protzenko <protz@google.com>, Andrew Walbran <qwandor@google.com>, Dmitry Torokhov <dtor@google.com>, 
-	Will Deacon <will@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>, Cornelia Huck <cohuck@redhat.com>, 
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Jason Wang <jasowang@redhat.com>, 
-	Anatol Belski <anbelski@linux.microsoft.com>, Dylan Reid <dgreid@gmail.com>, 
-	Daniel Verkamp <drv@meta.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-kbug-l1979-v1-1-71a7b25d0499@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAHniJGsC/yXMTQ5AMBBA4avIrDXRkZS6ilj4mTII0iIS6d0Vy
+ 2/x3g2OLJODIrrB0smO1yVAxhG0Q730JLgLBkxQSZS5mJqjF7PUmRYGEU2WKt2ZGkKwWTJ8fbO
+ y+u2OZqR2fw/g/QN6fG3xbgAAAA==
+X-Change-ID: 20261218-kbug-l1979-f222f7369dfa
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Max Reitz <mreitz@redhat.com>, fuse-devel@lists.linux.dev, 
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
+ Stefan Hajnoczi <stefanha@redhat.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+ Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579385; l=3374;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=2jNIELDuVxf9j7sPr+TuthU2LC4yKfkEmyBjGLvZViA=;
+ b=8qJmag7fqY7PWNmxiJ7wJZjk3fA/sY0s97y69EUeT37WkOHVpZAHM1YPXkcb1qmszxgwuQtwo
+ x8M8uNxrI/tDCPzecUJ4RCDDzxPOOzEtn5od0qaNHYwNOGoKp/wpqxq
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Parav,
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-On Thu, Dec 17, 2026 at 6:42=E2=80=AFPM Parav Pandit <parav@nvidia.com> wro=
-te:
->
-> Hi Keiichi,
->
-> > From: Keiichi Watanabe <keiichiw@google.com>
-> > Sent: 09 December 2026 10:15 PM
-> >
-> > Hi everyone,
-> >
-> > We are announcing lean-virtio [1], an open-source, executable Lean 4
-> > specification of OASIS VIRTIO 1.4 CS01. It currently covers
-> > Split/Packed virtqueues, Modern PCI/MMIO transports, and
-> > Console/Entropy devices, and we plan to expand coverage going forward.
-> > We also publish a side-by-side HTML viewer [2] mapping the OASIS text
-> > to Lean (no Lean installation required):
-> >
-> > Repo:   https://github.com/google/lean-virtio
-> > Viewer: https://google.github.io/lean-virtio/
-> >
-> > We see three main benefits to this approach:
-> >
-> > 1. Improving spec clarity and correctness through formalization
-> >    Formalizing the OASIS text in Lean surfaced 26 ambiguities,
-> >    omissions, and spec bugs [3] -- for example, a missing read barrier
-> >    in the Split used-ring consumer pseudocode (=C2=A72.7.8.3 / =C2=A72.=
-7.14). We
-> >    are happy to discuss them here and also plan to upstream
-> >    clarification proposals to virtio-comment@. Proving theorems and
-> >    witnesses over the formalization further shows that, at the spec
-> >    level, the rules are mutually consistent once those issues are
-> >    resolved.
-> >
-> > 2. Formal verification of implementations (WIP)
-> >    Using Aeneas [4] to translate Rust to Lean 4, we are verifying both
-> >    a guest driver (virtio-drivers [5]) and a VMM (crosvm [6]). Beyond
-> >    spec conformance, we aim to prove safety under adversarial peers:
-> >    e.g., that a VMM stays safe against a malicious guest (such as
-> >    panic-freedom and termination, depending on the VMM and verifier),
-> >    as well as driver safety under an untrusted host.
-> >
-> > 3. Using the spec as an executable oracle
-> >    Because the Lean spec is executable, it compiles into a standalone
-> >    oracle for differential testing. The repo includes a lightweight C99
-> >    trace recorder and offline auditor (with a QEMU walkthrough [7], and
-> >    no Lean linkage in the VMM/device under test). While existing
-> >    fuzzing mostly targets crashes, this also catches subtler spec
-> >    violations. It complements frameworks like virtio-villain [8];
-> >    running its in-scope tests against lean-virtio helped cross-validate
-> >    both the spec and a few edge-case test assumptions.
-> >
-> >
-> > We have also run preliminary tests against several open-source VMMs and
-> > guest drivers. We have started reporting the issues we found and will
-> > continue reporting the rest to each project as we go.
-> >
-> > Feedback is very welcome!
-> >
-> Indeed, an interesting project for us too.
-> The main part missing is device type specification validation, such as fo=
-r virtio net, blk, console.
-> Any plans to extend the project for those extensions?
-> Would it be of your interest to accept contributions of such extension?
+Submount superblocks are created from an fs_context with no sb_flags,
+and fuse_fill_super_submount() copies only SB_POSIXACL from the parent
+superblock. So the "ro" and "sync" options of a virtiofs mount are lost
+on the superblock of an automounted FUSE_ATTR_SUBMOUNT directory
+(e.g. a virtiofs export containing another host mount):
 
-Thanks for the interest!
+ - with -o sync, writes below the submount are not followed by
+   FUSE_FSYNC as they are on the root mount;
+ - a submount of a read-only superblock is writable unless the parent
+   mount is read-only as well: automounts inherit the mount flags of
+   the parent mount, but not the flags of its superblock.
 
-Yes to both.
+Copy SB_RDONLY and SB_SYNCHRONOUS from the parent superblock too. NFS
+does the same for its automounts since commit 8675c69816e4 ("NFS:
+Automounted filesystems should inherit ro,noexec,nodev,sync flags").
 
-In the current version, we have already formalized the console and
-entropy (rng) devices as starting points. Both specifications are built
-on a shared device framework (LeanVirtio/Spec/Device/Framework.lean),
-which is designed to be reusable for other device types. Going forward,
-we definitely plan to add broader device-type coverage, including widely
-used devices such as virtio-blk and virtio-net.
+Reproducer, with virtiofsd 1.10.0 started with --announce-submounts and
+an export containing a nested mount:
 
-We would also very much welcome external contributions, whether for new
-device specifications, device-level conformance checks, or improvements
-to the existing layers and tooling. Contribution guidelines and
-verification checks are documented in CONTRIBUTING.md on GitHub, and we
-are happy to collaborate on the design or review PRs.
+  host# mount -t tmpfs none /export
+  host# mkdir /export/child
+  host# mount -t tmpfs none /export/child
+  guest# mount -t virtiofs -o sync <tag> /mnt
+  guest# ls /mnt/child
+  guest# grep virtiofs /proc/mounts
+  <tag> /mnt virtiofs rw,sync,relatime 0 0
+  none /mnt/child virtiofs rw,relatime 0 0
 
-Longer term, if this proves useful to the community and the VIRTIO TC,
-we would love to explore making it a shared resource officially adopted
-alongside the OASIS VIRTIO specification (e.g., as a companion formal
-spec or validation reference). As a precedent, WebAssembly officially
-adopted SpecTec [1] to maintain a machine-checked formal specification
-alongside its prose specification. Likewise, having a machine-checkable
-specification for VIRTIO would be valuable for ensuring new device types
-and extensions are well-defined, catching ambiguities early, and
-validating implementations.
+  guest# mount -t virtiofs -o ro <tag> /mnt
+  guest# mount -o remount,bind,rw /mnt
+  guest# touch /mnt/file
+  touch: /mnt/file: Read-only file system
+  guest# touch /mnt/child/file		# succeeds
 
-If you have specific device types or spec extensions in mind that you
-would be interested in prioritizing or contributing to, we'd love to
-hear about them.
+With the fix, the submount is mounted sync, and 20 4k writes to a file
+below it are followed by 20 fsyncs on the host instead of none, as on
+the root mount. The second touch fails with EROFS. Tested on v7.4-rc7
+in a QEMU guest.
+
+Found by a static analysis tool.
+
+Fixes: bf109c64040f ("fuse: implement crossmounts")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+---
+A submount created under a read-only superblock now needs a superblock
+remount ("mount -o remount,rw") to become writable. A per-mount
+"remount,bind,rw" was enough before. I can drop SB_RDONLY and keep
+SB_SYNCHRONOUS if that is not wanted.
+Existing submounts still do not follow a later remount of the parent,
+as with NFS.
+The fsync counts are from strace of virtiofsd. With --cache=never there
+are no fsyncs even on the root mount, with or without the patch.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/fuse/inode.o
+  fs/fuse/virtio_fs.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/fuse/inode.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index b93a43a09636..350f0af313cc 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -1760,7 +1760,8 @@ static int fuse_fill_super_submount(struct super_block *sb,
+ 	WARN_ON(sb->s_bdi != &noop_backing_dev_info);
+ 	sb->s_bdi = bdi_get(parent_sb->s_bdi);
+ 
+-	sb->s_flags |= parent_sb->s_flags & SB_POSIXACL;
++	sb->s_flags |= parent_sb->s_flags &
++		       (SB_RDONLY | SB_SYNCHRONOUS | SB_POSIXACL);
+ 
+ 	sb->s_xattr = parent_sb->s_xattr;
+ 	sb->s_export_op = parent_sb->s_export_op;
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261218-kbug-l1979-f222f7369dfa
 
 Best regards,
-Keiichi
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-[1] https://webassembly.org/news/2025-03-27-spectec/
 
-
->
->
-> > Best regards,
-> > Keiichi Watanabe and Joe Hattori
-> >
-> > [1] https://github.com/google/lean-virtio
-> > [2] https://google.github.io/lean-virtio/
-> > [3] https://google.github.io/lean-virtio/?view=3Dambs
-> > [4] https://github.com/AeneasVerif/aeneas
-> > [5] https://github.com/rcore-os/virtio-drivers
-> > [6] https://github.com/google/crosvm
-> > [7] https://github.com/google/lean-virtio/blob/main/conformance/auditor=
-/QEMU_GUIDE.md
-> > [8] https://github.com/weltling/virtio-villain
->
