@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624829;
-	b=5onh/PQG3xfwVjZEWoIKM/0qQlURgoW9hcLlqlCOMmxQlQrbjrhChj3HlT7OOh5qJynp
-	 3+jKvQ39ANRc4d4jxRIyaXdgW9RKX07r789W2x545KxQrbt30vbRfa/IBhsDyG7X+wOgq
-	 /k+R+oi1fYIGgEw5xJIECgcmeEKtLAa/j+7mBmfeRiuuGJaSaSgrFO7Pus8Lh2b/VCPWP
-	 HrBFVNwNkEQYN5+jb3WSWXXxA1LJf5IQcASGPgh7RKjg6VEl6B82ja6ro6ZZx+4kj2OOQ
-	 KnngXNUiLNzV3yHIEFw5qGxK5ExGXd9gKlH6tOJk2DuZoktiIXrG4TtDIaRGq2ZY92g==
+	t=1797628343;
+	b=UO4EUFB/o92uRqsGdvBuUkpkuai6f1LHn4HlcLECGVMMTSPKTuL1sWmRaUbz2UkMOE+g
+	 Ph/I8asvShLvfu7UTyVWDI3quG6ES0Sk077GrEuReJ6YJqcHW9R6fqymzjT12tkD9gcFH
+	 kkjFdq/mlLaRn0w06St0qfShQzib2cUTOpALzWemAfkCQ9gTIhgRwsDZQyHRhzB70IsdB
+	 WcFeivqNjZeE8djjjcjCDm1YGFm2LxXDpba4vYDCbhqmKqIH3Ljy84gLCTAL3NQEIr7fd
+	 c1QIEvHDhD8jgxOQ15X6qiZ3DxyKi6mj0T9K+4YedV9cFniMSlx70gu8iFRCb9Z1idA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624829;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LwhxdTdXuBmwVbkEta5T/RySrKe4PSKlZdUqyD2IUEs=;
-	b=Lypl30oRmUlqWtJ0SWhnb1lic8WtCOcCOTyITrXVOpNvJOgQ79EywxndLzaRWjA+rk9l
-	 CtEC+BsRc517ZMrvXa1HMMved8BYuZ9UKKeuLbi4FALvDsHHfPdSfLytXdYRVhGPBw3JI
-	 ra7qwdXfNkGGXPwqYTlzg7l0b1NRjCPRbyk1II/nRJIFKUEdCjujy9gRb9nq+gLlW8rpv
-	 Qqr1Jxz0H5FTcdLp6KU6itb60pkAx2xDS5CixTY0K7CxXtsYoYGKO4wWl87QYcFFqddGB
-	 Q+ZxhESJBvxqmM3nwCgBimiFRjFgNKK1lStml3yKt+mEhIYNqWcGm9w+vrmURnRoBnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
+	b=tlcmYIgtw/E58WtE7x6uewEyowMPfIx+G7uKqmo2NnBFf6uiN1NRoBjFEWBE9rp9y0MR
+	 ZX3PKOZYg6dBffI+otPekVTMOwAlXqHWMCSBeHe0/gGyT/ZEPiEPd+f5SzIJskV+a0buZ
+	 vDzThP6aggYiYOApdSOWOclh2Xw24YAmKJ8wg3RfmMUukTrCxOSXf8Hh6zaT9gxz0zpp5
+	 cHACr4Y5lyNK7kzaz34BZY0cDTBpbJJ6+ArhpucbajfFs2oaZTIoObt2tXFgEtjINOF+3
+	 sbtm2Lc/W/39ianHvgrdrNtPBkPaBl1NqSsa1XuPcV983LLaLgIruw6uRf4SGvZIQaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HePos9E5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=XKDyo6b0;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99089606A32E;
-	Fri, 18 Dec 2026 20:13:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E7F606A33B
+	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 21:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E7F606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HePos9E5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4BA1F000DA;
-	Fri, 18 Dec 2026 20:13:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624829;
-	bh=LwhxdTdXuBmwVbkEta5T/RySrKe4PSKlZdUqyD2IUEs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HePos9E56dlCerOzKxebKL/jb0MK/hBxKTChl29Y0MvPnpeuNUQKfi0PNfr2rM1xZ
-	 l5uZmPy5mBxYnaDJ53JCq/nCT3p09Hw70A0YRyIiuCrvio8zQEWpOjdVNvs59S9Pfj
-	 A1IRs0pVioln1aJxukxRj2BqAH5Rap+Pl7ijZX+uhlttSDJZUkTEkxIghn+rAJAjnt
-	 bvRiv9VPwDViApBtDB8gaynz+MV56N82pm/0+JMjM+3uu1eRWLuXCuLtHTpL2anr7l
-	 Q3Pa+QYQyynjgnG6pJttPB0HgG51NMH18Hf44vlUOR8rlg/Crhnmt6a+JecT0qLhmI
-	 A/WA7kwSSNT9A==
-Message-ID: <sashiko-outbox-278624@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christian Brauner" <brauner@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, virtualization@lists.linux.dev, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=XKDyo6b0
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso422478366b.3
+        for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 13:12:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linux-foundation.org; s=google; t=1797628341; x=1798233141; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
+        b=XKDyo6b0vGyUth6XbbGSZaNrLdhSWjCTCOmlkGTcdvMs17jJbSBdp33uqNG8sagbBE
+         efxS/ys83EyI1GsZ3H7kKqjj/IZytwJzxsTNiNafwgk2RxIV72uXVHAcBmHoNgC9k968
+         4na2xFPUQfHeYzaz3Tj5xSmjjQRKqYxFjHju4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797628341; x=1798233141;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rgQxglEw4ZCRDHCZOQxSwSblOnUQw+orOZRZl837YJ4=;
+        b=NsuuZ+wnuDimsIh89Xo/+ra26PEaIeIpK4zNuuzdPXqxFm41ucD9XhCiqtvrZ+1Ba3
+         2pJzqp7PwmRmhunqmcoAdONkiZcALaHbNq5CnThb/OuI7lXyBjL/9izX4f2OFJkBF68G
+         c9OJPN1vSMYQKxaeMSRD3rqi1vySL9pBxHB3FQRgHAQ22R0naCP/cWj6przv++Q7rKQQ
+         JMOqQrmLlkNn3l2+DTTf6i+lMKWSXaBILe86aqXgjXCfWxi6QwDxAJUPb/eHNTezuBEx
+         p5UH0kU8cOZb4+85YNcNkEA3wu9+g7gh3yODWWH9BWlA19LZXt3dbFaaxLmic3LcM2ph
+         3yjg==
+X-Forwarded-Encrypted: i=1; AL+hErGrHbiylQG6e5fYRHATP2Y3VVixrIA/wS5xGAd/yMBQ4X8B4vXDHe5tmYAr19y6X52xbUAS04Yeobm404DW/w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHKet3fuAH/OWWFKjgb8Caaf00nybk1u9nt912CWzW1MsaIyVfj
+	lUcYSwvuK7aEuBz0ibAcwIhGDRtGQZdQtNl5dW5DJRXuMxmD+QCG43gSQN2gSXSqXSYOE1nYck2
+	aagdYyZo=
+X-Gm-Gg: AZFdTZcDnaS7ojLvhHZEuYd1pgunZcWIE3IVcDNUXZj0LJ7QB1dFmWVqup2PJ7lFTkH
+	bgcFpd1kQDFcs6zjfajSnuRhiTN8ImiiNcWCUsZF811oOtZ9k6kF9EDAku05LmR835F/Bw64/iD
+	l/40QBBYmFWPmqyTib7ySqQUJw845+9rPQqv/TvgUIyzFGy9ZlhMlB/Wic89UBE/OCU1toLD+OH
+	svjE06VoHL3um293EaUMUHuKA/BTrSdZGNTUa9n/Zl3vUQHTqZ3iB2WMj/3MpNQMFtD1NpngqoF
+	h7XNTtoW+beH21CcvOxpuHrQpZNt1/vfhTECCxo4zeEb6h6KmFvjfX+JdxUzbHnkte2/YCQksI+
+	VU9Z2x1vgNDdMwGBKP5vieBCZ+2QKHWmnRK0ihqIBNh/DxafGsBNDRodxiT9iQ7LrqWdQ5JUHTF
+	jAZzH/qxKDCipSrfllU9oI7G5GZHcjAnP4nzCMh3Pg+1z55afuN8GC8WdlHPh/AJ/Ah0aMzWluv
+	h58Ko2UdvBcOkHa5YXhz0YmHe6JH2qALYKGnI0enrCP7Y0kdgsEmh47h9/QWl1qXGGJVJ9RxnhL
+	ku7wkarbpSUqo668jCOH3J3W0P2CSo47xlIn+TFb34X6X1SFqgEZngUXHOQzMaSzpjw4dllmQaT
+	O+rnQmFOnPRI14qpt/Gwnvh1nWcN2xFftRixYBWmZ9rVM+w==
+X-Received: by 2002:a17:907:1a8c:b0:c59:9709:f352 with SMTP id a640c23a62f3a-c59970a22d9mr16098966b.46.1797628341384;
+        Fri, 18 Dec 2026 13:12:21 -0800 (PST)
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com. [209.85.218.46])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c59986014c1sm1356366b.74.2026.12.18.13.12.20
+        for <virtualization@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 13:12:20 -0800 (PST)
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55ca0025c1so415648966b.0
+        for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 13:12:20 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGNfUnmHy/WlshrfyNOOoydMpOJjRenSlHomJdDTzCfC2jnk4RtrMKjHczB2rw6e8Ox7f79K2F2BK4iPXpcTA==@lists.linux.dev
+X-Received: by 2002:a17:906:99d2:b0:c52:701c:eab3 with SMTP id
+ a640c23a62f3a-c56a3781140mr474633766b.43.1797628340420; Fri, 18 Dec 2026
+ 13:12:20 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,104 +94,44 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 20:13:48 +0000
+References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
+ <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
+In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-38-363587629cf2@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Fri, 18 Dec 2026 13:12:04 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
+X-Gm-Features: Aa3M54o95HNiAYG1zexdfcRGdsuHP8w27qUlDj0SQ9b4LELZMjN_mhH_6d3haMs
+Message-ID: <CAHk-=wjMxktsdQ=_9e2pT4V814rPpK4eM6Y4s-SznC5qgBFCyQ@mail.gmail.com>
+Subject: Re: [PATCH RFC 38/83] splice: don't hold the pipe lock across ->write_iter()
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
+	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
+	syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Sashiko has finished reviewing this 83-patch series:
+On Fri, 18 Dec 2026 at 11:22, Christian Brauner <brauner@kernel.org> wrote:
+>
+> +static inline unsigned int pipe_end(const struct pipe_inode_info *pipe,
+> +                                   unsigned int end)
+> +{
+> +       /*
+> +        * READ_ONCE() as a watch queue adds to its pipe without the pipe lock.
+> +        */
+> +       unsigned int head = READ_ONCE(pipe->head), tail = pipe->tail;
 
-- Patches 3, 7, 11, 12, 15-27, 31, 34, 35, 37, 39-44, 47-50, 53-56, 66,
-  68, 69, and 71: no issues found.
-- Patch 1 ("net/smc: don't look at the buffers of a connection t..."): 1
-  potential issue (1 High)
-- Patch 2 ("net/smc: don't reuse a receive buffer that a pipe st..."): 2
-  potential issues (2 High)
-- Patch 4 ("net/smc: account for the first chunk if the second f..."): 1
-  potential issue (1 Medium)
-- Patch 5 ("net/smc: handle spliced data that is released out of..."): 2
-  potential issues (1 High, 1 Medium)
-- Patch 6 ("pipe: annotate racy checks"): 1 potential issue (1 Low)
-- Patch 8 ("pipe: add pipe_is_{empty,full}_lockless()"): 1 potential
-  issue (1 Low)
-- Patch 9 ("virtio_console: don't wait for the host with the pip..."): 4
-  potential issues (1 High, 1 Medium, 2 Low)
-- Patch 10 ("net/smc: don't take the socket lock when a pipe buff..."):
-  5 potential issues (4 Medium, 1 Low)
-- Patch 13 ("pipe: don't request a full page when less is left to..."):
-  1 potential issue (1 Low)
-- Patch 14 ("pipe: top up the page pool when a write has waited f..."):
-  1 potential issue (1 Medium)
-- Patch 28 ("pipe: let a splice reserve slots in a pipe"): 3 potential
-  issues (1 Medium, 2 Low)
-- Patch 29 ("pipe: tell tasks that ran out of space when a reserv..."):
-  4 potential issues (2 Medium, 2 Low)
-- Patch 30 ("pipe: leave a slot for each task that waits for space"): 1
-  potential issue (1 Medium)
-- Patch 32 ("splice: don't fault with the pipe locked in vmsplice..."):
-  1 potential issue (1 Low)
-- Patch 33 ("splice: read into the private pipe when filling a pi..."):
-  3 potential issues (2 High, 1 Medium)
-- Patch 36 ("pipe: let a consumer claim the buffers at the tail"): 4
-  potential issues (2 Medium, 2 Low)
-- Patch 38 ("splice: don't hold the pipe lock across ->write_iter()"): 1
-  potential issue (1 Low)
-- Patch 45 ("pipe: don't take page faults with the pipe locked wh..."):
-  2 potential issues (2 Medium)
-- Patch 46 ("splice: don't fault with the pipe locked in vmsplice..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 51 ("pipe: don't take page faults with the pipe locked wh..."):
-  1 potential issue (1 Medium)
-- Patch 52 ("pipe: don't sleep for pages with the pipe locked whe..."):
-  2 potential issues (2 Medium)
-- Patch 57 ("pipe: allocate the ring of F_SETPIPE_SZ without the..."): 1
-  potential issue (1 Medium)
-- Patch 58 ("pipe: serialize pipe_fasync() with the inode lock"): 1
-  potential issue (1 Medium)
-- Patch 59 ("splice: don't grow iter_file_splice_write()'s vector"): 4
-  potential issues (3 Medium, 1 Low)
-- Patch 60 ("fuse: allocate the buffers of a splice without the p..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 61 ("virtio_console: allocate before the pipe is locked i..."):
-  2 potential issues (1 High, 1 Medium)
-- Patch 62 ("watch_queue: allocate before locking the pipe in wat..."):
-  3 potential issues (1 Medium, 2 Low)
-- Patch 63 ("pipe: don't allow ->release() to sleep"): 1 potential issue
-  (1 Medium)
-- Patch 64 ("pipe: bound what is copied under one lock hold"): 2
-  potential issues (2 Medium)
-- Patch 65 ("pipe: bound how many buffers one lock hold walks"): 3
-  potential issues (3 Medium)
-- Patch 67 ("pipe: turn the pipe lock into a spinlock"): 7 potential
-  issues (7 Medium)
-- Patch 70 ("pipe: skip the copy with the pipe locked if it keeps..."):
-  2 potential issues (1 Medium, 1 Low)
-- Patch 72 ("Documentation: document how pipes are locked"): 4 potential
-  issues (2 Medium, 2 Low)
-- Patch 73 ("selftests/splice: test splice() from a socket into a..."):
-  8 potential issues (1 Medium, 7 Low)
-- Patch 74 ("selftests/splice: test splice() from a file into a pipe"):
-  12 potential issues (1 Medium, 11 Low)
-- Patch 75 ("selftests/splice: test splice() out of a pipe, tee()..."):
-  5 potential issues (1 Medium, 4 Low)
-- Patch 76 ("selftests/pipe: test using a pipe while a splice() w..."):
-  10 potential issues (5 Medium, 5 Low)
-- Patch 77 ("selftests/pipe: test page faults on the memory used..."): 9
-  potential issues (4 Medium, 5 Low)
-- Patch 78 ("selftests/pipe: test data integrity with concurrent..."): 9
-  potential issues (1 Medium, 8 Low)
-- Patch 79 ("selftests/pipe: test with a FUSE server that doesn't..."):
-  12 potential issues (2 Medium, 10 Low)
-- Patch 80 ("selftests/pipe: test the limits on the pipes of a user"): 8
-  potential issues (3 Medium, 5 Low)
-- Patch 81 ("selftests/pipe: test the bounds of a lock hold"): 6
-  potential issues (1 Medium, 5 Low)
-- Patch 82 ("selftests/pipe: test splicing big replies into /dev/..."):
-  3 potential issues (3 Low)
-- Patch 83 ("selftests/pipe: test a write() whose page allocation..."):
-  7 potential issues (3 Medium, 4 Low)
+This reads really oddly to me.
 
-Detailed reviews have been sent as separate replies to patches 1, 2,
-4-6, 8-10, 13, 14, 28-30, 32, 33, 36, 38, 45, 46, 51, 52, 57-65, 67, 70,
-and 72-83.
+If you need to read the pipe head once, then read the pipe tail too,
+and use the
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-work-pipe-=
-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org
+        union pipe_index idx = { .head_tail = READ_ONCE(pipe->head_tail) };
+
+pattern and get that head and tail atomically like they are designed to be.
+
+                Linus
