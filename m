@@ -1,109 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617019;
-	b=IP3n0DNbGzujlAq0MJA5Oln3eFGUhq1y8LGue8CQJ8Uqsl0cftF6wRITE0auNKrD1GUJ
-	 U3KaSSbBNdbQloYungDJHBWJ3FVZH8HSDI1uCDa7ZcnE0Bjqoh3Mu5nnUo+wBQHOidV2M
-	 Qq69EiKglv0mM43KOGYqkwUbmRV1RtuByYVsY1CrUv7975gdL1h4IRm816b3YC4b4pGIq
-	 UX263wDmi9uPdXMXRVdstmx9E8uGzkOvMmrPIcEqAKz8lf94mLYFNrJKB4MDD4LFaY+cU
-	 QjrOwqkImr0C25IwQ7DNllaFo2XkWEMMfnoMaZp+b/kTgmjUOyWwHmQxnCZF0Qyp2TQ==
+	t=1797617345;
+	b=vfQh+WZ/s0kMIGviEcgcGEfObz2p9FVtUr/3ZMymGYC0x2OOWKvLrKVHQy2sUMD3ImoE
+	 xy3F692vIVtRtWPR2sUN6cM/zj29cOCCu4fSO/Yan+vYl9JJvkmSnUbj1rmYAVEV0fC/g
+	 rEwCE0AZ9ZTOUXgJhiqCjfcvfqM3zPl+ErIAV+w+CcNjI70mD4eaqOdNS/72KGIRo8kLf
+	 UnTFUzlZLmG5ZD2x0D5c2pGLSdkW8o3NCozKTuFRji730VwueueHPrcbnaCcLdhg+oTed
+	 i9cBWML09hQcSw+QKVoQVzO++PQNdRoJiUqIlvrLhcI0r21o8b7ySxJo4Qbessbu8Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617019;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5DDo3hWN6gDwLyMALPXiRH1FJl0konvh+0dMfup6TKo=;
-	b=16nm0rzBBrA8qkMHYdEEEM1bbmLqjuw7FknLORmyhCbhfLRbEgOUfEtvrZ0XRJs1Tgqe
-	 8wGydYnn+ugaASgMfh3t9dGfjCEmwl2OiYhkJ5CTm+4ntZUiW+UJRDRXzPtrZybXUEYOT
-	 3weeejjKYzewpJ3Tfj5Chce8tDLhIAmsMPMHyXP+x6uA+4Myqaoilm45m4KP5ywSQY9hT
-	 vey9KiGG6WYbzKY6nxhqCy2ss+fKBCJ7eqA0kBKuSCnIEOD3mG9zBbCRwjZnngDhe2Afy
-	 jtNpgD7QEFLLCjB15f255s2UI6ZqGuurvyhmAgQBzCY3w1JZKRZS5H6C6p55QWVvSzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617345;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LA1zekCb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=;
+	b=vUm9627Z1TdaWPAD1yF5oHsgJd2nutwb8wqvpObUg17Y0GW/2g0HfOezofiE5g3p/UcZ
+	 CMB6A4g1tdofFigr/Vaniru4tcQVEf2KPzK2sBlhUcmpoNZRVzIwTNxQWseXepHHAUrdN
+	 F6NrnTJDEU7jsQb3P1AtOS/v1WrBgTRXr4Zu0CwnE9T5QeyNfRhrXwHtbkO2trxtDZXUJ
+	 Q5cXt8D9LvJD+jOFRhqvu7rd03lPmAXNgNaQFmGOP9fnxvHL0Lp62VqJXI3v3phFeHTVh
+	 I3hE67X0X4AkVMbexCuqiSD/+We0MmXIyd1SeZ18ig4SATKXcacNwA+xDIBb2T9nkpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kd93VNW9;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6088606A334
-	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 18:03:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6088606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C548606A32D
+	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 18:09:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C548606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kd93VNW9
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4d26094beso20520167b3.1
-        for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 10:03:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617018; x=1798221818; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5DDo3hWN6gDwLyMALPXiRH1FJl0konvh+0dMfup6TKo=;
-        b=Kd93VNW9DJo07LVHxvIfJbnoEePhnwNE3DbDbgOT1D2pkbakePgw5i+UxCQFgzgXKv
-         Ahgv3+BhEFV6NcvCyC4sOOo3vNcICQColJHnGM80XaAAC0jrM3Dy11U68ztLuObZYgYx
-         G/JeGGr2iBfOHXfhE9SRq4vmHwtYJ2VvHEEyQrK0a9WoHTdpd5w1fjW+ORZKkpAepPYz
-         /C20qGx3iYyIDLtt9H9XiYdUvkSUGTINOp3M7Ph+Bra88jyux5k3/TkKNCzPP9+iBU0L
-         ZibnkzyPIkCLZYYa/be9G56jVC/mPgePoRwepWIgf2kmnQMunYbaDEzG3Hy04JIDYIu+
-         PIwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617018; x=1798221818;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5DDo3hWN6gDwLyMALPXiRH1FJl0konvh+0dMfup6TKo=;
-        b=H60QZXH6+5Azh7tuzD5we/HmDyOZc10TtiBMwKPDARmugOza3dutbHnMhStQnEKoHi
-         2qTJyTmcVU9a3Ehc62qsDVfdUUwVVMiWa0upmzxcxNWaSoUFrsbjt9j9rJM5652lt0RT
-         UJ/vF3Lu8JZD8aXHoFiAIyhJGBNJdcCHOgm/Ga8WfCuMgJnAUPSsRgUknRt89iPV1HVG
-         rPfZ2KNqVOVTmrbwir5kBLlny4Vh3UYW3gyc4pnr/tqBS+Xt+OlC3D+t0bB0F9b8tNDK
-         55uRY4Tal407Krpcciw4RNeQT5WUoS7bWTrgBbpAl66+7liylL/VVkIQFo/vHwiUPEGW
-         bZcg==
-X-Gm-Message-State: AB4q+uFYoopGhkMb1clO06dn1FbgvsU+tqj3IKF98TwLReHxXcKuSTuN
-	Hr2gHEfQJV/YffZW6K2sU4pHiqLxGFyYjYOhTxrZu6fqKj2vKBMz2uiD
-X-Gm-Gg: AZFdTZeEesA9EDmyggyauaBbjktuMHph6/dIxDfSO2qORb3wVt+ZAcDmzbEtHY2V+ex
-	gpSKvvHGClhY+NnER+vxs57WduaXgsNP7Oe9JJLHgU9vFrAXFfV1s1H04uorYJ8N9agc99tZLVF
-	xQp59ecEvYT+hlQymDh7MpsbR45S/zLawUfT8HCpsJ1S7Fn6auSGNRfw+HY+3bNTikRMoarScUA
-	BoSByo1ollu0Hcf4xNXFZoNxvKC7iRrpWENvtYXXadd02h0tXjRDMDzY0tPG10vi4pWWDKTNpGa
-	KQKGTobuFKgsIwtkWm58rs2Yg/5xeUgLWrUFXb93HHf4M4Gw7at2wzXE+NtCdXjOA6zaLsRv0fK
-	u27rtjCZmX628TPsx+feeaAGYp0UgBgMJIP0k95L8qtt0LoA5Dwq/xolARfBkmjxB+SaAv/V+PX
-	oTdpbnj0ACE9DTIggeEJBk8QbvFp8w82fYBsfQah1K3iSLZJxWPJP8JVcx1LleyRoff2Ic0VawN
-	3g1X0nqhjZE5Jr2ocYxGHqcRSMbJiG10dFNOlCooUakbn1NA5coQYAc9/P6Xua9TFLo4CxEOrzf
-	8Zz3OvqZLFPZ7YvnnC3wHW5O0kf/uGz7oXA1mk9r4TaFnrwL
-X-Received: by 2002:a05:690c:e687:20b0:8b4:f326:c4ba with SMTP id 00721157ae682-8b7d86ae108mr20049797b3.9.1797617017227;
-        Fri, 18 Dec 2026 10:03:37 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:43::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d3d17sm76373486d6.11.2026.12.18.10.03.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:03:36 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:03:35 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Shuah Khan <shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-	Donald Hunter <donald.hunter@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	George Zhang <georgezhang@vmware.com>,
-	Andy King <acking@vmware.com>, Dmitry Torokhov <dtor@vmware.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: virtualization@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	sargun@sargun.me, jlinbox@meta.com
-Subject: Re: [PATCH net-next v9 0/7] vsock: assign the guest vsock device to
- a network namespace
-Message-ID: <ayV1d0rVxDGi1LX/@devvm29614.prn0.facebook.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gqlNAjK+
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG0778082135;
+	Fri, 18 Dec 2026 18:09:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=LA1zek
+	Cb38+2GOu1YLSVvMjCwLOk6yGPSo+rRZ7Z6Bo=; b=gqlNAjK+oNgIBtE13tlxnf
+	J28yN55zdGGmzm8dGb6G3StfRWyE7ObFR7BFwnPPRiEAWMwVYEKFPrWe2XIoRrgX
+	zt4Kz1CEYmZ/3DmK/cEzryPu52OPJy+xSbgsJd9WR//+3rPlajSGlaoXwmtBhNKR
+	U4DnKL3/zJYMy4EhZEYCGroQ4Kp6tIboscTw/GfG5FQ3XNxk54O+n9xtZ2hgsGuO
+	+c5U1jUIl/vyLaJuWPjxqddxNT56yPwWq8gz2g0QVY6vUFsno26Hjv1fdOSBNVzM
+	lxAmmHouroHB3nEJGu6xNDctSRhXrw/j+TJU8wWpZkZozPEOf9QAOA++/jpJnazg
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen26rb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 18:09:03 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIG4Mh13284621;
+	Fri, 18 Dec 2026 18:09:02 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmhp95b6u-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 18:09:02 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (smtpav06.dal12v.mail.ibm.com [10.241.53.105])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BII87wa12518042
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 18:08:07 GMT
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7318E58055;
+	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
+Received: from smtpav06.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 3B17D58061;
+	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
+Received: from [9.61.240.249] (unknown [9.61.240.249])
+	by smtpav06.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 18:09:01 +0000 (GMT)
+Message-ID: <42686e91-9b9d-4605-b59d-125490578e98@linux.ibm.com>
+Date: Fri, 18 Dec 2026 12:09:01 -0600
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -113,69 +86,125 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] vhost: properly report invalid HVA in dirty page logging
+Content-Language: en-US
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+        davem@davemloft.net, kvm@vger.kernel.org,
+        virtualization@lists.linux.dev, netdev@vger.kernel.org,
+        michael.christie@oracle.com, mjrosato@linux.ibm.com
+References: <20261216213207.455768-1-kshk@linux.ibm.com>
+ <OS3PR01MB10251785149A4554B5E416186E75D2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <d5d18c61-c07b-4bf1-8e27-91fa9703c406@linux.ibm.com>
+ <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+From: Konstantin Shkolnyy <kshk@linux.ibm.com>
+In-Reply-To: <OS3PR01MB10251378CA8584C9ABB87BCD2E75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfXyizV1OSGOk6W
+ tQAxFKr5+C6QbYJ9aZVqwXUw84uu8b4/tXpgu05HR7BtBKUgqsYqhvS8KzGHw3OAU7/wq6hcNo5
+ PV15aKzQV9PP9wbKcWBJ643FETP1v0M=
+X-Proofpoint-GUID: 4EMP86t5vJCutfrjTvbxe5JGwgSGy8_M
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2576c0 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=20KFwNOVAAAA:8 a=S0uuDp5ZTJSeLfBImG4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: KNLT63rthJL9zF80jvQ-VSvBc9uCULGl
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3MSBTYWx0ZWRfX1dw6BFV5AZ4j
+ YV5e6ckw2fsdBsvh6Q6g1LDjR6qozJEf8r+qmJdKA0ifXSjdMSwtmK0xvhm/Z0nHpJFypLeZuHA
+ wp8vgdY/D5C5b6KPiMDfeWmVhQyW0zVR+eSHxN4KDDtDmHbpvBxIN8z9qLKOpftLMWQwTO859Ql
+ Y6vikxvlv8+He5IUM1EdXcV4LO12y5d2oBHPiWULutMe07KO+jfcm50LweDuy+D2F01CG1xAqtH
+ 0LQF7bNrcDYYZ6I2PjoLcgexTJU/+ZWnwJeLYKfOoF8E34l2htJ4d5oZisgjJGC+p63JNrDPF5p
+ t8Sepod5wLr4MUF3eUfGU3mUy6/JX41Qh0l6ywNlGdbaBjUx76nSh2AObKslA0hV2Ch/Tdw/O9a
+ 3VSnZ/pZ203PMH0f0/RpV2g/172OPuN/ZaSq5v5hVHXpGDOAvrKgpm3rNjAaxN5EDURZTq9pr7/
+ jhcsL4KeSKD38wewxYw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180071
 
-On Mon, Dec 14, 2026 at 07:20:54PM -0800, Bobby Eshleman wrote:
-> vsock network namespaces let a host put each VM in a namespace of its
-> own. A guest has no equivalent yet. It has a single G2H device that
-> cannot be assigned to a network namespace.
+On 261218 04:02, Jiaming Fan wrote:
+>> On 261217 06:18, Jiaming Fan wrote:
+>>> I don't understand what this fix does.
+>>>
+>>> is it simply fixing a return value that no one is receiving?
+>>>
+>>> maybe this cannot be a bugfix and carry `Fixes` ?
+>>>
+>> I agree, this patch is no good. After spending more time with
+>> log_write_hva() I have more questions than answers.
+>>
+>> The function is passed a HVA range as hva and len and its job is to call
+>> log_write() for corresponding GPA ranges.
+>>
+>> The outer loop, at the end of each iteration, increments hva and
+>> decrements len by the same amount.
+>> Then it does the next iteration on the resulting, now smaller, HVA range
+>> - a "tail" of the previous range.
+>> This continues until len drops to 0.
+>>
+>> Inside each iteration, an inner loop walks a list of HVA ranges
+>> umem->list and, for each, intersects it with the above (hva, len) range,
+>> then translates the intersection to a GPA range and calls log_write() on
+>> it. This part I understand.
+>>
+>> But I don't understand the purpose of the outer loop - why do we need to
+>> iterate on an ever-shrinking HVA range?
+> There ?
 > 
-> This series lets a guest move that device into a network namespace. A
-> new generic netlink family, "vsock", supports the command
-> VSOCK_CMD_DEV_NETNS_SET which assigns the device to the namespace given
-> by fd or PID, or else to the namespace the request was sent from. The
-> namespace's existing ns_mode then decides who may use it: a "global"
-> namespace shares the device with every other global namespace, and a
-> "local" namespace keeps the host connection to itself. The device starts
-> out in the initial namespace, so until the command is issued global
-> namespaces see no change, and local namespaces still cannot use it.
-> There is no explicit unassign as assigning the device back to the
-> initial namespace is equivalent.
+> MST requested that, and v4 added the loop:
 > 
-> The command requires CAP_NET_ADMIN in the initial user namespace, so
-> that an unprivileged user namespace cannot claim the device.
-> 
-> Connections that can no longer reach the device after a move are reset,
-> so that a namespace which has lost access cannot keep using a socket it
-> opened while it still had access. They are reset the same way as when
-> the device is removed, so to the old namespace a move looks like an
-> unplug. The assignment holds a reference on the namespace, so deleting
-> that namespace does not move the device; only another assignment does.
-> 
-> Because a move looks like an unplug, swept sockets share two known
-> issues with unplug and replug: connect() can fail with ECONNRESET and
-> leave the socket SS_CONNECTED, and shutdown() and credit updates can
-> still be sent once the device is reachable again. These will be
-> addressed in a separate series.
-> 
-> A socket swept while connect() sleeps hits the same connect() vs reset
-> race as on unplug, which is fixed separately in net. This series builds
-> and applies without it:
-> https://lore.kernel.org/all/20261117-vsock-connect-close-v2-1-db5388323770@meta.com/
-> 
-> Transports opt in through a new netns_assign_allow flag. Only
-> virtio-vsock sets it here, because it is the only guest transport
-> that I am able to test against.
-> 
-> Based off of Stefano's original series:
-> https://lore.kernel.org/all/20200116172428.311437-1-sgarzare@redhat.com/
-> 
-> Suggested-by: Stefano Garzarella <sgarzare@redhat.com>
-> Link: https://lore.kernel.org/all/20200427142518.uwssa6dtasrp3bfc@steredhat/
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> ---
+> https://lore.kernel.org/all/20190114125357-mutt-send-email-mst@kernel.org/
+> https://lore.kernel.org/all/20190116085442.3836-1-jasowang@redhat.com/
+>> Wouldn't the very first iteration already call log_write() for every
+>> existing intersection and completely finish the work already?
+>>
+>> Another question - what, if anything, needs to be done if intersections
+>> with umem->list don't completely cover the HVA range passed to the
+>> function? Right now it returns -EFAULT only when absolutely no
+>> intersections exist, otherwise it just silently processes whatever
+>> intersections exist.
+>>
+>>
 
-[...]
+OK, according to your links, the initial implementation (v2) of 
+log_write_hva() didn't have the outer loop.
 
-@Stefano, @Michal: do you want to give this version a look or do you
-want me to send out v10 with the Sashiko changes?
+Michael S. Tsirkin commented on it:
+   "But there's one point left here: if len crosses a region boundary,
+   but doesn't all fall within a region, we don't consistently report 
+-EFAULT.
 
-The only kernel change in v10 will be the tap device net (pick
-sock_net() for tx, the device's net for rx).
+   So I suspect we need to start by finding a region that contains hva.
+   If there are many of these - move right to the end of the
+   leftmost one and then repeat until we run out of len
+   or fail to find a region and exit with -EFAULT."
 
-The rest is other odds and ends in vmtest.sh.
+(It sounds like he wants -EFAULT whenever the HVA range passed to 
+log_write_hva() has any area not covered by ranges in umem->list.)
 
-Best,
-Bobby
+In response, v3 added the outer loop, with a "check and log the case of 
+range overlap" comment. But, it looks like this new v3 (still the 
+current implementation) is identical to v2 in when it returns -EFAULT. 
+-EFAULT is still only returned when there is no coverage at all, and v3 
+still forgives partial coverage.
+
+It looks like trying to combine log_write()'s with coverage checking in 
+the same pass results in complicated code.
+
+Maybe it would be easier to do all log_write()'s as a first step 
+(exactly as v2 does), and then follow with coverage checking as a 
+separate step?
+
+But introducing an exhaustive check now might break something...
+A minimal cleanup could be to just return it to v2 - it'd be simpler and 
+produce the same effects faster.
+
