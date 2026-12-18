@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621556;
-	b=WmgdDvYAd+OUSLk1xJ1rERfZhtAEmEvKzRBelJSu/5HtaU2IQGwSwLy7+A4Q8+MUCnEW
-	 ZhtJwXMD079BKmuJZJ9TV0OLby6DYbR7SIWxc4nDyRqhi5SlSzGnd/GRiFghcukKyevku
-	 eTDUH3nPaZeP7JzRaTWPgMC3jh3Bkqb+Wie7XdnmXv7vJDtWmzLGCDQzxz4MoZxESIZCE
-	 BvGvYUgNWkydwfKinw4Ek6Q4mmvWvPIYDHct1G/Oq2SRjVsU3JT4F3bJw/VisCnO9hlIy
-	 8EsZqe+lSXI6igOIjVddkhPG0KeCjjaS6aN1FzHWVRMQbhJgJDQO+7d6ZSrwX/95y/w==
+	t=1797621571;
+	b=3erzcNbduqNwxD+AsmopkVMJnbcGl6T/9teMXY+XqbL74oPSOVdQqspM3FQkrHW83klw
+	 DIYbZibApwv4kZHYQzw+Xe5PJc+GMnKNCXlkiU2xcm41SHzCUDhzhtfgtyko06Nn6yk3V
+	 nJfbDuaOP5PQyMTgyxLCSQdQoA6Pg7mpYg12o0z4OXueZX1Jo/eGF3uZ+ATyq4sSjiCXy
+	 1+aFW/8Xl2GWAn3rUT2wYV+KrWS/fbUKsh5FNqlAilOfw0QdH3SNufjBadJB8KKgG4lLN
+	 Nv8YRxz/yEjLwGwG2Kwz/nQ6GNpy9E9PrTIQitHNTtnrwLcbRrvmWT3CCCfa3m73EiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621571;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=C+asZEmRnlyQp2kV6n2aoxAKAyzIPPEtEF1ZkInvj0M=;
-	b=0oI1ZCjiUzfVuyRSIjlDU9OfAKmwb+LPed4MV8PegdTqVKQTfbnCEL+OCYAj2FdfJNdh
-	 IWFTkou/gcpBosRPIoN7+z1s85M8AAbauxXQ07Vlf3gQsv1myZ+7mwO5ocgQqXgTSaGZB
-	 NKTyNoLQuXfNsnsHJr/BUHLW58jom2K3j1AF7gNq2Byd7slj0v0OGyYDsPz04GKvwjTve
-	 1D65K3y35rTdXxwsS/Dy4ZFI7yu9D4/nCqBHe7cPcU/HJrt1Kr9JthDXs+TUZUiN7FTDp
-	 WcecrJSOzcVlB4AcMjlfA7ejEXAT6HgWbydCeY3Gkd8aa/Ys2+FMm5JeP/T6CRdlpTw==
+	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
+	b=g1xO+05RyDNk8Qh9wmR6rCPv2k/T18hrk51GA3CLNqWK4ewTcajUZFLuQmLj5t+1Bgwy
+	 G3GoC1ii621lrhXnF6++FUu4CRrcxQACzknrl2gysBBC+GepV8r6u2QJVUzjVKlSY//jr
+	 wBUUBpm+iaejoX0B+7RNExCHvhSBu4AsjlixJqLr1oe6dMuNOxaXgPi+dfmOmr5ALckBf
+	 L0vKBmHWXJ1Ybks2xgU17iT/bqObuBAdQmpEIoJzRxUOLoGyYmtZIWLMmSb2UYF7nKKbh
+	 lxt6iJf+cO3VZAz7caFBtuI581CvyU5520MwPx3Xq2ZWjqDYm1AYbz/M1YGQ2vH7nCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkJ71Ql+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B78D606A337;
-	Fri, 18 Dec 2026 19:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CCEA606A32D;
+	Fri, 18 Dec 2026 19:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VkJ71Ql+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC8C1F000DA;
-	Fri, 18 Dec 2026 19:19:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opX23Z0X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A3A1F000D9;
+	Fri, 18 Dec 2026 19:19:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797621556;
-	bh=C+asZEmRnlyQp2kV6n2aoxAKAyzIPPEtEF1ZkInvj0M=;
+	s=k20260515; t=1797621571;
+	bh=6Ss9Xr0Z0JNtTTCqTWpbgCJo5dziVyNyTtFH4WfPweU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VkJ71Ql+e+wP2GsVBSrd6inv5mMgaOMXBvLTGWUM4GurJzTzSdtxyVRR/1PZ4vS4W
-	 S9Vz0+zU4y1GrbxF7hSgFjQPoJC2QBOnIuSzPXUknIgkcwSA+ybBP4zdbZVXHh38w3
-	 sG+JQ2ApBxlDKsXUMZ2612IIvpXRUZ/7/jJIAzYd09in7DtKc8EwpP3m49TfKNioUg
-	 921tQpg6xPeOXP00jDq2oKgtSQoL6CI7QKCipMxHaOADlsno0WrbwVLm9VuDjt4Lpz
-	 vvaJHRT/GnylHkprn4h/Y3JNrSehTUV14r/A0r4GAtv63dPEnscmbWJScaD5xVslZk
-	 fOWpiwzOGGJEw==
+	b=opX23Z0X46dgdiNSb53QkeJCWaEuJoa8+U4Q2zC1jE2pDICN68cHvRDTlU/BhD8mi
+	 qJXGI7pfJN21T+I/vTaU+ymW7jZfRAeO1I1+Vv+rPYqO5V7vMHNNeJIHKWvJcfhsm0
+	 mQbWNzzsIkhE5QVeZr4qTaErybf/XJPe8pCDpKVCaCwt19u4HrEtWQ4dF5YlyoT8oL
+	 OtJnRQP1EkX7wLoL4QdLS21eTjEfEJHBF/tXgzTuRR0sDoSInHRal5Fqhun+BUijO+
+	 8JYKE+3RIMY97XNGiPmx5F42LSTVl/7Y8TCa1lPt+/83+5fN6j39NZuDOQh4eS2Zu1
+	 O3TtXqcdOi+jA==
 From: Christian Brauner <brauner@kernel.org>
-Date: Fri, 18 Dec 2026 20:15:59 +0100
-Subject: [PATCH RFC 01/83] net/smc: don't look at the buffers of a
- connection that was freed
+Date: Fri, 18 Dec 2026 20:16:02 +0100
+Subject: [PATCH RFC 04/83] net/smc: account for the first chunk if the
+ second fails
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-1-363587629cf2@kernel.org>
+Message-Id: <20261218-work-pipe-mutex-legible-spinlock-v1-4-363587629cf2@kernel.org>
 References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
 To: linux-fsdevel@vger.kernel.org
@@ -71,148 +71,81 @@ Cc: Linus Torvalds <torvalds@linux-foundation.org>,
  Jens Axboe <axboe@kernel.dk>, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5229; i=brauner@kernel.org;
- h=from:subject:message-id; bh=matwArYUoB+rxUphU6ZuQd6Fk7X+kRKC4MV6jwtXsyo=;
- b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYaf1JERmveBfkyZvEFgamSWQ4vYvkzfOcaHd
- yE2t83THhCJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGnwAKCRCOsFbVPuyx
- LcuZD/4nuNhB+/KjVHrwH/aydZW376Pfrs5US7x0tvXr69PRTSvqv/5Ybw18tAeFzOF5h3HY7Ep
- QoK64gLpDkO25SjR9uH+TlGJmG71XBkyVt515te0MiUfHGWP3uyj5yGLDd8A4Is3Cp50X0AeK8a
- 8xfBdZaNmf4Sf+LYqHLsWl09/fVS15RhDJYfzqpl1J/dkttKCwWvSVewiD7dv+W6g1FhCADeStb
- 8gjiRVmqLOkfzF0PZEz6MMHpomu3GQCPg71Aop+RJsW4ER67jxX5x8G9ilqd//jugMSykP4z4ko
- /3Sex+TWcYd2C1GKhQby2mFM40POIie6bM8ZOz6Dh6Ln1R0YDEscmmU3JlzT68iyp8EVzjOzGAL
- a3DcJHiA3dcCRftAoZizdrN/Y6VmDyqAhJHvJNNFkye+hHCIPG42QCId/EUfEUQSPyfnN0WO0pC
- UuOk0Lbvng+DV1gXepK/KxpmL4y9fFLkw0TLTdGGGniZH2Z4BrKMiTv+eDNICQNV2+8W+ggYGlQ
- 40/MBFyCMRdSCHAIY3tTWSksQF90brOXVvS0IIQzb2G16WgZy0szpqbWAOqIdAsOtllnZZuyHW0
- l/yk8uQ3IVjWmViXdV7hCo+SUZB00q3K5DMivPIToxRouig7DRBMrRZI+ln8jBzCi/2ja3ZUvtv
- 4FwgAwqmvS/814A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2484; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=xpatf8yRgxCLm/W2D2NoG8j2FGZq3kRYhj7JIqQLasM=;
+ b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrJYakBgIsRJmSndHgkFPb8a1AZxS7161SG7+W8
+ Bv3Pqmjz7GJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCayWGpAAKCRCOsFbVPuyx
+ LQKJEACK/R7/Xoq76RpASQmIrFKcAbSNRswMboe/kDJT4wNXdov+y4VdbuLp412e+Orks7MLPCF
+ VzR/o9fnX7qJycCXPwGp3eIxyqJc+1tD/rpEiaBCv9TI9xylRlQt7qWcaD6WBUJCL1fRpWRcy4N
+ MX4UwSh93MHBCuN36plf8B2Ama0eJH4p1tONnH0cd96iAi3qDb8+DeXzY9C6KUHitwV0OHAB/+w
+ h28H2osa+CeK3eNtIKNgg1Zi5HF2riOgM2526oreJhwWmLAjs4nNu4+9MP+WNuCINAgrl8LiFPZ
+ gIrM6z7Vw87PZLXuxhrB5isYDUI+AG/U0cBqZOp922f/R+jb5HwztXG2MfISXj0+u7sRhwIUPkW
+ mFKOLzK9Pt0hEtHLsMsaNR9GqMr4P0VBT8peyYZWdPsUSzS7GkcUWHa722JdCxulCJdoY+HyG87
+ U9PUBcoXcnhlaOAQ8xqVguwjkgLxrhatOIyrnX0nyCGdBTsxI5eREZZTHHWcKHkLftiUDIvTS/e
+ QdIk+jJN6wLbI+S9u5G4VIDq5CLGL7Lj9TnMZ2Jh7R88M1VNsx+HuQPahlwgPSKyf5dOUIdFtvg
+ uYTSrQHa5JQ691zDFTj2U6N/uYWMcdT8u22Nv0wlrDsnMVqxUJAsFHLtvrArW3nMqPcAJbYCfTi
+ DmDTzA3xubZSslg==
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-smc_conn_free() gives the buffers of a connection back to the link group
-or frees them if their registration failed. It is called with the socket
-lock held. Two readers of conn->rmb_desc don't take the socket lock:
+When the data in the receive buffer is wrapped around its end
+smc_rx_recvmsg() reads it in two chunks. If the second chunk fails it
+returns early. read_done counts the first chunk at that point but
+conn->bytes_to_rcv isn't reduced by it.
 
-- smc_cdc_msg_recv() processes a CDC message of the peer with only the
-  spinlock of the socket held. This doesn't protect against a task that
-  holds the socket lock. If a CDC message for the connection comes in
-  while it is freed smc_cdc_msg_recv_action() still reads the length of
-  the receive buffer and the urgent byte through conn->rmb_desc.
-- __smc_diag_dump() walks the sockets with the lock of the hash table
-  held and reads the sizes of both buffers and the token of the receive
-  buffer for a netlink dump.
+For a splice() the second chunk fails if the pipe only has space for one
+buffer. The first chunk is in the pipe and conn->splice_pending counts
+it so the next read starts behind it. But bytes_to_rcv still counts it
+as well. So the socket has more bytes to read than the peer has sent and
+it hands them out as soon as the reader has taken everything else. These
+are bytes that the peer hasn't written yet. And once more bytes are
+spliced than the receive buffer holds the next splice() starts behind
+its end.
 
-Both can end up with a descriptor that was freed or with a buffer that
-already belongs to the next connection.
+For a recv() the second chunk fails if the copy faults. Neither
+bytes_to_rcv nor the consumer cursor have moved so the next recv()
+returns the first chunk again.
 
-Set conn->freed with the spinlock of the socket held before any buffer
-is given back and let both readers check it under that spinlock. A
-reader that got the spinlock first is done before smc_conn_free() goes
-on and any later one doesn't look at the buffers anymore. We can't
-sleep with the lock of the hash table held so the dump couldn't take the
-socket lock anyway.
+So if the second chunk fails we account for the first one. We reduce
+bytes_to_rcv by it and for a recv() we also move the consumer cursor. A
+splice() returns right after that and a recv() returns what it has when
+it faults again. This is what commit c0703534b223 ("net/smc: queue the
+copied chunk when smc_tx_sendmsg() faults") did for the send side.
 
-We don't need more than that for the tasklet of SMC-D. smc_conn_free()
-prevents the device from scheduling it and waits for it with
-tasklet_kill() before it gives the buffers back.
+The selftests for splice() from a socket that are added in a later patch
+have a case for this. It sends 1 MiB in pieces through a pipe that has
+space for one buffer. Without this patch the splice() behind the end of
+the receive buffer returns 4096 bytes when 33 are left. With this patch
+it returns those 33. This was tested over the SMC loopback device with
+KASAN and lockdep. SMC-R wasn't tested.
 
-I noticed this while looking at what happens to a receive buffer when
-its connection is freed. I don't have a reproducer for it as it takes a
-message of the peer or a dump in a window of a few instructions.
-
-Fixes: 69cb7dc0218b ("net/smc: add common buffer size in send and receive buffer descriptors")
+Fixes: 9014db202cb7 ("smc: add support for splice()")
+Fixes: 952310ccf2d8 ("smc: receive data from RMBE")
 Cc: stable@vger.kernel.org
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
- net/smc/smc_cdc.c  |  4 +++-
- net/smc/smc_core.c |  8 ++++++++
- net/smc/smc_diag.c | 18 ++++++++++++++----
- 3 files changed, 25 insertions(+), 5 deletions(-)
+ net/smc/smc_rx.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-index 32d6d03df321..9f9bd51fdea2 100644
---- a/net/smc/smc_cdc.c
-+++ b/net/smc/smc_cdc.c
-@@ -428,7 +428,9 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, struct smc_cdc_msg *cdc)
- {
- 	sock_hold(&smc->sk);
- 	bh_lock_sock(&smc->sk);
--	smc_cdc_msg_recv_action(smc, cdc);
-+	/* the buffers of a freed connection may be gone or in use again */
-+	if (!smc->conn.freed)
-+		smc_cdc_msg_recv_action(smc, cdc);
- 	bh_unlock_sock(&smc->sk);
- 	sock_put(&smc->sk); /* no free sk in softirq-context */
- }
-diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
-index a3164201c142..ce2d96d7bdef 100644
---- a/net/smc/smc_core.c
-+++ b/net/smc/smc_core.c
-@@ -1276,6 +1276,7 @@ static void smc_buf_unuse(struct smc_connection *conn,
- /* remove a finished connection from its link group */
- void smc_conn_free(struct smc_connection *conn)
- {
-+	struct smc_sock *smc = container_of(conn, struct smc_sock, conn);
- 	struct smc_link_group *lgr = conn->lgr;
- 
- 	if (!lgr || conn->freed)
-@@ -1284,7 +1285,14 @@ void smc_conn_free(struct smc_connection *conn)
- 		 */
- 		return;
- 
-+	/*
-+	 * smc_cdc_msg_recv() processes a CDC message under this lock. A message
-+	 * that came first is done now and any later one is ignored so nothing
-+	 * looks at the buffers when they are given back below.
-+	 */
-+	spin_lock_bh(&smc->sk.sk_lock.slock);
- 	conn->freed = 1;
-+	spin_unlock_bh(&smc->sk.sk_lock.slock);
- 	if (!smc_conn_lgr_valid(conn))
- 		/* Connection has already unregistered from
- 		 * link group.
-diff --git a/net/smc/smc_diag.c b/net/smc/smc_diag.c
-index 15485a08d9a0..8203cde0dba1 100644
---- a/net/smc/smc_diag.c
-+++ b/net/smc/smc_diag.c
-@@ -112,9 +112,6 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
- 		struct smc_connection *conn = &smc->conn;
- 		struct smc_diag_conninfo cinfo = {
- 			.token = conn->alert_token_local,
--			.sndbuf_size = conn->sndbuf_desc ?
--				conn->sndbuf_desc->len : 0,
--			.rmbe_size = conn->rmb_desc ? conn->rmb_desc->len : 0,
- 			.peer_rmbe_size = conn->peer_rmbe_size,
- 
- 			.rx_prod.wrap = conn->local_rx_ctrl.prod.wrap,
-@@ -143,6 +140,16 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
- 			.tx_fin.count = conn->tx_curs_fin.count,
- 		};
- 
-+		/* smc_conn_free() gives the buffers back or frees them */
-+		spin_lock_bh(&sk->sk_lock.slock);
-+		if (!conn->freed) {
-+			if (conn->sndbuf_desc)
-+				cinfo.sndbuf_size = conn->sndbuf_desc->len;
-+			if (conn->rmb_desc)
-+				cinfo.rmbe_size = conn->rmb_desc->len;
-+		}
-+		spin_unlock_bh(&sk->sk_lock.slock);
-+
- 		if (nla_put(skb, SMC_DIAG_CONNINFO, sizeof(cinfo), &cinfo) < 0)
- 			goto errout;
- 	}
-@@ -181,7 +188,10 @@ static int __smc_diag_dump(struct sock *sk, struct sk_buff *skb,
- 		copy_to_smcdgid(&smcd_gid, &smcd->dibs->gid);
- 		dinfo.my_gid = smcd_gid.gid;
- 		dinfo.my_gid_ext = smcd_gid.gid_ext;
--		dinfo.token = conn->rmb_desc->token;
-+		spin_lock_bh(&sk->sk_lock.slock);
-+		if (!conn->freed)
-+			dinfo.token = conn->rmb_desc->token;
-+		spin_unlock_bh(&sk->sk_lock.slock);
- 		dinfo.peer_token = conn->peer_token;
- 
- 		if (nla_put(skb, SMC_DIAG_DMBINFO, sizeof(dinfo), &dinfo) < 0)
+diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
+index 4fc91a42f973..55cb224b9058 100644
+--- a/net/smc/smc_rx.c
++++ b/net/smc/smc_rx.c
+@@ -527,6 +527,14 @@ int smc_rx_recvmsg(struct smc_sock *smc, struct msghdr *msg,
+ 							smc);
+ 				}
+ 				if (rc < 0) {
++					if (chunk) {
++						/*
++						 * read_done counts the first
++						 * chunk so consume it
++						 */
++						copylen -= chunk_len;
++						break;
++					}
+ 					if (!read_done)
+ 						read_done = -EFAULT;
+ 					goto out;
 
 -- 
 2.53.0
