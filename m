@@ -1,160 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579402;
-	b=m1gGmm8GZkg0VKZAWafsULXhfnQUPvSlcT7lKcJEEiGa7kcODcRnhQODd5e4lxEhhLZV
-	 P3BwsOn+NBLnQtaZc+9fEA9s3rCgTeu2NDoRi1QJk+EXd5vx4xC+IF0iZhj00x4JrPvZX
-	 LQxizSHReCq6lFJDJ6i9DRsYhdFkCJkAdOw/OpdqyUbjrjlzVRzn5Dixh7FkeOWiJnIX8
-	 bwx/Kr/whFOaxfz8NurxEuzdTww5HK/Cg0tmWBPxrh9afeIpwo9eNLXWZ4b0hOBQRibfU
-	 q+7Wnvb6Uvg7QP5ppngL+e8GC9ZoOmY+N5ILh96ACzCSDT0vbl1kjsDniaRWR+X+AjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579402;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=N429Es2FDmKJqZ56XcbqDCHbz7L5TqnsMlU0LR0XNA8=;
-	b=KZ8qJTi4lgPS5YFsX2nLUfqOjrJ+A4EOuW5cAyapqvcqBZtMEhKnRhxQW8TWfNhfR5Ej
-	 C0bZWuovYMo5NaMvhuUjRUnEheY7EPlV+gID1t3pp4O9bEl9KNOc9FslVQaV6eqLKPJoD
-	 /CSYNLe0aDoEhsHqKRvX6unuElG2/2sNiOu7p4jt23IDTGjePW16Rpr372p4FGUvBAlTS
-	 d7lmXQBs+7khspB5veNvhAdk5EOuEL2ylUEKLSd3try/x6k6AWpt60MJG1HShivhTQZUD
-	 h34BPzkBlf0IcSNwdc3FRJH2rhZeANdG19fpkV6VUF1PXxRcru1vX+SPQ6H9t5x5cLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="NpTbKW/7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.16
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013016.outbound.protection.outlook.com [40.107.201.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797580109;
+	b=LMS6g7jjvicTyGOYm/78nhhmovAf9qrSmEFgk3Nzkc6BVbzZFrE7sdiYPIhwMnEJpTVr
+	 HGVOOy53ltd783wqPKPmd9Ku7xUjZwyepM5s1QCbCHxqQvCY6HnPFbosUI9XTC85NqaXc
+	 ujsI4i8j7WyZA99GF9TuJSweMZAHyLKidOy+TXpZmJDS4ij7tK3nTPBDLIgbTTaelU6rA
+	 vMkmFCt4i9KkFIsesUMF0Q8RMupeN7AWNca3aT+MjAoIa7g1JyMoo9BHBrMSgcn605mBd
+	 O5mlMEZiVCL1jXclrb95Hyz7QQVnJNxJ5riGd47SLzk8nSNSe3DQ+eMU0qywzdCqe6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580109;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=E1tZ583sHL2qkzo/nQERAROzFikYk0123/qEGudnrTY=;
+	b=Gu5xuF4jK4tw5VUdMqAlKq5BL6EwI12PPtgA2rwiPdzXh8/1CUSMDKiQtj9yf8NPy9/G
+	 s1oaLMPQQCbwSWP/t9Lx3LvwGq+hpvycB4KgSFiLZnQCdQiVg2w081s2nlLBgfbPumYHN
+	 5B3mSoCQgOCn9VS27LVv7QGKF7e4bDwhcyrKbrSe9P3KL0GiGYSHVBf5LVlxHNNpmH52F
+	 olSk/F0t4wmx+uBsbixDFm9GKkqx0veQnqcA9VhROHoZ5SKkRAZm1Rx+ZAogm5sWmL2w+
+	 ih/o1Ax+w/jf7QCKDL8dDu/IIm1B799SXqaLBIJo77N6mswqgYT6ZICobWUVac2hUCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsFNwboX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E309B606A33F;
-	Fri, 18 Dec 2026 07:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E309B606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A114606A32D
+	for <virtualization@lists.linux.dev>; Fri, 18 Dec 2026 07:48:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NpTbKW/7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QES3qehcd2DxSqfIIXeot6eW405FZzpJsgxPpNuhVVfZb2IIgWjwCdikQsFPesVwqHJytWQ8n25wbHNo4k2WAXyIY58o81PgJGZ4e+lLlbOZOcnhNp/kXi1NeDpzn1a2TygrNgFjEvshOiaFd11tkO2JTkvhICW6YEsRhEb63yCQ3sSq3lcuncw7o48FH1M/WOJfgnhCMtCaxqVYyT41yL9AtgoUsWfo1kBeHUCo5QjVNmggs6lszdbYV0ZNlaWiRBQMCL3aMcPnn7yMN2LVoP8YnM2/MvzAt8MdWOK08ZtmLT3xy+38uBfbxQjqf8lYOPyvHVgMX3x7fspJd/T+CA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=N429Es2FDmKJqZ56XcbqDCHbz7L5TqnsMlU0LR0XNA8=;
- b=rHWVspoONS2tn4GbG1+gcUk1zDIMM7W+2RX7GDrPEFRl99p0fCboGAPSVnxkG62/O0SRxfRu51Z8+Z8RrolSWIpE9CcIGYDA5QQ/lpDp08CAdUFbqVJKAetX/JAKbKcXn/4/pmRiu+/F9DgeAptu9cQmvZTECB0yEt069fSwUCrbmAuoMLXosn3gqv26qRUh1GwIswwUV+KsertjL4g0Zl2DRHSs6fR6PjiCPcPeRYRUORc4KWLLaE1/+rlPSfiqrZfXdTHL079gzUOhCQziZVnEjiZRw+Z8tHam6On3A4m7JmwA9aGPEehEUKk7tv+3RlNpCxRq+eVyvbpxO9dKEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=N429Es2FDmKJqZ56XcbqDCHbz7L5TqnsMlU0LR0XNA8=;
- b=NpTbKW/7/jiU4VDUP/jVR7+Ok0fGM0GM2Ilyea/CgUOLyb6vI/g0N3YPX+VlpjZ1zHNq9yGgN1ZGzkRUFK3mH0G6GXoZjdmqgLEdw/C3iGMlC8zwI3rfaJH47oEL2jo3oZsga3IAavAYWIViRKtWCcEoqnDPWynz64UN3eZCsKpiAmSd6vqxwtxbBvgQN0RtUTBXI7B3gPoxy075ErRQxZ2z87o6ppcAquyTZhX+MZ/D30tCF2Ryy0dQqDKc1N84SaH+zL3wRVyRSNZsoY4kjdAiz/LnsRtX4LnUmbNNQXqxjaYZbEV0dUd4p3KG5wz3axeSgB5IaNdrjmE8fqzOlg==
-Received: from SJ0PR12MB6806.namprd12.prod.outlook.com (2603:10b6:a03:478::7)
- by MN0PR12MB5859.namprd12.prod.outlook.com (2603:10b6:208:37a::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 07:36:34 +0000
-Received: from SJ0PR12MB6806.namprd12.prod.outlook.com
- ([fe80::3981:4d43:82f5:adf6]) by SJ0PR12MB6806.namprd12.prod.outlook.com
- ([fe80::3981:4d43:82f5:adf6%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 07:36:33 +0000
-From: Parav Pandit <parav@nvidia.com>
-To: Keiichi Watanabe <keiichiw@google.com>
-CC: "virtio-dev@lists.linux.dev" <virtio-dev@lists.linux.dev>,
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
-	"qemu-devel@nongnu.org" <qemu-devel@nongnu.org>, Joe Hattori
-	<hattorij@google.com>, Jonathan Protzenko <protz@google.com>, Andrew Walbran
-	<qwandor@google.com>, Dmitry Torokhov <dtor@google.com>, Will Deacon
-	<will@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>, Cornelia Huck
-	<cohuck@redhat.com>, Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Jason
- Wang <jasowang@redhat.com>, Anatol Belski <anbelski@linux.microsoft.com>,
-	Dylan Reid <dgreid@gmail.com>, Daniel Verkamp <drv@meta.com>
-Subject: RE: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
- VIRTIO 1.4
-Thread-Topic: [ANNOUNCE] lean-virtio: executable Lean 4 specification for
- VIRTIO 1.4
-Thread-Index: AQHdh/yy2cTID/49Ak6Ik/FcnTndYbdhBHIQgAE/xQCAADALAA==
-Date: Fri, 18 Dec 2026 07:36:33 +0000
-Message-ID:
- <SJ0PR12MB68066DBEFBBEE5B7611E7306DC5C2@SJ0PR12MB6806.namprd12.prod.outlook.com>
-References: <20261209164510.4145983-1-keiichiw@google.com>
- <SJ0PR12MB6806F874413EDD3F720FB634DC5D2@SJ0PR12MB6806.namprd12.prod.outlook.com>
- <CANb2CJEZkj5z-hVA3UPyyCY8SiYpWssS5R7=9MSUpn_ednUF5A@mail.gmail.com>
-In-Reply-To:
- <CANb2CJEZkj5z-hVA3UPyyCY8SiYpWssS5R7=9MSUpn_ednUF5A@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ0PR12MB6806:EE_|MN0PR12MB5859:EE_
-x-ms-office365-filtering-correlation-id: a0e9bb28-9d6c-4813-a65a-08df5cd9a3dc
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|5023799004|4143699003|11063799006|6133799003|38070700021|22082099003|18002099003|261022105027099003|261022075727099003|261022113327099003|261102123227099003|261102124527099003|261028144727099003|261021135927099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info:
- 3HsuXF6dzTrrGj889QhQ40VqNTdo61ZRzG8uc9AnsEqJTDhCLi/pUGx4J47BCUjlAD52BiV53z0JWW+OJZORAYwsEPuCnL/8F2Ue4hNQzLeV8FjAOK4U5366ORWFbpeTfaCYBthEjOS1ihGPsKxPT8m4Vx73PdbU5AcHrR2BSOTwEWRubEers/VfRd3IM//yCxCRvq0DrGVndvF7CkbrZLRUfLMHWIGNvT/vQYvObhKDCXjHnO5VSNJFCuOqPjPa3zfFEopcFpDcKeqM9uc+JS4b2/20F1nEjs9li5dISdAf8pMmbU0H5nDptSkuEeYIebymw0aEeIQ0jnitVrRvgKNpUPr/hqWTOoE+NrusL1hClkEyQK0NR4DE7t0NPhdmgz2/bbfSFJ/HyoXiSsTCfXGEatEIWPevHI57yV/I4X5LvCZq5DG8i1iaw5CqkbM70Ag5dqlV1ZqJVGBrGwUWe5gYzNitpo/aIcyZBTxSYEm7t15zzWwAi3UIZfZecAveHDKhlZU6VS24MK/eNg4ujchtEE3bglm3Q734PTBZOO3QgN0jLlyh/hOnyuJLbFLob0vuuR6BKmEFRabAt5HvF8wG61vAVyF810+s5DxzDlMS/luh0HYl92YXJ7eiAiuEEB/ZjUAqH5Ovj2wCZ6Ilgb33MLOXkkOLM+WbUaKn+MWcYrbINa3TIr/v3Ti6Lpf1hR1ILl7ap1oWoMzJU6YNGo+U3u+rItufrXXDchtqB7U=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB6806.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(5023799004)(4143699003)(11063799006)(6133799003)(38070700021)(22082099003)(18002099003)(261022105027099003)(261022075727099003)(261022113327099003)(261102123227099003)(261102124527099003)(261028144727099003)(261021135927099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?VVUrWXFpSG9DbUJyRkZmRXpvNzNMUW5KK1VBT21EN0pJblZHZmF0QTY3Ri9y?=
- =?utf-8?B?MzBuOE1DTGZyWEkybWd4bDNLU3NEVEtoRDdUaE8zUVg0SENiTHZYMys0UjB5?=
- =?utf-8?B?cWtFWk1DaUxHa29GSTdQRVdhSnJwR0ZodVJCZi9hNG9sRlpTUWJJWjMvVmhR?=
- =?utf-8?B?cmI2N0xKUm9CNjM1M2NSckhiTnc1dU9tWFdjRkJpRmhNZVFDNWdoSXVmZmgx?=
- =?utf-8?B?SFBXazZXemE2cEJqWDNMQzk0MGM5UkNRY1lWcjdzK2QvNGhLMG4zRi9vVm11?=
- =?utf-8?B?c3RtcDVQLzhaODNreHY2ZDlnMFo3VTZhSVRQRTBvRW5wWWZRTVBPSnJVZnBU?=
- =?utf-8?B?Vlkya0Q4SkVmejF2VEZwZHVKZ0xtdWM4OXlsS01DMDZNQUhvM0Z2dlNEakFT?=
- =?utf-8?B?c2JsWW9CMzZvV0tDVWpSKytDYTVtcCtxNWJZcVhBRjZzd1FPVzl1UWNobnVt?=
- =?utf-8?B?MWY4OWZoNlB6Q3NGN1ZjdFVOcHFaa2dpY1F2ZmdMZEFNazJYYnN4a2Jmak1N?=
- =?utf-8?B?OFVLWnhsTmlBcjBKa2JQVytHaEhzWU8waFdodFVTT216ZjJnUU94OFBsb2JY?=
- =?utf-8?B?YUQ3cGtqN0lobUlrR1crVGFvbTk5VG5hckxvUEd5MlZFL3BBSkNiZ0dhMU5U?=
- =?utf-8?B?RWROZEhKRThtMlg4RzVLOGxxUEp5SUlGN3dncnZNRVMwSFRnYXEwSEpsSUtV?=
- =?utf-8?B?WUwxL0taRHNxckJnZndFaFRWVUE3K1RHdEwxWVF0c3VPa2c3SzVxNjg5OEwz?=
- =?utf-8?B?SlZrN1JJMWtpWm5tYmdjUW9jMUFRMDZzK2NyT1pyZmdxZkFoVXpxOGluYTFK?=
- =?utf-8?B?dUFreWFmZno0RXRmTUlFQVBqMGhEOCsvRGZYaWNSVmVwTFJjU3FxT2RPNXIw?=
- =?utf-8?B?dm1YNmNjeTgyU2R0SXNXb2FRYXJlNUs4S2lacGJzOHhDeUZyeWZQWWdwWkh6?=
- =?utf-8?B?dUUwT3VZSStMRnlJejNSLzlhRlltYU1GcW5qQlNOZGF0bGFabUpFUWFJR01U?=
- =?utf-8?B?aEhCb24zb3dZRFJISE1pWWQ1SUdqakZscHJwRjBEc0VxQ3hKRzNsTGhsTXJ2?=
- =?utf-8?B?WHkvN0V4emtOd0F4cHd5dnRBU3hnRUtKNHNlLzJCQndGRzFFNno1bUNXaGFU?=
- =?utf-8?B?cW9WRzhMWUFuZ0xWTlRnWCtrMEJnaHZxRUk5RTVhanVmZnhpWE9EUUNqdGYw?=
- =?utf-8?B?QVM2YmNhNjBoRTd0OUlTdzFWNGgrN0tER01SN2NXQXhMZVF5N1N5QmY2Y0F6?=
- =?utf-8?B?bnh3SzJYK3JaMUk5THZqTVpaenpHQWsxV3ZFeWhtaUtwTXRhV3IrTUJxZUFJ?=
- =?utf-8?B?eG96WVViRTFxTVJoMjErK1VHOS9pZTdNZkd4akI5eGxrM202YjQ0K0RHUXFC?=
- =?utf-8?B?NWdic1hXdVRGZTBka3JjbDJrUXgwOVZaWUFuekRISWxKUThURnBOYVR4Mlha?=
- =?utf-8?B?d3JyaVJsK3lLdGx4bC8yUW5xR0pNK0FLcXZOVWxzUmNHU3JQWXFGY1RyREsz?=
- =?utf-8?B?NHZaMCszZXR3ajhRa25DT1Zsd1VFODhzd3B1UXczNDdKRFhkc203TTE3STk2?=
- =?utf-8?B?VHpmTktVWUVUNjVlVk1lQUJFeW0xWWZTNS9zN2JueXR2OHNsTEVQN3lXYnpu?=
- =?utf-8?B?V2loQTEwSVFyVDVYTjdhWWlUS0kxR3VtbURCbXlTVDdRNWtrQkZrSTJRSW4w?=
- =?utf-8?B?T1R5OGlPck1KLzg5UDd5bSswWTZqRWhaUTA2MDVlQVpIYVRwVE9oUCt6SGw0?=
- =?utf-8?B?QnN1ZU5kRHdyeWVZS0FJbU1WV1dZOEdrUXU5QTJSSW00RnArOVFUcHMvYity?=
- =?utf-8?B?aWY4MWI5MmNRSmZRL3BqU3JhQjJNbXFWaGlZWjRqdUh4SmdSeEFlYjJGSzh2?=
- =?utf-8?B?a01TRHJZVGhDdHNYQVBkcTExNlYxWEExN2lxUnN2RGRFdWNKRWJuU3hxUVds?=
- =?utf-8?B?VEdGeVY5RkY5eHljWjlESWw4cTlldVZLVmR6OGtTV3lmQ0xWTkY2KzJSUFgy?=
- =?utf-8?B?VjlEMGRRUUZQWHZ6SEtUN3ZVTHF0cFVvZXpjWXEwZUorR0V6WXZPT0RRMHdq?=
- =?utf-8?B?R1BIbmlCY0dGYmlQK0ZYRktWYUFhRSthVk85VEYvZVZ5Szhvd3p1ZHkzbDdh?=
- =?utf-8?B?bjYxMEJ1MHJCS0pDUzEzWHdHdGFnR0hXVW5aZmE4N3hQWGYrcmgxRDBEOGpY?=
- =?utf-8?B?VTdHa3JCU3cwaHp2K0hvTmt3Nmh0WDVxbytON09xenFseVlxMHpiYmVVNWlO?=
- =?utf-8?B?UndMOGtJVitRb0p1M1dEZ1BNYUY0S0U5WUtLQ1dGdGtLU3NlakVtcTZJNnFs?=
- =?utf-8?Q?8R8bVJudMRZx3liMuM?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsFNwboX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64F901F000D9;
+	Fri, 18 Dec 2026 07:48:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797580108;
+	bh=E1tZ583sHL2qkzo/nQERAROzFikYk0123/qEGudnrTY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KsFNwboXII/apbYvJoR4P8th4JRdRpw8+irZTkkm53dlnpC/QxjoJ+JjmLmv8QYHj
+	 RfL9zEpWMOcJINUUdN8QgM38x6g0qeAj2gEUgNURV878Aw2CbFoVXaq/O1yoVOWuLm
+	 2jGKGlBbeLB7yjbYz+7faoRUttU9gIRc8sW584bbUqu2ZQvvUyWSKh5scZZwYJSbGn
+	 WhrGD0jMgkisLvK7s1fIKZC9U5KXZTexRzp/WUXJ8iAxcBgtWYLBfspg1suuYS0IKl
+	 wfDZVQ55qB0b477FqgFm57rXiQpqCjzqI/0Q7cGmh6o7FM8J3TOjHysvLsfZ0p4aW1
+	 hEqTFPVXF2lOQ==
+Message-ID: <sashiko-outbox-276947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] fuse: propagate SB_RDONLY and SB_SYNCHRONOUS to
+ submounts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anh Nguyen Hoang" <anhnh.4work@gmail.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261218-kbug-l1979-v1-1-71a7b25d0499@gmail.com>
+References: <20261218-kbug-l1979-v1-1-71a7b25d0499@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -164,88 +61,32 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB6806.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a0e9bb28-9d6c-4813-a65a-08df5cd9a3dc
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 07:36:33.6194
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Qa1v3n6AyDfUjSWJijEIL3XMi8gLzBZ6C2oxFSlaU+7Q1EIVley23GoSi3XIpfgOs4oevMfuK7kqh7M5b32ocQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5859
+Date: Fri, 18 Dec 2026 07:48:27 +0000
 
-DQoNCj4gRnJvbTogS2VpaWNoaSBXYXRhbmFiZSA8a2VpaWNoaXdAZ29vZ2xlLmNvbT4NCj4gU2Vu
-dDogMTggRGVjZW1iZXIgMjAyNiAxMDoxMiBBTQ0KPiANCj4gSGkgUGFyYXYsDQo+IA0KPiBPbiBU
-aHUsIERlYyAxNywgMjAyNiBhdCA2OjQy4oCvUE0gUGFyYXYgUGFuZGl0IDxwYXJhdkBudmlkaWEu
-Y29tPiB3cm90ZToNCj4gPg0KPiA+IEhpIEtlaWljaGksDQo+ID4NCj4gPiA+IEZyb206IEtlaWlj
-aGkgV2F0YW5hYmUgPGtlaWljaGl3QGdvb2dsZS5jb20+DQo+ID4gPiBTZW50OiAwOSBEZWNlbWJl
-ciAyMDI2IDEwOjE1IFBNDQo+ID4gPg0KPiA+ID4gSGkgZXZlcnlvbmUsDQo+ID4gPg0KPiA+ID4g
-V2UgYXJlIGFubm91bmNpbmcgbGVhbi12aXJ0aW8gWzFdLCBhbiBvcGVuLXNvdXJjZSwgZXhlY3V0
-YWJsZSBMZWFuIDQNCj4gPiA+IHNwZWNpZmljYXRpb24gb2YgT0FTSVMgVklSVElPIDEuNCBDUzAx
-LiBJdCBjdXJyZW50bHkgY292ZXJzDQo+ID4gPiBTcGxpdC9QYWNrZWQgdmlydHF1ZXVlcywgTW9k
-ZXJuIFBDSS9NTUlPIHRyYW5zcG9ydHMsIGFuZA0KPiA+ID4gQ29uc29sZS9FbnRyb3B5IGRldmlj
-ZXMsIGFuZCB3ZSBwbGFuIHRvIGV4cGFuZCBjb3ZlcmFnZSBnb2luZyBmb3J3YXJkLg0KPiA+ID4g
-V2UgYWxzbyBwdWJsaXNoIGEgc2lkZS1ieS1zaWRlIEhUTUwgdmlld2VyIFsyXSBtYXBwaW5nIHRo
-ZSBPQVNJUyB0ZXh0DQo+ID4gPiB0byBMZWFuIChubyBMZWFuIGluc3RhbGxhdGlvbiByZXF1aXJl
-ZCk6DQo+ID4gPg0KPiA+ID4gUmVwbzogICBodHRwczovL2dpdGh1Yi5jb20vZ29vZ2xlL2xlYW4t
-dmlydGlvDQo+ID4gPiBWaWV3ZXI6IGh0dHBzOi8vZ29vZ2xlLmdpdGh1Yi5pby9sZWFuLXZpcnRp
-by8NCj4gPiA+DQo+ID4gPiBXZSBzZWUgdGhyZWUgbWFpbiBiZW5lZml0cyB0byB0aGlzIGFwcHJv
-YWNoOg0KPiA+ID4NCj4gPiA+IDEuIEltcHJvdmluZyBzcGVjIGNsYXJpdHkgYW5kIGNvcnJlY3Ru
-ZXNzIHRocm91Z2ggZm9ybWFsaXphdGlvbg0KPiA+ID4gICAgRm9ybWFsaXppbmcgdGhlIE9BU0lT
-IHRleHQgaW4gTGVhbiBzdXJmYWNlZCAyNiBhbWJpZ3VpdGllcywNCj4gPiA+ICAgIG9taXNzaW9u
-cywgYW5kIHNwZWMgYnVncyBbM10gLS0gZm9yIGV4YW1wbGUsIGEgbWlzc2luZyByZWFkIGJhcnJp
-ZXINCj4gPiA+ICAgIGluIHRoZSBTcGxpdCB1c2VkLXJpbmcgY29uc3VtZXIgcHNldWRvY29kZSAo
-wqcyLjcuOC4zIC8gwqcyLjcuMTQpLiBXZQ0KPiA+ID4gICAgYXJlIGhhcHB5IHRvIGRpc2N1c3Mg
-dGhlbSBoZXJlIGFuZCBhbHNvIHBsYW4gdG8gdXBzdHJlYW0NCj4gPiA+ICAgIGNsYXJpZmljYXRp
-b24gcHJvcG9zYWxzIHRvIHZpcnRpby1jb21tZW50QC4gUHJvdmluZyB0aGVvcmVtcyBhbmQNCj4g
-PiA+ICAgIHdpdG5lc3NlcyBvdmVyIHRoZSBmb3JtYWxpemF0aW9uIGZ1cnRoZXIgc2hvd3MgdGhh
-dCwgYXQgdGhlIHNwZWMNCj4gPiA+ICAgIGxldmVsLCB0aGUgcnVsZXMgYXJlIG11dHVhbGx5IGNv
-bnNpc3RlbnQgb25jZSB0aG9zZSBpc3N1ZXMgYXJlDQo+ID4gPiAgICByZXNvbHZlZC4NCj4gPiA+
-DQo+ID4gPiAyLiBGb3JtYWwgdmVyaWZpY2F0aW9uIG9mIGltcGxlbWVudGF0aW9ucyAoV0lQKQ0K
-PiA+ID4gICAgVXNpbmcgQWVuZWFzIFs0XSB0byB0cmFuc2xhdGUgUnVzdCB0byBMZWFuIDQsIHdl
-IGFyZSB2ZXJpZnlpbmcgYm90aA0KPiA+ID4gICAgYSBndWVzdCBkcml2ZXIgKHZpcnRpby1kcml2
-ZXJzIFs1XSkgYW5kIGEgVk1NIChjcm9zdm0gWzZdKS4gQmV5b25kDQo+ID4gPiAgICBzcGVjIGNv
-bmZvcm1hbmNlLCB3ZSBhaW0gdG8gcHJvdmUgc2FmZXR5IHVuZGVyIGFkdmVyc2FyaWFsIHBlZXJz
-Og0KPiA+ID4gICAgZS5nLiwgdGhhdCBhIFZNTSBzdGF5cyBzYWZlIGFnYWluc3QgYSBtYWxpY2lv
-dXMgZ3Vlc3QgKHN1Y2ggYXMNCj4gPiA+ICAgIHBhbmljLWZyZWVkb20gYW5kIHRlcm1pbmF0aW9u
-LCBkZXBlbmRpbmcgb24gdGhlIFZNTSBhbmQgdmVyaWZpZXIpLA0KPiA+ID4gICAgYXMgd2VsbCBh
-cyBkcml2ZXIgc2FmZXR5IHVuZGVyIGFuIHVudHJ1c3RlZCBob3N0Lg0KPiA+ID4NCj4gPiA+IDMu
-IFVzaW5nIHRoZSBzcGVjIGFzIGFuIGV4ZWN1dGFibGUgb3JhY2xlDQo+ID4gPiAgICBCZWNhdXNl
-IHRoZSBMZWFuIHNwZWMgaXMgZXhlY3V0YWJsZSwgaXQgY29tcGlsZXMgaW50byBhIHN0YW5kYWxv
-bmUNCj4gPiA+ICAgIG9yYWNsZSBmb3IgZGlmZmVyZW50aWFsIHRlc3RpbmcuIFRoZSByZXBvIGlu
-Y2x1ZGVzIGEgbGlnaHR3ZWlnaHQgQzk5DQo+ID4gPiAgICB0cmFjZSByZWNvcmRlciBhbmQgb2Zm
-bGluZSBhdWRpdG9yICh3aXRoIGEgUUVNVSB3YWxrdGhyb3VnaCBbN10sIGFuZA0KPiA+ID4gICAg
-bm8gTGVhbiBsaW5rYWdlIGluIHRoZSBWTU0vZGV2aWNlIHVuZGVyIHRlc3QpLiBXaGlsZSBleGlz
-dGluZw0KPiA+ID4gICAgZnV6emluZyBtb3N0bHkgdGFyZ2V0cyBjcmFzaGVzLCB0aGlzIGFsc28g
-Y2F0Y2hlcyBzdWJ0bGVyIHNwZWMNCj4gPiA+ICAgIHZpb2xhdGlvbnMuIEl0IGNvbXBsZW1lbnRz
-IGZyYW1ld29ya3MgbGlrZSB2aXJ0aW8tdmlsbGFpbiBbOF07DQo+ID4gPiAgICBydW5uaW5nIGl0
-cyBpbi1zY29wZSB0ZXN0cyBhZ2FpbnN0IGxlYW4tdmlydGlvIGhlbHBlZCBjcm9zcy12YWxpZGF0
-ZQ0KPiA+ID4gICAgYm90aCB0aGUgc3BlYyBhbmQgYSBmZXcgZWRnZS1jYXNlIHRlc3QgYXNzdW1w
-dGlvbnMuDQo+ID4gPg0KPiA+ID4NCj4gPiA+IFdlIGhhdmUgYWxzbyBydW4gcHJlbGltaW5hcnkg
-dGVzdHMgYWdhaW5zdCBzZXZlcmFsIG9wZW4tc291cmNlIFZNTXMgYW5kDQo+ID4gPiBndWVzdCBk
-cml2ZXJzLiBXZSBoYXZlIHN0YXJ0ZWQgcmVwb3J0aW5nIHRoZSBpc3N1ZXMgd2UgZm91bmQgYW5k
-IHdpbGwNCj4gPiA+IGNvbnRpbnVlIHJlcG9ydGluZyB0aGUgcmVzdCB0byBlYWNoIHByb2plY3Qg
-YXMgd2UgZ28uDQo+ID4gPg0KPiA+ID4gRmVlZGJhY2sgaXMgdmVyeSB3ZWxjb21lIQ0KPiA+ID4N
-Cj4gPiBJbmRlZWQsIGFuIGludGVyZXN0aW5nIHByb2plY3QgZm9yIHVzIHRvby4NCj4gPiBUaGUg
-bWFpbiBwYXJ0IG1pc3NpbmcgaXMgZGV2aWNlIHR5cGUgc3BlY2lmaWNhdGlvbiB2YWxpZGF0aW9u
-LCBzdWNoIGFzIGZvciB2aXJ0aW8gbmV0LCBibGssIGNvbnNvbGUuDQo+ID4gQW55IHBsYW5zIHRv
-IGV4dGVuZCB0aGUgcHJvamVjdCBmb3IgdGhvc2UgZXh0ZW5zaW9ucz8NCj4gPiBXb3VsZCBpdCBi
-ZSBvZiB5b3VyIGludGVyZXN0IHRvIGFjY2VwdCBjb250cmlidXRpb25zIG9mIHN1Y2ggZXh0ZW5z
-aW9uPw0KPiANCj4gVGhhbmtzIGZvciB0aGUgaW50ZXJlc3QhDQo+IA0KPiBZZXMgdG8gYm90aC4N
-Cj4gDQo+IEluIHRoZSBjdXJyZW50IHZlcnNpb24sIHdlIGhhdmUgYWxyZWFkeSBmb3JtYWxpemVk
-IHRoZSBjb25zb2xlIGFuZA0KPiBlbnRyb3B5IChybmcpIGRldmljZXMgYXMgc3RhcnRpbmcgcG9p
-bnRzLiANCkkgbWlzc2VkIHRoZSBjb25zb2xlIGRldmljZSBwcmVzZW5jZS4NClRoaXMgaXMgZ29v
-ZC4NCg0KIA0KPiBXZSB3b3VsZCBhbHNvIHZlcnkgbXVjaCB3ZWxjb21lIGV4dGVybmFsIGNvbnRy
-aWJ1dGlvbnMsIHdoZXRoZXIgZm9yIG5ldw0KPiBkZXZpY2Ugc3BlY2lmaWNhdGlvbnMsIGRldmlj
-ZS1sZXZlbCBjb25mb3JtYW5jZSBjaGVja3MsIG9yIGltcHJvdmVtZW50cw0KPiB0byB0aGUgZXhp
-c3RpbmcgbGF5ZXJzIGFuZCB0b29saW5nLiBDb250cmlidXRpb24gZ3VpZGVsaW5lcyBhbmQNCj4g
-dmVyaWZpY2F0aW9uIGNoZWNrcyBhcmUgZG9jdW1lbnRlZCBpbiBDT05UUklCVVRJTkcubWQgb24g
-R2l0SHViLCBhbmQgd2UNCj4gYXJlIGhhcHB5IHRvIGNvbGxhYm9yYXRlIG9uIHRoZSBkZXNpZ24g
-b3IgcmV2aWV3IFBScy4NCkNvb2wuIHdpbGwgZXhwbG9yZSB0aGlzLg0KDQpbLi5dDQo+IElmIHlv
-dSBoYXZlIHNwZWNpZmljIGRldmljZSB0eXBlcyBvciBzcGVjIGV4dGVuc2lvbnMgaW4gbWluZCB0
-aGF0IHlvdQ0KPiB3b3VsZCBiZSBpbnRlcmVzdGVkIGluIHByaW9yaXRpemluZyBvciBjb250cmli
-dXRpbmcgdG8sIHdlJ2QgbG92ZSB0bw0KPiBoZWFyIGFib3V0IHRoZW0uDQp2aXJ0aW8gbmV0IGlz
-IG9mIGludGVyZXN0IGR1ZSB0byBpdHMgZXh0ZW5zaXZlIHVzYWdlIGFuZCB2YXJpYXRpb25zIGR1
-ZSB0byB2aXJ0aW9fbmV0X2hkciBvcHRpb25zLg0K
+> From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+>=20
+> Submount superblocks are created from an fs_context with no sb_flags,
+> and fuse_fill_super_submount() copies only SB_POSIXACL from the parent
+> superblock. So the "ro" and "sync" options of a virtiofs mount are lost
+> on the superblock of an automounted FUSE_ATTR_SUBMOUNT directory
+> (e.g. a virtiofs export containing another host mount):
+>=20
+>  - with -o sync, writes below the submount are not followed by
+>    FUSE_FSYNC as they are on the root mount;
+>  - a submount of a read-only superblock is writable unless the parent
+>    mount is read-only as well: automounts inherit the mount flags of
+>    the parent mount, but not the flags of its superblock.
+>=20
+> Copy SB_RDONLY and SB_SYNCHRONOUS from the parent superblock too. NFS
+> [ ... ]
+>=20
+> Found by a static analysis tool.
+>=20
+> Fixes: bf109c64040f ("fuse: implement crossmounts")
+> Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
+Sashiko has reviewed this patch and found no issues.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-kbug-l1979=
+-v1-1-71a7b25d0499@gmail.com?part=3D1
