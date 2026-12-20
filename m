@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808635;
-	b=4qJ2vaQJCfX+dIcWMtucZn0MdECtq5uvDmeXW7JtXPM/vokHY4ZLYLg6pbwnUeZR67eo
-	 werHKV3PRPdqAtOoTMx8zAgmCYF3/f2T81SQBYNuWGiRa09IlniBnu5umR78R6fixzAAp
-	 /XwLkVej00LS0FE4WH2Shn2KotT0YsvjTKL/IgvelFcy64GAi8zhmJxhEE2c4x7Z2Q0Qg
-	 SHwn2CiyYZUqUAOUjK8ysv6QCaBNLQOC4fe7Y2iX41jnm8Mp/9NBrpl0C3Hf4LURQ2sMG
-	 CbK4+i4MBZFRbAZgEeyWtqrGjgq+qDaqU07pIYw7dkm/znsR946a4FQDPurjhdwtejA==
+	t=1797808650;
+	b=rMaG1/X7CwnpYRippYtK+BjSrWRMa+Nx1YvSiBfdOQ6vJbashmoL2cJSGNOQwd8Wbrra
+	 SpX1iFhh4mMPJG/twtD2RbmADPGM3VucptZRNQtjjzSx8uOy9EQlNNaLOgn5r89uQbFXE
+	 eYx8AYAxpUr6TLW87DpsCDXEEarZLlWGXJzAZowo48Elgj/ydz2t9vXPclN4Q74gpCZbI
+	 I7YIKsy2o4fIEmMXu4X86/YcLtK8ZVpDXeckIsjqu9CB0X+dlwXaFlnbJOg4alWvbtOJm
+	 csM3JTqrvjzQ0G8U1RVZCfbeyStvUz92/+RRuSmIoVn0MLvqQ6URE6cyXZNka9lC1Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CXhEKzeP9aorQMvv4wJvt+pPJx1sT1voJurEF5YqksU=;
-	b=lzn8jiSiZkkJcr7pISC+Hxae++Sqa8qVvBdswHzqCVHUm+JYTkv3TmxQrfD8edlal7EL
-	 8D74UK3T4qIQO9KXZBN4W3Mb1aK1jAaF7MjyOnGRBG9HhHkFXTwDCU1zhI18SqnUHLwAa
-	 wcGcP9otcwd86JKaOb3/gqWeXLlhvRomPg3Ohh+yF+TZzv4Sw2ey2hxOZzEys1GDsEQwh
-	 ssQBIPoRNEMgdEy9oO34RqbtdUBKKSBgsoO1njeca1I8OUydO40K/9YdxzLV/p1/qehHD
-	 K5+H1+nsE3E1qeXyqIA3OjJsSx9jmdM7duTtaM/3kbDUUJ2tCc3nvSb4mkAOcwJYazQ==
+	bh=qrnSs2cJR1B+hqq6gb7ofFqA51SoiY10+3Ly2Sb6b/Q=;
+	b=uPkZANeB/U3yk7b7oDa809m0M4X6+zy1WDDibnvhdI4YIKZJ7cPjvLhTr0vdlCAB59zl
+	 c0DmuSZM7eYWoZqUG8eKXy3yo5CQKhFryjRSnA4Le0k7gddUYtAzTq0PQlZKywqCbmuCZ
+	 /YN8qp6t+s18/nm9oKwsasNLwy11zTfvGdTjpdOUK0mdRYKzTHiM+ujTUmCXOSH+A2TVy
+	 tAlwpi7ZLCRf468vkiFWyhJALpKDTGBeihVtO4PobFkgFQ+IHmpC1W6Ry74J6gIXWVoZu
+	 4XssxSFWJK4WE2uenht3pC1z/OhGjE4jyD9gPjQ9DWNH+80wpZSCm8utBPnnpkI1duw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/Vo0EoP";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgV0DyuO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DA8606A332;
-	Sun, 20 Dec 2026 23:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FD4606A31A;
+	Sun, 20 Dec 2026 23:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/Vo0EoP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF3B1F000DC;
-	Sun, 20 Dec 2026 23:17:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgV0DyuO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1093D1F000DB;
+	Sun, 20 Dec 2026 23:17:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808635;
-	bh=CXhEKzeP9aorQMvv4wJvt+pPJx1sT1voJurEF5YqksU=;
+	s=k20260515; t=1797808649;
+	bh=qrnSs2cJR1B+hqq6gb7ofFqA51SoiY10+3Ly2Sb6b/Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K/Vo0EoPa65i7F4WBWqbMhqdazuBAdGkepF5W0GcKgYfKTrm2sroxQiIY2sZFFhI3
-	 rfarmf2yKqhOVR7C2vEwTXkCOFGg8ZpoXO99f3yymCFSi3gK2OqnB3KiBXotEocajQ
-	 kRF/IzJ1N2Nq3BVIxOxEG/bBMIjk+Osc/akatN7S0tc5oQJYT9OpLrIjGeT8MlRLmb
-	 IzNxJDK28xdkXXLbbpkMA1ALBZIy9u8bm0f4vjDtm3jsb2M2j2dpTgXOTU72fJHvyw
-	 2LcWPDFpjKSOTi+weBjlbf31mG/sXox0KyJVJh98Hr6ySqvcp4p92o3qgqbmAeBBUT
-	 Jqzmt/mV7f1Bg==
+	b=RgV0DyuOrC1lA7nXUJc6EcDbo+9P1FisjJmZizcR3MaQ5oZh9RvE/zBKyv2SQOt/7
+	 Az9ZYaGIHm9lZmm/72tO+acpCXKNF4Ak7A5cvLgoewQd0BECiRfwZnDZhyPhXZu8bL
+	 TngDchRlmH/rTEKo/USdZ/4M3F+TuXZOmcbPwoabnHaj9EU0TDgZ0f3CIa258U2fa1
+	 QKKbCVmnVrOe0YEEXegZSdxz6Z7hFud3mv1BwXOxMTXACeu8ICBZ2azkscSxqDQooP
+	 UWiHjWW9hxXTk6dlon4/KEJ3JhZcxCfjtVj1pzmXuC+f8gtF7Wtk4ZUlgm/knJG5Ic
+	 hdYfZj0exlKrA==
 From: Danilo Krummrich <dakr@kernel.org>
 To: gregkh@linuxfoundation.org,
 	rafael@kernel.org,
@@ -78,9 +78,9 @@ Cc: driver-core@lists.linux.dev,
 	netdev@vger.kernel.org,
 	xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 07/10] xen/pciback: Allow untainted use of driver_override
-Date: Mon, 21 Dec 2026 00:15:51 +0100
-Message-ID: <20261220231616.2142382-8-dakr@kernel.org>
+Subject: [PATCH 09/10] driver core: Add device_driver_override_excludes()
+Date: Mon, 21 Dec 2026 00:15:53 +0100
+Message-ID: <20261220231616.2142382-10-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
@@ -95,33 +95,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit b057878b2aad ("xen/pciback: support driver_override") added
-support for binding a PCI device to pciback via driver_override without
-first writing its PCI address to new_slot.
+SPI's new_device interface sets driver_override even when the named
+driver already matches the device. In that case the SPI core only needs
+to know whether the override names a different driver.
 
-Since pciback did not opt in, pci_match_device() now rejects the
-override by default before pcistub_probe() can check it.
+device_match_driver_override() returns zero both when the override names
+a different driver and when the driver core denies a matching override.
 
-Set .support_driver_override to restore this binding path.
+Factor the name comparison out into __device_match_driver_override() and
+use it to implement device_driver_override_excludes(). Keep the new
+helper unexported and leave enforcement of the override policy to
+device_match_driver_override().
 
-Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/xen/xen-pciback/pci_stub.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/base/bus.c     | 72 +++++++++++++++++++++++++++++-------------
+ include/linux/device.h |  2 ++
+ 2 files changed, 52 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/xen/xen-pciback/pci_stub.c b/drivers/xen/xen-pciback/pci_stub.c
-index d1a335233aab..177f018cf9c1 100644
---- a/drivers/xen/xen-pciback/pci_stub.c
-+++ b/drivers/xen/xen-pciback/pci_stub.c
-@@ -1047,6 +1047,7 @@ static struct pci_driver xen_pcibk_pci_driver = {
- 	.probe = pcistub_probe,
- 	.remove = pcistub_remove,
- 	.err_handler = &xen_pcibk_error_handler,
-+	.driver.support_driver_override = true,
- };
+diff --git a/drivers/base/bus.c b/drivers/base/bus.c
+index 39de680f729c..4f02b9864b1f 100644
+--- a/drivers/base/bus.c
++++ b/drivers/base/bus.c
+@@ -615,6 +615,34 @@ static int __init allow_driver_override_setup(char *str)
+ }
+ __setup("allow_driver_override", allow_driver_override_setup);
  
- static inline int str_to_slot(const char *buf, int *domain, int *bus,
++static int __device_match_driver_override(struct device *dev,
++					  const struct device_driver *drv)
++{
++	guard(spinlock)(&dev->driver_override.lock);
++
++	if (!dev->driver_override.name)
++		return -1;
++
++	return streq(dev->driver_override.name, drv->name);
++}
++
++/**
++ * device_driver_override_excludes() - Check if driver_override excludes a driver
++ * @dev: device to check
++ * @drv: driver that matches @dev without an override
++ *
++ * Use this only to filter drivers that already match under normal bus
++ * matching rules. To match a driver based on driver_override, buses must
++ * use device_match_driver_override(), which enforces the override policy.
++ *
++ * Return: %true if driver_override names a different driver, %false otherwise.
++ */
++bool device_driver_override_excludes(struct device *dev,
++				     const struct device_driver *drv)
++{
++	return __device_match_driver_override(dev, drv) == 0;
++}
++
+ /**
+  * device_match_driver_override() - Match a driver against the device's driver_override.
+  * @dev: device to check
+@@ -627,31 +655,31 @@ __setup("allow_driver_override", allow_driver_override_setup);
+ int device_match_driver_override(struct device *dev,
+ 				 const struct device_driver *drv)
+ {
+-	guard(spinlock)(&dev->driver_override.lock);
+-	if (dev->driver_override.name) {
+-		int ret = !strcmp(dev->driver_override.name, drv->name);
+-
+-		if (ret && !drv->support_driver_override) {
+-			if (allow_driver_override) {
+-				add_taint_module(drv->owner,
+-						 TAINT_DRIVER_OVERRIDE, LOCKDEP_STILL_OK);
+-			} else {
+-				/*
+-				 * If you hit this warning and you need to
+-				 * quickly workaround this check, boot with
+-				 * allow_driver_override on the kernel
+-				 * commandline. The right fix is to set the
+-				 * driver's .support_driver_override property.
+-				 */
+-				dev_warn(dev, "Denied matching to %s via driver override.\n",
+-					 drv->name);
+-				return 0;
+-			}
+-		}
++	int ret;
+ 
++	ret = __device_match_driver_override(dev, drv);
++	if (ret <= 0)
+ 		return ret;
++
++	if (!drv->support_driver_override) {
++		if (allow_driver_override) {
++			add_taint_module(drv->owner,
++					 TAINT_DRIVER_OVERRIDE, LOCKDEP_STILL_OK);
++		} else {
++			/*
++			 * If you hit this warning and you need to
++			 * quickly workaround this check, boot with
++			 * allow_driver_override on the kernel
++			 * commandline. The right fix is to set the
++			 * driver's .support_driver_override property.
++			 */
++			dev_warn(dev, "Denied matching to %s via driver override.\n",
++				 drv->name);
++			return 0;
++		}
+ 	}
+-	return -1;
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(device_match_driver_override);
+ 
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 05413c1a9454..157077fd0f6e 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -907,6 +907,8 @@ static inline bool device_has_driver_override(struct device *dev)
+ 	return !!dev->driver_override.name;
+ }
+ 
++bool device_driver_override_excludes(struct device *dev,
++				     const struct device_driver *drv);
+ int device_match_driver_override(struct device *dev,
+ 				 const struct device_driver *drv);
+ 
 -- 
 2.56.1
 
