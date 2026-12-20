@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787193;
-	b=ey1QrVCrph6/B0KBNlVWHekj0qDpAuw53dHTD9oCtx1kJFf0gVupftWF/VtjDoVXnlme
-	 5t3HIrFXcbp8iXFin2A4FAtkFsIQkTof1mJoDnfyyU+vjNpsfatmp8kHJPzMxx1cag2fK
-	 IVBR4uw+KaHFJIVeXF5qmr0Slg4qDXUL8UfHYgZdjU1SkzNX0dh0ToEyew7ZWmHCuhxNr
-	 oiDl+1ssbTJyukZBn1xGiCPM0w399w+WuKvpEWadS/Y3wyrFzini8hLxOSGKZgpjFKrS3
-	 XUDYiGZ/nJDK4xWmIclGNcV/HXbJ9x2VGJe1D0vRpivzy2sKHYqhes3kliMYXzqiIaw==
+	t=1797787198;
+	b=ifLT0RQ8C4X40o5BplGMwnLH0Nfa8IrVmdwh2HEE0hDVdx73iuOtMM7UrtOdIPT8eLy7
+	 YmLXIXZ27+qDO+Y009u5qqxXyfzq9Aa37GXl13ZXnZfUQLbXR8cKVxdKF4wScxXOj+Kxg
+	 wHExOc6Yq0xP5CezYczLaRE01c6Z0kGZSV1TBpwDoyQ+sk18wAuLPFaRZMzHMn0hT0lP2
+	 72mr6V6+oj5QkT3McpbrDCdGRnnWm8Ul5rt+pWq7CAYMy4SW+Wj6fUXfrd70MW5FipbUh
+	 ZOfE9/8BjU9OKt6NX+9/risIpC+v4bTSimjflWpeW4N2VEVbmjFPBeRwvSoiR3LCZ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787198;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=fILP2TBMulDabN6BTYlb2k7GlMW2P96qnjLWfv9xt20=;
-	b=ySFO5BkYYxor1bDm5D32Yb4SwkgWhHiXuVmeVhRBOpuBiALzHz3KSXgbqB7Umh96U+Zi
-	 ioFJVt5BnNpUX57+DJTzAWbjNZ1xE8/3BL7b3Y7+DRjIX1O6/kAtXNjY5k1qqjpEbU7dh
-	 22oefh/Bwj50BJD5GHe6gmJCRzJLd9AmWoigHaXKRPmKdufqCQ/OFNj+qAHihpBVnbabi
-	 25NCH0gnhoJGxf8+KIhxHtj1BqdCq1xWHrUHafeiTMjxXmG/3hy+ITyn5P3gddaXgZnAL
-	 Lo2wrgfdxBBBiMLs8hmhjB+hJH/saE+sgoD4VOk7dxFtHzN87pe0RMZlWRbP312zoyw==
+	bh=FkM3nfJh19H7l/ejcm8zp7eEd+Oj/l5Ubj4tOv5FpW4=;
+	b=mSh5dAPAU38cnBEVCXeFI+VVQSJTjZQTpGiqcpLJvAGX4Q5lqwS9Yg+JX32DWyiq+JJR
+	 9XVD7G4prrOCAqdaCo/OeqBHvTlV6uh1bDEuAzYecrI/1vtZPi9Uszy9AkE4mkNMdt38T
+	 50X9uecPJEM4jwN//E9EUa7QCTGs0LLkRoIz8C6g8DftipBw9EN7YoLI4KIH9tVbOkeKL
+	 egugfnCdPClqvsbDspQ83GLtygVAdVVVTbmbK6z1yLZpX5dw8TFYl9vW/6UgYSw6dt2XN
+	 eS6BLxxEFtnizD7yyb0fAxhzff1cV1UBSRH0fb8FELn1HrN6vVtjuPicJUBv3Z5lzUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5QhJEKT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzlOlFUY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA58606A337;
-	Sun, 20 Dec 2026 17:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEC4606A333;
+	Sun, 20 Dec 2026 17:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y5QhJEKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426A51F000DD;
-	Sun, 20 Dec 2026 17:19:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzlOlFUY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33F41F00AEE;
+	Sun, 20 Dec 2026 17:19:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787193;
-	bh=fILP2TBMulDabN6BTYlb2k7GlMW2P96qnjLWfv9xt20=;
+	s=k20260515; t=1797787198;
+	bh=FkM3nfJh19H7l/ejcm8zp7eEd+Oj/l5Ubj4tOv5FpW4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Y5QhJEKTgeZIDJQFlUkeodlLdQ24JvZ/ze/oyUH5NB+JOl4HlYUHxSM0csDwsuz5p
-	 oVtpl8Axr0fHv7TWMplcSnJq3U2nWi9Hhq0zeoyWmCGPNbu+sNi//8XGS5hWNNH92u
-	 8rIVNSa/cChmRLF/gcctAwqrnFFcqjcXkPigxf8iwdmE5uEHtamThen35z/9jr26BY
-	 oKQ775JnZDvJHH8R4h3T56EM/KfPkJ+YTzbDbWH2Ftm8YHNFcFMXQ0ZqXVhuma6q38
-	 B/dSy3rJrY/qAZWyTm4aKb7mGEXlmvHQJ+TQGnoHNAKy9oMVY6ftUNTey/be9gK8Wy
-	 g327CFQOoYHAw==
+	b=dzlOlFUYfDcjRcEAM+Ddf4dxz8QrvWHiyigLP98SxzY/z1XCxu9CrzSsOHA+nV6YC
+	 52FybxwbQ0E7YeI7jdYWCW7oeUdcPqFMaJzs/ZlCV2eYCdES3qvKS2aGnQ476cJCPN
+	 HBD0n3CdE44kjymGsJpSAXIx+TyPcYYAzsJmbaRq+jZkb3FNFX4FawJQCak6DKfHkZ
+	 zwc0OsXhHqpttjU6LbdywmQT/jVYx1pCpjlABydA+LhYRssz5kriKw1os3cuHC05g0
+	 QEB6HawRWXaVMkhSFwDrpok4UKlCCH8fWTr6W1XkJLYjuBRdiVcLgz9GYbILhmdJCY
+	 VO8sOOCoFeqDg==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:22 -0600
-Subject: [PATCH v4 06/14] drm/nouveau: report the device type
+Date: Sun, 20 Dec 2026 11:19:23 -0600
+Subject: [PATCH v4 07/14] drm/vmwgfx: report the device type
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -53,8 +53,8 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261220-amd-staging-drm-next-v4-6-969a3be6e3e1@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261220-amd-staging-drm-next-v4-7-969a3be6e3e1@kernel.org>
 References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -97,37 +97,26 @@ Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>,
 X-Mailer: b4 0.16.0
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports whether the device is discrete.
-Chipset-integrated (IGP) and Tegra (SOC) devices, as reported in the
-NVIF platform, are integrated.
+dev_type sysfs attribute reports the device as virtual.
 
-Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/nouveau/nouveau_drm.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_drm.c b/drivers/gpu/drm/nouveau/nouveau_drm.c
-index 30311688618cc..3b0ec9b104793 100644
---- a/drivers/gpu/drm/nouveau/nouveau_drm.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_drm.c
-@@ -695,6 +695,16 @@ nouveau_drm_device_init(struct nouveau_drm *drm)
- 		pm_runtime_put(dev->dev);
- 	}
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+index 0f101aedb49a0..6f356899c3796 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_drv.c
+@@ -1643,6 +1643,8 @@ static int vmw_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (ret)
+ 		goto out_error;
  
-+	switch (drm->client.device.info.platform) {
-+	case NV_DEVICE_INFO_V0_IGP:
-+	case NV_DEVICE_INFO_V0_SOC:
-+		drm_dev_set_type(drm->dev, DRM_DEV_TYPE_INTEGRATED);
-+		break;
-+	default:
-+		drm_dev_set_type(drm->dev, DRM_DEV_TYPE_DISCRETE);
-+		break;
-+	}
++	drm_dev_set_type(&vmw->drm, DRM_DEV_TYPE_VIRTUAL);
 +
- 	ret = drm_dev_register(drm->dev, 0);
- 	if (ret) {
- 		nouveau_drm_device_fini(drm);
+ 	ret = drm_dev_register(&vmw->drm, 0);
+ 	if (ret)
+ 		goto out_unload;
 
 -- 
 2.53.0
