@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787207;
-	b=kwAK+wqNiXA+Hagw4c9SuUCNqzMNW/FOn/o07akO7yYnmdIvfaFxcv8dMbl1nw1xCST5
-	 ms7I+hLlE/en9myg+gHXtGggR8U/GzxyO5GGy4ve+eGF7L82GZ+newYvTbc4xJmu9kUHd
-	 xDuP49tEbTnnpG+kdfhvawn5Om8JWj+GKWgOjvx45G4kFWMSdpPXvCZQ90DoY2GLxJMPr
-	 JfgwyqhjEG3ptfSd/EhnI3zz2YzAAT2yfEzyT2a2JsNwfH58qfVDefRBLUBde3qnECW26
-	 OaKvG9zAttKfGqByw1fzv5P4cwL7sWtdQqGkUYlHxGDbu15I5TRMKS0tul9hOYesgmA==
+	t=1797787203;
+	b=ahzLGVM3C5G3BbP0DpsVYIZEXeUasSiDMltxeiUtBFcUxvroJpjaUdJU6TB41MGr3Tiu
+	 iM3OrkHKPBPQM0udt8ug4QGhHDEXmxOWZrJ9O7CrpmhPQpS3LMgV+9EpO6REJ/fbm6rNV
+	 oilfVHkLVZk9Rdma+lm6R6vu629oyygPOhAjF6WOXi5HWuACOXESM2XAIapo6ao94AlJY
+	 IetL0LOjEFZcJRcs1FWOpmAV0rhZphNOudQYCwMB4OBPO+aN+Hk7Y8nMuHcMHm+U+6TaG
+	 vxPcq9vAezztw2Le07KXTwJ4mHZavBHj9M1sWHiP6BkAn01gdkDMZpjaGnBa4RPgV5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787203;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=X8zSsKaTbWQD39cfL+l+b61DqyUTAeHI1RKxqHYXgJo=;
-	b=iC3fKIO8U0UFYHtvpz9uitF02rTSIOVF4qA9hYz6PdtRodalIp55+ojDUCPYFEvVgQEi
-	 q6h8rSZgCohQuHLXMu3Ba18nba7tli4JDjtpYjioJzwQeTdJfF5gMkfYV69Zy8QYulSlS
-	 t0zajhVNRG06s9rIYprg306HnxJ1V3uGipOj14mTGxsec2cNYUy17Z15yHkINhYfY69sr
-	 z2gJGdYyJVYIvKo5+7ZDrBzj1DXA+MnCCPte1f7DwNd6a0/69O4NCGDkdMSB3OTZ5AKI0
-	 opKZgfRYyyxP6IH+34rFXj7lErQALezfcRL0QCevsRDbDoA12ox9tlPfxMlo1uXx6jw==
+	bh=7w5eTI/FBD4d0sApcBmR5ZUeuI91xud7GjgeDQSdAgQ=;
+	b=sypFfQ3bMZ9eCmu+Z1gMuLx97ZTPR1XoLLXvhX1buZSOkDcgHQe9dbteuqKTu2tEUidU
+	 DUOa+fos4PCohJK+1ErUW7uBFTqHe6KaX25KtMmlopoKXn2RNlJJNhioAOWQ3tAjRv1h3
+	 4GKbDXo4x7j5G2hi3JluPUtSuqZ3b2hoEwrk2E/qSLnHYPLVJ/yaUjDFrvpIw8pO6dMEk
+	 iAgriGYkvqhZ2TM8A9lN4F13BnAQ3XOhg3RBc1xjup6EqSvzSCm2ka+J8FJu9OFOtNO/+
+	 YVY2cQl/BH6ZKJGlX+aayeTh7A3Op3pSlcGvcXUDfFgAGOM3fFGlqPWNl4AuWOdThew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=om2ryDne;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRacwpbc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E76606A333;
-	Sun, 20 Dec 2026 17:20:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=om2ryDne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98B51F000DC;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C164606A31A;
 	Sun, 20 Dec 2026 17:20:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRacwpbc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0521F000D9;
+	Sun, 20 Dec 2026 17:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787207;
-	bh=X8zSsKaTbWQD39cfL+l+b61DqyUTAeHI1RKxqHYXgJo=;
+	s=k20260515; t=1797787202;
+	bh=7w5eTI/FBD4d0sApcBmR5ZUeuI91xud7GjgeDQSdAgQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=om2ryDne9RFDWLH0EK2WbCIejKqLTXiiExWkYUmECS/RNJ2NXrjWd3zr3xDhX853s
-	 8cHaDGj06jPR06W13i9Gt49dQD1ana4QEy5bJNh8gz+xtHcBv7mBXsHIzbXW/YsNBx
-	 1jJObIpmGef97rZR+5LhdFNTdhYv1xrCyLnTqFk/63nXzYj4v+1Jj3paGWy6Wyyufc
-	 WlT9bHOtYTBCWW2YjGuhRbOwa+L2c4bkjGwHDWZFADYuV4OM3LP2rghn5AQe49AnRF
-	 Er/iA080BdL207Z/89GwUZQ8+V6Ilw51BHjyMtm8R9q/vNlqPjfy/J21gtC6N2O/B8
-	 D0XbRGgAPggSw==
+	b=NRacwpbctNEfpDSOqyRCrabEijLeQZFvmN67nPYp2Y5sHOhb6DVec95rNF1Vy/eaU
+	 saHQarY/vv+X3Js+5yxW4hsfa7nsoG2lRE7TwrhuOtYXt+rCCyMRUmzkwX91yyxGvf
+	 BfOOaKU4WdfsljN5Mt+Ql8JGw5RJJ0EwDWFWY4CnMvEzS8NunONYVFNqhxEHqQstI/
+	 cqOXKdyFoPdalSeWgGvQUUHD4NgJWEauFw4cBhKgOfd2ZGTMFJijOaMkMYrh2NI2fu
+	 DVhtOCJX8LBYyFzCFopVT5FPM527sn0lmAQKqtatCG4Z/2WwP4Bg42Jq6jTDkYzMBm
+	 rr7SmjWyI5rvg==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:25 -0600
-Subject: [PATCH v4 09/14] drm/qxl: report the device type
+Date: Sun, 20 Dec 2026 11:19:24 -0600
+Subject: [PATCH v4 08/14] drm/virtio: report the device type
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-amd-staging-drm-next-v4-9-969a3be6e3e1@kernel.org>
+Message-Id: <20261220-amd-staging-drm-next-v4-8-969a3be6e3e1@kernel.org>
 References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -101,22 +101,22 @@ dev_type sysfs attribute reports the device as virtual.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/qxl/qxl_drv.c | 2 ++
+ drivers/gpu/drm/virtio/virtgpu_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/qxl/qxl_drv.c b/drivers/gpu/drm/qxl/qxl_drv.c
-index 97df9d3d69573..1efabe9896a14 100644
---- a/drivers/gpu/drm/qxl/qxl_drv.c
-+++ b/drivers/gpu/drm/qxl/qxl_drv.c
-@@ -120,6 +120,8 @@ qxl_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	drm_kms_helper_poll_init(&qdev->ddev);
- 
-+	drm_dev_set_type(&qdev->ddev, DRM_DEV_TYPE_VIRTUAL);
-+
- 	/* Complete initialization. */
- 	ret = drm_dev_register(&qdev->ddev, ent->driver_data);
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff7f..f30ed47b95f47 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -104,6 +104,8 @@ static int virtio_gpu_probe(struct virtio_device *vdev)
  	if (ret)
+ 		goto err_free;
+ 
++	drm_dev_set_type(dev, DRM_DEV_TYPE_VIRTUAL);
++
+ 	ret = drm_dev_register(dev, 0);
+ 	if (ret)
+ 		goto err_deinit;
 
 -- 
 2.53.0
