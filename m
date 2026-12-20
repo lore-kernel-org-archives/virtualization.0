@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808628;
-	b=4SfhSPk7/zM4On1hXwlgh3Z12ehZI8+VqZh8pH24QX816fQgpk6cP+ZSdg7Mv7eS6pWj
-	 zYZY3ShoRlRgbKtVWm2VFUANXQ3t8eHAd8KpHGfVF+/o8CvQvYlkdV9GclzBp7WYN9yMf
-	 h/pVXhwbAP5C0ndBCNilcojlde5kVHdLYTPTx6uT7fezF/jkdSqOqIszKWMnxARuDiMUE
-	 gqKBK9fuwjcJFK+28Mtuc2XLnlg59Tpz/Mv9DbzNkytirmZOFR0vG3peo6EnjarKG5RMZ
-	 t34MiBdjU2YtEq+9xz8osZvJe/X09+M5C1Im5MsK9YIxtVa9EMaGQWVQL+Q4DIis44Q==
+	t=1797808643;
+	b=MQ2Z/3OXe0JpshDPjYbhKi4qFISCv4Et/rKx0+vSlST0mJN+s+nQSM680NlRBszPMnt3
+	 aqFk3cGB8016CDTj+8ckO8HQjsHfLCsjAzJ0U9KeKxTnoQO5MM0VG67eG44lru8Fq0RwP
+	 Y3cUNKY+pAFU0kDEKB1ExcuPre/zy6Xx3etUxlBFL3BKPPlgnpWL8tIAvcTJrVFXyGbEw
+	 s3JvsFwc9Iw4palLPPE2hJSPNhkSPI7PfwbBe1cvs3Z2wzT3mHmxNOxcz5vEBApMbK/HE
+	 o0KP9WjDaQ+x2wYi/euy8yERhU8YZJK2MSm5bF4gfLnJP4r+kr+6OiAFZN1qhfsAWXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zknUmw1lf4YoXko5/xrP+/k5m14XmhbL4pdRkF+OA+g=;
-	b=dT+QuTDqkWVXlkrXU3qcLq2wJ+RAvy5V0auq9kzTvmXp0Ky4P1Gos0zDrdUfREbq3XZ5
-	 6o70tIPKjHV5g2v92MOz/dGSZ7RzmM4DuOV11hXdGdzsaPlYWPMYNt5YjtrJeVd2waqf/
-	 8+kDO07kLyc0qpDkfXUaSf1Su2m9Vmw07PGxuq63TXh8nC93IlXx3qljP+fqKls+Np7gQ
-	 H+P3BFvmIvGGL1nZeknTPGu+U2fj2+jyZGVMzeaveDvUGcsNvUXZH89m2FQu70EhKfXeI
-	 EdO4vcKwSRG7ZMRJmg08aXiJbsgG+xBNPfKZmfoB2GHvFZ31YVjdn3CNWEza4hoFNcw==
+	bh=6BfWXmzomeunkKATtT9+bla9PQJW+ZOTNaAPr6sjL74=;
+	b=1YUsRGB2kwz/bSAJGPiRKoUzTWYecWPK7XhnAkOEHsUUjNGkRLwhYC/EGHFnIRQBUsYV
+	 SmHONEudsVo42sC9Zhaglkat9xgFlXm/g4BveFtqoImUme4MLANHrK3xRElGGs70KY1ZV
+	 CMj4HMK98viPUWa6DOF/XwDWUHeoQg1wfzeXsF5JgrY2TPrbGJeVI3yrg7S55jw4UmSJ8
+	 Si//NZ7fisC4yVmarqDm6M9MKZfN1jNsU5V7cS3CxQ+XzHEpcGFLAhle08FVaABRwEFau
+	 /OFW3cDVAwOKNhdAE94EyX+b6KI2QcJN27fSNNTOJ9++5TBw8CmjmKbMCG1Tf7wiuVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFcigPTs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/hPeUcv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F36606A33B;
-	Sun, 20 Dec 2026 23:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11665606A31A;
+	Sun, 20 Dec 2026 23:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFcigPTs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8019B1F000D9;
-	Sun, 20 Dec 2026 23:17:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/hPeUcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D84751F000D9;
+	Sun, 20 Dec 2026 23:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808628;
-	bh=zknUmw1lf4YoXko5/xrP+/k5m14XmhbL4pdRkF+OA+g=;
+	s=k20260515; t=1797808642;
+	bh=6BfWXmzomeunkKATtT9+bla9PQJW+ZOTNaAPr6sjL74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GFcigPTs1rTc0oeqqaGPC1jud7oiVsHFub3LeSxLlOXduCihvJSxiV6FFhvMO2432
-	 G6wtspDrbr6koKkqc79vcGcBYrN7mFvDsuqUK9/oVASWAw1tPGZz0VPy3mmUHWlniH
-	 z64xg37Vx+3LqR0mRTkZnC744Rny1yxuGqdE8PcylflzqCl7s31V/sYP81DfAux2IN
-	 o8tTC6YXjl6TyhJxiAA/vyfwffg7kuiTo/BDGZiVPpkkYbYXXMV/OIC3thEwTx5A4B
-	 /TRD7Ll/FCJ5l2+8M3DMyikYwL5C5nOpIbamNlIQNw04xfazEk13ccUD9qQqgZWrFJ
-	 1TKHJOOQAHdcw==
+	b=X/hPeUcv1urpg0zHm5CvsbnpaBjv36cYi4u0Zgv38Yr1jFjRljmewUSvDKelhcLD5
+	 2n7sTMzNMu03/myDb9UpmxgLl8AQbZxa5fcfapv9Dn+XxxOOhd1u5b3EeHwWaf2tw0
+	 a0g7C9exS6eSFsAgmDZE21borsgzSbdKbmDYRrytiW6kzyoTtz29Obpv/5w0RJ35CI
+	 /M/bNua/bHZ68nmCDPfHEzyvtlkCvIZN9DScRdgc+1OD4fa6FolpdX8gi+gxiU6tOT
+	 EYJNqu4U4kz/BXKt4PJ9EiGCm8B9RLTKeAmwofT4d+hcy49CHY/3g6UP6PNhEtU2oc
+	 w+o8n6LUeF9/g==
 From: Danilo Krummrich <dakr@kernel.org>
 To: gregkh@linuxfoundation.org,
 	rafael@kernel.org,
@@ -78,9 +78,9 @@ Cc: driver-core@lists.linux.dev,
 	netdev@vger.kernel.org,
 	xen-devel@lists.xenproject.org,
 	iommu@lists.linux.dev
-Subject: [PATCH 06/10] vdpa: Allow untainted use of driver_override
-Date: Mon, 21 Dec 2026 00:15:50 +0100
-Message-ID: <20261220231616.2142382-7-dakr@kernel.org>
+Subject: [PATCH 08/10] dma-mapping: benchmark: Allow untainted use of driver_override
+Date: Mon, 21 Dec 2026 00:15:52 +0100
+Message-ID: <20261220231616.2142382-9-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261220231616.2142382-1-dakr@kernel.org>
 References: <20261220231616.2142382-1-dakr@kernel.org>
@@ -95,48 +95,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 539fec78edb4 ("vdpa: add driver_override support") added
-driver_override so userspace can choose which vDPA driver binds to a
-device. Without an override, vdpa_dev_match() matches all vDPA drivers
-and the first one to probe successfully binds.
+Commit 65789daa8087 ("dma-mapping: add benchmark support for streaming
+DMA APIs") documents how to use driver_override to bind
+dma_map_benchmark to a specific platform or PCI device. This lets
+userspace benchmark the DMA mapping implementation used by that device.
 
-Neither vhost_vdpa nor virtio_vdpa opted in, so the driver core now
-rejects matches via driver_override for both drivers by default.
+Neither benchmark driver opted in, so the driver core now rejects
+matches via driver_override for both drivers by default.
 
-Set .support_driver_override for both drivers to restore explicit driver
-selection.
+Set .support_driver_override for both drivers to restore this binding
+path.
 
 Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- drivers/vhost/vdpa.c         | 1 +
- drivers/virtio/virtio_vdpa.c | 1 +
- 2 files changed, 2 insertions(+)
+ kernel/dma/map_benchmark.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index c912ac40ca37..44efe17b297e 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -1761,6 +1761,7 @@ static void vhost_vdpa_remove(struct vdpa_device *vdpa)
- static struct vdpa_driver vhost_vdpa_driver = {
- 	.driver = {
- 		.name	= "vhost_vdpa",
+diff --git a/kernel/dma/map_benchmark.c b/kernel/dma/map_benchmark.c
+index 04ec87c27de8..f2aa9bfa66c9 100644
+--- a/kernel/dma/map_benchmark.c
++++ b/kernel/dma/map_benchmark.c
+@@ -532,6 +532,7 @@ static int map_benchmark_platform_probe(struct platform_device *pdev)
+ static struct platform_driver map_benchmark_platform_driver = {
+ 	.driver		= {
+ 		.name	= "dma_map_benchmark",
 +		.support_driver_override = true,
  	},
- 	.probe	= vhost_vdpa_probe,
- 	.remove	= vhost_vdpa_remove,
-diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
-index f9559b6b2e0b..47b745ff2a49 100644
---- a/drivers/virtio/virtio_vdpa.c
-+++ b/drivers/virtio/virtio_vdpa.c
-@@ -534,6 +534,7 @@ static void virtio_vdpa_remove(struct vdpa_device *vdpa)
- static struct vdpa_driver virtio_vdpa_driver = {
- 	.driver = {
- 		.name	= "virtio_vdpa",
-+		.support_driver_override = true,
- 	},
- 	.probe	= virtio_vdpa_probe,
- 	.remove = virtio_vdpa_remove,
+ 	.probe = map_benchmark_platform_probe,
+ };
+@@ -545,6 +546,7 @@ map_benchmark_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ static struct pci_driver map_benchmark_pci_driver = {
+ 	.name	= "dma_map_benchmark",
+ 	.probe	= map_benchmark_pci_probe,
++	.driver.support_driver_override = true,
+ };
+ 
+ static int __init map_benchmark_init(void)
 -- 
 2.56.1
 
