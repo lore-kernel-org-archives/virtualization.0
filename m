@@ -1,82 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771695;
-	b=tQiSZna4fXMGoowqRM8dHu+/FcRaFQp+mDzfop6oma7ohJKz6RrJmkbytjH+9a6wH7GC
-	 dfJ6p/WRceen/iu5VvMfhITAJ2CSdQfwoLn4mp3JHPtMkDH0i4lIepqCZMuZFcSXZpFj0
-	 v7aLxjx9GxAiUKqUdd1NfRc73OirEpApQaXxcNZEDqGkA+Aj0TR0s/qS7L0c22zViwfw9
-	 KS5ptGsBKj1qprrmfL4VFxd7yH8B9BkBUIdeVbXYETqeTxhJ3WrZBKADjWzC5cyxDzejC
-	 cEXxDyRfZD/bB/GYkWcFUsNImjdWaQ8rHDliL94F1JrRplbpa7PlPjFHrTpsEGybs9g==
+	t=1797787171;
+	b=N3CwLYPyiCIInCNz2PGacl5zEAmSNeyylSWeHrUnlMDlfGfIcAU5TgNR83yw0q0qER5u
+	 XJVflLdKsisIDYq8dgstDqW7Jd5ety2etFnZ8yCf1PEA/3uM5SRvCB/nCls86SC1Gnm5M
+	 cU1xYoRcBOng15AKK2IxG2W3BEVq4z7tNv1qpPxdRO6hCwqyzmCDBspj/MbXaAyyF6wq8
+	 FOA2A1QwMrMGIlV+k3QCMbU8hDfTK83/JTnMF6rmAWK84zR5Xy8esO0BsDRGIWP4no+mb
+	 ywLCAp6QS/dhDu/Oit/CAGmRvBm/70etOPcFCqoOdxV4fauMA+H7vAyz42VXUMNO6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771695;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ekqJWcVZQGJ+Y14EkiiLTxzBnv8FRWMIFUFGbtLpMUk=;
-	b=gk4VX8ZbeQ7P98hoKijcSXLIdoh58F5vKKgUpiAFBvYgZtKvN3kt6oCLMy3ofD68EFmA
-	 zK7Wdqld/6QENkIRTRHjfd0MgRwrXUcjZCnB27y9eRqy9Dnk2vMbY834guYxNenDAGArh
-	 DQUgeLxSMBBM1ElI1sAYXLyc0mYEM2JpheKcbVz4OGO9W4jjewsY9uElmPHUKHh+7PnpE
-	 fNKLGDgEFBg6nqFYWqEK2Kgnb1a691OKfeqBcwOfMBQ3GmtBGuw5uUOpAYLCmzmGbGSrW
-	 9uYiIXEtIlPm8PjBx/CaYpWyyJl2mSjNa6jfqygjcMY5cHf4F4xHrvA8JlPm/lnC9Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787171;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+	b=2Nxg9fqlqYRARZprGxNl/430tdt1L5Cu5VqUGQylZFj24lUoxw9WqXZsyjBKE4e8spiI
+	 fF1miqfbx0s7jgWw4lHTZTQY+A0vasvaicLbfQ2wdeD1iT/tPb2jFXoyN9nWQwMHaX7tt
+	 xPevy+wJmHEPRve7o5A2lmF5HXeKvzIsNxXkUIT7jzZWkvZMad0FDVFzuP5N9E4xl/pfj
+	 JEO4/xz+X/7nmZ4sXdLRQnUx37LJvui8axF0UKsq0O+0cgmP9tXGlZffnBTKR7kcQeE5s
+	 eJRPIjolDPQ9F5pQr75QBAEri8umYtZOJic6iinxX4X/8tR/SQhw4BtXcU0vo89rxmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=z0uhr6Kc;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41670606A333
-	for <virtualization@lists.linux.dev>; Sun, 20 Dec 2026 13:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41670606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsMX2iEg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25270606A335;
+	Sun, 20 Dec 2026 17:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=z0uhr6Kc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=z0uhr6Kc42qZQzqCFRWEz/HoRtrPZ13BeOVi3ztO5OGCsMSHAiqCO0xN3MyCHd8UcuC7GPbU1nAd4
-	 SdXj6ZpKpca0TRNUxbAyVNQrP4iLG6PzRkekLumkKYZJEFlRhnQN17vH5I+D13PQfWLr0HpKbNhijR
-	 XsopX/DCBOuHcpVI=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b27d1a522d-0f1bd;
-	Sun, 20 Dec 2026 21:01:26 +0800 (CST)
-X-RM-TRANSID:2ee16b27d1a522d-0f1bd
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b27d18ee6d-ce0b0;
-	Sun, 20 Dec 2026 21:01:26 +0800 (CST)
-X-RM-TRANSID:2ee46b27d18ee6d-ce0b0
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	netdev@vger.kernel.org
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v4 3/3] virtio_net: keep the XDP program across suspend
-Date: Sun, 20 Dec 2026 05:01:03 -0800
-Message-ID: <20261220130103.12506-4-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MsMX2iEg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98FDC1F000DA;
+	Sun, 20 Dec 2026 17:19:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797787170;
+	bh=1D00G4Tx8agilsLMuva1zoBthKnu3OsAVptzMOaD/pg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=MsMX2iEg6YSHQq+hFIS0QbXyVwo6aM+Yaj7dYlS4nJ/5F5Cyd4bQGDdf1tk/YX1kW
+	 9GcCLQu8pLHfBQnlDznEUVHV3rgMT2MKZGl9s/MHLlgySkulczfMpvEElTtlphfqLb
+	 +TTRsJYRcC1Ft85znKaUO8uukwa5wyEpYwoywwxzcQIo4foKheEBicl1lCzXGETsL4
+	 SlS6jDs5Cfp/1RFKJTxC60nVwAwDlLcOb8MTlZw6CW/ImNGYtUPxyF5Auo+x9vqzkz
+	 Tu2EO/VLF/TJJ0KP7lUUh5KlQ7jdkOhiDLw9P1vCS1kTphI3p88UMkHAmc++c+0/gY
+	 ymXSNPQRw/7PQ==
+From: Mario Limonciello <superm1@kernel.org>
+Date: Sun, 20 Dec 2026 11:19:17 -0600
+Subject: [PATCH v4 01/14] drm/sysfs: add a dev_type attribute
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,174 +52,221 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261220-amd-staging-drm-next-v4-1-969a3be6e3e1@kernel.org>
+References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
+In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ Zack Rusin <zack.rusin@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ David Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ Gurchetan Singh <gurchetansingh@chromium.org>, 
+ Chia-I Wu <olvaffe@gmail.com>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, 
+ Oded Gabbay <ogabbay@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Mario Limonciello <superm1@kernel.org>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Ian Forbes <ian.forbes@broadcom.com>, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
+ nova-gpu@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-virtnet_freeze() drops the XDP program with the receive queues and
-virtnet_restore() never reinstalls it, so after resume packets bypass the
-program (e.g. an XDP_DROP filter stops dropping). Detaching it then leaves
-vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off" fails -EBUSY.
+Userspace has no generic way to tell whether a DRM or accel device is
+integrated into the host SoC, discrete, or virtual.  A sysfs file can be
+read directly by scripts and udev rules, while an IOCTL needs a program
+to open the device and issue it.
 
-Keep a reference at freeze and install it on all queues before the device
-is opened at restore, clearing the guest offloads the reset turned back
-on. A detach while suspended drops the kept program and refuses attach.
-If restore fails, release the program, removing it from the queues before
-they are freed.
+Add a drm_dev_type enum and drm_dev_set_type() inline helper to
+struct drm_device that drivers can set before registering the device,
+and expose it as a read-only dev_type file on card, render, and accel
+nodes.  It reads "integrated", "discrete", or "virtual".
 
-Found by code review, reproduced in QEMU: with the fix XDP_DROP still
-drops and XDP_PASS sees every packet after resume, and rx-gro-hw can be
-turned off after detaching.
+The file is only present when a driver sets the type, so a driver that
+has not been converted does not report a wrong answer.
 
-Fixes: f600b6905015 ("virtio_net: Add XDP support")
-Cc: stable@vger.kernel.org
-Tested-by: Kees Cook <kees@kernel.org>
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/net/virtio_net.c | 69 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 66 insertions(+), 3 deletions(-)
+ Documentation/ABI/testing/sysfs-class-drm | 11 ++++++++
+ drivers/gpu/drm/drm_sysfs.c               | 46 +++++++++++++++++++++++++++++++
+ include/drm/drm_device.h                  | 42 ++++++++++++++++++++++++++++
+ 3 files changed, 99 insertions(+)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 99d74e66d3ee..4aea1d87f9c7 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -401,6 +401,9 @@ struct virtnet_info {
- 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
- 	bool xdp_enabled;
- 
-+	/* XDP program kept across freeze/restore */
-+	struct bpf_prog *frozen_xdp_prog;
+diff --git a/Documentation/ABI/testing/sysfs-class-drm b/Documentation/ABI/testing/sysfs-class-drm
+index d23fed5e29a74..22c809a472e6f 100644
+--- a/Documentation/ABI/testing/sysfs-class-drm
++++ b/Documentation/ABI/testing/sysfs-class-drm
+@@ -6,3 +6,14 @@ Description:
+ 		used to display the boot sequence.  If a display connected to
+ 		the device was used to display the boot sequence the file will
+ 		be present and contain "1".
 +
- 	/* I like... big packets and I cannot lie! */
- 	bool big_packets;
++What:		/sys/class/drm/.../dev_type
++What:		/sys/class/accel/.../dev_type
++Date:		March 2027
++Contact:	Linux DRI developers <dri-devel@vger.kernel.org>
++Description:
++		This file indicates the locality/kind of the device.  It
++		contains "integrated" (integrated into the host SoC),
++		"discrete" (discrete from the host SoC), or "virtual"
++		(virtual or software-emulated device).  The file is not
++		present if the driver does not report the device type.
+diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
+index 7b16d32b6ff65..4819ad847f8a7 100644
+--- a/drivers/gpu/drm/drm_sysfs.c
++++ b/drivers/gpu/drm/drm_sysfs.c
+@@ -543,8 +543,53 @@ static const struct attribute_group display_attr_group = {
+ 	.is_visible = boot_display_visible,
+ };
  
-@@ -5812,6 +5815,34 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- }
- 
- static int init_vqs(struct virtnet_info *vi);
-+static int virtnet_clear_guest_offloads(struct virtnet_info *vi);
-+static void free_receive_bufs(struct virtnet_info *vi);
-+
-+static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
++static ssize_t dev_type_show(struct device *dev, struct device_attribute *attr,
++			     char *buf)
 +{
-+	if (vi->frozen_xdp_prog) {
-+		bpf_prog_put(vi->frozen_xdp_prog);
-+		vi->frozen_xdp_prog = NULL;
++	struct drm_minor *minor = dev_get_drvdata(dev);
++
++	switch (minor->dev->dev_type) {
++	case DRM_DEV_TYPE_INTEGRATED:
++		return sysfs_emit(buf, "integrated\n");
++	case DRM_DEV_TYPE_DISCRETE:
++		return sysfs_emit(buf, "discrete\n");
++	case DRM_DEV_TYPE_VIRTUAL:
++		return sysfs_emit(buf, "virtual\n");
++	default:
++		return -ENODEV;
 +	}
 +}
++static DEVICE_ATTR_RO(dev_type);
 +
-+static void virtnet_restore_xdp(struct virtnet_info *vi)
++static struct attribute *dev_type_attrs[] = {
++	&dev_attr_dev_type.attr,
++	NULL
++};
++
++static umode_t dev_type_visible(struct kobject *kobj, struct attribute *a,
++				int n)
 +{
-+	struct bpf_prog *prog = vi->frozen_xdp_prog;
-+	int i;
++	struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
 +
-+	if (!prog)
-+		return;
-+
-+	vi->frozen_xdp_prog = NULL;
-+	bpf_prog_add(prog, vi->max_queue_pairs - 1);
-+	for (i = 0; i < vi->max_queue_pairs; i++)
-+		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
-+
-+	/* The reset turned the guest offloads back on */
-+	if (virtnet_clear_guest_offloads(vi))
-+		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
-+}
- 
- static void virtnet_restore_vlans(struct virtnet_info *vi)
- {
-@@ -5829,7 +5860,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	err = init_vqs(vi);
- 	if (err)
--		return err;
-+		goto err_put_xdp;
- 
- 	err = virtnet_create_page_pools(vi);
- 	if (err)
-@@ -5841,12 +5872,13 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
- 	virtnet_restore_vlans(vi);
-+	virtnet_restore_xdp(vi);
- 
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
- 	rtnl_unlock();
- 	if (err)
--		goto err_destroy_pools;
-+		goto err_free_bufs;
- 
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
-@@ -5855,7 +5887,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 	enable_rx_mode_work(vi);
- 	return 0;
- 
--err_destroy_pools:
-+err_free_bufs:
-+	/* Drop the XDP program first, so ndo_xdp_xmit() stops using the queues */
-+	free_receive_bufs(vi);
-+	synchronize_net();
- 	virtio_reset_device(vdev);
- 	free_unused_bufs(vi);
- 	virtnet_destroy_page_pools(vi);
-@@ -5865,6 +5900,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- err_del_vqs:
- 	virtio_reset_device(vdev);
- 	virtnet_del_vqs(vi);
-+err_put_xdp:
-+	rtnl_lock();
-+	virtnet_put_frozen_xdp(vi);
-+	rtnl_unlock();
- 	return err;
- }
- 
-@@ -6108,6 +6147,21 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	u16 xdp_qp = 0, curr_qp;
- 	int i, err;
- 
-+	/* Suspended: the queues are gone, only forget the program */
-+	if (vi->frozen_xdp_prog) {
-+		if (prog) {
-+			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
-+			return -EBUSY;
-+		}
-+		virtnet_put_frozen_xdp(vi);
-+		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
-+		vi->xdp_queue_pairs = 0;
-+		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
-+		xdp_features_clear_redirect_target(dev);
-+		vi->xdp_enabled = false;
++	if (minor->dev->dev_type == DRM_DEV_TYPE_UNKNOWN)
 +		return 0;
-+	}
 +
- 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
- 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
- 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
-@@ -7274,6 +7328,7 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	net_failover_destroy(vi->failover);
++	return a->mode;
++}
++
++static const struct attribute_group dev_type_attr_group = {
++	.attrs = dev_type_attrs,
++	.is_visible = dev_type_visible,
++};
++
+ static const struct attribute_group *card_dev_groups[] = {
+ 	&display_attr_group,
++	&dev_type_attr_group,
++	NULL
++};
++
++static const struct attribute_group *accel_dev_groups[] = {
++	&dev_type_attr_group,
+ 	NULL
+ };
  
- 	remove_vq_common(vi);
-+	virtnet_put_frozen_xdp(vi);
+@@ -563,6 +608,7 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor)
+ 	if (minor->type == DRM_MINOR_ACCEL) {
+ 		minor_str = "accel%d";
+ 		accel_set_device_instance_params(kdev, minor->index);
++		kdev->groups = accel_dev_groups;
+ 	} else {
+ 		if (minor->type == DRM_MINOR_RENDER)
+ 			minor_str = "renderD%d";
+diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
+index 75f030d027ee4..8856195807a5d 100644
+--- a/include/drm/drm_device.h
++++ b/include/drm/drm_device.h
+@@ -67,6 +67,23 @@ enum switch_power_state {
+ 	DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
+ };
  
- 	free_netdev(vi->dev);
++/**
++ * enum drm_dev_type - kind of device a &drm_device drives
++ */
++enum drm_dev_type {
++	/** @DRM_DEV_TYPE_UNKNOWN: The driver does not report the device type. */
++	DRM_DEV_TYPE_UNKNOWN = 0,
++	/**
++	 * @DRM_DEV_TYPE_INTEGRATED: An integrated device on the host SoC, for
++	 * example an APU or SoC GPU/accelerator.
++	 */
++	DRM_DEV_TYPE_INTEGRATED,
++	/** @DRM_DEV_TYPE_DISCRETE: A discrete device separate from the host SoC. */
++	DRM_DEV_TYPE_DISCRETE,
++	/** @DRM_DEV_TYPE_VIRTUAL: A virtual or software-emulated device. */
++	DRM_DEV_TYPE_VIRTUAL,
++};
++
+ /**
+  * struct drm_device - DRM device structure
+  *
+@@ -105,6 +122,17 @@ struct drm_device {
+ 	 */
+ 	struct device *dma_dev;
+ 
++	/**
++	 * @dev_type:
++	 *
++	 * Whether the device is integrated, discrete, or virtual. Drivers that
++	 * know should set this via drm_dev_set_type() before calling
++	 * drm_dev_register(). It is exposed to userspace through the
++	 * "dev_type" sysfs attribute, which is hidden while this is
++	 * %DRM_DEV_TYPE_UNKNOWN.
++	 */
++	enum drm_dev_type dev_type;
++
+ 	/**
+ 	 * @managed:
+ 	 *
+@@ -404,4 +432,18 @@ static inline struct device *drm_dev_dma_dev(struct drm_device *dev)
+ 	return dev->dev;
  }
-@@ -7284,6 +7339,14 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
  
- 	virtnet_cpu_notif_remove(vi);
- 	virtnet_freeze_down(vdev);
++/**
++ * drm_dev_set_type - set the device type for a DRM device
++ * @dev: DRM device
++ * @type: device type to report
++ *
++ * Sets the device type reported through the "dev_type" sysfs attribute.
++ * Drivers should call this before drm_dev_register().
++ */
++static inline void drm_dev_set_type(struct drm_device *dev,
++				    enum drm_dev_type type)
++{
++	dev->dev_type = type;
++}
 +
-+	/* remove_vq_common() drops the XDP program, keep it for restore */
-+	rtnl_lock();
-+	vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
-+	if (vi->frozen_xdp_prog)
-+		bpf_prog_inc(vi->frozen_xdp_prog);
-+	rtnl_unlock();
-+
- 	remove_vq_common(vi);
- 
- 	return 0;
+ #endif
+
 -- 
-2.43.0
-
-
+2.53.0
 
