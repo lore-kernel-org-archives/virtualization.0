@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822487;
-	b=GBuOigSA4X/EW6qWKrKpmSlOcZVjFeN/YszLR3GLfjPr1ox3zTGZciB97Sbp1gP2+mUx
-	 +LLVaRr5128pYLkaFh4aSrZ2+29/oLZ66BlKU+E+FCWwN41wbg7vsTyqcyf1bRYL2YWUY
-	 JIOn5J9ViVE6IYjOu9Fp6pOCobMuI0Lo6i42aqlMTIveKECYSWb5G8yf2+jbGKyxDrAOW
-	 42yIhmf/477G1BI1rMQYYy3J/wwOoRsmVB+9ArpVyEwv3/EI91h4fsDvXjyTl4BdvH0Eq
-	 8B8LCK2MeUVjanB09Ljy6sSnWQZdzRwmOBnOOHg9gDQ1Q9HvIKkrWJUwKFx2TqauBRA==
+	t=1797822493;
+	b=1ugYO1qTHIEeejhOYz+E3/6ciYNxLmByBVRMvYDi4rWCcD6Fa4CAOkSC5oPGQwZzSSO2
+	 iVIMzUqUwWq7cP4ixXHdyIBoKWKHO2Q6HE9+cePBdhQv5EmFAPgLlkHYAgFYGGkxMVR/G
+	 YsC72AfrDhkHmTsdx/QXV78ANVCXxXkLyLPif00fOuYnaYp1vVCUiKzz7ie3Ri3310coe
+	 WnKCYk37oDFZIGqTM4rk+Miryjneequ4RRyvpbE1ayH1bR/0nfzPls8uzcHPziEs1yydx
+	 9umYQueduSw9cnKNgULlTSwG5kwsHRvgYbp78NT7uPPe3+aIkLIfbt/yfXG6D38HDDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sl0d6F3Fgmh4Xih5pcdXoVg3Yi9aYR/z4G780UUzhXw=;
-	b=0iIDQMx2iVFXtf7NA9V+ZWrrfwspRAjaMhBIaWAPrZX41r+xNcG74gi3W2ssbP0mo9Kv
-	 PYTIGvTnFqn88bozbpvtNR41yMEHSBwA7iB691aE0vyaloaD8IK7IOGGUVb+j0NmaERH7
-	 cdTaV6R2PO+5hhhIrLKxCQ10yerOYhpNCMJO1UfDHF8vvLZokucBhD5pNtvh5tWXmsJhd
-	 tZsg9mZdP5dSAkW8s0YA5VGMRmBfJ4FCsrDkubIp159cYmMLOS9Kala3BEK7koFFp7A/S
-	 1gSeOOvV7PZG3NHeaDL5krISuCe1E2tykp5g+wlqAe4R5T3vu3eDbEbjFGrIpqmkthw==
+	bh=BCZmVutcvGQVfSDwJumwyClre4wTaQ8CnNio1HDbxsQ=;
+	b=Ytpr3U7YL5Sw0/plQ3z+EvWBdmyAVTHPTbh9ct1WC7SuGiN0qTc0/ZbHD7kp5YgHq6B0
+	 wsZW7D6Nx5oBffVBfyhEA1UNXsBZgQcIiDdxlT9Lt4k96rP5Df93LodVe1ngViJWszlgj
+	 0HmSRCLKdlZ20aC4OM+M1K/SwHBEYh4uCAuAaLZBvb3D78jygzha+Fk8sw4SOcazTlOO5
+	 5EFFfVAW0NxD6eo5x7SeC49xP6EWBbtpITwQBIp6XKKgeK3FitwDCL14vt8MGHQMSupsg
+	 8BMVPKp7isBNeQXb0iVg9WtFBu1LzpA79mwjSjCPgwXAvVBHu28TB3IfQ4OByyGc+uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ph8I2fUW;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwJ++Qil;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93762606A333
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 03:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93762606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11BB606A333
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 03:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D11BB606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ph8I2fUW
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b903d98bf6so3066747b3.0
-        for <virtualization@lists.linux.dev>; Sun, 20 Dec 2026 19:08:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwJ++Qil
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b8f73b7093so6578957b3.1
+        for <virtualization@lists.linux.dev>; Sun, 20 Dec 2026 19:08:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822486; x=1798427286; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797822492; x=1798427292; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sl0d6F3Fgmh4Xih5pcdXoVg3Yi9aYR/z4G780UUzhXw=;
-        b=Ph8I2fUWK5rYb6dpuX4nw7PADI8E1w4IZ5vxUFNx8Qd/WI4e3TOdVeWKNDxAYP4WML
-         3sk06k80t+K3m63/EhHZpyOvDiFlvMq8SGzo6jIhjh9X5xOkqc1CtQMhveuoNfOBEmjt
-         lfg7NMF79LFNIEumMK/7tsdOy256e4vuONv/RNwmQrJpd0XBnDyP/PdRw063GmFHoaGd
-         OdY1sDFumU9gQnExJMMKj85rFD8qL3m0OD1YwL6LQzeIFH7Nd8LuKsNYlC94s7n16iYT
-         GCpX+/yNJgcjDwOjnRUckz05jd1iPZSZHPuddZlK0BPjgV0QFxiBeYiSKvKZhcrXrrUd
-         A43g==
+        bh=BCZmVutcvGQVfSDwJumwyClre4wTaQ8CnNio1HDbxsQ=;
+        b=xwJ++QilEOMN3WaQ6Ci3Gp+2Mvt8ljLgUe3dxLVxkeNicCYeiZnWJAOb1iEt+Z7w/J
+         iuolfQIR1fSLun3pG2PUhYrI74kXeSPEKQ3wginIA68b5UBQR+SbTF7ZWuPrmH7Mm4sd
+         DlBheG0J+i9me5e/oJp6DSchW5928VT+qpf3el37B3vTxbp5GCSh/YO5MKQH/ZydP6W1
+         62yPhLioSTgY0To3ZgCivD5bLtc0/tW0YMbfm2H44Xs3tJ2f+RyfYnAMxI9akK810Sc7
+         9kfp0Eb32xMc0FReaLj1YJ9gUyC+U5I7NI0mHtLZ5qawdex12XDH+EtcNflhxGWtKTTi
+         Gjrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822486; x=1798427286;
+        d=1e100.net; s=20260707; t=1797822492; x=1798427292;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sl0d6F3Fgmh4Xih5pcdXoVg3Yi9aYR/z4G780UUzhXw=;
-        b=vkUfEU9A/q68pRRX5T8mxjBcwjoWhC8b1gOqScFdnakaPNUhcRT/gVdy3YYHnxbmmb
-         GqJOR+NH9ek1mWT4dw5qDKEDMcqxSKGJPzRGT+jn6IG+3tvHZWU1X0tR/tzBXEf6qjyn
-         poy1fgpbvSeIf6A6R76UqfdVt1CSO//b4U7iPBfxcVMpOUmSCSCaJOGomZUMdGMnZaLu
-         jixwhcaVB8+s3QLwKASnvn/NSlTNNVX/q95XjGrMhGX0x+h8ne5fVs1n1HTStZOMArqt
-         q4x2nIhvkGltu6JlUK8wtiYXVNCeFub+JhKy2hQ1mjnPZ2/8fM0Coab2hJHXlSFepKca
-         4Svw==
-X-Forwarded-Encrypted: i=1; AL+hErGbVyQOafPK8qUG23cK0x0f3K9f8qICNLijSNtRxRsU9Gomdbhp5eVoUMqPjrEi00zDliRbt76CCQGPmSUJ1A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHpJTLpvV5bkz4NFtgKykPUv3e6veBNWlsAdN25b5k901bO8JEP
-	L7KnErLvBl3+ZvxlJUC0DMR/CIPGS6xBpsfFZCBCFMQySIHCyNggG8B5
-X-Gm-Gg: AZFdTZcKHkAz/rn3W0Z4rbd8Fh7jYpaw4qZbixe6emvu0Yb2G0x8lIHIMIvTw1AH9F4
-	hXQOv5NLMZttGeneQ/zETIFxFofNb4RlHB07hMaUs3RopwVCfTJHF22dGJ4nWdv9LmmEGPMuXyI
-	b0l05Nts/HNynHj3ItAIrwmCLK3smHLEYNryboF+ML6n5zBwXewqlOBMZx5Yz3ZrDWDy9TjP8jp
-	kudIPJZa/kR5orHD0Cg9HFA9R04t1VJhEz+PIQC/VlQ1W+gALTEVYTf1tRt7GGZ39PXdgzDUhku
-	p7KNNYn+b0h1XBRrnhEU7anxlYn9Sj05icdXffYU7kbn5X1KtjoiVm8mkguUFyA343dLzZOIACU
-	zKWnT9+ifjeEzI9td/8uKgikr/zjQrEJWG4Hc5DCc6BhMBs0iZdebN+3X/fUX3nGNHxBLy189MF
-	sMGJuKzCJ4v1d+jWoIEtRPQHUHZ5Us9ZiWzorIGQXtfrXVAO8qyOG2gPcc9SfM7R3KYVD52AywE
-	E5BfRAgtCD/uBWrUMP+2MIfjdBXYpz3y4n+gQ62V1p5lbj6UwAXYGjZOvoAcgEscPZofCokXUNH
-	K2CWkuDEK33Qehc3PSUpNmzmEvl3qR5qgM08mjno09sSY7fTIAgth38wNTnv9JxC9mhaJlaCmQ1
-	J4PfdlA==
-X-Received: by 2002:a05:690c:a401:10b0:8b8:fd84:4e59 with SMTP id 00721157ae682-8b8fd84532bmr3778767b3.51.1797822486490;
-        Sun, 20 Dec 2026 19:08:06 -0800 (PST)
+        bh=BCZmVutcvGQVfSDwJumwyClre4wTaQ8CnNio1HDbxsQ=;
+        b=ERGBUOtkvx/FNNiVWmbl4L9WTmRy3WUNQ8XLOraJ1XS4NU1yXURRmJQ3CtVuHSXlLv
+         mFoDV+mAMih40EIXQ0jKRAfB+TURblQtCHL+VaiRe/u/Q+PvkH3i1zuKMYhLpSuj0UQv
+         lYYpahz3yC9RMiH15xSOQZBLbe8QXJvJtycevrziP9V1Hwsj5FyZD/3Ji+zF5y39CRpk
+         um/DTqjGrqQ/usRvybXOg7stRG603nNnDAJDgwTpKA9LZEQwjBgtB1xQrwW7lhT0k5n5
+         B9Ctn5SZpO/ibS5HoeRUN1is/sYDZMoPjiX2kUbQ5cfBHU4Q9L3f38XAAdttXn1HVEyP
+         mlQQ==
+X-Forwarded-Encrypted: i=1; AL+hErFl6eIBBgAezgcLD/9q1tvi91CI8VAgHKEIN1uoZHB/nVu5dc9cU+0oztZVp9qhJpnFWGBUPuTnfBRoJAM6rw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFzk7ymB2KXiPCSUrJz2wCPMqQ5B1+QiNnUjSg/AR/Vk1kSG1Hj
+	m+pWovER5xA11x6mIYabqF6U8EA9GbI05HdZwACWxAYXFEviboaO6BeB
+X-Gm-Gg: AZFdTZdzzU/3CySPV7qN85lt1Xp9D8GVgUZ1U2VJHn3xJCRAq14NEhl7Td1DECb2sRj
+	Zv2sxemrZyFgZmW9HaOg22B7evrvp9GznMOYN2JXMsDmstTwaU6dAT5eQlhAt0SdBjx4GzNJpT4
+	JnzwaIIONdhDustN1FTDJArCh99skGbogjCuFBpDDwo6k55cLh1RwOK/p0bkNZC7EXgiBFhMWF+
+	+n+Kzuom53srxVVfltqD13oVx08N+sXoSgQgKtIvzbGnlMfoWjM0WhlrsIp5leHjJn6iq5TZ33x
+	sZIUZkdml7DBlj7PBkF/vbk3w77LFRZL99bSbRpcbxnLqAzohOsfxNwjvpbWCMmpVC6Lopfijn9
+	ZBdMpP0KL7HT9PyN6ppayI1qIU2uNhk5BLBPsX+EIAZCoMfkUe/WShSBqzqp9V8ECLp/06LmNP8
+	Ze7Ff1wb3WjPvloi37SVg50hKF1LGIzjUAhxzZVrhsRGd8lsuUbg1vzS1IrNbzcQwdcbGXG8HbE
+	m7i/eHnVismPhTduTC/iLllPN5E3nzzXv/AwIYjPYtjf2XXbMnh3GdHsM19rt/zOs0TidNzU6hk
+	N+O1j4i2GODcZW4wLe+tz28A1qWlEeJredWR7AYKGxMnYxbgjfvLvWbG2ktt8K4eZabaZqqNOfE
+	Bn8RMRg==
+X-Received: by 2002:a05:690c:f92:b0:8b9:4ad:634f with SMTP id 00721157ae682-8b904ad6aabmr3016987b3.105.1797822491786;
+        Sun, 20 Dec 2026 19:08:11 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e84891sm28032177b3.16.2026.12.20.19.08.05
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8ffb5841bsm8437147b3.17.2026.12.20.19.08.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:06 -0800 (PST)
+        Sun, 20 Dec 2026 19:08:10 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
 To: "Michael S . Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	Yishai Hadas <yishaih@nvidia.com>,
+	Alex Williamson <alex@shazbot.org>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
 	virtualization@lists.linux.dev,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] virtio-pci: Return -EINVAL for a reserved admin command status
-Date: Mon, 21 Dec 2026 03:08:05 +0000
-Message-ID: <20261221030805.2622669-1-jameswidner2@gmail.com>
+Subject: [PATCH 0/2] virtio: Do not trust the admin command result length
+Date: Mon, 21 Dec 2026 03:08:07 +0000
+Message-ID: <20261221030809.2623255-1-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -102,124 +106,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vp_modern_admin_cmd_exec() returns -status for an admin command that
-completes with a status other than VIRTIO_ADMIN_STATUS_OK. The status
-is a 16-bit value chosen by the device, here the PF that owns the admin
-virtqueue, and above MAX_ERRNO -status is not an error code.
+vp_modern_avq_done() turns the used length reported by the device into
+the result length of an admin command without comparing it with the
+submitted buffers. The virtio VFIO migration driver then returns that
+many bytes of its buffer to userspace as saved device state. A device
+that reports more than it wrote, here the PF of the VF being migrated,
+makes the driver return bytes the device never wrote: old page
+contents on the first use of a buffer, or the previous device state
+when a buffer is reused during PRE_COPY.
 
-The virtio VFIO migration driver passes it to ERR_PTR(). With status
-0x8000 for VIRTIO_ADMIN_CMD_RESOURCE_OBJ_CREATE, IS_ERR() is false and
-virtiovf_pci_step_device_state_locked() uses ERR_PTR(-0x8000) as a
-pointer in the VFIO_DEVICE_FEATURE ioctl that moves the VF from STOP to
-RESUMING:
-
-  BUG: unable to handle page fault for address: ffffffffffff8000
-
-Only reserved values above 4095 fault. By reading, a reserved value
-from 1 to 4095 comes back as an error code with the wrong meaning.
-
-Return the matching errno for the six statuses the specification
-defines, using new uapi names with the specification's numbers (on
-Alpha, EAGAIN is 35), and -EINVAL for every other value, as the
-specification requires for a reserved status.
-
-Status 0x8000 faulted the mainline head of 19 December 2026 in a QEMU
-guest with an emulated PF/VF and a test device model, and returned
-EINVAL with this patch; status 22 returned EINVAL on both. Not run on
-hardware.
-
-This finding was researched and validated with substantial assistance
-from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
-Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the submission
-and take responsibility for it.
-
-Fixes: 92792ac752aa ("virtio-pci: Introduce admin command sending function")
-Cc: stable@vger.kernel.org # 6.8+
-Signed-off-by: James Widner <jameswidner2@gmail.com>
----
-Not tested: status values other than 0x8000 and 22; the save and
-mode-set transitions, which by reading pass the value to ERR_PTR() in
-the same way; a build for Alpha. The runs were on mainline
-a7074f67f842; the two files changed here are the same there as on
+Patch 1 fails a command whose used length exceeds the status plus the
+submitted result buffers. Patch 2 clears the migration buffer before
+every DEV_PARTS_GET and rejects a result longer than the size the
+driver asked for. Patch 2 is enough on its own for the code in the tree
+today and is the only one with Cc: stable; patch 1 is hardening for
+later users of the length. There is no build dependency between them;
+the series is based on vfio next and applies unchanged to mainline
 f9a8dc781b30.
 
-Stable: the negated status is returned from v6.8 on; the page fault
-needs the migration driver, in v6.13 and later.
+A general used-length check in virtio_ring, commit 939779f5152d
+("virtio_ring: validate used buffer length"), was reverted in commit
+f124034faa91 ("Revert "virtio_ring: validate used buffer length"")
+because legacy and other broken devices report wrong lengths. The
+check here is only on the admin queue of a modern device, in the code
+that goes on to use the length.
 
-This patch is independent of the series "virtio: Do not trust the
-admin command result length" and applies with or without it.
+Both problems were pointed out in public on 2 September 2026 by the
+Sashiko automated review bot (links in the patches).
 
-The test code and the logs are available on request.
+Testing performed, QEMU guests of the base with a test device model;
+unpatched / patch 1 alone / both patches:
 
- drivers/virtio/virtio_pci_modern.c | 28 +++++++++++++++++++++++++++-
- include/uapi/linux/virtio_pci.h    |  6 ++++++
- 2 files changed, 33 insertions(+), 1 deletion(-)
+  - 8193 bytes reported for 8192 submitted: accepted / EIO / EIO;
+  - 6000 bytes for a 5000-byte state: accepted / accepted / EIO;
+  - first use, old pages placed by a test helper: returned / returned /
+    not returned;
+  - reuse in PRE_COPY, previous result: returned / returned / not;
+  - 16 bytes written and reported: accepted on all three; no hardware.
 
-diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-index 28ccb2130..5b3a4fd77 100644
---- a/drivers/virtio/virtio_pci_modern.c
-+++ b/drivers/virtio/virtio_pci_modern.c
-@@ -123,6 +123,32 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
- 	return -EIO;
- }
- 
-+/*
-+ * The device chooses the status. The virtio specification fixes the numbers of
-+ * its error statuses; they match the generic errno values, but errno values
-+ * differ between architectures, so translate each one. A reserved value must
-+ * be handled like VIRTIO_ADMIN_STATUS_EINVAL, and callers turn the result into
-+ * an ERR_PTR(), so never return a value outside the errno range.
-+ */
-+static int vp_admin_status_to_errno(u16 status)
-+{
-+	switch (status) {
-+	case VIRTIO_ADMIN_STATUS_ENXIO:
-+		return -ENXIO;
-+	case VIRTIO_ADMIN_STATUS_EAGAIN:
-+		return -EAGAIN;
-+	case VIRTIO_ADMIN_STATUS_ENOMEM:
-+		return -ENOMEM;
-+	case VIRTIO_ADMIN_STATUS_EBUSY:
-+		return -EBUSY;
-+	case VIRTIO_ADMIN_STATUS_ENOSPC:
-+		return -ENOSPC;
-+	case VIRTIO_ADMIN_STATUS_EINVAL:
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
- int vp_modern_admin_cmd_exec(struct virtio_device *vdev,
- 			     struct virtio_admin_cmd *cmd)
- {
-@@ -185,7 +211,7 @@ int vp_modern_admin_cmd_exec(struct virtio_device *vdev,
- 		dev_err(&vdev->dev,
- 			"admin command error: status(%#x) qualifier(%#x)\n",
- 			status, le16_to_cpu(va_status->status_qualifier));
--		ret = -status;
-+		ret = vp_admin_status_to_errno(status);
- 	}
- 
- err_cmd_exec:
-diff --git a/include/uapi/linux/virtio_pci.h b/include/uapi/linux/virtio_pci.h
-index e732e3456..88dab3db0 100644
---- a/include/uapi/linux/virtio_pci.h
-+++ b/include/uapi/linux/virtio_pci.h
-@@ -240,6 +240,12 @@ struct virtio_pci_cfg_cap {
- 
- /* Admin command status. */
- #define VIRTIO_ADMIN_STATUS_OK		0
-+#define VIRTIO_ADMIN_STATUS_ENXIO	6
-+#define VIRTIO_ADMIN_STATUS_EAGAIN	11
-+#define VIRTIO_ADMIN_STATUS_ENOMEM	12
-+#define VIRTIO_ADMIN_STATUS_EBUSY	16
-+#define VIRTIO_ADMIN_STATUS_EINVAL	22
-+#define VIRTIO_ADMIN_STATUS_ENOSPC	28
- 
- /* Admin command opcode. */
- #define VIRTIO_ADMIN_CMD_LIST_QUERY	0x0
+These findings were researched and validated with substantial
+assistance from LLM-based tools, including Codex Daybreak, DeepSeek 4.1
+Heretic, Claude Mythos 5.2 and Claude Opus 5.5. I have reviewed the
+series and take responsibility for it.
 
-base-commit: f9a8dc781b306222ea9e46d9128d067befdded7b
+James Widner (2):
+  virtio-pci: Reject admin results longer than the submitted buffers
+  vfio/virtio: Clear the device state buffer before each DEV_PARTS_GET
+
+ drivers/vfio/pci/virtio/migrate.c  | 16 ++++++++++++++++
+ drivers/virtio/virtio_pci_modern.c | 22 ++++++++++++++++++++--
+ include/linux/virtio.h             |  1 +
+ 3 files changed, 37 insertions(+), 2 deletions(-)
+
+
+base-commit: f920bde87fe6c62b993e72e9a1eeb4cff7cf4268
 -- 
 2.43.0
 
