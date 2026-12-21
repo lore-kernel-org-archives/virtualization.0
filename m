@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797815615;
-	b=0hqmPOOKdSTmmTzTxBhy98TuCc190PnD+JZh/QaIL0DauujN0nlv8m4szTClRMjASKD3
-	 E71hcJFADY3et27JDeRJNs8dwL4l6cimDBgNoJnI+CwyxzOQlIbpQ8A4LfzBxAkSGIqo4
-	 X8SI3IV4mO2iGGoxAl8HzUyiofYymM+qASJybdX11r46cHUjpc17DUY3ruimkHVf9jiZu
-	 lOtS6Eocay8m4inHmmdc7ZCwkpyJxXbrhAulJbqBX2ADhDIZ2DW41R2eZBRlIOfLPyRKi
-	 g4oBN8cU6WRZDCDF8DqP26GSlPPjV+xbpA3hua1xlz46iTDgP3Y6YBxGxaYGilbj5UA==
+	b=XScc12XZ1V840CLi8pvxu9aZYMsHAwulri9DuK+hA+a1R5wzq87jyhAGEepUNxFCusiv
+	 xAgiEndsyDwY30qitPqp58UR8vNpSEeZa0rctIssmLXknSRHEb85AXKKZog28D3gAbKPA
+	 eRv5IW3bPMv3kMq7hpXll18B6f9QWMQ8fJNC1T48k6xPF83XIVOl0ANtduu+KMfxNMSEq
+	 x5Fig28klaByKRyVZAIxajclnqBdKrWDA4StYPY+yEzunMMxk9L96B6pEZuc9V6asHcol
+	 tk8kKslI39r7WtyXuvc8jFqnnwXHBXGKwCJ93xd+1o/P14nRfj+qIo2diqonYbk8qIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797815615;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qO47s39N3mdmrwQay+tx72J7jr45PkWBTdHB1vF0h5s=;
-	b=RlC0MIF7EMsWyDRRG8EdfpngqeWzWG15hK179V2/0STRmk2wS3LFaxnP3i/Rjg2/fxpm
-	 UFCNO7VVrMHx+G1VZ5cjy4z2zbN0206JucIjwjsnlhGyMuu+AWJds6ityRU6752h1WJ1g
-	 gV9bDrI0pU7t/+zSNKobBJw1o6bbx7ljIbQnRntUw0k5M9Y6Cg4+bIUwyEaqg0ZcQrgZ/
-	 CjI2+6o0HhA1pE31xbrC0caEDSbUbSZHxaM4Kwnu0BxCgNEcSaDcXoUW2iKxUe1LMstsV
-	 UkU1uGK4QRhNGTKFMs+pCKLScSRfzDQpNkwrhlR++WIXvZO5piaxKDk6h457e+aOdJA==
+	bh=e2sQFT68dTIaXTDt9+zzFpNQHoGmbDZDqklf7q34VHg=;
+	b=EMcFf7/qTDLzC0fod/mX0S4p1d6IMPtLCo2QJhMSiagLswK4G7T9lBtbDVia3O3pqjR1
+	 6bD53q5KUgLD6cwDLyLEefAnfz0O6Clj6J9QOCCK7gu39ezGV9Sue22NbXMZdZblp82aq
+	 VTUTrO2gFGKiNNQEI/GpbU9mkO20gNZe4ZF+Tvlaa5CntmBwNuOKhVZwJVQGNnHmAedhO
+	 BK7bd3CigJjWNI3jUH8DtBKBKVDQ0MTveJTbuQRKUodESVvtLxyg64JpUWkV+bkcrpQIx
+	 v0TvYRG/w+kj2sbfyjt33UbEL7bW4OvB/PrmbrHJX1bZ+OXjqcxD7ID9NkvjrU7VrKQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0qSWL8j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPxDDvJ1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AD6606A685;
-	Mon, 21 Dec 2026 01:13:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474C1606A68C;
+	Mon, 21 Dec 2026 01:13:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0qSWL8j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPxDDvJ1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797815614;
-	b=ErYaMSwFTuwbSLUYrsh0MYu4VVA6f0l5Dailh0xJ3FZyzctEQvGwAdI6Zk8GIL6rKNcQ
-	 kYAaNw+9h8GgENrfjw2ywJ7KPW2tK6hIy7Z9SXNFQ3zipw9djbzhUnwQqS9GK+nQ6v2pn
-	 kIgVQ6yJTl4vGX/dchntiNKDZw4WCe8+SPsFLXHr8VJqxmRc5SNYQfgEDXnAl/zr9AvNN
-	 K+4Hem+RD1N7ITuQWvIQlgE2JDtWgRXrRJj1AgsF1i22m5eX5QbkGg/0KlgNreQPjdbbn
-	 vr0Pj/GJkiVFNIRvox2xAwZmBZL9CSz4wxp0FylaEw870rtgrhhN+PeHefyyETFCtWQ==
+	t=1797815615;
+	b=Ons/yfhMCSLyVhdYltuh1yXsBsGO8q2Gh8S0wccOLQfzV5VqAgOlPNX1Uk211E4lIF9V
+	 iLXEETa+4nvnkVLaMA65jzC8b7GY7bbI0ktiUZjrKfSDDqM7w7Cz5lnSPt1BlC1dNvEML
+	 UqUXcnW1Ef0eVSyEuPRZIQOMFcqsw4B0BxBYCOH6ZldT9uTEb+7QuXdKzcL4sfBl4NcpX
+	 K+hphH4dcAbNKV1U/oRX+hV9q+geeqYeyi9a73JoWoj33U9arXgCOCjBbniUxvXYlwKTb
+	 90ABoVilLERu8lJ1w5WyHIubQEyB3aA1k7bnbNY0z6BnUQSU3Cml5vlvZOjLlGkZzWA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797815614;
+	c=relaxed/relaxed; t=1797815615;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qO47s39N3mdmrwQay+tx72J7jr45PkWBTdHB1vF0h5s=;
-	b=S+FWLF9PbuDLFtE+8G34tB7EnjIpxJxtmR+QrPXcixBC7sPvywHQbotPc0VxCLOGKp6L
-	 z6fcA92irCECIjGaBWHzFGylJt5+BTIGaRKNz3gA2WRC1PSQ+cM7AVbNMAyUKmv3OuSUI
-	 8VapYSFyzysgC2SY/ufJswfq2WGtBs9wP/D5ZHPzYTnW4hPK6a8PYGRYcG8t4TODs1yUQ
-	 RKONdTTp1UDgRFdvVk7qS7x2bM24HZuD6cnMarVTKpu6gNp9um5yeVXD4SDQ6QevSom9U
-	 eBAd1suvP9PKnjbvwsQDkjapS91zS0p0YxU2JxAgpkCIKaNMS4MYVhBKPOJ3QCaj6iQ==
+	bh=e2sQFT68dTIaXTDt9+zzFpNQHoGmbDZDqklf7q34VHg=;
+	b=SjihSGQ6n9/Y8xswJeOVPChx0iPSR4NZDAHvuRU337aGdYl+vD3GSO9BHYtkvdCm8OhK
+	 Q2lSeqZIRHvcsxJBOciSR5RF7cDhROvAvi2xWkwBoxgozbqCCx+8Tvln0bzBJQqSBGa6t
+	 qTo5G3JgxNp3/HyxJb9g5Xc4iNp96pfhImyBiceYwoHZuGdRqlGRdetfMWSFEQFOhQFTo
+	 9bNmdSpC7LPBjh/HDAksOnTK0DuJ/uAjR91sQWrtWqs+R5mSKdGAf8SZL1UJxeX/7rUEU
+	 WK0kZzYM2x8ceOkWZUg4pZe+BmwaEtWJu/Uo0B+9zKWcNAP0yJTRjTiBsb4CIHSPUCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DC8811F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id A0B7C1F000DC;
 	Mon, 21 Dec 2026 01:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797815614;
-	bh=qO47s39N3mdmrwQay+tx72J7jr45PkWBTdHB1vF0h5s=;
+	s=k20260515; t=1797815615;
+	bh=e2sQFT68dTIaXTDt9+zzFpNQHoGmbDZDqklf7q34VHg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k0qSWL8jfojJhdE85gWTxurWrRX18JHArzfRQpkNov8zyGI5fxc+PeVSDNZHn31XC
-	 iBzdlHegQKfxHbia7jghUAglWV/BpDKtzjmZVRM3vPX179h5/2zOfkVScjZvPyTM1w
-	 3tQ0+eS/QYy/hlYDufnP6oF/TFjZsaGl80cPLlCgu0kQwstEJOcpcm1O/nrkxWpbJG
-	 7aKJOEZmG4f3RkGvwJ+/GZQD0poo9H6QSM1PZtYiM8IdNGYkekVvVjhWlwPmUyXLnn
-	 MIc8xcOT/T8VVKxeLkgu5//ABhwv5VvmHtygJoebwHECwvddKpkOmv+va8OuTuaKEy
-	 mZgKJwGDdN4ug==
+	b=aPxDDvJ1lPyINOzVrmXs13Tg1a33vxjnlRY1eAUh+SWgVwbVyYTDd/F4oL2a0I54g
+	 zpJOc2uGvMq8NYqj0lKC37FiwgNaFYWelLvD+2LZShf/lAMq/IyGC/6JIvC/PZe/M/
+	 f0T8hK5Pxe7BsEJ1QFx5BpljKMdgI4RUChFWIglC0Phm9iGqAlqcmiQbnMCwsOI808
+	 TGxesiJ+Yd49+ItrGQoN4Nz+lesmTniQ7waiF6fxklxDwHqSJWep6ty8dDlFbzYOuE
+	 x4JWhXqqL7fXPtSrVp6qvOH1f4zmaFKIeruvAOTRc/3OSIUQTN4cbPqhm4UjwVI+/v
+	 zTD+GmNYtZjVA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 66B2055E96;
+	by lkml.kernel.org (Postfix) with ESMTP id 2D1BB55E8B;
 	Mon, 21 Dec 2026 01:13:33 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:13:23 +0900
-Subject: [PATCH v36 02/16] ALSA: pcm: preserve pending sync_stop requests
- during cleanup
+Date: Mon, 21 Dec 2026 10:13:22 +0900
+Subject: [PATCH v36 01/16] ALSA: pcm: snapshot software parameters under
+ the stream lock
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-2-7d78a4654466@gmail.com>
+Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-1-7d78a4654466@gmail.com>
 References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>
@@ -94,11 +94,11 @@ Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  linux-doc@vger.kernel.org, linux-sound@vger.kernel.org, 
  virtualization@lists.linux.dev, Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=4610;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=5010;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=o+M8A4TGzhH/FK+XbGICmE1Hn+RdAY4mpJ8DNKvIrq8=;
- b=nIHQJow0lv6YbXkORHSPPGO6TXUWAMGyj+ZEVfcfWBnDhwZ1mCb9gA1M23hvj6QNRLKSfDKZX
- 8D68yDQqnu+CuGLqPGCkzU9eImDAVJalyHGfs1iIaSSN2X69E8b1AKw
+ bh=kClw12w18fVh/64lffuR/5dz8e0N7Bj07PoZ7ngqwpI=;
+ b=DO07/tkR7u0HaZ9V6itwThnwLn8ezhYpgsScp7yc80dcVsnD8dy45WgaVhHeixofYpTp3Q+AJ
+ VxiAxx3cczZAaP+PSAGAuk5H0rsWNdAH3bIiXY+V6mZ5c54dAIdV6ys
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
@@ -109,113 +109,111 @@ Content-Transfer-Encoding: 7bit
 
 From: Joonho Lee <mynameisjune111@gmail.com>
 
-A stop request can arrive while the previous stop is being consumed.
-Exchange the pending flag with zero and provide
-snd_pcm_request_sync_stop() for producers. Expose the buffer access
-gate to drivers. Avoid a second XRUN transition when the ACK callback
-has already reported one.
+Reading the proc entry can mix fields from two software parameter
+updates. Take the snapshot under the stream lock and format it after
+unlocking. Mark the threshold stores used by lockless capture policy
+readers, including the OSS path.
 
 OpenAI Codex assisted with the implementation and commit message.
 
 Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- include/sound/pcm.h     | 20 +++++++++++++++++++-
- sound/core/pcm_lib.c    |  2 +-
- sound/core/pcm_native.c |  9 ++++-----
- 3 files changed, 24 insertions(+), 7 deletions(-)
+ sound/core/oss/pcm_oss.c |  2 +-
+ sound/core/pcm.c         | 34 +++++++++++++++++++++++++---------
+ sound/core/pcm_native.c  |  5 +++--
+ 3 files changed, 29 insertions(+), 12 deletions(-)
 
-diff --git a/include/sound/pcm.h b/include/sound/pcm.h
-index 92ff263e7479343b0c06d347392e2918de59f569..9f6dd73bc0669788077c6bd4b4c82194938d79e7 100644
---- a/include/sound/pcm.h
-+++ b/include/sound/pcm.h
-@@ -417,7 +417,7 @@ struct snd_pcm_runtime {
- 	wait_queue_head_t tsleep;	/* transfer sleep */
- 	struct snd_refcount refcnt;	/* refcount for draining, etc */
- 	struct snd_fasync *fasync;
--	bool stop_operating;		/* sync_stop will be called */
-+	unsigned int stop_operating;		/* sync_stop will be called */
- 	struct mutex buffer_mutex;	/* protect for buffer changes */
- 	atomic_t buffer_accessing;	/* >0: in r/w operation, <0: blocked */
+diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+index 5588d21d60922db08d8c05310864040893faaa22..b31cac4ec4776083f8c0c0dc2b9fa86b147ddc49 100644
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -3009,7 +3009,7 @@ static int snd_pcm_oss_mmap(struct file *file, struct vm_area_struct *area)
+ 	       runtime->oss.mmap_bytes);
+ #endif
+ 	/* In mmap mode we never stop */
+-	runtime->stop_threshold = runtime->boundary;
++	WRITE_ONCE(runtime->stop_threshold, runtime->boundary);
  
-@@ -705,6 +705,24 @@ DEFINE_LOCK_GUARD_1(pcm_stream_lock_irqsave, struct snd_pcm_substream,
- /*
-  * helpers for restricting hw_params / hw_refine changes
-  */
-+/* True while an exclusive PCM buffer operation has closed I/O admission. */
-+static inline bool snd_pcm_buffer_access_blocked(struct snd_pcm_runtime *runtime)
-+{
-+	return atomic_read(&runtime->buffer_accessing) < 0;
-+}
-+
-+/**
-+ * snd_pcm_request_sync_stop - request synchronization before the next setup
-+ * @substream: PCM substream with a live runtime
-+ *
-+ * Requests coalesce until snd_pcm_sync_stop() consumes the pending bit.
-+ * A request made after that exchange remains pending for the next call.
-+ */
-+static inline void snd_pcm_request_sync_stop(struct snd_pcm_substream *substream)
-+{
-+	WRITE_ONCE(substream->runtime->stop_operating, 1);
-+}
-+
- static inline int snd_pcm_buffer_access_get(struct snd_pcm_runtime *runtime)
+  unlock:
+ 	mutex_unlock(&runtime->oss.params_lock);
+diff --git a/sound/core/pcm.c b/sound/core/pcm.c
+index da285358eb6550b45dc73d17242b59b2b4dc353b..41fc947508c84ba0b729caf94b663c7a46267276 100644
+--- a/sound/core/pcm.c
++++ b/sound/core/pcm.c
+@@ -407,6 +407,8 @@ static void snd_pcm_substream_proc_sw_params_read(struct snd_info_entry *entry,
  {
- 	if (!atomic_inc_unless_negative(&runtime->buffer_accessing))
-diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-index 65562a86133fca8198f271e20261ec84b099d68f..6ffa350668cd82a9c739a6fa0ab66fe6bdb31b56 100644
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -2265,7 +2265,7 @@ int pcm_lib_apply_appl_ptr(struct snd_pcm_substream *substream,
- 		ret = substream->ops->ack(substream);
- 		if (ret < 0) {
- 			runtime->control->appl_ptr = old_appl_ptr;
--			if (ret == -EPIPE)
-+			if (ret == -EPIPE && runtime->state != SNDRV_PCM_STATE_XRUN)
- 				__snd_pcm_xrun(substream);
- 			return ret;
- 		}
+ 	struct snd_pcm_substream *substream = entry->private_data;
+ 	struct snd_pcm_runtime *runtime;
++	struct snd_pcm_sw_params params;
++	bool open;
+ 
+ 	guard(mutex)(&substream->pcm->open_mutex);
+ 	runtime = substream->runtime;
+@@ -414,18 +416,32 @@ static void snd_pcm_substream_proc_sw_params_read(struct snd_info_entry *entry,
+ 		snd_iprintf(buffer, "closed\n");
+ 		return;
+ 	}
+-	if (runtime->state == SNDRV_PCM_STATE_OPEN) {
++	scoped_guard(pcm_stream_lock_irq, substream) {
++		open = runtime->state == SNDRV_PCM_STATE_OPEN;
++		if (!open) {
++			params.tstamp_mode = runtime->tstamp_mode;
++			params.period_step = runtime->period_step;
++			params.avail_min = READ_ONCE(runtime->control->avail_min);
++			params.start_threshold = runtime->start_threshold;
++			params.stop_threshold = runtime->stop_threshold;
++			params.silence_threshold = runtime->silence_threshold;
++			params.silence_size = runtime->silence_size;
++			params.boundary = runtime->boundary;
++		}
++	}
++	if (open) {
+ 		snd_iprintf(buffer, "no setup\n");
+ 		return;
+ 	}
+-	snd_iprintf(buffer, "tstamp_mode: %s\n", snd_pcm_tstamp_mode_name(runtime->tstamp_mode));
+-	snd_iprintf(buffer, "period_step: %u\n", runtime->period_step);
+-	snd_iprintf(buffer, "avail_min: %lu\n", runtime->control->avail_min);
+-	snd_iprintf(buffer, "start_threshold: %lu\n", runtime->start_threshold);
+-	snd_iprintf(buffer, "stop_threshold: %lu\n", runtime->stop_threshold);
+-	snd_iprintf(buffer, "silence_threshold: %lu\n", runtime->silence_threshold);
+-	snd_iprintf(buffer, "silence_size: %lu\n", runtime->silence_size);
+-	snd_iprintf(buffer, "boundary: %lu\n", runtime->boundary);
++	snd_iprintf(buffer, "tstamp_mode: %s\n", snd_pcm_tstamp_mode_name(params.tstamp_mode));
++	snd_iprintf(buffer, "period_step: %u\n", params.period_step);
++	snd_iprintf(buffer, "avail_min: %lu\n", params.avail_min);
++	snd_iprintf(buffer, "start_threshold: %lu\n", params.start_threshold);
++	snd_iprintf(buffer, "stop_threshold: %lu\n",
++		    params.stop_threshold);
++	snd_iprintf(buffer, "silence_threshold: %lu\n", params.silence_threshold);
++	snd_iprintf(buffer, "silence_size: %lu\n", params.silence_size);
++	snd_iprintf(buffer, "boundary: %lu\n", params.boundary);
+ }
+ 
+ static void snd_pcm_substream_proc_status_read(struct snd_info_entry *entry,
 diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index e84207e7d788da61fb940c5b8ff12b556c2f0273..c29f3f4fad202633f3b09e1fc0d2be1a6bbf00b5 100644
+index 4f7af9e2d839e22eeb10699e542aad8099653cde..e84207e7d788da61fb940c5b8ff12b556c2f0273 100644
 --- a/sound/core/pcm_native.c
 +++ b/sound/core/pcm_native.c
-@@ -642,8 +642,7 @@ static inline void snd_pcm_timer_notify(struct snd_pcm_substream *substream,
- 
- void snd_pcm_sync_stop(struct snd_pcm_substream *substream, bool sync_irq)
- {
--	if (substream->runtime && substream->runtime->stop_operating) {
--		substream->runtime->stop_operating = false;
-+	if (substream->runtime && xchg(&substream->runtime->stop_operating, 0)) {
- 		if (substream->ops && substream->ops->sync_stop)
- 			substream->ops->sync_stop(substream);
- 		else if (sync_irq && substream->pcm->card->sync_irq > 0)
-@@ -1577,7 +1576,7 @@ static void snd_pcm_undo_start(struct snd_pcm_substream *substream,
- {
- 	if (substream->runtime->trigger_master == substream) {
- 		substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_STOP);
--		substream->runtime->stop_operating = true;
-+		snd_pcm_request_sync_stop(substream);
- 	}
- }
- 
-@@ -1642,7 +1641,7 @@ static int snd_pcm_do_stop(struct snd_pcm_substream *substream,
- 	if (substream->runtime->trigger_master == substream &&
- 	    snd_pcm_running(substream)) {
- 		substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_STOP);
--		substream->runtime->stop_operating = true;
-+		snd_pcm_request_sync_stop(substream);
- 	}
- 	return 0; /* unconditionally stop all substreams */
- }
-@@ -1828,7 +1827,7 @@ static int snd_pcm_do_suspend(struct snd_pcm_substream *substream,
- 	if (! snd_pcm_running(substream))
- 		return 0;
- 	substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_SUSPEND);
--	runtime->stop_operating = true;
-+	snd_pcm_request_sync_stop(substream);
- 	return 0; /* suspend unconditionally */
- }
- 
+@@ -884,7 +884,7 @@ static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
+ 	runtime->period_step = 1;
+ 	runtime->control->avail_min = runtime->period_size;
+ 	runtime->start_threshold = 1;
+-	runtime->stop_threshold = runtime->buffer_size;
++	WRITE_ONCE(runtime->stop_threshold, runtime->buffer_size);
+ 	runtime->silence_threshold = 0;
+ 	runtime->silence_size = 0;
+ 	runtime->boundary = runtime->buffer_size;
+@@ -1076,7 +1076,8 @@ static int snd_pcm_sw_params(struct snd_pcm_substream *substream,
+ 		runtime->period_step = params->period_step;
+ 		runtime->control->avail_min = params->avail_min;
+ 		runtime->start_threshold = params->start_threshold;
+-		runtime->stop_threshold = params->stop_threshold;
++		/* Drivers may sample the stop policy from completion context. */
++		WRITE_ONCE(runtime->stop_threshold, params->stop_threshold);
+ 		runtime->silence_threshold = params->silence_threshold;
+ 		runtime->silence_size = params->silence_size;
+ 		params->boundary = runtime->boundary;
 
 -- 
 Git-157)
