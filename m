@@ -1,93 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864525;
-	b=GUdTQZKbqpm/9YRS9ZytrAp0/8acxCXI+/G3ZjofwMI4h3zj74DxPuDeMNCnb0FuLXr9
-	 J85PUaEZ+S2IjnpSCcShVf/QTQzY5AIbs5eHu0ApwEcGovN0PYodGYfDm8sLeOdbBTDgE
-	 OINPgUbHTxYsXs4/HTrE5kfIuANb9foEhE0UbPnOWQDgsCt4467B324U3WeQTQQDOttBM
-	 iEynsFivLDrbwLiAETSi5MzOwStsEeF27Z3KeWMg2udwngRlIhfkJpN4nFXEuqDQSe+Uu
-	 5NpIET6R5MklLCBUp+6PrGjOQUq2mRE7bqwTM0RLVSXdZVd8EwdEXy720tlF8prLMzg==
+	t=1797865384;
+	b=A7jyxRqLQou/PNVtehnKRdWtV4XZME2XHifS6cElDR1nUyqsgk6U6kj/14KG0q27TtIt
+	 fxWZtaBNDyi//Wby4GxGy7zJBTGe9RsWfxXa62Zk7e5HhXyoToKbmmfxB0H7K8ziOABu+
+	 GzLN+xORSk0D0yut/r2V3OQbxGyCABITQbFgu1t8sDrZAkhJHbYNqghrddM1vFGiqb+/a
+	 dgXlYDSCYTSrqh+Mv3CrFDcQ1fLfoCURxGp5jlRFPikoxKAHaB3U2kpE2EiDZMXt/7hZa
+	 BDy5IlK6Rg/VWAK9AMcPp0DBRVBowk5MTS1UtPkuWXVcga5yAVl9djR4EpT0SKbPL1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864525;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:User-Agent;
-	bh=kGZAeiOQJ56NcpmQVLU/o0wobWdXPafsL8NgV3yrFlc=;
-	b=Xb6nvB1Q11S6Uo66I8rR1/nmTkxV0Y9zDA2xvI53X7lNEcHJ7F3elRIVArndJf0euFgm
-	 bvLD48jUEuJXxcTxpekfIDjEqpVcjbsdAlux/zgePIGdxIDZgMLoQxGTbSjc7vCx0xRN3
-	 olImrXDcYf4yRAzoBWJHhX8uY525oxId2mKGZT1iyZQ1WPuTwujCVY7E0gLd9UVDnUq7U
-	 h8+PoR8M+whb8Hqe24NqFmrOuZebs8kalJ2YqTuQnJl+h5DHPxjsTQfpUS60J3iznklq1
-	 tq33Oadb4ccX80FIz3ULP8dTg2VHVSO5LT6V0bHUVFi7R4TEu1weBqwZvDTC+BiBHFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865384;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:content-type;
+	bh=SQY5COGVC2bgISzyre4gWC3ljOT3SGavVmkjEvxrWSo=;
+	b=4DU7wEt8wKfSE+PWZbxb9CG+49rLGRhybJAjqK5mkUN5OcpL1k+8Pvx7+iC3/H9OsnUL
+	 MBhZF5KDFXkCbHhifCj7Cw6U2XXpsL6jiwlxtS5vELTNF+dEYMAY8QYGT2sAgkE3pOGr7
+	 oFaU5PPrXfDAs3lst8ejGQ3FyonN/m45rvPnijCbDZ9S7+4bYtLlmklA43b0AkHN7Cq/r
+	 vaGJ9tt4r4TK9LZU8DVNddFwIzXIqzKt6qBwhUUNPmf9XlUqtzJYfDG79AxMlFIPZ2fCU
+	 KHddRunIBMH229SWOXuWkcb53FnIpLe071uWhBU99KrO0m5vzsoBI0BVuZeCDeTyNIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z0D0GaOf;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=epgl87iz;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13565606A68B
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 14:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13565606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F0A606A31A
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 15:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F0A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z0D0GaOf
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso37429475e9.0
-        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 06:48:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797864523; x=1798469323; darn=lists.linux.dev;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kGZAeiOQJ56NcpmQVLU/o0wobWdXPafsL8NgV3yrFlc=;
-        b=Z0D0GaOfYAPFqqWIq7/uZ1KYVCPlUls4FMZPhBW6fnZlOHINmGeebuTkfF4WyiSFxN
-         4RqaBr23/MNZ2M2JUJV0IP9y5SEJ9VZdjoxrlbp2AZrWOxqow3p4FMxC86XAmK6PBn07
-         /cNiSdzHXynY+Duzh697zfUrHhjn1ReEkwtqo=
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=epgl87iz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797865383;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=SQY5COGVC2bgISzyre4gWC3ljOT3SGavVmkjEvxrWSo=;
+	b=epgl87iziypSIx5Y/ivajdqJZqhMz/I3QXe+QfH8rh61xAknTQsu2Iyl+1vOSPwpe4VRgu
+	YwhqQlzCPEYmnY0P+d+cOnwynsYPt5nJwkbo3e6GUWO0ESQ0lmI0mrxV6oM0SWjutxtxzI
+	W+ph8wzHZs59nk6NC2K8bMcVTkoid14=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-187-aKF95dpuNMOBqv8mI5M9cg-1; Mon, 21 Dec 2026 15:03:01 +0000
+X-MC-Unique: aKF95dpuNMOBqv8mI5M9cg-1
+X-Mimecast-MFC-AGG-ID: aKF95dpuNMOBqv8mI5M9cg_1797865380
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4efa6a4bd2dso720964f8f.3
+        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 07:03:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864523; x=1798469323;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kGZAeiOQJ56NcpmQVLU/o0wobWdXPafsL8NgV3yrFlc=;
-        b=IzcVbdH6SqASG4kmWTal+GTdiOCL6XJtSAhschX//k7+MHxfYefcteoMuN6U10ac8A
-         DQ/+lJnm7LYRRzxnIPwDDq57N6kPdVReDULff3MBUfKAW+z+eIVPtn2/k08NFBUHgT/4
-         tf8GHoGeMKSvSAKGTtUI+bWG7dxaKkurgWNn6oklfh0snxBKGGozJzkKvH03wUXr200x
-         2Kwgg7JkxGC6XXyMrq9jrA5pysG5ZSePMKjdAj1y8eNHfmfHb9+n++sAPTI5crnMOYQ3
-         nyK3g1UUr5sGlDZmNlqzm/tOLGkqZdw3VPq21w0k/dT+zLrtQ541Nqb1BbQQchhGSiq/
-         Yj5A==
-X-Gm-Message-State: AB4q+uG0P0Fqo5fpSDvUqwujfSN2xa0RHL0i8PFN/RxPOv00cZ+XJ/se
-	ARQUaTqokjN2Rl6SS/ALGzM9YAfGrpUBdCiSBBDvh0pv3KCRkkYcrvZln06WOSoRca4=
-X-Gm-Gg: AZFdTZc3IlTDTcv9uvAbd9PsVaW11ABbguigLzr6uka067L/4ibLRUXtA6qt6esTA/N
-	eXmdSWE+reUS0JUmVFERfCD32Pv/T5F1lb/VbEH66lJG0v3X//kS84KCOJw50EtXFxYkrvCxb/b
-	ryUJPB/w3ilX2qOyiljgYx0NClulQic1Zo0WdZ6fOyh6gGWSRI2qeuY0cDM7v/SCpGcodMYgOO2
-	SaYuyGntybGHtlgORdbk8KjvLSd3XeYe97UqCiiJ3khZsrD9lEmhfdjXqpz75U6oLmKD6LgRAcs
-	vdixp4XcoqNsdCPv2G4VxGm9+IajS+FmIIsTgR+JR4Q3lGqTe0IYGhWVVs7iB7SskFIn7OYruYP
-	MJdg4P47MmwF8XYN1WsRVM9rvZo2GPTBVGoWj9c7eUFADUFF3QBrPPGRrJ1GB0/GimIeenFdHii
-	J1UrLCZuZeaxfp7dI9sGGZs9b6kK4zxqJJT3MzW5jt0208tJS/PY00xw1Kc9Hf/KtK6XnWjKmnx
-	ps0MHlYgC7ahZ/2fOP2nsXoRQCWlpP6p9f0JWtBKYqxnGacf4Mmt9baVBiRGVNKlsQPWCH47wS3
-	uC6wcvMzxYg5OKgk+F4QCS1N/JT+HzX6MXn6+7/loHQTIlSKlbV6+m35noYvIegpgYM4RroabFW
-	qWidiB1pbxfc0PkbhPSfCc0FXiMGHCaGsB34QuM4pH4T1/xJ+MgN0RJ+ff+z3MBjCQ1y+VMg0mS
-	scJW4FCsWDrfMLH7tM9RBbCapijssIsL3lazxITEuIrfdiki/QG6t6kQwZyidG/6skU8NanhJhQ
-	aXXMSGG5A==
-X-Received: by 2002:a05:600c:64c6:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bdb2545b3fmr111245845e9.6.1797864523396;
-        Mon, 21 Dec 2026 06:48:43 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm62805235e9.13.2026.12.21.06.48.41
+        d=1e100.net; s=20260707; t=1797865380; x=1798470180;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SQY5COGVC2bgISzyre4gWC3ljOT3SGavVmkjEvxrWSo=;
+        b=ggC0zTJZYYn+T2myqskPpdNgVlnuEYNz4YwZ46p+DJkNx7Sri6dJuFtcncEANr1MAs
+         WRG4Im9uKZgeQjTHCEG6zfKgZCvVn773SCjVCaTT8u6T/SKQn7VLEq0xKQGaa25O+z9p
+         DtAr54bwlK/2+X6MLBs/vEspZhlGcV9upKCOG3iC5UJ5mqgRZRm5u835TV6z4wl+BEBu
+         8JFQWZnb4Y4ysGTGVjrNXpgA2egLTIeuwSrfhVTXXIxYqwdSjy6qPzZmgXwXTaNppvHB
+         yZ7lIhSXs/DHX2Gvc3rbPxL0f8t7hY292T1hIlP92q1oV4AY0qCRtra+qmev5BlyMGYQ
+         6Abg==
+X-Gm-Message-State: AB4q+uFtGuB+oGr5pba7vauWalY84+1EWppqWeuR+vLg8/GWEKn7VOZR
+	RffMadviG743pZ3yBMLHux7Ny2mqjxLzPB4uxY32bfLpwhAlpdVKmDrtsDBKg2e1CH9l4mfFGIV
+	P99aQqCnIPU0RI66VIgPUCRgNwe+fje5v3EhW41ZX9x5BjR7PqV8nauAy4Xc4QGr/Rmrq
+X-Gm-Gg: AZFdTZf4Urm02wNyLkLq7O6qsiCKgGpUcjwsTPYAoN0/RV2ES5W++fevZbqbzg6w0gB
+	NaSAggOY24KBkEHuu8kFvzS0Gv/g81veMu/FjByOl9tnnZw+mobBgkweKiBCM5tsCXsL7LaTtXJ
+	UHDVW2oJyF2CnupH2eBErnKTAQj3UMtri03kv398MFvjid0PVEDrd3e4CYfVSb3tvxPyvK43PYX
+	pLUJgc0D0A2JdT0x+dm7SVWVn3Mppuac2LCkyYrzRW941Lsew9eackul0WLHgWKa2IToMJhYLKz
+	hQgQ/+otJv/Jjok4lUo/Iq2p5ISNwQtTk3QrFO//KApLUDi+FFrGmFb1GlWc+2RS3T2t29nnLi1
+	4lPdYf/Qd07NymS5EPS1guRUyo107Phe6/QEOmsuOmjONLUBJHoH9J5XfZhPFGNfG1rQ7+6H7nW
+	dvmn99ye9wTIMLQwazDGSpZ8+d1tTHyWdLU9XfXcwb6Nl77SCpDi82DJo7jMcSOee7uK7sb6kC
+X-Received: by 2002:a05:6000:310d:b0:4ed:e0f1:11e7 with SMTP id ffacd0b85a97d-4eee300eef0mr11796677f8f.19.1797865380079;
+        Mon, 21 Dec 2026 07:03:00 -0800 (PST)
+X-Received: by 2002:a05:6000:310d:b0:4ed:e0f1:11e7 with SMTP id ffacd0b85a97d-4eee300eef0mr11796618f8f.19.1797865379705;
+        Mon, 21 Dec 2026 07:02:59 -0800 (PST)
+Received: from dbassey-thinkpadp16vgen1.tpbc.csb ([212.20.115.140])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f461f8sm19217104f8f.13.2026.12.21.07.02.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:48:42 -0800 (PST)
-Date: Mon, 21 Dec 2026 14:48:40 +0000
-From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH] virtiofs: don't allocate with __GFP_NOFAIL when reclaim
- sends a FORGET
-Message-ID: <ayk8SKwOcO-WvZNK@chrisdown.name>
-References: <1a943c2043cb8298f7394e2cec553f994bad8d70.1797414657.git.chris@chrisdown.name>
- <sashiko-outbox-272687@kernel.org>
+        Mon, 21 Dec 2026 07:02:59 -0800 (PST)
+From: Dorinda Bassey <dbassey@redhat.com>
+To: dri-devel@lists.freedesktop.org
+Cc: virtualization@lists.linux.dev,
+	airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com,
+	gurchetansingh@chromium.org,
+	slp@redhat.com,
+	mripard@kernel.org,
+	echanude@redhat.com,
+	aesteve@redhat.com,
+	Dorinda Bassey <dbassey@redhat.com>
+Subject: [PATCH 1/2] drm/virtio: Hold reservation lock in vram_mmap
+Date: Mon, 21 Dec 2026 16:02:29 +0100
+Message-ID: <20261221150245.3362462-1-dbassey@redhat.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -97,33 +108,77 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-272687@kernel.org>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: vijK06wUam675wAZL5afUHrp7hBfeIZ11GT_vb_j888_1797865380
+X-Mimecast-Originator: redhat.com
+Content-Transfer-Encoding: 8bit
+content-type: text/plain; charset="US-ASCII"; x-default=true
 
-sashiko-bot@kernel.org writes:
->[Severity: High]
->Can this unbounded GFP_NOFS | __GFP_NOFAIL loop deadlock the guest under
->OOM?
+virtio_gpu_vram_mmap() calls virtio_gpu_vram_map_deferred()
+and io_remap_pfn_range() using vram->vram_node without holding
+the reservation lock. Any concurrent operation that modifies
+vram_node can race, causing stale BAR mappings.
 
-This isn't really new, without the patch it's made with the same flags by
-whoever evicts the inode, which may well be kswapd.
+Hold dma_resv_lock around the deferred map and io_remap
+sequence to serialize against concurrent vram_node modifications.
+Lock ordering is now safe: mmap_lock -> dma_resv_lock is the
+standard DRM convention.
 
-The loop being unbounded is a fair point though, and Li Wang raised that as
-well. In v2 the worker will allocate one request at a time as it sends
-them, so it stops when the virtqueue is full.
+Signed-off-by: Dorinda Bassey <dbassey@redhat.com>
+---
+ drivers/gpu/drm/virtio/virtgpu_vram.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
->[Severity: Medium]
->Should deferred_forgets be converted lazily instead of all upfront before
->checking fsvq->connected or draining queued_reqs?
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virtio/virtgpu_vram.c
+index 01241ce4d07c..3067c7ea5b68 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vram.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
+@@ -45,14 +45,20 @@ static int virtio_gpu_vram_mmap(struct drm_gem_object *obj,
+ 	if (!(bo->blob_flags & VIRTGPU_BLOB_FLAG_USE_MAPPABLE))
+ 		return -EINVAL;
+ 
++	ret = dma_resv_lock(obj->resv, NULL);
++	if (ret)
++		return ret;
++
+ 	virtio_gpu_vram_map_deferred(vram);
+ 
+ 	if (vram->map_state == STATE_INITIALIZING)
+ 		virtio_gpu_notify(vgdev);
+ 
+ 	wait_event(vgdev->resp_wq, vram->map_state != STATE_INITIALIZING);
+-	if (vram->map_state != STATE_OK)
++	if (vram->map_state != STATE_OK) {
++		dma_resv_unlock(obj->resv);
+ 		return -EINVAL;
++	}
+ 
+ 	vma->vm_pgoff -= drm_vma_node_start(&obj->vma_node);
+ 	vm_flags_set(vma, VM_MIXEDMAP | VM_DONTEXPAND);
+@@ -65,15 +71,21 @@ static int virtio_gpu_vram_mmap(struct drm_gem_object *obj,
+ 	else if (vram->map_info == VIRTIO_GPU_MAP_CACHE_UNCACHED)
+ 		vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
+ 
+-	if (check_add_overflow(vma->vm_pgoff << PAGE_SHIFT, vm_size, &vm_end))
++	if (check_add_overflow(vma->vm_pgoff << PAGE_SHIFT, vm_size, &vm_end)) {
++		dma_resv_unlock(obj->resv);
+ 		return -EINVAL;
++	}
+ 
+-	if (vm_end > vram->vram_node.size)
++	if (vm_end > vram->vram_node.size) {
++		dma_resv_unlock(obj->resv);
+ 		return -EINVAL;
++	}
+ 
+ 	ret = io_remap_pfn_range(vma, vma->vm_start,
+ 				 (vram->vram_node.start >> PAGE_SHIFT) + vma->vm_pgoff,
+ 				 vm_size, vma->vm_page_prot);
++
++	dma_resv_unlock(obj->resv);
+ 	return ret;
+ }
+ 
+-- 
+2.55.0
 
-Yes, this is what Li Wang pointed out too. I'll fix that in v2.
-
->[Severity: Low]
->Could the forget allocations here and in virtio_fs_hiprio_dispatch_work()
->use scoped memalloc_nofs_save()/memalloc_nofs_restore() with GFP_KERNEL
->instead of passing GFP_NOFS directly?
-
-This allocation already passes GFP_NOFS directly, and since the patch is
-meant for stable I'd rather it only took __GFP_NOFAIL away.
