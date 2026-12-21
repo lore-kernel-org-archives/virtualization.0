@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797815620;
-	b=k09SbODidQiFZs0ULYBgmUeJVJWOYQN1FODFnWAjD2KzTt7MFi/NBcOgp8lbhJHLarA0
-	 8JRfTn0RgO1vkfdHR180Ksr3fv3zP+eMSwTv2M+Y5miUeRj3C1YKocPH/s6zYu2GtfvcX
-	 tF0/ATAROUfJLKUFGzuXrVgrKxR0TjnPodNGdljvJmpCF3a8pCFzcGDGobqV2sFSBvyfl
-	 M2YYcgWw26izyRyTCx+rzVAJ0mchIsYGOSmYRNMmIFJJpOaMwZnFIgbessxMqysC80hhx
-	 lGs4K0f4xgg+4h4WEI94avUcgURtvoCZYiFti97BgQapC7CuKsmxJ7wVz9SBmT1qpqw==
+	t=1797815615;
+	b=q6AfGn1qYX9A3sk5OIXHI9QoXckKM0/i9kY4wLT2F4rnBU7Mg/iPWKSpAenUI3gKUvGC
+	 X2ndIQI0YBM/bWzhCQgRp50u9RYq9aA00ATCYmrjckJyrw6AVNlTMRzxukbbkiB3ykbeL
+	 mJz/gyk6XrFHwhJx+i/jtzpy9Shb/gCnh/ngN1d6elbjD9JqPwW+jZq3rCB15UQDFhlNg
+	 GpUcJmZD689jRtC84gfq1BfP6Q2/6tN84MMy7ZQ3LsQ/JSuwpL/bi1t2LhnwOFD71a4eg
+	 8YT3BU4LqJxQI2pjgM8G1v8AUpgYbDMHHhijMR1zs5UrnDhKxl+50ZnznBzMrtIt3wA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797815620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815615;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mdbd9GOAJdJr/BysHIBU12+x7LcXpJaRrvFW2C4MbwA=;
-	b=wK+TXlEm5Z677G1XyaLqww5AGor9Xe70n+7TL19YkUoc3zp77bIO/KscnILZibt+nL5K
-	 WLRoBBYjGCZTbIdc8p/2TStN2mQOfXKeEj3szN+PGBqTSSBAmDG41wW+bTdvVutRXBBXz
-	 FKJyq4K7MoYClB6263mT/Z1tI8sJ/jHy4sIAqUUaBhZDSHx19z3Zf0nwKcEytSrA3jkPA
-	 CIabrKWg8py1uMo7xG8FTH7NrV8k+kBKokBoDxrczBNICgw+O5A8MTT4+Kj6NnKVKrL89
-	 jnp27Ris2mRqzWFUnkvtjX0Orv3Q66OV8wjzx8qExq+W83/K5xgwE9WD2sXQe9r/Z3g==
+	bh=vqzMTsyfoQBBNtrRh7WVX213VLROl0DmNzOEBJcTEEw=;
+	b=s521IFgsMMAAPldlptXYI4CI6PaACKAjx+bFeuXWhntPTdRWykmEMGHUZ3I3NDp9sy8P
+	 zrYjuXnEE6ZPfyLQjD3Rxv09e3UTZ0GCRio6iW0bAIthHbY0g3M7oLQgNvGe2iv8H0hVr
+	 /aLnPn6FhRDnXU16ZWMqYMbQhFIWG/v0OEVK8ZY16NPZqc+v3Ks/hbt35e9hhmLnzwl90
+	 Kn0Dk9ch8178a13RnyBfe2qNPo9hUsYx3+0mvucROBSGpDnQuqyem8vN4cbcR7XZeXLNE
+	 50TklRqNOS8gUmFzA5En9swEAyTYLsjZWAb0xvuaAE/YCNKatfQ6zyVFL6aOKw8+0Iw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewuxvMGh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIdspgGh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7D060A2604;
-	Mon, 21 Dec 2026 01:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A96606A69F;
+	Mon, 21 Dec 2026 01:13:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewuxvMGh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIdspgGh
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797815620;
-	b=qpplNg0qxN+eMamhZek33Jati9bcJ6YKcONVv4zikTzvWDu131Cu9NSE5Z8dDPm9UdX8
-	 Gjr6T7bQoswxcJYI8pgAPzIr2+2kZDCHP+yprIexV3iAKLNr0bKA9DorHwvdpxfIFL/Sg
-	 v4uzu3gN213ZNh/fWcaIEopvHuNrf7AOOCyBOQLm684n2M/K/6pRRvXCyg8lfvKDeTWLV
-	 91GVH47m3tXKXnBQF7/hwLKPVbenGoEnBw/pmlGlr1SnOwghBnR1hTFseuBf9cS2XrKGH
-	 OAJaGGLzm5t8SjIjX5LoxUEJcatEHL/6751jjvLOhl6iy8jML2kwRVUfzAHZ/ZlykOA==
+	t=1797815615;
+	b=FWOZYplNqI9WPc+OJJwY64EA0TjocP7080f5BUp1BUPbth9QU/YYjIbuxdFPI3rWwKOJ
+	 rcT5441G3okGP9+r/8yRiuR0JYuTmYzZ3FeflvJ698G+hir7AOoP5CyYfoKtxQDli8u5c
+	 xw35kjDQlnIaxg6jF5q0E4SvtoW5I28qipfooKKMfsnIlDEOOkBoLtizk2zvJ1PYfnZHD
+	 GG6XS7QPpnKqqXN0omv9f6DlmtcFmKFNptc6CPipbCjM5NL4Lx3q9IXwe73Hv9Mn98wcQ
+	 NIlytFsgAr9a2bqNk+yAr/Qi7t+nXRaqQDT4JGRfe3xgIp8eEKf49JKUV71XZg1eVeg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797815620;
+	c=relaxed/relaxed; t=1797815615;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mdbd9GOAJdJr/BysHIBU12+x7LcXpJaRrvFW2C4MbwA=;
-	b=gS/Bup1V8v9zGCaQgbFf20B51aPRSqQ7cH+l9H+qjVJoHPvPwJuWkCQEmEZ0fcBiYIJK
-	 EvA5S7ijf7fj08V+FoRJONLaZrsKTKjMH9J2I1+jNbq6Uw3zrGLc+C2Df1ts4nCORgdy0
-	 aI0CsRdmBPwwUzibbDyLcVsrauDiRGhSlCbEIAQwDl842yJG1e9g3PBolCW6JP6gUht4Y
-	 QRIpnay3ZUK3ytV5IhNjBRlLR2hSlu0YpREb4vLrEz6B9BDyMVofJpMshRrNY0vt2zbtl
-	 9oWTJPpLj7Her88UYGxS0EHRZk6e5yPR5I5hRjrvNFsXNwx7xC/PwcZaLmfF6nz80tw==
+	bh=vqzMTsyfoQBBNtrRh7WVX213VLROl0DmNzOEBJcTEEw=;
+	b=w0TPDYSdAsLAUpiZ+BkbWxDkf/Gtdt53VupmfP6y7qJb/NavmHAS0rN2cRNj31zmhIsN
+	 3Bzahp1pDV+8YAqEkHrjskA8IJ8Pnsd5HBc0x+4FVUwz1uM2Q2T4BUttlRuLHoD8d/ppu
+	 OSW7Lnbi55zLo5oxIsrYzZy6Ql8Ts+ostwCHUtFXVNmQnCYmOfwmL8mZq4VznT9RKb0lN
+	 X56/jDJyiSXwLbw6K5mfroHWJvLD+pRiJws85+aMK/9CSiTYAS4FLusNpBLQ1/Bh+4yZJ
+	 iNfoqJPyIcWXaIJ2U8liTmvmKOUugPAoVBizjU9QH9cPJLa+RTljPDA2Kq85YhAMvKw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F0D2F1F000E8;
-	Mon, 21 Dec 2026 01:13:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C32851F000D9;
+	Mon, 21 Dec 2026 01:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797815620;
-	bh=mdbd9GOAJdJr/BysHIBU12+x7LcXpJaRrvFW2C4MbwA=;
+	s=k20260515; t=1797815615;
+	bh=vqzMTsyfoQBBNtrRh7WVX213VLROl0DmNzOEBJcTEEw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ewuxvMGhL7fiMUrcKQzDdMESJkrr7n0j6uXOB8pBuK3C1M30yS0HnegFIi3oq7auH
-	 nVDI9SKTAilChF5jYHlxrwRpV6tCf6Rr4Vvd2Mn35SZXFuojKmVIdUx5te3GtGsu8+
-	 8tR3XwhRzbEr7rcMjMyDnhPO/y9av9d9NTlcI514q11BxVp32xRnkw3g4cg15lPSbB
-	 6V+my+JqG8/eRlNxYk2qwFs18H9r06X0iLMjUcOw3n5CssExSMjzg78qMHXdgxHblj
-	 gQS62X+RikrkfWNfmmpjnFlwmkUjOCDTEZ+bHDFiAdMxcRkhymFHucgyqy/oQeAhH8
-	 zlxsxI2lWtocA==
+	b=hIdspgGhQ/7Hl7QNisOxYSL9wUWc14NrGOCE2HqICZYN8dadTndpzN14hPnBvGGAR
+	 pfZItAFI7CrlZJIkDfrJEuWEo/aDw/E8dPamUI9IQjKDZU7D70vPyWWS0ZUCkrXOZa
+	 izoQXOM4IkcLNXUdnXNcc/9zP0lahHvyURnxf+gG3fmQWHNqhdXTOymvc8pr5sdO7j
+	 EVwql0K31I0ykfTHJwNNvTvOH2SyNdi4RTkgGiXFCUShpgjiFUPX0Fl3fGcLrexCux
+	 aWY2j52T3YL4c8AALFOKm0giOENo6FXhZI4gDf6FGwbclQTVDkQAr+I/Q6BElyIYMr
+	 /Fv3m9y93bZhw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7BB6455EC3;
-	Mon, 21 Dec 2026 01:13:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 22A7655EA2;
+	Mon, 21 Dec 2026 01:13:34 +0000 (UTC)
 From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:13:36 +0900
-Subject: [PATCH v36 15/16] ALSA: virtio: reprepare capture on resume for
- Apple VZ
+Date: Mon, 21 Dec 2026 10:13:26 +0900
+Subject: [PATCH v36 05/16] ALSA: pcm: handle a rejected playback START
+ during drain
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-15-7d78a4654466@gmail.com>
+Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-5-7d78a4654466@gmail.com>
 References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>
@@ -94,11 +94,11 @@ Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
  linux-doc@vger.kernel.org, linux-sound@vger.kernel.org, 
  virtualization@lists.linux.dev, Joonho Lee <mynameisjune111@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=28592;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=4079;
  i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
- bh=ZipgkxCVbRZcDFHrREdknCgCjfT/Zyoz/XPdYDjvPFU=;
- b=dHXuRHNt/ETS0rGJkMRRF5WY4ZHyYoV/y+A4idaRrmyTfESjC7ZFBhNMFTXlMNAYb+caa7IZd
- Mk/XPW4VYNOBqthzukR7aQrgH58cdVZS5ipT6/HlZhIvDwtTVmGaxLI
+ bh=MrNtSRWmATJFJscpb4TZQ6Nn22LqNp972rKeq65cOKo=;
+ b=Slc//ogEkqcD4nUxmzJHWkoCp9cpbPAPs9UPo9LFUl38OduvgyDUgpRwnGt7jlhj7JZzQKvn4
+ oisad5zezmVC2X4xdWOJrQzS9KituXdIVxEYcyS3CWLauNZ0oB5OMz6
 X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
  pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
 X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
@@ -109,871 +109,107 @@ Content-Transfer-Encoding: 7bit
 
 From: Joonho Lee <mynameisjune111@gmail.com>
 
-Apple VZ can acknowledge START after STOP without returning more
-capture buffers. Release on PAUSE and prepare again before resuming on
-detected Apple VZ guests. Allow an explicit override in either
-direction.
-
-Use a single pending state for serialized commands. Keep the previous
-and target states until the reply is known. Share STOP and PREPARE
-submission while retaining the stricter resume admission check.
+A prepared stream with buffered samples needs START before drain.
+Propagate a failed START and undo earlier software transitions in the
+group. Stop members started by this drain and restore previously
+running members where possible. A hardware drain already submitted
+cannot be withdrawn.
 
 OpenAI Codex assisted with the implementation and commit message.
 
 Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 ---
- sound/virtio/virtio_card.c    |   1 +
- sound/virtio/virtio_card.h    |   2 +
- sound/virtio/virtio_pcm.c     |  22 ++
- sound/virtio/virtio_pcm.h     |  19 ++
- sound/virtio/virtio_pcm_ops.c | 593 +++++++++++++++++++++++++++++++++++++++++-
- 5 files changed, 627 insertions(+), 10 deletions(-)
+ include/sound/pcm.h     |  1 +
+ sound/core/pcm_native.c | 39 +++++++++++++++++++++++++++++++++++----
+ 2 files changed, 36 insertions(+), 4 deletions(-)
 
-diff --git a/sound/virtio/virtio_card.c b/sound/virtio/virtio_card.c
-index 49bd8f6c3fa6caede544373134256754ddeebfeb..0a056430adf2aa1b3d6743737d141ed8b0effdbe 100644
---- a/sound/virtio/virtio_card.c
-+++ b/sound/virtio/virtio_card.c
-@@ -452,6 +452,7 @@ static void virtsnd_cancel_period_work(struct virtio_snd *snd)
- 		guard(spinlock_irqsave)(&vss->lock);
- 		vss->stopped = false;
- 		vss->xfer_xrun = false;
-+		vss->pause_restart_state = VIRTSND_PCM_PAUSE_RESTART_NONE;
+diff --git a/include/sound/pcm.h b/include/sound/pcm.h
+index 68324a7dbbd5d0b350d92943ff79a2a16f6615a0..65ed8e6d39dd527ab1b37e390986737aaeeef461 100644
+--- a/include/sound/pcm.h
++++ b/include/sound/pcm.h
+@@ -363,6 +363,7 @@ struct snd_pcm_runtime {
+ 	snd_pcm_state_t state;		/* stream state */
+ 	snd_pcm_state_t suspended_state; /* suspended stream state */
+ 	struct snd_pcm_substream *trigger_master;
++	snd_pcm_state_t drain_initial_state;
+ 	struct timespec64 trigger_tstamp;	/* trigger timestamp */
+ 	bool trigger_tstamp_latched;     /* trigger timestamp latched in low-level driver/hardware */
+ 	int overrange;
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 1236408e7c131077e1f4e8b9e812afa6914eb4bb..bf3fbbff6f01df1f6f4adf1e5c89df319c2c645e 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2205,10 +2205,32 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_substream *substream,
+ 	case SNDRV_PCM_STATE_SUSPENDED:
+ 		return -EBADFD;
  	}
- }
- 
-diff --git a/sound/virtio/virtio_card.h b/sound/virtio/virtio_card.h
-index 4be600629ac2c66e6745b2d1dd8a187f627c1d0d..e574b785962b30893eb029769fe0a18386b2f52b 100644
---- a/sound/virtio/virtio_card.h
-+++ b/sound/virtio/virtio_card.h
-@@ -49,6 +49,7 @@ struct virtio_kctl {
-  * @card: ALSA sound card.
-  * @ctl_msgs: Pending control request list.
-  * @rx_work: Drain completed capture requests outside hard IRQ context.
-+ * @capture_pause_restart: Release and reprepare capture across PAUSE.
-  * @capture_refills: Streams awaiting RX refill, protected by the RX queue lock.
-  * @ctl_msgs_blocked: Control requests are blocked during teardown or suspend.
-  * @event_vq_enabled: Event callbacks may dispatch, protected by the event queue lock.
-@@ -72,6 +73,7 @@ struct virtio_snd {
- 	struct list_head ctl_msgs;
- 	struct work_struct rx_work;
- 	struct list_head capture_refills;
-+	bool capture_pause_restart;
- 	bool ctl_msgs_blocked;
- 	bool event_vq_enabled;
- 	struct virtio_snd_event *event_msgs;
-diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
-index 54dc73727e675d12d5a60e8ed9cafae2c6942d9c..f2eaa6c3b52851274ccc4a90f4bec76d8b90d776 100644
---- a/sound/virtio/virtio_pcm.c
-+++ b/sound/virtio/virtio_pcm.c
-@@ -4,10 +4,31 @@
-  * Copyright (C) 2021 OpenSynergy GmbH
-  */
- #include <linux/moduleparam.h>
-+#include <linux/of.h>
- #include <linux/virtio_config.h>
- 
- #include "virtio_card.h"
- 
-+static int capture_pause_restart = -1;
-+module_param(capture_pause_restart, bint, 0444);
-+MODULE_PARM_DESC(capture_pause_restart,
-+		 "Release and reprepare capture on pause (default: auto, 0: off, 1: on)");
-+
-+/* Apple VZ can acknowledge START after STOP without returning RX buffers. */
-+static bool virtsnd_capture_needs_restart(void)
-+{
-+	struct device_node *node;
-+	bool restart;
-+
-+	if (capture_pause_restart >= 0)
-+		return capture_pause_restart;
-+
-+	node = of_find_node_by_path("/hypervisor");
-+	restart = node && of_device_is_compatible(node, "apple,virtualization-generic-platform");
-+	of_node_put(node);
-+	return restart;
-+}
-+
- static u32 pcm_buffer_ms = 160;
- module_param(pcm_buffer_ms, uint, 0644);
- MODULE_PARM_DESC(pcm_buffer_ms, "PCM substream buffer time in milliseconds");
-@@ -442,6 +463,7 @@ int virtsnd_pcm_parse_cfg(struct virtio_snd *snd)
- 	if (!snd->nsubstreams)
- 		return 0;
- 
-+	snd->capture_pause_restart = virtsnd_capture_needs_restart();
- 	snd->substreams = devm_kzalloc_objs(&vdev->dev, *snd->substreams,
- 					    snd->nsubstreams);
- 	if (!snd->substreams)
-diff --git a/sound/virtio/virtio_pcm.h b/sound/virtio/virtio_pcm.h
-index 3fb49c23b8e61bc8aacbbe307b057b072ae1ec90..2e76eab5744f23fa8f063d3f7e42c5594153cc3c 100644
---- a/sound/virtio/virtio_pcm.h
-+++ b/sound/virtio/virtio_pcm.h
-@@ -19,6 +19,19 @@ struct virtio_pcm_msg;
- struct page;
- struct task_struct;
- 
-+enum virtio_pcm_pause_restart_state {
-+	VIRTSND_PCM_PAUSE_RESTART_NONE,
-+	/* A single outstanding command selects the previous or next state. */
-+	VIRTSND_PCM_PAUSE_RESTART_PENDING,
-+	VIRTSND_PCM_PAUSE_RESTART_CONFIGURED,
-+	VIRTSND_PCM_PAUSE_RESTART_PREPARED,
-+	VIRTSND_PCM_PAUSE_RESTART_RUNNING,
-+	VIRTSND_PCM_PAUSE_RESTART_STOPPED,
-+	VIRTSND_PCM_PAUSE_RESTART_RELEASE_SENT,
-+	VIRTSND_PCM_PAUSE_RESTART_RELEASED,
-+	VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED,
-+};
-+
- /**
-  * struct virtio_pcm_substream - VirtIO PCM substream.
-  * @snd: VirtIO sound device.
-@@ -84,6 +97,9 @@ struct task_struct;
-  *                           PCM stream lock.
-  * @suspended: True if the substream is suspended and must be reconfigured on
-  *             the device side at resume.
-+ * @pause_restart_state: Capture state across release and reprepare.
-+ * @restart_previous: State to restore on a rejected delayed command.
-+ * @restart_next: State to publish on a successful delayed command.
-  * @msgs: Allocated I/O messages.
-  * @nmsgs: Number of allocated I/O messages.
-  * @msg_count: Number of pending I/O messages in the virtqueue.
-@@ -147,6 +163,9 @@ struct virtio_pcm_substream {
- 	struct task_struct *indirect_reset_owner;
- 	bool playback_pointer_active;
- 	bool suspended;
-+	enum virtio_pcm_pause_restart_state pause_restart_state;
-+	enum virtio_pcm_pause_restart_state restart_previous;
-+	enum virtio_pcm_pause_restart_state restart_next;
- 	struct virtio_pcm_msg **msgs;
- 	unsigned int nmsgs;
- 	unsigned int msg_count;
-diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-index a0bb3d26556eac54d23b4b782f67e4a0548bc24c..115e92c4d2b09baf464a16ab95326182084311a1 100644
---- a/sound/virtio/virtio_pcm_ops.c
-+++ b/sound/virtio/virtio_pcm_ops.c
-@@ -110,6 +110,7 @@ static const struct virtsnd_a2v_rate g_a2v_rate_map[] = {
- 
- static int virtsnd_pcm_sync_stop(struct snd_pcm_substream *substream);
- static int virtsnd_pcm_sync_stop_locked(struct snd_pcm_substream *substream);
-+static int virtsnd_pcm_pause_restart_sync_stop(struct snd_pcm_substream *substream);
- 
- static void virtsnd_pcm_trigger_failed(struct virtio_pcm_substream *vss,
- 				       u64 epoch)
-@@ -130,6 +131,13 @@ static void virtsnd_pcm_trigger_failed(struct virtio_pcm_substream *vss,
- 		virtsnd_pcm_schedule_period_elapsed(vss);
- }
- 
-+static bool
-+virtsnd_pcm_pause_restart_enabled(struct virtio_pcm_substream *vss)
-+{
-+	return vss->snd->capture_pause_restart &&
-+	       vss->direction == SNDRV_PCM_STREAM_CAPTURE;
-+}
-+
- /* A late control reply gets one shared wait window across PCM callbacks. */
- #define VIRTSND_PCM_SETTLE_TIMEOUTS	4
- 
-@@ -181,7 +189,10 @@ void virtsnd_pcm_ctl_settle_locked(struct virtio_pcm_substream *vss, u64 epoch,
- 		if (vss->resetting || vss->reset_epoch != epoch ||
- 		    !vss->control_late)
- 			return;
--		if (!status) {
-+		if (virtsnd_pcm_pause_restart_enabled(vss)) {
-+			vss->pause_restart_state = status ? vss->restart_previous :
-+							   vss->restart_next;
-+		} else if (!status) {
- 			switch (command) {
- 			case VIRTIO_SND_R_PCM_PREPARE:
- 				vss->release_required = true;
-@@ -329,6 +340,90 @@ static int virtsnd_pcm_control_settle(struct virtio_pcm_substream *vss)
- 	return -EIO;
- }
- 
-+static int
-+virtsnd_pcm_pause_restart_send(struct virtio_pcm_substream *vss,
-+			       struct virtio_snd_msg *msg,
-+			       unsigned long allowed_states,
-+			       enum virtio_pcm_pause_restart_state success_state)
-+{
-+	enum virtio_pcm_pause_restart_state state;
-+	bool pending = false;
-+	u64 epoch = virtsnd_ctl_msg_pcm_epoch(msg);
-+	int rc;
-+
-+	if (!virtsnd_pcm_pause_restart_enabled(vss))
-+		return virtsnd_pcm_send_sync(vss, msg);
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		state = vss->pause_restart_state;
-+		if (vss->resetting || vss->reset_epoch != epoch) {
-+			rc = -ECANCELED;
-+		} else if (vss->control_uncertain ||
-+			   state == VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED) {
-+			rc = -EIO;
-+		} else if (state == VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-+			vss->pause_restart_state =
-+				VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED;
-+			rc = -EIO;
-+		} else if (!(allowed_states & BIT(state))) {
-+			rc = -EBADFD;
-+		} else {
-+			vss->restart_previous = state;
-+			vss->restart_next = success_state;
-+			vss->pause_restart_state = VIRTSND_PCM_PAUSE_RESTART_PENDING;
-+			rc = 0;
-+		}
-+	}
-+
-+	if (rc) {
-+		virtsnd_ctl_msg_unref(msg);
-+		return rc;
-+	}
-+
-+	rc = virtsnd_pcm_send_control(vss, msg, &pending);
-+	/* The reply may already have settled before the sender runs again. */
-+	if (pending)
-+		return rc;
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->reset_epoch != epoch || vss->resetting)
-+			return -ECANCELED;
-+		if (vss->pause_restart_state != VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-+			vss->pause_restart_state =
-+				VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED;
-+			if (!rc)
-+				rc = -EIO;
-+		} else if (rc) {
-+			vss->pause_restart_state = state;
-+		} else {
-+			vss->pause_restart_state = success_state;
-+		}
-+	}
-+
-+	return rc;
-+}
-+
-+static void
-+virtsnd_pcm_pause_restart_fail(struct virtio_pcm_substream *vss,
-+			       bool reset_required, u64 epoch)
-+{
-+	bool notify_xrun;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting || vss->reset_epoch != epoch)
-+			return;
-+		notify_xrun = vss->runtime_active;
-+		vss->xfer_enabled = false;
-+		vss->stopped = true;
-+		vss->xfer_xrun = true;
-+		if (reset_required)
-+			vss->pause_restart_state =
-+				VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED;
-+	}
-+	if (notify_xrun)
-+		virtsnd_pcm_schedule_period_elapsed(vss);
-+	snd_pcm_request_sync_stop(vss->substream);
-+}
-+
- static void virtsnd_pcm_quiesce_period_work(struct virtio_pcm_substream *vss)
- {
- 	lockdep_assert_held(&vss->lifecycle_lock);
-@@ -338,16 +433,23 @@ static void virtsnd_pcm_quiesce_period_work(struct virtio_pcm_substream *vss)
- 	vss->period_work_quiesced = true;
- }
- 
--static int virtsnd_pcm_dev_prepare(struct virtio_pcm_substream *vss, u64 epoch)
-+static int virtsnd_pcm_dev_prepare(struct virtio_pcm_substream *vss, u64 epoch,
-+				   bool resume)
- {
-+	unsigned long allowed = BIT(VIRTSND_PCM_PAUSE_RESTART_RELEASED);
- 	struct virtio_snd_msg *msg;
- 
-+	if (!resume)
-+		allowed |= BIT(VIRTSND_PCM_PAUSE_RESTART_CONFIGURED) |
-+			   BIT(VIRTSND_PCM_PAUSE_RESTART_STOPPED) |
-+			   BIT(VIRTSND_PCM_PAUSE_RESTART_PREPARED);
- 	msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_PREPARE,
- 					GFP_KERNEL, epoch);
- 	if (!msg)
- 		return -ENOMEM;
- 
--	return virtsnd_pcm_send_sync(vss, msg);
-+	return virtsnd_pcm_pause_restart_send(vss, msg, allowed,
-+		VIRTSND_PCM_PAUSE_RESTART_PREPARED);
- }
- 
- /* Do not enter the freezer with a PCM lifecycle lock held. */
-@@ -371,6 +473,54 @@ static long virtsnd_pcm_wait_empty(struct virtio_pcm_substream *vss,
++	runtime->drain_initial_state = runtime->state;
+ 	runtime->trigger_master = substream;
  	return 0;
  }
  
-+static int virtsnd_pcm_release_wait(struct virtio_pcm_substream *vss, u64 epoch)
++static void snd_pcm_undo_drain_init(struct snd_pcm_substream *substream,
++				    snd_pcm_state_t state)
 +{
-+	unsigned long js = virtsnd_control_timeout();
-+	long waited;
++	struct snd_pcm_runtime *runtime = substream->runtime;
 +
-+	waited = virtsnd_pcm_wait_empty(vss, js);
-+	guard(spinlock_irqsave)(&vss->lock);
-+	if (vss->resetting || vss->reset_epoch != epoch)
-+		return -ECANCELED;
-+	if (waited < 0)
-+		return waited;
-+	if (!waited || vss->msg_count ||
-+	    vss->pause_restart_state != VIRTSND_PCM_PAUSE_RESTART_RELEASE_SENT)
-+		return -ETIMEDOUT;
-+	vss->prepared = false;
-+	vss->release_required = false;
-+	vss->pause_restart_state = VIRTSND_PCM_PAUSE_RESTART_RELEASED;
-+	return 0;
-+}
++	if (substream->stream != SNDRV_PCM_STREAM_PLAYBACK ||
++	    runtime->state != SNDRV_PCM_STATE_DRAINING)
++		return;
 +
-+static int
-+virtsnd_pcm_pause_release_flush(struct virtio_pcm_substream *vss,
-+				unsigned long allowed_states, u64 epoch)
-+{
-+	struct virtio_snd_msg *msg;
-+	int rc;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting || vss->reset_epoch != epoch)
-+			return -ECANCELED;
++	/* A submitted hardware drain cannot be withdrawn. */
++	if (runtime->drain_initial_state == SNDRV_PCM_STATE_RUNNING &&
++	    !(runtime->hw.info & SNDRV_PCM_INFO_DRAIN_TRIGGER)) {
++		__snd_pcm_set_state(runtime, SNDRV_PCM_STATE_RUNNING);
++		return;
 +	}
-+	msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_RELEASE,
-+					GFP_KERNEL, epoch);
-+	if (!msg)
-+		return -ENOMEM;
-+	rc = virtsnd_pcm_pause_restart_send(vss, msg, allowed_states,
-+			VIRTSND_PCM_PAUSE_RESTART_RELEASE_SENT);
-+	if (rc)
-+		return rc;
-+	return virtsnd_pcm_release_wait(vss, epoch);
++	if (runtime->drain_initial_state == SNDRV_PCM_STATE_PREPARED) {
++		snd_pcm_do_stop(substream, SNDRV_PCM_STATE_SETUP);
++		snd_pcm_post_stop(substream, SNDRV_PCM_STATE_SETUP);
++	}
 +}
 +
-+static void virtsnd_pcm_pause_restart_failed(struct virtio_pcm_substream *vss,
-+					     u64 epoch)
-+{
-+	virtsnd_pcm_pause_restart_fail(vss, false, epoch);
-+}
-+
- /* The PCM stream lock is held; defer a paused XRUN until resume commits. */
- static bool virtsnd_pcm_defer_resume_xrun(struct virtio_pcm_substream *vss,
- 					 u64 epoch)
-@@ -526,7 +676,13 @@ static int virtsnd_pcm_dev_set_params(struct virtio_pcm_substream *vss,
- 		request->features |=
- 			cpu_to_le32(1U << VIRTIO_SND_PCM_F_EVT_XRUNS);
- 
--	return virtsnd_pcm_send_sync(vss, msg);
-+	return virtsnd_pcm_pause_restart_send(vss, msg,
-+		BIT(VIRTSND_PCM_PAUSE_RESTART_NONE) |
-+		BIT(VIRTSND_PCM_PAUSE_RESTART_CONFIGURED) |
-+		BIT(VIRTSND_PCM_PAUSE_RESTART_PREPARED) |
-+		BIT(VIRTSND_PCM_PAUSE_RESTART_STOPPED) |
-+		BIT(VIRTSND_PCM_PAUSE_RESTART_RELEASED),
-+		VIRTSND_PCM_PAUSE_RESTART_CONFIGURED);
- }
- 
- /*
-@@ -751,6 +907,7 @@ static int virtsnd_pcm_prepare_locked(struct snd_pcm_substream *substream)
+ static int snd_pcm_do_drain_init(struct snd_pcm_substream *substream,
+ 				 snd_pcm_state_t state)
  {
- 	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
- 	struct virtio_device *vdev = vss->snd->vdev;
-+	bool pause_restart = virtsnd_pcm_pause_restart_enabled(vss);
- 	bool free_running;
- 	int rc;
- 	bool stopped;
-@@ -793,6 +950,18 @@ static int virtsnd_pcm_prepare_locked(struct snd_pcm_substream *substream)
- 		suspended = vss->suspended;
- 	}
- 
-+	if (pause_restart) {
-+		enum virtio_pcm_pause_restart_state state;
+@@ -2218,7 +2240,10 @@ static int snd_pcm_do_drain_init(struct snd_pcm_substream *substream,
+ 		case SNDRV_PCM_STATE_PREPARED:
+ 			/* start playback stream if possible */
+ 			if (! snd_pcm_playback_empty(substream)) {
+-				snd_pcm_do_start(substream, SNDRV_PCM_STATE_DRAINING);
++				int err = snd_pcm_do_start(substream, SNDRV_PCM_STATE_DRAINING);
 +
-+		scoped_guard(spinlock_irqsave, &vss->lock)
-+			state = vss->pause_restart_state;
-+		if (state == VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-+		    state == VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-+			virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+			return -EIO;
-+		}
++				if (err < 0)
++					return err;
+ 				snd_pcm_post_start(substream, SNDRV_PCM_STATE_DRAINING);
+ 			} else {
+ 				__snd_pcm_set_state(runtime, SNDRV_PCM_STATE_SETUP);
+@@ -2247,9 +2272,14 @@ static int snd_pcm_do_drain_init(struct snd_pcm_substream *substream,
+ 
+ 	if (runtime->state == SNDRV_PCM_STATE_DRAINING &&
+ 	    runtime->trigger_master == substream &&
+-	    (runtime->hw.info & SNDRV_PCM_INFO_DRAIN_TRIGGER))
+-		return substream->ops->trigger(substream,
+-					       SNDRV_PCM_TRIGGER_DRAIN);
++	    (runtime->hw.info & SNDRV_PCM_INFO_DRAIN_TRIGGER)) {
++		int err = substream->ops->trigger(substream, SNDRV_PCM_TRIGGER_DRAIN);
++
++		/* Group rollback only visits members preceding this one. */
++		if (err < 0)
++			snd_pcm_undo_drain_init(substream, state);
++		return err;
 +	}
-+
- 	scoped_guard(spinlock_irqsave, &vss->lock)
- 		stopped = vss->stopped;
- 	if (stopped) {
-@@ -817,12 +986,17 @@ static int virtsnd_pcm_prepare_locked(struct snd_pcm_substream *substream)
- 		rc = virtsnd_pcm_dev_set_params(vss, buffer_bytes, period_bytes,
- 						runtime->channels,
- 						runtime->format, runtime->rate, epoch);
--		if (rc)
-+		if (rc) {
-+			if (pause_restart && rc != -ECANCELED)
-+				virtsnd_pcm_pause_restart_fail(vss, false, epoch);
- 			return rc;
-+		}
- 	}
  
--	rc = virtsnd_pcm_dev_prepare(vss, epoch);
-+	rc = virtsnd_pcm_dev_prepare(vss, epoch, false);
- 	if (rc) {
-+		if (pause_restart && rc != -ECANCELED)
-+			virtsnd_pcm_pause_restart_fail(vss, false, epoch);
- 		scoped_guard(spinlock_irqsave, &vss->lock) {
- 			if (vss->reset_epoch == epoch && !vss->resetting) {
- 				vss->xfer_xrun = true;
-@@ -894,6 +1068,262 @@ static int virtsnd_pcm_prepare(struct snd_pcm_substream *substream)
- 	return rc;
+ 	return 0;
  }
+@@ -2262,6 +2292,7 @@ static void snd_pcm_post_drain_init(struct snd_pcm_substream *substream,
+ static const struct action_ops snd_pcm_action_drain_init = {
+ 	.pre_action = snd_pcm_pre_drain_init,
+ 	.do_action = snd_pcm_do_drain_init,
++	.undo_action = snd_pcm_undo_drain_init,
+ 	.post_action = snd_pcm_post_drain_init
+ };
  
-+static int virtsnd_pcm_pause_restart_start(struct virtio_pcm_substream *vss,
-+					   bool resume)
-+{
-+	struct virtio_snd_queue *queue = virtsnd_pcm_queue(vss);
-+	struct virtio_snd_msg *msg;
-+	enum virtio_pcm_pause_restart_state state;
-+	bool reset_required;
-+	bool invalid_state;
-+	bool xrun;
-+	int rc = 0;
-+	u64 epoch;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting)
-+			return -ECANCELED;
-+		if (vss->preparing)
-+			return -EBADFD;
-+		epoch = vss->reset_epoch;
-+		state = vss->pause_restart_state;
-+		xrun = vss->xfer_xrun;
-+		vss->capture_stopping = false;
-+		reset_required =
-+			state == VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-+			state == VIRTSND_PCM_PAUSE_RESTART_PENDING;
-+		invalid_state =
-+			(resume &&
-+			 (state != VIRTSND_PCM_PAUSE_RESTART_RELEASED ||
-+			  !vss->stopped || vss->msg_count ||
-+			  !vss->runtime_active)) ||
-+			(!resume &&
-+			 (state != VIRTSND_PCM_PAUSE_RESTART_PREPARED ||
-+			  vss->stopped));
-+	}
-+	if (reset_required) {
-+		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+		return -EIO;
-+	}
-+	if (xrun) {
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return -EPIPE;
-+	}
-+	if (invalid_state) {
-+		virtsnd_pcm_pause_restart_fail(vss, false, epoch);
-+		return -EBADFD;
-+	}
-+
-+	if (resume) {
-+		rc = virtsnd_pcm_dev_prepare(vss, epoch, true);
-+		if (rc) {
-+			if (rc == -ECANCELED)
-+				return rc;
-+			virtsnd_pcm_pause_restart_failed(vss, epoch);
-+			return rc;
-+		}
-+
-+		scoped_guard(spinlock_irqsave, &vss->lock) {
-+			if (vss->resetting || vss->reset_epoch != epoch) {
-+				rc = -ECANCELED;
-+			} else {
-+				vss->release_required = true;
-+				if (vss->pause_restart_state !=
-+				    VIRTSND_PCM_PAUSE_RESTART_PREPARED ||
-+				    vss->msg_count || !vss->runtime_active) {
-+					rc = -EBADFD;
-+				} else {
-+					/* RX may complete before START responds to this PREPARE. */
-+					vss->prepared = true;
-+					vss->stopped = false;
-+					vss->capture_started = false;
-+					vss->capture_empty = 0;
-+				}
-+			}
-+		}
-+		if (rc) {
-+			if (rc == -ECANCELED)
-+				return rc;
-+			virtsnd_pcm_pause_restart_failed(vss, epoch);
-+			return rc;
-+		}
-+	}
-+
-+	scoped_guard(spinlock_irqsave, &queue->lock) {
-+		guard(spinlock)(&vss->lock);
-+		if (vss->resetting || vss->reset_epoch != epoch) {
-+			rc = -ECANCELED;
-+		} else if (vss->xfer_xrun) {
-+			rc = -EPIPE;
-+		} else if (vss->pause_restart_state !=
-+			    VIRTSND_PCM_PAUSE_RESTART_PREPARED ||
-+		    vss->msg_count || !vss->runtime_active) {
-+			rc = -EBADFD;
-+		} else {
-+			rc = virtsnd_pcm_capture_send(vss);
-+			if (!rc)
-+				vss->xfer_enabled = true;
-+		}
-+	}
-+	if (rc) {
-+		if (rc == -ECANCELED)
-+			return rc;
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return rc;
-+	}
-+
-+	msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_START, GFP_KERNEL, epoch);
-+	if (!msg) {
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return -ENOMEM;
-+	}
-+
-+	rc = virtsnd_pcm_pause_restart_send(vss, msg,
-+					    BIT(VIRTSND_PCM_PAUSE_RESTART_PREPARED),
-+					    VIRTSND_PCM_PAUSE_RESTART_RUNNING);
-+	if (rc) {
-+		if (rc == -ECANCELED)
-+			return rc;
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return rc;
-+	}
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting || vss->reset_epoch != epoch)
-+			return -ECANCELED;
-+		vss->stopped = false;
-+	}
-+	virtsnd_pcm_schedule_period_elapsed(vss);
-+
-+	return 0;
-+}
-+
-+static int virtsnd_pcm_pause_send_stop(struct virtio_pcm_substream *vss, u64 epoch)
-+{
-+	struct virtio_snd_msg *msg;
-+
-+	msg = virtsnd_pcm_ctl_msg_alloc(vss, VIRTIO_SND_R_PCM_STOP,
-+					GFP_KERNEL, epoch);
-+	if (!msg)
-+		return -ENOMEM;
-+
-+	return virtsnd_pcm_pause_restart_send(vss, msg,
-+			BIT(VIRTSND_PCM_PAUSE_RESTART_RUNNING),
-+			VIRTSND_PCM_PAUSE_RESTART_STOPPED);
-+}
-+
-+static int virtsnd_pcm_pause_restart_pause(struct virtio_pcm_substream *vss)
-+{
-+	enum virtio_pcm_pause_restart_state state;
-+	bool xrun;
-+	int rc;
-+	u64 epoch;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting)
-+			return -ECANCELED;
-+		epoch = vss->reset_epoch;
-+		state = vss->pause_restart_state;
-+		xrun = vss->xfer_xrun;
-+		if (state != VIRTSND_PCM_PAUSE_RESTART_RELEASED) {
-+			vss->xfer_enabled = false;
-+			vss->stopped = true;
-+			vss->capture_stopping = true;
-+			vss->capture_quiet_sequence =
-+				vss->capture_submit_sequence;
-+		}
-+	}
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RELEASED) {
-+		if (xrun) {
-+			virtsnd_pcm_pause_restart_failed(vss, epoch);
-+			return -EPIPE;
-+		}
-+		return 0;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RELEASE_SENT) {
-+		/* Trigger holds the PCM lock; this helper never cancels work. */
-+		rc = virtsnd_pcm_release_wait(vss, epoch);
-+		if (!rc) {
-+			guard(spinlock_irqsave)(&vss->lock);
-+			rc = vss->xfer_xrun ? -EPIPE : 0;
-+		}
-+		if (rc && rc != -ECANCELED)
-+			virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return rc;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-+	    state == VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-+		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+		return -EIO;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RUNNING) {
-+		rc = virtsnd_pcm_pause_send_stop(vss, epoch);
-+		if (rc) {
-+			if (rc == -ECANCELED)
-+				return rc;
-+			virtsnd_pcm_pause_restart_failed(vss, epoch);
-+			return rc;
-+		}
-+		state = VIRTSND_PCM_PAUSE_RESTART_STOPPED;
-+	} else if (state != VIRTSND_PCM_PAUSE_RESTART_STOPPED &&
-+		   state != VIRTSND_PCM_PAUSE_RESTART_PREPARED) {
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return -EBADFD;
-+	}
-+
-+	rc = virtsnd_pcm_pause_release_flush(vss,
-+					     BIT(VIRTSND_PCM_PAUSE_RESTART_STOPPED) |
-+					     BIT(VIRTSND_PCM_PAUSE_RESTART_PREPARED), epoch);
-+	if (rc) {
-+		if (rc == -ECANCELED)
-+			return rc;
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+		return rc;
-+	}
-+
-+	return 0;
-+}
-+
-+static int virtsnd_pcm_pause_restart_stop(struct virtio_pcm_substream *vss,
-+					  bool suspend)
-+{
-+	enum virtio_pcm_pause_restart_state state;
-+	int rc;
-+	u64 epoch;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting)
-+			return -ECANCELED;
-+		epoch = vss->reset_epoch;
-+		if (suspend)
-+			vss->suspended = true;
-+		if (!vss->prepared && !vss->msg_count)
-+			return 0;
-+		vss->xfer_enabled = false;
-+		vss->stopped = true;
-+		vss->capture_stopping = true;
-+		vss->capture_quiet_sequence = vss->capture_submit_sequence;
-+		state = vss->pause_restart_state;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-+	    state == VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-+		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+		return -EIO;
-+	}
-+	if (state != VIRTSND_PCM_PAUSE_RESTART_RUNNING)
-+		return 0;
-+
-+	rc = virtsnd_pcm_pause_send_stop(vss, epoch);
-+	if (rc && rc != -ECANCELED)
-+		virtsnd_pcm_pause_restart_failed(vss, epoch);
-+
-+	return rc;
-+}
-+
- static int virtsnd_pcm_stop_device(struct virtio_pcm_substream *vss, u64 epoch)
- {
- 	struct virtio_snd_msg *msg;
-@@ -1006,6 +1436,23 @@ static int virtsnd_pcm_trigger_inner(struct snd_pcm_substream *substream,
- 	scoped_guard(spinlock_irqsave, &vss->lock)
- 		epoch = vss->reset_epoch;
- 
-+	if (virtsnd_pcm_pause_restart_enabled(vss)) {
-+		switch (command) {
-+		case SNDRV_PCM_TRIGGER_START:
-+			return virtsnd_pcm_pause_restart_start(vss, false);
-+		case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-+			return virtsnd_pcm_pause_restart_start(vss, true);
-+		case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
-+			return virtsnd_pcm_pause_restart_pause(vss);
-+		case SNDRV_PCM_TRIGGER_STOP:
-+			return virtsnd_pcm_pause_restart_stop(vss, false);
-+		case SNDRV_PCM_TRIGGER_SUSPEND:
-+			return virtsnd_pcm_pause_restart_stop(vss, true);
-+		default:
-+			return -EINVAL;
-+		}
-+	}
-+
- 	switch (command) {
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
-@@ -1159,6 +1606,118 @@ static int virtsnd_pcm_trigger(struct snd_pcm_substream *substream, int command)
- 	return rc;
- }
- 
-+static int
-+virtsnd_pcm_pause_restart_sync_stop(struct snd_pcm_substream *substream)
-+{
-+	struct virtio_pcm_substream *vss = snd_pcm_substream_chip(substream);
-+	unsigned long js = virtsnd_control_timeout();
-+	enum virtio_pcm_pause_restart_state state;
-+	long waited;
-+	int rc;
-+	u64 epoch;
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting)
-+			return -ECANCELED;
-+		epoch = vss->reset_epoch;
-+		vss->xfer_enabled = false;
-+		vss->stopped = true;
-+		if (vss->direction == SNDRV_PCM_STREAM_CAPTURE) {
-+			vss->capture_stopping = true;
-+			vss->capture_quiet_sequence =
-+				vss->capture_submit_sequence;
-+		}
-+		state = vss->pause_restart_state;
-+	}
-+	cancel_delayed_work_sync(&vss->elapsed_period);
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-+	    state == VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-+		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+		dev_err(&vss->snd->vdev->dev,
-+			"SID %u: PCM state is unknown; device reprobe required\n",
-+			vss->sid);
-+		return -EIO;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_NONE ||
-+	    state == VIRTSND_PCM_PAUSE_RESTART_CONFIGURED) {
-+		if (virtsnd_pcm_msg_pending_num(vss)) {
-+			virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+			return -EIO;
-+		}
-+		scoped_guard(spinlock_irqsave, &vss->lock) {
-+			if (vss->resetting || vss->reset_epoch != epoch)
-+				return -ECANCELED;
-+			vss->stopped = false;
-+		}
-+		return 0;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RUNNING) {
-+		rc = virtsnd_pcm_pause_send_stop(vss, epoch);
-+		if (rc) {
-+			if (rc == -ECANCELED)
-+				return rc;
-+			virtsnd_pcm_pause_restart_fail(vss, false, epoch);
-+			return rc;
-+		}
-+		state = VIRTSND_PCM_PAUSE_RESTART_STOPPED;
-+	}
-+
-+	if (state == VIRTSND_PCM_PAUSE_RESTART_RELEASE_SENT ||
-+	    state == VIRTSND_PCM_PAUSE_RESTART_RELEASED) {
-+		waited = virtsnd_pcm_wait_empty(vss, js);
-+		if (waited <= 0) {
-+			rc = waited ? (int)waited : -ETIMEDOUT;
-+			virtsnd_pcm_pause_restart_fail(vss, false, epoch);
-+			return rc;
-+		}
-+		scoped_guard(spinlock_irqsave, &vss->lock) {
-+			if (vss->resetting || vss->reset_epoch != epoch)
-+				return -ECANCELED;
-+			if (vss->msg_count) {
-+				rc = -ETIMEDOUT;
-+			} else {
-+				vss->pause_restart_state =
-+					VIRTSND_PCM_PAUSE_RESTART_RELEASED;
-+				vss->prepared = false;
-+				vss->release_required = false;
-+				vss->stopped = false;
-+				rc = 0;
-+			}
-+		}
-+		if (rc)
-+			virtsnd_pcm_pause_restart_fail(vss, false, epoch);
-+		return rc;
-+	}
-+
-+	if (state != VIRTSND_PCM_PAUSE_RESTART_PREPARED &&
-+	    state != VIRTSND_PCM_PAUSE_RESTART_STOPPED) {
-+		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-+		return -EIO;
-+	}
-+
-+	rc = virtsnd_pcm_pause_release_flush(vss,
-+					     BIT(VIRTSND_PCM_PAUSE_RESTART_PREPARED) |
-+					     BIT(VIRTSND_PCM_PAUSE_RESTART_STOPPED), epoch);
-+	if (rc) {
-+		if (rc == -ECANCELED)
-+			return rc;
-+		virtsnd_pcm_pause_restart_fail(vss, false, epoch);
-+		return rc;
-+	}
-+
-+	scoped_guard(spinlock_irqsave, &vss->lock) {
-+		if (vss->resetting || vss->reset_epoch != epoch)
-+			return -ECANCELED;
-+		vss->prepared = false;
-+		vss->stopped = false;
-+	}
-+
-+	return 0;
-+}
-+
- /**
-  * virtsnd_pcm_release_locked() - Retire the closed PCM generation.
-  * @substream: Kernel ALSA substream.
-@@ -1183,6 +1742,8 @@ static int virtsnd_pcm_release_locked(struct snd_pcm_substream *substream)
- 	lockdep_assert_held(&vss->lifecycle_lock);
- 	/* Keep late RX completions from requeuing work after cancellation. */
- 	virtsnd_pcm_quiesce_period_work(vss);
-+	if (virtsnd_pcm_pause_restart_enabled(vss))
-+		return virtsnd_pcm_pause_restart_sync_stop(substream);
- 
- 	scoped_guard(spinlock_irqsave, &vss->lock) {
- 		if (vss->resetting)
-@@ -1418,11 +1979,17 @@ virtsnd_pcm_cp_pointer(struct snd_pcm_substream *substream)
- 			}
- 			paused_pointer = !vss->runtime_active || vss->preparing ||
- 				vss->suspended ||
--				!vss->prepared ||
-+				(!vss->prepared &&
-+				 !(virtsnd_pcm_pause_restart_enabled(vss) &&
-+				   vss->pause_restart_state ==
-+					VIRTSND_PCM_PAUSE_RESTART_RELEASED)) ||
- 				vss->xfer_xrun;
- 		} else {
- 			if (!vss->runtime_active || vss->preparing || vss->suspended ||
--				    !vss->prepared)
-+			    (!vss->prepared &&
-+			     !(virtsnd_pcm_pause_restart_enabled(vss) &&
-+			       vss->pause_restart_state ==
-+				VIRTSND_PCM_PAUSE_RESTART_RELEASED)))
- 				return SNDRV_PCM_POS_XRUN;
- 		}
- 		if (!paused_pointer) {
-@@ -1743,9 +2310,15 @@ static int virtsnd_pcm_capture_ack(struct virtio_pcm_substream *vss,
- 			return -EBADFD;
- 		if (vss->xfer_xrun)
- 			return virtsnd_pcm_ack_xrun_locked(vss, runtime);
--		if (!vss->prepared)
-+		if (!vss->prepared &&
-+		    !(runtime->state == SNDRV_PCM_STATE_PAUSED &&
-+		      virtsnd_pcm_pause_restart_enabled(vss) &&
-+		      vss->pause_restart_state == VIRTSND_PCM_PAUSE_RESTART_RELEASED))
- 			return -EBADFD;
--		if (vss->stopped && runtime->state != SNDRV_PCM_STATE_DRAINING)
-+		if (vss->stopped && runtime->state != SNDRV_PCM_STATE_DRAINING &&
-+		    !(runtime->state == SNDRV_PCM_STATE_PAUSED &&
-+		      virtsnd_pcm_pause_restart_enabled(vss) &&
-+		      vss->pause_restart_state == VIRTSND_PCM_PAUSE_RESTART_RELEASED))
- 			return -EBADFD;
- 		appl_ptr = runtime->control->appl_ptr;
- 		diff = appl_ptr - vss->pcm_indirect.appl_ptr;
 
 -- 
 Git-157)
