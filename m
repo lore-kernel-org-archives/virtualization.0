@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817302;
-	b=4NdPkD/m2Jk/j0AazqfsJzFCidlmMeKCgK4cu8orV51AlBE8VJU0AZ/4rn9EGIiqpm7i
-	 XlOnVTUioGIbJASEFadAjZW7lu4bH8M5/Jig0l6hmo6vN2nCc481Iae/SA3V0ZfU/Wi3l
-	 PrHmLgo6Tj/e91i6oRQevpcsFS6xol+IL3/hLMFl2JS38r8kuXhQ3jaMxe9hQfAX5wKIQ
-	 KZSKNzf8hcZ6y+6pZVE2JlBdnuT3dsmdXWzjjevN7B7QUA65uVJR9EMODaEL+GtsznCVQ
-	 hRIjVUKm0lCkHun1scsYcD2UHSDtgfiNPyCDJlbbc/DOaWdw8pYiqV0w97NHievtY6A==
+	t=1797817344;
+	b=WZp9u+MlecM5X1cXhu1b8f9DQbdH2yQPhXLxVqcwouPQhLy3ij8W+/TsnduD28c67WwZ
+	 b1I2RYP5Ca1008wO0ZVqCswh0vELnC4N6TqfM2faKRQo81Voq8+/w3bFAGC4+SF9s9L1X
+	 lWJP/l1qvr5Eu8F6y0aukg9mAyqjF6jL0GiA3VrZ6jNu5oxeWcEZAb0RCFBTpJtXvN+Ct
+	 C4wCr3Wl6PVmLORJCCehsOVJqNa1rFzZxaeW181Gw6kfz5zZyuzeEqLtpp4BxJvjtsveQ
+	 j6Im8502FLOspWfRgr8ywwot7Crhn2nBuBL8Fz8SnKQgcvIkMex50RM6Ycm7puhA3CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817344;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=e27bKIc8mxpFzQF+drA0XYKkLngPkTsk+pStfZPbNcM=;
-	b=qIq/NGzhcJKyHUOnXm7pScChJ6I9TH/BkX+quKgRZsecSLoLwMuxzhptfm0M8Jkq9V/E
-	 uVszvm6a6ffBqd5njDrKN+XdGeP5PA+lRjgfUavchrBplV97wFj9p9WQIRZcky9fqgGnd
-	 UZHxM5MFbQ6jod3Uu3KO2/29B0WkoY89Koa3Ku4SQEhJRXgQ2/sC/B77WQ9Zv6Sex9VLd
-	 YCaH487HhW+7XTnoZ6qQUG1zYgctUPlPQXF5ZGvfnS+N/DsNRUi5FemegIMHxRuyAZBm8
-	 j0xZiPIaxHfUxqUboMQi0iMl493tBz8c7pCAftINubuvw+TtX+gR3PqIoHrxkxJbMlA==
+	bh=/vu7nVbDckiBsd7WDU5kTaz6KNfieov3ZqTk6uxlL1w=;
+	b=fBkXeqV0+i0pc8GUsDJBLsWU3QCC5azgbV90aJoZDzpJbz0KWh/r5EX9GJxzn8tQS7p6
+	 h8qCfXryxLtDiwK5raI0E3rI3mzSbvuhihDGI2yXgKMLZGUYRvr59y4TrPNkz2Ld8rZDL
+	 vEgQXlClTUK2JUFQESZlHK7q3teooUo/wbu31LHYAjYZX8JQOdjNHV8+GUrEqc6IpRQAD
+	 NOt1Njpe9rG5a/3w6dxV5u0IzlA0V7yJ7gsLM9KQBhtew4jp6h4t6ioQqgdKL3jXc4DIY
+	 /C5YCX9Tt9vmg+ceU0JbALMzANaR19B4IBVxxRTdTruCnblzETbZfbiK9pqdWLLJcjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8ZE2y9Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4zQn0I7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AAB606A31A;
-	Mon, 21 Dec 2026 01:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444F9606A31A;
+	Mon, 21 Dec 2026 01:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8ZE2y9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88C391F000D9;
-	Mon, 21 Dec 2026 01:41:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4zQn0I7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8EA21F000D9;
+	Mon, 21 Dec 2026 01:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797817301;
-	bh=e27bKIc8mxpFzQF+drA0XYKkLngPkTsk+pStfZPbNcM=;
+	s=k20260515; t=1797817343;
+	bh=/vu7nVbDckiBsd7WDU5kTaz6KNfieov3ZqTk6uxlL1w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j8ZE2y9Yt8snmq4R85ImN3DqOfl2alfsVCb/slGOlgQZJK5nfNCPLZZQbuvLG1uJi
-	 mfq5WPqjzhayNeeRu2nYTFJGACTdAcVMP9pK6r9VTZmD8wdLjSFe5+KCOgmV+uZ7os
-	 8AFZyRI+EjNPUZTZTRGl67UqcN2/HJkuw3sN88a83QSINGrss3AGmsPKRgLlXK8aEO
-	 YOR1oroI7T0QwEkaO9nJ6e+lLqefNlpHX11bX2GbIege+ZV8l7QSnQ3hDB4Bp/5vaD
-	 gd1pRppYt2B+z1EdoL0XoMK3F/Kp8Tlz6kIVe/CVU/3Es6iYg422VCpZJGbyorkN88
-	 b/YsxyihgtWwg==
-Message-ID: <sashiko-outbox-280837@kernel.org>
+	b=M4zQn0I7dXHvoJx/qBBj3y3saKSHXivKU6ztTqFePcXr6rDgrSqQsNY0gkk+PVfRO
+	 vlbhYJaCh9tFw3lXbw7RZ5bRcQiEEs0d4B+i28/tijGZsVVmQKRihgKOEfx+OAbn3i
+	 xhB340qOJq67rtorM5MTLLPEAtNyzMPfCbX3bV3rAa6cZ/z5ph9Gb9ZwSrHyizuGkX
+	 mn0o1eZ93vJw7i9N27msUMtgTqmZdozU0iPHKQdHYAUy+GKUMvlsVx754VdlqxI5Vx
+	 S2GczEdkLgmu3dXF1B6ium7QnbINU7YGw35U0/7OwiPgHYoibWz7v4njTBgcjmtras
+	 KZHfKnHENQZ9A==
+Message-ID: <sashiko-outbox-280838@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v36 16/16] docs: describe virtio-sound capture and reset
- policies
+Subject: Re: [PATCH v36 11/16] ALSA: virtio: validate PCM transfer bounds
+ and retain MMU pages
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>
 Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-16-7d78a4654466@gmail.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-11-7d78a4654466@gmail.com>
 References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
- <20261221-fix-virtio-snd-recovery-final-v36-16-7d78a4654466@gmail.com>
+ <20261221-fix-virtio-snd-recovery-final-v36-11-7d78a4654466@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,69 +62,44 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:41:41 +0000
+Date: Mon, 21 Dec 2026 01:42:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] docs: virtio-snd playback RESET EBUSY recovery advice
-  contradicts ALSA core
-- [Low] docs: virtio-snd omits capture buffer retention past hw_free()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ALSA: virtio: undisclosed virtsnd_pcm_msg_complete() and
+  pb_ack() changes
 --
 
-commit b2f4421067b181644454c3babd1f41bd64b6977d
+commit acc060dbd8f0022ac9dfc901a0ca6f4600dba7f8
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-docs: describe virtio-sound capture and reset policies
-
-This commit documents the virtio-snd module parameters, capture buffer
-allocation and response handling, playback reset behavior, and late PCM
-control reply handling in kernel-parameters.txt and
-alsa-configuration.rst.
-
-> diff --git a/Documentation/sound/alsa-configuration.rst b/Documentation/s=
-ound/alsa-configuration.rst
-> index 6a0af5423e409..2d5146b0e712b 100644
-> --- a/Documentation/sound/alsa-configuration.rst
-> +++ b/Documentation/sound/alsa-configuration.rst
-> @@ -2537,6 +2537,54 @@ midi_devs
-
-[ ... ]
-
-> +The request buffers remain
-> +allocated from hw_params until hw_free.
+> ALSA: virtio: validate PCM transfer bounds and retain MMU pages
+>
+> Validate the fixed descriptor geometry, the application pointer delta
+> and the available buffer before publishing a transfer. On MMU systems
+> hold references to the ring pages until the messages are freed. The
+> NOMMU path keeps the original allocation model until the ring ownership
+> change later in this series.
+>
+> OpenAI Codex assisted with the implementation and commit message.
+>
+> Fixes: f40a28679e0b ("ALSA: virtio: handling control and I/O messages for=
+ the PCM device")
+> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
 [Severity: Low]
-Are capture request buffers always freed in hw_free()?
+Should the commit message also describe the behavioral changes in
+virtsnd_pcm_msg_complete() and virtsnd_pcm_pb_ack()?
 
-virtsnd_pcm_hw_free() skips virtsnd_pcm_msg_free() while
-virtsnd_pcm_msg_pending_num(vss) is non-zero.  If virtsnd_pcm_wait_empty()
-times out during virtsnd_pcm_release_locked(), the capture request pages
-stay allocated past hw_free().
+virtsnd_pcm_msg_complete() now gates capture completions on vss->prepared,
+vss->xfer_xrun and stopped short responses, and validates written_bytes and
+VIRTIO_SND_S_OK status.  It also stops clearing vss->xfer_xrun on completion
+and wakes vss->msg_empty unconditionally when vss->msg_count reaches zero.
 
-They are only freed on a later virtsnd_pcm_hw_params() call once the
-queue drains, or in virtsnd_remove().  Also, there is a stray line break
-after "remain".
-
-[ ... ]
-
-> +Playback RESET can return EBUSY while the device still owns submitted
-> +periods. Stop playback and wait for those requests to return before retr=
-ying.
-
-[Severity: Low]
-Does the suggested recovery for a playback reset returning -EBUSY work
-with ALSA core?
-
-Stopping playback via snd_pcm_drop() or snd_pcm_drain() moves the stream
-to SNDRV_PCM_STATE_SETUP, where snd_pcm_pre_reset() rejects a retried
-reset with -EBADFD; userspace has to call prepare instead, which resets
-the substream.
-
-Pausing playback keeps the stream in SNDRV_PCM_STATE_PAUSED, where reset
-is allowed, but playback pause only sends VIRTIO_SND_R_PCM_STOP and not
-VIRTIO_SND_R_PCM_RELEASE, so submitted periods are not guaranteed to
-return while paused.
+virtsnd_pcm_pb_ack() also adds non-xrun -EBADFD returns for min_align
+misalignment and validation failures in SNDRV_PCM_STATE_PAUSED, while
+virtsnd_pcm_cp_ack() remains unvalidated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
--snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D16
+-snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D11
