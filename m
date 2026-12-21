@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816421;
-	b=au8agUQZQGIQ3+9jao6HOyqCd4QH1X0oOwVG1iocHzovkLnU8hI3MoRU2WavAaK7JKdi
-	 /DrFYSGza3o/VYDtV/HI6tUUIfZpJoc8syROSEIuvWLMXGW5Ms7ZhDLPwLIexyc83G2eR
-	 yZ/rT/gIGJVrrpaU7K/UwbLVEiGb19REOQBskIa2TjLxTIYs033lHsOwTIQIbe72YdUQU
-	 +NSx9rdQwzOvJjSKXf1M0Do3BObFKBuL/b/bQUQlakLus7qzkZr/Zgg+7uxp/h0e8B+a2
-	 88vNjrRKyyrFHGlhgfPbk9azfMkOOJ69hMKwmWSM7yu99eS9d0gPV8REBSkERLHbVTw==
+	t=1797816658;
+	b=qB8nS82raBQ3jZPIGMzOVYyUabTx/xINoP1TkiJLFt45TsUlll4FIPBmqT1Zi8cyDIS1
+	 hW92FaxTwo+JyR9mClYu9Kd0TRybLEhwAUIgSYgDZdHWBghkaZOpC7dPAIyR40M0XuIVr
+	 zWHzbMfb5pYm1xU3GN+t4/CjYVz8Bxp+5u3Yl9ONh3jaXORDfUcoB6PEVcYKAo72k14WD
+	 US7HPjfQQruBCkCBS+uX+6Dfn8agbfBAB8MUxwVA5jNc4IUb0QfAX2V2fnPRVipfY8vhq
+	 b6MRdQRQRfkdL2V8VuAx3552zxAvLKOdlZYhW6/U7JTTZrrgx21mGBJsSadopoWA39Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816658;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HgsbGuDP0J0jYiUWjyjjm4FsSzO5Nv7QJXPLKuHydFo=;
-	b=JHGdyzYY74dVjADnEqrzw4JDcH9b7iQV/ff7f4Sof8c+omrU2liIrUSbbRorAiK/prnF
-	 uPQp1Ebeq3chrAYopCqR2Br8mdrB/CbR2jbv/iCrALlZ8D/egfjTJcAVsbjRJMPpWjauA
-	 uXdY4diOx1IB+2i36hLevLTlfAB5sqXMLsA3uMFEN2KEopIK5AzSgDnUxoISkiAxm4fA2
-	 29xJJkEasROq2LCAHw6eK1/3arWyBJ8G6o6Up80asuMhb+9N6KjqsserOpLRtQhqKrSKs
-	 k1XFiHywH+MdqOBXO37aNGZMHk/A8rfRJ99sbz5VeYcW6XHgGbDpJ8jYjDzT7P8L/ZQ==
+	bh=rXg/m0jzpGdV7CdDsF4co7yehCcG27Lygg8pQ7F/0CY=;
+	b=KEj9G9NmfmIPTeSuls8KzaoyU+VEdrpd3+WWSH++0dxh5ixItSZ9OVkqxiNEyM/VJouN
+	 o0TLYl6I5t/hFFV7yzTu9C5g6pNP+XdRtniEqKKFrwkYGkUILdtUDbLUmCeKz124ahVdh
+	 r6gas01u0oCGPCCg653ykPXe5snWekKuP0DKfrCA77zzXQ2yh7neyoMF4g+9uZy9neMC1
+	 ngDKENXEQzD1mb/T6ldP1XqAnHyMFGuFzhTZKMgJeIkd7P4BAdU7CTyJKAa2hZi/yo6df
+	 MdC90hFaCJrzcUSFprnXLwJzTUGOEdJbfXjh2t3KIMjNvHKCQxWZVfpBkcNhIwMF8kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9JV3C0R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EstI+ydY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BF7606A31A;
-	Mon, 21 Dec 2026 01:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A39B606A31A;
+	Mon, 21 Dec 2026 01:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9JV3C0R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A05F11F000D9;
-	Mon, 21 Dec 2026 01:26:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EstI+ydY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7631F000D9;
+	Mon, 21 Dec 2026 01:30:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797816421;
-	bh=HgsbGuDP0J0jYiUWjyjjm4FsSzO5Nv7QJXPLKuHydFo=;
+	s=k20260515; t=1797816657;
+	bh=rXg/m0jzpGdV7CdDsF4co7yehCcG27Lygg8pQ7F/0CY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D9JV3C0R6fjscYLfPvHeoC8+WGKFS+4cyOrpMI03H+9HZ0TtMNYeCd0dxdOaBhCTr
-	 fCBnU748jnzHq3fv0kYraw+P55xocpQlyc9PuK1/m2382SIbjOVeSG/a+7EbJ8jCw9
-	 ob1dqHKtIKE2TzwZDFFOVsLBHJnJa5F6Z+Bj8gR7U4Cp2D8ws51tUFtB1zn7lS2jIv
-	 Dm+I68qpkv6K2/T1Ce7uiZSsjc+JwBuhOQemnVDNrCM5/UkQRe+Fxr61h5Q47sXLPy
-	 GFVuer5BPGb4aJFx6FP0ZJghnv0iipcHCdxcwXZ+W2EfWyHofDthO/x/87hKRsnZsU
-	 JHChNF9VZznpw==
-Message-ID: <sashiko-outbox-280810@kernel.org>
+	b=EstI+ydYjrRA9QDqfs2BBjp3sENaO1Ixk/m/fNnYF67tE7DiDL28NfXLI192r3tgc
+	 PDuEhTuOR5iF/AX3pC8RHh7/vOdyL7kAZpWNSANXOyj5lXbFy1X1GhKWcRLaw94we5
+	 qPSM1nv0boVeQMu6f2MdGbdDbLP9r3SShdhUUSSZ0aJGsmTEXMajugmkXtGhrwiU0d
+	 hCWav0gJvzhoOn36JDzFWG1JmpdioAnqgdb0pK2sCxFGTjjZ1gohxDHRu0ap2PQweG
+	 iSkgM24YvurkjNyXZ0BPo/Lti/R9PHrd2F5Nh+YIrchyvFkRU1Dw/ugJyzaUFlwd83
+	 oZfn4xYmVg3og==
+Message-ID: <sashiko-outbox-280814@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v36 06/16] ALSA: pcm: allow indirect playback to reuse a
- pointer snapshot
+Subject: Re: [PATCH v36 04/16] ALSA: pcm: let IOCTL1_RESET finish the
+ pointer rebase
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>
 Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-6-7d78a4654466@gmail.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-4-7d78a4654466@gmail.com>
 References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
- <20261221-fix-virtio-snd-recovery-final-v36-6-7d78a4654466@gmail.com>
+ <20261221-fix-virtio-snd-recovery-final-v36-4-7d78a4654466@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,71 +62,111 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:26:59 +0000
+Date: Mon, 21 Dec 2026 01:30:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] ALSA: pcm: undocumented locking and internal appl_ptr API in
-  indirect helper
+- [Medium] ALSA: pcm: snd_pcm_reset_finish() defers playback
+  auto-silencing
 --
 
-commit e43cd44e7a61fc78c5ffad51d879c7b0ed6d4c87
+commit c3e998348664459c7197acbbe84a216a7fd215dd
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-ALSA: pcm: allow indirect playback to reuse a pointer snapshot
+ALSA: pcm: let IOCTL1_RESET finish the pointer rebase
 
-This commit splits snd_pcm_indirect_playback_transfer() into a helper
-that takes a caller-supplied appl_ptr snapshot, keeping the original
-function as a wrapper.
+This commit adds snd_pcm_lib_reset() and snd_pcm_reset_finish() so drivers
+handling SNDRV_PCM_IOCTL1_RESET can rebase hw_ptr and appl_ptr together
+under the stream lock and return SNDRV_PCM_RESET_DONE.
 
-> diff --git a/include/sound/pcm-indirect.h b/include/sound/pcm-indirect.h
-> index 98e06ea73b2bb..ed73bf8ef4237 100644
-> --- a/include/sound/pcm-indirect.h
-> +++ b/include/sound/pcm-indirect.h
-> @@ -28,15 +28,17 @@ typedef void (*snd_pcm_indirect_copy_t)(struct snd_pc=
-m_substream *substream,
->  					struct snd_pcm_indirect *rec, size_t bytes);
+> diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+> index c29f3f4fad202..1236408e7c131 100644
+> --- a/sound/core/pcm_native.c
+> +++ b/sound/core/pcm_native.c
+> @@ -2016,28 +2016,63 @@ static int snd_pcm_pre_reset(struct snd_pcm_subst=
+ream *substream,
+>  	}
+>  }
 > =20
->  /*
-> - * helper function for playback ack callback
-> + * Playback transfer using a caller-supplied application pointer snapsho=
-t.
-> + * Passing rec->appl_ptr refills previously accepted data without accept=
-ing
-> + * additional application progress.
->   */
->  static inline int
-> -snd_pcm_indirect_playback_transfer(struct snd_pcm_substream *substream,
-> -				   struct snd_pcm_indirect *rec,
-> -				   snd_pcm_indirect_copy_t copy)
-> +snd_pcm_indirect_playback_transfer_appl_ptr(struct snd_pcm_substream *su=
-bstream,
-> +					    struct snd_pcm_indirect *rec,
-> +					    snd_pcm_indirect_copy_t copy,
-> +					    snd_pcm_uframes_t appl_ptr)
+> -static int snd_pcm_do_reset(struct snd_pcm_substream *substream,
+> -			    snd_pcm_state_t state)
+> +static void snd_pcm_rebase_reset(struct snd_pcm_runtime *runtime)
+>  {
+> -	struct snd_pcm_runtime *runtime =3D substream->runtime;
+> -	int err =3D snd_pcm_ops_ioctl(substream, SNDRV_PCM_IOCTL1_RESET, NULL);
+> -	if (err < 0)
+> -		return err;
+> -	guard(pcm_stream_lock_irq)(substream);
+>  	runtime->hw_ptr_base =3D 0;
+>  	runtime->hw_ptr_interrupt =3D runtime->status->hw_ptr -
+>  		runtime->status->hw_ptr % runtime->period_size;
+>  	runtime->silence_start =3D runtime->status->hw_ptr;
+>  	runtime->silence_filled =3D 0;
+> +}
+> +
+> +/**
+> + * snd_pcm_reset_finish - finish a driver-managed RESET
+> + * @substream: PCM substream with the stream lock held
+> + *
+> + * Call after synchronizing the driver's private pointers and return
+> + * SNDRV_PCM_RESET_DONE from IOCTL1_RESET. A later linked member may fail
+> + * without rolling this member back.
+> + */
+> +void snd_pcm_reset_finish(struct snd_pcm_substream *substream)
+> +{
+> +	struct snd_pcm_runtime *runtime =3D substream->runtime;
+> +
+> +	snd_pcm_rebase_reset(runtime);
+> +	runtime->control->appl_ptr =3D runtime->status->hw_ptr;
+> +}
+> +EXPORT_SYMBOL_GPL(snd_pcm_reset_finish);
+
+[ ... ]
+
+>  static void snd_pcm_post_reset(struct snd_pcm_substream *substream,
+>  			       snd_pcm_state_t state)
 >  {
 >  	struct snd_pcm_runtime *runtime =3D substream->runtime;
-> -	snd_pcm_uframes_t appl_ptr =3D runtime->control->appl_ptr;
->  	snd_pcm_sframes_t diff =3D appl_ptr - rec->appl_ptr;
->  	int qsize;
+> +
+>  	guard(pcm_stream_lock_irq)(substream);
+> -	runtime->control->appl_ptr =3D runtime->status->hw_ptr;
+> +	if (!runtime->reset_appl_ptr_done)
+> +		runtime->control->appl_ptr =3D runtime->status->hw_ptr;
+>  	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK &&
+>  	    runtime->silence_size > 0)
+>  		snd_pcm_playback_silence(substream, ULONG_MAX);
 
-[Severity: Low]
-Should this helper document its locking and snapshot-ordering
-requirements instead of asking callers to pass rec->appl_ptr directly?
+[Severity: Medium]
+Can deferring snd_pcm_playback_silence() to snd_pcm_post_reset() skip
+initial playback auto-silencing when a driver returns SNDRV_PCM_RESET_DONE?
 
-snd_pcm_indirect_playback_transfer() was previously scoped to ops->ack,
-where the PCM core serializes it with ops->pointer.  Because the new
-helper mutates rec without internal locking, callers must hold the lock
-serializing struct snd_pcm_indirect across pointer, ack, and prepare.
+snd_pcm_reset_finish() clears silence_filled and sets appl_ptr =3D hw_ptr,
+then releases the stream lock before snd_pcm_post_reset() runs.  On a
+running playback stream with 0 < silence_size < runtime->boundary, an
+interrupt in that window can advance hw_ptr ahead of appl_ptr:
 
-The appl_ptr snapshot also needs to be taken under that same lock.  If
-rec->appl_ptr advances between sampling appl_ptr and calling this
-helper, diff becomes negative and it returns a spurious -EPIPE.
+CPU0 (reset)                      CPU1 (interrupt)
+snd_pcm_reset_finish()
+  silence_filled =3D 0
+  appl_ptr =3D hw_ptr (H)
+unlock(stream_lock)
+                                  snd_pcm_period_elapsed()
+                                    hw_ptr advances to H + delta
+snd_pcm_post_reset()
+  lock(stream_lock)
+  /* appl_ptr stays H */
+  snd_pcm_playback_silence()      <-- noise_dist wraps, returns early
 
-Requiring callers to pass rec->appl_ptr for refills also exposes
-internal struct snd_pcm_indirect state; splitting out a dedicated refill
-helper for the hw_ready/sw_ready copy loop would avoid that.
+Because reset_appl_ptr_done is true, snd_pcm_post_reset() does not re-sync
+appl_ptr.  In snd_pcm_playback_silence(), appl_ptr - new_hw_ptr wraps by
+runtime->boundary so noise_dist >=3D runtime->silence_threshold, returning
+early and leaving stale audio in the ring buffer.
+
+Similarly, if a later member of a linked group fails do_action in
+snd_pcm_action_group(), snd_pcm_post_reset() never runs for an earlier
+member that completed snd_pcm_reset_finish(), leaving it with
+silence_filled =3D=3D 0 and unsilenced audio.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
--snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D6
+-snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D4
