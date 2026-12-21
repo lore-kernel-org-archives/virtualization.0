@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818140;
-	b=S+INEGnv6mUUnyf1QUpmz6JWfTKpJIGekpUwfT6MEqFx6jpf3BSz6av5BZMZN+CCYbJ2
-	 Unta0ULu5nDwGxXKGoUOzDq1O5EWwVtCuKesZUZG4mWi4gQgxUT5Z96lk9AJh7i5/21ms
-	 DVA48aRl5i8AIoomM+gEbZ+PKxFiJsPwuFCEBnYXuIRZewemCeGu45AbgHf/8zx/WvK84
-	 i8JJf6e9Dx81fgpg39/nKiL7RLWecVfLO9XAZ+BGAVkSF8kEckttVFnJ0cZ68L33KMQw9
-	 iiCpLkAzm/AycQcd5aJakvgTvUIxH5m8/8tYmeB38MS+zQQvmMgLfYkedTNmzxAYftA==
+	t=1797818395;
+	b=V4vLx80fkYAvxyrdtR5Hgw9/YFXbEXmMC++5RX52WUKoobTRkBhlpj9LHYlt1zmbeB5v
+	 ockIn5wkww2f6s2hDesAsgI4ktF6sCq8bmcAq4FmqtlYpRQnWzpuvCDswRvKFeSzF6pt4
+	 dVn9BC9UHtydRK8phe91uVjvabhSv0CFadYKvG/GUtilBJz4IsVcTVLz8h1IYlzVVsHpp
+	 0NUAz7qcDsVSjEhAxsgsxR1jJ/nrrYeJdc9nl81Ns2a136iVQujy87Rh5KCj43Z7G0QJV
+	 z0NJRW855BcPqshq5EqEwJd8MLNcBg1sIViN+dVYm9IyVLbbNGulw7fc9eez7U9Q98Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818140;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uQzP1xLgfmyQ1Qv84SGylb6ZLCG7o6P4D6KoKcaxZug=;
-	b=UTbpUv/XnHC5a8yD36wWY5MmNYiEtmAcOQcAclWUWa06alPM1e1SJjw6Pm0itCS9LG1W
-	 zVaAsUkCKVYdxJL4HBT2QYobvQxBs6oKyXCM+Gta3RigRuA3Vb/avzV21HD266dz1SqWn
-	 cKILLrNQ8uSscXQpf8SP9rEiCZ0BIy/3Ja/tNX0Dtfcem4QINM4SAe+cQXKFQTo4nnCSY
-	 WRLT8pP9y0cwYtLx+dT5kDS95pziaaGSdropHF4wNpCqLU6wPL5SfEnzTb2a35xi9bsrl
-	 ibxjH/hzXQkMgFcK5S/j6KSCnmR6g3Nza1LkqezZTNQ/sjCKJClalUU+I7r1pw0iz+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818395;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Nbi1FpPE/ybUgdE6eDPb2tRuHyCch+XZQV4e8164dCM=;
+	b=T4DSJPivQKdTgmxzeUpkmyUnjLT2l09VbcvwTt/mCBLh4+166fZgFQXROjTP8rFY98KE
+	 +qs7n5/c/9bs1MqTZTIc8ls/uV9JoOOrLbWL2vrPOWjOzkUGpzS292X9aNRCxDeug81f3
+	 BN1DMGmaxLpR598S3VKXqZKsWWaqGbhAI166VylcDsaGuGu9Fhs8qJJwByLPNXGj4eBKj
+	 mcO3XuZYYF7hKnjl9pNawQESRSDLWSnHbcIUZbAa+dUH7cw4Bz+AAmxbZAkvho8gvDmpF
+	 QVTqk65AfG5+9PxIduOR+5Ov8NLAdQcQWhLOK1k7CsAZLvpuPalAaG1rRL6l/ijDYNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXxFMtX3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIe4zOJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA45606A336
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 01:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3F3606A332
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 01:59:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXxFMtX3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A221C1F000D9;
-	Mon, 21 Dec 2026 01:55:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIe4zOJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1584F1F00AE8
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 01:59:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797818139;
-	bh=uQzP1xLgfmyQ1Qv84SGylb6ZLCG7o6P4D6KoKcaxZug=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QXxFMtX33qIL1bDEcS4VvPZ8tcIgFZNea1puMrLavSFtXYBGdTkDwDr+4RVSoY1zd
-	 /RSKGzUPSeqtZbm5QOnOtdYQ4619yNoMvzRO/5zPq3AFTy9o+sNvYev6xW2vibbefl
-	 fM+ESx3z+ErWgRYQWXoZC3CdeLamZotKy2t2i5K7E/3VVSoK8bpSSPe5MJPHmqnVTQ
-	 0BPRJQQchVfUOJzzfvlfHK4bOEKHdUW9VqJqS1M1WqxFxKDEqIMFu5EgquujtbopqA
-	 8UDg4dQ78TR5t7swrFvZHOY72rV7kvJbChF+FO7NcQp2sBdtZL1eOHmfONcHBobVbe
-	 1UzaUZO6mEbVg==
-Message-ID: <sashiko-outbox-280843@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v36 00/16] ALSA: virtio: preserve PCM progress and
- recover from late replies
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joonho Lee" <mynameisjune111@gmail.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
-References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797818395;
+	bh=Nbi1FpPE/ybUgdE6eDPb2tRuHyCch+XZQV4e8164dCM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=cIe4zOJzmugzLza08sBpz6Qv85ejWPKHnV974KQOq7AWNSRdPcGpqRo7iCDLhEtWF
+	 Ie5JVbZ2k+7MaqJ2ZKlzH+i4vbj7cvd/pENcuB3RRoNbeytREANCMqK3huAXvIKQpB
+	 mBfyIrXL7ubZMMYcFo/lArXSrKdA2C1uI7ZdiJay6kEm0GenxhF/f+75+/f8dmKYeD
+	 i5TMf+/gy6f9CWxA16ZsWq4oiJ4ugQpvdCrusUcWb6T+WrTvCT8bUKEqqU+i9/1LV8
+	 /Uc4CjcSk6ZkvyQQyuOzHz1leYLb2z7515U3lwWj83lFH3Kp8I728c1sR1F9wcNbbR
+	 LSkEkr9/EM1Uw==
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-95275a6db79so135435985a.0
+        for <virtualization@lists.linux.dev>; Sun, 20 Dec 2026 17:59:55 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErErj1M1kabDe42FHrC/VjtNZdQGCSCnTLEM50UkysFtuXU30RwzLc3Xh1nJxqNJRrS9BYtHB/1JkBpBm/H/JQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH/2Nb/eb9i+nXxldg02s5/zwQgH69xl17823Zqlfrr7fNP8BJx
+	fDgZA3WwcaUSPkM7xakNnaPwNLacDGuc5y/0E4z4OFUo20bHkOR1vu8FuSIdgjZ+PqjHVgunAR7
+	MAUjoYl0CxOvPgsHDTSNUeG9sASLRmJM=
+X-Received: by 2002:a05:620a:a408:10b0:949:7b15:95c9 with SMTP id
+ af79cd13be357-951dd1d6861mr721685085a.39.1797818394419; Sun, 20 Dec 2026
+ 17:59:54 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,39 +59,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:55:39 +0000
+References: <20261220231616.2142382-1-dakr@kernel.org> <20261220231616.2142382-9-dakr@kernel.org>
+In-Reply-To: <20261220231616.2142382-9-dakr@kernel.org>
+From: Barry Song <baohua@kernel.org>
+Date: Mon, 21 Dec 2026 09:59:42 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zByD5ETZU1efHUcMkQqBmRa27_CQPunRjuk6dDrgp_ig@mail.gmail.com>
+X-Gm-Features: Aa3M54qXDeb29lX1EWWgeJOUVfQ4uqJ9KT5dmbMaUKfDngqo7l8rSDizDne4rec
+Message-ID: <CAGsJ_4zByD5ETZU1efHUcMkQqBmRa27_CQPunRjuk6dDrgp_ig@mail.gmail.com>
+Subject: Re: [PATCH 08/10] dma-mapping: benchmark: Allow untainted use of driver_override
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, 
+	brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com, 
+	jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com, 
+	xiaqinxin@huawei.com, m.szyprowski@samsung.com, robin.murphy@arm.com, 
+	u.kleine-koenig@baylibre.com, driver-core@lists.linux.dev, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, 
+	kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org, 
+	xen-devel@lists.xenproject.org, iommu@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has finished reviewing this 16-patch series:
+On Mon, Dec 21, 2026 at 7:17=E2=80=AFAM Danilo Krummrich <dakr@kernel.org> =
+wrote:
+>
+> Commit 65789daa8087 ("dma-mapping: add benchmark support for streaming
+> DMA APIs") documents how to use driver_override to bind
+> dma_map_benchmark to a specific platform or PCI device. This lets
+> userspace benchmark the DMA mapping implementation used by that device.
+>
+> Neither benchmark driver opted in, so the driver core now rejects
+> matches via driver_override for both drivers by default.
+>
+> Set .support_driver_override for both drivers to restore this binding
+> path.
+>
+> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+> Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+> ---
 
-- Patches 7-9 and 13: no issues found.
-- Patch 1 ("ALSA: pcm: snapshot software parameters under the st..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 2 ("ALSA: pcm: preserve pending sync_stop requests durin..."): 3
-  potential issues (1 Medium, 2 Low)
-- Patch 3 ("ALSA: pcm: report partial progress without ticking t..."): 2
-  potential issues (2 Medium)
-- Patch 4 ("ALSA: pcm: let IOCTL1_RESET finish the pointer rebase"): 1
-  potential issue (1 Medium)
-- Patch 5 ("ALSA: pcm: handle a rejected playback START during d..."): 3
-  potential issues (1 High, 2 Medium)
-- Patch 6 ("ALSA: pcm: allow indirect playback to reuse a pointe..."): 1
-  potential issue (1 Low)
-- Patch 10 ("ALSA: virtio: retain queued messages through device..."): 1
-  potential issue (1 Low)
-- Patch 11 ("ALSA: virtio: validate PCM transfer bounds and retai..."):
-  1 potential issue (1 Low)
-- Patch 12 ("ALSA: virtio: retain control payloads until completion"): 1
-  potential issue (1 Low)
-- Patch 14 ("ALSA: virtio: serialize PCM recovery and account for..."):
-  11 potential issues (1 High, 8 Medium, 2 Low)
-- Patch 15 ("ALSA: virtio: reprepare capture on resume for Apple VZ"): 6
-  potential issues (1 High, 4 Medium, 1 Low)
-- Patch 16 ("docs: describe virtio-sound capture and reset policies"): 2
-  potential issues (2 Low)
+We rely on driver_override, as this is how the DMA benchmark is
+designed to work.
 
-Detailed reviews have been sent as separate replies to patches 1-6,
-10-12, and 14-16.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
--snd-recovery-final-v36-0-7d78a4654466@gmail.com
+Acked-by: Barry Song <baohua@kernel.org>
