@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869047;
-	b=o1aiX3dVQnQ4uCmqNWr6AvZjM3BHscrcNxQ6NCsnMDXCY7+wZmQOWQsWcW3dBnI1v/T9
-	 Cy7/kCP/8J6QQoATLRyfxBdhM0IwiMtIKVxvZsyaNax3q8Z2FXPC/gJKci2TZ6lk7xTdT
-	 po36BqQw6d3H7ENVIWVHY8xEjDUlrx2fRb18p7b1cIbXLYTrbCNk00wF2+U1yDErdMXay
-	 NHGR0JDmml/k/el6/dG8qGiAWtQIoE2tc8krzD0Wrx6FZGNfofcqsCRMLkBlBhrL2XqlE
-	 2RZJUwjPtQvOinsobCrvFnL99Hlt+wvNSVlcyp12sQ7+GX05PH9yPQIJPdU+lnn3bnQ==
+	t=1797869092;
+	b=mV9cJv5BSLy3l+O7LcUIgIlXlZxkiamMEQfhfrPD7H8ADRc7o2R/ecCvUTlLzPcg6lrN
+	 4bgzzWg95tjGD8mnwNKP8v59G4vgI/a6JtzSYxVKyB67Rd1Dv9qx0hkX2S08rrchZvVef
+	 ajdDiuBzw4fkBGVcSCYbQBeUkusLA5Kr7tLhVndCB4QYY0477ZsHASfyqvwAoXrS7CgJJ
+	 4s8HrSxwrJzCxwfnig6aDeG33DbAIBr5rzVz+Ix/h6PUCOypQdxscMgyk4gUTgc8Tpdot
+	 Z8I6IdxjVQUFKtFl+IaX+j2z5EZeR8ntEyWwvCEsCzAWbSswTwviqsHxlMzguJJiq2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869047;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=JrdfwTXzKuG2tuZTtb+ih85Yw/b56WU3zC1uO0G4574=;
-	b=PZINpeYH716euT+rg+JbUPmZvAU6IMqwNy4/+5K8krywo5AsCnQCwFYmtVbFwFdjrhqG
-	 YxzoitcWW5+hTRO16swo9dV8ya2eK1e8Hj4Q7f2UwVdU4lLJv3kjqSfTD1vuwEj3S8tPe
-	 EvzGguDjzSEnA0VnUSh7dhxe9SsgZ7Pyrc6cElf/oVJL9jNUUTAUIkwctfZ7J2g1iujlo
-	 Ho74YPRhpqn7kfUIzLfjwacqZ1JmSIje4KVW6/cpAs8Ktff5Iio8rHvr/XcyAETr813lX
-	 Ihugzm8pnZnl8PCK+T0Ee4yW8C7pAvxlLYlN7Uf2w8BDaknjqpCQo8uguEOyYX5WNFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869092;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=glXrztTKFsneqZUoUE2tUAd22hCTl5/rrTmLfYH0XM8=;
+	b=vKZLljGGSxzi7/3VDiXvdgESIby5T6oLOBoagR8CHvA6NqpuPDBVuLlxbBZvG2/cLXos
+	 k4mIROqKFffe6eImGVpJQykYcYIdCuGavA/mHlAYiuBoj1fyHurMyPm9hk9R+Vm7Nzp4s
+	 QutRqUvj+G9/7dGpjo1jzI9dtTRg7OjbNdRRU5BMZF6rlktkvuq32sCauM+5LRAAgkWdS
+	 nlbvmeslWz/hXwn4KmUQgpFftGaoTuCWzTnT0xgqtoi0DNVdHik93WKHqUXtKoD5Kx3R/
+	 wn8P8+XliJWAJmOnZuFa9sJxRbfNR+LPX6DMq5Ejymp8Sjgt+jQEBV2+CrySRSvyw7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Twcn1NZv;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTXWMWEu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DE9606A33B
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 16:04:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0DE9606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F235606A31A;
+	Mon, 21 Dec 2026 16:04:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Twcn1NZv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797869046;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JrdfwTXzKuG2tuZTtb+ih85Yw/b56WU3zC1uO0G4574=;
-	b=Twcn1NZvvXSEA3pcRmenNHvUs4QgGQX0Bng0r91AY5kGL+XQqcQQsBLJOk6P2FOwjCOPSd
-	lSQ6BAapXljlkL8Hlvq7Hm//RodWJ005MHU0bAjmQ2XzYVgyGbD74V/hTKh6wXr/FvoeLc
-	vHwR0tsKFYu4ZDt446mkAsPYfTr/66g=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-615-LU9w2nKkN1ivvWJrneJfKA-1; Mon, 21 Dec 2026 16:04:04 +0000
-X-MC-Unique: LU9w2nKkN1ivvWJrneJfKA-1
-X-Mimecast-MFC-AGG-ID: LU9w2nKkN1ivvWJrneJfKA_1797869043
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4ef907d580bso1381061f8f.1
-        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 08:04:03 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869043; x=1798473843;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JrdfwTXzKuG2tuZTtb+ih85Yw/b56WU3zC1uO0G4574=;
-        b=KP18uNYfEKriV2PSd3DbL44ELX0jHowLmMImJVoBSnPOr4eANBppgDR2cjcK4AOayf
-         cMhdDiuShXQtrdodQFhIQfkBZriVCHYfNVNWCftIFjr/dvla0+QdB/2tFBMFn3EP9gxn
-         BhBljkRfXfZRTrzsrsGeOO09CFyMRyXEZj0ofkG46ozwqQQ0p/vtNi/8jPSWaKM+uyNT
-         gJWexEgRyohbWX74xHGq+ZyE7LP7CwVmznKUu876Pq6yWcL/Y2Yi5OeqPxdIYqkMJjq+
-         SsHlE90M7BGrSbp4wKEMhekNV6Ul9YhaYM3DKomloK1pJeKEaHDKDDL9cFx7xuSvcGfa
-         Rupw==
-X-Forwarded-Encrypted: i=1; AL+hErEqh3p3w/aCJc50lTQW0l5qMzzcvFkQbpbD1XY7a0JrSt/YI+2WQKtMSzmMjA8OJWpJhR0xdMQ0OSX4OjFHMA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFIADoGIZUdN0z0Zbb2VRdNJqp5x1SSKAdzXDTEaJ/msDiHltsJ
-	ODfE8UCGnnAlbLXxScpFd493/Zf2UUBzpSC6ytBWlluhiPRL/xLofCgEoHUjoIghtwGAJWqUk7N
-	jjh9i6L6OfhHtjiZIL8xSdSoOdgPFNA0BkyVVeYqEBcoF4HNNf2bYDOHcgRvPA593RrlL
-X-Gm-Gg: AZFdTZfF2vsJFc1gsy7eaIt+By2evv/+1VBgR038tZbFpJt3qI4n8wdCRe58uqEvyrT
-	E0nUdKmx0DvHggjyLBzuBjOXWtthxDue3kZhozrwLoWgP8jnjB6YT4/CHJs5JDL1t12/BDXSO4x
-	xHc2VDGnrtgpn04kcJKFM3FDIFBuxuOK+BwcW6I/S32RpEnk7X6m67ls4Im//hqPKRbXZgKzczX
-	rAaHQqTbegatIRd0GuqA9GTV+5062CeYwjnrT95rA1HbqPVWl3sK2SLV8/HZU8NmovTB/tLnJTP
-	Cp/vh4GLLYRa9Oll5/5SIxTGnGWPUHywaylR44gm8+iFvreQmC4d5sU3sU5HuMfEfCFLOj0Wopc
-	A2G+OTxvuI5rWi0IMd70xdtfI1pGDca9TCVlTlsqs5rwMhbxxllI1Rw==
-X-Received: by 2002:a05:6000:144c:b0:4ef:f2c9:d644 with SMTP id ffacd0b85a97d-4eff2c9d6a7mr2706814f8f.50.1797869042644;
-        Mon, 21 Dec 2026 08:04:02 -0800 (PST)
-X-Received: by 2002:a05:6000:144c:b0:4ef:f2c9:d644 with SMTP id ffacd0b85a97d-4eff2c9d6a7mr2706765f8f.50.1797869042052;
-        Mon, 21 Dec 2026 08:04:02 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm18326948f8f.17.2026.12.21.08.04.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:04:01 -0800 (PST)
-Date: Mon, 21 Dec 2026 11:03:58 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Yuho Choi <oss.patchbox@gmail.com>, g@redhat.com
-Cc: Gonglei <arei.gonglei@huawei.com>, Jason Wang <jasowangio@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	wangyangxin <wangyangxin1@huawei.com>,
-	virtualization@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] crypto: virtio - Disable the data queue done work on
- remove
-Message-ID: <20261221110339-mutt-send-email-mst@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTXWMWEu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439C11F000D9;
+	Mon, 21 Dec 2026 16:04:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869092;
+	bh=glXrztTKFsneqZUoUE2tUAd22hCTl5/rrTmLfYH0XM8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WTXWMWEuZrn16d9iyuOTBEgYsSvxbAk9YK8Vk2g/ihH7tBucs4Y4MN+V6yYW6lzmo
+	 u+f42qUezXCrYWrG8Vyd8lI8IkYFTPDzrTPr6O7hLa6+Wz1gzDuOHcvLd5BU26yaqH
+	 YJMBynIQgCGgZGcEtaZn6wZ5yiuPTH9sftEOds8OOJ+q1UjXczDL5aIW899qin2CQ1
+	 AxCnI8laIBu+ygEJoI0tnf2c12BXHXxmr0KAP7YVoaeY2hDCVhIqJkjL2Bzj5crYM2
+	 hD1fK/hMksAhjxLASc2bto+ZWXSmNozb/obKQez4hWYclPARTfjspXH3kei3PY7yIG
+	 p5FFTULq2KkfQ==
+Message-ID: <sashiko-outbox-281913@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] crypto: virtio - Disable the data queue done work
+ on freeze
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuho Choi" <oss.patchbox@gmail.com>, Gonglei <arei.gonglei@huawei.com>, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Jason Wang" <jasowangio@gmail.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>
+Cc: =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, "David
+ S. Miller" <davem@davemloft.net>, wangyangxin <wangyangxin1@huawei.com>, virtualization@lists.linux.dev, linux-crypto@vger.kernel.org
+In-Reply-To: <20261221155142.705582-6-oss.patchbox@gmail.com>
 References: <20261221155142.705582-4-oss.patchbox@gmail.com>
- <20261221155142.705582-5-oss.patchbox@gmail.com>
+ <20261221155142.705582-6-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -109,61 +64,84 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261221155142.705582-5-oss.patchbox@gmail.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: xYX42ze2Xk1IVwL12Ba1tSkg8RU7dctKEWtwA_drW0w_1797869043
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Date: Mon, 21 Dec 2026 16:04:49 +0000
 
-On Mon, Dec 21, 2026 at 03:48:42PM +0000, Yuho Choi wrote:
-> virtcrypto_remove() cancels each data queue's done_work before it resets
-> the device. A data queue interrupt that comes in between queues the work
-> again, and the work then runs on the queues that virtcrypto_del_vqs() has
-> freed.
-> 
-> Use disable_work_sync() so that the callback cannot queue it again.
-> 
-> Fixes: 67cc511e8d43 ("crypto: virtio - Wait for tasklet to complete on device remove")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] crypto: virtio: virtcrypto_freeze() disables done_work before
+  engine stop
+--
 
+commit 528cb33c6ae76256df088a49b743fb98742f68d5
+Author: Yuho Choi <oss.patchbox@gmail.com>
 
-this one makes sense.
+crypto: virtio - Disable the data queue done work on freeze
 
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+This commit disables each data queue's done_work in virtcrypto_freeze()
+before resetting the virtio device.
 
-> ---
-> Tested as described in the cover letter. Before this patch, unbinding
-> the driver gives, 3 of 3 times:
-> 
->   BUG: KASAN: slab-use-after-free in virtcrypto_done_work+0x1ba/0x1c0
->   Read of size 8 at addr ffff888004b44000 by task swapper/1/0
->   Freed by task 168:
->    kfree+0x129/0x3c0
->    virtcrypto_remove+0x2e2/0x470
->    virtio_dev_remove+0xb1/0x1e0
->    device_release_driver_internal+0x32d/0x520
->    unbind_store+0xdb/0xf0
-> 
-> With it, the callback no longer queues the work, 6 of 6 runs are clean,
-> and binding the device again works.
-> 
->  drivers/crypto/virtio/virtio_crypto_core.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/crypto/virtio/virtio_crypto_core.c b/drivers/crypto/virtio/virtio_crypto_core.c
-> index ee83bf6568f0..65a941eef956 100644
+> diff --git a/drivers/crypto/virtio/virtio_crypto_core.c b/drivers/crypto/=
+virtio/virtio_crypto_core.c
+> index 65a941eef9569..915b2b44ba559 100644
 > --- a/drivers/crypto/virtio/virtio_crypto_core.c
 > +++ b/drivers/crypto/virtio/virtio_crypto_core.c
-> @@ -500,7 +500,7 @@ static void virtcrypto_remove(struct virtio_device *vdev)
->  	if (virtcrypto_dev_started(vcrypto))
->  		virtcrypto_dev_stop(vcrypto);
->  	for (i = 0; i < vcrypto->max_data_queues; i++)
-> -		cancel_work_sync(&vcrypto->data_vq[i].done_work);
+> @@ -520,8 +520,11 @@ static void virtcrypto_config_changed(struct virtio_=
+device *vdev)
+>  static int virtcrypto_freeze(struct virtio_device *vdev)
+>  {
+>  	struct virtio_crypto *vcrypto =3D vdev->priv;
+> +	int i;
+> =20
+>  	flush_work(&vcrypto->config_work);
+> +	for (i =3D 0; i < vcrypto->max_data_queues; i++)
 > +		disable_work_sync(&vcrypto->data_vq[i].done_work);
 >  	virtio_reset_device(vdev);
 >  	virtcrypto_free_unused_reqs(vcrypto);
->  	virtcrypto_clear_crypto_engines(vcrypto);
-> -- 
-> 2.56.1
-> 
+>  	if (virtcrypto_dev_started(vcrypto))
+
+[Severity: High]
+Can disabling done_work before stopping the crypto engines leave
+engine->kworker alive across virtcrypto_del_vqs() and cause a
+use-after-free on data_vq?
+
+Each data queue's crypto_engine sets retry_support, so submitting a
+request sets engine->busy and only crypto_finalize_request() from
+virtcrypto_done_work() clears it.  Calling disable_work_sync() here
+cancels queued done_work without running it while requests are still in
+flight or newly completed.
+
+CPU0                                CPU1 (engine->kworker)
+virtcrypto_freeze()
+                                    crypto_pump_requests()
+                                      engine->busy =3D true
+                                      virtqueue_add_sgs()
+  disable_work_sync(&done_work)
+  virtio_reset_device()
+  virtcrypto_free_unused_reqs()
+  virtcrypto_dev_stop()
+  virtcrypto_clear_crypto_engines()
+    crypto_engine_stop() -> -EBUSY
+  virtcrypto_del_vqs()
+    kfree(data_vq)
+                                    crypto_pump_requests()
+                                      spin_lock(&data_vq->lock)
+                                        <-- use-after-free
+
+When engine->busy never clears, crypto_engine_stop() stalls for 10 seconds
+per busy queue and returns -EBUSY, so crypto_engine_exit() skips
+kthread_destroy_worker().  virtcrypto_del_vqs() then frees data_vq while
+engine->kworker can still lock data_vq->lock and access data_vq->vq.
+
+While engine->kworker is still running, virtcrypto_free_unused_reqs() also
+detaches buffers from data_vq[i].vq without holding data_vq[i].lock, and
+virtcrypto_clear_request() leaks per-request buffers without finalizing
+the requests.
+
+Unlike virtcrypto_remove(), virtcrypto_freeze() also calls
+virtcrypto_dev_stop() after disable_work_sync().  Stopping the device
+and its crypto engines before disabling done_work and resetting the
+device would avoid tearing down data_vq under a live kworker.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221155142.7055=
+82-4-oss.patchbox@gmail.com?part=3D2
