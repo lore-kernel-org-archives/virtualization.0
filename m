@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885660;
-	b=KqxG8n9QyhdYrqXovLoIVvv3xuEx++OsMNR8zhB/WnuSXF23RzZv/UKY7zHMVO4MofSt
-	 LbhmATamdjHcSSl+WuRwsTGSJbqM10xG+f4LPnaQtRp+2mCpdA6vF4xUwWFt/jBCwtH7s
-	 jwZJe0CHr8DokoBfUR57kvflKBkUWmDNUrQLqtmfCLLw7+re2W1C8jNMK0rm/WzqaSrTP
-	 E2J7jxTCV+mjjSkfwKYqsHdyb/20ZIE9SVBVc0OM2m/3UhvnGdxfKhLTsFNmH9NybLvfL
-	 v4w3aN4oYI+lgWT1g7KrQzhEOdK7ZlLqXCG6c7jv/DmrnNGlQDSNncZCiBYaSTIlz2w==
+	t=1797886585;
+	b=vni8tgbxDwZKDW8W9zjDrr5FXYXaAzywI0yH+FFFlZR7WzMo130Y0n/rhFoMGUFAtuRx
+	 KBGKvG9HIJJQn916ZpavlmeWOzJhRWutsqTaUGAzQR+CLBM32AJY0d/4HWqda792WZlzX
+	 GxdCoxrXzr1xC+q7gBCPYaUhUtqQ683ZDPFp6h46YaOxPbpkZZkaeDMUU2cYtmcV9Avnl
+	 Jm6QTv7drnLn0Gjf2MUKXDTz+xwmlxhe5Jr/6CNb98Xp2PH7Kgen4xLlOfaf+GVr2W6hW
+	 K5vxwT1jSuzmUqDLN+xV9fU9GaAAfXni+mM0eHEMtbcZbRf3VIZL476d5UhCB3ghOJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y17iU/Zb8MHtK0MJkV141TSLU7qEcYZlDje2lN8Moak=;
-	b=Oj+WP3O1GaS55GEkJozpn7S7hb7eTcIVO4rakSO3Vz+I3ZMgkYVICfu9/okveGjpY+1g
-	 aGRaaEOGx5u0rkoCi5mBl7u0rcS8rttSEPgaG7/ljj7wBQZR7hQTf4EAAAROJrP2i+8uT
-	 tfEjSjPI5+ARd2e2/SDPy1eToCCVoAQyUKBMxRCDE1J3EOa5GfYKa+XRXT8nZVpiS3BqD
-	 Kz4j3sl9ktFrnl7BWDfyILZ39oEy5euq+dA9bCUxfEMmxSTowxWhJ0r+W3NaApQSsOR1S
-	 Yj9BafplNDncPmwOz2xGFB0I1qGoIP6x3GUz2tz4W9Sz73qmz840HeEK5VSVlYb//Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886585;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qKFufhu5994b7ZpbMMjfH0cK6593xxrKb5bhlz/ghcY=;
+	b=svqkY2+wPeZyD13vppVALiAdJTReJvTqMqmU7pfEXrWChnCfXOjg6XsjJU7zCu7ibbRd
+	 EKORWxfIW0JKcjPjHyk08JEN9Tw0ZvbHBZptnGoA/yrs4U5EnJxRhG3dE+0RwU1Cw8mYh
+	 er8UbSOk6mAQe3Ale3MRCzvBnBMqfeNx3dyheWbReE2vPoko3o+Y8MvKVtw/uIkUwBIrh
+	 PTrkeWCG00HdLnd+W7Z4dJ3biy41ca1g8M0LClflEGy57zNTPcCX/aBBg2aaMzsfUNeBI
+	 QrJS0Ntfzud0LXoooGHNHcv07zx/tJelJkv/RKom4hg8xCgI/WIO2s3o1d9zI7E+RuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iibQzSy/";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMa8ETQ9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C61606A31A
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 20:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C61606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAED5606A31A
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 20:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iibQzSy/
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso1402945e9.3
-        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 12:40:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797885658; x=1798490458; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y17iU/Zb8MHtK0MJkV141TSLU7qEcYZlDje2lN8Moak=;
-        b=iibQzSy/Gfp9oX2bDp/QCMqKpfr5090U/9G6zc3dJQwiNXYf+2d/BFEJ0vfktygBV5
-         HtCfJBuD/OOy4xRqnucLQwIvev2BY5+Ho4b895bafRrLOHuLqi1T+yHNZ9ZG5BCanzbV
-         BMzoVaWORoZwCspRgHeYCDFfGaassH72Vds7e0ZKgUpeNWO27vVCynTLQ7lPWggRXL4U
-         jit/ha2jo5san+s3+R8Nr1zzIrJXWO7PQJGMf3twMlfSqkVJkjoWOckCEoIo5KAkbriY
-         ujTJhFIkMpA7rT344/L041mlbIO8o+HIUaAxSEgZy6JV3f60+LlboJ9WXnpooXvu8Q3s
-         0//w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797885658; x=1798490458;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y17iU/Zb8MHtK0MJkV141TSLU7qEcYZlDje2lN8Moak=;
-        b=GZdnl1cek4mjhylNGNGMW1fuaJhCi2atyv6cdesPOpSEbQuwmQAxzYNgOH95tECTt/
-         bVcKKcVXZEGewlFWsL1y5D7OCz4OqbgOtIMgo1XyFtzJyJUpROTfEXzB1nHIN1gcC8+z
-         VCy3Yj200aX1CO2Mm08NMK4Ze23ru3PPpERAdx9dgEHQK1TUbzyQoyuCSFhfIYaLrJcd
-         P6hnaSYppoo2N1bCVEf3i0FFDmYhTS7ifbGyaO1KhGg5uoqhPP8Kz2/GDv+C7hIvpFvg
-         VrdZSCAQ8mDmNXIUaYXAXOLxfa3pwGSGbC24EavKeETqVSiZjngt6IuzcO0HeuBpt1ya
-         TTPg==
-X-Forwarded-Encrypted: i=1; AL+hErFKVQJXhX48m4LaWgL6Cu6e5+t0JvQL6/vKiijNRB9jKim9gGQSneU/jjirI+QwyVI04kez+Uu39wbriG/IKQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEmJR6QCnM2UFWu5EQc/MkKD91y+HaeX5/rxTU+ya5tqnELrvN0
-	M5EyfHIncbg3laA+djdUT16e6ecFSEMKTfAhVsfg+b/qEd1z2syz+GMK
-X-Gm-Gg: AZFdTZeoUT9qi25sAWburqGmM+NmAgqXSWomethgvUiQC8dyEhSyhGKq3YDAiSWANx/
-	H8a6QKohgiKVz+ndchTVQUJOJqvzJ9ebe2AbjA75NGiYBLfvvTbuCtKlWMPHI5+qEaZ4SjaB/1Y
-	c/3r1/nCzxo0Xif1Ofjcp96MG1c/qkTdO6VwcYT0Rx47pG3gk6zHsayuddeCpfxalD3RWB/yMOm
-	ZB9DI1v1vshDZbVOIetLEqDdqkMiqGnZB5AJbkBmQNNOdrWJJINprVfu0jf4eArUInegzmD1nT/
-	WS3iFySaLp93flYLeIxOnUjIR/Ddf5XmsJuzFofeb4qiZFsx1kaj+to+2Oqz+l7obJ6+eMCrWmI
-	a2q4+bt1ej5w1h9RIwH0dPu5NAFU/Z0jzl5yGTL87mhFzunxK7sM2cAnCPLOFoP9bkr/CNyKh7T
-	FtmvKYBm6cD5I3p+zrvM013BKvK8VAqjZ2O2anQnQ+72ADtvrbJ24EHQg9rzNmjRop2PiGPvStJ
-	Qio4rb2Q9mNmP4yYvHtlox6z9CEPtSDrd02r2TldwSZK2CiJc3V06OiBZraxxCelBDv+freGeyJ
-	0SeC3QxYtCCoxY+QAkLfgSaJYQyUfTjoUetzKe9oQbMC1TVaVrIV3JzK5iZx4TZ0o2HO8GACN+m
-	NtYpcXjqU9xJ3swUR50ZZ6tZPF043Ah+eqMwZ0A==
-X-Received: by 2002:a05:600c:c171:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bdb258b2a6mr119522445e9.26.1797885658048;
-        Mon, 21 Dec 2026 12:40:58 -0800 (PST)
-Received: from torre-GIGABYTE-B550-AORUS-ELITE-V2 (212.pool95-21-2.static.orange.es. [95.21.2.212])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm184512185e9.0.2026.12.21.12.40.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 12:40:56 -0800 (PST)
-From: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>
-To: Dave Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>
-Cc: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>,
-	virtualization@lists.linux.dev,
-	spice-devel@lists.freedesktop.org,
-	linux-kernel-mentees@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/1] drm/qxl: fix lost release ring notification in garbage collection
-Date: Mon, 21 Dec 2026 21:40:39 +0100
-Message-ID: <20261221204041.2476024-2-megia.oscar@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221204041.2476024-1-megia.oscar@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMa8ETQ9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8299F1F000D9;
+	Mon, 21 Dec 2026 20:56:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797886585;
+	bh=qKFufhu5994b7ZpbMMjfH0cK6593xxrKb5bhlz/ghcY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=lMa8ETQ99DYTU/uIh+mBr5xBbRptWd4jG5UdWWlBKbDwNFXPgT4Fj0ULGzlHBZMAq
+	 oQlrP/EzHhGCY2+sNmgkFEeuJVwLPRKcAPZPRTAv40Vkoxo6acnPEx9mJ2QFm/u4Zw
+	 VkEIVimgNau+RAdQYhLeG3U3XeKI+E5XrOOgPo6ziGmo6qUXVuk9NuIyxJeCGussPp
+	 QjQhRF3U62MotvAemE/D355CKvhegobluTYfW4Vvnvd77ry2m/LR40dkbEN139zIjm
+	 Qx71xVKW/2mejhCPtMnxmKzRz95/RiRzK4/ufqlFMQjROvv6C0azTSKyLDATRmOG85
+	 wePLOR4UjDuLA==
+Message-ID: <sashiko-outbox-283313@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/1] drm/qxl: fix lost release ring notification in
+ garbage collection
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?w5NzY2FyIE1lZ8OtYSBMw7NwZXo=?= <megia.oscar@gmail.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261221204041.2476024-2-megia.oscar@gmail.com>
 References: <20261221204041.2476024-1-megia.oscar@gmail.com>
+ <20261221204041.2476024-2-megia.oscar@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -103,115 +62,71 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 20:56:25 +0000
 
-After further investigation, I have discovered the root cause of the
-stall, which manifests as the following error:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/qxl: bypass of qxl_ring and ring->lock in
+  qxl_garbage_collect()
+--
 
-    [TTM] Buffer eviction failed
+commit 449a3a9df7733d913f5bf8831ba3dc8ad32e7743
+Author: =C3=93scar Meg=C3=ADa L=C3=B3pez <megia.oscar@gmail.com>
 
-I observed that upon exiting qxl_garbage_collect()
-—just before the error occurs— the state is as follows:
+drm/qxl: fix lost release ring notification in garbage collection
 
-[   45.461983] qxl_garbage_collect gc end prod=3685 cons=3685
-               notify_on_prod=3686
-[   45.483887] qxl_garbage_collect gc end prod=3688 cons=3688
-               notify_on_prod=3689
-[   45.519273] qxl_garbage_collect gc end prod=3692 cons=3691
-               notify_on_prod=3692
-[   61.996800] [TTM] Buffer eviction failed
+This commit wraps qxl_garbage_collect() in a do-while loop with a memory
+barrier to re-check the release ring producer and consumer indices after
+qxl_ring_pop() reports an empty ring.
 
-This indicates that the host has pushed new data after notify_on_prod
-was assigned. However, this new data will not trigger
-a notification, thereby breaking the notification chain.
+> diff --git a/drivers/gpu/drm/qxl/qxl_cmd.c b/drivers/gpu/drm/qxl/qxl_cmd.c
+> index 0be2c4334b746..75d04d204257c 100644
+> --- a/drivers/gpu/drm/qxl/qxl_cmd.c
+> +++ b/drivers/gpu/drm/qxl/qxl_cmd.c
+> @@ -217,35 +217,45 @@ int qxl_garbage_collect(struct qxl_device *qdev)
+[ ... ]
+>  		}
+> -	}
+> +
+> +		/*
+> +		 * Order prior stores (such as ring consumption/state updates) before
+> +		 * re-checking release_ring_hdr prod/cons in the loop condition,
+> +		 * pairing with the host's ring producer writes.
+> +		 */
+> +		mb();
+> +	} while (READ_ONCE(qdev->ram_header->release_ring_hdr.prod) !=3D
+> +			 READ_ONCE(qdev->ram_header->release_ring_hdr.cons));
 
-If this occurs, the process must be repeated.
+[Severity: Low]
+Could this be fixed inside qxl_ring_pop() under ring->lock instead of
+reading qdev->ram_header->release_ring_hdr directly here?
 
-Fixes: f64122c1f6ad ("drm: add new QXL driver. (v1.4)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Óscar Megía López <megia.oscar@gmail.com>
----
- drivers/gpu/drm/qxl/qxl_cmd.c | 64 ++++++++++++++++++++---------------
- 1 file changed, 37 insertions(+), 27 deletions(-)
+The lost notification happens because qxl_ring_pop() arms
+header->notify_on_prod and immediately releases ring->lock without a
+barrier or re-check:
 
-diff --git a/drivers/gpu/drm/qxl/qxl_cmd.c b/drivers/gpu/drm/qxl/qxl_cmd.c
-index 0be2c4334b74..75d04d204257 100644
---- a/drivers/gpu/drm/qxl/qxl_cmd.c
-+++ b/drivers/gpu/drm/qxl/qxl_cmd.c
-@@ -217,35 +217,45 @@ int qxl_garbage_collect(struct qxl_device *qdev)
- 	int i = 0;
- 	union qxl_release_info *info;
- 
--	while (qxl_ring_pop(qdev->release_ring, &id)) {
--		DRM_DEBUG_DRIVER("popped %lld\n", id);
--		while (id) {
--			release = qxl_release_from_id_locked(qdev, id);
--			if (release == NULL)
--				break;
--
--			info = qxl_release_map(qdev, release);
--			next_id = info->next;
--			qxl_release_unmap(qdev, release, info);
--
--			DRM_DEBUG_DRIVER("popped %lld, next %lld\n", id,
--					 next_id);
--
--			switch (release->type) {
--			case QXL_RELEASE_DRAWABLE:
--			case QXL_RELEASE_SURFACE_CMD:
--			case QXL_RELEASE_CURSOR_CMD:
--				break;
--			default:
--				DRM_ERROR("unexpected release type\n");
--				break;
-+	do {
-+		while (qxl_ring_pop(qdev->release_ring, &id)) {
-+			DRM_DEBUG_DRIVER("popped %lld\n", id);
-+			while (id) {
-+				release = qxl_release_from_id_locked(qdev, id);
-+				if (release == NULL)
-+					break;
-+
-+				info = qxl_release_map(qdev, release);
-+				next_id = info->next;
-+				qxl_release_unmap(qdev, release, info);
-+
-+				DRM_DEBUG_DRIVER("popped %lld, next %lld\n", id,
-+								 next_id);
-+
-+				switch (release->type) {
-+				case QXL_RELEASE_DRAWABLE:
-+				case QXL_RELEASE_SURFACE_CMD:
-+				case QXL_RELEASE_CURSOR_CMD:
-+					break;
-+				default:
-+					DRM_ERROR("unexpected release type\n");
-+					break;
-+				}
-+				id = next_id;
-+
-+				qxl_release_free(qdev, release);
-+				++i;
- 			}
--			id = next_id;
--
--			qxl_release_free(qdev, release);
--			++i;
- 		}
--	}
-+
-+		/*
-+		 * Order prior stores (such as ring consumption/state updates) before
-+		 * re-checking release_ring_hdr prod/cons in the loop condition,
-+		 * pairing with the host's ring producer writes.
-+		 */
-+		mb();
-+	} while (READ_ONCE(qdev->ram_header->release_ring_hdr.prod) !=
-+			 READ_ONCE(qdev->ram_header->release_ring_hdr.cons));
- 
- 	wake_up_all(&qdev->release_event);
- 	DRM_DEBUG_DRIVER("%d\n", i);
--- 
-2.56.1
+drivers/gpu/drm/qxl/qxl_cmd.c:qxl_ring_pop() {
+    ...
+	if (header->cons =3D=3D header->prod) {
+		header->notify_on_prod =3D header->cons + 1;
+		spin_unlock_irqrestore(&ring->lock, flags);
+		return false;
+	}
+    ...
+}
 
+Re-checking release_ring_hdr.prod and .cons in qxl_garbage_collect()
+bypasses struct qxl_ring and release_ring->lock, splitting the
+notify_on_prod store from its paired mb() across an unlock boundary.
+
+Today qxl_garbage_collect() is only called from qxl_gc_work, so this
+does not race, but it is a non-static function and any future concurrent
+caller would race on cons and notify_on_prod.
+
+Issuing mb() and re-checking header->cons =3D=3D header->prod under
+ring->lock in qxl_ring_pop() fixes the race for all callers and avoids
+re-indenting qxl_garbage_collect() in a patch marked for stable.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221204041.2476=
+024-1-megia.oscar@gmail.com?part=3D1
