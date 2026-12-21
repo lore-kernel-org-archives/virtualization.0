@@ -1,99 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881173;
-	b=0X5KVKsBDhe2YMqESeW8232OQ9UMe03QaVqTmMefnPu2GEyKZ2VL6vf+TpS/REv2YPiM
-	 F75VXyU5+vUaEhdQfO7oLiqooQ2YeN891cB1xfvVG2NJnAFetDULfjXkBIDJtt26xLsHV
-	 Ri4KCwwMocUy+19NSfo7O9aoDhSyCl5KYrdJJL/clZuY2WnC8AIpQIF+IoGq1luNMQWwi
-	 harO1ezXc0ZQ99hb1qHg7M5zzLbEWSwEvz9Ie+vm/T6pSfJv48v8glQwuMCfZaJ5PW7fM
-	 2LvcY47YQxzPM7DSRopUwSgWHXji44taH/Va9E7l7x1zSotBQe/Tm0Re8fDx9PhOWWw==
+	t=1797882181;
+	b=CsdwcYTdvM/mZ1HNFOYlvBe7fcCGWKmtN+lXY34wjwy2SftueVNHC/spQQBvNqmu1fL/
+	 7xjf7PiT108aLJv9TIwGAQYOifUeQ4WVryrNGQROOUMUKCAlgs47cmH6S7uc/xMp1j07M
+	 bsZ1aTbxwfqfEk+AjNekBUE5pm2ErxzrX0Jx4bSP8YytUwaj+abtEiqy2nUiuPlijLccm
+	 Lh9WWFOMCFfqUlcMGUlpBWOxu3JYjiYw+KCSXFdRCY5LJvFl1IgzwZi3FLC3oRm0iHrFV
+	 kGj1qFVFqyr4BRMSu1N9Eku0OVlNdekD7b0RAdHNHEKh95KYhivk3syMvbfUdJNOhEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882181;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=reU/xt2gNgDJ4A6TvO7NSdWfLMswQ90NAsyozUYvt70=;
-	b=bsBmPPjv6zyKtBrry9Y87tm5jQ+sQ7FWfKLSMhr0pmf0V1Ai9g4dQJPtgn80kyCienXY
-	 f9emNDsXy5GT9NCJg6YVRIEYpfdL8ToaQwvQeITcsXRPP5DoHONIZpvvmVgkaUiVWtVZ3
-	 bsyM93fcXKbwM1vcHV5VQNgoaQCU5Zxsu/V1PCOyClAM4o2g/hl6eshRtV6Xxz+613c9O
-	 rR0KJ+SJU8wVnnlVkp+i3+Z5CsbolkxoncJ+56ItSYjt1X9ZhcjQz8Z0efKJKiA7oaPgl
-	 DaFlsjjUBlMe0MqhqezuB400xyUFjQTkHJl1AMlFSieDjEsIBgel9b3G5d+ED45QUXQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=sgfWS+tWsMj7/YZJe8ysFZifO6IUqmbF10/EvwEiiMk=;
+	b=V/oa3Uo4anR2bMbDNV9Ew0g72ljEkV6x54pbdlsicprPPT/VyfrDOl0bPGrkOxg4Ral2
+	 x9+gGJBeIASLGQGNeRV7FGFNkkxiFsWKxng0z5x5qrcot4RONSwSU+NJ5V1yc86m5qeta
+	 QpILRtu8nVLchOGC2t9YBrOAtXwniqJYnuSsp7oAUSiYLcfkkYklAjUhHZk/eIkqgs4a6
+	 H+bdlmgHX6DrzrapqdgO2j4bxZ6Vzkh0JjlYTuh2V4i5qKFRWTza+I6fgLm+LEPTKx5v9
+	 6jb+YNGtQHtw9/eEI6eYiCXn+tCbrJ22jCAMKkqSiQ/z/yrn2p0k5P9HzSW4VIyGdig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YkqYYgHB;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3RUpDfx;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F5B606A333
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 19:26:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F5B606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39EA8606A31A
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 19:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39EA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YkqYYgHB
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so619225e9.2
-        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 11:26:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=G3RUpDfx
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce412136b8dso12549a12.2
+        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 11:43:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797881171; x=1798485971; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=reU/xt2gNgDJ4A6TvO7NSdWfLMswQ90NAsyozUYvt70=;
-        b=YkqYYgHBAAkIgVyoOvh/ImVEIM7yEgslZUGGQhX+Dn5GXNKyxNTtB7fWTxJoqwTASM
-         fEG6GsjTPhsThtp8nKoNYocHvWDY6ZfUvTPsE8tIardnJ4x+RoA+U+arGkH5SpJHSEXz
-         3VXVHURHCf8QKVCvuW5MFvGG1NdmJuv+TxOTSsNzuFavSL9dx9eBaL/mOIfF6dF225ow
-         PoZUEaK5NVlzEBX6gA3OyjO1qtRfROaVKC2OeRQ5ZqvQ+CCuG6Ta6Phon842EJ2Bjjcn
-         8SVPpfUfED+O5YYN4i0ik+oxbz1nXDII+1RlnlxyJnOtW7IM3PF+KcH7Ausu5+IanFIH
-         XPZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797881171; x=1798485971;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797882179; x=1798486979; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=reU/xt2gNgDJ4A6TvO7NSdWfLMswQ90NAsyozUYvt70=;
-        b=xYeuKcGJOqG5saXP7RkUEZiG0b/t0lvFWQjr6lWluON4TH/hplPPR3YHioO5C6CSbN
-         G4ru+hlS3s/clVT8HHujVqzoOmeZw3Ob6R9/6pKeEzrDcwuW1RV6eQ462AWrVtLSnwlw
-         hY2KXzQ/BiciJvIPK0vpTT88x3TCzZQIEr+afj9HEdSBrWtCQgqQaHFsSSoywWU0KxPN
-         e6/bL1hLU99kLld8BNhqKlI4KjjLiintrSlwMxLcbhOQQ8oj19n+wg4uhgwz8ssNPJ42
-         UVkXGNxQlpTcgjThe1liBUhtgcgRo58moGywij/pNWBYJVBGAkyOOcjZE57wRXqKygdW
-         aUWg==
-X-Forwarded-Encrypted: i=1; AL+hErGLo3KYq8e7Exgu4MGLGKQI8Thh7ounI+Uzxr73xh86kgXzCSaMKbxG+xW20rNjjFMuzPrPzmYSSSKSWqAAJA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE9hAWo5C1YPyankEjh6nISvAShX/FBAlFArHENnPX54EcVVvFo
-	gClT7nJTT0Vmj+nx6hfdPR4FZ7STg25A1Hu/Al1BpbsweMG801kQON9pE2/7WMkA
-X-Gm-Gg: AZFdTZelWqHkGFL8H5jOp1DWHNrnW8cYh1eFvHJmuuB6H+OODTUl+Q7Cz4atbdu/h6B
-	+F4pb8o3qHKucIPuzTr0ROYcxmsUz4Yfp8OuOFSi8hURA1xapD0+5uAZCcMzH6IfvR0W/1BI2WP
-	CoG4KR2lys9XBLZYDcPKQfeQYvG95j3LVSKMsAEjZuFTEMhVG6x6a58TSf0tYmw971APJpY6l9v
-	7GFElUmnkEZXH9eg/0yCLZlYFh1D1BKBTGZylyZibn3fi72bP3hnvyXA9QWVxiJn+f8vj7RpXF1
-	g/KOg9mCBbJU/0r3q3OB6xym9AqrwXYscArFV8h2A6ZxFwNcFqtehGgr1U/fhzDYx0m4q7Y4com
-	+et96xzG068Z2Aa22h9Tp6mkbuhZpsrzSB9/Bz+QUt7EoqdzZiS/EVLxGqFC0LqXA61alpvd1tm
-	5qAoqVk3WHbPdXaFftOBCBh88LOIK1AiEdZP9DIT2XqGwURBv9JIz1FywMFTreUuWVPMgzA5Dr1
-	mlhFArKlmtjpCeRY95Z5fPaoA4OcUTdMRaZgn7U2uFFOUu/aaNng5dGby5gsAc3IisURZcYgxAj
-	GM3C0LlCE/wN3RTvmduVQRIHhd5cxTk0TJQEJdOFxCE/dZAduzOuFsxhAghQrRFCA3lNKGZrqdC
-	hK3GBQfQn6zB79yec9RkyUPGYHk36hhbDaSWNDQ==
-X-Received: by 2002:a05:600c:8b66:b0:4bd:8156:d080 with SMTP id 5b1f17b1804b1-4bdb2533710mr134277985e9.7.1797881171117;
-        Mon, 21 Dec 2026 11:26:11 -0800 (PST)
-Received: from torre-GIGABYTE-B550-AORUS-ELITE-V2 (212.pool95-21-2.static.orange.es. [95.21.2.212])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef902c4529sm16381354f8f.28.2026.12.21.11.26.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:26:09 -0800 (PST)
-From: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>
-To: Dave Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>
-Cc: =?UTF-8?q?=C3=93scar=20Meg=C3=ADa=20L=C3=B3pez?= <megia.oscar@gmail.com>,
-	virtualization@lists.linux.dev,
-	spice-devel@lists.freedesktop.org,
-	linux-kernel-mentees@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] drm/qxl: fix lost release ring notification in garbage collection
-Date: Mon, 21 Dec 2026 20:25:46 +0100
-Message-ID: <20261221192552.2467945-2-megia.oscar@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221192552.2467945-1-megia.oscar@gmail.com>
-References: <20261221192552.2467945-1-megia.oscar@gmail.com>
+        bh=sgfWS+tWsMj7/YZJe8ysFZifO6IUqmbF10/EvwEiiMk=;
+        b=G3RUpDfxY3gl9t9xMBUdU0574qa3rM9uEGJ9iiXGBvcUuNYcCEHvcrNdKnSkoTSJN6
+         tWkyddhn+t1oU/86fnpOQfAuwJjpE2vCL2BTv+pp6x05XDDj0HN4NCyOQ88agw7xFJy0
+         ZY4oMukf6GccjgFD4HP/9iRZb1vYtLJWLN4ApLOmYi8mblESIbEyNGnL/x/zf/QIz5/F
+         KeZVlsl/oJ990CCnglaodZocpDcLNFJ39fmF6MTt0RtuXZFFIv9wnLOZQ3bJwy3kpHYA
+         u6g97tmJAzKLRkIqTGWUwvzAupieGeJCjAucNBU6iQTYfHbMJi60WB6rVXEVhB+xf96V
+         32dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797882179; x=1798486979;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sgfWS+tWsMj7/YZJe8ysFZifO6IUqmbF10/EvwEiiMk=;
+        b=eKiPnZQ0F58+pN7YYMvwjVStg5hE8GCtjIBqRZQK8Q9s08sscie10yzDxEKgyY+Ao+
+         TFn5suD46iq2RNEP54hKnthAXLtRwOXvR0ZVK7qo4Rww/rCYwUR20Jx97sVDNXQGrIQB
+         g6szCcITQJXgRdoZLeicGEldt5RGNg4PBhvk3KZb+mTHCmmB5bcc757uWD80RtuNk/mq
+         am9QVcWam8N5yL0ChRJJuMPUvwLFD6CyXRacEWRMfEg12V91Ol/6+dAmAwqJk0BMhlx3
+         i7m0rbYLhKuHfJjdqNDR8Uy1qtYJDDbwpSMjHu9rvflM4cLoXJ7pFnfFJI/HDvqOwvwo
+         TstQ==
+X-Forwarded-Encrypted: i=1; AL+hErExipVtMsPp6zb3oj1Gh090SF8/Z81fua/7GZ4MKpVEG5ui53PhCumsswVscFhwvReZslvYx/c2UkYpIHXr5A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFU2oX/41vFvT1s04oW6d298cETg5EeI+pKeFH/9dwYSpIo7Qj9
+	vz4kFoNGGJX3gpTWZwAcok3lNSp8xzVdlpAudVnwtNlhv4G75x9zWrn1KzNg+EEtJjkzTU7T68m
+	no9IGHQ==
+X-Received: from pjbpd14.prod.google.com ([2002:a17:90b:1dce:b0:3b3:e9f1:8371])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3b4b:b0:3b0:e2a9:3466
+ with SMTP id 98e67ed59e1d1-3b9b3f24f72mr5979214a91.16.1797882179331; Mon, 21
+ Dec 2026 11:42:59 -0800 (PST)
+Date: Mon, 21 Dec 2026 11:42:58 -0800
+In-Reply-To: <d85fa5be-0361-4e67-a3d3-5bde26e15a9c@intel.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -102,116 +77,97 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20260806233609.212337-1-seanjc@google.com> <20260806233609.212337-12-seanjc@google.com>
+ <d85fa5be-0361-4e67-a3d3-5bde26e15a9c@intel.com>
+Message-ID: <aymBQnzso8z2STkc@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v6 11/51] x86/tsc: Add dedicated hypervisor hooks for
+ getting known TSC/CPU frequencies
+From: Sean Christopherson <seanjc@google.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>, 
+	Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>, 
+	Ajay Kaher <ajay.kaher@broadcom.com>, Alexey Makhalov <alexey.makhalov@broadcom.com>, 
+	Jan Kiszka <jan.kiszka@siemens.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Juergen Gross <jgross@suse.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	John Stultz <jstultz@google.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org, linux-coco@lists.linux.dev, 
+	kvm@vger.kernel.org, linux-hyperv@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>, 
+	David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>, 
+	Thomas Gleixner <tglx@linutronix.de>
+Content-Type: text/plain; charset="us-ascii"
 
-After further investigation, I have discovered the root cause of the
-stall, which manifests as the following error:
+On Wed, Dec 16, 2026, Dave Hansen wrote:
+> On 8/6/26 16:35, Sean Christopherson wrote:
+> >  .../admin-guide/kernel-parameters.txt         |  3 +-
+> >  arch/x86/include/asm/acrn.h                   |  5 ----
+> >  arch/x86/include/asm/x86_init.h               |  4 +++
+> >  arch/x86/kernel/cpu/acrn.c                    | 10 +++++--
+> >  arch/x86/kernel/cpu/mshyperv.c                |  6 ++--
+> >  arch/x86/kernel/cpu/vmware.c                  |  8 ++---
+> >  arch/x86/kernel/jailhouse.c                   |  6 ++--
+> >  arch/x86/kernel/kvmclock.c                    |  6 ++--
+> >  arch/x86/kernel/tsc.c                         | 29 ++++++++++++++-----
+> >  arch/x86/xen/time.c                           |  4 +--
+> >  10 files changed, 50 insertions(+), 31 deletions(-)
+> 
+> I think this needs to be refactored. This is both adding the new
+> hypervisor hooks and the code that interacts with the platform hooks.
+> Simultaneously, it moves several guests over.
+>
+> I was also surprised that the TDX/SEV hacks here:
+> 
+> >  	if (cc_platform_has(CC_ATTR_GUEST_SNP_SECURE_TSC))
+> >  		known_tsc_khz = snp_secure_tsc_init();
+> >  	else if (boot_cpu_has(X86_FEATURE_TDX_GUEST))
+> >  		known_tsc_khz = tdx_tsc_init();
+> >  
+> > +	/*
+> > +	 * If the TSC frequency wasn't provided by trusted firmware, try to get
+> > +	 * it from the hypervisor (which is untrusted when running as a CoCo guest).
+> > +	 */
+> > +	if (!known_tsc_khz && x86_init.hyper.get_tsc_khz)
+> > +		known_tsc_khz = x86_init.hyper.get_tsc_khz();
+> 
+> never ended up getting replaced by a "x86_init.hyper.get_tsc_khz" even
+> later in the series (unless my grepping is failing me).
 
-    [TTM] Buffer eviction failed
+Because they aren't hypervisor specific hooks, they're vendor specific "arch"
+hooks.  Critically, the information from snp_secure_tsc_init() and tdx_tsc_init()
+comes from trusted firmware, not from the untrusted hypervisor.
 
-I observed that upon exiting qxl_garbage_collect()
-—just before the error occurs— the state is as follows:
+> Some of this:
+> 
+> >  	if (early) {
+> > -		cpu_khz = x86_platform.calibrate_cpu();
+> > +		if (known_cpu_khz)
+> > +			cpu_khz = known_cpu_khz;
+> > +		else
+> > +			cpu_khz = x86_platform.calibrate_cpu();
+> 
+> looks, to my untrained eye, like it is simply adding functionality for
+> (known_)cpu_khz that's already present for tsc_early_khz/tsc_khz.
 
-[   45.461983] qxl_garbage_collect gc end prod=3685 cons=3685
-               notify_on_prod=3686
-[   45.483887] qxl_garbage_collect gc end prod=3688 cons=3688
-               notify_on_prod=3689
-[   45.519273] qxl_garbage_collect gc end prod=3692 cons=3691
-               notify_on_prod=3692
-[   61.996800] [TTM] Buffer eviction failed
+No?  tsc_early_khz is a user-provided param, and this code *sets* tsc_khz. 
 
-This indicates that the host has pushed new data after notify_on_prod
-was assigned. However, this new data will not trigger
-a notification, thereby breaking the notification chain.
+> It _seems_ like something that deserves its own, separate patch and
+> discussion.
 
-If this occurs, the process must be repeated.
+This is that patch.  I can elaborate on:
 
-Fixes: 3628e0383dd3 ("Reapply "drm/qxl: simplify qxl_fence_wait"")
-Cc: stable@vger.kernel.org # v6.9.0+
-Signed-off-by: Óscar Megía López <megia.oscar@gmail.com>
----
- drivers/gpu/drm/qxl/qxl_cmd.c | 64 ++++++++++++++++++++---------------
- 1 file changed, 37 insertions(+), 27 deletions(-)
+  explicitly prioritize hypervisor-provided frequencies over native methods
 
-diff --git a/drivers/gpu/drm/qxl/qxl_cmd.c b/drivers/gpu/drm/qxl/qxl_cmd.c
-index 0be2c4334b74..75d04d204257 100644
---- a/drivers/gpu/drm/qxl/qxl_cmd.c
-+++ b/drivers/gpu/drm/qxl/qxl_cmd.c
-@@ -217,35 +217,45 @@ int qxl_garbage_collect(struct qxl_device *qdev)
- 	int i = 0;
- 	union qxl_release_info *info;
- 
--	while (qxl_ring_pop(qdev->release_ring, &id)) {
--		DRM_DEBUG_DRIVER("popped %lld\n", id);
--		while (id) {
--			release = qxl_release_from_id_locked(qdev, id);
--			if (release == NULL)
--				break;
--
--			info = qxl_release_map(qdev, release);
--			next_id = info->next;
--			qxl_release_unmap(qdev, release, info);
--
--			DRM_DEBUG_DRIVER("popped %lld, next %lld\n", id,
--					 next_id);
--
--			switch (release->type) {
--			case QXL_RELEASE_DRAWABLE:
--			case QXL_RELEASE_SURFACE_CMD:
--			case QXL_RELEASE_CURSOR_CMD:
--				break;
--			default:
--				DRM_ERROR("unexpected release type\n");
--				break;
-+	do {
-+		while (qxl_ring_pop(qdev->release_ring, &id)) {
-+			DRM_DEBUG_DRIVER("popped %lld\n", id);
-+			while (id) {
-+				release = qxl_release_from_id_locked(qdev, id);
-+				if (release == NULL)
-+					break;
-+
-+				info = qxl_release_map(qdev, release);
-+				next_id = info->next;
-+				qxl_release_unmap(qdev, release, info);
-+
-+				DRM_DEBUG_DRIVER("popped %lld, next %lld\n", id,
-+								 next_id);
-+
-+				switch (release->type) {
-+				case QXL_RELEASE_DRAWABLE:
-+				case QXL_RELEASE_SURFACE_CMD:
-+				case QXL_RELEASE_CURSOR_CMD:
-+					break;
-+				default:
-+					DRM_ERROR("unexpected release type\n");
-+					break;
-+				}
-+				id = next_id;
-+
-+				qxl_release_free(qdev, release);
-+				++i;
- 			}
--			id = next_id;
--
--			qxl_release_free(qdev, release);
--			++i;
- 		}
--	}
-+
-+		/*
-+		 * Order prior stores (such as ring consumption/state updates) before
-+		 * re-checking release_ring_hdr prod/cons in the loop condition,
-+		 * pairing with the host's ring producer writes.
-+		 */
-+		mb();
-+	} while (READ_ONCE(qdev->ram_header->release_ring_hdr.prod) !=
-+			 READ_ONCE(qdev->ram_header->release_ring_hdr.cons));
- 
- 	wake_up_all(&qdev->release_event);
- 	DRM_DEBUG_DRIVER("%d\n", i);
--- 
-2.56.1
+if that would help.  The TL;DR is that hypervisors have been hacking in overrides
+of native methods for years, this just formalizes that with dedicated APIs to
+clean up the hackery.
 
+> I _think_ I like where this is all going, though. This does start to pay
+> off in ~17/51.
