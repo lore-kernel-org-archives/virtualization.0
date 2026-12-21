@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817760;
-	b=h70jpE4+PjY9WgmuZ5kAGGyqeOjCgjR3S5KQGjP5hK3QUfTjLEhX7zkeAaXIhITKcZ6M
-	 8MoVtFdLkTsKx5v2+RNGDFMOl8QDYcBb2XxRYyEWfe2RG1X1A9Bb+QdeSSw6Qe2HG8RcP
-	 h87vOMAdtDrmOqhqMDB+7mE1+meyRIj8pB58/KZIFzNtDHX7R9lhYI8MEWXyTf5xS1/C9
-	 4uV4q8EofQSSF5R+aAXge6rdihPIBuKGvbMdX1AtzoIl29T04/pOv0y31vKeRxhhU2kcJ
-	 OUiWI7RdINxxlvEcblBvDh1VpXEV6Kkf1DUVkTISpQYFb7ZqR3rThUUFWC2iiAyRq5g==
+	t=1797818139;
+	b=VTR1DF+twNx8xQM6DJEuy/Yc+/34DFc5tpjeYYCttcbsip6zVRczmtkUi5+JI1fq1SYL
+	 sYzrGlJ6s3YpAbcTeR0DeeUdrSrg4bYP7+o3KhksXkUDbLvO4+gwmg9yTxaC4TAziRF7s
+	 9HeykqTA3Iladvnw7LBQHxzK/XInJ6YSoRJzwMSopbQ1urXZQ596NerkYDy/AraDMJFFS
+	 LPRe4sgvB9s20tFJt7ykVK6QsmSGQUOchZMTM/mL/ejZBJuYm55VXFWQAqsFmiPyF7YbP
+	 GsL5M+XfUUhB3EiGd9JaXQWL4xhPoqtEZz6mt+MyHSYo0WIwrTWjlHLD3Cn/upoXnyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797818139;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5YT2PmlVeYXcweuSHOJdj/dLsONKdOHzHPgrRr2YIIU=;
-	b=iZpYZC1S4mmTMx+klRLsIWYxtylG4O/viO43KPfkthPGZzRso5Hi8XlNXapauK3oAba9
-	 +dZLzaT4L8NivjDLqeghOF12lug8vXqQM04MrypLTXUquSW27pAObE4CgvWk+je0IisIz
-	 hike/vS1ABaWOa/QjiV5b/61JkvLBS7AhIA+S5SGp3IUcxzWsY0lQku7lK0UITNVaGc2n
-	 FWylvrAWCjdu88d0Z223NdG/MoQwOJxGBOPiVqpQABXwCiECOxq4/dFoiKT0zSfz6kzF8
-	 +6tDwP4WxEF8gKP2iPhldLovPBuLwvaccZKAizDafpofJrHzL5cLYFUYgdjQP87i+fw==
+	bh=2oGz7MiuTKAo4IF5F//78o48yBtqkyXEIttDXQHbj0U=;
+	b=Cv9YjQrbMgvZ1E4jFy8jQqyBxNcuAl2M/T7jycO3W1jt6jGsB5N2FUEOUs9P3fhnXUZu
+	 6Tiy4HtbjXkb6NXmPIwV1rDVwHtIha+wOtAFqWTruzTV/oDr5IWnxI2u1pZBa+sSXZ9+w
+	 fssuqiHcPAS/+VOOrDtnga+MBcGxjXS685LJM178T9trXISEWL2DLmDGNJ5Mkup/C92jx
+	 mbEXLsj541lAEY8xr3YaQeWL84Cm2e49YDHZhdAHvKruqfkDpSH3Zm5c74sxQnXU5/Blg
+	 sO51AUtg2QJAYYHcjvHhuCFB6S5C6Ba1eSKrCLcyqR9pre3BaQwo08OUPYW2E4d4Xhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6LuqD9T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tzrl1seU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFBA606A31A;
-	Mon, 21 Dec 2026 01:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C77C606A31A;
+	Mon, 21 Dec 2026 01:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6LuqD9T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D161F000D9;
-	Mon, 21 Dec 2026 01:49:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tzrl1seU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8E41F000DA;
+	Mon, 21 Dec 2026 01:55:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797817760;
-	bh=5YT2PmlVeYXcweuSHOJdj/dLsONKdOHzHPgrRr2YIIU=;
+	s=k20260515; t=1797818139;
+	bh=2oGz7MiuTKAo4IF5F//78o48yBtqkyXEIttDXQHbj0U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H6LuqD9TIxdOPMBk9LOluhpbESIvrK2sLdn7hhgYOkY/i+4LqPsjceivf4/uIy0L0
-	 xx8ZLo3knQfwbwMuB2wSU1X8V5vTVJksgT0aIXTf8nXZlfKCBDrOLqjt6+YxCIQqRw
-	 twibbDEpB6N0Y5MPzH5VvvyhHgxHO6cqMYw1WrSXbX0F3jdtQk8rQW6NwettWrtfv5
-	 JEdMxAeliGFE//1zlIEcvvtbJMHOnw9OgqgAiqENInEa0RLsql0l28HnttyBE1X+UJ
-	 itqN3BNR48mvoazZj28t3nP7H1vg5vcqbNh67hORyJqEDZFEZnmH4Xp2Y8Q1xQJhZt
-	 2btevNfiCNFZA==
-Message-ID: <sashiko-outbox-280839@kernel.org>
+	b=Tzrl1seUi1Zf50gDDw/sSZtxmMOwuI8aF1NVLczZvVisE4SvK3cMx26GPcmME3Lpr
+	 A9/mLNI/FfKslJAf8y8GnLSUJEcgxyXRzbApATdMBGAxTt+7ELIChJCNKfQiOu3iZB
+	 Xi3XBz7NEj/qk/h2+3fjuC1vU6wlBiNB3vaGVtEeHOyA+Rb1wCO8U9rKhsAlOknmyw
+	 Ry2UVsVJHxYxHJuv1t2kKI28UL6H+AXwgLm3Y59dnCiXFG1fUheeaXEw3ZHtM5wuxB
+	 3uUi/iX/XhWBgS6KppCtcrR2prXkOb+Ty5EbBEfmSiJ1PauEKBRIMa84BccNZbZtmj
+	 NR5XC5nqpSs7Q==
+Message-ID: <sashiko-outbox-280842@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v36 15/16] ALSA: virtio: reprepare capture on resume for
- Apple VZ
+Subject: Re: [PATCH v36 14/16] ALSA: virtio: serialize PCM recovery and
+ account for returned audio
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>
 Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-15-7d78a4654466@gmail.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-14-7d78a4654466@gmail.com>
 References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
- <20261221-fix-virtio-snd-recovery-final-v36-15-7d78a4654466@gmail.com>
+ <20261221-fix-virtio-snd-recovery-final-v36-14-7d78a4654466@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,327 +62,470 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:49:19 +0000
+Date: Mon, 21 Dec 2026 01:55:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [High] ALSA: virtio: TOCTOU race bricks capture stream in
-  RESET_REQUIRED
-- [Medium] ALSA: virtio: hardcoded /hypervisor DT path in
-  virtsnd_capture_needs_restart()
-- [Medium] ALSA: virtio: ctl_settle_locked() can overwrite
-  RESET_REQUIRED
-- [Medium] ALSA: virtio: stale capture_refills waiters starve capture
-  streams
-- [Medium] ALSA: virtio: TOCTOU race permanently bricks capture
-  pause_restart_state
-- [Low] ALSA: virtio: redundant teardown checks and parallel state
-  machine duplication
+- [High] ALSA: virtio: stale capture_refills waiters and quota=3D0 starve
+  capture streams
+- [Medium] ALSA: virtio: stale capture_free_running stalls refill after
+  sw_params switch
+- [Medium] ALSA: virtio: capture commit loop continues after reset or
+  teardown
+- [Medium] ALSA: virtio: unbatched RX refill kicks and unmasked IRQ
+  workqueue hop
+- [Medium] ALSA: virtio: 1-jiffy delayed_work polling storm while buffer
+  access blocked
+- [Medium] ALSA: virtio: full-period memset under IRQ-off RX spinlock
+- [Medium] ALSA: virtio: virtsnd_pcm_prepare() returns 0 after device
+  reset
+- [Medium] ALSA: virtio: virtsnd_pcm_period_elapsed() over-reserves
+  notified periods
+- [Medium] ALSA: virtio: virtsnd_pcm_sync_stop() skips release for
+  paused streams
+- [Low] ALSA: virtio: undisclosed capture_packed_status module_param ABI
+- [Low] ALSA: virtio: missing 32-bit frame/byte overflow guard in
+  capture
 --
 
-commit 616df1a143ad3a5ce7e7193e3388c736954a7243
+commit beabd6badd9c9a4e1a468dac9d561af18f336841
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-ALSA: virtio: reprepare capture on resume for Apple VZ
+ALSA: virtio: serialize PCM recovery and account for returned audio
 
-This commit adds a capture_pause_restart mode, auto-enabled on Apple VZ
-guests or via a module parameter, that releases capture streams on PAUSE
-and reprepares them on resume. It tracks capture control transitions
-through a new pause_restart_state machine across prepare, trigger, and
-teardown paths.
+This commit reworks virtio-snd PCM capture to use request-owned DMA pages
+with in-order copying outside the queue and stream locks and refill
+tracking on the shared RX queue.  It also adds generation-bound PCM
+control recovery, NOMMU playback buffer retention, and IOCTL1_RESET
+handling.
 
 > diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
-> index 54dc73727e675..f2eaa6c3b5285 100644
+> index ec2a0a883b2b7..54dc73727e675 100644
 > --- a/sound/virtio/virtio_pcm.c
 > +++ b/sound/virtio/virtio_pcm.c
-> @@ -4,10 +4,31 @@
->   * Copyright (C) 2021 OpenSynergy GmbH
->   */
->  #include <linux/moduleparam.h>
-> +#include <linux/of.h>
->  #include <linux/virtio_config.h>
-> =20
->  #include "virtio_card.h"
-> =20
-> +static int capture_pause_restart =3D -1;
-> +module_param(capture_pause_restart, bint, 0444);
-> +MODULE_PARM_DESC(capture_pause_restart,
-> +		 "Release and reprepare capture on pause (default: auto, 0: off, 1: on=
-)");
-> +
-> +/* Apple VZ can acknowledge START after STOP without returning RX buffer=
-s. */
-> +static bool virtsnd_capture_needs_restart(void)
-> +{
-> +	struct device_node *node;
-> +	bool restart;
-> +
-> +	if (capture_pause_restart >=3D 0)
-> +		return capture_pause_restart;
-> +
-> +	node =3D of_find_node_by_path("/hypervisor");
-> +	restart =3D node && of_device_is_compatible(node, "apple,virtualization=
--generic-platform");
-> +	of_node_put(node);
-> +	return restart;
-> +}
-
-[Severity: Medium]
-Should virtsnd_capture_needs_restart() avoid looking up the hardcoded
-/hypervisor Devicetree path?
-
-Treating a Devicetree node path as ABI violates Open Firmware policy and
-fails if the hypervisor node carries a unit address or different name;
-matching via of_find_compatible_node() avoids relying on the node name.
-
-The "apple,virtualization-generic-platform" compatible string is also not
-documented under Documentation/devicetree/bindings/. In addition, when
-CONFIG_OF is disabled or an Apple VZ guest boots via UEFI/ACPI without a
-Devicetree, of_find_node_by_path() returns NULL and auto-detection silently
-disables the workaround unless capture_pause_restart=3D1 is passed manually.
-
-> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
-> index a0bb3d26556ea..115e92c4d2b09 100644
-> --- a/sound/virtio/virtio_pcm_ops.c
-> +++ b/sound/virtio/virtio_pcm_ops.c
+> @@ -309,9 +309,116 @@ int virtsnd_pcm_validate(struct virtio_device *vdev)
+>  static void virtsnd_pcm_period_elapsed(struct work_struct *work)
+>  {
 
 [ ... ]
 
-> @@ -181,7 +189,10 @@ void virtsnd_pcm_ctl_settle_locked(struct virtio_pcm=
-_substream *vss, u64 epoch,
->  		if (vss->resetting || vss->reset_epoch !=3D epoch ||
->  		    !vss->control_late)
->  			return;
-> -		if (!status) {
-> +		if (virtsnd_pcm_pause_restart_enabled(vss)) {
-> +			vss->pause_restart_state =3D status ? vss->restart_previous :
-> +							   vss->restart_next;
-> +		} else if (!status) {
+> +	/* Serialize the pointer snapshot with ALSA's pointer and ACK callbacks=
+. */
+> +	guard(pcm_stream_lock_irqsave)(substream);
+> +	runtime =3D substream->runtime;
+> +	if (!runtime)
+> +		return;
+> +	if (snd_pcm_buffer_access_blocked(runtime)) {
+> +		/* RESET can finish without another completion to wake us. */
+> +		schedule_delayed_work(&vss->elapsed_period, 1);
+> +		return;
+> +	}
+> +	if (!snd_pcm_running(substream) &&
+> +	    runtime->state !=3D SNDRV_PCM_STATE_DRAINING) {
 
 [Severity: Medium]
-Can virtsnd_pcm_ctl_settle_locked() clear a latched
-VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED state?
+Can this cause a 1-jiffy polling storm while buffer access is blocked for
+operations other than RESET?
 
-This assignment does not check that vss->pause_restart_state is still
-VIRTSND_PCM_PAUSE_RESTART_PENDING. If another path already moved the
-substream to RESET_REQUIRED while vss->control_late is non-zero, the late
-reply replaces RESET_REQUIRED with restart_previous or restart_next and
-clears vss->control_uncertain, allowing later PCM commands to run against an
-unknown device state.
+ALSA core holds snd_pcm_buffer_access_lock() across ops->hw_params() and
+across all linked substreams during prepare.  In virtsnd_pcm_hw_params(),
+virtsnd_pcm_control_settle() can sleep for up to four control timeouts
+before virtsnd_pcm_sync_stop_locked() quiesces elapsed_period, and a
+linked prepare holds buffer_accessing negative on peer substreams for
+just as long.
+
+Because this check runs before testing whether the stream is running or
+draining, any queued elapsed_period work wakes system_wq and takes
+pcm_stream_lock_irqsave every jiffy until the sleeping call finishes.
 
 [ ... ]
 
-> +static void
-> +virtsnd_pcm_pause_restart_fail(struct virtio_pcm_substream *vss,
-> +			       bool reset_required, u64 epoch)
-> +{
-> +	bool notify_xrun;
-> +
 > +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		if (vss->resetting || vss->reset_epoch !=3D epoch)
+> +		runtime =3D substream->runtime;
+> +		if (!runtime || !vss->runtime_active ||
+> +		    (!vss->xfer_enabled && !vss->xfer_xrun &&
+> +		     runtime->state !=3D SNDRV_PCM_STATE_DRAINING))
 > +			return;
-> +		notify_xrun =3D vss->runtime_active;
-> +		vss->xfer_enabled =3D false;
-> +		vss->stopped =3D true;
-> +		vss->xfer_xrun =3D true;
-> +		if (reset_required)
-> +			vss->pause_restart_state =3D
-> +				VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED;
-> +	}
-> +	if (notify_xrun)
-> +		virtsnd_pcm_schedule_period_elapsed(vss);
-> +	snd_pcm_request_sync_stop(vss->substream);
-> +}
-
-[Severity: Medium]
-Can virtsnd_pcm_pause_restart_fail() overwrite a freshly settled
-pause_restart_state with VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED?
-
-virtsnd_pcm_pause_restart_send() checks vss->control_uncertain before
-escalating VIRTSND_PCM_PAUSE_RESTART_PENDING, because a timed-out or
-freezer-interrupted command legitimately stays in PENDING while awaiting its
-late reply. Callers such as virtsnd_pcm_pause_restart_start(),
-virtsnd_pcm_pause_restart_pause(), and virtsnd_pcm_prepare_locked() instead
-sample state under vss->lock without checking vss->control_uncertain, drop
-the lock, and call virtsnd_pcm_pause_restart_fail(vss, true, epoch):
-
-CPU0                              CPU1 (<irq>)
-virtsnd_pcm_pause_restart_start()
-  lock(&vss->lock)
-  state =3D PENDING
-  unlock(&vss->lock)
-                                  virtsnd_pcm_ctl_settle_locked()
-                                    lock(&vss->lock)
-                                    pause_restart_state =3D restart_next
-                                    control_late =3D 0
-                                    control_uncertain =3D false
-                                    unlock(&vss->lock)
-  virtsnd_pcm_pause_restart_fail(..., true, ...)
-    lock(&vss->lock)
-    pause_restart_state =3D RESET_REQUIRED  <-- overwrites settled state
-
-With control_late already zero and pause_restart_state only cleared on
-device suspend or removal in virtsnd_cancel_period_work(), closing and
-reopening the capture device cannot recover and all further operations fail
-with -EIO until reprobe or suspend.
+> +
+> +		free_running =3D vss->capture_free_running;
+> +		period_bytes =3D snd_pcm_lib_period_bytes(substream);
 
 [ ... ]
 
-> +	scoped_guard(spinlock_irqsave, &queue->lock) {
-> +		guard(spinlock)(&vss->lock);
-> +		if (vss->resetting || vss->reset_epoch !=3D epoch) {
-> +			rc =3D -ECANCELED;
-> +		} else if (vss->xfer_xrun) {
-> +			rc =3D -EPIPE;
-> +		} else if (vss->pause_restart_state !=3D
-> +			    VIRTSND_PCM_PAUSE_RESTART_PREPARED ||
-> +		    vss->msg_count || !vss->runtime_active) {
-> +			rc =3D -EBADFD;
 > +		} else {
-> +			rc =3D virtsnd_pcm_capture_send(vss);
-> +			if (!rc)
-> +				vss->xfer_enabled =3D true;
+> +			period_floor =3D div64_ul(vss->capture_copied_total, period_bytes);
+> +			if (period_floor > vss->capture_notified_periods) {
+> +				/* Reserve crossed boundaries before the callback. */
+> +				vss->capture_notified_periods =3D period_floor;
+> +				notify =3D true;
+> +			} else if (vss->capture_copied_total >
+> +				   vss->capture_pointer_seen_total) {
+> +				notify =3D true;
+> +				partial =3D true;
+> +			}
 > +		}
-> +	}
-
-[Severity: Medium]
-Can a stale waiter on snd->capture_refills starve virtsnd_pcm_capture_send()
-here and leave a newly started capture stream with zero RX buffers?
-
-Paths that disable capture transfer or stop a stream=E2=80=94including
-virtsnd_pcm_pause_restart_stop(), virtsnd_pcm_pause_restart_fail(), and the
-native STOP, PAUSE_PUSH, and SUSPEND handlers=E2=80=94never unlink
-vss->capture_refill_entry from snd->capture_refills. If stream A hits
--ENOSPC in virtsnd_pcm_capture_enqueue(), joins snd->capture_refills, and is
-then stopped or paused without releasing its in-flight descriptors, it
-remains at the head of snd->capture_refills with xfer_enabled false.
-
-When stream B later starts or resumes via virtsnd_pcm_capture_send(), the
-head check forces quota to 0:
-
-sound/virtio/virtio_pcm_msg.c:virtsnd_pcm_capture_send() {
-	...
-	if (vqueue && vqueue->num_free < virtqueue_get_vring_size(vqueue) &&
-	    !list_empty(&vss->snd->capture_refills)) {
-		/* Share returned descriptors before refilling an older stream. */
-		if (!list_is_first(&vss->capture_refill_entry,
-				   &vss->snd->capture_refills))
-			quota =3D 0;
-	...
-}
-
-virtsnd_pcm_capture_send() then returns 0 with msg_count still 0, and stream
-B sends VIRTIO_SND_R_PCM_START with no queued RX buffers. With A stopped on
-the device, no RX completion fires to drain capture_refills, and in default
-managed mode virtsnd_pcm_period_elapsed() skips virtsnd_pcm_capture_refill(=
-),
-stalling stream B until A releases its buffers or the device resets.
-Unlinking vss->capture_refill_entry when a stream disables transfer or stops
-would avoid this.
 
 [ ... ]
 
-> +static int virtsnd_pcm_pause_restart_stop(struct virtio_pcm_substream *v=
-ss,
-> +					  bool suspend)
+> +	if (notify) {
+> +		/* Capture DRAINING needs pointer updates even at a period boundary. */
+> +		if (partial || runtime->state =3D=3D SNDRV_PCM_STATE_DRAINING)
+> +			snd_pcm_progress_under_stream_lock(substream);
+> +		else
+> +			snd_pcm_period_elapsed_under_stream_lock(substream);
+
+[Severity: Medium]
+Does reserving period_floor before the callback misclassify the deferred
+period on a full-ring lap?
+
+When capture_copied_total advances by a full buffer before this work runs,
+capture_notified_periods is set to all N periods, but
+virtsnd_pcm_cp_pointer() withholds the last period so the ring offset
+changes and requeues elapsed_period.  On the follow-up pass,
+period_floor > capture_notified_periods is false, so it takes the partial
+branch and calls snd_pcm_progress_under_stream_lock() instead of
+snd_pcm_period_elapsed_under_stream_lock().
+
+Because snd_pcm_progress_under_stream_lock() updates the pointer with
+in_interrupt =3D 0, runtime->hw_ptr_interrupt does not advance and
+snd_timer_interrupt() is skipped.  OSS mmap capture poll readiness and
+SNDCTL_DSP_GETIPTR blocks then miss the withheld period until another
+period completes.  Advancing capture_notified_periods only to the periods
+actually exposed by the callback would avoid this.
+
+[ ... ]
+
+> +	if (free_running && snd_pcm_running(substream))
+> +		virtsnd_pcm_capture_refill(vss);
+>  }
+
+[Severity: Medium]
+Can this skip refilling capture buffers after a dynamic sw_params switch
+to free-running mode?
+
+free_running is sampled from vss->capture_free_running before the ALSA
+callback.  If userspace raises runtime->stop_threshold above buffer_size
+just as a managed-mode ring reaches full occupancy (msg_count =3D=3D 0),
+virtsnd_pcm_cp_pointer() transitions vss->capture_free_running to true
+inside the callback, but the stale local free_running is still false here
+so virtsnd_pcm_capture_refill() is skipped and capture stalls permanently.
+
+Re-reading vss->capture_free_running under vss->lock after the callback
+would catch the transition.
+
+> diff --git a/sound/virtio/virtio_pcm_msg.c b/sound/virtio/virtio_pcm_msg.c
+> index a3d9ee9e0230a..08df9707af9ea 100644
+> --- a/sound/virtio/virtio_pcm_msg.c
+> +++ b/sound/virtio/virtio_pcm_msg.c
+
+[ ... ]
+
+> @@ -429,6 +563,504 @@ int virtsnd_pcm_msg_send(struct virtio_pcm_substrea=
+m *vss, unsigned long offset,
+
+[ ... ]
+
+> +		msg->xfer->stream_id =3D cpu_to_le32(vss->sid);
+> +		/* A packed trailer may occupy the payload buffer. */
+> +		if (virtsnd_capture_packed_status)
+> +			virtsnd_pcm_capture_clear(msg, period_bytes);
+> +		memset(msg->status, 0, sizeof(*msg->status));
+
+[Severity: Medium]
+Is zeroing full capture periods with virtsnd_pcm_capture_clear() safe to
+do under the IRQ-disabled RX queue spinlock?
+
+virtsnd_pcm_capture_enqueue() holds both the card-wide RX queue->lock
+(with IRQs disabled) and vss->lock.  On SNDRV_PCM_TRIGGER_START, it loops
+over up to nmsgs periods and zeroes every page in the capture buffer in
+one critical section, causing interrupt latency spikes and stalling other
+capture streams sharing the RX queue whenever capture_packed_status is
+enabled.
+
+[ ... ]
+
+> +int virtsnd_pcm_capture_send(struct virtio_pcm_substream *vss)
 > +{
-> +	enum virtio_pcm_pause_restart_state state;
+> +	struct virtqueue *vqueue =3D virtsnd_pcm_queue(vss)->vqueue;
+> +	bool notify =3D false;
+> +	bool wanted =3D false;
+> +	unsigned int quota =3D vss->nmsgs;
 > +	int rc;
-> +	u64 epoch;
 > +
-> +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		if (vss->resetting)
-> +			return -ECANCELED;
-> +		epoch =3D vss->reset_epoch;
-> +		if (suspend)
-> +			vss->suspended =3D true;
-> +		if (!vss->prepared && !vss->msg_count)
-> +			return 0;
-> +		vss->xfer_enabled =3D false;
-> +		vss->stopped =3D true;
-> +		vss->capture_stopping =3D true;
-> +		vss->capture_quiet_sequence =3D vss->capture_submit_sequence;
-> +		state =3D vss->pause_restart_state;
-> +	}
-> +
-> +	if (state =3D=3D VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED ||
-> +	    state =3D=3D VIRTSND_PCM_PAUSE_RESTART_PENDING) {
-> +		virtsnd_pcm_pause_restart_fail(vss, true, epoch);
-> +		return -EIO;
+> +	/* An idle queue cannot generate an interrupt to service old waiters. */
+> +	if (vqueue && vqueue->num_free < virtqueue_get_vring_size(vqueue) &&
+> +	    !list_empty(&vss->snd->capture_refills)) {
+> +		/* Share returned descriptors before refilling an older stream. */
+> +		if (!list_is_first(&vss->capture_refill_entry,
+> +				   &vss->snd->capture_refills))
+> +			quota =3D 0;
+> +		else if (!list_is_singular(&vss->snd->capture_refills))
+> +			quota =3D 1;
 > +	}
 
 [Severity: High]
-Can an unprivileged user trigger a race here via SIGKILL that bricks the
-capture substream in VIRTSND_PCM_PAUSE_RESTART_RESET_REQUIRED and pins its
-RX buffers?
+Can stale entries on snd->capture_refills combined with quota =3D 0
+permanently starve newly started capture streams?
 
-virtsnd_ctl_msg_wait_pcm() uses wait_for_completion_killable_timeout(), so
-killing a process while a PCM control request is in flight defers the
-request with vss->control_uncertain set and pause_restart_state left in
-PENDING. Process exit then runs snd_pcm_release_substream() -> snd_pcm_drop=
-()
--> virtsnd_pcm_pause_restart_stop(), which reads PENDING without checking
-vss->control_uncertain, drops vss->lock, and calls
-virtsnd_pcm_pause_restart_fail(vss, true, epoch).
+Nothing unlinks vss->capture_refill_entry on PAUSE_PUSH, STOP, SUSPEND,
+XRUN, hw_free(), or close().  If capture stream A joins capture_refills
+after hitting -ENOSPC and is then paused via SNDRV_PCM_TRIGGER_PAUSE_PUSH,
+its descriptors remain in the RX virtqueue (num_free < vring_size) with no
+RX completions while A stays at the head of capture_refills.
 
-If the deferred reply completes in interrupt context before
-virtsnd_pcm_pause_restart_fail() reacquires vss->lock,
-virtsnd_pcm_ctl_settle_locked() settles the state and clears
-control_uncertain, and virtsnd_pcm_pause_restart_fail() immediately
-overwrites pause_restart_state with RESET_REQUIRED. Once wedged in
-RESET_REQUIRED, virtsnd_pcm_pause_restart_sync_stop() refuses to send
-VIRTIO_SND_R_PCM_RELEASE, so vss->msg_count stays non-zero,
-virtsnd_pcm_hw_free() skips virtsnd_pcm_msg_free(), and the capture messages
-and pages remain pinned while all subsequent operations fail with -EIO until
-device suspend or reprobe.
-
-Checking vss->control_uncertain under vss->lock and returning -EIO without
-escalating to RESET_REQUIRED (as virtsnd_pcm_pause_restart_send() does)
-would prevent wedging the stream.
+When capture stream B starts with smaller requests that fit in the free
+descriptors, virtsnd_pcm_capture_send() forces quota =3D 0, queues nothing
+for B, and appends B behind A.  With neither paused A nor empty B
+generating RX interrupts, stream B stalls indefinitely until A is resumed
+or released.
 
 [ ... ]
 
-> +static int
-> +virtsnd_pcm_pause_restart_sync_stop(struct snd_pcm_substream *substream)
+> +/* Caller holds vss->lock. */
+> +static bool virtsnd_pcm_capture_commit_ready_locked(
+> +	struct virtio_pcm_substream *vss)
 > +{
-> +	struct virtio_pcm_substream *vss =3D snd_pcm_substream_chip(substream);
-> +	unsigned long js =3D virtsnd_control_timeout();
-> +	enum virtio_pcm_pause_restart_state state;
-> +	long waited;
-> +	int rc;
-> +	u64 epoch;
+> +	bool got_audio =3D false;
+> +	unsigned int slot;
 > +
-> +	scoped_guard(spinlock_irqsave, &vss->lock) {
-> +		if (vss->resetting)
-> +			return -ECANCELED;
-> +		epoch =3D vss->reset_epoch;
-> +		vss->xfer_enabled =3D false;
-> +		vss->stopped =3D true;
-> +		if (vss->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE) {
-> +			vss->capture_stopping =3D true;
-> +			vss->capture_quiet_sequence =3D
-> +				vss->capture_submit_sequence;
-> +		}
-> +		state =3D vss->pause_restart_state;
+> +	while (!vss->xfer_xrun &&
+> +	       vss->capture_commit_sequence !=3D vss->capture_submit_sequence) {
+> +		struct virtio_pcm_msg *next;
+> +
+> +		div_u64_rem(vss->capture_commit_sequence, vss->nmsgs, &slot);
+> +		next =3D vss->msgs[slot];
+> +		if (!next->capture_complete ||
+> +		    next->capture_sequence !=3D vss->capture_commit_sequence)
+> +			break;
+> +		if (!next->capture_discard)
+> +			got_audio |=3D virtsnd_pcm_capture_commit_one_locked(vss, next);
+> +		if (vss->xfer_xrun)
+> +			break;
+> +		next->capture_complete =3D false;
+> +		next->capture_discard =3D false;
+> +		next->length =3D 0;
+> +		vss->capture_commit_sequence++;
 > +	}
-> +	cancel_delayed_work_sync(&vss->elapsed_period);
+
+[Severity: Medium]
+Can this loop continue committing subsequent out-of-order sequences after
+a concurrent teardown or device reset?
+
+virtsnd_pcm_capture_commit_one_locked() drops vss->lock and queue->lock to
+copy into runtime->dma_area, then returns false if !vss->runtime_active,
+!vss->prepared, or vss->resetting.  The loop above only breaks on
+vss->xfer_xrun, so if sequence 1 already completed out of order it enters
+virtsnd_pcm_capture_commit_one_locked() for sequence 1:
+
+CPU0 (rx_work)                     CPU1 (close)
+virtsnd_pcm_capture_commit_one_locked(seq 0)
+  vss->capture_copying =3D true
+  unlock vss->lock, queue->lock
+  memcpy(...)                      virtsnd_pcm_close()
+                                     vss->runtime_active =3D false
+                                     virtsnd_pcm_wait_capture_copy()
+  lock queue->lock, vss->lock
+  vss->capture_copying =3D false
+  wake_up_all(&vss->msg_empty)
+  return false                     wakes, returns to ALSA core
+                                   frees substream->runtime
+commit_ready_locked(): next seq 1
+  commit_one_locked(seq 1)
+    if (!runtime || !runtime->dma_area)  <-- use-after-free
+
+Similarly, if virtsnd_reset_vqs() sets vss->resetting and clears
+vss->prepared while leaving vss->runtime_active true during sequence 0's
+copy, sequence 1 copies into runtime->dma_area after device reset because
+commit_one_locked() does not check vss->resetting or !vss->prepared before
+copying.  Breaking out of the loop whenever !vss->runtime_active,
+!vss->prepared, vss->resetting, or (vss->stopped && !vss->capture_stopping)
+would prevent both cases.
+
+[ ... ]
+
+> @@ -593,13 +1255,42 @@ void virtsnd_pcm_rx_notify_cb(struct virtqueue *vq=
+ueue)
+>  {
+>  	struct virtio_snd *snd =3D vqueue->vdev->priv;
+> =20
+> -	virtsnd_pcm_notify_cb(virtsnd_rx_queue(snd), vqueue);
+> +	queue_work(system_highpri_wq, &snd->rx_work);
+> +}
+> +
+> +/* Drop the queue lock between returns, even if the device stays busy. */
+> +void virtsnd_pcm_rx_work(struct work_struct *work)
+> +{
+> +	struct virtio_snd *snd =3D container_of(work, struct virtio_snd, rx_wor=
+k);
+> +	struct virtio_snd_queue *queue =3D virtsnd_rx_queue(snd);
+> +
+> +	for (;;) {
+> +		struct virtio_pcm_msg *msg;
+> +		u32 written;
+> +
+> +		scoped_guard(spinlock_irq, &queue->lock) {
+> +			struct virtqueue *vq =3D queue->vqueue;
+> +
+> +			if (!vq)
+> +				return;
+> +			virtqueue_disable_cb(vq);
+> +			msg =3D virtqueue_get_buf(vq, &written);
+> +			if (msg) {
+> +				virtsnd_pcm_msg_complete(msg, written);
+> +				virtsnd_pcm_rx_refill(snd, vq);
+> +			} else if (virtqueue_enable_cb(vq)) {
+> +				return;
+> +			}
+> +		}
+> +		cond_resched();
+> +	}
+>  }
+
+[Severity: Medium]
+Should virtsnd_pcm_rx_work() drain all ready used buffers before calling
+virtsnd_pcm_rx_refill(), and disable callbacks in virtsnd_pcm_rx_notify_cb(=
+)?
+
+Popping one buffer per lock cycle and immediately calling
+virtsnd_pcm_rx_refill() turns a burst of K completed capture buffers into
+up to K virtqueue_notify() VM exits under IRQ-disabled queue->lock,
+rescans waiting streams K times, and can cause multi-descriptor waiters at
+the head of capture_refills to hit -ENOSPC while K - 1 used buffers remain
+unreclaimed.  Leaving virtqueue callbacks enabled in
+virtsnd_pcm_rx_notify_cb() also allows additional completions to keep
+raising hard IRQs while rx_work is pending.
+
+> diff --git a/sound/virtio/virtio_pcm_ops.c b/sound/virtio/virtio_pcm_ops.c
+> index 3558bc5dfb912..a0bb3d26556ea 100644
+> --- a/sound/virtio/virtio_pcm_ops.c
+> +++ b/sound/virtio/virtio_pcm_ops.c
+> @@ -3,10 +3,22 @@
+>   * virtio-snd: Virtio sound device
+>   * Copyright (C) 2021 OpenSynergy GmbH
+>   */
+
+[ ... ]
+
+> +bool virtsnd_capture_packed_status;
+> +module_param_named(capture_packed_status, virtsnd_capture_packed_status,
+> +		   bool, 0444);
+> +MODULE_PARM_DESC(capture_packed_status,
+> +		 "Read an explicitly opted-in packed PCM status trailer");
 
 [Severity: Low]
-Are the direction check and cancel_delayed_work_sync() call redundant here?
+Should this new capture_packed_status module parameter be described in the
+commit message, and is a global module parameter the right scope?
 
-The sole caller, virtsnd_pcm_release_locked(), already calls
-virtsnd_pcm_quiesce_period_work(vss) (which executes
-disable_delayed_work_sync(&vss->elapsed_period)) and guards this call with
-virtsnd_pcm_pause_restart_enabled(vss), which already requires
-SNDRV_PCM_STREAM_CAPTURE.
+The commit message does not mention adding this user-facing ABI or the
+packed status trailer wire-format mode.  Because the parameter applies
+globally to every virtio-snd instance in the guest, enabling it breaks
+mixed setups that combine a spec-compliant device with a packed-trailer
+device.
 
-In sound/virtio/virtio_card.c, resetting vss->pause_restart_state in
-virtsnd_cancel_period_work() also splits it away from the other PCM control
-fields reset together in virtsnd_reset_vqs(). More broadly, maintaining the
-9-state enum virtio_pcm_pause_restart_state alongside the existing native
-control flags duplicates much of the trigger and sync_stop logic instead of
-extending the existing state tracking.
+[ ... ]
+
+> +static int virtsnd_pcm_prepare(struct snd_pcm_substream *substream)
+>  {
+>  	struct virtio_pcm_substream *vss =3D snd_pcm_substream_chip(substream);
+> +
+>  	int rc;
+> =20
+> -	virtsnd_pcm_close_ack(substream, true);
+> -	rc =3D virtsnd_pcm_prepare_device(substream);
+> +	guard(mutex)(&vss->lifecycle_lock);
+> +	rc =3D virtsnd_pcm_prepare_locked(substream);
+> +	/* The core holds the group buffer-access gates through prepare. */
+>  	scoped_guard(spinlock_irqsave, &vss->lock) {
+> -		vss->prepared =3D !rc;
+> +		if (!vss->preparing)
+> +			return rc;
+>  		vss->preparing =3D false;
+> +		if (rc) {
+> +			vss->prepared =3D false;
+> +			vss->xfer_enabled =3D false;
+> +		}
+> +	}
+> +	if (!rc && vss->period_work_quiesced) {
+> +		enable_delayed_work(&vss->elapsed_period);
+> +		vss->period_work_quiesced =3D false;
+>  	}
+>  	return rc;
+>  }
+
+[Severity: Medium]
+Can virtsnd_pcm_prepare() return 0 and leave elapsed_period disabled if a
+device reset races right after virtsnd_pcm_prepare_locked() succeeds?
+
+virtsnd_reset_vqs() does not hold vss->lifecycle_lock:
+
+CPU0 (prepare)                     CPU1 (remove / freeze)
+virtsnd_pcm_prepare_locked()
+  vss->prepared =3D true
+  unlock vss->lock
+  return 0
+                                   virtsnd_reset_vqs()
+                                     lock queue->lock, vss->lock
+                                     vss->reset_epoch++
+                                     vss->resetting =3D true
+                                     vss->prepared =3D false
+                                     vss->preparing =3D false
+                                     unlock vss->lock, queue->lock
+virtsnd_pcm_prepare()
+  lock vss->lock
+  if (!vss->preparing)
+    return rc;  <-- returns 0, skips enable_delayed_work()
+
+ALSA core then transitions the stream to SNDRV_PCM_STATE_PREPARED while
+the driver is unprepared and elapsed_period stays disabled, causing later
+start and ACK calls to fail with -EBADFD and dropping period
+notifications.
+
+[ ... ]
+
+> +		/* ACK includes any subperiod tail already copied to the ring. */
+> +		bytes =3D frames_to_bytes(runtime, appl_diff);
+
+[Severity: Low]
+Does capture also need the 32-bit frame/byte overflow bound that
+virtsnd_pcm_playback_ack_validate() enforces?
+
+On 32-bit kernels with a capture buffer of 256 MiB or more (reachable if
+pcm_buffer_ms is raised), bytes_to_frames() in virtsnd_pcm_cp_pointer()
+can overflow signed 32-bit size * 8 and frames_to_bytes() here can wrap
+appl_diff * frame_bits.  Checking buffer_size * frame_bits <=3D LONG_MAX
+once in virtsnd_pcm_hw_params() would cover both playback and capture.
+
+[ ... ]
+
+> +		if (state !=3D SNDRV_PCM_STATE_OPEN &&
+> +		    state !=3D SNDRV_PCM_STATE_DISCONNECTED &&
+> +		    vss->prepared && !vss->stopped && !vss->suspended &&
+> +		    !vss->device_running && !vss->control_uncertain &&
+> +		    !vss->xfer_xrun)
+> +			return 0;
+> +	}
+> +	return virtsnd_pcm_sync_stop_locked(substream);
+> +}
+
+[Severity: Medium]
+Can this early return skip releasing the device and flushing queued I/O
+for a natively paused stream?
+
+SNDRV_PCM_TRIGGER_PAUSE_PUSH leaves vss->prepared true, vss->stopped
+false, vss->suspended false, vss->device_running false, and queued
+requests in flight (vss->msg_count > 0), then arms
+snd_pcm_request_sync_stop().  If the stream then transitions to
+SNDRV_PCM_STATE_SUSPENDED via snd_pcm_suspend_all() (which skips
+trigger(SUSPEND) when not running), or to SNDRV_PCM_STATE_SETUP via a
+linked-group snd_pcm_drop() whose PAUSE_RELEASE failed on a peer, this
+check returns 0 without calling virtsnd_pcm_sync_stop_locked().
+
+Because ALSA clears runtime->stop_operating before calling sync_stop, the
+un-released stream keeps descriptors pinned in the shared virtqueue and
+playback RESET in SUSPENDED fails with -EBUSY.  Checking !vss->msg_count
+and excluding SNDRV_PCM_STATE_SUSPENDED here would prevent skipping the
+teardown.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
--snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D15
+-snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D14
