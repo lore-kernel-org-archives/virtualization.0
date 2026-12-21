@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.137
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.138
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797874001;
-	b=FQUTGSAPOy6BlsLtwgyfdaYbiDiFLcCe+JIwr8fzt0SBiaHw0KZs/MxLmX6zp2O8NXLT
-	 25+3ROXHCfucItUGfECl6Lp2kY6FDxMckL57UK8Sl1CYis/owJ+15B16agwBiP3pLgml+
-	 WyKVDrbXmaWUdCKZ3uwP1WvR1ZDNqPfipQ8f28oGqaF6riofDmYf7UWwCCafEQfOHDqf2
-	 vopFFG33PoROfroDowTgekJaAeGV9XrJkId5DMMx0U8GYIp9ZO9Jh4xmPSPQcwfBDjDM0
-	 h2EOcN4ScCfwYP1vI5X8ptzkh2wrY/KRICgBkfGFd/sRi9KHOopLpPJmN9ugXTmbIuw==
+	t=1797874548;
+	b=vIyoo+Wzpzy3rk1NJOMoT0lR9FpoawBDXhAKWt5CoWyAP62ke10CUTrwWpJh77ztGp58
+	 bDuUa2+lAbLB8S6ociIGQcKQOb+JSoQOdosUtfwFMqXKJjU7zyFQriMprHo0hA2fqkmxW
+	 BEhedr0HXbw3ZFxpEKLFeMBUMy7NzGs0mK3vU1YIrwiVZJxc4vPMJl3s+JcyYpHiMyn8r
+	 qgA74KUA1aWmbwZL0RBeO3uPnT8a5iBLVJJ27t2fQHejVLPBw8i1+vBYyUVwRzJUxn6HB
+	 Nmbt9YJUccTrqrJ1tfst1LOEIFgWM2MwNyq+J6NxUnWjyCfpRoKOk95yYkFv8OV+XSw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874548;
 	h=Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=H8ByNztCebe4Lfith1J64/mJfK/dGgufU1gbKbekihA=;
-	b=K3TF3Ae9SM7mjnVGoP77cUvEgIgH53bMTzwkZA08tZ90y3pKt/XxjLTWeUt4bfM9DPkU
-	 kQwSM1koqoM7ZvtEmj8Ro2q9APLjeTNcwFV030p9kUuy8D62Vi+kDMYpqjiT7MCm5LFYB
-	 2T+GKI55kp516YNAPF6Ac6DnU8IA9CQ4bJPFcxmseQ3FCNVMR+rviKzm2fv2tmvwO2rrL
-	 GBylEgAy0H/rZmviusxDdzmjcCqeBMZ/8s1g2/9jXutpk6cKx8GLdWagZbbqr3qFcGWDP
-	 eC7AemNEmCAJvToHud7tNjwWRcsizzgDBQK3MUVfkBAKMLvBE+nnjNu12QtRf8Zxw8Q==
+	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
+	b=Ln82Kpup/Gz6YUx8eZvs6vZaaJPTpLXgt8kLZtMim+OHeScobWcs7ZQOlv6rtxPiSETO
+	 qHllHTdsGMJl8froBUYbwKX9TAXDIZYVOydTVtYL835kxAC6+EZaqpdJOzaBispwweGjm
+	 NgOV/l3Pr7EXZE8L/tnM8z0tAxZlUtB53dd2UyjzbHy49Jpwoth4HVJQ7UdWSZhyMKpk8
+	 roMNdmT3NRzPD3/Q3GRKolu8lqCkvjYWUX1xEJM6y5A3veOyVsMeW1/0prpNbnPL9iRfi
+	 22IHpqR3xxH5Bq3Y6iBUF/oCNLFHwfsMZxn5X+2MCrUCK7IpKYM2jAuMyBtT7qpsyrQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbqPXedL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.137
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=140.211.166.138
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD2C608D3D8
-	for <virtualization@lists.linux-foundation.org>; Mon, 21 Dec 2026 17:26:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DA760AD6C0
+	for <virtualization@lists.linux-foundation.org>; Mon, 21 Dec 2026 17:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbqPXedL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id ABD0B4056E
-	for <virtualization@lists.linux-foundation.org>; Mon, 21 Dec 2026 17:26:40 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5369480D9D
+	for <virtualization@lists.linux-foundation.org>; Mon, 21 Dec 2026 17:35:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 X-Spam-Flag: NO
-X-Spam-Score: -4.258
+X-Spam-Score: -2.658
 X-Spam-Level:
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lW4avf-mT8RX for <virtualization@lists.linux-foundation.org>;
- Mon, 21 Dec 2026 17:26:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DAFC540563
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797873999;
-	b=r82XzkFfhTr1h1aQJIh/L0bOTcFf6Ziy20TK4VhiWq0dKLebzCjP4bPioUuUi9ed+uZv
-	 rSSMxaZxrAPiH8SjETP8j24cIxX8Ctr+kA0CdUpva6RHFqCVjk4DN5mFN/2KarVZWMCpg
-	 cpQOUVwZYsFbkP7+9o2EnyHoH1AIIAfV8pV302yczj47sY09ZzE2MYiOYO1VVChN0/9ar
-	 kbin7XfMjyHpBXFV91B+iT66Ad0Ca1I5vitWlJo8v8azej3M/A+Rth0BbVofgTaM+WIyg
-	 Tawh1RgTB0ifBi6EVrfUry98w2dJZu7/V/TFn6gO+/IAowZoTWrcqrVnQ0aVcfwLfeQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 98HBgjfTqDJp for <virtualization@lists.linux-foundation.org>;
+ Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CC32680CCC
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797874546;
+	b=poCHLynGuSy1bXMtYHmqkp+Vtzb1JeYi2YHM06nNhRc+pSfrR/OjWrJYmE6KouNwWUi7
+	 ia2WLMERTTzeOmlCvNvN1cmEOVKjhPoWdUVCGVgkCr/Y4ZtFAw07ZrHcpKXb7/lRRRN2H
+	 NzmtMEuwJzy31PuwC1lJY2Ly8DhX0n8zXBz3510VAMZ7OKGHQrrRFDOIrIE07Ip4ex3wg
+	 gg7sz5I1OBY0SwHSMVdhEnJN6nEDBO7Jy4OiHj9VmV7NZg6DfeE8PI5L9ohPY+LVH+eKv
+	 Os2bY5uPe2Vm7K8/f2mmQGs5d5Ksfx8dZDxIwXWhRAvED7GEwnxZjB9WG/g0gF9/few==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797873999;
+	c=relaxed/relaxed; t=1797874546;
 	h=Received-SPF:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=H8ByNztCebe4Lfith1J64/mJfK/dGgufU1gbKbekihA=;
-	b=bKh/gwmGO3FPU+raXGlQPZacsc1SqtwP80q17G0e2qI7wtX4xwPJP3xKxApO+WI4qgDd
-	 osTP2P3W4MOaWiWcWekRrKCu9ow6CY5MvtyQOHUpuVoqrW3Cy7f6RjlCbW1An6IxYaIWI
-	 Y9SWMOg5APs0Py3GnN3hnct6kyNbM5CS2E2zzmdeUezxXZu7NyxH+qKg0OPu8O31S2xMw
-	 t1olwsCqD0LVyqgIWN3sC2tjP3+rwx6LESti1CY/YIXX0YbG4YxLXEoLkIPhV6RvkbB0g
-	 TWH3KleVxIaOSbZfTGq8bhD4RpXG3j3fpdQy6Y1+jDUktc7Ynk2G3IlEJKGUhIjhA1A==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
+	b=jaPEOqyu8tgLUvfV7wGSGACSLZRgSOL8CKF62437V8lr+lha+/FJJuQGe0G9zT8nSMYH
+	 XsLtYXP3axxTNbba7Of4qrFZmq3hfYnbkw1wf2qogD90hSooh8Z+FvK2VW6r2AeU84/iN
+	 pFQPDV9KUboCoRzkofLkfvxZUNmVGSFKScUGAbUjE8u3Do+B8jt3GhIndn3t4kYGeuQn8
+	 vKAgbmr9gnj19YB1FsRuXoL1MQum9KstAolh4AJ9dcXLNUq7DRcc9BotLcb89HC8rAwvI
+	 jpGnTdllV2hXLgbm9lFp7w4jxyfkefuF0UDrnJDAfWESv0Ne9aelmMFGCcFtpmCB7HQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbqPXedL;
-	arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbqPXedL
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
-	by smtp4.osuosl.org (Postfix) with ESMTPS id DAFC540563
-	for <virtualization@lists.linux-foundation.org>; Mon, 21 Dec 2026 17:26:38 +0000 (UTC)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD;
+	arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=sashal@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+	by smtp1.osuosl.org (Postfix) with ESMTPS id CC32680CCC
+	for <virtualization@lists.linux-foundation.org>; Mon, 21 Dec 2026 17:35:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 539EF62251;
-	Mon, 21 Dec 2026 17:26:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22E921F000E4;
-	Mon, 21 Dec 2026 17:26:36 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 41FBC62541;
+	Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0759F1F000D9;
+	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873997;
-	bh=H8ByNztCebe4Lfith1J64/mJfK/dGgufU1gbKbekihA=;
+	s=k20260515; t=1797874544;
+	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HbqPXedLoj+0fx+IHgqkqP62kfDO6UQyEiQbGB+I8o8MmTUxak9fz4PIq4rn7pBdM
-	 ++cJIyHYj34ciO33ykEgioBSszdrrEIlmW4V+s2clvo+YWWER06AiBV1VAN4NF+X/H
-	 KH5ARAmHpuM+yClc+U8f5stW+oLpofkm8O4ouf9nBcU4JJd5QyWQ+W2Q8MLd6ieK76
-	 njreoT3Hp4IUTuS4nzCswGsdqTnQtdsS+6Gnc/oYIwSxOVAUuGDzOEUNPFBhc6yTE9
-	 f1OlLm/mTPBhbOr178CffschjCsaTI5ob6tJccb9uO3nKfzFic509nq/uvaEtQrQ3H
-	 PaUJsHbU3SFdw==
+	b=Bz8R8hvDIEyw/wJtn5bMwa4EnpKnPxgI/GnvyNrzwSzOmEQw/lVctbNrtgNl4QTVy
+	 IYTnSWFw9YiL9Tn/gST9CUbQzRwAY5fpninru/ry31J/Rm9VHH0tj4cwZIWAKp3gBO
+	 CGXCZs2q3pd8ruRFKFpFLcdn45MEMhxZs2Wvjqrp19ymHAmvZuh7r8kjVs6yPUtsxk
+	 9HvFfYAGY38e8nKx1eKYO/OwwX/MxjI2oIJiLegY2L/zdmwZERfyblsVD7ZDkIThd1
+	 qxLU7a2Hq/RT6+CnUDYQrpf9OorWZEkO0n0GAbBo19ZI1pEjelMIHGjKvIc4XQ/3tL
+	 M6GncZIt64LDA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Zenghui Yu (Huawei)" <zenghui.yu@linux.dev>,
+Cc: zhang jiao <zhangjiao2@cmss.chinamobile.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
 	jasowang@redhat.com,
 	virtualization@lists.linux-foundation.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] virtio_pci: don't take the MSI mutex under cpu_hotplug_lock
-Date: Mon, 21 Dec 2026 11:55:40 -0500
-Message-ID: <20261221171316.1184659-425-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] virtio_ring: Initialize id field in packed indirect descriptors
+Date: Mon, 21 Dec 2026 12:00:42 -0500
+Message-ID: <20261221171316.1184659-727-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -117,409 +117,327 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Zenghui Yu (Huawei)" <zenghui.yu@linux.dev>
+From: zhang jiao <zhangjiao2@cmss.chinamobile.com>
 
-[ Upstream commit 1a577f9402c1780cc1e663f48d5dd54c02051b09 ]
+[ Upstream commit 92368f4fb8ff40b87faa4acf1775720ffaf5749d ]
 
-Lockdep reports the following circular locking dependency when a virtio-net
-device is probed with lockdep enabled on a system whose devices sit behind
-an IOMMU:
+The virtqueue_add_indirect_packed() function fills an indirect
+descriptor table with addr, len, and flags for each entry, but does
+not initialize the id field of struct vring_packed_desc. The table is
+allocated via kmalloc() (not kzalloc) and then DMA-mapped with
+DMA_TO_DEVICE, making the uninitialized 2-byte id field of each
+descriptor readable by the device.
 
-    ======================================================
-    WARNING: possible circular locking dependency detected
-    7.3.0-rc1+ #84 Not tainted
-    ------------------------------------------------------
-    kworker/u34:0/57 is trying to acquire lock:
-    ffff800104f83ee8 (&md->mutex){+.+.}-{4:4}, at: msi_domain_get_virq+0xf0/0x118
+This leaks kernel heap memory to the device for every packed indirect
+descriptor entry. A malicious or compromised device could extract heap
+contents by reading the id fields from the DMA-mapped indirect
+descriptor tables. This affects all virtio devices that use packed
+virtqueues with indirect descriptors, which is the common configuration
+for modern virtio devices.
 
-    but task is already holding lock:
-    ffffc00081edd930 (cpu_hotplug_lock){++++}-{0:0}, at: cpus_read_lock+0x10/0x1c
+Fix this by explicitly initializing desc[i].id to zero in the
+descriptor filling loop. The id field is unused in indirect descriptor
+table entries per the virtio specification (only the head descriptor in
+the main ring uses id for buffer identification), so setting it to zero
+is semantically correct.
 
-    which lock already depends on the new lock.
+This matches the split ring path where all four fields of struct
+vring_desc (addr, len, flags, next) are explicitly written in
+virtqueue_add_desc_split().
 
-    Chain exists of:
-      &md->mutex --> &group->mutex --> cpu_hotplug_lock
-
-The cycle is composed of three dependencies:
-
-* cpu_hotplug_lock -> &md->mutex (which triggers the splat). virtio_net's
-  init_vqs() calls cpus_read_lock() around virtnet_set_affinity(), which
-  reaches vp_set_vq_affinity(). That calls pci_irq_vector(), which takes
-  the per-device MSI mutex (&dev->msi.data->mutex) via
-  msi_domain_get_virq().
-
-* &md->mutex -> &domain->mutex -> &group->mutex.  MSI-X allocation of any
-  device behind the IOMMU holds the MSI mutex while allocating interrupts
-  through the IRQ domain hierarchy. The MSI parent domain (GICv2m, or ITS
-  likewise) calls iommu_dma_prepare_msi() from its .alloc() to map the MSI
-  doorbell, which takes the IOMMU group mutex.
-
-* &group->mutex -> cpu_hotplug_lock. bus_iommu_probe() calls
-  iommu_setup_dma_ops() under the group mutex; initializing the IOVA
-  rcaches registers a cpuhp instance, which takes cpu_hotplug_lock.
-
-The cycle only became complete since commit 288683c92b1a ("iommu: Make
-iommu_dma_prepare_msi() into a generic operation"), where
-iommu_dma_prepare_msi() switched to use the group mutex.
-
-pci_irq_vector() is a pure lookup of a vector that is bound to the
-queue for the whole lifetime of the queue, so there is no reason to
-take the MSI mutex for it from cpu hotplug locked contexts.
-
-Cache the IRQ number in virtio_pci_vq_info {} at vector binding time and
-make vp_set_vq_affinity() use the cached value.
-
-This also covers the CPU hotplug callbacks
-(virtnet_cpu_online/virtnet_cpu_dead), which call virtnet_set_affinity()
-with cpu_hotplug_lock already held.
-
-Signed-off-by: Zenghui Yu (Huawei) <zenghui.yu@linux.dev>
+Signed-off-by: zhang jiao <zhangjiao2@cmss.chinamobile.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261029121648.22155-1-zenghui.yu@linux.dev>
+Message-ID: <20261029072511.851-1-zhangjiao2@cmss.chinamobile.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1a577f9402c1` to the checked-out Linux v7.3.6 tree.** All
-three edges of the reported lock cycle are present. The patch removes
-the virtio PCI edge by looking up the Linux IRQ when the queue is
-created, before virtio-net takes `cpu_hotplug_lock`. It applies cleanly,
-compiles, and passed focused affinity tests. The observed failure was a
-lockdep warning during device probe. An actual hang and a post-fix arm64
-guest run remain unverified.
+**Backport `92368f4fb8ff` to the checked-out v7.3.6 tree.** The local
+driver can expose two bytes of kernel heap data per packed indirect
+descriptor. The patch initializes those bytes before the device can read
+the table. It applies cleanly, the patched driver object builds, and a
+focused test passed for every entry in a mixed input/output table.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `virtio_pci`. The action is “don't
-  take.” The stated intent is to avoid acquiring the MSI descriptor
-  mutex while holding the CPU hotplug lock.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Zenghui Yu
-  (Huawei) <zenghui.yu@linux.dev>`, `Signed-off-by: Michael S. Tsirkin
-  <mst@redhat.com>`, and `Message-ID:
-  <20261029121648.22155-1-zenghui.yu@linux.dev>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc`
-  trailers. The author reported the problem separately.
-- **1.3 Record:** On `7.3.0-rc1+`, lockdep warned when virtio-net probe
-  tried to acquire the MSI descriptor mutex under `cpu_hotplug_lock`.
-  MSI-X allocation and IOMMU initialization had established the reverse
-  dependencies. The author identified `288683c92b1a` as the change that
-  completed the cycle. [Original report](https://lore.kernel.org/all/98f
-  2f4f9-a7fe-413e-a366-7bed08290697@linux.dev/)
-- **1.4 Record:** This is an explicit locking fix. Caching matters
-  because it removes a mutex acquisition from a specific calling
-  context.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `virtio_ring` is the subsystem. The action is
+*Initialize*. The commit initializes the ID field in each packed
+indirect descriptor. |
+| 1.2 Tags | `Signed-off-by: zhang jiao
+<zhangjiao2@cmss.chinamobile.com>`, `Signed-off-by: Michael S. Tsirkin
+<mst@redhat.com>`, and `Message-ID:
+<20261029072511.851-1-zhangjiao2@cmss.chinamobile.com>`. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or stable `Cc` trailers. |
+| 1.3 Body | The author describes an information disclosure. The driver
+allocates an indirect table with `kmalloc()`, writes three of the four
+descriptor fields, and makes the full table readable by the device. The
+message gives no affected release, observed incident, or sanitizer
+trace. Its claim about how common this configuration is remains
+unverified. |
+| 1.4 Hidden fix | The subject sounds like routine initialization, but
+the omitted field crosses the kernel-to-device boundary. That makes this
+a confidentiality fix. |
 
 ### Phase 2 — Diff and correctness
 
-- **2.1 Record:** `drivers/virtio/virtio_pci_common.c` changes by
-  **+7/−1** across `vp_setup_vq()` and `vp_set_vq_affinity()`.
-  `drivers/virtio/virtio_pci_common.h` changes by **+3/−0** in the
-  private `virtio_pci_vq_info` structure. Total scope is **+10/−1**,
-  within one driver.
-- **2.2 Record:** The header gains `unsigned int virq`. After transport
-  queue setup succeeds, `vp_setup_vq()` records the Linux IRQ for an
-  assigned MSI-X vector, or zero for `VIRTIO_MSI_NO_VECTOR`, before
-  publishing the queue info. `vp_set_vq_affinity()` reads that field for
-  both setting and clearing affinity hints. Queue setup failure still
-  exits before the lookup. [Queue setup]( /home/sasha/linux-
-  cve/drivers/virtio/virtio_pci_common.c:205) · [Affinity
-  setter](/home/sasha/linux-cve/drivers/virtio/virtio_pci_common.c:561)
-- **2.3 Record:** The bug category is lock ordering. On MSI-X,
-  `pci_irq_vector()` reaches `msi_domain_get_virq()`, which locks the
-  device’s MSI descriptors. The new field removes that call from the
-  affinity setter. [PCI lookup](/home/sasha/linux-
-  cve/drivers/pci/msi/api.c:311) · [MSI descriptor
-  lookup](/home/sasha/linux-cve/kernel/irq/msi.c:453)
-- **2.4 Record:** The cached value has the right lifetime. The driver
-  allocates PCI vectors before setting up queues, modern queue re-enable
-  uses the saved vector index, and teardown frees the queue info before
-  releasing the PCI vectors. `pci_irq_vector()` can return `-EINVAL` for
-  an invalid index, so correctness depends on caching an allocated
-  vector. The local setup paths satisfy that condition and explicitly
-  handle the no-vector sentinel. [Vector allocation and
-  teardown](/home/sasha/linux-
-  cve/drivers/virtio/virtio_pci_common.c:266) · [Queue re-
-  enable](/home/sasha/linux-cve/drivers/virtio/virtio_pci_modern.c:653)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/virtio/virtio_ring.c`. One hunk in
+`virtqueue_add_indirect_packed()`, with five additions and zero
+deletions. Four lines are a comment. |
+| 2.2 Before and after | On the normal submission path, the loop wrote
+`flags`, `addr`, and `len` for each scatterlist entry. The patch adds
+`desc[i].id = 0` in that same loop, before `vring_map_single()` exposes
+the table. This covers both device-readable and device-writable payload
+entries because the descriptor table itself is device-readable in both
+cases. |
+| 2.3 Mechanism | `id` is `__le16`. The driver publishes `total_sg *
+sizeof(struct vring_packed_desc)` bytes, which includes every ID.
+Without guaranteed allocation zeroing, those two bytes per entry can
+retain prior heap contents. |
+| 2.4 Quality | Zero is valid on either endianness. The Virtio
+specification reserves Buffer ID inside the indirect table and directs
+the device to ignore it. The driver separately writes the meaningful ID
+into the main-ring descriptor. The fix adds one store per entry and
+changes no layout, locking, error handling, or completion logic. [Virtio
+1.3, §2.8.7](https://docs.oasis-
+open.org/virtio/virtio/v1.3/virtio-v1.3.html) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the current spelling of the IRQ
-  lookup to `0a9b3f47da5b`, a revert present in v4.11. The relevant bug
-  boundary is later. `288683c92b1a` introduced the IOMMU group-mutex
-  acquisition, first present in v6.15-rc1 and still present at local
-  `HEAD`.
-- **3.2 Record:** There is no formal `Fixes` target. I followed the
-  body’s reference to `288683c92b1a` and verified its ancestry. I also
-  checked `5a9e89ea34e0`, which restored a separate lock around the MSI
-  page list. The group mutex is still taken in
-  `iommu_dma_prepare_msi()`, so that later fix leaves this cycle intact.
-  [Local IOMMU code](/home/sasha/linux-cve/drivers/iommu/iommu.c:4237)
-- **3.3 Record:** Recent local changes include queue-info indexing fixes
-  `f7d380fb525c` and `dc3f1eef9ab6`, and interrupt-handler fix
-  `93fa09455fb1`. The candidate needs no companion change from that
-  history.
-- **3.4 Record:** The path-limited author search found this patch on its
-  upstream history and no earlier Zenghui Yu commit under
-  `drivers/virtio` at local `HEAD`. Yu is the reporter and patch author.
-  Michael S. Tsirkin is a listed virtio core maintainer, reviewed v1 on-
-  list, and signed the commit. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:28889) · [Maintainer
-  feedback](https://lore.kernel.org/all/20261029061405-mutt-send-email-
-  mst@kernel.org/)
-- **3.5 Record:** Earlier affinity changes include `19e226e8cc5d` and
-  `210d150e1f5d`. The local tree already has the queue metadata, vector
-  lookup, and affinity helpers the patch uses. The patch stands alone.
+| Step | Record: |
+|---|---|
+| 3.1 Origin | Blame and the original diff identify `1ce9e6055fa0`,
+“virtio_ring: introduce packed ring support.” Its original allocator
+used `kmalloc_array()` and its fill loop already omitted `id`. Ancestry
+checks place the introduction in v5.0-rc1, after v4.20, and confirm it
+is an ancestor of local `HEAD`. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The introducing
+commit was independently verified from its code. |
+| 3.3 File history | `aaa789843a93` added private metadata for indirect
+buffers. `f6a15d854986` added in-order support. `75d276e5bb68` fixed
+stale flags after a failed packed add. The local successful indirect
+path still omits the ID. |
+| 3.4 Author | The path-limited history also shows zhang jiao’s
+`302b49daf0c7` in `virtio_balloon`. The author is a prior contributor.
+Michael S. Tsirkin, the committer and second signatory, is listed as a
+Virtio core maintainer. |
+| 3.5 Dependencies | The patch uses an existing field in an existing
+loop. Function-name history also found an earlier allocation cleanup,
+`df0bfe7501e9`, which fixes an error-path leak. The candidate applies
+and compiles independently. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the committed diff to v2 by patch ID.
-  It found v1 and v2, both posted October 29, 2026. Tsirkin requested
-  removal of a redundant comment and an explicit `else` for zero
-  initialization. V2 implements both requests. I found no technical
-  objection outstanding in either thread. [V1 discussion](https://lore.k
-  ernel.org/all/20261029084043.19409-1-zenghui.yu@linux.dev/) · [Matched
-  v2](https://lore.kernel.org/all/20261029121648.22155-1-
-  zenghui.yu@linux.dev/)
-- **4.2 Record:** `b4 dig -w` listed the virtualization and Linux kernel
-  lists, `mst@redhat.com`, `jasowangio@gmail.com`,
-  `eperezma@redhat.com`, `xuanzhuo@linux.alibaba.com`,
-  `nicolinc@nvidia.com`, `jgg@nvidia.com`, and the author. Tsirkin’s
-  reply is evidence of human review. The v2 bot reply reported no issues
-  and supplied no runtime test result.
-- **4.3 Record:** I found the September report and its full trace. Yu
-  observed the warning in an **arm64 QEMU guest with PCI devices behind
-  an SMMUv3**. The trace records GICv2m MSI allocation during
-  `virtblk_probe()` and the closing lookup during `virtnet_probe()`.
-  That identifies which paths established the lock dependencies. I
-  verified one reporter and no observed system hang. [Report](https://lo
-  re.kernel.org/all/98f2f4f9-a7fe-413e-a366-7bed08290697@linux.dev/) ·
-  [Full trace](https://lore.kernel.org/all/c8afe60f-d475-42d4-a325-
-  b93272ec92a4@linux.dev/)
-- **4.4 Record:** Both formal revisions are single patches. The
-  September report contains an earlier draft of the same approach. The
-  archive search found no later formal revision.
-- **4.5 Record:** Stable-list searches for the subject and for the two
-  distinctive function names returned no matching discussion. I found no
-  stable-specific nomination, objection, or test result in the retrieved
-  material.
+| Step | Record: |
+|---|---|
+| 4.1 Submission | `b4 dig` matched the patch ID. Its revision search
+found one unnumbered v1. The thread contains the submission and one
+reply from Tsirkin, who asked the author to use the proper list in
+future. His reply raised no technical objection and made no testing
+claim or stable nomination. [Submission](https://lore.kernel.org/all/202
+61029072511.851-1-zhangjiao2@cmss.chinamobile.com/) · [Maintainer
+reply](https://lore.kernel.org/all/20261102124927-mutt-send-email-
+mst@kernel.org/) |
+| 4.2 Recipients | The original recipients included Virtio maintainers
+Eugenio Pérez, Michael S. Tsirkin, and Jason Wang, plus listed reviewer
+Xuan Zhuo, Alexander Graf, `linux-kernel`, and `trivial`. The listed
+Virtio mailing list, `virtualization@lists.linux.dev`, was absent.
+Receipt does not establish review. |
+| 4.3 Bug report | There is no linked or tagged external report. A lore
+search for the function and “uninitialized” returned the submission and
+reply. The number of users who experienced a disclosure is unknown. |
+| 4.4 Series | The matching submission is a single patch. `b4` found no
+companion patch or later revision. |
+| 4.5 Stable discussion | Date-bounded searches by subject and bug
+description found no stable-specific discussion. The direct stable
+archive returned HTTP 403. The equivalent stable-filtered `b4` searches
+returned no matches, while their unfiltered controls found the original
+thread. This establishes only what those searches found. |
 
-### Phase 5 — Call paths
+### Phase 5 — Call paths and reachability
 
-- **5.1 Record:** The two modified functions are `vp_setup_vq()` and
-  `vp_set_vq_affinity()`.
-- **5.2 Record:** `vp_find_one_vq_msix()` and `vp_find_vqs_intx()` call
-  the setup function. Legacy and modern PCI transports register the
-  affinity setter. Virtio-net uses it for RX and TX queues during probe,
-  restore, CPU hotplug, and channel changes. Virtio-crypto also calls it
-  during multiqueue affinity setup under `cpus_read_lock()`. [Virtio-net
-  affinity](/home/sasha/linux-cve/drivers/net/virtio_net.c:3988) ·
-  [Virtio-crypto initialization](/home/sasha/linux-
-  cve/drivers/crypto/virtio/virtio_crypto_core.c:225)
-- **5.3 Record:** Setup calls the transport’s `setup_vq` and, with the
-  patch, resolves the IRQ before taking the queue-list spinlock. The
-  setter still uses `irq_update_affinity_hint()` to clear a hint, or
-  `cpumask_copy()` and `irq_set_affinity_and_hint()` to apply one.
-- **5.4 Record:** I verified each edge in v7.3.6:
-  1. **CPU hotplug → MSI descriptor.** `init_vqs()` finds the queues,
-     then takes `cpus_read_lock()` around `virtnet_set_affinity()`. The
-     PCI setter calls `pci_irq_vector()`, which reaches the mutex-
-     protected MSI lookup. CPU online and dead callbacks also call
-     `virtnet_set_affinity()`. [Probe ordering](/home/sasha/linux-
-     cve/drivers/net/virtio_net.c:6572) · [Hotplug
-     callbacks](/home/sasha/linux-cve/drivers/net/virtio_net.c:4029)
-  2. **MSI descriptor → IRQ domain → IOMMU group.** MSI-X setup holds
-     the descriptor mutex across interrupt allocation. The IRQ allocator
-     takes the root-domain mutex before dispatching allocation. Both
-     GICv2m and ITS allocation call `iommu_dma_prepare_msi()`, which
-     takes the group mutex. [MSI-X setup](/home/sasha/linux-
-     cve/drivers/pci/msi/msi.c:701) · [IRQ domain
-     allocation](/home/sasha/linux-cve/kernel/irq/irqdomain.c:1700) ·
-     [IOMMU group lock](/home/sasha/linux-
-     cve/drivers/iommu/iommu.c:4237)
-  3. **IOMMU group → CPU hotplug.** `bus_iommu_probe()` holds
-     `group->mutex` across `iommu_setup_dma_ops()`. Initializing the
-     IOVA caches registers a CPU hotplug instance, and that registration
-     takes `cpus_read_lock()`. [Group probe](/home/sasha/linux-
-     cve/drivers/iommu/iommu.c:1954) · [IOVA
-     registration](/home/sasha/linux-cve/drivers/iommu/iova.c:748) ·
-     [CPU hotplug lock](/home/sasha/linux-cve/kernel/cpu.c:2438)
-- **5.5 Record:** Other PCI vector lookups occur in IRQ registration,
-  synchronization, teardown, and the affinity getter. The reported path
-  uses the **setter**. In particular, `virtnet_find_vqs()` completes
-  before `init_vqs()` takes the hotplug read lock, which is why moving
-  this lookup to queue setup breaks the reported cycle.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `virtqueue_add_indirect_packed()` is the sole
+modified function. |
+| 5.2 Callers | Both `virtqueue_add_packed()` and
+`virtqueue_add_packed_in_order()` call it during buffer submission. Both
+use `virtqueue_use_indirect()` to select the path. |
+| 5.3 Callees | `alloc_indirect_packed()` allocates the table.
+`vring_map_one_sg()` handles each payload segment. `vring_map_single()`
+exposes the descriptor table using a DMA mapping or the physical-address
+path. The driver then writes its address and length into the ring and
+publishes the head flags after `virtio_wmb()`. |
+| 5.4 Reachability | A concrete path is virtio-blk request dispatch →
+`virtio_queue_rq()` → `virtblk_add_req()` → `virtqueue_add_sgs()` →
+packed `.add` → the affected helper. `virtblk_add_req()` supplies both a
+request header and a status entry. Ordinary permitted guest I/O can
+therefore cause a qualifying submission. The device is the recipient of
+the exposed bytes. [virtio-blk submission](/home/sasha/linux-
+cve/drivers/block/virtio_blk.c:139) |
+| 5.5 Siblings | Both direct packed submission paths explicitly write
+their IDs. The split helper explicitly writes its fourth field, `next`.
+The omission is specific to the packed indirect builder among those
+paths. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile agrees. The local setter still performs
-  the mutex-taking lookup at line 574, and the IOMMU group-lock change
-  is an ancestor of `HEAD`. [Local lookup](/home/sasha/linux-
-  cve/drivers/virtio/virtio_pci_common.c:574)
-- **6.2 Record:** **Clean apply.** `git apply --check --verbose`
-  accepted both files. Differences between the upstream parent and local
-  target files are comments and an unrelated diagnostic newline. The
-  patched local common, legacy, and modern PCI objects all compiled.
-- **6.3 Record:** The local source and path-limited history show no
-  equivalent fix. The related IOMMU page-list fix protects a different
-  operation.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile agrees. The local allocation, missing field
+write, and full-table mapping are present. [Allocator and fill
+loop](/home/sasha/linux-cve/drivers/virtio/virtio_ring.c:1501) |
+| 6.2 Application | `git apply --check --verbose` succeeded with a four-
+line offset. The full-context hunk also passed. The patch applied to a
+temporary copy of the local source without editing the hunk, and the
+patched `virtio_ring.o` built. |
+| 6.3 Equivalent fixes | Direct inspection rules out an equivalent local
+fix. The allocator does not request zeroing itself, and the loop still
+publishes the table without writing `id`. Related unmap and stale-flag
+fixes address different defects. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** The change is in the virtio PCI
-  transport shared by the legacy and modern drivers. The demonstrated
-  impact is on PCI-backed virtio networking with the relevant MSI and
-  IOMMU paths.
-- **7.2 Record:** The latest 20 local `drivers/virtio` commits show
-  active maintenance, including September interrupt-handling fixes and
-  November reset and callback fixes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** This is shared Virtio queue code. Its
+impact spans drivers using the affected queue configuration, including
+virtio-blk. [Virtio core maintainers and scope](/home/sasha/linux-
+cve/MAINTAINERS:28889) |
+| 7.2 Activity | The latest 20 local `drivers/virtio/` commits include
+fixes to reset, callback synchronization, interrupt handling, and
+packed-ring submission. The subsystem is active. The introducing diff
+independently establishes the age of this defect. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is configuration- and platform-dependent. The
-  confirmed case uses virtio-net over PCI with MSI-X and an IOMMU-aware
-  interrupt controller. INTx skips MSI-X affinity handling.
-- **8.2 Record:** Normal device probe was sufficient to produce the
-  warning on the reported guest. CPU hotplug and administrative channel
-  changes also reach the setter. The ethtool channel-setting interface
-  requires `CAP_NET_ADMIN` in the relevant user namespace. Trigger
-  frequency and a direct unprivileged trigger are unverified. [Channel
-  change](/home/sasha/linux-cve/drivers/net/virtio_net.c:4401) ·
-  [Netlink permission](/home/sasha/linux-cve/net/ethtool/netlink.c:1303)
-- **8.3 Record:** **MEDIUM observed severity** for the lockdep warning.
-  A deadlock would have **CRITICAL** impact, but the trace establishes
-  lock acquisition order, not an observed hang. The decision rests on
-  the reported warning and verified cycle.
-- **8.4 Record:** **High benefit for affected configurations, low
-  regression risk.** The change removes a demonstrated lock dependency
-  from probe and hotplug while preserving the IRQ number used by the
-  affinity helpers. The principal regression concern is a stale cached
-  IRQ. Allocation, queue reset, and teardown ordering support the cache
-  lifetime.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using packed virtqueues with indirect
+descriptors enabled for that queue. The local code also requires queue
+creation without a per-buffer context. |
+| 8.2 Trigger | The local predicate requires more than one scatterlist
+entry and a free ring slot. Successful table allocation and mapping then
+reach publication. No race or error path is required. An unprivileged
+guest process with ordinary I/O access can cause submission; direct
+disclosure to that process was not established. [Selection
+predicate](/home/sasha/linux-cve/drivers/virtio/virtio_ring.c:346) |
+| 8.3 Severity | **CRITICAL under the requested information-disclosure
+rubric.** A device can receive two stale kernel heap bytes per entry
+when the allocation contains prior data. The code establishes the
+exposure. The sensitivity of any particular bytes and any observed
+exploitation remain unverified. |
+| 8.4 Trade-off | **High benefit, very low regression risk.** The store
+closes a repeatable disclosure at the point the driver constructs the
+table. It writes a protocol-reserved field and preserves the main-ring
+ID used for completion. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the original trace,
-  all three edges in local code, maintainer review, clean application,
-  successful compilation, and focused behavioral tests. The evidence
-  limits are one confirmed reporter, no observed hang, and no post-fix
-  arm64 guest result. No missing prerequisite or conflicting local
-  change was found.
-- **9.2 Record:** The six requested stable criteria are assessed below.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**9.1 Record:** The evidence for backporting is the locally present
+disclosure, a normal I/O path, a specification-compatible fix, clean
+application, and successful focused testing. The limits are the absence
+of a live-device test, an independent incident report, and deployment
+counts. The technical decision does not depend on those counts or on an
+assumption that every allocation contains sensitive data.
+
+**9.2 Record:** The six checks against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) are:
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Queue lifetime checked, three
-driver objects compiled, and focused tests exercised both modified
-functions with mocked kernel services. |
-| Fixes a real user-visible bug | PASS | The reporter supplied the
-probe-time warning and full lockdep trace. |
-| Important issue | PASS | The local tree has a circular locking
-dependency on normal device-management paths. |
-| Small and contained | PASS | +10/−1 in two files within virtio PCI. |
-| No new feature or API | PASS | One private queue field and a change in
-lookup timing. |
-| Applies to this tree | PASS | The upstream diff applies directly to
-v7.3.6. |
+| Obviously correct and tested | **PASS** | The specification reserves
+the field. The patched object built, and four synthetic cases exercised
+the actual patched fill loop. |
+| Fixes a real bug | **PASS** | The local driver includes the unwritten
+IDs in the published table length. |
+| Important issue | **PASS** | Kernel heap contents can cross a device
+trust boundary. |
+| Small and contained | **PASS** | One executable line and four comment
+lines in one function. |
+| No new feature or API | **PASS** | The patch initializes an existing
+field without changing its layout or interface. |
+| Applies to the local tree | **PASS** | Both applicability checks and
+application to a copy of v7.3.6 succeeded. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  locking bug fix.
-- **9.4 Record:** Select the commit for the checked-out v7.3.6 tree
-  without backport adjustments.
+**9.3 Record:** No exception category is needed. The patch qualifies as
+a security bug fix.
+
+**9.4 Record:** Backport the upstream hunk to this checkout as written.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile. Located the candidate by subject in path-
-limited upstream history. Read its full message, author, committer, and
-trailers with `git show`. |
-| 2 | Used `git show --numstat --patch` and `git show --check`. Read
-common queue setup and teardown, both transport setup implementations,
-modern queue re-enable, and the PCI lookup’s error contract. Confirmed
-three hunks and the allocation-lifetime invariant. |
-| 3 | Blamed the changed C and header lines. Inspected `288683c92b1a`
-and `5a9e89ea34e0`. Checked release boundaries and local ancestry with
-`git merge-base --is-ancestor`. Searched path-limited file, function,
-author, and follow-up history and checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read both
-revision threads and the original report with its full trace. Direct
-HTML fetches failed, and an initial archive-library call failed to
-initialize. Mailbox retrieval succeeded. Stable-filtered subject and
-function searches returned the archive’s no-match response, while a
-control query returned stable-list mail. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-reads across virtio-net, virtio-crypto, both PCI transports, PCI MSI,
-IRQ domains, GICv2m, ITS, IOMMU, IOVA, and CPU hotplug. Traced the three
-edges and checked neighboring IRQ lookups. |
-| 6 | Compared the target files to the upstream parent and ran `git
-apply --check --verbose`. Applied the diff to temporary copies and
-compiled `virtio_pci_common.o`, `virtio_pci_legacy.o`, and
-`virtio_pci_modern.o` with the checkout’s x86-64 configuration.
-Disassembly confirmed the patched setter has no `pci_irq_vector()` call.
-The reviewed checkout files remained clean. |
-| 7 | Checked the virtio maintainer entries, Kconfig, transport
-operation tables, and the latest 20 subsystem commits. |
-| 8 | Checked the probe and hotplug callbacks, ethtool dispatch and
-capability checks, and the reporter’s trace. Ran the patched setup and
-setter bodies with mocked PCI, IRQ, and queue services. Assigned and
-shared vectors, hint setting and clearing without another lookup, no-
-callback queues, INTx, and setup failure all passed. |
-| 9 | Checked the evidence against the local stable rules.
-**Unverified:** a post-fix arm64/SMMUv3 lockdep run, an actual deadlock,
-the number of affected deployments, and any direct unprivileged trigger.
-|
+- **Phase 1.** Located the upstream object by exact subject and file
+  path. `git show` verified the author, committer, complete message,
+  trailers, and diff. An ancestry check confirmed the object is in the
+  local `origin/master` history.
+- **Phase 2.** Compared the supplied preimage and postimage blobs. Read
+  the local allocator, descriptor definition, submission loop, mapping
+  length, and main-ring publication. Checked the reserved-ID rule
+  against the [OASIS specification](https://docs.oasis-
+  open.org/virtio/virtio/v1.3/virtio-v1.3.html). [Local descriptor
+  definition](/home/sasha/linux-
+  cve/include/uapi/linux/virtio_ring.h:236)
+- **Phase 3.** Used line-limited blame, inspected the introducing diff,
+  and checked ancestry against v4.20, v5.0-rc1, v5.0, and `HEAD`.
+  Searched file, function, and author history with path limits. Compared
+  the signatories with `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m`
+  modes. Read both messages from the matched mailbox. Direct web reads
+  were unavailable, so the review findings come from the mailbox.
+  Stable-list and unfiltered searches covered October 1 through November
+  30, 2026.
+- **Phase 5.** Semcode was unavailable. Source searches traced both
+  packed callers, queue-layout dispatch, the indirect-selection
+  predicate, virtio-blk submission, and block-layer dispatch. Inspected
+  direct packed and split descriptor writers.
+- **Phase 6.** Checked the release, relevant tracked files, local
+  function, candidate-parent differences, and related fixes. Ran
+  applicability checks with ordinary and expanded context. Built the
+  patched source as an x86-64 kernel object in a temporary directory.
+  The tracked driver source was clean afterward.
+- **Phase 7.** Read the `VIRTIO CORE` maintainer entry and the latest 20
+  path-limited subsystem commits.
+- **Phase 8.** Checked queue creation, feature gates, free-slot and
+  scatterlist conditions, allocation flags, and allocator zeroing
+  policy. The local configuration enables virtio-blk and does not
+  default to allocation zeroing. Actual boot settings and deployment
+  prevalence are unverified.
+- **Phase 9.** Checked the local stable rules. A focused test compiled
+  the patched fill loop verbatim and exercised three synthetic entries
+  with mixed directions across four mapping-mode combinations. Every ID
+  became zero, and address, length, flags, and input-length accounting
+  matched expectations. Mapping was mocked; live-device behavior was not
+  tested.
 
 **YES**
 
- drivers/virtio/virtio_pci_common.c | 8 +++++++-
- drivers/virtio/virtio_pci_common.h | 3 +++
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ drivers/virtio/virtio_ring.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
-index 24af84b0c6adf..4149768456912 100644
---- a/drivers/virtio/virtio_pci_common.c
-+++ b/drivers/virtio/virtio_pci_common.c
-@@ -224,6 +224,12 @@ static struct virtqueue *vp_setup_vq(struct virtio_device *vdev, unsigned int in
- 		goto out_info;
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+index 122babb5b9868..f855b8d41575d 100644
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -1575,6 +1575,11 @@ static int virtqueue_add_indirect_packed(struct vring_virtqueue *vq,
+ 						0 : VRING_DESC_F_WRITE);
+ 			desc[i].addr = cpu_to_le64(addr);
+ 			desc[i].len = cpu_to_le32(len);
++			/* The id field is unused in indirect descriptors but
++			 * must be initialized to prevent leaking kernel heap
++			 * memory to the device through the DMA-mapped table.
++			 */
++			desc[i].id = 0;
  
- 	info->vq = vq;
-+
-+	if (msix_vec != VIRTIO_MSI_NO_VECTOR)
-+		info->virq = pci_irq_vector(vp_dev->pci_dev, msix_vec);
-+	else
-+		info->virq = 0;
-+
- 	if (callback) {
- 		spin_lock_irqsave(&vp_dev->lock, flags);
- 		if (!vp_is_slow_path_vector(msix_vec))
-@@ -571,7 +577,7 @@ int vp_set_vq_affinity(struct virtqueue *vq, const struct cpumask *cpu_mask)
- 
- 	if (vp_dev->msix_enabled) {
- 		mask = vp_dev->msix_affinity_masks[info->msix_vector];
--		irq = pci_irq_vector(vp_dev->pci_dev, info->msix_vector);
-+		irq = info->virq;
- 		if (!cpu_mask)
- 			irq_update_affinity_hint(irq, NULL);
- 		else {
-diff --git a/drivers/virtio/virtio_pci_common.h b/drivers/virtio/virtio_pci_common.h
-index 8cd01de27bafe..18b15a5f84ae3 100644
---- a/drivers/virtio/virtio_pci_common.h
-+++ b/drivers/virtio/virtio_pci_common.h
-@@ -40,6 +40,9 @@ struct virtio_pci_vq_info {
- 
- 	/* MSI-X vector (or none) */
- 	unsigned int msix_vector;
-+
-+	/* Linux IRQ number of msix_vector, or 0 if not mapped */
-+	unsigned int virq;
- };
- 
- struct virtio_pci_admin_vq {
+ 			if (unlikely(vq->use_map_api)) {
+ 				extra[i].addr = premapped ? DMA_MAPPING_ERROR : addr;
 -- 
 2.53.0
 
