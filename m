@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797851692;
-	b=T1OmD/0ylKTKtTy/KNCIQRfQGS7AiQjsHRDWSStxzwSk8IPqSug6+O5J7ZOyUmIsUxCf
-	 +/Lvr8sc8yKyCaXHFUuX7AqzPVRBdxpvI4T2u6msdn7pnkL8uclXLhz3bABi64Bd5Z3xt
-	 RmWfr/xsiy6x+e4MGnigbx/TZ5Bbs0TIIMGxuINT+yawpSQ22Yr9j/y3syTVmDRJ+yAPG
-	 1INwuMY0ZF+SStOQ82oqP0/JkkJRikoKb8iPnlAWp5vU28i0APBjr9JILnZ7P2NmKjyXE
-	 oryAp0lkUG39CqKgPC4u+mO8XWKwrVRhysY1mnk6pLk6teJwG1R/OA21aWsLGC8NJAQ==
+	b=h+m3F5x2jqSBcEuoAVpwx3aFr0Xtt3t4XKfHgw0www8XT8a2SiEx0J1SvocJz87gUi3T
+	 d1De3oJ06bkv/Cq+0i5JmCvqcXpkOvBqfzVb5FzYG7ugnaIBxh0qInqTBjjCb4F7bh3gd
+	 3fHWloXKGmUqpW+emtWJej1YbJ3sGcTv4ZKEPKfDdYdHAHgY/e2bR2rY9+7GRiQ1OTWzX
+	 0A/4N/n+XnGCzlA6sy4GTvp+PEiqDNkBdXSYE+wa16b/Jzd64qgXDtL3WFUo1GkuK/zfx
+	 cGEAlciAkkxChf05otn5mmCr42VZcgcqDcHQdt69iVmdh+vOrK5APXUjHgZYRJhuDFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797851692;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fOu3uVKZeX5u7wbGU1ri3bizvMFEops24rbhB/fsL/g=;
-	b=OK7BRr8TmFJY3pyjLziyp0yRjgTyvRZe/qU6fmrObmmQyGHBXbw2W7+M68rjYQdfxHUr
-	 vEJVLRnS+jH41Seb4ZQzS860nS7Lfg52Pu8Ylxe4R+yogYfGga4nT5P8AcpkyGX4nhpln
-	 J85fbaqgbyqmh/JCiGQVs12P0AhbQiSnAgFFxz292yzS1B0wgXD/MDK1IwaANXoStf4si
-	 BZxe3VApgky3s5zbvTLHtYXJ5873S1taoYG84cfZN8q/1QBKAtDG+i0m/SLZuV4sNzePY
-	 rf/dYHOQNUmq3d5SgTd+TICruHz/oC++UrGrTo3IR4JJM/F8cPdYXwofGq/o9ah+VFA==
+	bh=meYwW8hXDKbYylLt+N2MH2iON6eaI9kzS7sLIrw9V2E=;
+	b=W0H3Ekso4e7zbQGLpmJg0SSsaKyTIjuLbKJT8D63P6XrfzNc9MDnYDIIeE2vB0KYTVst
+	 ySHPl2dlPpA3WLnyNL9yxIVjK4c7bOWb9aQ/FNUUY3kc1s1MS2gzMg4gjIwVeBxhmm5Ir
+	 RfLCd1deRMNZ8IokhB1+nStTGIg/AVqICE2mI30VX0u1kvv96hFNvnv9zMi64kE/WzTrx
+	 /D1FuPSjVhA0dZPjdh9TrwlkQKMKNuYPsX6rwJmpCsn2DrQqFV341MVJcEl9XlSl3rXPN
+	 fUTHr6muZ4FhHPE5ErrbCmlJIk/NO8NSoMBdM0LYjR6SzPLM+YEqqAI44h/tEAszOaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="J8V4n/+/";
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=LSKHRS4y;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5153B606A68D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E8EAC606A688;
 	Mon, 21 Dec 2026 11:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5153B606A68D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8EAC606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=J8V4n/+/
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=LSKHRS4y
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id C00EEC9344; Mon, 21 Dec 2026 20:14:44 +0900 (JST)
+	id 0C257C9341; Mon, 21 Dec 2026 20:14:51 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1797851684;
-	bh=fOu3uVKZeX5u7wbGU1ri3bizvMFEops24rbhB/fsL/g=;
+	s=bambi; t=1797851691;
+	bh=meYwW8hXDKbYylLt+N2MH2iON6eaI9kzS7sLIrw9V2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=J8V4n/+/IpXUF/evjEl5DpZ8zy54dVlihmq1LPFevRIJzOi9iCVwRScta6q2zl7Lp
-	 QxUxUrN7jmAks9aEN/30FPqWU9nqa3zQ6JlAjtJSL3X3+o5PSHPZM2BsA7Mm7kGpub
-	 vkr2Z1mZ9989sRbz+/LwyNxuWMiUp6MWdKpawExDkagYqnGwLNIDUJ2D/Eg+2lOMEv
-	 SKwm62He1KVukHUuWyhSsjdda276jDvuvttyzxpPV7JwGC1v4GIuvbJ7IJh4hfKlkm
-	 HnqmBMgPorhRtWwfyI1m7i4fiGp4W03iVALaMXFjGakGFmai2CK7z0Jec/MqM/5qAg
-	 MlmvjQHyaNW2g==
+	b=LSKHRS4yg+PXgu/qaCiVeWVNEsDrOJs8WWzGPTHGkmld8J0pbjhHZ/5dBj72EWQ0D
+	 nzR2hilFvYmJtgnXpeXQsPOZe7TzS6kgdGYNC1V4a43QJHnwZdK42ruAUtpqVQbWnZ
+	 QqDgKY1R0hu3YIhs0LnuzSey51dOw4dCVRLkBiUPzIZyxOx4GOELgZk9N0WsWRKWsf
+	 Q00J8Tdexxcmt2jU7LTbZoIvhrjzQjvTtJO5TB9VNE373P/k+JiPcJlGU4e+xqJYFt
+	 Nhuxax4g4hLjg23xY0xEcbCrXKuIDwDW6MtTZdw2HPKbxwtfrrJAi/5c98S7oxoDDI
+	 iUvAI9GYwaykA==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: virtualization@lists.linux.dev,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Eugenio Pérez <eperezma@redhat.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v13 04/10] net: resolve uncommon partial checksums at ingress
+Subject: Re: [PATCH RFC net v13 09/10] virtio_net: check inner_nh_offset against VXLAN and GENEVE headers
 Date: Mon, 21 Dec 2026 20:14:20 +0900
-Message-ID: <20261221.rfcv13-reply-04.zakinko@snowrabbit.org>
-In-Reply-To: <sashiko-outbox-260778@kernel.org>
+Message-ID: <20261221.rfcv13-reply-09.zakinko@snowrabbit.org>
+In-Reply-To: <sashiko-outbox-260783@kernel.org>
 References: <20261209.rfcv13.71530.0.zakinko@snowrabbit.org>
-	<20261209.rfcv13.71530.4.zakinko@snowrabbit.org>
-	<sashiko-outbox-260778@kernel.org>
+	<20261209.rfcv13.71530.9.zakinko@snowrabbit.org>
+	<sashiko-outbox-260783@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -67,133 +67,140 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 10:19:21 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can the hard_header_len >= ETH_HLEN check ever catch a bond or team over an
-> IFF_TUN device?
+On Thu, 10 Dec 2026 10:19:23 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can switching on uh->dest break non-VXLAN tunnels on port 4789 and
+> non-GENEVE tunnels on port 6081?
+>
+> Linux UDP tunnel drivers allow arbitrary destination ports, and
+> tools/testing/selftests/net/tun.c runs GENEVE on port 4789 (VN_PORT).
+> Its build_geneve_header() leaves bytes 0-1 zeroed, which fails the
+> VXLAN_HF_VNI check and drops all tun_vnet_udptnl GSO tests with -EINVAL.
 
-Thanks for going through this. It cannot. For v12 I had only read this
-case; this time I set it up, as I did the others below, on net
-6902a2bb708c with v13 in an arm64 VM.
+Thanks. It does, and I had not run that selftest on v13, which I should
+have. On net 6902a2bb708c all 103 cases are ok. With v13, 44 are not.
+32 of them are the tun_vnet_udptnl GSO cases, dropped by this check.
 
-An IFF_TUN device made ARPHRD_ETHER with TUNSETLINK was the only port of
-a team in activebackup mode and, in a second run, the only slave of a
-bond. An ordinary IPv4/UDP packet sent from offset 0 with csum_start 20
-had its checksum completed: it was read as Ethernet and did not match.
-A packet built to read both ways, as IPv4/UDP from offset 0 and as
-Ethernet, IPv4 and UDP with the transport header at 34, sent with
-csum_start 34, reached the tun device still CHECKSUM_PARTIAL with
-csum_start 34. On the base both stay partial, as nothing is validated
-there.
+The other 12, the *_nogsosz_* cases, fail with patches 1 to 8 alone as
+well, and for a reason of their own. They set
+VIRTIO_NET_HDR_F_NEEDS_CSUM on a packet whose inner UDP checksum field
+does not hold the pseudo-header sum: build_udp_packet_csum() sums
+udph->len bytes with the length still in network byte order, and with
+the old checksum in place. As long as the packet stays CHECKSUM_PARTIAL
+nothing verifies it. Once the series completes the checksum in software
+it comes out wrong and the packet is dropped. v14 has a patch for the
+selftest that leaves the pseudo-header sum in the field.
 
-For v14 af_packet walks the ports of a bond or team and takes the device
-for Ethernet only if every port builds an Ethernet header. Otherwise
-the frame is not validated and its checksum is completed, which is what
-then happens to both packets.
+It is not only the selftest. Between two network namespaces joined by
+taps that have the tunnel offloads, TCP over GENEVE on 4789 moved 67 MB
+in 4 seconds on the base and 0.8 MB with v13, and over VXLAN on 6081
+1.0 MB. Every tunnel GSO frame got EINVAL.
 
-> [Severity: Medium]
-> Is there a TOCTOU race between the pre-RCU dev->hard_header_len read in
-> packet_snd() / tpacket_snd() and the re-read here in packet_vnet_hdr_to_skb()?
+> VXLAN-GPE on port 4789 and VXLAN on port 6081 are similarly misparsed and
+> dropped.
 
-There is, although I only got into it by widening it. The sender has to
-read hard_header_len while the type is being changed, sleep, and wake
-after an Ethernet port has taken over: with a port that has no link
-layer header the value is 0 only between team_setup_by_port() and
-netdev_compute_master_upper_features().
+Yes, a VXLAN-GPE GSO packet on 4789 with IPv4 behind the header gets
+EINVAL as well.
 
-I parked 40 senders at a time in the skb allocation, behind a full send
-buffer, entering 6 ms apart while a tun port was being added, then
-replaced the port by a veth and let them go. In ten rounds each on a
-team and on a bond, 800 frames, none left with the network header at
-offset 0. With a 150 ms sleep added in that window, 22 of 40 on the
-team and 26 of 40 on the bond left through the veth CHECKSUM_PARTIAL
-with csum_start 34 and the network header at 0.
+> Against a host running GENEVE on port 4789, an untrusted sender can also
+> set bit 3 of opt_len to pass VXLAN_HF_VNI, making this check validate fake
+> headers inside GENEVE options while geneve_udp_encap_recv() skips
+> 8 + opt_len * 4 bytes.
 
-For v14 packet_vnet_hdr_to_skb() is passed the hard_header_len the
-caller laid the frame out with, and does not read it again. With the
-same sleep those frames then have their checksum completed.
+Yes. With opt_len 9 on 4789, the packet whose inner_nh_offset is the
+real inner header is dropped, and the one whose inner_nh_offset points
+into the options is accepted.
 
-> [Severity: Medium]
-> Does checking !skb_network_offset(skb) actually exclude teql for short
-> SOCK_RAW frames?
+The port does not say what the tunnel is, so in v14 the check does not
+look at it. It reads the header behind the outer UDP header and takes
+it for what its first bytes say: VXLAN with the I flag alone, VXLAN-GBP,
+VXLAN-GPE with IPv4, IPv6 or Ethernet next, GENEVE with version 0 and
+no OAM bit, or an IP header right behind UDP, as bareudp sends. No
+header reads as two of these. inner_nh_offset then has to be where
+that header puts the inner packet, on any port.
 
-It does not. On teql0 hard_header_len is 96 in my configuration. Frames
-shorter than that are refused by dev_validate_header(), with or without
-the series. Frames of 96 to 135 bytes get the network header at offset
-0 and are validated as IP: one that reads as IPv4/UDP from offset 0
-passed the nft egress hook of teql0 with its checksum field unfilled,
-and for the Ethernet slave the two bytes written afterwards are the
-first half of the IPv4 source address. From 136 bytes on the checksum
-is completed at ingress.
+With that, TCP over GENEVE on 4789, VXLAN on 6081 and 8472, VXLAN-GPE,
+VXLAN-GBP and bareudp between the two namespaces moves 67 MB in 4
+seconds again, and nothing is refused. A GSO packet whose
+inner_nh_offset points at a second IP header placed in the inner UDP
+payload is dropped behind VXLAN on 4789 and behind GENEVE on 6081,
+where the base takes it. So is one whose inner_nh_offset is where
+another of these headers would have put the inner packet: a VXLAN
+header read as GENEVE with opt_len 8, VXLAN-GPE read as GENEVE, an IP
+header behind UDP read as VXLAN. With opt_len 9 on 4789 it is now the
+packet pointing at the real inner header that is accepted and the one
+pointing into the options that is dropped.
 
-For v14 a device without header_ops is validated only if its
-hard_header_len is 0, as you suggest. The field is then filled in
-before the egress hook at every length.
-
-> [Severity: Medium]
-> Does holding rcu_read_lock() only until packet_xmit() returns prevent a
-> qdisc-buffered skb from crossing a team device type change?
-
-Not in one configuration. I put a plug qdisc on a team with a veth
-port, sent a frame that validates as Ethernet, replaced the port by a
-tun device and released the qdisc. Nothing arrived: when the last port
-leaves, the carrier goes with it and the qdisc is reset. After
-"ip link set <team> carrier on" the frame stayed queued across the
-change and left through the tun device CHECKSUM_PARTIAL with csum_start
-34.
-
-For v14 team calls a new netdev_flush_senders() where it called
-synchronize_net(). It waits, resets the qdiscs of the team and of the
-devices stacked on it, and waits again, and nothing arrives in that
-configuration either.
+Some headers cannot be read this way: GUE, an MPLS label, or whatever a
+BPF program puts behind UDP with bpf_skb_adjust_room(). Dropping the
+GSO packets behind those would break such a tunnel between two guests,
+so they are taken if the virtio header agrees with the frame: an IP
+header of the stated version at inner_nh_offset whose length is within
+the frame, csum_start at the transport header behind it, and an outer
+UDP length the frame can hold. Within that, inner_nh_offset is still
+the sender's word: the packet with the second IP header in its payload
+is accepted behind GUE. The three segments it is cut into are right
+when read the way the virtio header says, and when read with the inner
+packet right behind the GUE header a receiver drops all three. I say
+so in the cover letter.
 
 > [Severity: Medium]
-> Can an AF_PACKET sender holding rcu_read_lock() race with bond_ether_setup()
-> when an IFF_UP bond switches from a non-Ethernet slave back to Ethernet?
+> Should the default branch accept unvalidated ports for non-GSO packets?
+>
+> An untrusted guest can tag a small UDP packet on any other port (such as
+> port 53 or 443) with a UDP tunnel GSO type and a gso_size larger than the
+> payload so !skb_is_gso(skb). Returning true lets virtio_net_hdr_tnl_to_skb()
+> keep CHECKSUM_PARTIAL pointing at an attacker-chosen payload offset.
 
-It can, and here I needed two delays to see it. A bond is validated as
-L3 from offset 0 only when it has no header_ops, which is after a
-point-to-point GRE slave; over a tun device it gets bond_header_ops and
-is not validated at all. And only for a sender that read hard_header_len
-as 0, in the window above. Every other sender has the network header at
-14 and gets its checksum completed.
+It does, and that is not new with this patch: a datagram to port 53
+with a tunnel GSO type, a gso_size above its length and csum_start at
+something in the payload that reads as an inner TCP header keeps
+CHECKSUM_PARTIAL there on the base, with patches 1 to 8 and with v13.
 
-In a plain loop of 60 seconds, with the slave alternating between a GRE
-device and a veth 1376 times and 15.1 million frames sent, no frame
-reached the veth still partial. With the 150 ms sleep from above and
-400 ms more between validation and packet_xmit(), 29 of 30 frames left
-through the Ethernet slave CHECKSUM_PARTIAL with csum_start 20.
+For v14 I took your suggestion. A packet with a tunnel GSO type that is
+not GSO goes through the same check, and when the header is not one of
+those above, or inner_nh_offset is not where the header puts it, the
+checksum is completed at ingress. Nothing is dropped for it. The port
+53 packet has its checksum completed and rx_csum_sw goes up.
 
-For v14 bond_enslave() calls netdev_flush_senders() after either type
-change and before the slave is attached, as team does. With the same two
-delays none of the frames reach the Ethernet slave.
+> [Severity: High]
+> Does requiring off == inner_nh drop valid double-encapsulated GSO packets
+> over VXLAN and GENEVE?
 
-> [Severity: Medium]
-> Can a sleeping sender in packet_snd() or tpacket_snd() race with
-> bond_setup_by_slave() because IFF_UP is not re-checked under rcu_read_lock()?
+A VXLAN in VXLAN GSO packet that I built, with inner_nh_offset at the
+innermost IP header, is accepted on the base and gets EINVAL with v13,
+so yes for such a packet. I then looked at what the base makes of it.
+__skb_udp_tunnel_segment() copies everything between the outer UDP
+header and the inner network header in front of every segment and sets
+the length in the outer UDP header only. The IP header of the tunnel in
+between keeps the total length of the unsegmented packet, which is
+longer than the segment. For VXLAN in VXLAN, VXLAN in GENEVE, GENEVE in
+VXLAN and IP in UDP in VXLAN, with and without the outer checksum, all
+24 segments left like that, and a receiver drops every one of them.
 
-For a sender that sleeps across the whole change, no: it wakes to the
-new type, the frame is not validated and the checksum is completed.
-dev_close() also waits for every sender that is validating or holding a
-frame at that moment, and what such a sender transmits afterwards is
-dropped by the noop qdisc.
+So I have kept the drop for this one packet in v14, now on any port
+and with that reason in the comment. If I am missing a case where such
+a packet is segmented correctly, I would like to know.
 
-What is left is a sender that wakes after dev_close() has returned and
-before the three assignments. With a 300 ms sleep between the two and
-the 400 ms after validation, 10 of 10 frames left through the new tun
-slave CHECKSUM_PARTIAL with csum_start 34; without the sleep, none.
-The flush above comes after the assignments, and with it
-none of them reach the tun slave.
+I could not get the stack to send one either: with VXLAN in VXLAN,
+GENEVE in VXLAN or VXLAN in GENEVE between the two namespaces, the tap
+was handed frames of MTU size and no tunnel GSO frames, and TCP moved
+67 MB in 4 seconds with v13 and with v14.
 
-> The plain store to tun->dev->type in __tun_chr_ioctl() for TUNSETLINK
-> similarly races with READ_ONCE(dev->type) in packet_vnet_hdr_to_skb() for a
-> sender that checked IFF_UP before the device was brought down.
+The gro_hint case I set up as well: VXLAN inside GENEVE with the hint,
+through a router that has a GENEVE socket with the hint and a tap with
+NAPI on the side the packets come from. On the base GRO puts the
+packets together there, with 24688 calls of skb_gro_receive() in 4
+seconds, but what the router hands on through a tap with the tunnel
+offloads is again frames of MTU size and no tunnel GSO frame, so I got
+no EINVAL this way either.
 
-This one I could not make matter. For a tun or tap device the type does
-not change what a frame is validated as: an IFF_TUN device has no
-header_ops->create and is L3 whatever its type, an IFF_TAP device has
-eth_header_parse_protocol() and is Ethernet whatever its type. I parked
-senders across a TUNSETLINK on each, with the device taken down and up
-around it, and the frames came out as they do with nothing racing.
+What I did see with v13 there is something else. The router completes
+the checksum of every one of those frames at ingress, 50293 of them in
+one run, since patch 10 looks one encapsulation deep and no further,
+and skb_gro_receive() is not called at all any more. For v14 a packet
+that is not GSO is followed two encapsulations deep, which is as far
+as GRO and the hint go themselves. The router then completes none of
+them, and skb_gro_receive() is called 24553 times in the 4 seconds.
 
 Showta
