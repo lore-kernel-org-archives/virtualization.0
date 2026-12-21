@@ -1,61 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797813591;
-	b=VorwDnhp+AOJFKcQuW1JAckJiJT05ZNZquzTdtNTDx7HW615N4mMAT0KqrnlGh/8E7SX
-	 HsIW25bEsXRxL4RQs4xK6ZrB2lIOvWSy3nOEqxbNZzjl0rRS1bl1wcOizdblRp/QlcNhv
-	 mBtSiQzD1Grcj7WMHnTM24HkxC1DQUNDvWJ107Ly8AxKo21Dlk9n0BlJLSeD0iwN/m14C
-	 GS11cSkpG5LDZk271vUIyYAjzdJ20I7Zfi3BIyC+4DzGBI8zEL1FDCMeEHsfYmnrs02jj
-	 fnHN7tNQOfV6RdRo3nLsh5dv4fweRK4Crxhve7zeOLmA0YmlhCATBDKBFMtarkeUzXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813591;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=zh/bU7CSXJEaybWF9gS61yM3UGm4eFEGIqZrLPKg6zA=;
-	b=ffuE2fWZXGvTG21bCkoTwAzCFr9nOsjOTn1OU6Z1w9b+C1IyiefH5lwcDx6/xH/C8b7P
-	 8ZIp4y6mE3fjvLQz59+P5BVo85TGz5erTHuHzzv9T5+40GF2KL0QFl0cb5ffkqT74pDEa
-	 2kY8UXa+GvcuiuOGiykhmao7Z1SANbnNssxfcTWVCTQcAIiNLGdXy0YqPW6odYJKgrNfn
-	 r8fvqxNHhbI5HtKuPUfLh8b5hVkbmZh5HYEU6WWn2bzrrmAgq+HlbkyQyxjzUhcl7vZ0J
-	 bQarnX28GIC2znW2/Sf9tLTtJphplC54bRgSS+9JpaCn5+7pfyMPTqP9bAjT/3Og1Yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeqaUJi4;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797815614;
+	b=DCiuoHGLuZ/Lj1WeFSyxkX+Te8lw+xPsHPK4twDjMgo9gf1uokMkEl33iqmK6p9q0dUz
+	 SB0I0LAoanb/ourYhABFxmqBKWUWdHyxXspzA5jzRMzRhYqfgz9DaV3m84Qf/zuKjFSnK
+	 aW9XQHyS+2HtLbopGj5Q2vmiozA8r0iJ0Z1tBxg2Az9rQ83Eri2xKJSTS+Fwfy1uXqm4N
+	 6NsIqUgtNwzuTCY7t8+niEzdYhnOgAihnSnMR8a9VddCLH52JU6izrCV5CbM6jphUh37p
+	 7B920Nel6jJWGjiPRpH8IF3vs0HuToTVxE39ma3GmJJfcyusipFhD7XhrKVEWj8e6oA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815614;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
+	b=NxsU1aljI4heXbArJCBI4AOFzE60RbnGz9w1oAeXkqbRCjEB7ohWgMUO7C707TDZggTt
+	 A230nJ8KVPNl3FhG+kboVAdXN5iZEpur695Cak/KKOKs/LROoL3hyhwvNHd2LO5aNcURQ
+	 0FC+WKrOGSI/K4r+kB+5hUrPhegJEMZ096feDJc/xCj+FPAZ1YvovWGdhTAuZMNnoU2ZW
+	 AbOjrW2VIri5yBGwhYrZWqaWol0PVKcIHfHquYPJGtAr7wqWfM26GoT8z1YmFgQ1kbtx1
+	 RsOff5ivmFv4EoYdtodFE6QLKJPICXLwPfEFQd9lCzwbpdVbfBev9Ym0k5HVx3UypCg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfJbAGaW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079DA606A31A;
-	Mon, 21 Dec 2026 00:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B61606A33C;
+	Mon, 21 Dec 2026 01:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FeqaUJi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D07CF1F000D9;
-	Mon, 21 Dec 2026 00:39:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YfJbAGaW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797815614;
+	b=OxMiCF7zOpju38wJBWbkk22mnuCOqGwz3XHYL7CbemnM0bhwQGsjBf60dkNzomEqsAoH
+	 ZXZR1r+6nHO48xE9gDvufXU0nUnt/KG1ZfktQNlJyK50nb6aoozMMtlLDi3hs6M6voEzz
+	 ZuS16ijK2+g/BkT+4uUfXN1AkUj1mDuT//1rqcBYr57QHTOszGJTs2hvKNP/CvuGqU8Sy
+	 m6FtvY67DC4ZV/we4PykfnlrIh+u18eEIxUeUzqR9kTCyWSQwZ7YJP6hBGW5Jo56uLUEK
+	 ZWts89gMd6RG6RlU8VS9mWykweMqTkQrUonGIyQag+rS8NucM55th4aKArSfLlFstdA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797815614;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
+	b=jj35lfPA9Q72IVxc86shwAAgBK/EJCwp5I+oOtGTR7PSJqQInBhXZjdf343pgk27kyhx
+	 oIo92zzbOslxzQHxTyB/vh/OJ9TMD8XP6ex4hKIRJHatZC+jHcHi5/MFR51wEEyh+xkkU
+	 Bls/ewi2VWmaAjrdPHJkqI6M1nk6AHXl0SKf3f5cyLuTnZOYbFUmE5HWubS2nFZ/ZM9VU
+	 2VTHWDj/vEQeuIzKHzL1ZYkUxZ+tJW4N37I8TQ47L32jECZzQX4234fPorL+/FNEsTZiI
+	 VUZjXTruQ/klfgD3YKfESIizCfYzY/nSoidU24w6qBjoxN+hoHIpFX4L9hSIZBm2qQQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 888551F000D9;
+	Mon, 21 Dec 2026 01:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813590;
-	bh=zh/bU7CSXJEaybWF9gS61yM3UGm4eFEGIqZrLPKg6zA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FeqaUJi45drJjAwsT2jsrnA+z4Pe88Dz/OslYbUKNiAeskNIZUszItUmiyUch7H7E
-	 dyirNGLhRM1sTgXL4L9Z5wp6iwMAWRls4u12+iEUMD9FP1vZPstzTKsDb2nadI6hbi
-	 WnVyL/xSdBIuBCw/fpnDP0clFEwZleouFFaUquej9mOqBIuotLmjjQoTS5H09uzjwd
-	 mM6cBTyVCJ+ZupVIP/VSGgsmhXvfP3wOGTGWWv9sqrG8fQO/EH4o0pDtXtONGXS5XS
-	 Z406YBxWv2lh5+m5/IfiA64wXg/hMGmNkUVqIRwYRbvTbSyDfjcx/mMFapT2nllo2B
-	 eDZD0n3WNwd9w==
-Subject: Re: [PATCH net v3 3/3] vsock/test: add test for SOCK_STREAM queues
- over INT_MAX
-From: netdev-bot+sashiko@kernel.org
-To: ryosuke@ikotaslabs.com
-Cc: sgarzare@redhat.com, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- arseny.krasnov@kaspersky.com, yudai@ikotaslabs.com, satoki@ikotaslabs.com,
- leonardi@redhat.com, niuxuewei.nxw@antgroup.com
-Date: Mon, 21 Dec 2026 00:39:49 +0000
-Message-ID: <179781358939.3147.17701276386241169164@kernel.org>
-In-Reply-To: <20261217001330.2669971-4-ryosuke@ikotaslabs.com>
-References: <20261217001330.2669971-4-ryosuke@ikotaslabs.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797815614;
+	bh=b9Z7xF0Ls1bOmjz7BiIEXdXWc4BjlUUUCs+cluitZ8E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=YfJbAGaWyGR4OUil2VWUl6gVVOWPkACgVk/Z9docV+hTZS8arapisAkoBxpfN6Atc
+	 SPzm0O/Eh1zxsUd5vI5lWoSRFMHgf0e9Hic3Tej0cYk6NgabzwafRNUHB8/anaKVQu
+	 rjjkImrHKHeU9hOW8ikQAwGorP/CgebfPatWdNRnmllbsIiLC0h3aTNhp4qG2hR/gn
+	 J/G3TX7yabFUzLiThBjDbsqdCWlO/mfSSNNHNyFgd+5PAUb6c1ev0iOcFX+9f15OEZ
+	 ngCHD4pXJ3GT9FlmhgAUpRsk7eMSiykIB9tAhXTC9tk8jiwMjE1lVJnu+W+QORyb3u
+	 DESpag6gspRPQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DE09B55E80;
+	Mon, 21 Dec 2026 01:13:32 +0000 (UTC)
+From: Joonho Lee via B4 Relay <devnull+mynameisjune111.gmail.com@kernel.org>
+Subject: [PATCH v36 00/16] ALSA: virtio: preserve PCM progress and recover
+ from late replies
+Date: Mon, 21 Dec 2026 10:13:21 +0900
+Message-Id: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,159 +84,122 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/5XOwW4CIRQF0F8xrIsBHswMrvofTRfAvHFoFBoYi
+ cbMvwt2URMXtst3czncK8mYPGay21xJwuKzj6Ee0L1tiJtN2CP1Yw2IYKLjnAOd/JkWnxYfaQ4
+ jTehiwXSpeTAHKhk3crBKQT+QanwnrA/uH3x8/tz5ZL/QLQ1tDWsyUptMcHOLcjxVdYqJBjwvr
+ TD7vMR0uU8sIJr01zW1ThmVqJXuNQIX7n1/NP6wdfFI2pwC8D8PqsfBaJBmVOjwyZO/nmD9S09
+ Wb+DaKgvMCqWfPPXgcfHSU9VjfOo4OuZGOz5667reACqGX6/wAQAA
+X-Change-ID: 20261113-fix-virtio-snd-recovery-final-401a48b55378
+To: Takashi Iwai <tiwai@suse.com>
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+ perex@perex.cz, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
+ xuanzhuo@linux.alibaba.com, anton.yakovlev@opensynergy.com, 
+ linux-doc@vger.kernel.org, linux-sound@vger.kernel.org, 
+ virtualization@lists.linux.dev, Joonho Lee <mynameisjune111@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797815610; l=4611;
+ i=mynameisjune111@gmail.com; s=default; h=from:subject:message-id;
+ bh=bbeqxDrO52CBrdtO15wvIqQe5+hya3siZcvwD6oJcs8=;
+ b=F7HNqccj9sh0z5i6ZzdP3i4YbCoKrURPE2AAY91HsMYQeUtwUJV8Dj5KUg3O3LiHkphKnLZq3
+ AVcsBN/kf5hDR7fcAdq8nGf2hpBUu0lHy5+1NB7I+pEFyN/lT0u/dsd
+X-Developer-Key: i=mynameisjune111@gmail.com; a=ed25519;
+ pk=wqkZdvfcC8g8fDi6f0Y58LlaXIo+ubf6Y/9Lr9yhshc=
+X-Endpoint-Received: by B4 Relay for mynameisjune111@gmail.com/default with
+ auth_id=1508
+X-Original-From: Joonho Lee <mynameisjune111@gmail.com>
+Reply-To: mynameisjune111@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Takashi and all,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+This revision uses the existing IOCTL1_RESET operation and takes the
+proc software parameter snapshot under the stream lock. Thanks for
+suggesting both changes.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patches 1-6 cover PCM core changes. Patch 7 adds a virtqueue mapping
+option for drivers that initialize device-writable buffers. Patches
+8-13 address ACK failures, queue lifetime and timeout handling. Patch
+14 ties PCM recovery to the lifetime of each request. Patch 15 isolates
+the capture pause workaround and patch 16 documents the settings.
 
-- [Medium] In tools/testing/vsock/vsock_test.c, the test gates on cgroup
-  memory limits that the queued data is never charged against.
-- [Low] In check_large_queue() (tools/testing/vsock/vsock_test.c), the
-  per-batch recheck `memory_available(QUEUE_MEMORY_MIN - sent)` (line…
+Compared with v35, RX copies now run outside the queue and stream
+locks. A stream that runs out of descriptors keeps its place in the
+refill queue. Playback RESET can still return -EBUSY while the device
+owns requests. The driver waits for late replies within a bounded
+window. A device that never replies still needs a rebind.
 
---
+On Apple VZ, STOP followed by START could leave capture running without
+returning buffers. Detected guests now release on pause and prepare on
+resume. The status layout is a separate option.
 
-vsock/test: add test for SOCK_STREAM queues over INT_MAX
+I built each step on arm64 and tested with QEMU under KASAN and
+lockdep. With a stale waiter on an empty RX queue, v35 submitted no
+requests. This version submitted 16 and both readers finished. I also
+forced the second playback START to fail during linked drain. The first
+stream stopped and a second drain on the same handles succeeded after
+prepare.
 
-This adds a vsock_test case that queues INT_MAX + 2 bytes on a client
-loopback SOCK_STREAM socket. It then checks MSG_PEEK and the SIOCINQ
-saturation behavior. The test is gated on /proc/meminfo and cgroup
-memory limits. The patch also adds an optional run callback to struct
-test_case so both sides can report a skip.
+On Apple VZ I tested a USB microphone at 48 kHz with packed capture
+status enabled. Both read and mmap capture resumed after pause and
+worked after reopening. The status setting must match the backend when
+it returns a short buffer. I tested the NOMMU code path on arm64 and
+forced SWIOTLB with split and packed rings. I haven't tested native
+NOMMU or non-coherent hardware.
 
-> diff --git a/tools/testing/vsock/vsock_test.c b/tools/testing/vsock/vsock_test.c
-> index 10b9074fb87f7..8ac8cd2fcf038 100644
-> --- a/tools/testing/vsock/vsock_test.c
-> +++ b/tools/testing/vsock/vsock_test.c
+Sashiko flagged several of the v35 issues. I used OpenAI Codex to
+review those reports, revise the PCM and virtqueue code, run regression
+tests and draft the series. The linked failure and stale waiter tests
+used instrumented kernels. I did not reproduce every timing report on
+hardware.
 
-[ ... ]
+Thanks, Joonho
 
-> @@ -2694,6 +2698,372 @@ static void test_so_inq_validation_client(const struct test_opts *opts)
->  	close(fd);
->  }
->  
-> +/* Allow another GiB for skb overhead and other allocations. */
-> +#define QUEUE_MEMORY_MIN	(3ULL << 30)
-> +#define QUEUE_BATCH		(32U << 20)
+---
+Joonho Lee (16):
+      ALSA: pcm: snapshot software parameters under the stream lock
+      ALSA: pcm: preserve pending sync_stop requests during cleanup
+      ALSA: pcm: report partial progress without ticking the timer
+      ALSA: pcm: let IOCTL1_RESET finish the pointer rebase
+      ALSA: pcm: handle a rejected playback START during drain
+      ALSA: pcm: allow indirect playback to reuse a pointer snapshot
+      virtio_ring: allow bidirectional DMA for writable buffers
+      ALSA: virtio: propagate playback submission failures through ACK
+      ALSA: virtio: recover PCM state after a failed start
+      ALSA: virtio: retain queued messages through device reset
+      ALSA: virtio: validate PCM transfer bounds and retain MMU pages
+      ALSA: virtio: retain control payloads until completion
+      ALSA: virtio: keep control timeouts finite
+      ALSA: virtio: serialize PCM recovery and account for returned audio
+      ALSA: virtio: reprepare capture on resume for Apple VZ
+      docs: describe virtio-sound capture and reset policies
 
-[ ... ]
+ Documentation/admin-guide/kernel-parameters.txt |   14 +
+ Documentation/sound/alsa-configuration.rst      |   48 +
+ drivers/virtio/virtio_ring.c                    |   34 +-
+ include/linux/virtio.h                          |    2 +
+ include/sound/pcm-indirect.h                    |   24 +-
+ include/sound/pcm.h                             |   27 +-
+ sound/core/oss/pcm_oss.c                        |    2 +-
+ sound/core/pcm.c                                |   34 +-
+ sound/core/pcm_lib.c                            |   78 +-
+ sound/core/pcm_native.c                         |  109 +-
+ sound/virtio/virtio_card.c                      |  179 +-
+ sound/virtio/virtio_card.h                      |   26 +
+ sound/virtio/virtio_ctl_msg.c                   |  461 ++++-
+ sound/virtio/virtio_ctl_msg.h                   |   41 +-
+ sound/virtio/virtio_kctl.c                      |  109 +-
+ sound/virtio/virtio_pcm.c                       |  147 +-
+ sound/virtio/virtio_pcm.h                       |  210 +-
+ sound/virtio/virtio_pcm_msg.c                   | 1026 +++++++++-
+ sound/virtio/virtio_pcm_ops.c                   | 2314 +++++++++++++++++++++--
+ 19 files changed, 4497 insertions(+), 388 deletions(-)
+---
+base-commit: efcfa2959d6236d42e12f37349d456c92d97c15e
+change-id: 20261113-fix-virtio-snd-recovery-final-401a48b55378
 
-> +static bool check_large_queue(int tx, int rx)
-> +{
-> +	static const char buf[60 * 1024] = { 'A', 'B', 'C' };
-> +	const unsigned int before = INT_MAX - 1;
-> +	unsigned int sent = 0;
+Best regards,
+--  
+Joonho Lee <mynameisjune111@gmail.com>
 
-[ ... ]
 
-> +	while (sent < before) {
-> +		unsigned int goal = sent + min(before - sent, QUEUE_BATCH);
-> +
-> +		if (!memory_available(QUEUE_MEMORY_MIN - sent)) {
-> +			fprintf(stderr, "Cannot confirm enough memory\n");
-> +			return false;
-> +		}
-
-[Severity: Low]
-Does this recheck account for the kernel memory used for each queued
-byte?
-
-The requirement goes down only by the number of payload bytes sent.
-Each 60 KiB send becomes a virtio_transport_alloc_skb() skb with frag
-pages, a kmalloc'd head and a struct sk_buff. These skbs are at or
-above MAX_COLLAPSE_LEN, so the receiver's collapse path does not merge
-them. They all stay queued until close.
-
-After s bytes are sent, MemAvailable has dropped by roughly k * s with
-k > 1, but the requirement has dropped only by s. The QUEUE_MEMORY_MIN
-comment sets aside an extra GiB for skb overhead, but this formula
-never lets that margin be used. The full GiB has to be available at
-every batch.
-
-Say MemAvailable or LowFree starts just above 3 GiB, or other activity
-lowers MemAvailable during the fill. Could a later batch then fail this
-check and print "Cannot confirm enough memory" after up to about 2 GiB
-has already been queued?
-
-The README added by this patch says:
-
-    It skips if loopback or SIOCINQ is
-    unavailable or if the client cannot confirm 3 GiB of available memory
-    before filling the queue.
-
-Should it also say that the skip can happen partway through the fill?
-
-[ ... ]
-
-> +static bool cgroup_matches(const char *root, const char *dir, bool v2)
-> +{
-
-[ ... ]
-
-> +	f = cgroup_file(root, v2 ? "cgroup.type" : "cgroup.sane_behavior");
-> +	if (f) {
-> +		fclose(f);
-> +		if (v2)
-> +			return false;
-> +	} else if (!v2 || errno != ENOENT) {
-> +		return false;
-> +	}
-
-[ ... ]
-
-> +static bool cgroup_has_room(const char *dir, bool v2, unsigned long long needed)
-> +{
-
-[ ... ]
-
-> +	return !ret && limit >= usage && limit - usage >= needed;
-> +}
-
-[Severity: Medium]
-Is the queued data ever charged to the memcg that this function checks?
-
-virtio_transport_alloc_skb() allocates each TX skb with:
-
-    skb = virtio_vsock_alloc_skb(skb_len, GFP_KERNEL);
-
-There is no __GFP_ACCOUNT here. vsock_loopback_work() passes that same
-skb to virtio_transport_recv_pkt(), which puts it on the receiver's
-rx_queue.
-
-Nothing in net/vmw_vsock calls sk_mem_charge(), sk_rmem_schedule() or
-skb_set_owner_r(), and nothing touches sk_memcg. The only ownership
-taken is skb_set_owner_w(), which counts against sk_wmem_alloc and not
-the memcg.
-
-If that is right, memory.current does not grow while the 2 GiB fills,
-and memory.max or memory.high cannot limit it. The commit message says
-the client checks for "3 GiB of headroom, including visible cgroup
-limits". The cgroup part of that check does not seem to protect
-against anything.
-
-The cgroup check can still make the test skip on systems that have
-plenty of global memory.
-
-First, a memory.max or memory.high below about 3 GiB in the test's
-cgroup or any ancestor causes a skip. CI runners, systemd slices and
-containers often have limits like this.
-
-Second, under a private cgroup namespace, the cgroup2 mount root is a
-non-root cgroup, so it has a cgroup.type file. This is the default for
-cgroup v2 containers. cgroup_matches() then returns false in the check
-quoted above, so no mount matches. cgroup_available() returns false,
-and the test always skips, even with no memory limit set.
-
-The real exhaustion risk here is global kernel memory that no memcg
-accounts for. Would the MemAvailable and LowFree check in
-memory_available() be enough on its own?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217001330.2669971-1-ryosuke%40ikotaslabs.com
