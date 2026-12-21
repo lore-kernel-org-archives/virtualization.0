@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816755;
-	b=MEi0DkEsoFWlIQUOlt5pcTS5vekg3f11Jr/EK26TNN2xAH4niQF4e0bytOZal3HybRMC
-	 VvjM1vakIg9mg/tZqiBLXkKiOyLwbvIZx4IYI5FYSHyt27kPMNYK//JPl7kdzJUTlrp+6
-	 GY66b0fY/4ZD7ZWdKvL5q+fgqoLkoL3ly5CQJjpNHxpmEffEdNYNJItCY4wgjubxjSnyi
-	 Fgh+Qohf62eXiCRR1VzV4u2HpUeZh1LmM4cgjtyjUkrqTjQVOP6z07RaAcqS3xNLij/UI
-	 sutTOeF3q9raYjkaYdiBYAzHl4O/XoA9fhY4LFpjQEMt3SUuAMrusvbabwOO2S3Obwg==
+	t=1797817138;
+	b=eP+z6bWr041fUzn/4/eXVRX1ZfUgx1624g7ZzXcMexFSfoEzI4NC3sZB+sxlOx+R6xBp
+	 5xrHnedukIMboDiEeoWtIHlbIhsN5aRlLpX8zuAvDyPWRbagEGBgqdc8yqA7KZfdc/ase
+	 Pdq32BhgICmjUwKbiv+syHTV6UhaneS84zT+cna1dJdfsN8ngSQNuzQSw4IeAFDrmo9LF
+	 T2A5BHT8cgjwC4j112k3e2jy1t/OwmlNs8MJXnLKBPzmrJzF80RDSt8C8TSiXCjjPQMBL
+	 O2J1TK02X656xwmQ4/VpXDqhFAG5lcSm6pjofF2eCB0c80jqEwasQERkLm5X3jBCrZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797817138;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RQFMiled1q1fE6/QWQvu/Io+Vtkbxl4V6dKDytxdnm0=;
-	b=aCkm9nlVQS6Ea19f4xEsj8x9nVEDjr8M4OdND652nkoGU0ITXTvR0qmX/sh8LKmthNqo
-	 lJXBJGDRIfPNceFp3ALWMs5pcysN6/0nIOQL8DpB8DJVzA7T4SidxefsiLO4uzzQswVJK
-	 q3mb3lB9LlIeIvRZJxbJHMCVosL0eI2V/ecP6j1uGtDA9I5cKlvGQzjluDqMArcpLtFP1
-	 JWMdxw1WqnhZnnLY7ji2YpJ0cNzv8jQakCm4y+keHq/a/ZZmA2K6Sb9PCQtztj2Ui1oEr
-	 lhM+7Cp21E3SXEn/NrTWJQ4moqnm0SP47powoY/tmLs6pMIxhdre2qhYsaFLaoDN+zw==
+	bh=PQS5qHtxyI0DA/nxqa56ZStYB870d2L5qNNaCXbD+oA=;
+	b=GETM5balfL8Hm6GnZp4zQVFANmlPfHZFX5lYwyeLhQ3fxRs3oyKIgmYAp2+Jy14/eJYi
+	 N9lnmBeQP/xNo7fXZaEc0qkgPWrlPe3K1qDR5+C3VDIAWsMZN3Aj+kV398wsZv4vsDT+w
+	 Pulh9o8c7T/o3VJfaeLlTuhB5t0E+dKq+fKSYaYQhk2zHbl8JoyGz3xsj+AoSEthACttq
+	 zXFltup9nsrfCbb8nYUANOVUmEquO4QXCMNlIustMfKriabSPVU7jlnMmcgDpK0EtHpir
+	 d17TPTP06/i8fotto5nHE6Xk2OL+T+5/7kG6ZTNOILPF49HikL4ASKDgMLufdXS21MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHbT0d7H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M98nh3jB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870C0606A31A;
-	Mon, 21 Dec 2026 01:32:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DFE606A31A;
+	Mon, 21 Dec 2026 01:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHbT0d7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7BE61F000D9;
-	Mon, 21 Dec 2026 01:32:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M98nh3jB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95B451F000D9;
+	Mon, 21 Dec 2026 01:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797816755;
-	bh=RQFMiled1q1fE6/QWQvu/Io+Vtkbxl4V6dKDytxdnm0=;
+	s=k20260515; t=1797817137;
+	bh=PQS5qHtxyI0DA/nxqa56ZStYB870d2L5qNNaCXbD+oA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kHbT0d7HgnbiyhMM12Emf14mC0IAH+6yXjZgJ+Fnmm23fkixbOW325fORL0SxOHZw
-	 9O+88oAuNB56DYsPcOlQRTwaRcc/vMsg+gyZRXuY535ZJt6utaddw17xKoK5xQ2hVd
-	 9xwf6kyp85oQvaQugXiQyV1yfpRaIi5z34PRsB4FSFd2ctJ3sHoSpnuPrXAhQ3FjoV
-	 aQrxM4wOEXNB+IraUXHQM6j/0e/P7eGGjoBucEHvQDXVq54oMJ1cRtieOr6EndEYqM
-	 fnvwGb57r1pBo3gpfYwg0A383Q0MQjVlGO8aNiPuYByywu+U5sV+d3MMga/N+3HpSG
-	 t3bBSrz4EWvJA==
-Message-ID: <sashiko-outbox-280819@kernel.org>
+	b=M98nh3jBmYOApKdZgfE+fK6Df2aJyXsoi1y7jmPkOJCcamGgxywYmX6P1SDckfUO5
+	 glJG8KN/+unqQILWGJyDMC/CYD/YfSOl3QybObInHtXybY1ylIl/Iju0uyJgh5ZRC3
+	 qFEX5BGGvYvpabWiYZTUxU1w3tt0Wa4i22OoRCWsiCoB2o0hEAV1T+8H98VM6WPI56
+	 +ENmeSQ6FaNazMSThMOkItZgLR877wBWWI+JMBe/Uru5tlY7cOw1VOrpcvtmvFM33m
+	 SsnP6FzTegDcd/TIaD2pxq7ZVKXCy15Fwtn0g/rbsHry7vIGUxN6SK1wZRhps/ZUKW
+	 MD1SCpKgCyLKg==
+Message-ID: <sashiko-outbox-280834@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v36 03/16] ALSA: pcm: report partial progress without
- ticking the timer
+Subject: Re: [PATCH v36 12/16] ALSA: virtio: retain control payloads until
+ completion
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Joonho Lee" <mynameisjune111@gmail.com>
 Cc: linux-sound@vger.kernel.org, virtualization@lists.linux.dev, "Michael S.
  Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-3-7d78a4654466@gmail.com>
+In-Reply-To: <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
 References: <20261221-fix-virtio-snd-recovery-final-v36-0-7d78a4654466@gmail.com>
- <20261221-fix-virtio-snd-recovery-final-v36-3-7d78a4654466@gmail.com>
+ <20261221-fix-virtio-snd-recovery-final-v36-12-7d78a4654466@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,130 +62,85 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 01:32:34 +0000
+Date: Mon, 21 Dec 2026 01:38:57 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] ALSA: pcm: capture DRAINING skips no_delta_check in
-  snd_pcm_update_hw_ptr0()
-- [Medium] ALSA: pcm: capture DRAINING lifecycle drops post-STOP
-  transfers
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] ALSA: virtio: virtsnd_ctl_msg_alloc() inflates page order for
+  large payloads
 --
 
-commit e86f1a08f6624e3a0c62a8fa87497ed98ade1225
+commit dc3fd146616f14cefad0f0a9ba9b304d87294d3a
 Author: Joonho Lee <mynameisjune111@gmail.com>
 
-ALSA: pcm: report partial progress without ticking the timer
+ALSA: virtio: retain control payloads until completion
 
-This commit adds snd_pcm_progress_under_stream_lock() so drivers can
-update the PCM pointer and wake readers for partial-period transfers
-without counting an elapsed period, and adjusts capture draining handling
-in snd_pcm_update_state(), snd_pcm_update_hw_ptr0(), and
-__snd_pcm_lib_xfer() to allow reporting a final capture tail after stop.
+This commit moves control request and response payload storage into
+struct virtio_snd_msg so the buffers remain valid if a waiter times out
+before the device completes the descriptor, and updates the mixer and
+PCM callers to use the message-owned buffers.
 
-> diff --git a/sound/core/pcm_lib.c b/sound/core/pcm_lib.c
-> index 6ffa350668cd8..831a675511eed 100644
-> --- a/sound/core/pcm_lib.c
-> +++ b/sound/core/pcm_lib.c
-
-[ ... ]
-
-> @@ -375,7 +381,9 @@ static int snd_pcm_update_hw_ptr0(struct snd_pcm_subs=
-tream *substream,
->  	if (delta < 0)
->  		delta +=3D runtime->boundary;
-> =20
-> -	if (runtime->no_period_wakeup) {
-> +	if (runtime->no_period_wakeup &&
-> +	    !(substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE &&
-> +	      runtime->state =3D=3D SNDRV_PCM_STATE_DRAINING)) {
->  		snd_pcm_sframes_t xrun_threshold;
->  		/*
->  		 * Without regular period interrupts, we have to check
-
-[Severity: Medium]
-Does excluding capture draining on the outer no_period_wakeup check cause
-no_period_wakeup streams to skip goto no_delta_check and fall through to
-the period-interrupt sanity checks?
-
-Without period wakeups, delta can legitimately exceed 1.5 periods, which
-triggers false "Lost interrupts?" diagnostics in hw_ptr_error() during
-capture draining.
-
-Falling through here also runs XRUN_DEBUG_JIFFIESCHECK on stopped capture
-streams in SNDRV_PCM_STATE_DRAINING (and on non-SNDRV_PCM_INFO_BATCH
-devices without no_period_wakeup).  Because snd_pcm_drain() updates
-runtime->hw_ptr_jiffies right before stopping capture hardware, a buffered
-tail reported shortly after stop has a small jdelta, causing the check to
-rewrite new_hw_ptr in whole period_size steps and drop the final tail
-frames.
-
-Jumping directly to no_delta_check for capture SNDRV_PCM_STATE_DRAINING
-would avoid both problems.
+> diff --git a/sound/virtio/virtio_ctl_msg.c b/sound/virtio/virtio_ctl_msg.c
+> index 6093298cdf5ac..07df43f923f55 100644
+> --- a/sound/virtio/virtio_ctl_msg.c
+> +++ b/sound/virtio/virtio_ctl_msg.c
 
 [ ... ]
 
-> @@ -1920,6 +1928,31 @@ void snd_pcm_period_elapsed_under_stream_lock(stru=
-ct snd_pcm_substream *substrea
->  }
->  EXPORT_SYMBOL(snd_pcm_period_elapsed_under_stream_lock);
+> @@ -85,20 +161,85 @@ void *virtsnd_ctl_msg_response(struct virtio_snd_msg=
+ *msg)
+>  struct virtio_snd_msg *virtsnd_ctl_msg_alloc(size_t request_size,
+> -					     size_t response_size, gfp_t gfp)
+> +					     size_t response_size,
+> +					     size_t request_data_size,
+> +					     size_t response_data_size,
+> +					     gfp_t gfp)
+>  {
+
+[ ... ]
+
+> +	/* Reserve prefix alignment slack before the first DMA region. */
+> +	dma_buffer_size =3D alignment - 1;
+> +	for (i =3D 0; i < ARRAY_SIZE(sizes); ++i) {
+> +		if (!sizes[i])
+> +			continue;
+> +
+> +		padding =3D sizes[i] % alignment;
+> +		aligned_size =3D sizes[i];
+> +		if (padding &&
+> +		    check_add_overflow(aligned_size, alignment - padding,
+> +				       &aligned_size))
+> +			return NULL;
+> +
+> +		if (check_add_overflow(dma_buffer_size, aligned_size,
+> +				       &dma_buffer_size))
+> +			return NULL;
+> +	}
 > =20
-> +/**
-> + * snd_pcm_progress_under_stream_lock - Report progress without a period=
- IRQ
-> + * @substream: PCM substream
-> + *
-> + * Context: PCM stream lock held, with no driver pointer or trigger lock=
-s held.
-> + * Updates the pointer and wakes readers for partial-period transfers. C=
-apture
-> + * streams may report their final tail while DRAINING. Unlike a period
-> + * notification, this does not imply an elapsed period or tick the PCM t=
-imer.
-> + * The same pointer, trigger and timestamp callbacks may be invoked.
-> + * Drivers must serialize buffer replacement against this notification.
-> + */
-> +void snd_pcm_progress_under_stream_lock(struct snd_pcm_substream *substr=
-eam)
-> +{
-> +	if (PCM_RUNTIME_CHECK(substream))
-> +		return;
-> +	if (!snd_pcm_running(substream) &&
-> +	    !(substream->stream =3D=3D SNDRV_PCM_STREAM_CAPTURE &&
-> +	      substream->runtime->state =3D=3D SNDRV_PCM_STATE_DRAINING))
-> +		return;
-> +	snd_pcm_update_hw_ptr(substream);
-> +	snd_kill_fasync(substream->runtime->fasync, SIGIO, POLL_IN);
-> +}
-> +EXPORT_SYMBOL_GPL(snd_pcm_progress_under_stream_lock);
+> -	msg =3D kzalloc(sizeof(*msg) + request_size + response_size, gfp);
+> +	msg =3D kzalloc(sizeof(*msg), gfp);
+>  	if (!msg)
+>  		return NULL;
+> =20
+> -	sg_init_one(&msg->sg_request, (u8 *)msg + sizeof(*msg), request_size);
+> -	sg_init_one(&msg->sg_response, (u8 *)msg + sizeof(*msg) + request_size,
+> -		    response_size);
+> +	msg->dma_buffer =3D kzalloc(dma_buffer_size, gfp);
 
-[Severity: Medium]
-Can snd_pcm_progress_under_stream_lock() still drop a post-stop capture
-tail because of how capture draining transitions to SNDRV_PCM_STATE_SETUP?
+[Severity: Low]
+Does packing the alignment slack and headers into the same kzalloc() as
+the data payload inflate the page order for power-of-2 payloads?
 
-sound/core/pcm_native.c:snd_pcm_do_drain_init() {
-    ...
-			new_state =3D snd_pcm_capture_avail(runtime) > 0 ?
-				SNDRV_PCM_STATE_DRAINING : SNDRV_PCM_STATE_SETUP;
-			snd_pcm_do_stop(substream, new_state);
-			snd_pcm_post_stop(substream, new_state);
-    ...
-}
+virtsnd_kctl_tlv_op() previously allocated the TLV buffer on its own
+with kzalloc(size, GFP_KERNEL).  With the combined dma_buffer, a 4 KiB
+payload jumps from order-0 to order-1 (8 KiB), and a 32 KiB payload
+jumps from order-3 to order-4 (64 KiB, above PAGE_ALLOC_COSTLY_ORDER).
 
-When userspace has already read all completed periods before calling
-SNDRV_PCM_IOCTL_DRAIN, snd_pcm_capture_avail() is 0 while a partial-period
-transfer is still in flight.  snd_pcm_do_drain_init() then transitions the
-stream straight to SNDRV_PCM_STATE_SETUP under the stream lock, so the
-state check in snd_pcm_progress_under_stream_lock() silently discards the
-final short transfer when the driver reports it.
-
-Even when pre-stop frames are buffered so the stream enters
-SNDRV_PCM_STATE_DRAINING, __snd_pcm_lib_xfer() does not poll
-ops->pointer() in capture draining and calls snd_pcm_drain_done() as soon
-as those frames are read, racing with and dropping a pending post-stop
-tail.  do_pcm_hwsync() and snd_pcm_status64() also still skip
-snd_pcm_update_hw_ptr() in capture draining.
+This doubles contiguous physical memory usage for power-of-2 payloads
+of at least PAGE_SIZE and increases -ENOMEM risk under memory
+fragmentation.  Allocating the variable-size data payload separately
+from the small request and response headers would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-fix-virtio=
--snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D3
+-snd-recovery-final-v36-0-7d78a4654466@gmail.com?part=3D12
