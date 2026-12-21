@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868311;
-	b=d3DRZP1Yal9CSnvEMf8vv9+pDdpPpQHP+kT6azx6fH9F6Td5SqZESLB3qaxIntKJZnps
-	 7gzUPVS9B4qTp1EYwFnktUJhd5ZxbWXy3k6aZ18AdcX6X/WHVZoqYAIegTwe4an84B5sN
-	 qeys74FMt1bBfRYmUvWtZlbWk2yqgCz5uqFLjgs/ljT0Afr4J1LDzmKT5x06CbT9sMvrk
-	 I9qCak9k7LsV0d/DnmWYo+8CoJd2msaP1b98n3AlEjLjBK20+lhbmUtQiFRo879hSDQJl
-	 MIdthEG2svEp/aggddTa9AP72vffWTpRuh07DvcC40yT3bmKHI6drgSjwGLlYhCbBDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868311;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797868313;
+	b=XDeNe+3N5acEMppb3DyNHAXD4xX06H2eyeUhQdnuzyqaucpyf2/D3GYI0ss0F7E1g2U+
+	 I5EJkkzj6mjSlbxDee6NVTRa+fcdmbQdoiiuzH+pzxqB27t4gY+XLgn8qW5uIuqRQKKVv
+	 2KlZlaNY1gNZmSEZCkcCty9+rGbWYynDFM2eKqsh31tDS+RyDBtk5O4vpkB3ZrkH72tGO
+	 RC9tHyij5fr+JHkELf8zNCsY5ctDmSPutri3pfmYujUDFFOp9yo7J1s2+9V8vOahPPj6I
+	 mlZyaKBE3b1HElprufAkqrd8DFiPMl2M2LBFYzpKPqUyxBIgSf9WRjOCcSAvab62njg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868313;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
-	b=30Y0KRXY+yFNNnBGurO/S2T3ABbveYvo7CuRiUHsLPKz8iPMkatA0rqr93matwT/0ZCE
-	 A/9bZ5GF6/3Jyop7zBSRnW8dbU/+NDAJBDUjZp/KEkAhehOwMnvpfVr/nT8u5TCLQWAQL
-	 aqMAb1u55rsSOsq32MnzeWVg+o4pGFPvT3OFMVpHyWIoTesPXT4ocpFlbH+Vb6RCijFOe
-	 RVWe26xiVMTX2kDwcY1lTs3uSEfqWDIMYRWud+LVGlUdr0Q0Ev0rMi/MvP1xum6gFdJ2x
-	 +YoNXp3rMoUsZiVtlK6NVBHkHwiQpOl4liJrU+13Tt4PSl0FeAZ9HK0/om29E4rOkAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=2geYORg6nGALsq/e75/s39MaIN7fPxnDNExy23+sFAg=;
+	b=2eIseu/vTNI9jkNVMc0CXI2WMTBWXhWdzs4JVurK14n60hv6gVWt+sOKVFieph4f3jxE
+	 YNRHvMWmmYZQrWzdZITPaP/n2noJtwRHlv/APG+6jevKJH+SWjF603y/+VW1wcq08Ljo6
+	 Q/+a8CTdb/0Ev6vthoBzg88K1AddoE3F3H8pVlKot8EVCX2R7Z0pcKucMQGH/2RJbZatj
+	 MpeERhTqXsnNqXpTAHsQNcii2iCAxyJBFA1FcN+nIlhWNLPRUic8e2fuhN/nUrcOUhzbc
+	 12fa8B4d4YUqPSqfHdQHg3W5tVxHoRjTYi78rDANmw/eUhyWKMbX3e2JbTHVvrlRrfQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cfhbkuEw;
-	arc=none smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBWFRLSP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A726606A334
-	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 15:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A726606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF863606A682
+	for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 15:51:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF863606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cfhbkuEw
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86653b3fa1aso666560a34.2
-        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 07:51:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WBWFRLSP
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ace304021eso45416591fa.2
+        for <virtualization@lists.linux.dev>; Mon, 21 Dec 2026 07:51:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797868311; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Jg8W/jQ21/vFoquXqb03oRAHt0uDcuxl/PV6ej8mi1ihXHTt0Kd/WIFxR+FieJEJyf
+         4W5YeoSL9RyTK5BQ93w96qypH58EIEA8oiGpAyNi3p47LjS2mXksFUorheQkbLWqqdEb
+         viaBETVZU+dKArYIFlGQCRyIX1yulpg0EX1YHAf9pOB4JP4OHdxpReWGMsXA+7kU3qXF
+         wO4va06zS+YsSqqsUxlJeqM8trDaLxAGZVutZSYV3HSgyqPqUlqFpmI68THS037JX/IK
+         z/HTqN1Hv9R8qkxADeP/sKVNUvkMh2zLL8OO0y+h5yDkqrdajnJUcOqxnFCvwRbvVMkq
+         m5AQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=2geYORg6nGALsq/e75/s39MaIN7fPxnDNExy23+sFAg=;
+        fh=NshqM+q8O7e+iC3GN6k95bfhJYJ/txt4UHeHqNXRDUM=;
+        b=REZgAsQ0Pe3at3HyZ3STVw5qIFBHXLZJ3XgfRsvGW3fGqZkbID46likzT9M6MVk3iH
+         5+TuQMrIVuUrrj57e7RCwS/F3VcXyUeCxerXvlzY/kFXbFLmqA3NDvzcb+9fVMnt3+X9
+         s1dsqKOc24aSh/iwRicwaUdLxGhVMAoEH1aEKzfGTNXRqcrlcC3Pj1OgRgi0/i+d7hid
+         xUTYGsXhgFL6B/cvVYT+K6UB98nPTtieyz2Qxkfb69WAxgT8WTKnh1EXzYxUO5Rr0VGP
+         E3LGnLnB3Wtbj7c6csp/tpnsQjhC+zF7uQHi2+ZgpZmb+xOnl6T8aq5KiWiQBMflzZVQ
+         FXzg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797868310; x=1798473110; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
-        b=cfhbkuEwLhN1NbvZ5tWKib7KW+PbgscgdincAe42w+tehxEXPyBDyFrjr1UC445sFN
-         63N/GTpTyatDJXdDWpK+DmPXKD7/fF9jWSGFojCcyxcy6Pty7pOAXkEjF9Kc4RAj19Yc
-         ryrdw2IwfmCKTXI66Pg28od/d4jO112Y0/zM/q5C0D2okP9NNrxSYhBqsb3YaU4xAljU
-         OwOimNwrvbjLdj5ichEyirYfQL0A8ZgaCErcHpY8cwtkbXnYRou5Rx8G5+TIEt3wD06q
-         i5IT6Am8YvxMduOYEkE9StbfXapFi7qTZppywID0mqivH5AwuLUWtx5hKNl1g+Y9lVWP
-         ewbQ==
+        d=gmail.com; s=20260707; t=1797868311; x=1798473111; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2geYORg6nGALsq/e75/s39MaIN7fPxnDNExy23+sFAg=;
+        b=WBWFRLSPfuqh7RITjj+OyFhw7xaYKjGPh2DS3McQ7BK66eHse3tYukSOtEEY8EMcf8
+         jxMZ1jzQldcgwWlFY6ohz+znQmPgsVYrEznPFWSahVbZ33IVupU4r4UiAgzrh47zRwAL
+         J/MueAmICW2O4O3Dmfp79zt4ttyQ9PmU2OfdpAtGNoWHMc4mta5ZnueR56iEwgEAa2M+
+         j4K7fagOEAU1t/CMnJUFABP8ImD5iDzhMP4e6EX4GRmnGzKeNT92FRVCcagN9YwTlSsW
+         /I8cpZTD0daolJNIyiQ7uqy2z60MQhqJB+NxVfKtnaRAgiQ2TOl39bXF81zjvugf/AWb
+         4Vkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868310; x=1798473110;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
-        b=oyJnRLiL8QfRQVeP3D4FwY2df07uuqczV2JIGlmzO5q9oTbU94FDrMckEXm+ptiCem
-         gi+wUP1Nb7uv1iCArEJNykvI4SkDnQJNWsUr66UBtwIoDMBI1xzspjo95txvQ5n5hdw0
-         IFxfR1nQhj1PCFuYh0cT4VPGzsGAsMvAxlrUxy0CUhf7eqOhjb6ZiYD3XWqkZqy6aWJ3
-         HuymGDXKANS2VUGKPJ3yzrd604x/f0iEIs1vXDNEpEf7O6j6BunJY6wqSr+q3hOqxaWw
-         SOk0ZNA5c6IpieifP6hJNsDaK94hqwO/vlwp2LSnK8uFxt+cRyP3usNusXfMlseHmNnm
-         eX2A==
-X-Forwarded-Encrypted: i=1; AL+hErEStJRDPJl61O/fhCCPmn6zbVt3fBoSfjxbfnGu+lMEXmBXb6n3K4Ar3fU0GyQCfg3mrekQzzEPb+VG9vrS3w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHaKp4FIaYA5bHWwf3Qm0Gp2b2w6vvIyvNvP5va527PZy43FpUX
-	gw0JO4uMUVz16yd2PFywYkUEyn/Q6aeywvBoKE+Xm2t9kpPHPNgBdqj3
-X-Gm-Gg: AZFdTZdrahbmtd5dpEHWQQJG4kPtzl7QlftBolUSjMdZkFPOyRQV539AYY5wxeIMgVW
-	7JC4xASvgKOE2rFBP0MrxJieLo2fEMdWE98MYTaawbpPz9gNT3J2viMXDUxOuDhXANJSGwmmNFx
-	2L1aGn4K9CQk5aRzKhxiSMqvzgWRp8HXcdFiYIgLWDQqFvgEFtzU6aCI1K6ngCWIHvTQVfAicG3
-	pm0iO1hueEMYZhHaRM3RaBbmaPUxxaGzlbQD8HIDcpXcxL9oogkPvtIvJsMT9i7lhjlxHOxJ0vr
-	PNkRVUhsSITcsICdc7+w/bIqj3PADFW3dJQzTxtGAURw0icArW1h5Jazwg0OwSpmoJlyAHb+1Vi
-	COSu7JEZbeIjnq/sSCvEGYMG8ZSHeM9waIpKOyW0ullZgwAx3RnhAuqyrSppvVgsrTU4q3DM5E+
-	+x4YJ/p3hmYQxDY/9U7dwrtLWEG/VYtEl5Vr/w3qcprzTS2BdZYpf/kBm5h0ZoidUdIymSfQjfR
-	tYGPOuU3M7Jbru1ygdUu1fBxYBwkojbeo3tDXodJI4nIX69RyJEWSVrvvJ5COy1JjKwT2RSNCK3
-	z0r0TCf3Y/qh/S8qFZMxA3vFpAlP4L7M2Dx0ra6hppxLRUOvlaflcdA3HflaxAhLcwtIjIn5VHu
-	Wqt6mNEm93/qxJ/8YTFW/Lt6YsscxXJcqRqDCkIBD6Dv0NM4iZXTXibp+W6zFktk3hIRnRT4uYM
-	01uITIWoOARnCm
-X-Received: by 2002:a05:6830:448e:b0:864:5160:dfac with SMTP id 46e09a7af769-8664e538f0bmr5784705a34.3.1797868309959;
-        Mon, 21 Dec 2026 07:51:49 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm7129126a34.2.2026.12.21.07.51.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:51:49 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Gonglei <arei.gonglei@huawei.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	wangyangxin <wangyangxin1@huawei.com>,
-	virtualization@lists.linux.dev,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/2] crypto: virtio - Stop done_work before freeing the data queues
-Date: Mon, 21 Dec 2026 15:48:41 +0000
-Message-ID: <20261221155142.705582-4-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797868311; x=1798473111;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2geYORg6nGALsq/e75/s39MaIN7fPxnDNExy23+sFAg=;
+        b=FiSUkUscZgdA9bMOu78i63sLKe9LWS1SjdkEnX2JoVD+blXojZIbagIbyqSYp7Jb/g
+         MfXpU1pvLIiMjcFjEXr0zlhjYuPRC17Gk3tN+3hxmxGKnPklbyFS1H671CUTocF77tas
+         mD9JHITpLjNZTWo/ISDQpPYcqhUqBvgaZW/nHHmLnATTbbMZWEbecF+dUSbo/qY+7Wq9
+         UcPvTxtMj9Pqnpoa6RUUIAuKpUUTPnr/d5NgtZTnqsyE0pBT6EbEJHah+cXve7XjnPZD
+         vtmXACSsHXVrGsWV1IBS/iX+t7SFYrEOjsc0m4pkF7B2b15qCKSzfSkq+e/CHq4RB7UX
+         ysBw==
+X-Forwarded-Encrypted: i=1; AL+hErGcIHDf949Uiaf7ZYDiIr1Pkhtgf9Asx7IB/uqE9Uywdp9HXxZuGfsf/L7XLyzOIV/crptx/5ZausmNLjY1rA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHwzb1TP5/wVwaIXjABI5Sxx3Sk5tbUN5KYAHOnikmFqGjXEmIz
+	OdfkSIDBwLEr0wO/1Zy6OMg5fJ7H2TN7dinl1AP33cKmL9MJwbVDmBhx+cjDCdt7lWmXoks2QXR
+	eduLZ8SWgUD+aR26brArKyMgOVFS33zHPC2mN
+X-Gm-Gg: AZFdTZe8H8S4Z/gF5ALIuSfdpKodAhrrSnyM/vcB2ZRGN4xXdbiLnOliWqvVDSK0KzJ
+	b5QLRcans3MWJg+JeqFp1q0KIRftAO1G4dC5N+fxrwE4Swa+WqBvYVTQ+6fAvCbCpi6myPYwSxM
+	uCuMLiZ2ZZinLDvcvdv4ORQV40mJ7/x3cYLb91NZ+ADMhS++PDYnykecZ+3ONWWuParv8zP2Ln8
+	ov3p114JLxlRDBe10+IhWisTwT0gcG86liXtCwKn/jY3RtmDIAxWlUrBNefqw3ZsNXCRQ6GG2Zl
+	jOEwv+p/nLeC6EFsLR53H6DK9BCNbaxE0/mUp1NjOBH3X7DmL++tFrAzmhVcyi57SPuEoB5yQXR
+	VkMtRudW3ktndJ5oIqm0qnAC7oawD3BIdq7gEGn8RaHwthKQyFsiUrXTPtg6jothB3xnZu80ExX
+	4GMo1rCn1YzGUIVw==
+X-Received: by 2002:a05:651c:2128:b0:3b0:3707:1035 with SMTP id
+ 38308e7fff4ca-3be735d383cmr17085881fa.19.1797868310675; Mon, 21 Dec 2026
+ 07:51:50 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,46 +102,187 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: James Widner <jameswidner2@gmail.com>
+Date: Mon, 21 Dec 2026 10:51:39 -0500
+X-Gm-Features: Aa3M54pyuPELdKFtSBSKB7mjlKxSMFnXQfn1haE0RhXE-HykFMttE_A8RwLyGOk
+Message-ID: <CANY+HFeWL9NCaXnUeic9xu3BcTfqp4OfKhWXOcBznkdEgVXRNg@mail.gmail.com>
+Subject: [PATCH v2 2/2] vfio/virtio: Clear device state buffers before DMA
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Yishai Hadas <yishaih@nvidia.com>, Alex Williamson <alex@shazbot.org>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Shameer Kolothum <skolothumtho@nvidia.com>, Kevin Tian <kevin.tian@intel.com>, 
+	virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-virtcrypto_remove() and virtcrypto_freeze() reset the device and then
-free the data queues. A data queue interrupt that comes in before the
-reset can leave done_work queued, and the work then runs on the freed
-queues. remove() cancels the work too early to prevent this, and
-freeze() does not stop it at all. Both patches use disable_work_sync().
-The probe() and restore() error paths also delete the queues without
-stopping the work; they are not covered by this series.
+The device reports the length of a DEV_PARTS_GET result. It can report
+bytes that it did not write. The VFIO migration save file can then
+return old page data or data from an earlier PRE_COPY result.
 
-An LLM helped write this letter and the reproduction test, and ran
-the test.
+Clear each new buffer before the command. Clear a reused buffer after
+a complete read. After each clear, map and unmap the buffer for
+DMA_TO_DEVICE. This step puts the zeros in memory before a
+DMA_FROM_DEVICE map can discard dirty CPU cache lines. Yield between
+pages. Free final buffers after the read because they cannot be reused.
 
-Tested on v7.4 (87b69755cfd3) with KASAN in a KVM guest with two vCPUs,
-using test-only changes: QEMU completes a data queue buffer and raises
-the interrupt when it gets a kick with nothing available (standing in
-for a request that completes in that window), remove() and freeze() kick
-dataq.0 right before the device reset, and done_work waits 3 s before it
-touches the queue, standing in for a vCPU the host does not run.
-remove() runs from a driver unbind, freeze() from hibernation with
-pm_test=devices, each on the vCPU that does not take the data queue
-interrupt. With the crypto engine thread kept on that vCPU, the
-unpatched kernel reports a slab-use-after-free in virtcrypto_done_work()
-3 of 3 times on each path (details in each patch). Without that,
-stopping the engine thread can wait for the delayed work, and the report
-shows up 2 of 3 (remove) and 2 of 5 (freeze) times. With the series, 6
-of 6 runs on each path are clean. W=1 builds of the driver show no
-warnings. No crypto request was sent after the thaw: restore() allocates
-the data queues and initializes their works again, so the disabled works
-do not carry over.
+The submitted scatterlist can be larger than the size in the metadata.
+Accept a result if it fits the submitted scatterlist. This lets a VF
+grow its state during PRE_COPY. Keep the pointer to the marked last
+entry while the driver counts the scatterlist capacity.
 
-Yuho Choi (2):
-  crypto: virtio - Disable the data queue done work on remove
-  crypto: virtio - Disable the data queue done work on freeze
+The Sashiko review identified the old page data. I built an x86_64
+kernel and tested the VFIO save file in a QEMU/KVM guest. Five cases
+passed. A device result that exceeded the submitted buffer returned
+EIO. When the device wrote 16 bytes and reported 6000 bytes, the
+remaining 5984 bytes were zero. I did not test physical virtio hardware
+or a noncoherent system.
 
- drivers/crypto/virtio/virtio_crypto_core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Link: https://lore.kernel.org/all/178835473723.3394541.8002424749068111766@kernel.org/
+Fixes: 0bbc82e4ec79 ("vfio/virtio: Add support for the basic live
+migration functionality")
+Cc: stable@vger.kernel.org # 6.13+
+Signed-off-by: James Widner <jameswidner2@gmail.com>
 
+---
+Changes in v2:
+- Clear new and reused buffers before the device writes a result.
+- Sync zeros for DMA and yield between cleared pages.
+- Free final buffers after the read.
+- Accept results that fit the submitted scatterlist.
+- Keep the marked last entry for the end-mark restore.
+---
+ drivers/vfio/pci/virtio/migrate.c | 57 ++++++++++++++++++++++++++++---
+ 1 file changed, 53 insertions(+), 4 deletions(-)
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.56.1
+diff --git a/drivers/vfio/pci/virtio/migrate.c
+b/drivers/vfio/pci/virtio/migrate.c
+index 5e47f3495..cbe44df73 100644
+--- a/drivers/vfio/pci/virtio/migrate.c
++++ b/drivers/vfio/pci/virtio/migrate.c
+@@ -4,6 +4,8 @@
+  */
 
+ #include <linux/device.h>
++#include <linux/dma-mapping.h>
++#include <linux/highmem.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/pci.h>
+@@ -140,8 +142,33 @@ virtiovf_alloc_data_buffer(struct
+virtiovf_migration_file *migf, size_t length)
+        return ERR_PTR(ret);
+ }
+
++/* Keep unwritten result bytes zero even after DMA_FROM_DEVICE
+invalidates caches. */
++static int virtiovf_clear_data_buffer(struct virtiovf_data_buffer *buf)
++{
++       struct pci_dev *pf = pci_physfn(buf->migf->virtvdev->core_device.pdev);
++       struct sg_page_iter sg_iter;
++       int ret;
++
++       for_each_sgtable_page(&buf->table.sgt, &sg_iter, 0) {
++               clear_highpage(sg_page_iter_page(&sg_iter));
++               cond_resched();
++       }
++
++       /* A later DMA_FROM_DEVICE map may discard dirty CPU cache lines. */
++       ret = dma_map_sgtable(&pf->dev, &buf->table.sgt, DMA_TO_DEVICE, 0);
++       if (ret)
++               return ret;
++       dma_unmap_sgtable(&pf->dev, &buf->table.sgt, DMA_TO_DEVICE, 0);
++       return 0;
++}
++
+ static void virtiovf_put_data_buffer(struct virtiovf_data_buffer *buf)
+ {
++       if (virtiovf_clear_data_buffer(buf)) {
++               virtiovf_free_data_buffer(buf);
++               return;
++       }
++
+        guard(mutex)(&buf->migf->list_lock);
+        list_add_tail(&buf->buf_elm, &buf->migf->avail_list);
+ }
+@@ -185,6 +212,14 @@ virtiovf_get_data_buffer(struct
+virtiovf_migration_file *migf, size_t length)
+        }
+        mutex_unlock(&migf->list_lock);
+        buf = virtiovf_alloc_data_buffer(migf, length);
++       if (!IS_ERR(buf)) {
++               int ret = virtiovf_clear_data_buffer(buf);
++
++               if (ret) {
++                       virtiovf_free_data_buffer(buf);
++                       buf = ERR_PTR(ret);
++               }
++       }
+
+ found:
+        while ((temp_buf = list_first_entry_or_null(&free_list,
+@@ -363,9 +398,12 @@ static ssize_t virtiovf_buf_read(struct
+virtiovf_data_buffer *vhca_buf,
+        }
+
+        if (*pos >= vhca_buf->start_pos + vhca_buf->length) {
+-               guard(mutex)(&vhca_buf->migf->list_lock);
+-               list_del_init(&vhca_buf->buf_elm);
+-               list_add_tail(&vhca_buf->buf_elm, &vhca_buf->migf->avail_list);
++               scoped_guard(mutex, &vhca_buf->migf->list_lock)
++                       list_del_init(&vhca_buf->buf_elm);
++               if (vhca_buf->migf->state == VIRTIOVF_MIGF_STATE_COMPLETE)
++                       virtiovf_free_data_buffer(vhca_buf);
++               else
++                       virtiovf_put_data_buffer(vhca_buf);
+        }
+
+        return done;
+@@ -545,7 +583,9 @@ virtiovf_read_device_context_chunk(struct
+virtiovf_migration_file *migf,
+        struct virtiovf_data_buffer *header_buf;
+        struct virtiovf_data_buffer *buf;
+        bool unmark_end = false;
++       struct scatterlist *last_sg;
+        struct scatterlist *sg;
++       u64 capacity = 0;
+        unsigned int i;
+        u32 res_size;
+        int nent;
+@@ -568,22 +608,31 @@ virtiovf_read_device_context_chunk(struct
+virtiovf_migration_file *migf,
+         */
+        for_each_sg(buf->table.sgt.sgl, sg, nent - 1, i)
+                ;
++       last_sg = sg;
+
+        if (!sg_is_last(sg)) {
+                unmark_end = true;
+                sg_mark_end(sg);
+        }
+
++       for_each_sg(buf->table.sgt.sgl, sg, nent, i)
++               capacity += sg->length;
++
+        ret = virtio_pci_admin_dev_parts_get(migf->virtvdev->core_device.pdev,
+                                             VIRTIO_RESOURCE_OBJ_DEV_PARTS,
+                                             migf->obj_id,
+
+VIRTIO_ADMIN_CMD_DEV_PARTS_GET_TYPE_ALL,
+                                             buf->table.sgt.sgl, &res_size);
++
+        /* Restore the original SG mark end */
+        if (unmark_end)
+-               sg_unmark_end(sg);
++               sg_unmark_end(last_sg);
+        if (ret)
+                goto out;
++       if (res_size > capacity) {
++               ret = -EIO;
++               goto out;
++       }
+
+        buf->length = res_size;
+        header_buf = virtiovf_get_data_buffer(migf,
+--
+2.43.0
