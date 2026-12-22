@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797906792;
-	b=hOkd79CesdsnvxaUyxcaabM/Ke+kIR8pPj9s20b2OvDxINpblHJNaau6U52MdaEcbDKB
-	 WWRNbaONtGe+ebeY1NXmDhceGGye0NBgwNpaK0xjQSi3oIa0lGDX9y/UMtGdvAPA9bwWU
-	 rNQ5oiqojxx0iOP7sWx9loo6nFfPTVmtx9Bu7AyCyggrhVh8BI6GfwI55vYzTUNJB2NJW
-	 WrlQDNn/CbMmKepgybCUAeI7+tR6ZY5CqWQcfUCElyXpvb4bes1gkZFTULpdeYUnPFUJo
-	 ISxLG/BgPYLQLWpTY3WpwgTHVsFWa4cplHX96RzmjbQppybO37WWa/udPf6vu2uDdMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906792;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
-	b=QG3bkNLaE65tsL4zAMduG4TGAWe07JsqCwI7dpjKOB5jOibgoZaJ0AEkTlozBMeyhqIe
-	 h0r4rJXsbJOhBdW3wKfVIDM1Xjv43BM8E1OcocdbG18Y3E2DdvKffkAaOFzS0FBUIbrWE
-	 rx+gAnxb5JMNBlO8JdQjh0/3fGdSq+2yZ+EmA4aA1aNs6O3Yd89Sp22PbS8yjTFbmvURW
-	 f7DxYTSOf2TyeJPPmHNG1ejj7OWoQRzkqQ5h8IWjdQGofIQ3CpA/qzABFGaRA96wvuBZG
-	 Tn0Ul35iE/p1rYx460Cwnp6uskm7bcwBHXiUJair0IsGJdt1EywI9jYUkc+6Pd/h2/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPz3ryUh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797907630;
+	b=Yl5y9L02rvsE4vmRjL2c3ZfgB8LVFnvPUV3hQMvbs6oHmcSSOpbU5TkBEhtSD380red6
+	 QFDcMc/mUIOGjytsHnB4fD98N1EwCfh4dc3eGCq9O1eZXOOnHknLKjjnCLGD7qNnu9uIJ
+	 PYgvXJQm9xlxaYY+mOJKEtwtstSfTqerHH7CMOz1DCKbyifGCpV69C2jxggB+voM9BpG+
+	 AiJhdXI14chXbCKAJZirVMSvjINkci2TXJf9RRWhGjiOGALFIz5bcQuRcA29hPva5gLxd
+	 QXAd8br/T9EutL0BPFbkJ+rBH4fB6m1/TsqCXF8gP2TIj1dgG6lqKt78Fl2SMBcRSWA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907630;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=N090s9JmfzwGNe78efVUMyJ9x3Xk+Y+2EHaY6TPoDf8=;
+	b=s/GcZFFb3dAgFfV3T/JQV4dwcQos1fqat3+jX8id3kn8NUZtROjwXBkkM1Adse4LfYsl
+	 KnQGD24lM5KW22nMP3IljZ07NSLMaSY1wxjTIktasSwyVuFd/f5/1N881Km0j6BzbHKlK
+	 4mDYwyr4pesToiZut15xJCW7/AcXX4FY5UrW2btXCums1roUa7i8qnnRjZvKPLl1c/rI5
+	 gmgNfNZ88QroyaWTaRArcwSrmePZi+8vHxHJdZY6SmRCJHaYO8GlQGEiX6spp0/5xqZkh
+	 X9rybr67ypEudLaWAiwfFJicni36wCPtdWwMvAGlFrav9gdLiO25mlRoEKudUJccf1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrtgPIIM;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9142606A31A;
-	Tue, 22 Dec 2026 02:33:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FB5606A31A
+	for <virtualization@lists.linux.dev>; Tue, 22 Dec 2026 02:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPz3ryUh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797906792;
-	b=Km7y6WV5sluMu3uWUrvGK4Mf8bE5nt3lI6m6fFbJEShuagN4CGBzcZ61AKFh4D31kSru
-	 sVRUzu+BwfMT9ig+aspZDs2EPiy0aBhkQD4Hnr33XyLyt7Jk7+trqbk9yLpo8cbCdrzbk
-	 QCM8BBd4y0g1jh8ukjzMs1AcFjxf7gHgN3nTrqj8bad/1Bjr+RChkCw5427KRz/N3YU8h
-	 yuofyPVxDu6qAsqAxe4IpwI6LtXIhCv5YRF0MTaMI6Gw6YwDqrp5TGkiwFjjv5G0BOuy2
-	 dWng4pyOYKfX6pjF2kykFKSDzEFrzG41UEab+YjtqCjOpchdCabJbq9odTEIldS9r0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797906792;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
-	b=fIVPL7sSyNZ+szNIPzAFIzixV/trjswsBgpBlfVDV7izAGOUbVBX8iMs2KcFQU6D5xdz
-	 NliyvuY5CjmFnmsb32miDnWPPvLQApBvstN4wJzpLFsgpa2lRN1DpkoHj4kFszAZ66PV0
-	 c0ANpe/A0Wz8mQWyy1vbIQdIT9F8eCSnryoFVQZinQxYimt63cxF33NnXjBL6CJ4jv2qh
-	 70SYLh+af7MRL6i0UXnJH0zY9b+T7BFFaz3FCrb0mTm16XEZHvvVT0WbUv67O50RPYxFt
-	 wUuHaDpRAb7k7owv7lT+JFdEvBahhl3X4pPwuqxgZ9bI4M3P4zxAhioWGFXIxB+0o2A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8557A1F000D9;
-	Tue, 22 Dec 2026 02:33:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JrtgPIIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D941F000D9;
+	Tue, 22 Dec 2026 02:47:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797906792;
-	bh=qt9z60IPcqjlnG87+adzvyMN2EhrXyElGlwYASj6ViI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dPz3ryUhF7Dr/Np9JWQIbM2QWyO9MMpMKtdXZYDknWlSRQh00J6bd6Y9VgqYIjT5H
-	 eFKy0oaZa22Hn+T5V7t1kvJWYktjPaErt8aqj0Waa/QgTnrAJd4FClVwdYE0BaR6u7
-	 hAKZI1UeMELDj5Q9wZoT2Pg2HnwP0YgX+S4sEGKcsUSj6A8y+Yt1JFSUXNjBUyLTP7
-	 lJ955XnAUsMUD1+xCBC1HwTBv8aIy2I5diNX/lOuzkpiZAutqtofOmsbh787m38Vco
-	 09DVrhv+HLF9Wl3sfc3saV7Yw/1ZPQY59YknQWNCI5IX50Uz0qJCa0tXX4gExVKKcj
-	 deOYqYoBMp6jA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 11463565D5;
-	Tue, 22 Dec 2026 02:33:11 +0000 (UTC)
-From: Samridh via B4 Relay <devnull+samridh.modal.com@kernel.org>
-Date: Mon, 21 Dec 2026 21:33:07 -0500
-Subject: [PATCH v2] virtiofs: wait for pending release requests on submount
- unmount
+	s=k20260515; t=1797907630;
+	bh=N090s9JmfzwGNe78efVUMyJ9x3Xk+Y+2EHaY6TPoDf8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JrtgPIIMnLSPhbd/RYS2lQZvrvTj/01kYnzD7Lwxtbh3MecumtJ9oKFsdZ+144RrW
+	 WHC60OHk0wqrVOQ2Z2hGpawKZMsZ4p8aGcz2dCgCrF0DZG9f67zpSxG4wI9or8BIOa
+	 c9uq/lPQ+up2qQJLodoRayzwBAG2wVSDk/Fg+F/jrkrU9+THDcCqEZ54g/RgmKpUio
+	 moVAwSzo3DhAJYKPRYMCjrcLnNl4aaFIZ8bKyyYZTqVn3kGoFnOvL1p8MtubYwCJHd
+	 rNsqtLoCRPIySkZ+nvn6q2jbmVa9tsgtrVSl/T00zK75sMSwP0XlupzJyzny9x6wWa
+	 qyRWtLtvb9YIw==
+Message-ID: <sashiko-outbox-283642@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
+ submount unmount
+Reply-To: sashiko-reviews@lists.linux.dev
+To: Samridh <samridh@modal.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -83,156 +61,55 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-X-B4-Tracking: v=1; b=H4sIAGLhKWsC/5WOQQ6CMBBFr0K6dgwtiuDKexgWhQ4yhlLTKY2Gc
- HcLnsDlS/5//y+C0ROyuGaL8BiJyU0J1CET3aCnBwKZxELlqpRKVsDaejIDRPKBXM/Ac2vdPAX
- wOKJmhNbkypizri/yJJLn5bGn975xb36cOk/swibeEgNxcP6zn4hyy/2zFyVI0KhQ1mVbVLq4W
- Wf0eOycFc26rl9JAsCJ5AAAAA==
-X-Change-ID: 20261218-samridh-virtiofs-submount-release-bd02dd5a9714
-To: Miklos Szeredi <miklos@szeredi.hu>, 
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>, 
- Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>, 
- fuse-devel@lists.linux.dev, virtualization@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org, 
- Samridh <samridh@modal.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797906790; l=4172;
- i=samridh@modal.com; s=20261208; h=from:subject:message-id;
- bh=2w8X8zydgqFJ+sOqf1NDKHSWsxQhvg/39W4PDvOnNzo=;
- b=fC52y3A7LoBVACT6lhMGJvyCwO00FME+ODMS1u49k7Veh5BBJ9vDvOvfXJiRlbwwPrBpYqaxm
- Vonax2BnuK4DF23lNFpuqOEyfJrTTUgHnJ6rh050Vr6KzMvSaXVLvKl
-X-Developer-Key: i=samridh@modal.com; a=ed25519;
- pk=I3ItLRmIPxYynrapgTe5NRG+jJC28D50c6S+4At2r4I=
-X-Endpoint-Received: by B4 Relay for samridh@modal.com/20261208 with
- auth_id=1789
-X-Original-From: Samridh <samridh@modal.com>
-Reply-To: samridh@modal.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 02:47:09 +0000
 
-From: Samridh <samridh@modal.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] virtiofs: false sharing and atomic contention on fuse_mount
+  num_release
+--
 
-iput() called from fuse_release_end() can Oops if the super block has
-already been destroyed. Only the last mount of a connection waits for
-its requests before shutdown, so release requests on virtiofs are
-synchronous at close.
+commit 48f5a153184775bb14e293793088dd8e18c2fe21
+Author: Samridh <samridh@modal.com>
 
-Readahead holds its own reference to the fuse_file, though. If the file
-is closed while readahead is in flight, fuse_readpages_end() drops the
-last reference and an asynchronous release is sent. Nothing waits for
-it when a submount is unmounted. The READ reply can also arrive after
-the unmount and fault.
+virtiofs: wait for pending release requests on submount unmount
 
-Count the release requests holding an inode of each fuse_mount and make
-the unmount of any mount but the last wait for them. Only connections
-with auto_submounts can have such a mount, so only they keep the count.
+This commit adds a per-mount atomic counter of release requests holding an
+inode on auto_submounts connections and makes non-last unmount paths wait
+for it to reach zero.
 
-I wrote this patch with help from an AI coding assistant (Claude Code),
-then reviewed and tested it.
+> diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+> index f741c31ea56e5..0227184ddf6da 100644
+> --- a/fs/fuse/fuse_i.h
+> +++ b/fs/fuse/fuse_i.h
+> @@ -850,6 +850,9 @@ struct fuse_mount {
+>  	/* Entry on fc->mounts */
+>  	struct list_head fc_entry;
+>  	struct rcu_head rcu;
+> +
+> +	/* Number of release requests still holding an inode of this mount */
+> +	atomic_t num_release;
+>  };
 
-Fixes: bf109c64040f ("fuse: implement crossmounts")
-Cc: stable@vger.kernel.org
-Signed-off-by: Samridh <samridh@modal.com>
----
-Changes in v2:
-- Count only on auto_submounts connections, so other FUSE mounts do
-  not touch the counter (Sashiko).
-- Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
----
- fs/fuse/file.c   | 15 +++++++++++++++
- fs/fuse/fuse_i.h |  3 +++
- fs/fuse/inode.c  |  9 +++++++++
- 3 files changed, 27 insertions(+)
+[Severity: Medium]
+Can placing num_release in struct fuse_mount cause false sharing with the
+read-mostly fm->fc and fm->sb pointers?
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index f20982e2aa37..2917744a1efe 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
- 	return ff;
- }
- 
-+/* Only a submount of an auto_submounts connection waits for these */
-+static struct fuse_mount *fuse_release_mount(struct inode *inode)
-+{
-+	if (!inode || !get_fuse_conn(inode)->auto_submounts)
-+		return NULL;
-+	return get_fuse_mount(inode);
-+}
-+
- static void fuse_release_end(struct fuse_args *args, int error)
- {
- 	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
-+	struct fuse_mount *fm = fuse_release_mount(ra->inode);
- 
- 	iput(ra->inode);
- 	kfree(ra);
-+	if (fm && atomic_dec_and_test(&fm->num_release))
-+		wake_up_var(&fm->num_release);
- }
- 
- static void fuse_file_put(struct fuse_file *ff, bool sync)
-@@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
- {
- 	struct fuse_conn *fc = ff->fm->fc;
- 	struct fuse_release_args *ra = &ff->args->release_args;
-+	struct fuse_mount *fm;
- 
- 	if (fuse_is_passthrough(ff))
- 		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
-@@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
- 	 * synchronous, so we are fine with not doing igrab() here.
- 	 */
- 	ra->inode = sync ? NULL : igrab(&fi->inode);
-+	fm = fuse_release_mount(ra->inode);
-+	if (fm)
-+		atomic_inc(&fm->num_release);
- }
- 
- void fuse_file_release(struct inode *inode, struct fuse_file *ff,
-diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-index f741c31ea56e..0227184ddf6d 100644
---- a/fs/fuse/fuse_i.h
-+++ b/fs/fuse/fuse_i.h
-@@ -850,6 +850,9 @@ struct fuse_mount {
- 	/* Entry on fc->mounts */
- 	struct list_head fc_entry;
- 	struct rcu_head rcu;
-+
-+	/* Number of release requests still holding an inode of this mount */
-+	atomic_t num_release;
- };
- 
- /*
-diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index aad3e3a10703..dadc88d98a1a 100644
---- a/fs/fuse/inode.c
-+++ b/fs/fuse/inode.c
-@@ -2089,6 +2089,15 @@ bool fuse_mount_remove(struct fuse_mount *fm)
- 		last = true;
- 	up_write(&fc->killsb);
- 
-+	/*
-+	 * The last mount aborts the connection and waits for all requests.
-+	 * Any other mount must still wait for the release requests holding one
-+	 * of its inodes, e.g. those that readahead delayed past close.
-+	 */
-+	if (!last)
-+		wait_var_event(&fm->num_release,
-+			       !atomic_read_acquire(&fm->num_release));
-+
- 	return last;
- }
- EXPORT_SYMBOL_GPL(fuse_mount_remove);
+num_release shares a 64-byte cacheline with fm->fc and fm->sb.  Because
+virtio_fs_get_tree() always sets fc->auto_submounts, every close on any
+virtiofs mount (including synchronous closes with ff->count =3D=3D 1) updat=
+es
+num_release in fuse_prepare_release() and fuse_release_end().
 
----
-base-commit: ea21efc2291b39657a3482141d80f35f306257e2
-change-id: 20261218-samridh-virtiofs-submount-release-bd02dd5a9714
+On multi-vCPU guests, concurrent closes contend on this mount-wide atomic
+and invalidate fm->fc for hot read-mostly paths such as LOOKUP_RCU walks in
+fuse_dentry_revalidate() and cached reads in fuse_cache_read_iter().
 
-Best regards,
---  
-Samridh <samridh@modal.com>
+fuse_release_end() also calls wake_up_var(&fm->num_release) on every 1-to-0
+transition, probing the shared bit_wait_table even outside unmount.
+Isolating num_release on its own cacheline (or only counting releases
+deferred past close) and gating wake_up_var() on teardown would avoid this.
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-samridh-vi=
+rtiofs-submount-release-v2-1-9066c8b75b0f@modal.com?part=3D1
