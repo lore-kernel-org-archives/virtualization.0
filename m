@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895074;
-	b=vi0eBlYAGeP/blRICo/Bge43yKTeOA+GAaLRLOUd2VFT7Xl+I5kRKibyM7kLXxvhw/XJ
-	 BAogqCxtRsScEgqNbmH5g2jDSt7D1N/zWvFJd3LaN68IyFE4CK8E5OVP46JHcBIKn1qSt
-	 tR0QG3LTvWei+69/MpZ9GLvgzTDW+aGUYxGXJRcBv5C0RguKCLEv67CQqEsBeG7dfNgkv
-	 27XHP6cmgZiWYKXoSAbvA8iA4/VyqvRLwsUb6IjTyNIknNO/U+B1ZXuNrtjmjOU5VTPre
-	 6iyHZao3J4YBw23LfINxlLWjVzGSGeYIOequmDsNByJ11Ip/1rMhJECOR2sT1f0A64w==
+	t=1797905421;
+	b=EdNkZMeUPXMvEBMKyhvR4m9He/fZRzbl6AsWnYVEsweXh625AQ3X7wkFEQ6oeeDf0qBR
+	 Ac20Jm8UjqeVWqfiq9HMiv/V9hVJVufAOdVhA9qYRmWdXHYZPa3n8hky2neyIeHIr0Ymc
+	 QrR1i/stIBcnp82A3hZbqvR0psP+KQtql7CZDcgiw6xChgWsbXdeIVm4njwUR+XO33Kmm
+	 OQIfk32E1ewc/oyE2qJ4nJhNNc8dEMYF9Z1PPQjwYnVlYTok7JqqfwbOniw7p8bhk09Wm
+	 vcwXRos3cFqLwZmnH9LBW45uOAuT+kmD9QpBQMWyqQVJJW2GNPrren3aAN5bcMv3DZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895074;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PNZzrGlv7NitGZsCaxdxlK2dnuJvmBSibRYOYIoaS5M=;
-	b=g2+jUx1g2X6pSOWSCwdeaXEaatRX0a/PTWC2WgnN2lkk+mzGVRhIkxEZgIKk/BG2sJ3q
-	 i5apESUQm1NGU6GG8HLtARzvd4xTcv5ELIjbZuWix2p8Gu7ylvH0m/Xsi7NWIL9Ub1L39
-	 DGZVD7Uq1cHB1S0jV4yC5KGVm+MO/hgeZoJYP2a7b+E/QVo9bHLVN0qH0Wv3S/7LdZTU2
-	 DgqvnIZJXaKEAYmgw2OrbGN4T5fRGFO51Wgei0sYUZnAckCNxePsUxZxWgFB5sdpBkEEE
-	 H05m9A8cksLYNdrtnIAUXaw/tfWw4GKts7D4wmG8w97XsSFOvvnfr7l9jQGsaSfOelA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797905421;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=h87ExuKLjt0dKdttzzk6KFQOabFioS06dOrZmtStxUY=;
+	b=pDL2zQWa20y3O55Ij7T0o6Gyz2g5XvdMYRdrNQpZr7r592GbDaGladuDdtg/mS1S0aLG
+	 Zy07XdjxDdIVLb4afGeZyzguCKrcyOhfHvpTzTVj1K1eyvlLhC5KPT/9iUwPJckNhBsNn
+	 nnz8eY6EpdBTV/qiVVs/d7lQNinAA8jd+gV0YZEP9ZbQuXnwjdsrrKphCnnXkkPnkj5Ym
+	 qD9dLDwUFbYovoqWpWSPdiubjWMyLISsw09BXnG3IPZEtwnZ0ZejWElMM18AagBbOr8h3
+	 IfXY7r6xG6TtYgXjOjcaKSsNAm6P+rnSPuiYRXMg5UKwF1k3zR4N3i9zex5XZJi7qBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHpW7A3J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XSEjXohB;
+	arc=none smtp.remote-ip=95.215.58.225
+Received: from mta1.migadu.com (out-225.mta1.migadu.com [95.215.58.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE027606A31A;
-	Mon, 21 Dec 2026 23:17:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1947A606A31A
+	for <virtualization@lists.linux.dev>; Tue, 22 Dec 2026 02:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1947A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHpW7A3J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B251F000D9;
-	Mon, 21 Dec 2026 23:17:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797895073;
-	bh=PNZzrGlv7NitGZsCaxdxlK2dnuJvmBSibRYOYIoaS5M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FHpW7A3J+ye8EcpiPxLXyMuA5aNZW52yoNhP8h2W+2XSKOZfYNx7dfY94O9zC5f2Y
-	 S4NE9Xstw2R8lUQHKxzKh+laLDTGv8X49osCq2/f6C4tBwRLBxiRxwwlmstf2Qo5MP
-	 xt0tAplhwUdBUJ8eqzNrD6vmpxjcdxok5L3Iy3NNiiM6Zbkug0kWtE5BCb4hTWD2vq
-	 f4fIDAxND1KD27jilatX99TAvKKndzAwPrt+UV6TrnDy8x2qypkm2gqkQGfjoONjkP
-	 6g30NBfzreDUgdWCkYMJ9YcaAwE9YW1JARPCvPdS4TsiiZisKNFsgsBYbR0FaH6H0c
-	 7bADJKveibAkw==
-Message-ID: <sashiko-outbox-283468@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 03/10] nvdimm: ramdax: Allow untainted use of
- driver_override
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Danilo Krummrich" <dakr@kernel.org>
-Cc: linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261220231616.2142382-4-dakr@kernel.org>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <20261220231616.2142382-4-dakr@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XSEjXohB
+X-Envelope-To: virtualization@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=+YDtM9IJbv4Fhu+vuwex7A2rGOVaiUZe7NdcuNCExEk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797905418; v=1; x=1798510218;
+ b=XSEjXohBMY15inUBuErVa8xUvvonOxX8vXO3FBInRE/00GtEj5jOHAMzraFrqM870g8EAqmd
+ kVx7xMrB7sBmP9jDRFhuGLvqtEJwKFtsveB03p/VEr9u9M3dMlVFG8Qg+AMTigQGAU4EeHjme6b
+ BLNfaW3nnwXPgKCbxpE6wqmU=
+X-Envelope-To: virtualization@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id b8ba666ef7c90117;
+	Tue, 22 Dec 2026 02:10:17 +0000
+X-Mizu-Trace-ID: b8ba666ef7c90117
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 21 Dec 2026 21:10:10 -0500
+Subject: [PATCH v2] vhost/net: drop the second grace period from
+ vhost_net_release()
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,71 +60,120 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 23:17:52 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261221-feat-vhost-net-release-gp-v2-1-b0a6a33e4d3e@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAALcKWsC/42NQQ6CMBBFr2Jm7ZhOUQKuvIdhUekUJiGFtLXBE
+ O5u5QQu30v++xtEDsIR7qcNAmeJMvsC+nyCfjR+YBRbGLTSNWmt0LFJmMc5JvScMPDEJjIOC9K
+ NGkevil1/hbJfAjtZj/azKzxKTHP4HFeZfvafaiYkNG2tWqvaprLNYxL/Xi+WM3T7vn8BSt5i0
+ sIAAAA=
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Yaohan Li <shunsheng1218@gmail.com>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, 
+ netdev@vger.kernel.org, Jiaming Fan <fan.jiaming@hotmail.com>, 
+ Janis Edvarts Lacis <janislacis06@gmail.com>, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] nvdimm: ramdax: missing non-OF device validation in
-  ramdax_probe()
---
+vhost_net_release() waits for an RCU grace period after putting the
+sockets, so that vhost_zerocopy_complete() is done touching the
+virtqueue before it is freed. vhost_net_open() initializes the device
+with use_worker set and vhost_dev_cleanup() is called with sync set,
+so vhost_workers_free() waits for a grace period of its own before
+freeing the workers, and that one already comes after vhost_net_flush()
+saw every zerocopy callback drop its ubufs reference.
 
-commit 74fceae4075b488269ebbe41ab0783866995e4dc
-Author: Danilo Krummrich <dakr@kernel.org>
+Since commit 803b45f83129 ("vhost: synchronize worker freeing on
+vhost-net teardown"), closing a vhost-net fd thus waits for two grace
+periods back to back. An off-CPU profile of VM lifecycle syscalls on a
+32-vCPU guest showed close() of /dev/vhost-net sleeping about 5 ms in
+vhost_dev_cleanup() and another 8 ms in vhost_net_release(). A VMM
+closes one such fd per queue pair, so tearing down a multiqueue NIC pays
+this per queue.
 
-nvdimm: ramdax: Allow untainted use of driver_override
+Drop the synchronize_rcu() in vhost_net_release(). A callback that
+can still be inside its RCU read-side section has already dropped
+its ubufs reference, so it started before the grace period in
+vhost_dev_cleanup() and has left the section when that returns. No
+new callback can start, as the backends are already detached. Note
+the dependency in vhost_workers_free(), so that its grace period is
+not dropped or deferred without another way to wait for those
+callbacks.
 
-This commit sets .support_driver_override on ramdax_driver so ramdax can
-bind via driver_override without the allow_driver_override boot parameter.
+Closing owned vhost-net fds, with or without a tap backend, takes
+(median of three rounds of twenty runs each, range of the round
+medians in parentheses):
 
-> diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
-> index e76fca736d767..4965bff9b6b4e 100644
-> --- a/drivers/nvdimm/ramdax.c
-> +++ b/drivers/nvdimm/ramdax.c
-> @@ -272,6 +272,7 @@ static struct platform_driver ramdax_driver =3D {
->  	.remove =3D ramdax_remove,
->  	.driver =3D {
->  		.name =3D "ramdax",
-> +		.support_driver_override =3D true,
->  	},
->  };
+  fds  backend  before (ms)            after (ms)           change
+    1  none      11.82 (11.75-11.83)     7.81 (7.78-7.83)    -33.9%
+    1  tap       11.63 (11.63-11.69)     7.70 (7.68-8.60)    -33.8%
+    8  tap      100.73 (99.75-100.79)   56.65 (56.51-57.91)  -43.8%
 
-[Severity: Medium]
-Should ramdax_probe() validate non-OF platform devices before opting into
-untainted driver_override?
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
+---
+V1 -> V2:
+- Say that vhost-net sets use_worker, which is what makes
+  vhost_dev_cleanup() wait for a grace period (Yaohan Li)
+- Note in vhost_workers_free() that vhost-net relies on its grace
+  period (Jiaming Fan)
+- Drop the Fixes tag, as this is an optimization, and cite
+  803b45f83129 in the message instead (Janis Edvarts Lacis)
 
-When dev_of_node(&pdev->dev) is NULL, ramdax_probe() does not check
-pdev->name (for example against "e820_pmem") before walking global legacy
-PMEM resources:
+v1: https://lore.kernel.org/r/20261220-feat-vhost-net-release-gp-v1-1-a9609d0983d8@linux.dev
+---
+ drivers/vhost/net.c   | 7 +++++--
+ drivers/vhost/vhost.c | 5 +++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-drivers/nvdimm/ramdax.c:ramdax_probe() {
-	...
-	nvdimm_bus =3D nvdimm_bus_register(dev, &nd_desc);
-	if (!nvdimm_bus)
-		goto err;
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 4b325e771645e..d14b944905186 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -1452,14 +1452,17 @@ static int vhost_net_release(struct inode *inode, struct file *f)
+ 	vhost_net_stop(n, &tx_sock, &rx_sock);
+ 	vhost_net_flush(n);
+ 	vhost_dev_stop(&n->dev);
++	/*
++	 * Rely on the grace period in here to also cover the zerocopy
++	 * callbacks that dropped the last ubufs references in
++	 * vhost_net_flush().
++	 */
+ 	vhost_dev_cleanup(&n->dev, true);
+ 	vhost_net_vq_reset(n);
+ 	if (tx_sock)
+ 		sockfd_put(tx_sock);
+ 	if (rx_sock)
+ 		sockfd_put(rx_sock);
+-	/* Make sure no callbacks are outstanding */
+-	synchronize_rcu();
+ 	/* We do an extra flush before freeing memory,
+ 	 * since jobs can re-queue themselves. */
+ 	vhost_net_flush(n);
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 241a2e2a6e248..8b9dfae09432c 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -749,6 +749,11 @@ static void vhost_workers_free(struct vhost_dev *dev, bool sync)
+ 	 * then flush so any work they queued runs (clearing VHOST_WORK_QUEUED)
+ 	 * before the workers are freed.  Notably, that is the case for the
+ 	 * vsock RESET_OWNER path.
++	 *
++	 * vhost_net_release() also relies on this grace period to cover the
++	 * zerocopy callbacks that dropped their last ubufs reference in
++	 * vhost_net_flush(), so do not drop or defer it without another way
++	 * to wait for them.
+ 	 */
+ 	if (sync) {
+ 		synchronize_rcu();
 
-	np =3D dev_of_node(&pdev->dev);
-	if (np)
-		rc =3D ramdax_probe_of(pdev, nvdimm_bus, np);
-	else
-		rc =3D walk_iomem_res_desc(IORES_DESC_PERSISTENT_MEMORY_LEGACY,
-					 IORESOURCE_MEM, 0, -1, nvdimm_bus,
-					 ramdax_register_dimm);
-	...
-}
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261220-feat-vhost-net-release-gp-1518f1b3efc4
 
-Because walk_iomem_res_desc() walks the global iomem_resource tree
-regardless of pdev and ramdax_register_dimm() calls memremap() without
-reserving the region, binding ramdax to an unrelated non-OF platform device
-succeeds and aliases the same physical memory.
+Best regards,
+-- 
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
-Concurrent ramdax_get_config_data() and ramdax_set_config_data() calls on
-two ramdax buses then race on the aliased 128 KiB label_area under separate
-nvdimm_bus->reconfig_mutex locks, or corrupt live e820_pmem data.
-
-ramdax_probe() also calls nvdimm_bus_register() before checking device
-compatibility on either path, transiently creating and tearing down an
-ndbus whenever an incompatible device is bound.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231616.2142=
-382-1-dakr@kernel.org?part=3D3
