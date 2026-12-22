@@ -1,25 +1,24 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=3.64.237.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797916481;
-	b=t9rtCqMjM6ejYT6JK2vboxq1gB41VSr2q2yA9/bxknW4uRPV/zpnwoq2vue7OGbhab71
-	 vMaxCYrudOFac7NwiEcYnV/sxe6zmmDg3WUiCSQuardnGZzxfgI0u2C5ktqCujLlsq7fU
-	 Xyg/yMQdlpEAZg/VcfLraUSXLVpRwHxKPD0mOHzGlJsDOxjlnkWxU4W5KoyYXJfLa1bmT
-	 nk+yh+Z6kVOKSzBdmGMAfaodoSzwX4hRbVx7ex/qc5xMDMjw+FAhVoRzcjQK0iKoqC0hJ
-	 9b86umW6fx4c8vuttoPwYkByXdNVospMPArKM47kDd3ZkitMvFNJ9pgUNHoE9jFD4mA==
+	t=1797928639;
+	b=mcJItw+iI89NzwGtoFsBBkuZkKSHIJ4pbuFugTnFpO4lSfld6mnuh9+lRrkles5buQmV
+	 0APtBuYH84DbnS/+43Y4wlyZDKL/0/rINOI6ekT0uaMeKD4VZ0CjqZLQEAjNimg3/vPQ+
+	 qhqTEPg2uwTxFteRlXjnDTUWbbdi5MwapBfu53V4tZrhkpcqf+G0L9MgTdtFA+8iiBygS
+	 RRcEimwMdc3Z1Nwu71pduU4U8shw4FwQKMkrbbgbLXZOuaWpDFlZp9CqME7e/KaKP9iff
+	 EAUUFlz3fLAFDihhkCq7GIMYLBmcgBv6j5jJbmMyWk58ZQOpjdIRN2ylLC7J7TX8a6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928639;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
 	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
 	 Content-Transfer-Encoding:MIME-Version:
 	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-AuthSource:
@@ -29,177 +28,170 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
 	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=HafET8qjmMSnGSgMz5lRHd8oqouAg18W9Ug/BVuvhxk=;
-	b=sHaIgDbMxIym6rZhM522THCkcPWwgyXJGTY+j6F7lfJ+aLkw5GkuhvT3wHMWeeJ72zv0
-	 qHiUWmcjDsWmxeWtzCzR4E+8RIyDm5ocChIWIrNu7rIJCU3Weog8Z+YCSQWPhX8LE+2aq
-	 ZrNeUcq9WIpsKzwCrwJW60+UV77m20uF9DMxjxFDZ0lcRDUU9esyfysV+hDwacR1ACX4W
-	 i4Ql8Pkm34GojKhQBZY6jiFGIw79STW70b3/SUKNRnFuXpGx9ZcL2RgA8r+DUFC8jFTW4
-	 EzeV3kplORxexyGsDQ2VkQNpF6b2h8pe8QKywl9e6jYUKp/DIzkgP/gHSKTAsXKVigw==
+	bh=P6sz01lJ879kUJNlrmUOH2IUVck+0UyiSSJfUBxJaF8=;
+	b=eH1cRXIGy6dNZJMwJ6wGovRWFYimk4k7SwUgWzpvIFXcsqL1IjDsfdnypoYK3lZ37Zp9
+	 ldydwH4C/MpP4H+G3A773lxRB6xR5RVUWyzN8T4fBGf0Ul7C6z2Sp8kaZqFT8UHPnJc5/
+	 rkvZMP4Adci9bWchZaaNUnxRLKp5c8IsLJMQYK0WXx6uQxb6qJ9VNYKPwjLu6zGKiXbpV
+	 sxl8uN3kie+NH1XGe8/HjHQr9oQqPfioBirrEoWwiHrN72+1pexJGfCw0ljWC1KS6pQew
+	 m8JGhIvtn8xlgDSjyHZFbbMYPANvQ4rQH62p78MJBjyl8urNQXYBthyMkYGkKRFuJ2A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z21ZdbXk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Kyf6ppv9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=3.64.237.68
+Received: from fra-out-009.esa.eu-central-1.outbound.mail-perimeter.amazon.com (fra-out-009.esa.eu-central-1.outbound.mail-perimeter.amazon.com [3.64.237.68])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782EE606A337;
-	Tue, 22 Dec 2026 05:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 782EE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4020A606A333;
+	Tue, 22 Dec 2026 08:37:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4020A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z21ZdbXk
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=Kyf6ppv9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797916480; x=1829452480;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797928635; x=1829464635;
   h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=HafET8qjmMSnGSgMz5lRHd8oqouAg18W9Ug/BVuvhxk=;
-  b=Z21ZdbXkPqbm5RacCt0DwDpHHHBqH5G/cmne/Lyb1AYmRxTY3Y0dI5+a
-   PgPgTgKUccKhoV8DJ03cPwld3D/pfZTUkOubBJaeis/4Sj6CvhnE6bmYu
-   4rhPnC/jrIa4j2IT4Du4U6KG0CBo4y73FwVrB1QM2DDjf5FwKlpfF0Dl3
-   W8cMhmLucs9LD0vRyO0rOrpop5dk+jU2CuBlzJuuWh+cS4p8UVX9s7K3B
-   LUUlfQWaggOJRfJ9n53YN3vErFnI7lWiy+47iPT4LNgvFqWXZXKu9rmYG
-   AInYN4T6JxZ0bFNHTOE49etoOwksya+rvRjFPZJUwuZSeZ2E1dNWBI1Gf
-   A==;
-X-CSE-ConnectionGUID: R15ggLcMT2+OknuNNz2JfA==
-X-CSE-MsgGUID: 0S2JGM3ST1KYZgZimCoWOA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6617832"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6617832"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:14:39 -0800
-X-CSE-ConnectionGUID: q+w54uTcQVGCs34T7OQoBw==
-X-CSE-MsgGUID: yk0az5efRMWL1aHO6Q27Yw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19042902"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 21:14:39 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 21:14:38 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 21:14:38 -0800
-Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.70) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 21:14:37 -0800
+   in-reply-to:content-id:content-transfer-encoding:
+   mime-version;
+  bh=P6sz01lJ879kUJNlrmUOH2IUVck+0UyiSSJfUBxJaF8=;
+  b=Kyf6ppv98ha9HoTI0KNfsdSreK+R2lVq3CmYTQBDNgpQLZkVV9eEmfM6
+   nfg9McGjQ8cjHf6UqJ/kXjl9Gu/IpSULYZNwoUIO5v+Es3Oir9wyAAPQ5
+   /rqcABHsJtGF27IVlnfsRrvJeWRUbrHfxnDgAk9rTfGERgkx7Tk+ldlM+
+   3Vfszgkj+UwtYMBZzpJrQW0t6/gc0VEcTSm2bcSMrjkleWc+ti1YSzr0r
+   TPP0UgJrOsntj9QaSWPEYYSugkIgGIUpZB2Coh+ti5cbauEVPYqhAZqZG
+   SeSCI+NsxyP+9dX5/EoYsTWnAMIv5Yg5cq65h8kurH8jpgGDQDj72TNEx
+   w==;
+X-CSE-ConnectionGUID: KAHueubgTiy4CQfvGUAmPA==
+X-CSE-MsgGUID: 02ghOfW9QXaYS2xCfE8azw==
+X-IronPort-AV: E=Sophos;i="6.29,119,1794873600"; 
+   d="scan'208";a="25020214"
+Received: from ip-10-6-11-83.eu-central-1.compute.internal (HELO smtpout.naws.eu-central-1.prod.farcaster.email.amazon.dev) ([10.6.11.83])
+  by internal-fra-out-009.esa.eu-central-1.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 08:37:10 +0000
+Received: from EX19MTAEUB001.ant.amazon.com [54.240.197.226:17511]
+ by smtpin.naws.eu-central-1.prod.farcaster.email.amazon.dev [10.0.6.1:2525] with esmtp (Farcaster)
+ id 224427f3-d650-4cac-ac6e-179438969671; Tue, 22 Dec 2026 08:37:10 +0000 (UTC)
+X-Farcaster-Flow-ID: 224427f3-d650-4cac-ac6e-179438969671
+Received: from EX19EXOEUA001.ant.amazon.com (10.252.50.110) by
+ EX19MTAEUB001.ant.amazon.com (10.252.51.26) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 08:37:08 +0000
+Received: from FR6P281CU001.outbound.protection.outlook.com (10.252.51.94) by
+ EX19EXOEUA001.ant.amazon.com (10.252.50.110) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57
+ via Frontend Transport; Tue, 22 Dec 2026 08:37:08 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yU5OiqNcW8SOI11aq3rk/0mlRKtKr70fkaUL8EvJPMQjfSgcW4014nxV8bvHwBSOxZMVrsF4+uE+omVTKFijVdcqKDZQq0ht90qcAcU3R7aLENe4HDuV/kGDfhIaV6F8XYME0nNG+yuvo2IvaHY9Puw8QS0f4o1STGdN9l9pz2+mgoyz9ulAZYRcmpXsOGAJo448+VNc4MBY4qmsEN4XEA10vGqx+Sq1MKdOx8a8IgqAddqsJKIoT6Se90TwunERovqqEpRnN9O8feVILkxEhEVRaUFm256HqdhmPPQ+sfNGAvqtfHFGIlrWT4CcoxtK4dgKflSNQ/upG+Ofh+ltoA==
+ b=YgG+5WEWhmyr7hIH2NazgGhjvKL+R5Nd3iS/+enhFsKPYEph0Mxlf1VbMIbfUQGJfZuMnTFtbyEWbCzshZffOIX/T+duKSzMmAG0rN/FJV0R8fRKJEpsxTEGo4oFyIHQubh70KpJv41cOm0W60Ssyx/aQ3Qa1Tbros9fiDeqDwvaqmL9cBymN5ACVzfFt8YVxG2CYmeTUbIaBJheT8ga+S7Dlf8Fs9+FWhkCF9LvBr/aoNFMoqZ7+5AjtKNWleORyyISujZnATP6TU/t2w/VarOkr4+Kr2DILNRkl0hW0Ffog/ocHzpppnrmZLvkABwAElBai1v8t0oEz6muX2irEw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HafET8qjmMSnGSgMz5lRHd8oqouAg18W9Ug/BVuvhxk=;
- b=SbxgXqWLcmykCrYr/IxAVF85qJZr9BwzJ0u2BhLUmNKmOPTY1pSJ+QpEkhqz2tPgH5o7vVbEANHJjjOINzHaIJ2vIEh3mIKW+uWdOp+HTuQgcDjfNo8xO4ysY0lHZ6/H8IeCipqKEnzJyOrQpuo2OXLf/pUD6jnNwAGeYp7p2+DmecoZlgjtcGvCgh3TZg6F25xrNuLSJezXDxRBLxwOkh0MfB+Cetn92aNPX07ApevZ3u5x7WCN0CiLUxBymxp1esXXNwcjMKKGhd025eSj0no5vuIGJW09BQ14DFcjA3EsJBi5WOz97AzkNk5exXEwNQKQ2SlcPs+VeJu7JEghXg==
+ bh=P6sz01lJ879kUJNlrmUOH2IUVck+0UyiSSJfUBxJaF8=;
+ b=IO5jVAcVkc6s/E5hju43MZ7YTT1pRxBt5Tpt5FDBxMT6GNvqVxSmxTHABZEJxLsYhULqARbu8aWZ/d2zvLKQBiaXuRcDVKg6kihvvat3c2lOg04Blp933FFLeHCTaswZa0/5bxCSPzerWoXbmtGUKZ0y5BW3uxK3Z9DKGHMkLB5ZrdTL5JLVGezOK2VHqroh/OEn9LeO2CWCElpKIFOVSj+/Smuvtp42ItlyvlQ5ljCvK/Gp5aZseJ8hkrYcf3FfeFBvoCZ83NJg+WM+BjBTw3odF619yVhqbZjZEI+2xX46f1MP1R0Kfyuq/n2IDkajIUfJzHR16ul39yS9gHFalw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- (2603:10b6:610:34d::22) by DS6PR11MB733940.namprd11.prod.outlook.com
- (2603:10b6:8:46a::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 22 Dec
- 2026 05:14:35 +0000
-Received: from CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584]) by CH3PR11MB566895.namprd11.prod.outlook.com
- ([fe80::87f5:c8cf:d52:e584%2]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 05:14:35 +0000
-From: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>
-To: Richard Cheng <icheng@nvidia.com>, "bhelgaas@google.com"
-	<bhelgaas@google.com>, "dave@stgolabs.net" <dave@stgolabs.net>,
-	"jic23@kernel.org" <jic23@kernel.org>, "Jiang, Dave" <dave.jiang@intel.com>,
-	"Schofield, Alison" <alison.schofield@intel.com>, "Verma, Vishal L"
-	<vishal.l.verma@intel.com>, "djbw@kernel.org" <djbw@kernel.org>,
-	"karol.wachowski@linux.intel.com" <karol.wachowski@linux.intel.com>,
-	"andrzej.kacprowski@linux.intel.com" <andrzej.kacprowski@linux.intel.com>,
-	"ogabbay@kernel.org" <ogabbay@kernel.org>, "yangxingui@huawei.com"
-	<yangxingui@huawei.com>, "James.Bottomley@HansenPartnership.com"
-	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
-	"jeff.hugo@oss.qualcomm.com" <jeff.hugo@oss.qualcomm.com>
-CC: "iweiny@kernel.org" <iweiny@kernel.org>, "ming.li@zohomail.com"
-	<ming.li@zohomail.com>, "carl.vanderlip@oss.qualcomm.com"
-	<carl.vanderlip@oss.qualcomm.com>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-cxl@vger.kernel.org"
-	<linux-cxl@vger.kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "linux-arm-msm@vger.kernel.org"
-	<linux-arm-msm@vger.kernel.org>, "mhi@lists.linux.dev" <mhi@lists.linux.dev>,
-	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>, qat-linux
-	<qat-linux@intel.com>, "dmaengine@vger.kernel.org"
-	<dmaengine@vger.kernel.org>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "intel-wired-lan@lists.osuosl.org"
-	<intel-wired-lan@lists.osuosl.org>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "linux-nvme@lists.infradead.org"
-	<linux-nvme@lists.infradead.org>, "linux-scsi@vger.kernel.org"
-	<linux-scsi@vger.kernel.org>, "linux-staging@lists.linux.dev"
-	<linux-staging@lists.linux.dev>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"virtualization@lists.linux.dev" <virtualization@lists.linux.dev>,
-	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>,
-	"newtonl@nvidia.com" <newtonl@nvidia.com>, "kristinc@nvidia.com"
-	<kristinc@nvidia.com>, "kaihengf@nvidia.com" <kaihengf@nvidia.com>,
-	"kobak@nvidia.com" <kobak@nvidia.com>
-Subject: RE: [PATCH v4 3/7] PCI: Pass state restoration result to reset_done()
- callbacks
-Thread-Topic: [PATCH v4 3/7] PCI: Pass state restoration result to
- reset_done() callbacks
-Thread-Index: AQHdjlQ4uHIy6OOO1k2l2NRk/WyQjLdoibpw
-Date: Tue, 22 Dec 2026 05:14:35 +0000
-Message-ID: <CH3PR11MB56689581E1393DE5CBE19CE4DBE558A@CH3PR11MB566895.namprd11.prod.outlook.com>
-References: <20261217091617.24097-1-icheng@nvidia.com>
- <20261217091617.24097-4-icheng@nvidia.com>
-In-Reply-To: <20261217091617.24097-4-icheng@nvidia.com>
+ smtp.mailfrom=amazon.de; dmarc=pass action=none header.from=amazon.de;
+ dkim=pass header.d=amazon.de; arc=none
+Received: from FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:20d::13) by FR2P281MB3247.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:62::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 08:35:06 +0000
+Received: from FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
+ ([fe80::7b1c:7a5d:c405:6c4d]) by FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
+ ([fe80::7b1c:7a5d:c405:6c4d%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:35:06 +0000
+From: "Graf (AWS), Alexander" <graf@amazon.de>
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+CC: "Wise, Jasper" <jaspwise@amazon.co.uk>, "mst@redhat.com" <mst@redhat.com>,
+	"jasowangio@gmail.com" <jasowangio@gmail.com>, "eperezma@redhat.com"
+	<eperezma@redhat.com>, "xuanzhuo@linux.alibaba.com"
+	<xuanzhuo@linux.alibaba.com>, "virtualization@lists.linux.dev"
+	<virtualization@lists.linux.dev>, "nh-open-source@amazon.com"
+	<nh-open-source@amazon.com>, "stefanha@redhat.com" <stefanha@redhat.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>, "parav@nvidia.com"
+	<parav@nvidia.com>, "pasic@linux.ibm.com" <pasic@linux.ibm.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"airlied@redhat.com" <airlied@redhat.com>, "kraxel@redhat.com"
+	<kraxel@redhat.com>, "dmitry.osipenko@collabora.com"
+	<dmitry.osipenko@collabora.com>, "gurchetansingh@chromium.org"
+	<gurchetansingh@chromium.org>, "olvaffe@gmail.com" <olvaffe@gmail.com>,
+	"maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
+	"mripard@kernel.org" <mripard@kernel.org>, "tzimmermann@suse.de"
+	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"axboe@kernel.dk" <axboe@kernel.dk>, "linux-block@vger.kernel.org"
+	<linux-block@vger.kernel.org>, "pankaj.gupta.linux@gmail.com"
+	<pankaj.gupta.linux@gmail.com>, "nvdimm@lists.linux.dev"
+	<nvdimm@lists.linux.dev>, "rusty@rustcorp.com.au" <rusty@rustcorp.com.au>
+Subject: Re: [PATCH v3 00/14] virtio: support devices that own their virtqueue
+ memory
+Thread-Topic: [PATCH v3 00/14] virtio: support devices that own their
+ virtqueue memory
+Thread-Index: AQHdke9YFtochdZbK0CLoWCeDM53hw==
+Date: Tue, 22 Dec 2026 08:35:06 +0000
+Message-ID: <21826db3-e3a8-4fe6-bc87-a6b336f7bd25@amazon.de>
+References: <20261217161924.1174113-1-jaspwise@amazon.co.uk>
+ <OS3PR01MB10251716E797CDB6D391C33DFE75C2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+ <2cfc89b9-a1cb-415e-9c0a-914fa142f081@amazon.com>
+ <OS3PR01MB102519DDDA4F1757086445F91E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+In-Reply-To: <OS3PR01MB102519DDDA4F1757086445F91E75B2@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
+ header.d=none;dmarc=none action=none header.from=amazon.de;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH3PR11MB566895:EE_|DS6PR11MB733940:EE_
-x-ms-office365-filtering-correlation-id: 0a66156a-f8b0-46fe-6401-08df5fea7809
+x-ms-traffictypediagnostic: FRVP281MB744463:EE_|FR2P281MB3247:EE_
+x-ms-office365-filtering-correlation-id: b6e33eaa-ff4e-42f9-1c42-08df60067b87
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|22082099003|18002099003|921020|261028144727099003|38070700021|10067099003|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261021123027099003|261021135927099003|261009223027099003|261022105027099003|261022075727099003|261102123227099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: mU/KnW78quLakgBhYv27Cj67/7TL+0319aknflJjVfF6p/T0nkfF7QPNyFT63ThzzlBhO9ef7QU8cWL/3dQKfOf1m7Owg9ZNUtwg9z2a0ckXaKlTZZDaz7E4+MN6I6D2+57aUjqUshniIKX8z01vaULd7geh+UK7BjaJIA4HTIIQJm2G4Bx3eD3CI3Lt/n/+wdlTjuRafP7kWPcyHT1p3iwjL2j5k+lNoqAxzImPhM6vnuZG+zKKJia9cwZsoISf65iyjc/YHTVOc9PjJZwLCqg1+vmbqiHUbfht3BeaTZQw4WbNMD45X6665x61mz9Ssy2lX9AMuUgq+qp+xq0xcrNOsQVDHqWC9nSMbfmJYidsJxUmOOseF0B6uDKVI1jozlszZHmhuXFXImFPwzhZ+6VFee0hhv6ygZqK76fVXXRdko95wk22w5sQfbvK9An1cIsF65NiwhfgOd3p2DMQGf0RR5icLV6CeLZ6hGNIAqZi+w8nQi6MEM5aHSeS3SRTBY9wHHTwGvdxqKWN8NkhngZ9R/sbnTc3s/Bf2v7FT9Zb0uyHOZc8n5Pomdls/s9vVDqD71DcOZXwpgimq6IWmliKipwAosyTfdy5cqnFPJg56eP/TljmIOTPWL7s9vsh1UGdtTx1jSEZiBOW+qH2o6VIoVKKlujVGA/kUis1nWLGSGY+kFB2UTpiZGSBGBZtrAYRJ2Is1YW9zafsKMKtqpTTcdMgLxwbTYygZ/Ac5mPp6X2Qki3s8+17Fs3K/VM0
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB566895.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(22082099003)(18002099003)(921020)(261028144727099003)(38070700021)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261021123027099003)(261021135927099003)(261009223027099003)(261022105027099003)(261022075727099003)(261102123227099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|10067099003|13003099007|6133799003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022075727099003|261021135927099003|261022105027099003|261009223027099003|261026140227099003|4143699003|5023799004|11063799006|56012099006|38070700021|22082099003|18002099003;
+x-microsoft-antispam-message-info: 40lXCGVHQt0cDDZCkT63/5KC/MCU7gMzOjzqAPQ5FmD+kJvoymVhbsnDK2/F81MH4aLonEXGSn/qdap85a7c8kL/1abL4WILReSdMy/JUJGGE3B+ExiS8IqA10APNAPrQvWs+QJA+0r1J1ftNdE3PaPWpmQ444STcM+5dsGCaV0sdM9OVyYe3ZZD+q7lkPsNbZh/fsz02WfVcC31NXBVfRV01qpn00HlRx3vVdUU6+0s5y1P4tW/7cnsRIM2ybFLo6FGStkvE2+UDshOTcuyOqNh3M4SAP74VSG1g179eCr79eHX22NpDnUbTfRjzjOY539ER5LoqOkSzvbe2qMuBO2KmC2pQGAz8Dd8+EW85mtsUTnUhNtwxeEd03HIjcnzoWZGABKhCRXO5ms4MyRWuPp5TZ2jTafo4anlPQ/prbD80ouLj9oUSGLJZo6YPqSymHmIdgmGDiEfrbbGa5P0DWu+3n3Hq+BUiLTCNsTzx1RfztisOtfrRFtfxe2JKufnFsA/ZxKTFLvHosf0PYSasaFK59XqfzzoJKwrF9H8SspvA9qGeeL/dMXWP3RZYu+5FIgTVIU2dd0VBtfslHc5K85+fhGYGNkdMiqAFUqThMuw1gQd2f11ZsAEsYtMd9vfFEvgBEe4MF7k695s9VJnWYagdPfVYjO2JBSpJYo6bvuz9mtIEFJqGiHpdVCqvUh2
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(10067099003)(13003099007)(6133799003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022075727099003)(261021135927099003)(261022105027099003)(261009223027099003)(261026140227099003)(4143699003)(5023799004)(11063799006)(56012099006)(38070700021)(22082099003)(18002099003);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?ruO6Ry0m1iZJF3/4FliwfKCJxgjrMeQiEHjr9pUNE9pb8js4Z0TfPvyUcvdh?=
- =?us-ascii?Q?pY/afH9ld9Ow+4LZKiF3jm4lE3hPmmoxmIbQxZwvbYIsXZEKLMaTKobEht5d?=
- =?us-ascii?Q?CSTsOnZAp16Jxn9Vee4OAFj0CdtSDo/AfEOrSGyCfvjqpvS8ZsT9k0KnETk5?=
- =?us-ascii?Q?3yacVyJG9ISxPqMMKSqO/XLVjAQAMDnE8/AsY7cbasR3nP3/VXPsNQiNOko6?=
- =?us-ascii?Q?EZ6twgJVZbnKZ/NbC/mfCXN6g8dmqaj7GTnpnjqj+SVR3PuYvtCqajZQKsoA?=
- =?us-ascii?Q?jMIQMusV/M/MGCJhZWYUlWsfRbbiUIQcMgKm/7z5YiRlpFqx76DWcRX+dF/t?=
- =?us-ascii?Q?nDElPHk/Q+hIMd8/j/JTZrGT2n41fWRph/xLOVsG18dnnb/zWnA6fUG4PvQB?=
- =?us-ascii?Q?UNZdJuTTLNGsgW9cgGkSLODf92lP1Bp0hlaE+8HmIE9ArHGjLRazF7oR6Cr8?=
- =?us-ascii?Q?3Bl2P4S68fiiGIw2B3rHP1NDSvID+RJU3ZwA13IQOboKru9ywpV7FJDKKko3?=
- =?us-ascii?Q?2IW757jRAMWIpaKfNop01AxByOqas4VBdfzkb3DtfJ65YVo8jhoB/Jdz2WsI?=
- =?us-ascii?Q?geHFT/tUhy1cfCK3Xt4jahPikPmJs5fTyxUF99s/yuDyb8JewRbsA7Iogdgc?=
- =?us-ascii?Q?YWif50tNzP3ECifYvf80jYdfaIr+gZNkL47galLDWcZWyRmFD1zeLnzMjc3J?=
- =?us-ascii?Q?NJd5wsYM40GAIuL4A6ZnFIREoN/IsXhXzx0rTpPk/fagTVBpHbdSLkwwM5sQ?=
- =?us-ascii?Q?K0Zy3tzFG03Lh1wymLKZ4UbAH9tu6vo7OlolAcjKiQcqvUMnkfo7YzKiqWjx?=
- =?us-ascii?Q?E+NHVO9mYzJitrg5CklSMZ5VA1TaJxIQPUkmb1RPvPiXuC9LcUYhZhx+fDrA?=
- =?us-ascii?Q?uqf1XA3ITs8wbaXOPjHhDpKxnleDjgEVZTD1UUim1rmgel6zuioWcrJk50Xy?=
- =?us-ascii?Q?EnRO3hPjnGRDW6Z2MOqbkHvumFubOFlIvLpfsDew7Pbb9icNh07GdWigjYnp?=
- =?us-ascii?Q?M8Wc7+3MkXCbTfLyJzuTaWP1yt5IQ63eskTdjkF16AP8RdnEr9+rBnWW4pBT?=
- =?us-ascii?Q?z/v/oywKQv0k4MN56BOSRwFuEwm/B9pXWta4bN2kUZCljgq9AgC7fRmLOS2D?=
- =?us-ascii?Q?tsgwUJobBaSV5NrE9hY2tILjeMJjcy1ZRrD90SdBWkgUMWkzaFg22q3dzJLE?=
- =?us-ascii?Q?eifCKhZZX/PrIRCIjbEzo9HYWwEDWoRvOVf344e9uw8EBOHj8l8/tyGNQanl?=
- =?us-ascii?Q?sBcx+1eGEoyyGjpgzHkHrGlUoEFyrHbEWCbagGdtr/6DKm4iAPqziUVr8XyQ?=
- =?us-ascii?Q?rJCMux3RT2lEB+nIzuWaPFEfcEPXyK4tgrmsGUY/jvt44PZVnGwx1JjYHbP5?=
- =?us-ascii?Q?WTtsabVdHkIwHFAjn8NxGb3tEW66g11HxKx80QC9EnPnOeCHVyNvduvwdjiK?=
- =?us-ascii?Q?oh+KWqiUZUeBExksdQaw+QKVOlgz7hWV7QkQ/7Owmx6pFj9WNpgFK+U4hoGz?=
- =?us-ascii?Q?M7c2NWR3chyg6BplaO2NvBOfXIa10hU5azTMogf3Lx6apGDTyANvND9zpNDI?=
- =?us-ascii?Q?1328fGHmW/Al3PTV/Awf7eYcxCPaiPPsVSlEnXkQTN8ousoBoHvNQ4HzDF0a?=
- =?us-ascii?Q?YLfnJFVbmPEPOOqXhYHG6ADvOeDLczH/WVKkYOu0yigB3i4M/4kguLVh7z29?=
- =?us-ascii?Q?X2/one6uLp2pqUogucmzFxvSgW5XHeJjq9b3HabVVXNYjNkGgW6fpAl0pwSa?=
- =?us-ascii?Q?yFkRcjERVw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?OHFqRnJlclRFc0ZwNGQ5b0U5ZFFZUVlldkdveXV5eWNkb1hEK2JrU3VEVUYv?=
+ =?utf-8?B?VHdleEpRVXdsQjlPZzMyRFBWT0xLUGN4UFN3T3NVZFFXNFNNNVQvNUxBTjF1?=
+ =?utf-8?B?UUpSekFoRjM0YW55UExwRmdzUGNJVk1GQTFpMVMwNU1sL2Ryd2drM3J3TkFv?=
+ =?utf-8?B?em80TW1NL1dxZlMyTkhpOXFBNzNRSUlBY0ZDbWU2aWpLQTZ2YUZRV1d3U0Ez?=
+ =?utf-8?B?NEpkRXVOYk85cDE4bjZOcVZ2UjRYT2hlUG1ueEx5eGgxU2VyZWZ1d3JSYlVu?=
+ =?utf-8?B?TC9KMGJGZGZKMUhSbXUwWU1nVEpMa3J0T05PSWN5NmpibmFFeDErUlJRUlVL?=
+ =?utf-8?B?cjc0SUJhbHVqU0M4N3dMdENlek5rQWZYSUVuT0k5anZiTVpHYlE2Tm5SeERt?=
+ =?utf-8?B?TW1tcS8zNmZreWpsa2RRMjc4M2tHbEprNlNSTFp2Ty8vdW5KNUV6Q3FweCsw?=
+ =?utf-8?B?OTFyT3lIN2UzV25tS1J6R1FpZG9QWVRWMG5YMUZUWVdGVjVjdjdiSm9PUlI0?=
+ =?utf-8?B?b3E0aXpiQkYvSHlMSTRaN3hscHZkNHF4K0JmMWxTVU5SRS9sdlhzNnV1TzNR?=
+ =?utf-8?B?cFFvTEd4aW5zdkR2SVNJNGZKbFlDSEdvTHJ5c2g2R01ubzRLSW81d2NGaytG?=
+ =?utf-8?B?RUlwb0gxRUVRS2QxVVJ1V3NibUhOMEt2RDZqS3IrV2dUdS9JVUdQZTFwanNW?=
+ =?utf-8?B?ajlYWHNobHppM0lIUkZJVlJYWEkvQUNsQmhQenFBaVd4L2dick82dW1PUGhx?=
+ =?utf-8?B?TmZHT3BFaCtXY0dzYk10VUtNQkpsU1ZpLzBlQnpzelA2ZEt0UVFrcXBHYVBP?=
+ =?utf-8?B?OC9UVlRrT3RvZ0hyWVE5VEpsbjZBbmZoWUlxTFZ0Y0NobVRQVUlXWmJmblV2?=
+ =?utf-8?B?YjY3VjB5WWttYTNYSWR3dnJPdWZVQXlMdW96ZXRmaHJEVkpRclVMTkNGTXZn?=
+ =?utf-8?B?QnpEWnRqNzRIZHRFMFNQLzZaelJZK0M4SWswSncxTVpGaTV0MU5vYk5CMjV4?=
+ =?utf-8?B?QzE2L1BjVGJnSWwwY0Q5Q3dtRnptWWIxaEFBV2w0UitFbU1ldlgxRVhGMHRp?=
+ =?utf-8?B?aDVSNTVmZFROelRhaEhLTTgzTnpGYW9RSStreEp4a2VlaGVNUUUzREJpTFR2?=
+ =?utf-8?B?Zlg0bTh6dkZiWThjYytReFBxTjhBbXdEN1R2YnlCUERkSG5PM1RuSW5oM2Q0?=
+ =?utf-8?B?UjlDMUZpUE11cExrNXViTk83RnRsaXFPYkkrMTFGa09tSWRWWE9tS2xNYlZv?=
+ =?utf-8?B?Z2pReENKdDlhNnI0dUh3Zk1GTWo2R3RYaG96QWtud3Y0NURQWVNadHV1SGRD?=
+ =?utf-8?B?QjJPdTJJd2JlcWtlUzZRVUI1bHNLMitYY2MwbEs1VGpQc3YzNGtnUnJFUlEw?=
+ =?utf-8?B?dkNmdUZjUTdPLzByZ0YwRU5oM2xyTEZTMUx4SnBkNURzUVZFZlVoNmJ1U21y?=
+ =?utf-8?B?Y3NPR0E1Z1RpYmV3cUcxZTA3RWZqWEN3NVVtQVY0aXBzUm9TMDFLWTZ2aGtI?=
+ =?utf-8?B?SWpFRW5JUG8wVjJrSVVOWHhBTVZBRjRYUzhKMU8yVGdwZXJkbmFVSC9DZktP?=
+ =?utf-8?B?N1VkMlo0N2ozaTIzVzBydWxpRlNIRXdxRW5QeGpGb3Z6ci9Sd3JkTmF4MWhP?=
+ =?utf-8?B?ejlSdWxrSHBURkxTSzRhdUk2VlZ1RXoxbEtTTml3V0h3bEt2cGppMGtSVldN?=
+ =?utf-8?B?dTlSZC9JN1hjY0orYUtzSHJaVnBpUGZYTVZpVC9EQThMQ0RkNGlXM2V3WWdm?=
+ =?utf-8?B?cFVtc3FTeWRVZTIzVlgvQ0pOWllVbmlSSzNzMnBZRkxQYWRNTWhhc2lUV2Vn?=
+ =?utf-8?B?eVp4aElqbDBYaFA4anJaWjZYT0huRUluZ0dFSm5iZlhJZXhydWxYYjVqMjZC?=
+ =?utf-8?B?d0lvZktrR3E4elMxQzEya3Y2bjE1bHdGSzBwSjBoaFNWR0lpZzlmODBQTHdJ?=
+ =?utf-8?B?Tld1d0dGbGwwMzdQTmV1T2RlT0JKaTNyZC9DOEZQb2NXTHV2ZGc1ai9HUHA1?=
+ =?utf-8?B?L2g0S25BcFRrYitHaWgzNzNEZ1R5NGpkbUVxYUJoWUdjUVVKcDNUWW1CK1FI?=
+ =?utf-8?B?ZFR6ODhWT3NiUVNFQThhNjlPNVlOaXMyTUFKZlkwNUcySitBaC9tdy8yUmNU?=
+ =?utf-8?B?dzIxd0lzNjQ2dmZGcitzZDMzZ0JreG9iYi9LUU1ONThwQ0pPeW9jNHFXU0V2?=
+ =?utf-8?B?MmlHZHJUZ0dBVWMyWlczbVAvaG5qNW42U3lVK0labEV2RG5WdUJ1WHJON2c4?=
+ =?utf-8?B?aXp6NWFwdzNrV3BxNThrMVlmMms3K2JjVHZXS3RFSHUwRkVkQzRkd0tDKzVB?=
+ =?utf-8?Q?O9K57nY11N1puEXW7q?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <C0DC2EB350E3A54C81BC965C094817F1@DEUP281.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -209,680 +201,159 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: m83eJ8Pzch9kQ6Xf8sUdalT7QuPWmSdJu3BQWMqfUpJjPZ532OfbOvO0wKJHQ46MydAgtiBd65TBzXkX47UfdrBNLkpdRWW15/1OTXyHBjXsOYnNntwoos2ESgXIas2o4mzU6I89oeVzDKmmotsrZUjHrlNautA0KH6oRVkiEh0t0xUkzqQwVli7Cq/2VelNhawXB1M3rV7xbvUyFX5SqkjVLP7WpBEu/liyGiUPl6o/dtpWwf0cJyj+xvOMDUb3evyCpVv1JOEAl1bQPvQFL017YVH+AtKVVjWzUDhv6vq5Xi+IZtNmfRrsP/u44fn0NL92rl1Wy1TMlkey8HOweQ==
+X-Exchange-RoutingPolicyChecked: k/2N07HB5i12up8Fhputsw3eTtj5QzOhiriXXYSmb9rbI5WHQCODF/JtMD5tAXLCF9r+ryLQdzXKCfUgW/Mbzwe3bJcz9/7BqApmbhrcMt/Dh0dl8owNpa7Xzi+otcvsc7perWt6uUdm3b9pZiC7i/hSDEICiOvGQAQvIDXwO6df0HpPOxdEBcefTZXGILmHcZbf4o7uRXdwXvr5ONerEAbwNABnTd9AFc/D4VomKtOql9RkTg2NGJpQE1d2x2XipOds0dfUaL7dIXrXZC16TPp+o+5wzUBAQEJ+lTXCg5q1Nl6LY1/3ZX7f3ma7eJm2x+JvM/6Beh5lQNxaTORJwA==
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB566895.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a66156a-f8b0-46fe-6401-08df5fea7809
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 05:14:35.0474
+X-MS-Exchange-CrossTenant-AuthSource: FRVP281MB744463.DEUP281.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: b6e33eaa-ff4e-42f9-1c42-08df60067b87
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 08:35:06.7493
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-id: 5280104a-472d-4538-9ccf-1e1d0efe8b1b
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ypcq8ZN9jXNcSfLJ0PtPhzAmXHdZE7vz1RB7guUmYjx2SyVip2xlby2sd0yJNjpurwO+FJZ2O8scEXnkMCGGd6XV2wITyb5+wlr4Wc1kHBk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB733940
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-userprincipalname: u8AJVE9qeyXGIkyrfijh3tg4hYByXWfDQfAxMVStLM+h/WAjwGrRnTuCI/iY+y2U
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FR2P281MB3247
+X-OriginatorOrg: amazon.de
 
-
-
-> -----Original Message-----
-> From: Richard Cheng <icheng@nvidia.com>
-> Sent: Thursday, December 17, 2026 10:16 AM
-> To: bhelgaas@google.com; dave@stgolabs.net; jic23@kernel.org; Jiang,
-> Dave <dave.jiang@intel.com>; Schofield, Alison
-> <alison.schofield@intel.com>; Verma, Vishal L
-> <vishal.l.verma@intel.com>; djbw@kernel.org;
-> karol.wachowski@linux.intel.com; andrzej.kacprowski@linux.intel.com;
-> ogabbay@kernel.org; yangxingui@huawei.com;
-> James.Bottomley@HansenPartnership.com; mkp@kernel.org;
-> jeff.hugo@oss.qualcomm.com
-> Cc: iweiny@kernel.org; ming.li@zohomail.com;
-> carl.vanderlip@oss.qualcomm.com; linux-pci@vger.kernel.org; linux-
-> kernel@vger.kernel.org; linux-cxl@vger.kernel.org; dri-
-> devel@lists.freedesktop.org; linux-arm-msm@vger.kernel.org;
-> mhi@lists.linux.dev; linux-crypto@vger.kernel.org; qat-linux <qat-
-> linux@intel.com>; dmaengine@vger.kernel.org; linux-
-> media@vger.kernel.org; netdev@vger.kernel.org; intel-wired-
-> lan@lists.osuosl.org; linux-wireless@vger.kernel.org; linux-
-> nvme@lists.infradead.org; linux-scsi@vger.kernel.org; linux-
-> staging@lists.linux.dev; kvm@vger.kernel.org;
-> virtualization@lists.linux.dev; intel-xe@lists.freedesktop.org;
-> newtonl@nvidia.com; kristinc@nvidia.com; kaihengf@nvidia.com;
-> kobak@nvidia.com; Richard Cheng <icheng@nvidia.com>
-> Subject: [PATCH v4 3/7] PCI: Pass state restoration result to
-> reset_done() callbacks
->=20
-> Drivers that access the device in .reset_done() can trigger additional
-> errors if the device remains inaccessible after state restoration.
->=20
-> Calling .reset_done() has no implication on either reset or state
-> restoration succeeded or not, thus it shouldn't be skipped. It only
-> indicates the completion of the reset attempt and responsible for
-> cleanup operation.
->=20
-> Simply skipping reset_done() may leave resources acquired in
-> reset_prepare() unreleased. For example, the IVPU driver acquires a
-> write lock in reset_prepare() and release it in reset_done().
->=20
-> Pass the return value of pci_restore_state() to reset_done() so each
-> driver can avoid to access inaccessible device while still performing
-> the necessary cleanup.
->=20
-> Updste all existing reset_done() implementations without changing their
-Probably "Update"
-
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-
-> behavior.
->=20
-> Signed-off-by: Richard Cheng <icheng@nvidia.com>
-> ---
->  drivers/accel/habanalabs/common/habanalabs_drv.c    | 2 +-
->  drivers/accel/ivpu/ivpu_pm.c                        | 2 +-
->  drivers/accel/ivpu/ivpu_pm.h                        | 2 +-
->  drivers/accel/qaic/qaic_drv.c                       | 8 ++++----
->  drivers/bus/mhi/host/pci_generic.c                  | 2 +-
->  drivers/crypto/hisilicon/qm.c                       | 2 +-
->  drivers/crypto/intel/qat/qat_common/adf_aer.c       | 2 +-
->  drivers/cxl/pci.c                                   | 2 +-
->  drivers/dma/idxd/init.c                             | 2 +-
->  drivers/media/pci/intel/ipu6/ipu6.c                 | 2 +-
->  drivers/net/ethernet/amd/pds_core/main.c            | 2 +-
->  drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c     | 2 +-
->  drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c    | 2 +-
->  drivers/net/ethernet/hisilicon/hns3/hns3_enet.c     | 2 +-
->  drivers/net/ethernet/intel/fm10k/fm10k_pci.c        | 3 ++-
->  drivers/net/ethernet/intel/i40e/i40e_main.c         | 3 ++-
->  drivers/net/ethernet/intel/ice/ice_main.c           | 3 ++-
->  drivers/net/ethernet/intel/igbvf/netdev.c           | 3 ++-
->  drivers/net/ethernet/mellanox/mlxsw/pci.c           | 2 +-
->  drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c | 2 +-
->  drivers/net/wireless/marvell/mwifiex/pcie.c         | 2 +-
->  drivers/nvme/host/pci.c                             | 2 +-
->  drivers/pci/pci.c                                   | 2 +-
->  drivers/scsi/hisi_sas/hisi_sas_v3_hw.c              | 2 +-
->  drivers/scsi/qla2xxx/qla_os.c                       | 2 +-
->  drivers/staging/media/ipu7/ipu7.c                   | 2 +-
->  drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c      | 2 +-
->  drivers/vfio/pci/mlx5/main.c                        | 2 +-
->  drivers/vfio/pci/nvgrace-gpu/main.c                 | 2 +-
->  drivers/vfio/pci/pds/pci_drv.c                      | 2 +-
->  drivers/vfio/pci/qat/main.c                         | 2 +-
->  drivers/vfio/pci/virtio/main.c                      | 2 +-
->  drivers/vfio/pci/xe/main.c                          | 2 +-
->  drivers/virtio/virtio_pci_common.c                  | 2 +-
->  include/linux/hisi_acc_qm.h                         | 2 +-
->  include/linux/pci.h                                 | 2 +-
->  36 files changed, 43 insertions(+), 39 deletions(-)
->=20
-> diff --git a/drivers/accel/habanalabs/common/habanalabs_drv.c
-> b/drivers/accel/habanalabs/common/habanalabs_drv.c
-> index 483e1ad9fc41..622967a27983 100644
-> --- a/drivers/accel/habanalabs/common/habanalabs_drv.c
-> +++ b/drivers/accel/habanalabs/common/habanalabs_drv.c
-> @@ -685,7 +685,7 @@ static void hl_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	hdev->disabled =3D true;
->  }
->=20
-> -static void hl_pci_reset_done(struct pci_dev *pdev)
-> +static void hl_pci_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct hl_device *hdev;
->  	u32 flags;
-> diff --git a/drivers/accel/ivpu/ivpu_pm.c b/drivers/accel/ivpu/ivpu_pm.c
-> index e4b79c946ca0..400c0a050d27 100644
-> --- a/drivers/accel/ivpu/ivpu_pm.c
-> +++ b/drivers/accel/ivpu/ivpu_pm.c
-> @@ -390,7 +390,7 @@ void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev)
->  	ivpu_dbg(vdev, PM, "Pre-reset done.\n");  }
->=20
-> -void ivpu_pm_reset_done_cb(struct pci_dev *pdev)
-> +void ivpu_pm_reset_done_cb(struct pci_dev *pdev, int restore_status)
->  {
->  	struct ivpu_device *vdev =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/accel/ivpu/ivpu_pm.h b/drivers/accel/ivpu/ivpu_pm.h
-> index 2f07bb0b43be..338c3c18238d 100644
-> --- a/drivers/accel/ivpu/ivpu_pm.h
-> +++ b/drivers/accel/ivpu/ivpu_pm.h
-> @@ -33,7 +33,7 @@ int ivpu_pm_runtime_suspend_cb(struct device *dev);
-> int ivpu_pm_runtime_resume_cb(struct device *dev);
->=20
->  void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev); -void
-> ivpu_pm_reset_done_cb(struct pci_dev *pdev);
-> +void ivpu_pm_reset_done_cb(struct pci_dev *pdev, int restore_status);
->=20
->  int __must_check ivpu_rpm_get(struct ivpu_device *vdev);  void
-> ivpu_rpm_put(struct ivpu_device *vdev); diff --git
-> a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c index
-> 90c0d31e414a..52ac1b906171 100644
-> --- a/drivers/accel/qaic/qaic_drv.c
-> +++ b/drivers/accel/qaic/qaic_drv.c
-> @@ -649,7 +649,7 @@ static void qaic_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	qaic_dev_reset_clean_local_state(qdev);
->  }
->=20
-> -static void qaic_pci_reset_done(struct pci_dev *pdev)
-> +static void qaic_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct qaic_device *qdev =3D pci_get_drvdata(pdev);
->=20
-> @@ -754,18 +754,18 @@ static int qaic_pm_suspend(struct device *dev)
-> static int qaic_pm_resume(struct device *dev)  {
->  	struct qaic_device *qdev =3D pci_get_drvdata(to_pci_dev(dev));
-> -	int ret;
-> +	int ret, restore_status;
->=20
->  	dev_dbg(dev, "Resuming..\n");
->  	pci_set_power_state(qdev->pdev, PCI_D0);
-> -	pci_restore_state(qdev->pdev);
-> +	restore_status =3D pci_restore_state(qdev->pdev);
->  	ret =3D pci_enable_device(qdev->pdev);
->  	if (ret) {
->  		dev_err(dev, "pci_enable_device failed on resume %d\n",
-> ret);
->  		return ret;
->  	}
->  	pci_set_master(qdev->pdev);
-> -	qaic_pci_reset_done(qdev->pdev);
-> +	qaic_pci_reset_done(qdev->pdev, restore_status);
->  	return 0;
->  }
->=20
-> diff --git a/drivers/bus/mhi/host/pci_generic.c
-> b/drivers/bus/mhi/host/pci_generic.c
-> index ca9ef4aaa014..a2b8c3bb9860 100644
-> --- a/drivers/bus/mhi/host/pci_generic.c
-> +++ b/drivers/bus/mhi/host/pci_generic.c
-> @@ -1555,7 +1555,7 @@ static void mhi_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	msleep(MHI_POST_RESET_DELAY_MS);
->  }
->=20
-> -static void mhi_pci_reset_done(struct pci_dev *pdev)
-> +static void mhi_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct mhi_pci_device *mhi_pdev =3D pci_get_drvdata(pdev);
->  	struct mhi_controller *mhi_cntrl =3D &mhi_pdev->mhi_cntrl; diff --
-> git a/drivers/crypto/hisilicon/qm.c b/drivers/crypto/hisilicon/qm.c
-> index 5f223e3487c7..6d79f816ee0d 100644
-> --- a/drivers/crypto/hisilicon/qm.c
-> +++ b/drivers/crypto/hisilicon/qm.c
-> @@ -5087,7 +5087,7 @@ static bool qm_flr_reset_complete(struct pci_dev
-> *pdev)
->  	return true;
->  }
->=20
-> -void hisi_qm_reset_done(struct pci_dev *pdev)
-> +void hisi_qm_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct hisi_qm *pf_qm =3D pci_get_drvdata(pci_physfn(pdev));
->  	struct hisi_qm *qm =3D pci_get_drvdata(pdev); diff --git
-> a/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> b/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> index afded3030e9a..e54f62be338c 100644
-> --- a/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> +++ b/drivers/crypto/intel/qat/qat_common/adf_aer.c
-> @@ -257,7 +257,7 @@ static void adf_reset_prepare(struct pci_dev *pdev)
->  	reset_prepare(pdev);
->  }
->=20
-> -static void adf_reset_done(struct pci_dev *pdev)
-> +static void adf_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	reset_done(pdev);
->  }
-> diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c index
-> 8ce58917c32d..8911bfde207a 100644
-> --- a/drivers/cxl/pci.c
-> +++ b/drivers/cxl/pci.c
-> @@ -1101,7 +1101,7 @@ static int
-> cxl_endpoint_decoder_clear_reset_flags(struct device *dev, void *data
->  	return 0;
->  }
->=20
-> -static void cxl_reset_done(struct pci_dev *pdev)
-> +static void cxl_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct cxl_dev_state *cxlds =3D pci_get_drvdata(pdev);
->  	struct cxl_memdev *cxlmd =3D cxlds->cxlmd; diff --git
-> a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c index
-> 4b827a329756..158ae9370d1d 100644
-> --- a/drivers/dma/idxd/init.c
-> +++ b/drivers/dma/idxd/init.c
-> @@ -1050,7 +1050,7 @@ static void idxd_reset_prepare(struct pci_dev
-> *pdev)
->  	pci_save_state(idxd->pdev);
->  }
->=20
-> -static void idxd_reset_done(struct pci_dev *pdev)
-> +static void idxd_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct idxd_device *idxd =3D pci_get_drvdata(pdev);
->  	const char *idxd_name;
-> diff --git a/drivers/media/pci/intel/ipu6/ipu6.c
-> b/drivers/media/pci/intel/ipu6/ipu6.c
-> index 2e0b78fe6220..29135ca42f79 100644
-> --- a/drivers/media/pci/intel/ipu6/ipu6.c
-> +++ b/drivers/media/pci/intel/ipu6/ipu6.c
-> @@ -920,7 +920,7 @@ static void ipu6_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	pm_runtime_forbid(&isp->pdev->dev);
->  }
->=20
-> -static void ipu6_pci_reset_done(struct pci_dev *pdev)
-> +static void ipu6_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct ipu6_device *isp =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/amd/pds_core/main.c
-> b/drivers/net/ethernet/amd/pds_core/main.c
-> index a971c66d36f9..55325f2eb10b 100644
-> --- a/drivers/net/ethernet/amd/pds_core/main.c
-> +++ b/drivers/net/ethernet/amd/pds_core/main.c
-> @@ -524,7 +524,7 @@ static void pdsc_reset_prepare(struct pci_dev *pdev)
->  	pdsc_deferred_dma_free(pdsc);
->  }
->=20
-> -static void pdsc_reset_done(struct pci_dev *pdev)
-> +static void pdsc_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct pdsc *pdsc =3D pci_get_drvdata(pdev);
->  	struct device *dev =3D pdsc->dev;
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> index e21162a86f38..ecce32e2481d 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-> @@ -5557,7 +5557,7 @@ static void eeh_reset_prepare(struct pci_dev
-> *pdev)
->  		cxgb_down(adapter);
->  }
->=20
-> -static void eeh_reset_done(struct pci_dev *pdev)
-> +static void eeh_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct adapter *adapter =3D pci_get_drvdata(pdev);
->  	int err, i;
-> diff --git a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> index 7234618e8e81..2b26bd0b80a2 100644
-> --- a/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> +++ b/drivers/net/ethernet/hisilicon/hibmcge/hbg_err.c
-> @@ -173,7 +173,7 @@ static void hbg_pci_err_reset_prepare(struct pci_dev
-> *pdev)
->  	hbg_reset_prepare(priv, HBG_RESET_TYPE_FLR);  }
->=20
-> -static void hbg_pci_err_reset_done(struct pci_dev *pdev)
-> +static void hbg_pci_err_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct net_device *netdev =3D pci_get_drvdata(pdev);
->  	struct hbg_priv *priv =3D netdev_priv(netdev); diff --git
-> a/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> b/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> index db4f584c4ce1..8ab3cfe2920a 100644
-> --- a/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> +++ b/drivers/net/ethernet/hisilicon/hns3/hns3_enet.c
-> @@ -3331,7 +3331,7 @@ static void hns3_reset_prepare(struct pci_dev
-> *pdev)
->  		ae_dev->ops->reset_prepare(ae_dev, HNAE3_FLR_RESET);  }
->=20
-> -static void hns3_reset_done(struct pci_dev *pdev)
-> +static void hns3_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct hnae3_ae_dev *ae_dev =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> b/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> index afe939f8f4ef..a90e1e56bd7c 100644
-> --- a/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> +++ b/drivers/net/ethernet/intel/fm10k/fm10k_pci.c
-> @@ -2470,11 +2470,12 @@ static void fm10k_io_reset_prepare(struct
-> pci_dev *pdev)
->  /**
->   * fm10k_io_reset_done - called when PCI function has finished
-> resetting
->   * @pdev: Pointer to PCI device
-> + * @restore_status: PCI configuration restore result
->   *
->   * This callback is called just after the PCI function is reset, such
-> as via
->   * /sys/class/net/<enpX>/device/reset or similar.
->   */
-> -static void fm10k_io_reset_done(struct pci_dev *pdev)
-> +static void fm10k_io_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct fm10k_intfc *interface =3D pci_get_drvdata(pdev);
->  	int err =3D fm10k_handle_resume(interface); diff --git
-> a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> index abbc71e815ae..cd04f24e0f6e 100644
-> --- a/drivers/net/ethernet/intel/i40e/i40e_main.c
-> +++ b/drivers/net/ethernet/intel/i40e/i40e_main.c
-> @@ -16541,8 +16541,9 @@ static void i40e_pci_error_reset_prepare(struct
-> pci_dev *pdev)
->  /**
->   * i40e_pci_error_reset_done - pci reset done, device driver reset can
-> begin
->   * @pdev: PCI device information struct
-> + * @restore_status: PCI configuration restore result
->   */
-> -static void i40e_pci_error_reset_done(struct pci_dev *pdev)
-> +static void i40e_pci_error_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct i40e_pf *pf =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c
-> b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 9644b25e7935..fcebcc3e5b50 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-> @@ -5777,8 +5777,9 @@ static void ice_pci_err_reset_prepare(struct
-> pci_dev *pdev)
->  /**
->   * ice_pci_err_reset_done - PCI reset done, device driver reset can
-> begin
->   * @pdev: PCI device information struct
-> + * @restore_status: PCI configuration restore result
->   */
-> -static void ice_pci_err_reset_done(struct pci_dev *pdev)
-> +static void ice_pci_err_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	ice_pci_err_resume(pdev);
->  }
-> diff --git a/drivers/net/ethernet/intel/igbvf/netdev.c
-> b/drivers/net/ethernet/intel/igbvf/netdev.c
-> index c686ee120a14..d3ded1cb5433 100644
-> --- a/drivers/net/ethernet/intel/igbvf/netdev.c
-> +++ b/drivers/net/ethernet/intel/igbvf/netdev.c
-> @@ -2596,8 +2596,9 @@ static void igbvf_io_prepare(struct pci_dev *pdev)
->  /**
->   * igbvf_io_reset_done - PCI reset done, device driver reset can begin
->   * @pdev: PCI device information struct
-> + * @restore_status: PCI configuration restore result
->   */
-> -static void igbvf_io_reset_done(struct pci_dev *pdev)
-> +static void igbvf_io_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct net_device *netdev =3D pci_get_drvdata(pdev);
->  	struct igbvf_adapter *adapter =3D netdev_priv(netdev); diff --git
-> a/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> b/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> index dceb69945d26..f6fa3d3e793e 100644
-> --- a/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> +++ b/drivers/net/ethernet/mellanox/mlxsw/pci.c
-> @@ -2504,7 +2504,7 @@ static void mlxsw_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	mlxsw_core_bus_device_unregister(mlxsw_pci->core, false);  }
->=20
-> -static void mlxsw_pci_reset_done(struct pci_dev *pdev)
-> +static void mlxsw_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct mlxsw_pci *mlxsw_pci =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> index ddc2f9770df4..aa4072128753 100644
-> --- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> +++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
-> @@ -467,7 +467,7 @@ static void ionic_reset_prepare(struct pci_dev
-> *pdev)
->  	ionic_debugfs_del_dev(ionic);
->  }
->=20
-> -static void ionic_reset_done(struct pci_dev *pdev)
-> +static void ionic_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct ionic *ionic =3D pci_get_drvdata(pdev);
->  	struct ionic_lif *lif =3D ionic->lif;
-> diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c
-> b/drivers/net/wireless/marvell/mwifiex/pcie.c
-> index ecbe864b0797..30742198cfac 100644
-> --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
-> +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
-> @@ -543,7 +543,7 @@ static void mwifiex_pcie_reset_prepare(struct
-> pci_dev *pdev)
->   * FLR respectively. Reconfigure the software and firmware including
-> firmware
->   * redownload.
->   */
-> -static void mwifiex_pcie_reset_done(struct pci_dev *pdev)
-> +static void mwifiex_pcie_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct pcie_service_card *card =3D pci_get_drvdata(pdev);
->  	struct mwifiex_adapter *adapter =3D card->adapter; diff --git
-> a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c index
-> f58fe6e63f7d..ae724b5819e2 100644
-> --- a/drivers/nvme/host/pci.c
-> +++ b/drivers/nvme/host/pci.c
-> @@ -4133,7 +4133,7 @@ static void nvme_reset_prepare(struct pci_dev
-> *pdev)
->  	nvme_sync_queues(&dev->ctrl);
->  }
->=20
-> -static void nvme_reset_done(struct pci_dev *pdev)
-> +static void nvme_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	struct nvme_dev *dev =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c index
-> d4cbf4ff25ff..724a947b64b1 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -5198,7 +5198,7 @@ static int pci_dev_restore(struct pci_dev *dev)
->  	 * the caller.
->  	 */
->  	if (err_handler && err_handler->reset_done)
-> -		err_handler->reset_done(dev);
-> +		err_handler->reset_done(dev, ret);
->  	else if (dev->driver)
->  		pci_warn(dev, "reset done");
->=20
-> diff --git a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> index 9391d031f5df..15c8b75caa10 100644
-> --- a/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> +++ b/drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
-> @@ -5153,7 +5153,7 @@ static void hisi_sas_reset_prepare_v3_hw(struct
-> pci_dev *pdev)
->  		dev_err(dev, "FLR: disable host failed rc=3D%d\n", rc);  }
->=20
-> -static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev)
-> +static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct sas_ha_struct *sha =3D pci_get_drvdata(pdev);
->  	struct hisi_hba *hisi_hba =3D sha->lldd_ha; diff --git
-> a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c index
-> 6d2c55967da2..fcf5ade0b57c 100644
-> --- a/drivers/scsi/qla2xxx/qla_os.c
-> +++ b/drivers/scsi/qla2xxx/qla_os.c
-> @@ -8308,7 +8308,7 @@ qla_pci_reset_prepare(struct pci_dev *pdev)  }
->=20
->  static void
-> -qla_pci_reset_done(struct pci_dev *pdev)
-> +qla_pci_reset_done(struct pci_dev *pdev, int restore_status)
->  {
->  	scsi_qla_host_t *base_vha =3D pci_get_drvdata(pdev);
->  	struct qla_hw_data *ha =3D base_vha->hw; diff --git
-> a/drivers/staging/media/ipu7/ipu7.c b/drivers/staging/media/ipu7/ipu7.c
-> index 543c9f08da88..80d6048c1996 100644
-> --- a/drivers/staging/media/ipu7/ipu7.c
-> +++ b/drivers/staging/media/ipu7/ipu7.c
-> @@ -2665,7 +2665,7 @@ static void ipu7_pci_reset_prepare(struct pci_dev
-> *pdev)
->  	pm_runtime_forbid(&isp->pdev->dev);
->  }
->=20
-> -static void ipu7_pci_reset_done(struct pci_dev *pdev)
-> +static void ipu7_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct ipu7_device *isp =3D pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> index c82c59246a3f..e348b2fb3aee 100644
-> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> @@ -1171,7 +1171,7 @@ static void hisi_acc_vf_pci_reset_prepare(struct
-> pci_dev *pdev)
->  	hisi_acc_vdev->set_reset_flag =3D true;
->  }
->=20
-> -static void hisi_acc_vf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void hisi_acc_vf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct hisi_acc_vf_core_device *hisi_acc_vdev =3D
-> hisi_acc_drvdata(pdev);
->  	struct hisi_qm *qm =3D hisi_acc_vdev->pf_qm; diff --git
-> a/drivers/vfio/pci/mlx5/main.c b/drivers/vfio/pci/mlx5/main.c index
-> 18a6d224b1fd..5d7b37550aae 100644
-> --- a/drivers/vfio/pci/mlx5/main.c
-> +++ b/drivers/vfio/pci/mlx5/main.c
-> @@ -1296,7 +1296,7 @@ static int mlx5vf_pci_get_device_state(struct
-> vfio_device *vdev,
->  	return 0;
->  }
->=20
-> -static void mlx5vf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void mlx5vf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct mlx5vf_pci_core_device *mvdev =3D mlx5vf_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/nvgrace-gpu/main.c
-> b/drivers/vfio/pci/nvgrace-gpu/main.c
-> index 5ddec340b73b..2695d95a727f 100644
-> --- a/drivers/vfio/pci/nvgrace-gpu/main.c
-> +++ b/drivers/vfio/pci/nvgrace-gpu/main.c
-> @@ -1421,7 +1421,7 @@ MODULE_DEVICE_TABLE(pci,
-> nvgrace_gpu_vfio_pci_table);
->   * extends beyond the scope of vfio-pci initiated resets therefore we
->   * cannot assert this behavior and use lockdep_assert_held_write.
->   */
-> -static void nvgrace_gpu_vfio_pci_reset_done(struct pci_dev *pdev)
-> +static void nvgrace_gpu_vfio_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct nvgrace_gpu_pci_core_device *nvdev =3D
-> pci_get_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/pds/pci_drv.c
-> b/drivers/vfio/pci/pds/pci_drv.c index cf7e33d4d17b..294f8fa2e853 100644
-> --- a/drivers/vfio/pci/pds/pci_drv.c
-> +++ b/drivers/vfio/pci/pds/pci_drv.c
-> @@ -165,7 +165,7 @@ static const struct pci_device_id
-> pds_vfio_pci_table[] =3D {  };  MODULE_DEVICE_TABLE(pci,
-> pds_vfio_pci_table);
->=20
-> -static void pds_vfio_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void pds_vfio_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct pds_vfio_pci_device *pds_vfio =3D
-> pds_vfio_pci_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/qat/main.c b/drivers/vfio/pci/qat/main.c
-> index 69448fa57df4..5d3cd82a94f6 100644
-> --- a/drivers/vfio/pci/qat/main.c
-> +++ b/drivers/vfio/pci/qat/main.c
-> @@ -629,7 +629,7 @@ static struct qat_vf_core_device
-> *qat_vf_drvdata(struct pci_dev *pdev)
->  	return pci_get_drvdata(pdev);
->  }
->=20
-> -static void qat_vf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void qat_vf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct qat_vf_core_device *qat_vdev =3D qat_vf_drvdata(pdev);
->=20
-> diff --git a/drivers/vfio/pci/virtio/main.c
-> b/drivers/vfio/pci/virtio/main.c index 123ff5193812..5434b19ce357 100644
-> --- a/drivers/vfio/pci/virtio/main.c
-> +++ b/drivers/vfio/pci/virtio/main.c
-> @@ -204,7 +204,7 @@ static const struct pci_device_id
-> virtiovf_pci_table[] =3D {
->=20
->  MODULE_DEVICE_TABLE(pci, virtiovf_pci_table);
->=20
-> -static void virtiovf_pci_aer_reset_done(struct pci_dev *pdev)
-> +static void virtiovf_pci_aer_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  #ifdef CONFIG_VIRTIO_VFIO_PCI_ADMIN_LEGACY
->  	virtiovf_legacy_io_reset_done(pdev);
-> diff --git a/drivers/vfio/pci/xe/main.c b/drivers/vfio/pci/xe/main.c
-> index 7dab3e024aa8..8f7bd2cbfe7c 100644
-> --- a/drivers/vfio/pci/xe/main.c
-> +++ b/drivers/vfio/pci/xe/main.c
-> @@ -101,7 +101,7 @@ static void xe_vfio_pci_reset_prepare(struct pci_dev
-> *pdev)
->  		dev_err(&pdev->dev, "Failed to prepare FLR: %d\n", ret);
-> }
->=20
-> -static void xe_vfio_pci_reset_done(struct pci_dev *pdev)
-> +static void xe_vfio_pci_reset_done(struct pci_dev *pdev, int
-> +restore_status)
->  {
->  	struct xe_vfio_pci_core_device *xe_vdev =3D pci_get_drvdata(pdev);
->  	int ret;
-> diff --git a/drivers/virtio/virtio_pci_common.c
-> b/drivers/virtio/virtio_pci_common.c
-> index 79d3395f3705..a4b5e86eb4b1 100644
-> --- a/drivers/virtio/virtio_pci_common.c
-> +++ b/drivers/virtio/virtio_pci_common.c
-> @@ -818,7 +818,7 @@ static void virtio_pci_reset_prepare(struct pci_dev
-> *pci_dev)
->  		pci_disable_device(pci_dev);
->  }
->=20
-> -static void virtio_pci_reset_done(struct pci_dev *pci_dev)
-> +static void virtio_pci_reset_done(struct pci_dev *pci_dev, int
-> +restore_status)
->  {
->  	struct virtio_pci_device *vp_dev =3D pci_get_drvdata(pci_dev);
->  	int ret;
-> diff --git a/include/linux/hisi_acc_qm.h b/include/linux/hisi_acc_qm.h
-> index f2885d60b468..2bf5d8da81d0 100644
-> --- a/include/linux/hisi_acc_qm.h
-> +++ b/include/linux/hisi_acc_qm.h
-> @@ -589,7 +589,7 @@ pci_ers_result_t hisi_qm_dev_err_detected(struct
-> pci_dev *pdev,
->  					  pci_channel_state_t state);
->  pci_ers_result_t hisi_qm_dev_slot_reset(struct pci_dev *pdev);  void
-> hisi_qm_reset_prepare(struct pci_dev *pdev); -void
-> hisi_qm_reset_done(struct pci_dev *pdev);
-> +void hisi_qm_reset_done(struct pci_dev *pdev, int restore_status);
->=20
->  int hisi_qm_wait_mb_ready(struct hisi_qm *qm);  int hisi_qm_mb(struct
-> hisi_qm *qm, u8 cmd, dma_addr_t dma_addr, u16 queue, diff --git
-> a/include/linux/pci.h b/include/linux/pci.h index
-> f4c86ac3dcfa..782e776fcc89 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -964,7 +964,7 @@ struct pci_error_handlers {
->=20
->  	/* PCI function reset prepare or completed */
->  	void (*reset_prepare)(struct pci_dev *dev);
-> -	void (*reset_done)(struct pci_dev *dev);
-> +	void (*reset_done)(struct pci_dev *dev, int restore_status);
->=20
->  	/* Device driver may resume normal operations */
->  	void (*resume)(struct pci_dev *dev);
-> --
-> 2.43.0
-
+DQpPbiAxOS4xMi4yNiAwNTo0NywgSmlhbWluZyBGYW4gd3JvdGU6DQo+PiBIaSBKaWFtaW5nLA0K
+Pj4NCj4+IE9uIDE4LjEyLjI2IDE1OjUzLCBKaWFtaW5nIEZhbiB3cm90ZToNCj4+Pj4gVmlydGlv
+IGRyaXZlcnMgdXNlIGd1ZXN0IG1lbW9yeSB0byBiYWNrIHZpcnRxdWV1ZXMgYW5kIHRoZWlyIGJ1
+ZmZlcnMuDQo+Pj4+IFRoYXQgbWVhbnMgYSBWTU0gbmVlZHMgdG8gYmUgYWJsZSB0byBtYXAgZ3Vl
+c3QgbWVtb3J5LiBUaGF0IGlzIG9rIGluIHRoZQ0KPj4+PiBub3JtYWwgdmlydCBjYXNlLiBJdCBn
+ZXRzIGlja3kgd2l0aCBjb25maWRlbnRpYWwgY29tcHV0aW5nICh3aGVyZSB3ZSB1c2UNCj4+Pj4g
+c3dpb3RsYiBhcyB3b3JrYXJvdW5kKSBhbmQgaXQgZGVmZWF0cyB0aGUgcHVycG9zZSBvZiBpc29s
+YXRlZCB2aG9zdC11c2VyDQo+Pj4+IGJhY2tpbmcgZGV2aWNlcywgYmVjYXVzZSB0aGV5IGVuZCB1
+cCB3aXRoIGZ1bGwgUkFNIGFjY2VzcyB0byB0aGUgZ3Vlc3QuDQo+Pj4+DQo+Pj4+IFNvIGluc3Rl
+YWQsIHRoaXMgc2VyaWVzIHByb3Bvc2VzIGFuIGV4dGVuc2lvbiB0byB2aXJ0aW8gd2hpY2ggYWxs
+b3dzIGl0DQo+Pj4+IHRvIGdpdmUgZWFjaCB2aXJ0aW8gZGV2aWNlIGl0cyBvd24gZGVkaWNhdGVk
+IG1lbW9yeSByZWdpb24gdG8gY29tbXVuaWNhdGUNCj4+Pj4gd2l0aCB0aGUgaG9zdCwgY2FsbGVk
+IERNQiAoRGV2aWNlIE1lbW9yeSBCdWZmZXIpLiBBIHRydXN0ZWQgaHlwZXJ2aXNvcg0KPj4+PiBj
+YW4gZm9yY2UgRE1CIHRvIGJlIHByZXNlbnQsIHdoaWNoIHRoZW4gZW5hYmxlcyBzYWZlciwgbW9y
+ZSBpc29sYXRlZCBhbmQNCj4+Pj4gcmVzaWxpZW50IGNvbW11bmljYXRpb24gYmV0d2VlbiBndWVz
+dCBhbmQgaG9zdC4NCj4+Pj4NCj4+Pj4gV2l0aCBETUIsIHRoZSBkZXZpY2UgcHJvdmlkZXMgYSBz
+aGFyZWQgbWVtb3J5IHJlZ2lvbiB0aGF0IGJvdGggcGFydGllcw0KPj4+PiBhZ3JlZSBpcyB0aGUg
+ZnVsbCBtZW1vcnkgbWFwIGJvdGggaGF2ZSBhY2Nlc3MgdG8uIEFsbCBtZW1vcnkgb2Zmc2V0cw0K
+Pj4+PiB0aGF0IHByZXZpb3VzbHkgd291bGQgaGF2ZSBiZWVuIGludG8gZ3Vlc3QgUkFNLCBhcmUg
+dGhlbiBvZmZzZXRzIGludG8NCj4+Pj4gdGhpcyBzaGFyZWQgbWVtb3J5IGJ1ZmZlciByZWdpb24u
+IE9uZSBuaWNlIHByb3BlcnR5IG9mIHRoaXMgaXMgdGhhdCBpdA0KPj4+PiBpcyBhIGdlbmVyaWMg
+bWVjaGFuaXNtIGluIHRoZSB2aXJ0aW8gdHJhbnNwb3J0IGxheWVyLCBzbyBoaWdoZXIgbGV2ZWwN
+Cj4+Pj4gZHJpdmVycyB3b3JrIHVubW9kaWZpZWQuDQo+Pj4+DQo+Pj4+IFRoZSBvbmUgZXhjZXB0
+aW9uIGlzIHZpcnRpby1ncHUsIHdoaWNoIGF0dGFjaGVzIGd1ZXN0IHBhZ2VzIHRvIGEgcmVzb3Vy
+Y2UNCj4+Pj4gYXMgaXRzIGJhY2tpbmcuIHY2IG9mIHRoZSBzcGVjaWZpY2F0aW9uIHJlcXVpcmVz
+IHRoYXQgbWVtb3J5IHRvIGxpZSBpbg0KPj4+PiB0aGUgcmVnaW9uLCBzbyBwYXRjaCAxMSBoYXMg
+dGhlIGRyaXZlciBkZWNsaW5lIHRoZSBmZWF0dXJlLg0KPj4+Pg0KPj4+PiBTd2lvdGxiIGNvdWxk
+IGJlIHVzZWQgaW5zdGVhZCB0byBjcmVhdGUgaW5kaXZpZHVhbCBwb29scy4gQnV0IHRoYXQNCj4+
+Pj4gYXBwcm9hY2ggaGFzIG11bHRpcGxlIGRvd25zaWRlczoNCj4+Pj4NCj4+Pj4gMS4gU3dpb3Rs
+YiBpcyBhbiBPUyBwcmltaXRpdmUgd2hpY2ggaXMgbm90IGF2YWlsYWJsZSBpbiBhbGwgT3BlcmF0
+aW5nDQo+Pj4+IFN5c3RlbXMuIERNQiBob3dldmVyIGxpdmVzIGluIHRoZSB2aXJ0aW8gdHJhbnNw
+b3J0IGxheWVyLCB3aGljaCBtZWFucyB3ZQ0KPj4+PiBjYW4gYWRkIHN1cHBvcnQgZm9yIGl0IGlu
+IGFueSBPUyBpbmRlcGVuZGVudCBvZiBnZW5lcmljIGxheWVycy4gVGhpcw0KPj4+PiBoZWxwcyB3
+aXRoIFdpbmRvd3Mgc3VwcG9ydC4NCj4+Pj4NCj4+Pj4gMi4gV2UgbXVuZ2UgRE1BIHNwYWNlIHRv
+Z2V0aGVyLiBETUIgcHJvdmlkZXMgYSBzZXBhcmF0ZSBETUEgc3BhY2UgcGVyDQo+Pj4+IHZpcnRp
+byBkZXZpY2UuIFRoaXMgbWVhbnMgd2UgY2FuIGZvciBleGFtcGxlIGltcGxlbWVudCBhIGRldmlj
+ZSBpbg0KPj4+PiB2aG9zdC11c2VyIGFuZCBnaXZlIHRoZSBpbXBsZW1lbnRpbmcgcHJvY2VzcyBv
+bmx5IHZpc2liaWxpdHkgdG8gdGhlIERNQg0KPj4+PiByZWdpb24sIG5vdCBhbGwgb2YgZ3Vlc3Qg
+bWVtb3J5LiBUaGF0IHJlZHVjZXMgdGhlIGV4cG9zdXJlIHRoZQ0KPj4+PiB2aG9zdC11c2VyIHBy
+b3ZpZGVyIGhhcywgaW1wcm92aW5nIHNlY3VyaXR5Lg0KPj4+Pg0KPj4+PiAzLiBEZXZpY2VzIGNh
+biBvcHQtaW4uIEEgaHlwZXJ2aXNvciBjYW4gY2hvb3NlIHRvIHVzZSBzdGFuZGFyZCB2aXJ0aW8N
+Cj4+Pj4gc2VtYW50aWNzIGZvciBzZWxmLWltcGxlbWVudGVkIGRldmljZXMgKGUuZy4gTlNNKSwg
+d2hpbGUgcmVxdWlyaW5nIERNQg0KPj4+PiBmb3IgZGV2aWNlcyBpbXBsZW1lbnRlZCBieSBsZXNz
+IHRydXN0d29ydGh5IHByb3ZpZGVycy4gVGhlDQo+Pj4+IG5vbi10cnVzdHdvcnRoeSBkZXZpY2Vz
+IGRvIG5vdCBnZXQgYW55IHZpc2liaWxpdHkgaW50byB0aGUgdHJ1c3R3b3J0aHkNCj4+Pj4gb25l
+cywgZXZlbiB3aXRoIERNQiBpbiBwbGFjZSBmb3IgYm90aC4NCj4+Pj4NCj4+Pj4gQW5vdGhlciBv
+cHRpb24gaXMgdmlydGlvLWlvbW11LiBUbyByZXN0cmljdCBETUEgdmlzaWJpbGl0eSwgdmlydGlv
+LWlvbW11DQo+Pj4+IGFsbG93cyB0aGUgZ3Vlc3QgdG8gb3BlbiBzcGVjaWZpYyB3aW5kb3dzIGlu
+dG8gZ3Vlc3QgbWVtb3J5IHRvIHRoZQ0KPj4+PiBkZXZpY2UsIGJ1dCBpdCBjb21lcyB3aXRoIGl0
+cyBvd24gYmFnIG9mIHByb2JsZW1zLCBzdWNoIGFzIGR5bmFtaWMNCj4+Pj4gYWxsb2NhdGlvbnMg
+YW5kIGNvbXBsaWNhdGVkIGRldmljZSA8LT4gaW9tbXUgY29ubmVjdGlvbnMgdGhhdCBuZWVkIHRv
+IGJlDQo+Pj4+IHJlcHJlc2VudGVkIHJlbGlhYmx5Lg0KPj4+Pg0KPj4+PiA9PSBMaW1pdGF0aW9u
+cyA9PQ0KPj4+Pg0KPj4+PiAgICAgLSBPbmx5IFBDSSBpcyB3aXJlZCB1cC4NCj4+Pj4gICAgIC0g
+RmVhdHVyZSBiaXQgNDQgYW5kIHRoZSB0d28gcmVnaXN0ZXJzIGF0IG9mZnNldHMgMHg0MCBhbmQg
+MHg0MiBvZiB0aGUNCj4+Pj4gICAgICAgUENJIGNvbW1vbiBjb25maWd1cmF0aW9uIGFyZSBwcm92
+aXNpb25hbDogdGhlIE9BU0lTIHRlY2huaWNhbA0KPj4+PiAgICAgICBjb21taXR0ZWUgaGFzIHRo
+ZSBzcGVjaWZpY2F0aW9uIGFuZCBoYXMgYWxsb2NhdGVkIG5vbmUgb2YgdGhlbS4NCj4+Pj4NCj4+
+Pj4gICAgIGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL3ZpcnRpby1jb21tZW50LzIwMjYxMTA5MTQz
+NDUxLjYwNTU4LTEtamFzcHdpc2VAYW1hem9uLmNvLnVrLw0KPj4+Pg0KPj4+PiA9PSBUZXN0aW5n
+ID09DQo+Pj4+DQo+Pj4+IFRoaXMgd2FzIHJ1biBhZ2FpbnN0IGRldmljZXMgdGhhdCBvZmZlciBE
+TUIgYW5kIG5vdA0KPj4+PiBWSVJUSU9fRl9BQ0NFU1NfUExBVEZPUk0sIHdpdGggYSAxNiBNaUIg
+cmVnaW9uIG9uIGVhY2ggZGV2aWNlLiBBIGtlcm5lbA0KPj4+PiB3aXRob3V0IHBhdGNoIDEyIGZp
+bmRzIHRoZSByZWdpb24gYW5kIHRoZW4gaGFuZ3Mgd2l0aCBub3RoaW5nIGluIHRoZSBsb2c7DQo+
+Pj4+IHdpdGggaXQsIDE1MzYgTWlCIG9mIE9fRElSRUNUIGJsb2NrIHJlYWRzIGFuZCAxNjAgTWlC
+IG9mIFRDUCB0cmFmZmljDQo+Pj4+IGJldHdlZW4gdHdvIHZpcnRpby1uZXQgZGV2aWNlcyBnbyB0
+aHJvdWdoIHRoZSByZWdpb25zIHdpdGggbm8gYWxsb2NhdGlvbg0KPj4+PiBmYWlsdXJlLg0KPj4+
+Pg0KPj4+PiBXaXRoIHBhdGNoIDExIHJldmVydGVkLCB2aXJ0aW8tZ3B1IGFjY2VwdHMgdGhlIGZl
+YXR1cmUgb24gc3VjaCBhIGRldmljZQ0KPj4+PiBhbmQgdGhlIGRldmljZSB0aGVuIGZhaWxzIGV2
+ZXJ5IHJlc291cmNlIGNvbW1hbmQ7IHdpdGggaXQsIHRoZSBkcml2ZXINCj4+Pj4gZGVjbGluZXMg
+dGhlIGZlYXR1cmUuDQo+Pj4+DQo+Pj4+IFBhdGNoZXMgMSB0byA1IGRvIG5vdCBuZWVkIHRoZSBy
+ZXN0IG9mIHRoZSBzZXJpZXMuIFBhdGNoIDEgbWFrZXMNCj4+Pj4gdmlydGlvLXBjaSByZXBvcnQg
+dGhlIGNhcGFiaWxpdHkgbGVuZ3RoIGl0IGFjdHVhbGx5IG1hcHBlZCwgYW5kIHBhdGNoZXMgMg0K
+Pj4+PiB0byA1IHJlbW92ZSBhbiBBUEkgbm8gZHJpdmVyIGNhbGxzIGFuZCBhIHN0YWxlIHdvcmtl
+ZCBleGFtcGxlIGluIGEgdmRwYQ0KPj4+PiBjb21tZW50LiBQYXRjaCAxIGFuZCBwYXRjaCA1IGNh
+cnJ5IEZpeGVzOjsgcGF0Y2ggNSdzIGFyZSBvbGRlciB0aGFuIHRoaXMNCj4+Pj4gc2VyaWVzLCBh
+IGZhaWxlZCBtYXBwaW5nIGFycml2aW5nIGZyb20gYSBwYWNrZWQgcmluZyBhcyAtRUlPLCB3aGlj
+aCBmYWlscw0KPj4+PiBhbiBJL08gdGhhdCBvbiBhIHNwbGl0IHJpbmcgaXMgb25seSBiYWNrLXBy
+ZXNzdXJlLg0KPj4+Pg0KPj4+PiBUaGlzIHNlcmllcyB3YXMgd3JpdHRlbiB3aXRoIGFuIEFJIGNv
+ZGluZyBhc3Npc3RhbnQsIHdoaWNoIGRyYWZ0ZWQgdGhlDQo+Pj4+IGNvZGUsIHRoZSBjaGFuZ2Vs
+b2dzIGFuZCB0aGlzIGNvdmVyIGxldHRlci4gQWxsIG9mIGl0IHdhcyByZXZpZXdlZCBhbmQNCj4+
+Pj4gcmV3b3JrZWQsIGFuZCBldmVyeSBjb21taXQgY2FycmllcyBhbiBBc3Npc3RlZC1ieTogdHJh
+aWxlci4NCj4+Pj4NCj4+Pj4gSmFzcGVyDQo+Pj4+DQo+Pj4+IHYyOiBodHRwczovL2xvcmUua2Vy
+bmVsLm9yZy9hbGwvMjAyNjA4MTgyMTE0MjUuOTEwMDktMS1ncmFmQGFtYXpvbi5jb20vDQo+Pj4+
+IHYxOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjA4MDkxODIwMTAuMzI5MzEtMS1n
+cmFmQGFtYXpvbi5jb20vDQo+Pj4+DQo+Pj4+IHYyIC0+IHYzOg0KPj4+Pg0KPj4+PiAgICAgLSBB
+ZGQgQWNrZWQtYnkgb24gcGF0Y2hlcyAyIHRvIDUgKEV1Z2VuaW8pDQo+Pj4+ICAgICAtIERyb3Ag
+dGhlIEZpeGVzOiBmcm9tIHRoZSB2ZHBhIGNvbW1lbnQgcGF0Y2ggKEV1Z2VuaW8pDQo+Pj4+ICAg
+ICAtIFJlcG9ydCB0aGUgY2FwYWJpbGl0eSBsZW5ndGggYWN0dWFsbHkgbWFwcGVkIChTYXNoaWtv
+KQ0KPj4+PiAgICAgLSBEZWNsaW5lIFZJUlRJT19GX0RNQiBpbiB2aXJ0aW8tZ3B1DQo+Pj4+ICAg
+ICAtIFVwZGF0ZSBjb21tZW50cyBhbmQgbWVzc2FnZXMgdG8gdjYgb2YgdGhlIHNwZWNpZmljYXRp
+b24NCj4+Pj4gICAgIC0gUmV0aXRsZSB0aGUgRE1BIHF1aXJrIHBhdGNoLCB2NiBtYWtpbmcgdGhl
+IHR3byBmZWF0dXJlcyBpbmRlcGVuZGVudA0KPj4+PiAgICAgLSBSZXNldCB0aGUgaGlnaC13YXRl
+ciBtYXJrIHRvIHplcm8sIGFzIHN3aW90bGIgZG9lcyAoU2FzaGlrbykNCj4+Pj4gICAgIC0gU2tp
+cCByZW1vdmluZyBkbWIvIG9uY2UgdGhlIGRldmljZSdzIGRlYnVnZnMgZGlyZWN0b3J5IGlzIGdv
+bmUNCj4+Pj4NCj4+Pj4gdjEgLT4gdjI6DQo+Pj4+DQo+Pj4+ICAgICAtIFJlbW92ZSB0aGUgdW51
+c2VkIG1hcCBzeW5jIEFQSSAoTWljaGFlbCkNCj4+Pj4gICAgIC0gRHJvcCB0aGUgc3luYyBvcGVy
+YXRpb25zIGZyb20gdmlydGlvX21hcF9vcHMgKE1pY2hhZWwpDQo+Pj4+ICAgICAtIERyb3AgdGhl
+IHN0YWxlIG1hc2sgZXhwYW5zaW9uIGluc3RlYWQgb2YgY29ycmVjdGluZyBpdCAoTWljaGFlbCkN
+Cj4+Pj4gICAgIC0gVHJlYXQgVklSVElPX0ZfRE1CIGFzIGltcGx5aW5nIFZJUlRJT19GX0FDQ0VT
+U19QTEFURk9STQ0KPj4+PiAgICAgLSBSZWFkIHRoZSByZWdpb24ncyBtZW1vcnkgdHlwZSBhbmQg
+YWNjZXB0IG9ubHkgYSBjb2hlcmVudCBvbmUNCj4+Pj4gICAgIC0gUmV3cml0ZSB0aGUgcmVnaW9u
+IGFsbG9jYXRvciBvdmVyIGdlbl9wb29sDQo+Pj4+ICAgICAtIFJldHVybiAtRU5PTUVNIGluc3Rl
+YWQgb2YgLUVJTyBmcm9tIGEgZmFpbGVkIHBhY2tlZCByaW5nIG1hcHBpbmcNCj4+Pj4gICAgIC0g
+RHJvcCB0aGUgcGF0Y2ggdmFsaWRhdGluZyBwcmVtYXBwZWQgYWRkcmVzc2VzIHRocm91Z2ggdGhl
+IG1hcA0KPj4+PiAgICAgLSBEcm9wIHRoZSBwYXRjaCByZXBvcnRpbmcgYSBib3VuZGVkIHBvb2wn
+cyBleGhhdXN0aW9uIGFzIC1FTk9TUEMNCj4+Pj4gICAgIC0gRHJvcCB0aGUgcmFuZ2Ugd2l0aGhl
+bGQgZm9yIGEgdmlydHF1ZXVlJ3MgZmlyc3QgZGVzY3JpcHRvciBjaGFpbg0KPj4+PiAgICAgLSBE
+cm9wIHRoZSAucnN0IGFuZCBkZXNjcmliZSB0aGUgcmVnaW9uIGluIHRoZSBoZWFkZXJzIGluc3Rl
+YWQNCj4+PiBUaGUgdjEgY292ZXIgbGV0dGVyIHJlcG9ydGVkIGEgbGl2ZWxvY2sgYW5kIHN0YXJ2
+YXRpb24gd2l0aG91dCB0aGVzZSB0d28gcGF0Y2hlcy4NCj4+PiBodHRwczovL2xvcmUua2VybmVs
+Lm9yZy9hbGwvMjAyNjA4MDkxODIwMTAuMzI5MzEtMS1ncmFmQGFtYXpvbi5jb20vDQo+Pj4NCj4+
+PiBCdXQgaXQgc2VlbXMgdGhlc2UgdHdvIHBhdGNoZXMgd2VyZSBkcm9wcGVkPw0KPj4+DQo+Pj4g
+c28sIHdoYXQgcHJldmVudHMgdGhhdCBmcm9tIGhhcHBlbmluZyBpbiB2Mz8NCj4+DQo+PiBUaGVz
+ZSBmaXhlcyB3ZXJlIG9ubHkgbmVjZXNzYXJ5IHdoZW4gdGhlIERNQiByZWdpb24gd2FzIHNpemVk
+IHRvbyBzbWFsbCwNCj4+IGJ1dCB3ZSB0aGVuIHRyeSB0byBwcmVmaWxsIG1vcmUgdGFyZ2V0IGJ1
+ZmZlcnMgaW5zaWRlIHRoYXQgcmVnaW9uIHRoYW4NCj4+IGl0IGNhbiBob2xkLiBUaGUgbmV0IGVm
+ZmVjdCBpcyAiZGV2aWNlIGlzIG5vdCBmdW5jdGlvbmFsIiwgd2l0aCBvcg0KPj4gd2l0aG91dCB0
+aGUgcGF0Y2hlcy4gU2luY2UgdGhleSBvbmx5IGNoYW5nZWQgdGhlIGZhaWx1cmUgbW9kZSwgd2UN
+Cj4+IGRyb3BwZWQgdGhlIHBhdGNoZXMuIChzZWUgdGhlICJEcm9wIHRoZSAuLi4iIGxpbmVzIGFi
+b3ZlIG9uIHYxIC0+IHYyKS4gSQ0KPj4gZXhwZWN0IHlvdSBzaG91bGQgc2VlIHRoZSBzYW1lIHR5
+cGUgb2YgYmVoYXZpb3Igd2l0aCBhIHRvbyBzbWFsbCBzaXplZA0KPj4gU1dJT1RMQiB3aXRob3V0
+IERNQi4NCj4+DQo+PiBUaGVyZSBhcmUgcHJvYmFibHkgd2F5cyB0byBoYW5kbGUgdGhpcyBjYXNl
+IG1vcmUgZ3JhY2VmdWxseS4gQnV0IEkgYWxzbw0KPj4gZG9uJ3Qga25vdyBpZiB0aGlzIGlzIGEg
+cmVhbCB3b3JsZCBwcm9ibGVtPw0KPiBNYXliZSB3ZSBzaG91bGQgZG8gdGhpcyB0aGUgb3RoZXIg
+d2F5IGFyb3VuZC4NCj4NCj4gU2hvdWxkbid0IHRoZSBkcml2ZXIgYWRqdXN0IHRoZSBudW1iZXIg
+b2YgUlggYnVmZmVycyB0byBmaXQgdGhlIERNQiwgcmF0aGVyIHRoYW4gZXhwZWN0IHRoZSBkZXZp
+Y2UgdG8gZ3Vlc3M/DQo+DQo+IEFuZCwgSSB3b25kZXIgaWYgRE1CIGNhbiByZWFsbHkgbWFrZSB0
+aGlzIGNvbXBsZXRlbHkgdHJhbnNwYXJlbnQgdG8gdGhlIGRyaXZlcnMuDQoNCg0KVGhlIHNpemlu
+ZyBvZiBSWCBidWZmZXJzIHRvZGF5IGRlcGVuZHMgb24gUkFNIHNpemUuIFdpdGggRE1CLCBidXQg
+YWxzbyANCndpdGggU1dJT1RMQiBvciBhbnkgb3RoZXIgbWVjaGFuaXNtIHRoYXQgcmVzdHJpY3Rz
+IHRoZSBzaXplIG9mIERNQSdhYmxlIA0KbWVtb3J5LCB0aGF0IG1hdGggc2ltcGx5IGRvZXMgbm90
+IHdvcmssIHllcy4NCg0KU28gSSBhZ3JlZSAtIG1heWJlIHRoZSBhY3R1YWwgc29sdXRpb24gdG8g
+YWxsIG9mIHRoaXMgaXMgdG8gaGF2ZSB0aGUgDQpuZXR3b3JrIGRyaXZlciAodmlydGlvLW5ldCBp
+biB0aGlzIGNhc2UpIGV4cG9zZSBhbiBvcHRpb25hbCBwcm9wZXJ0eSB0byANCnRoZSB1bmRlcmx5
+aW5nIG5ldHdvcmsgc3RhY2sgdGhhdCBpbmRpY2F0ZXMgdGhlIGFtb3VudCBvZiBtZW1vcnkgaXQg
+aGFzIA0KbGVmdCB0byBmaWxsLiBBbmQgdGhlbiB0aGUgUlggYnVmZmVyIHByZS1hbGxvY2F0b3Ig
+Y2FuIGNvbnN1bWUgdGhhdC4NCg0KV291bGQgeW91IGJlIGludGVyZXN0ZWQgdG8gdHJ5IGFuZCBi
+dWlsZCBzdWNoIGxvZ2ljPyBHaXZlbiB0aGF0IGl0J3MgDQpyZWFsbHkgb25seSBhbiBhY3R1YWwg
+cHJvYmxlbSB3aGVuIHRoZSBidWZmZXIgcmVnaW9uIGlzIHNpemVkIHRvbyBzbWFsbCwgDQpJJ2Qg
+Y29uc2lkZXIgaXQgYSBuaWNlLXRvLWhhdmUgcGllY2Ugb2YgaW5mcmFzdHJ1Y3R1cmUgdGhhdCBt
+YWtlcyBMaW51eCANCm1vcmUgcmVzaWxpZW50LiBJdCdzIGEgYml0IGxpa2UgY2FzZXMgd2hlcmUg
+eW91IHByb3ZpZGUgdG9vIGxpdHRsZSBSQU0gDQp0byB5b3VyIFZNIGFuZCBpdCBkb2Vzbid0IHdv
+cmsuDQoNCg0KQWxleA0K
