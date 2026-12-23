@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053687;
-	b=tR5JQs+GrOMOEgwOwiVFXSMjeVa7vpLY+fCiM16IEIV8rz09LX/0T5zZGtHZwaOsakYi
-	 OVRHR2Bda43CiEII1LfvWwIsBdy0NwoEsN3C9nX3RP2u+nHq22hNEr6owY0sl7jRvb8m0
-	 2yNBXu1T4TPiPA9yysZ+y8d3qVPyZEgRIe5Qrpfpi/skBgZgSpv6xRFYeGY9+AiyLP55l
-	 zLq++x1z/N3O2dxyiPbFU7wivdLEsJeBMRndhMsmxwWnXFzHjsTznCRwGU+HfamN271Cq
-	 wdmPreb0AzftnkwMn1IYcO2c30Qos9laVx6AgCE7x6ezTDZEzz2WrvCho4ExWs5Cu2g==
+	t=1798056011;
+	b=0Nnrait84tNCYDZgDuesdpnw3BMv8s7Fm18fNi8OGs4UVttl6pTqeFd8suKtjLynT8bQ
+	 UP/zP67yiZJi0QrCuYaB2xumUQL2KeiuGb71aiadBrEvpCNDQlUPQQXN5Y0+ubyMeVW2U
+	 W7gdb+PMc2QueMxoUQoQLEjFtwiQvrVNtB2MqH+AcQ0sJoRZCxQGadVez+DICLJ6+5Xu7
+	 nGgLR9vU18HK01yOxdNHcx7OMcm11tuOMak6x3aICqyFX5x3JbKt1sqoBONtcx/bBISEi
+	 PQnQa9ydM1L3RuQ2ZZ8p/+4H7uDHf9k6kbBq3VKWjLFQc1ZbiDDRCBJQReQTJEpMrNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056011;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1agwAtt3dZnaXVxNruMKChwsOt/nb2GKOTv8fMq35lI=;
-	b=W+EDbyJgdgaT//3S8lC6dVA2R2YxBBOrihUGQ79epWx7P0634r9efzydeGRrplELumC8
-	 OneKkj7F5zNjaxkaJPGZz8Ze2HoaPURPu7Rd7kNNOfW3gCEqdBic64NhHqeSx6jRGmLxx
-	 4xXwT0if9obvvP9zRge9/L0JxLUPCgLmZp99xHOmgtU4JqkpPyek/uMhOthYwvZmw6wBK
-	 iLbnzy7VakVKZngVD8dGD5ckPSQD4vpi2P4XK9yPBBDZRmOBDQKFt/2TgM6dMEjl0o59N
-	 Fb7sJKLFR3KyCNxGXgkjCrd++neYBet8JPJeWcXRQf0wxExYxjaUxY5ir2bQpdbJiLg==
+	bh=EkcSuKDndfN3lwlMUFNYt3iIHgn4WJLGIRAvFjpGkxs=;
+	b=hQD4JXPa1NDY5MjuV0kYEkspk6O2AUPlFCGkoR4cHLmbg/49cV7NfVm0oRc8c9PO3yUJ
+	 IEoprunhDKm0qhe9f77/lzonVIy9fi0JIQJ69vUT1+NK6zqdlgfycNGmmZIRXvwW1qti4
+	 J6xRGfTYJ9jfWhetJzj8avU05XNcLHathZI/nBJpsby4uRPHYT+OC1F2cgCRm6AHpxKV5
+	 iPG/Qi8HbTICK3N4U5f6leomY8PswZMuWmggwRrVIV4E76ivkyT9mJUAc0xKlz1LGu6xf
+	 dWSmLqioR7hl7iDQpIyTobUwGo+JEW+FIXte+7tEh7VIC2V9ARsv1D2XNVlr0aKdqcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqxZmJZX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYYxhy5M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AF6606A31A
-	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 19:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742A0606A31A;
+	Wed, 23 Dec 2026 20:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqxZmJZX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4831F000D9;
-	Wed, 23 Dec 2026 19:21:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYYxhy5M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1A41F000D9;
+	Wed, 23 Dec 2026 20:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798053687;
-	bh=1agwAtt3dZnaXVxNruMKChwsOt/nb2GKOTv8fMq35lI=;
+	s=k20260515; t=1798056011;
+	bh=EkcSuKDndfN3lwlMUFNYt3iIHgn4WJLGIRAvFjpGkxs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LqxZmJZXBr9ubwy4o+mdBeHkmU5zr7rCvtOYDvyXOCCb9sK7Vin7jMaBEEkIcJhGd
-	 VXs+3Azxkcq/nWm2kWQRH6Id/po5ExtSXIqIk+bfgM0Xo5mOfHJPJwWZn80L2pEgXi
-	 W6ijDqV8eG1FK+LVqbTUIyyozxcFdE2u3ZwOkXFaZbMVtMN/pTCjf/PwU7y7UoCoOd
-	 J+nOca8zwZoBCSHoUZayfbxp0CgMb34x+WwUinyidmcXl1685mFZf3Hvs0YbGqkH2X
-	 LuQqHlVWLw9hc8L5WTUnyMKT/ZyOTSxKZAFdfVznDxoWcDN65P3B349Jn8/WveJOsX
-	 VWZKiBp90WXyA==
-Message-ID: <sashiko-outbox-286547@kernel.org>
+	b=AYYxhy5MBkYRUP4TLeo9F9/FxZszvBMi5j/NYc8suald77iWCshkYu9edpfG53L1W
+	 kVyU9g0lBFnBzZDgFOMBQOsf9ISBIevr7mO3LQ8G4q/kuOTs/MBxF5Srve9+Bcny7n
+	 XQsHgMw8FGxsikfJZ1SqS0bzdKncvvAZ+2Biu1ddKwOUfsgR6CgPaap8O/mnxDDdef
+	 ONxGxwARm+mr4N75ia3ItYPukMuV7eOOIS1iqIXaD/MKoQm14ycVOjUyptyPYo51LV
+	 1eiUtN75tM62JNRF4PtpZSRvowTCY5/4G4ZqzOi7NbU0gRx6t1rxw2kpMHwnWR00wH
+	 rIHSlSnMFaMjg==
+Message-ID: <sashiko-outbox-286557@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
- virtio_net_hdr_tnl_to_skb()
+Subject: Re: [PATCH RFC net-next v3] vsockmon: require CAP_NET_ADMIN in the
+ initial user namespace
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xiang Mei" <xmei5@asu.edu>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+To: "James Sawyer" <james@jamessawyer.co.uk>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
-References: <20261223190548.3010183-1-xmei5@asu.edu>
+In-Reply-To: <20261222-vsockmon-init-cap-v3-1-528f5f7a6bc2@jamessawyer.co.uk>
+References: <20261222-vsockmon-init-cap-v3-1-528f5f7a6bc2@jamessawyer.co.uk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,33 +61,71 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 19:21:26 +0000
+Date: Wed, 23 Dec 2026 20:00:10 +0000
 
-> inner_nh is never bounded against the frame directly.  It is bounded
-> through inner_th, which it must not exceed, and inner_th is csum_start,
-> which __virtio_net_hdr_to_skb() -> skb_partial_csum_set() checks against
-> skb_headlen().
->=20
-> That chain breaks because the two ends read csum_start in different byte
-> orders: here with the caller's @little_endian, but the parsing below is
-> called with a hard-coded little_endian =3D true.  On a big-endian tun
-> device the two differ, nothing constrains inner_nh, and
->=20
-> 	iphdr =3D (struct iphdr *)(skb->data + inner_nh);
->=20
-> reads up to ~64K past skb->data.
->=20
-> The tunnel offsets beside csum_start in the same header are __le16, and
-> [ ... ]
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tun=
-neling.")
-> Reported-by: co+f9eeccae9ffdde11@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] vsockmon: vsockmon_newlink() uses capable() instead of
+  netlink_capable()
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit ff88e05e532e7b0587ea206729f02f3d0210b622
+Author: James Sawyer <james@jamessawyer.co.uk>
+
+vsockmon: require CAP_NET_ADMIN in the initial user namespace
+
+This commit adds a vsockmon_newlink() callback that checks
+capable(CAP_NET_ADMIN) before registering a new vsockmon device.
+
+> diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
+> index 53fb76d574c6e..2ef95c5775ef6 100644
+> --- a/drivers/net/vsockmon.c
+> +++ b/drivers/net/vsockmon.c
+> @@ -97,10 +97,28 @@ static void vsockmon_setup(struct net_device *dev)
+>  	dev->pcpu_stat_type =3D NETDEV_PCPU_STAT_LSTATS;
+>  }
+> =20
+> +static int vsockmon_newlink(struct net_device *dev,
+> +			    struct rtnl_newlink_params *params,
+> +			    struct netlink_ext_ack *extack)
+> +{
+> +	/* vsock taps receive packets from every network namespace that can
+> +	 * reach the sender, and on kernels or configurations without vsock
+> +	 * namespace isolation that is all of them.
+> +	 */
+> +	if (!capable(CAP_NET_ADMIN)) {
+> +		NL_SET_ERR_MSG(extack,
+> +			       "vsockmon requires CAP_NET_ADMIN in the initial user namespace=
+");
+> +		return -EPERM;
+> +	}
+
+[Severity: Medium]
+Should this check netlink_capable(skb, CAP_NET_ADMIN) instead of bare
+capable(CAP_NET_ADMIN)?
+
+capable() only inspects current_cred(), skipping the file_ns_capable()
+check on the socket opener that netlink_capable() enforces when
+NETLINK_SKB_DST is unset.
+
+rtnetlink_rcv_msg() and rtnl_link_get_net_capable() only check the
+socket opener against the target netns's user namespace, so a
+NETLINK_ROUTE socket opened in an unprivileged user namespace passes
+those checks.
+
+If that fd is passed to a privileged init_user_ns process that writes an
+RTM_NEWLINK request via write(), netlink_sendmsg() leaves
+NETLINK_SKB_DST unset and vsockmon_newlink() succeeds on the deputy's
+credentials.
+
+The unprivileged caller then gets a vsockmon device in its global-mode
+network namespace and can bring it up to sniff global-mode vsock
+traffic.
+
+Enforcing netlink_capable(skb, CAP_NET_ADMIN) via an rtnl_link_ops flag
+checked in rtnl_newlink_create(), or exposing skb in
+struct rtnl_newlink_params, would close this confused-deputy bypass.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223190548.3010=
-183-1-xmei5@asu.edu?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-vsockmon-i=
+nit-cap-v3-1-528f5f7a6bc2@jamessawyer.co.uk?part=3D1
