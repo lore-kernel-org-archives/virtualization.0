@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018715;
-	b=jGHVEfuW1jhUtKXLCacrXQ4h3+cJMD3JoTDdLaeGVh8vAKLNFR85PccGsbd8aobZ4HdX
-	 6KVqFAMoVCJcre7KTn9fhDgrPO6Bltbo1hbbtGnwaD21PC1j/m3AILL6zTV4T2HWp9ZTX
-	 tHgyyIwQutcqbGX6v52x5/VD3onkodpr7petd3ij+glUqNVBKL3eKLICyYWpHXbKCI3ZP
-	 OSUL1dJAQne/VelkTrTnSwDAH+d1xgBkCmPhXR/SSnYJX9L8ZmuW0Ea1K/uoTmRUdZzMf
-	 Cy1liMlukjTDo/09Up1fZjVioQEaiMJx6FkxeN3MeHXEC4G7+E2XOLzFknInhBDzHzw==
+	t=1798019338;
+	b=Hku9CBJvpL+503C+evbVbuVHpzE9cl7gCPrFjqQ0PVRrh/+iP+xh+P6KqgaVQp+HZB22
+	 NyXw2bwdYnnfMQ3VyftmqKyaEU2sXs87bfWh63d1xKFU+IRfRGxgXvkWbD9YSMCJ71GKg
+	 AYwXuKST2rKRpm3kfFWoWMiNgBQ0iB5mDARvU3cGyWF1m1AegGA1jCMfFd599/BdENv3B
+	 fBXhSRZmOiHwi4HQ69jagXc6Uylv+byMpoUlSgv69VqGjm8FnR1AXi95ieWLO8Mpyh0Zn
+	 ax9WC3i0gSR3bAbrSFOodU6dAFGHe9cYb1IXnet5mrAH2uNSiKAc34GNltkmR1M0TrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019338;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BEZ9fVM2XVdhMB5RFxZ9Aab4OiEQHYLwnwMQfoMoINc=;
-	b=Fci4LnKzwRwWvWM5qlmR77/3navekiH2YPoMOA4Dh3NsouyTugMNnxTMm5CTReVVPUi6
-	 x8EqTae2Mg/TrIphNhU2n1u2GArn14xibbfxQQNMUkABxJ2cK6FhacrdgNRGEhIRzzUeW
-	 gDV6IhX+srL+z+X7O0JbDktgQ2eky7pQoSP6bPwmi4oBEgOMdQZcSIOlbDPDs8ltQ4+at
-	 q+x4NXGKsUANd6ZopKOTbldTSu9ej0yWXFryMwHK3y4k5SeMFpe5eyRmeQzPXX4zrLzJD
-	 gUui1cCwcAS2mQlBTXh20N/Oakpp38F/Cf2a6mAbfYsp1CJHTl773d05VkJTwwecWQA==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5Suka1pymGg+mzhS0nGZkE8GlRqgxHgSLLBWDH0zFCY=;
+	b=Hkul8lwK717J57CngxPrzpvaQfrerqd2z4c2dIfIxMLHz+RSklkCldH+LKrwBBenRxuZ
+	 63FZIuHe4Xje44mL+qxM2n/+GPnrEbK2BPs1pZQb1EAwUTztRybfKk+R2W0eRZwJGfIbg
+	 TIBtFckjF85og2f/X2dVwcVwu7h3Idysa6M11kjTVQOufxt2jA5D/W2Pu8Q2fle+jmpsB
+	 NeqvGeKg4w1aRK1tY7nXzwj3AvdLrxyJ3ucslnFKh7NMKGmu7JYWyu7jwPfPyU35bEZKR
+	 Jgo2aZo+/0gAD8+1Hol5TNcFCbuUQCeyLYjh35PrbVOkRqCejVg/NwnKllAtzpeqJ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qQUYKWiC;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA891606A339
-	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA891606A339
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=k6cWkSh+;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 01691606A31A
+	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01691606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qQUYKWiC
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=k6cWkSh+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=qQUYKWiCc8LewKqUX31UlViBb0N1cwtnpkxhFh1AqGhm23sHuyWmMMTtEzrKfhDU6qyp+ye13k/Py
-	 Fpu8haZayJ1rrnA0MU0skb4ju9vPPQJHCR4/7N6kU3WEBqHPQJishP/CKE3Pb1/tOdOCkTMAdiV0Ms
-	 bySDjqlS3uWh4glo=
+	b=k6cWkSh+SQ9LmqTycZkXbBu+/jFpciD0WjuEXUKPIlt+2TKIRsoQ8GXzc18SXoJSBjgkJNLsKNX/Z
+	 EWEVl6Z8dTrp2sbNgjcCGDfoxrvCeRkmShp9qi75cmFWIAw1UyA8CEVz5XtBjEDQ2FKBPGzHSmJMDF
+	 p+OxcnCdvArIbpDg=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b2b966804d-1c76a;
-	Wed, 23 Dec 2026 17:37:47 +0800 (CST)
-X-RM-TRANSID:2ee66b2b966804d-1c76a
+	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b2b98fe4cd-1c972;
+	Wed, 23 Dec 2026 17:48:49 +0800 (CST)
+X-RM-TRANSID:2ee36b2b98fe4cd-1c972
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802d6;
-	Wed, 23 Dec 2026 17:37:47 +0800 (CST)
-X-RM-TRANSID:2eea6b2b9665cbf-802d6
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b98f82a5-808cf;
+	Wed, 23 Dec 2026 17:48:48 +0800 (CST)
+X-RM-TRANSID:2eea6b2b98f82a5-808cf
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+To: sashiko-bot@kernel.org
+Cc: netdev@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
 	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
 	Kees Cook <kees@kernel.org>,
 	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v5 0/3] virtio_net: restore the receive filters and XDP on resume
-Date: Wed, 23 Dec 2026 01:37:41 -0800
-Message-ID: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v4 2/3] virtio_net: restore the VLAN filter table on resume
+Date: Wed, 23 Dec 2026 01:48:39 -0800
+Message-ID: <20261223094841.5899-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-281650@kernel.org>
+References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com> <20261220130103.12506-3-yanhaishuang@cmss.chinamobile.com> <sashiko-outbox-281650@kernel.org>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,48 +79,32 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A virtio_net interface can lose traffic after suspend/resume: the reset
-restores the default MAC address, empties the VLAN filter table and drops
-an attached XDP program, and the driver doesn't put them back. Patch 1
-restores the MAC, patch 2 the VLAN table, patch 3 keeps the XDP program.
+> [Severity: Medium]
+> Can embedding this 512-byte bitmap in struct virtnet_info push the
+> alloc_netdev_mqs() allocation past PAGE_SIZE and break RSS DMA?
 
-Tested with s2idle on arm64 (TCG), KASAN and lockdep on, 8021q as a
-module. Before the fixes, after resume a new unicast MAC, a VLAN device
-and a VLAN-filtering bridge each got 0/5 ARP replies; with them, 5/5.
-XDP_DROP keeps dropping and XDP_TX keeps forwarding after resume, at 1 and
-4 queue pairs, and rx-gro-hw can be turned off after a detach. The restore
-error paths and an XDP command while suspended (needs
-CONFIG_SUSPEND_FREEZER=n) were not tested.
+[ ... ]
 
-The issues were found with the help of an AI coding assistant.
+> Allocating active_vlans via bitmap_zalloc() when VIRTIO_NET_F_CTRL_VLAN is
+> negotiated avoids growing netdev_priv() past PAGE_SIZE, and moving
+> rss_trailer to a kmalloc buffer like commit 12e571693837 ("virtio_net:
+> split out ctrl buffer") did for vi->ctrl removes the underlying hazard.
 
-v5:
-- patch 2: allocate the VLAN bitmap at probe instead of embedding it in
-  struct virtnet_info; stop restoring when the control queue breaks
-  (Sashiko).
-- patch 3: use netif_device_present() to tell when the queues are gone,
-  attach the device and release the program on restore failure under
-  RTNL, refuse ndo_xdp_xmit() while detached, clear the offloads whenever
-  they are capable (Sashiko).
-- Dropped Eugenio's Acked-by on patch 2 and Kees's Tested-by on patches
-  2-3, since the code changed.
-v4: https://lore.kernel.org/netdev/20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com/
-v3: https://lore.kernel.org/netdev/20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com/
-v2: https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
-v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
+Done in v5: active_vlans is allocated at probe when VIRTIO_NET_F_CTRL_VLAN
+is negotiated, so struct virtnet_info does not grow. Moving rss_trailer out
+is a separate, pre-existing issue and is left for another patch.
 
-Haishuang Yan (3):
-  virtio_net: restore the MAC address on resume
-  virtio_net: restore the VLAN filter table on resume
-  virtio_net: keep the XDP program across suspend
+> [Severity: Low]
+> Should virtnet_restore_vlans() stop looping if vi->cvq is broken or
+> allocation fails?
 
- drivers/net/virtio_net.c | 192 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 167 insertions(+), 25 deletions(-)
+[ ... ]
 
+> Allocating _vid once before the loop and breaking out on -ENOMEM or
+> virtqueue_is_broken(vi->cvq) would avoid the repeated allocations and
+> warning storm.
 
-base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
--- 
-2.43.0
-
+Done in v5: the buffer is allocated once and the loop stops when the
+control queue is broken.
 
 
