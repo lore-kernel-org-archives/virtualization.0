@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798038072;
-	b=QjUaPidjxfzbyYWWk01/xia7m/Bmfm/SKXJeRVRop1aG2ngsCG1hGYeUhhMQMQJtgkOS
-	 7X3fQeJ59Nfyp8eBU60F4ErVSidCkW95B0Nw84TwtCF4XURjBQeHIVuEeIDNVCdAXVHHC
-	 AEJmMIUbudUIXTt5se+VSkKBFGbytCKk1MpM5+fVqaDCoTKVtOU4dUSG/F7nSQh6JBDaM
-	 x3CgFe1sSGwXD1XB5Nrf0HTfaSRpLPKan5+tvso42+C+soqHz94EX/tLImxM3MBwIAJWW
-	 rvuGSL1vQlvZmfWGlaf1DIvJufbrAupfLP4VxRs/HadPy3RumZVTANqiJXT6x6AhFuw==
+	t=1798038070;
+	b=s39iLbWoEye4XFuFEqSg5leB+BE9b4ctjI5QB90cEYSVk5puxIlmcyJJ4DJ9UssmjWiY
+	 s5CTTWeLCqujLbkuy6p1D9jQErOUpErdwWChplhIV4OxJJPdXUjrZLuGragIfeEHIwo/W
+	 Lz7a2d4jS2UChY7lHaE80UCxZNCZeljvNvjyJ2s8Z2gZfvjOC5xSmVgzjFh0kavQgJXHI
+	 7cEbEhwm1fQUbs7z77LQ/yQU/gxt3pS33myIb02gYCrAVGdocsWFQfNPQOo2KxAf5DH7o
+	 wKHNyQuk8+pZ0YmxH+dxjYygrfRDf9QvtkIs2hWW9zMSDq/JOb5H2TNAYdxcSA6fUtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798038072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798038070;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=KvAHqFEHlmJ8+mBqd6ukItJ4mVuztRgOd0CSz9GJSBE=;
-	b=dqbQI4H7CSqEruogAxBswobRXqpJCb0HN9AyJ8eAo9XcKAt1WF8tDKSRW4Rmxee3Wax1
-	 TBXZDy72+cjgZk7rWgTYnU4lqKtuvEGJQsDtbwqfYnXkmPtWIHAL0zcC8FB4KNaSFiBoR
-	 RsyrTMub7Ak5O0CvYzIhfQLzNhuK+1o+V7YZg7E+nuYp76bcrg4UeKI0aLKHwaFIUyM1O
-	 SaAaNC9qB57h4DCjFHcG3pMKamDFksbFTGZ1e+/4SrwfxsGYYwMrYXOgeB9YPGIWyXRVB
-	 IPNpsT52Mxb16U9e9n2Sx/ucR9jHuUBuRmsUNy+R2R3c1fUgLsUKybEgo79oWGP32Fg==
+	bh=1ckZ02jAhEWtgMdcAfN8ki50ySNJDF60DWCKPg1WJss=;
+	b=riWJ85jPj4jmCqbG+nF2bDIUxoYSNJFdQmJ/E8Ss14zK5YZ8C0ggyDn7Ap4otwxN7mLD
+	 KH2UcEkwnWb3677xXtIbPR1J+PcZj85sGG0z5Z9aFV9Ni1K3fIDkrP8feqrZ+fyCUOCLX
+	 TBwYEdTxom18GDcWHg0yZo1OKMcgFosPQnJIu3BKbatJcu+ip8DnsXzsSXETCEStYzeAX
+	 486yhSTlXnBbO4Pj1QMfOND4A7mhXRwK8GMcMSn4s/BbzDVZkpB43EYvKe3ZaUhESx4iG
+	 pHQSxlkRD0dp7XWuh4OcOKG8/43du6ieNr2s/I0jjfuJDoOR//NuSqujlG1nm4BEP/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0gMlMEC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BASFkaYk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19B0606A333;
-	Wed, 23 Dec 2026 15:01:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0gMlMEC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8134F1F000DA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544A7606A31A;
 	Wed, 23 Dec 2026 15:01:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BASFkaYk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3B4A1F000D9;
+	Wed, 23 Dec 2026 15:01:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798038071;
-	bh=KvAHqFEHlmJ8+mBqd6ukItJ4mVuztRgOd0CSz9GJSBE=;
+	s=k20260515; t=1798038069;
+	bh=1ckZ02jAhEWtgMdcAfN8ki50ySNJDF60DWCKPg1WJss=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M0gMlMECge6LmW/oVswTaZHiIYT9KOZFuFRbkX3zx/6KSbzWre90o1nnOS+aFzoOP
-	 ODr28EM3wBK5VGVu3UUbEVYD4QYYrYhqHA3L5CgX07sHJqy8EmvvJrBxJ7GKPg8Rpt
-	 /2mgQBQb1oq6UB9QnOQeoOnmMRClvHWBCmMLUbj8Mr+tzm2XgNZDwsRrMqpntrk2JM
-	 O8cKP0hf56+t3+yGHRIAsEpTZqJn1yDueqKUgBbFUp9MgpPvIUnK8XouJTHMX5Gv81
-	 2VjNTZ00vJaIlysIWDzhg+ujEcjyjmBxpKriRzXPCxHTrsVYp4nv8OgYSbqogzt/Vy
-	 KkLM9Tc0KjX0Q==
-Subject:
- Re: [PATCH net v4 2/3] virtio_net: restore the VLAN filter table on resume
+	b=BASFkaYkr+t9iuu4OZ/k+s71K52w6nX7OFyzrlDaetIRivdah23DPKioc96JxMm9X
+	 TpAsJ5bnfETtTTtmX72v/TnwIQRegfdG6v9i2PqJhPqK5Rd5ksHX2rQUwFo7dxK5qK
+	 hSgmmzDyXZN5QGLXn1u24yLEiXgXcIwV/WRFm6yHI44jGGwTEc5aGsQ8UBk7RINtIz
+	 xk/jqPgkp485gBubiGKiSzl69DDtr/CTzc5BLJ+OFJpzWEBfct/QKy1+hH9qGfeRjV
+	 F+WnuG5AkJ/yMmnodq8hRKh2k7XDVv2ljtfoavyp8oolWl6wsgUe04/7FoUF8qTdiH
+	 b/KxZz2hWsyOg==
+Subject: Re: [PATCH net v4 1/3] virtio_net: restore the MAC address on resume
 From: netdev-bot+sashiko@kernel.org
 To: yanhaishuang@cmss.chinamobile.com
 Cc: mst@redhat.com, jasowangio@gmail.com, netdev@vger.kernel.org,
@@ -50,11 +49,11 @@ Cc: mst@redhat.com, jasowangio@gmail.com, netdev@vger.kernel.org,
  kees@kernel.org, virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
  ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
  john.fastabend@gmail.com, sdf@fomichev.me, bpf@vger.kernel.org
-Date: Wed, 23 Dec 2026 15:01:10 +0000
-Message-ID: <179803807006.179043.3068614460389023935@kernel.org>
-In-Reply-To: <20261220130103.12506-3-yanhaishuang@cmss.chinamobile.com>
-References: <20261220130103.12506-3-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Low
+Date: Wed, 23 Dec 2026 15:01:08 +0000
+Message-ID: <179803806839.179043.17301660680967950201@kernel.org>
+In-Reply-To: <20261220130103.12506-2-yanhaishuang@cmss.chinamobile.com>
+References: <20261220130103.12506-2-yanhaishuang@cmss.chinamobile.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
@@ -67,82 +66,113 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The new field comment in `struct virtnet_info`
-  (drivers/net/virtio_net.c:476) says `active_vlans` holds the "VLAN IDs…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] virtnet_restore_up() in drivers/net/virtio_net.c calls
+  virtnet_send_mac_address(vi, vi->dev->dev_addr) and throws away the…
 
 --
 
-virtio_net: restore the VLAN filter table on resume
+virtio_net: restore the MAC address on resume
 
-This adds an active_vlans bitmap to struct virtnet_info.
-virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid() keep it updated.
-On resume, virtnet_restore_up() calls the new virtnet_restore_vlans() to
-re-add every tracked VLAN ID, because the device reset empties the filter
-table.
+Suspend resets the device, which brings back its default MAC address.
+Before this patch, virtnet_restore() did not resend the user's address.
+This patch splits a virtnet_send_mac_address() helper out of
+virtnet_set_mac_address() and calls it from virtnet_restore_up() before
+the queues are enabled.
 
 > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index cb336f9cc5b39..99d74e66d3eeb 100644
+> index 1cd64f9e12e74..cb336f9cc5b39 100644
 > --- a/drivers/net/virtio_net.c
 > +++ b/drivers/net/virtio_net.c
-> @@ -473,6 +473,9 @@ struct virtnet_info {
->  
->  	struct virtio_net_rss_config_hdr *rss_hdr;
->  
-> +	/* VLAN IDs in the device filter table, added again after a reset */
-> +	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
-> +
 
 [ ... ]
 
-> @@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
->  	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
->  				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
->  		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
-> +	set_bit(vid, vi->active_vlans);
->  	return 0;
->  }
+> @@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
 >  
-> @@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
->  	__virtio16 *_vid __free(kfree) = NULL;
->  	struct scatterlist sg;
+>  	virtio_device_ready(vdev);
 >  
-> +	clear_bit(vid, vi->active_vlans);
+> -	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+> +	rtnl_lock();
 > +
->  	_vid = kzalloc_obj(*_vid);
->  	if (!_vid)
->  		return -ENOMEM;
+> +	virtnet_send_mac_address(vi, vi->dev->dev_addr);
 
-[Severity: Low]
-This isn't a bug, but does the new comment on active_vlans in struct
-virtnet_info match what the bitmap holds? The comment says "VLAN IDs in
-the device filter table", but neither update site keeps that true.
+[Severity: Medium]
 
-In virtnet_vlan_rx_add_vid(), set_bit() runs even when
-virtnet_send_command() fails. That can happen when the device rejects
-VIRTIO_NET_CTRL_VLAN_ADD or the cvq submission fails. In either case the
-bitmap can hold a VID that the device table does not have.
+What happens here if virtnet_send_mac_address() fails? Its return value
+is dropped, and err only holds the result of virtnet_open().
 
-In virtnet_vlan_rx_kill_vid(), clear_bit() runs before kzalloc_obj() and
-before VIRTIO_NET_CTRL_VLAN_DEL is sent. Suppose the allocation returns
--ENOMEM, or the device rejects the DEL. The VID is then still programmed
-in the device but is gone from the bitmap.
+With VIRTIO_NET_F_CTRL_MAC_ADDR, the helper returns -EINVAL when
+VIRTIO_NET_CTRL_MAC_ADDR_SET fails. That happens when the device answers
+with a status other than VIRTIO_NET_OK, or when the cvq is broken:
 
-In practice the bitmap tracks the stack's view of the VLAN list, not the
-device table. vlan_vid_add() keeps the VID when the ndo returns 0, which
-it does even when the device rejects the ADD. __vlan_vid_del() drops the
-VID whatever the ndo returns. That seems like reasonable behaviour for
-the replay in virtnet_restore_vlans().
+virtnet_send_mac_address() {
+    ...
+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+			dev_warn(&vdev->dev,
+				 "Failed to set mac address by vq command.\n");
+			return -EINVAL;
+		}
+    ...
+}
 
-Could the comment say that the bitmap holds the VIDs the stack has
-requested? A later change that makes the code match the current wording,
-for example setting the bit only when the command succeeds, would leave
-the bitmap out of sync with the core.
+In that case the device keeps filtering on the default MAC it got back
+from the reset, but vi->dev->dev_addr still holds the user's address.
+virtnet_restore_up() then goes on to virtnet_open() and
+netif_device_attach() and returns 0.
+
+Would unicast frames sent to dev_addr still be dropped in that case?
+That is the symptom this patch is meant to fix, and the dev_warn() would
+be the only sign of it.
+
+The other callers of this command handle the failure.
+virtnet_set_mac_address() skips eth_commit_mac_addr_change(), so dev_addr
+stays in sync with the device. virtnet_probe() fails the probe:
+
+virtnet_probe() {
+    ...
+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_MAC,
+					  VIRTIO_NET_CTRL_MAC_ADDR_SET, &sg)) {
+			pr_debug("virtio_net: setting MAC address failed\n");
+			rtnl_unlock();
+			err = -EINVAL;
+			goto free_unregister_netdev;
+		}
+    ...
+}
+
+Failing the whole resume on this error may be worse. The restore steps
+added later in the series, virtnet_restore_vlans() and
+virtnet_restore_xdp(), also warn and continue. At the end of the series,
+err in virtnet_restore_up() still holds only the virtnet_open() result.
+
+Could the restore path reconcile dev_addr with the MAC the device is
+actually using when the command fails, so the two don't silently drift
+apart?
+
+>  
+> +	if (netif_running(vi->dev))
+>  		err = virtnet_open(vi->dev);
+> -		rtnl_unlock();
+> -		if (err)
+> -			goto err_destroy_pools;
+> -	}
+> +	rtnl_unlock();
+> +	if (err)
+> +		goto err_destroy_pools;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220130103.12506-1-yanhaishuang%40cmss.chinamobile.com
