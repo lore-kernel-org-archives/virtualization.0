@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018709;
-	b=MierHnpH5oOx7x7awzqTPFf4vIvJhLaTT+76b53r7TkA7zu9Sy/ASFUDgomT69kPwCPm
-	 or7EbAS1EGdnfkeuF3sMT+UEVKy03ouHbHg+HxuDGNpVTJkfuAsLlvNoBB0kRD/gMW6BC
-	 X5epRFbCmU6gNiGVM7fmJMfJaI8VJ8uMtqcUDJF/VJwlC9xpJdygHNxW2JHMkJMWSD2uk
-	 DsRpyivnYFBcPcNT6t/omNNb2S17o8ixIJclE9t64TS7qkF2Ap9llskeEUe8wPASgXXDE
-	 e84Cr4Gda7Va+APsWvqbSTqOVhMu3NaCG7+gZVWrfEO9u8h9xlr7qyONkUgzsBbgwmg==
+	t=1798018715;
+	b=jGHVEfuW1jhUtKXLCacrXQ4h3+cJMD3JoTDdLaeGVh8vAKLNFR85PccGsbd8aobZ4HdX
+	 6KVqFAMoVCJcre7KTn9fhDgrPO6Bltbo1hbbtGnwaD21PC1j/m3AILL6zTV4T2HWp9ZTX
+	 tHgyyIwQutcqbGX6v52x5/VD3onkodpr7petd3ij+glUqNVBKL3eKLICyYWpHXbKCI3ZP
+	 OSUL1dJAQne/VelkTrTnSwDAH+d1xgBkCmPhXR/SSnYJX9L8ZmuW0Ea1K/uoTmRUdZzMf
+	 Cy1liMlukjTDo/09Up1fZjVioQEaiMJx6FkxeN3MeHXEC4G7+E2XOLzFknInhBDzHzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018715;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8wCL2RbBydDuntwvNFzss+q41AE0kStgtLklyFqcev8=;
-	b=Jm2tiBXTXfK6o5PxbdEu1+vpiLviq6yJDqyN7ltv57ZfrVy3CjDn9d6WVpBsX9whEjoO
-	 TQPX0Tt+OVNdOEEpXqnGVDQ2JiULx6v8IDtSqRKNwc+emid1g6Ea4fZRcQpzzbxUBokI1
-	 9rLBg7Ddv2+wMjgh3vTpfSMYqcFdkEyln1txrYfMrdL/j94y2kJYXiSkgJZe+wRRKbMoL
-	 oVd2h1CoF1jrKWM157xO+qr7qTfdts/XJhW4eKHVwT7rU54uM7XeGjN0KRtWz7T6brc3T
-	 B7aIWuRAzO7t0fZ3iMwETGPy5jgZIkUSKClyB0okIK/HSoAb8HQgKVmUAayqo+y1DVg==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BEZ9fVM2XVdhMB5RFxZ9Aab4OiEQHYLwnwMQfoMoINc=;
+	b=Fci4LnKzwRwWvWM5qlmR77/3navekiH2YPoMOA4Dh3NsouyTugMNnxTMm5CTReVVPUi6
+	 x8EqTae2Mg/TrIphNhU2n1u2GArn14xibbfxQQNMUkABxJ2cK6FhacrdgNRGEhIRzzUeW
+	 gDV6IhX+srL+z+X7O0JbDktgQ2eky7pQoSP6bPwmi4oBEgOMdQZcSIOlbDPDs8ltQ4+at
+	 q+x4NXGKsUANd6ZopKOTbldTSu9ej0yWXFryMwHK3y4k5SeMFpe5eyRmeQzPXX4zrLzJD
+	 gUui1cCwcAS2mQlBTXh20N/Oakpp38F/Cf2a6mAbfYsp1CJHTl773d05VkJTwwecWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ECEisIY9;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB1C2606A6A2
-	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1C2606A6A2
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qQUYKWiC;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA891606A339
+	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA891606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ECEisIY9
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qQUYKWiC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ECEisIY9S6BRMxNbETmXgAY8MwzswRKQBeVHMT/D6WObEtpMbnufzjcwMKIILO5IPekxR/CTd8sft
-	 YDDsTrw1SHs9zQxDb1G4eKR6DoncU/yhNEKvFJE9CwvZm0FOR/hkQABBVw7HXcpJAYWTL0NU7spVRj
-	 ADP2WHvCRdDtj6k8=
+	b=qQUYKWiCc8LewKqUX31UlViBb0N1cwtnpkxhFh1AqGhm23sHuyWmMMTtEzrKfhDU6qyp+ye13k/Py
+	 Fpu8haZayJ1rrnA0MU0skb4ju9vPPQJHCR4/7N6kU3WEBqHPQJishP/CKE3Pb1/tOdOCkTMAdiV0Ms
+	 bySDjqlS3uWh4glo=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b2b966c5ca-56425;
-	Wed, 23 Dec 2026 17:37:52 +0800 (CST)
-X-RM-TRANSID:2ee96b2b966c5ca-56425
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b2b966804d-1c76a;
+	Wed, 23 Dec 2026 17:37:47 +0800 (CST)
+X-RM-TRANSID:2ee66b2b966804d-1c76a
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802e8;
-	Wed, 23 Dec 2026 17:37:51 +0800 (CST)
-X-RM-TRANSID:2eea6b2b9665cbf-802e8
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802d6;
+	Wed, 23 Dec 2026 17:37:47 +0800 (CST)
+X-RM-TRANSID:2eea6b2b9665cbf-802d6
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: "Michael S . Tsirkin" <mst@redhat.com>,
@@ -69,14 +69,11 @@ Cc: "Michael S . Tsirkin" <mst@redhat.com>,
 	Kees Cook <kees@kernel.org>,
 	virtualization@lists.linux.dev,
 	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v5 2/3] virtio_net: restore the VLAN filter table on resume
-Date: Wed, 23 Dec 2026 01:37:43 -0800
-Message-ID: <20261223093744.5708-3-yanhaishuang@cmss.chinamobile.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v5 0/3] virtio_net: restore the receive filters and XDP on resume
+Date: Wed, 23 Dec 2026 01:37:41 -0800
+Message-ID: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -86,117 +83,49 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suspend resets the device, emptying its VLAN filter table, and
-virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
-packets once promiscuous mode is off.
+A virtio_net interface can lose traffic after suspend/resume: the reset
+restores the default MAC address, empties the VLAN filter table and drops
+an attached XDP program, and the driver doesn't put them back. Patch 1
+restores the MAC, patch 2 the VLAN table, patch 3 keeps the XDP program.
 
-Track the IDs added through ndo_vlan_rx_add_vid() in a bitmap allocated at
-probe and re-add them before the queues are enabled, stopping early if the
-control queue breaks. The core VLAN list can't be used: it is only pushed
-through 8021q.ko, which a VLAN-filtering bridge doesn't load, and it also
-holds 802.1ad IDs that virtio_net never sees.
+Tested with s2idle on arm64 (TCG), KASAN and lockdep on, 8021q as a
+module. Before the fixes, after resume a new unicast MAC, a VLAN device
+and a VLAN-filtering bridge each got 0/5 ARP replies; with them, 5/5.
+XDP_DROP keeps dropping and XDP_TX keeps forwarding after resume, at 1 and
+4 queue pairs, and rx-gro-hw can be turned off after a detach. The restore
+error paths and an XDP command while suspended (needs
+CONFIG_SUSPEND_FREEZER=n) were not tested.
 
-Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
-VLAN 100 got no reply; with the fix all are answered.
+The issues were found with the help of an AI coding assistant.
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
- drivers/net/virtio_net.c | 43 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+v5:
+- patch 2: allocate the VLAN bitmap at probe instead of embedding it in
+  struct virtnet_info; stop restoring when the control queue breaks
+  (Sashiko).
+- patch 3: use netif_device_present() to tell when the queues are gone,
+  attach the device and release the program on restore failure under
+  RTNL, refuse ndo_xdp_xmit() while detached, clear the offloads whenever
+  they are capable (Sashiko).
+- Dropped Eugenio's Acked-by on patch 2 and Kees's Tested-by on patches
+  2-3, since the code changed.
+v4: https://lore.kernel.org/netdev/20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com/
+v3: https://lore.kernel.org/netdev/20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index cb336f9cc5b3..3885eb95dc66 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -473,6 +473,9 @@ struct virtnet_info {
- 
- 	struct virtio_net_rss_config_hdr *rss_hdr;
- 
-+	/* VLAN IDs in the device filter table, added again after a reset */
-+	unsigned long *active_vlans;
-+
- 	/* Must be last as it ends in a flexible-array member. */
- 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
- 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
-@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
- 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
- 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
- 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
-+	set_bit(vid, vi->active_vlans);
- 	return 0;
- }
- 
-@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
- 	__virtio16 *_vid __free(kfree) = NULL;
- 	struct scatterlist sg;
- 
-+	clear_bit(vid, vi->active_vlans);
-+
- 	_vid = kzalloc_obj(*_vid);
- 	if (!_vid)
- 		return -ENOMEM;
-@@ -5807,6 +5813,33 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- 
- static int init_vqs(struct virtnet_info *vi);
- 
-+static void virtnet_restore_vlans(struct virtnet_info *vi)
-+{
-+	__virtio16 *_vid __free(kfree) = NULL;
-+	struct scatterlist sg;
-+	unsigned int vid;
-+
-+	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
-+		return;
-+
-+	_vid = kzalloc_obj(*_vid);
-+	if (!_vid) {
-+		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
-+		return;
-+	}
-+	sg_init_one(&sg, _vid, sizeof(*_vid));
-+
-+	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-+		*_vid = cpu_to_virtio16(vi->vdev, vid);
-+		if (virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
-+					 VIRTIO_NET_CTRL_VLAN_ADD, &sg))
-+			continue;
-+		netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
-+		if (virtqueue_is_broken(vi->cvq))
-+			break;
-+	}
-+}
-+
- static int virtnet_restore_up(struct virtio_device *vdev)
- {
- 	struct virtnet_info *vi = vdev->priv;
-@@ -5825,6 +5858,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 	rtnl_lock();
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-+	virtnet_restore_vlans(vi);
- 
- 	if (netif_running(vi->dev))
- 		err = virtnet_open(vi->dev);
-@@ -7035,6 +7069,15 @@ static int virtnet_probe(struct virtio_device *vdev)
- 		vi->curr_queue_pairs = num_online_cpus();
- 	vi->max_queue_pairs = max_queue_pairs;
- 
-+	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_VLAN)) {
-+		vi->active_vlans = devm_bitmap_zalloc(&vdev->dev, VLAN_N_VID,
-+						      GFP_KERNEL);
-+		if (!vi->active_vlans) {
-+			err = -ENOMEM;
-+			goto free;
-+		}
-+	}
-+
- 	/* Allocate/initialize the rx/tx queues, and invoke find_vqs */
- 	err = init_vqs(vi);
- 	if (err)
+Haishuang Yan (3):
+  virtio_net: restore the MAC address on resume
+  virtio_net: restore the VLAN filter table on resume
+  virtio_net: keep the XDP program across suspend
+
+ drivers/net/virtio_net.c | 192 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 167 insertions(+), 25 deletions(-)
+
+
+base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
 -- 
 2.43.0
 
