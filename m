@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798022948;
-	b=oJRYkwktP+hnVbWEp+ao2s4nc4cWJxk9cWIog2qQJAtzBWvOSmHNnKklh+pHNgyb9DLH
-	 FY0eSqbyb62Efub8fvAAHFLnOhMw4CS3kwxbarwfzfTw6Wqj+uOHxtSCAiULP8KyQA/bm
-	 3+fO26wA+eWneD1a4aMFmePaWzliT5OtyM7QkoaLVABzyH2VWrX4ljEcXObqxy/3cglnF
-	 iugQJtOruVdnr7PpYC8By77BN3y5JL7IrdEWaaSZmJYIMaY65gmlMk4Q+EWyn5p63zaFs
-	 amObvybJ5GE+onkznbEs7/51viHNRRrFqFbeZJgoH4kqyq+GptnUyUyqm6q2wmUqKNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798022948;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
-	b=DDI2pxanfZUrpwRZ1E3CIZv7nRfgoHrGeT0M4kVmbJqLH5FrUl2G36Jwxs5k4tci7rzL
-	 7LIKWCytfYj23y69eaouoYNqZ/7nbnT722LRec7IlXIaJI0FMX5ro1ofcHmsRzXVVD3X6
-	 vt2e4NuZLxSTZHVXNPu5I9CQSrCXVjVekHW8EQ7p5YoDWbdWUu6xDWY4lm8M4CPAGHZL5
-	 ytYYmDCWtRQtKTHv49VkU+Vsu7F0Q8TpSe0cbQh1lDdkCidUI/y4sLTcsOwMZHLQtyLEX
-	 xlUpDUAbIoNw2GXyeCL3RK/RvUDai1l+vseyArl5A2E4CZuxi5QwgNUSb7dIGmY930A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798027292;
+	b=diio73mYf5Qr6hzGsAYaZs1lhucvcGpo5TEUKIzKoBpeb6Y/03mbwcxrn7BL9vp9NX1a
+	 xPprTkGqA7rIn1CFSklOXiKEZBL+05VTFPeUk6Qq0oqZYDdnxPWaPdLIq2MOOAsGFCVEM
+	 p6PcrMrnYmnSDRtILMa6V9GCO2I5dz53clsjSQmSf2DHXTEx1MLq+9ekomY09Cv/bgIvH
+	 TueEpcly6kWx7UHWBZ/b6VLAO8P9KsPzksyd14zsIKnsQpsMv73cMTZf0SrpGgoQMPz9L
+	 MAbcgVk8G3Zv21rRGTkY6Y8XKFoZ3/La9OAHfskmRBtYePb4pRYLgMOmQYaLoymvIFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027292;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OFDYRwPVp55snf/8hDC077GDNUWb5akk/4Zlp+Oo5G0=;
+	b=ahWu6D2S+fHrfHQLYY09bfWQyX+tBMviiHdK3KEyoYOIXrOGkwqo8+vvBvTpTMFIl5qt
+	 FU+JfGsIs9P440jcy7y8fZG42i+v7Z7acioo2pE3ufOpdR2mYkwbAxE8ObsdHYzEAVDU5
+	 Syyz2ZSsXynoK2hbOuOXmq/ul3BgQjCcLS8KRDMPNbapwxclo2XN9FUfkl9N5UkoLQwpL
+	 2txAnx+jwk+ST4KyQB59KP5kFExUGEu479WsZq/gbzFTZfsCi8uWoRDarKKW/Nxh1kCxy
+	 j3Fwm2d7zbTyOobBIX/fL9664mVr7rV3K9HlOhxavf5ix3znn+AAicmlHSvkqYrs47g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTLIUctU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B12C606A31A;
-	Wed, 23 Dec 2026 10:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B12C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A421606A680
+	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 12:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798022948; x=1829558948;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
-  b=D+YvG3dIyzjc6Qhcxnz1oly+kFG2wF58DCkieDt+osIxfPmfL4iby+so
-   w5TjHYr5z97Dibp2x5vAa0hxeJGLuvdy0mNwA5G1E5rgt7gOJ9wl2o8W1
-   GsAiSACX6kbWGad+nX0NMCPqdEIchIRy2KrLIJrlXP5+Kw4+X8KytJEXI
-   p6ankZXVPsqn5MOliUUGpRRulcUHS1lczopSOQZAQRGoV6y+yIAbRi/G1
-   dz6aLfbWE2TqJ4pJ17YTWoWYwEjomO9eyCeMl/nDJbAahw3D3b2PiWAXP
-   ZoKea9aXvnHZ7Os9RPenei1IbJNerf3FsGU2brYr16WkZeDBauY5umBEE
-   A==;
-X-CSE-ConnectionGUID: tdFpX2xKQwO/S+OawUn7Dw==
-X-CSE-MsgGUID: wbVgcrNORNiJUkeDe+TBNw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7067507"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7067507"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:49:08 -0800
-X-CSE-ConnectionGUID: bMa+vLP7TmKUZaIbacCRwA==
-X-CSE-MsgGUID: /AQHANkfSCGLnFOFYBp43A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19967769"
-Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:48:58 -0800
-Message-ID: <9b413359-7c52-4810-83f8-11631cc87cf7@intel.com>
-Date: Wed, 23 Dec 2026 18:48:55 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTLIUctU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798027291;
+	b=Amsbjc7xjoK0QQeYfjKRrhV5hZmaLCJNv0GviLI+PzKTy80N9CUVvitnDQEsWXikcyhA
+	 bdnLaRHh5/2nUvDkw7bc4pMenj10fwr5W0mFpekz9XSXnNE0sW5X4c+qbVFkdLu2MoH/O
+	 REJgOSke1byIz5ztn8mZKIj0X68aXuTq6TpI7xfmNQbEz3sXwPzxwr2KF7fsAhXxIXGLf
+	 RqLBfO3dwphHDLZLdz1PwwqDFlubE1w/AzlWsZYsIUnC20kY5nlqykO4v7gUkffcwIFKN
+	 fy2J4PyDgEey4yTFbFXBpuISoGZLpr6048uF/OQvx5eil11rlsDFlOEUduMr2e6xXIg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798027291;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OFDYRwPVp55snf/8hDC077GDNUWb5akk/4Zlp+Oo5G0=;
+	b=vgDw1BuHFxRwJOV6XVXjk4+o+izaC7d/AMwObTiw88j+Z99QGFOTrf6lNdwqFlF1MZo5
+	 yYEzty6db9QJwFzBx6xlvt/6NKVkOMjh4uamGMwxjy6ZWMFc9KZZxRBXmd+mrxPINj86g
+	 1jd4TrUQ7zjeIIKGGrLlvDuREcnkPdeLoK+XRlmLw2MaCaP8NTT1wPeOfNC2v1iAhcGMK
+	 zUp09CV6pDaH6vzjnIC9FxKV+IemUL2K0jtAxzfg2Kdvirqu2pylBos0TrNkmYp9oYl9L
+	 iRzcqo+x3JvjwQoCUkqJ3wO7o/r96PPMNjaSNgBbT+jq6XWqIk8wmiKJWHA/5PnYvdg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E55D1F000DA;
+	Wed, 23 Dec 2026 12:01:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798027291;
+	bh=OFDYRwPVp55snf/8hDC077GDNUWb5akk/4Zlp+Oo5G0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kTLIUctUlu/znEyBaT+1uE7C9eSUceTH9Me9VxMP4y8jXe4XsqoCdtTAeLxWyY+L3
+	 lLRtkGvRqN5gLSDZs4lHumR0BWOnx37IWj/DLEtaZM1lLD+Azf7zJu67LuM+fcbgYU
+	 5bT8etuwbBw2+a/xH3UOCIdp6Y+pF21frn2ie9loVGxV613qjDRBxkqaozzyVQ3360
+	 wpyM9fFm5aBdWNaewPdVQhbYqXmAUn9w4zGhHKv2GviUI9ymt1FKUTNsdPEjnHHib3
+	 aoTn7uLwPK4E+nbwb6GFV2D6aQLZNSQY2GDRm7Jhg0GL7Xo3ksi3o39biG+VtLxOKl
+	 CTocv4R9vO4Ow==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 64F5956F8F;
+	Wed, 23 Dec 2026 12:01:30 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Wed, 23 Dec 2026 12:01:30 +0000
+Subject: [PATCH v2] vdpa/mlx5: do not use a fixed Toeplitz key for the RX
+ TIR
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -72,67 +83,141 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 04/51] x86/tsc: Restrict recalibrate_cpu_khz() export
- to p4-clockmod and powernow-k7
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-5-seanjc@google.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20260806233609.212337-5-seanjc@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-vdpa-rss-key-v2-1-47f5bfd26832@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBBFf4V07RA6RSKu/A/Doo9RChFIB6qE8
+ O8Crl2e5NxzF8EUPLG4JosIFD37vtsAT4mwte6eBN5tLDDDQiIqMDlEN2gIzNDSDK68KFNgVuJ
+ Zi201BHr4z1G8Vz/myTRkxz2zG7XnsQ/zcRnl7v2vRwkSKHfKWKlVQe7W6Bcx6/dMIbV9OrWiW
+ tf1CxO4NTHIAAAA
+X-Change-ID: 20261223-b4-vdpa-rss-key-d983b620925a
+To: Dragos Tatulea <dtatulea@nvidia.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: virtualization@lists.linux.dev, James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798027290; l=4876;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=zU0se1SuwFhktvtqeatOxCdj2RS3Cps3Tocx3lDGGnk=;
+ b=2wEfPwXQ2nPreFgA91ueb3/MJWom66lHpst/mb7tMNZTMGRMB/EFg+jntbV9KYkHVywHhfPDr
+ ABiGkoyMsXEBB9HSh4v6I6JmFIyb48HcZF4HvS+YMswo+I52oBin/V8
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 8bit
 
-On 8/7/2026 7:35 AM, Sean Christopherson wrote:
-> Export recalibrate_cpu_khz() only for its two users, p4-clockmod.ko and
-> powernow-k7.ko, to help document that recalibration is relevant only to
-> ancient CPUs.
-> 
-> For all intents and purposes, no functional change intended.
-> 
-> Signed-off-by: Sean Christopherson <seanjc@google.com>
+From: James Sawyer <james@jamessawyer.co.uk>
 
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+create_tir() programs a fixed, built-in Toeplitz key, so which receive
+virtqueue a guest flow lands on depends only on its 4-tuple, and anyone
+with the driver source can compute it. A remote sender can therefore
+pick flows that share a chosen flow's virtqueue (and vCPU), defeating
+the spreading the TIR exists to provide.
 
-> ---
->  arch/x86/kernel/tsc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
-> index bc4348585194..09bf10f322ba 100644
-> --- a/arch/x86/kernel/tsc.c
-> +++ b/arch/x86/kernel/tsc.c
-> @@ -943,7 +943,7 @@ void recalibrate_cpu_khz(void)
->  						    cpu_khz_old, cpu_khz);
->  #endif
->  }
-> -EXPORT_SYMBOL_GPL(recalibrate_cpu_khz);
-> +EXPORT_SYMBOL_FOR_MODULES(recalibrate_cpu_khz, "p4-clockmod,powernow-k7");
->  
->  
->  static unsigned long long cyc2ns_suspend;
+Give each device its own random key, generated once when the device is
+added and kept across teardown and setup.
+
+netdev_rss_key_fill() is not used, for two reasons. The guest can see
+which virtqueue each of its flows arrives on, and Toeplitz is linear in
+the key, so a guest could solve for the host-wide key that the host's
+own NICs use. And the TIR hashes symmetrically
+(rx_hash_symmetric, i.e. RXH_XFRM_SYM_OR_XOR), so each port enters the
+hash twice, as sport | dport and sport ^ dport. The fixup in
+netdev_rss_key_fill() sets the key bit that maps a field's lowest bit
+to hash bit 0 at every 16-bit offset. With the two port fields on
+16-bit boundaries, flipping bit 0 of sport for an even dport flips both
+inputs and the two contributions cancel, so with two virtqueues sport 2k
+and 2k + 1 always share a queue (Sashiko pointed this out on v1; a
+simulation of the fixup agrees).
+
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+See the patch description.
+---
+Changes in v2:
+- Use a per-device get_random_bytes() key instead of
+  netdev_rss_key_fill() fixup cancels under the symmetric (OR/XOR) hash
+  this TIR uses (both points from Sashiko's review of v1).
+- Drop RFC: v1 asked which key to use; the second point settles it.
+- Link to v1: https://patch.msgid.link/20261223-b4-vdpa-rss-key-v1-1-e4d3bc1a36ed@jamessawyer.co.uk
+
+To: Dragos Tatulea <dtatulea@nvidia.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+To: Jason Wang <jasowangio@gmail.com>
+To: Eugenio Pérez <eperezma@redhat.com>
+To: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: virtualization@lists.linux.dev
+netdev_rss_key_fill(): keeps the host-wide key from guests, and the
+---
+ drivers/vdpa/mlx5/net/mlx5_vnet.c | 10 ++++------
+ drivers/vdpa/mlx5/net/mlx5_vnet.h |  2 ++
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+index a175f734517d..aa2b1b7ddcd7 100644
+--- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
++++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+@@ -2,6 +2,7 @@
+ /* Copyright (c) 2020 Mellanox Technologies Ltd. */
+ 
+ #include <linux/module.h>
++#include <linux/random.h>
+ #include <linux/vdpa.h>
+ #include <linux/vringh.h>
+ #include <uapi/linux/virtio_net.h>
+@@ -1822,11 +1823,6 @@ static int create_tir(struct mlx5_vdpa_net *ndev)
+ #define HASH_IP_L4PORTS                                                                            \
+ 	(MLX5_HASH_FIELD_SEL_SRC_IP | MLX5_HASH_FIELD_SEL_DST_IP | MLX5_HASH_FIELD_SEL_L4_SPORT |  \
+ 	 MLX5_HASH_FIELD_SEL_L4_DPORT)
+-	static const u8 rx_hash_toeplitz_key[] = { 0x2c, 0xc6, 0x81, 0xd1, 0x5b, 0xdb, 0xf4, 0xf7,
+-						   0xfc, 0xa2, 0x83, 0x19, 0xdb, 0x1a, 0x3e, 0x94,
+-						   0x6b, 0x9e, 0x38, 0xd9, 0x2c, 0x9c, 0x03, 0xd1,
+-						   0xad, 0x99, 0x44, 0xa7, 0xd9, 0x56, 0x3d, 0x59,
+-						   0x06, 0x3c, 0x25, 0xf3, 0xfc, 0x1f, 0xdc, 0x2a };
+ 	void *rss_key;
+ 	void *outer;
+ 	void *tirc;
+@@ -1844,7 +1840,8 @@ static int create_tir(struct mlx5_vdpa_net *ndev)
+ 	MLX5_SET(tirc, tirc, rx_hash_symmetric, 1);
+ 	MLX5_SET(tirc, tirc, rx_hash_fn, MLX5_RX_HASH_FN_TOEPLITZ);
+ 	rss_key = MLX5_ADDR_OF(tirc, tirc, rx_hash_toeplitz_key);
+-	memcpy(rss_key, rx_hash_toeplitz_key, sizeof(rx_hash_toeplitz_key));
++	BUILD_BUG_ON(sizeof(ndev->rss_key) != MLX5_FLD_SZ_BYTES(tirc, rx_hash_toeplitz_key));
++	memcpy(rss_key, ndev->rss_key, sizeof(ndev->rss_key));
+ 
+ 	outer = MLX5_ADDR_OF(tirc, tirc, rx_hash_field_selector_outer);
+ 	MLX5_SET(rx_hash_field_select, outer, l3_prot_type, MLX5_L3_PROT_TYPE_IPV4);
+@@ -3922,6 +3919,7 @@ static int mlx5_vdpa_dev_add(struct vdpa_mgmt_dev *v_mdev, const char *name,
+ 		return PTR_ERR(ndev);
+ 
+ 	ndev->mvdev.max_vqs = max_vqs;
++	get_random_bytes(ndev->rss_key, sizeof(ndev->rss_key));
+ 	mvdev = &ndev->mvdev;
+ 	mvdev->mdev = mdev;
+ 	/* cpu_to_mlx5vdpa16() below depends on this flag */
+diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.h b/drivers/vdpa/mlx5/net/mlx5_vnet.h
+index 00e79a7d0be8..d88e6b9056c1 100644
+--- a/drivers/vdpa/mlx5/net/mlx5_vnet.h
++++ b/drivers/vdpa/mlx5/net/mlx5_vnet.h
+@@ -59,6 +59,8 @@ struct mlx5_vdpa_net {
+ 	bool needs_teardown;
+ 	u32 cur_num_vqs;
+ 	u32 rqt_size;
++	/* Toeplitz key of the RX TIR, private to this device */
++	u8 rss_key[40];
+ 	bool nb_registered;
+ 	struct notifier_block nb;
+ 	struct vdpa_callback config_cb;
+
+---
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+change-id: 20261223-b4-vdpa-rss-key-d983b620925a
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
+
 
