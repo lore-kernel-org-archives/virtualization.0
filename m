@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018708;
-	b=4XjFUQzQ0xdDeD48tbVvTZ56t7IksVC9qxf1r5ZJdfhD92GERUTHEVOHm2luDmBTGg2W
-	 SUY3YkhB+/OJPcpzgluEWLheQyhxJ8qFxigcBGpeEy6tw1ccBTC8L+1X8zZA+g23+nBnf
-	 h5PVWI+dYo/3xmNgWEYAJ9/OqWQDHgbo7DrkVcrkkiZn4jHyVFwGOwTtd0759gJXuhf1f
-	 w1QpPeEDUKq3rv4CyCIFejFHbdg5Z/MZ3gbmLu/KGogqNzl1U/vcsFzcVdqyBx/vDYlCc
-	 OK1qs7TdF3owuXMvP56aJE64F9iyGe82LGJVYbkvIJPvLMNWFKCuxOUbbXOEAYvxSWA==
+	t=1798018709;
+	b=MierHnpH5oOx7x7awzqTPFf4vIvJhLaTT+76b53r7TkA7zu9Sy/ASFUDgomT69kPwCPm
+	 or7EbAS1EGdnfkeuF3sMT+UEVKy03ouHbHg+HxuDGNpVTJkfuAsLlvNoBB0kRD/gMW6BC
+	 X5epRFbCmU6gNiGVM7fmJMfJaI8VJ8uMtqcUDJF/VJwlC9xpJdygHNxW2JHMkJMWSD2uk
+	 DsRpyivnYFBcPcNT6t/omNNb2S17o8ixIJclE9t64TS7qkF2Ap9llskeEUe8wPASgXXDE
+	 e84Cr4Gda7Va+APsWvqbSTqOVhMu3NaCG7+gZVWrfEO9u8h9xlr7qyONkUgzsBbgwmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018709;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8wPrTEAciGz9qaQkfRGLnMG9sOFf4QVfQAk40DPlLbI=;
-	b=pLs6EwFD1PoQMIdqziZgAwSf4MJGWxcgeH0dvDNBf+3kFJ1lUX4evB1nwPXxuwz4GWD6
-	 sk0xebngucHZ2e4ZlZl3WnMkNhNfhjDJxPrSpKCbiX33bIA4CjEcb5CrC3Vs671ytwYJV
-	 NJ4yZFodIxU0rBH6bJEX87JdpAMqOjLT7JBKX44Guf+rOr2AIHqvgoXzOjZjW5Mbdv4Ci
-	 wl+A2WIQLd31xhQqfRz2SITOSNiwuAC9sTS9b8Z/2O1H1F4qDiR9ryHJYAWICgDpKfOId
-	 WqqbMEYsSbskS14vrCOSSAfYIhfm5jCYirwsbIi9q+HCvH8q8fI2qNWj3Z+CX8U2diw==
+	bh=8wCL2RbBydDuntwvNFzss+q41AE0kStgtLklyFqcev8=;
+	b=Jm2tiBXTXfK6o5PxbdEu1+vpiLviq6yJDqyN7ltv57ZfrVy3CjDn9d6WVpBsX9whEjoO
+	 TQPX0Tt+OVNdOEEpXqnGVDQ2JiULx6v8IDtSqRKNwc+emid1g6Ea4fZRcQpzzbxUBokI1
+	 9rLBg7Ddv2+wMjgh3vTpfSMYqcFdkEyln1txrYfMrdL/j94y2kJYXiSkgJZe+wRRKbMoL
+	 oVd2h1CoF1jrKWM157xO+qr7qTfdts/XJhW4eKHVwT7rU54uM7XeGjN0KRtWz7T6brc3T
+	 B7aIWuRAzO7t0fZ3iMwETGPy5jgZIkUSKClyB0okIK/HSoAb8HQgKVmUAayqo+y1DVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="qGxmBTL/";
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ECEisIY9;
 	arc=none smtp.remote-ip=111.22.67.139
 Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3EF01606A33D
-	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:38:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF01606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DB1C2606A6A2
+	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1C2606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=qGxmBTL/
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ECEisIY9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=qGxmBTL/1S19QG3Doag1Abl1UUO/2PNNMxqQ0yJa1lVIdK4wO5/oasxR+utDcbeTntDOS30iOlzmW
-	 XnT7/vJC/KTfo7kWVFkoZYQYH8LiGt/a9gSwCzrxNfcvJIkgdd2EBtE+/FEe5KgqC10CGHvlskfxQf
-	 PNjsTr6KcNjS3Jk0=
+	b=ECEisIY9S6BRMxNbETmXgAY8MwzswRKQBeVHMT/D6WObEtpMbnufzjcwMKIILO5IPekxR/CTd8sft
+	 YDDsTrw1SHs9zQxDb1G4eKR6DoncU/yhNEKvFJE9CwvZm0FOR/hkQABBVw7HXcpJAYWTL0NU7spVRj
+	 ADP2WHvCRdDtj6k8=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2b96702b5-2d32d;
-	Wed, 23 Dec 2026 17:37:54 +0800 (CST)
-X-RM-TRANSID:2ee16b2b96702b5-2d32d
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b2b966c5ca-56425;
+	Wed, 23 Dec 2026 17:37:52 +0800 (CST)
+X-RM-TRANSID:2ee96b2b966c5ca-56425
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802ef;
-	Wed, 23 Dec 2026 17:37:54 +0800 (CST)
-X-RM-TRANSID:2eea6b2b9665cbf-802ef
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b2b9665cbf-802e8;
+	Wed, 23 Dec 2026 17:37:51 +0800 (CST)
+X-RM-TRANSID:2eea6b2b9665cbf-802e8
 From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 To: netdev@vger.kernel.org
 Cc: "Michael S . Tsirkin" <mst@redhat.com>,
@@ -71,9 +71,9 @@ Cc: "Michael S . Tsirkin" <mst@redhat.com>,
 	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v5 3/3] virtio_net: keep the XDP program across suspend
-Date: Wed, 23 Dec 2026 01:37:44 -0800
-Message-ID: <20261223093744.5708-4-yanhaishuang@cmss.chinamobile.com>
+Subject: [PATCH net v5 2/3] virtio_net: restore the VLAN filter table on resume
+Date: Wed, 23 Dec 2026 01:37:43 -0800
+Message-ID: <20261223093744.5708-3-yanhaishuang@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
 References: <20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com>
@@ -88,209 +88,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-virtnet_freeze() drops the XDP program with the receive queues and
-virtnet_restore() never reinstalls it, so after resume packets bypass the
-program (e.g. an XDP_DROP filter stops dropping). Detaching it then leaves
-vi->xdp_enabled set, and "ethtool -K eth0 rx-gro-hw off" fails -EBUSY.
+Suspend resets the device, emptying its VLAN filter table, and
+virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
+packets once promiscuous mode is off.
 
-Keep a reference at freeze and install it on all queues before the device
-is opened at restore, clearing the guest offloads the reset turned back
-on. While the device is detached (suspended, or after a failed restore)
-the queues are gone: ndo_xdp_xmit() returns -ENXIO, a detach only drops
-the kept program, and an attach is refused. If restore fails, release the
-program before the queues are freed.
+Track the IDs added through ndo_vlan_rx_add_vid() in a bitmap allocated at
+probe and re-add them before the queues are enabled, stopping early if the
+control queue breaks. The core VLAN list can't be used: it is only pushed
+through 8021q.ko, which a VLAN-filtering bridge doesn't load, and it also
+holds 802.1ad IDs that virtio_net never sees.
 
-Found by code review, reproduced in QEMU: with the fix XDP_DROP still
-drops and XDP_PASS sees every packet after resume, and rx-gro-hw can be
-turned off after detaching.
+Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
+VLAN 100 got no reply; with the fix all are answered.
 
-Fixes: f600b6905015 ("virtio_net: Add XDP support")
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
- drivers/net/virtio_net.c | 100 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 94 insertions(+), 6 deletions(-)
+ drivers/net/virtio_net.c | 43 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
 diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 3885eb95dc66..5a0a4ce3eb6b 100644
+index cb336f9cc5b3..3885eb95dc66 100644
 --- a/drivers/net/virtio_net.c
 +++ b/drivers/net/virtio_net.c
-@@ -401,6 +401,9 @@ struct virtnet_info {
- 	/* xdp_queue_pairs may be 0, when xdp is already loaded. So add this. */
- 	bool xdp_enabled;
+@@ -473,6 +473,9 @@ struct virtnet_info {
  
-+	/* XDP program kept across freeze/restore */
-+	struct bpf_prog *frozen_xdp_prog;
+ 	struct virtio_net_rss_config_hdr *rss_hdr;
+ 
++	/* VLAN IDs in the device filter table, added again after a reset */
++	unsigned long *active_vlans;
 +
- 	/* I like... big packets and I cannot lie! */
- 	bool big_packets;
- 
-@@ -1688,6 +1691,16 @@ static int virtnet_xdp_xmit(struct net_device *dev,
- 	return ret;
+ 	/* Must be last as it ends in a flexible-array member. */
+ 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
+ 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
+@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
+ 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+ 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+ 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
++	set_bit(vid, vi->active_vlans);
+ 	return 0;
  }
  
-+static int virtnet_ndo_xdp_xmit(struct net_device *dev, int n,
-+				struct xdp_frame **frames, u32 flags)
-+{
-+	/* The queues are freed while the device is suspended */
-+	if (unlikely(!netif_device_present(dev)))
-+		return -ENXIO;
+@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+ 	__virtio16 *_vid __free(kfree) = NULL;
+ 	struct scatterlist sg;
+ 
++	clear_bit(vid, vi->active_vlans);
 +
-+	return virtnet_xdp_xmit(dev, n, frames, flags);
-+}
-+
- static void put_xdp_frags(struct receive_queue *rq, struct xdp_buff *xdp)
- {
- 	struct skb_shared_info *shinfo;
-@@ -5812,6 +5825,36 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- }
+ 	_vid = kzalloc_obj(*_vid);
+ 	if (!_vid)
+ 		return -ENOMEM;
+@@ -5807,6 +5813,33 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
  
  static int init_vqs(struct virtnet_info *vi);
-+static int virtnet_set_guest_offloads(struct virtnet_info *vi, u64 offloads);
-+static void _free_receive_bufs(struct virtnet_info *vi);
-+
-+static void virtnet_put_frozen_xdp(struct virtnet_info *vi)
+ 
++static void virtnet_restore_vlans(struct virtnet_info *vi)
 +{
-+	if (vi->frozen_xdp_prog) {
-+		bpf_prog_put(vi->frozen_xdp_prog);
-+		vi->frozen_xdp_prog = NULL;
-+	}
-+}
++	__virtio16 *_vid __free(kfree) = NULL;
++	struct scatterlist sg;
++	unsigned int vid;
 +
-+static void virtnet_restore_xdp(struct virtnet_info *vi)
-+{
-+	struct bpf_prog *prog = vi->frozen_xdp_prog;
-+	int i;
-+
-+	if (!prog)
++	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
 +		return;
 +
-+	vi->frozen_xdp_prog = NULL;
-+	bpf_prog_add(prog, vi->max_queue_pairs - 1);
-+	for (i = 0; i < vi->max_queue_pairs; i++)
-+		rcu_assign_pointer(vi->rq[i].xdp_prog, prog);
++	_vid = kzalloc_obj(*_vid);
++	if (!_vid) {
++		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
++		return;
++	}
++	sg_init_one(&sg, _vid, sizeof(*_vid));
 +
-+	/* The reset turned all guest offloads back on, whatever
-+	 * vi->guest_offloads says, so clear them unconditionally.
-+	 */
-+	if (vi->guest_offloads_capable && virtnet_set_guest_offloads(vi, 0))
-+		netdev_warn(vi->dev, "Failed to disable guest offloads for XDP\n");
++	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
++		*_vid = cpu_to_virtio16(vi->vdev, vid);
++		if (virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
++					 VIRTIO_NET_CTRL_VLAN_ADD, &sg))
++			continue;
++		netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
++		if (virtqueue_is_broken(vi->cvq))
++			break;
++	}
 +}
- 
- static void virtnet_restore_vlans(struct virtnet_info *vi)
++
+ static int virtnet_restore_up(struct virtio_device *vdev)
  {
-@@ -5847,7 +5890,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	err = init_vqs(vi);
- 	if (err)
--		return err;
-+		goto err_put_xdp;
- 
- 	err = virtnet_create_page_pools(vi);
- 	if (err)
-@@ -5859,16 +5902,25 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	struct virtnet_info *vi = vdev->priv;
+@@ -5825,6 +5858,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	rtnl_lock();
  
  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
- 	virtnet_restore_vlans(vi);
-+	virtnet_restore_xdp(vi);
++	virtnet_restore_vlans(vi);
  
--	if (netif_running(vi->dev))
-+	if (netif_running(vi->dev)) {
+ 	if (netif_running(vi->dev))
  		err = virtnet_open(vi->dev);
--	rtnl_unlock();
--	if (err)
--		goto err_destroy_pools;
-+		if (err) {
-+			/* Drop the XDP program before the queues are freed */
-+			_free_receive_bufs(vi);
-+			rtnl_unlock();
-+			goto err_destroy_pools;
+@@ -7035,6 +7069,15 @@ static int virtnet_probe(struct virtio_device *vdev)
+ 		vi->curr_queue_pairs = num_online_cpus();
+ 	vi->max_queue_pairs = max_queue_pairs;
+ 
++	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_VLAN)) {
++		vi->active_vlans = devm_bitmap_zalloc(&vdev->dev, VLAN_N_VID,
++						      GFP_KERNEL);
++		if (!vi->active_vlans) {
++			err = -ENOMEM;
++			goto free;
 +		}
 +	}
- 
-+	/* Attach under RTNL, so virtnet_xdp_set() never sees the device
-+	 * absent while the queues are back in use.
-+	 */
- 	netif_tx_lock_bh(vi->dev);
- 	netif_device_attach(vi->dev);
- 	netif_tx_unlock_bh(vi->dev);
-+	rtnl_unlock();
- 
- 	enable_rx_mode_work(vi);
- 	return 0;
-@@ -5883,6 +5935,10 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- err_del_vqs:
- 	virtio_reset_device(vdev);
- 	virtnet_del_vqs(vi);
-+err_put_xdp:
-+	rtnl_lock();
-+	virtnet_put_frozen_xdp(vi);
-+	rtnl_unlock();
- 	return err;
- }
- 
-@@ -6126,6 +6182,25 @@ static int virtnet_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	u16 xdp_qp = 0, curr_qp;
- 	int i, err;
- 
-+	/* Suspended, or the restore failed: the queues are gone, only
-+	 * forget the program.
-+	 */
-+	if (!netif_device_present(dev)) {
-+		if (prog) {
-+			NL_SET_ERR_MSG_MOD(extack, "Device is suspended");
-+			return -EBUSY;
-+		}
-+		/* Let a running ndo_xdp_xmit() finish with the old counts */
-+		synchronize_net();
-+		virtnet_put_frozen_xdp(vi);
-+		vi->curr_queue_pairs -= vi->xdp_queue_pairs;
-+		vi->xdp_queue_pairs = 0;
-+		netif_set_real_num_rx_queues(dev, vi->curr_queue_pairs);
-+		xdp_features_clear_redirect_target(dev);
-+		vi->xdp_enabled = false;
-+		return 0;
-+	}
 +
- 	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS)
- 	    && (virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO4) ||
- 	        virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_TSO6) ||
-@@ -6364,7 +6439,7 @@ static const struct net_device_ops virtnet_netdev = {
- 	.ndo_vlan_rx_add_vid = virtnet_vlan_rx_add_vid,
- 	.ndo_vlan_rx_kill_vid = virtnet_vlan_rx_kill_vid,
- 	.ndo_bpf		= virtnet_xdp,
--	.ndo_xdp_xmit		= virtnet_xdp_xmit,
-+	.ndo_xdp_xmit		= virtnet_ndo_xdp_xmit,
- 	.ndo_xsk_wakeup         = virtnet_xsk_wakeup,
- 	.ndo_features_check	= virtnet_features_check,
- 	.ndo_get_phys_port_name	= virtnet_get_phys_port_name,
-@@ -7301,6 +7376,7 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	net_failover_destroy(vi->failover);
- 
- 	remove_vq_common(vi);
-+	virtnet_put_frozen_xdp(vi);
- 
- 	free_netdev(vi->dev);
- }
-@@ -7311,6 +7387,18 @@ static __maybe_unused int virtnet_freeze(struct virtio_device *vdev)
- 
- 	virtnet_cpu_notif_remove(vi);
- 	virtnet_freeze_down(vdev);
-+
-+	/* remove_vq_common() drops the XDP program, keep it for restore,
-+	 * unless it was detached after the device was detached above.
-+	 */
-+	rtnl_lock();
-+	if (vi->xdp_enabled) {
-+		vi->frozen_xdp_prog = rtnl_dereference(vi->rq[0].xdp_prog);
-+		if (vi->frozen_xdp_prog)
-+			bpf_prog_inc(vi->frozen_xdp_prog);
-+	}
-+	rtnl_unlock();
-+
- 	remove_vq_common(vi);
- 
- 	return 0;
+ 	/* Allocate/initialize the rx/tx queues, and invoke find_vqs */
+ 	err = init_vqs(vi);
+ 	if (err)
 -- 
 2.43.0
 
