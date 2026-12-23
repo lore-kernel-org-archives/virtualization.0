@@ -1,72 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019343;
-	b=HBcYmo4BzsPGlohMyXX5wJoYTrFwGvmpOOWjn9jYQNdgXAQSeLlOTUo0BbgiMRtG6yD3
-	 0h5tSSX35UrLxnB2EsOMWUYZc4MBuf/zoeIJwDGWqMRLHmk3ApasGIiHwyO0a66wSTgeS
-	 jBTpHFD3iKWkCRNiPDP4iFQAiYwE8zylHBhLEpxrOPmNinQKSec6Teq7tWxArpxD41mU5
-	 vvLcT5Oy4P01yJLpQoseqWpVKljfSmsleWCn/HxpiWnbnZkZGrbjlnm2/qDpOrVU1dgsM
-	 O53FPVACMCtj1zUNvWiwsQlW9T9rGufpuenzDLZHRGwQq+55SuAWyYp+SfAwvOPqEAg==
+	t=1798022948;
+	b=oJRYkwktP+hnVbWEp+ao2s4nc4cWJxk9cWIog2qQJAtzBWvOSmHNnKklh+pHNgyb9DLH
+	 FY0eSqbyb62Efub8fvAAHFLnOhMw4CS3kwxbarwfzfTw6Wqj+uOHxtSCAiULP8KyQA/bm
+	 3+fO26wA+eWneD1a4aMFmePaWzliT5OtyM7QkoaLVABzyH2VWrX4ljEcXObqxy/3cglnF
+	 iugQJtOruVdnr7PpYC8By77BN3y5JL7IrdEWaaSZmJYIMaY65gmlMk4Q+EWyn5p63zaFs
+	 amObvybJ5GE+onkznbEs7/51viHNRRrFqFbeZJgoH4kqyq+GptnUyUyqm6q2wmUqKNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019343;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4u45W7aGkjo2mYR2uox73iDG3OtBvmR1oLaJ7ehbwaI=;
-	b=uw6sYYwqOUtFf6Sex8/cSqIRxUSljXi6RMxeSupFKPOWgRFZKuS4Dcnk3jpRIi5cOPr7
-	 2kZBEnBZg8f69fnJI2+StBVQW0SoVf59aCzQjxlfPvITIr2+sQpSrFkS9kGu2ZFDA68Xu
-	 kPhynOKE96RUuLlsTlMUixQXA/qJDFYqWStoTd3sRhX3yl6YlOJu9HTex7cACMY6Km30e
-	 T2BqnAq96sYAkLtG+S3P7H+CHMoksDfib0rwc9ea/uY0TruHFzKrPQu3mqnTby01jCpZ4
-	 tc8pauecP5SizOiOB4P1Wkh/kZzgvyHiAhAWAI0V/hOjHLjKkGj17zGt9ApRrqcCOug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022948;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
+	b=DDI2pxanfZUrpwRZ1E3CIZv7nRfgoHrGeT0M4kVmbJqLH5FrUl2G36Jwxs5k4tci7rzL
+	 7LIKWCytfYj23y69eaouoYNqZ/7nbnT722LRec7IlXIaJI0FMX5ro1ofcHmsRzXVVD3X6
+	 vt2e4NuZLxSTZHVXNPu5I9CQSrCXVjVekHW8EQ7p5YoDWbdWUu6xDWY4lm8M4CPAGHZL5
+	 ytYYmDCWtRQtKTHv49VkU+Vsu7F0Q8TpSe0cbQh1lDdkCidUI/y4sLTcsOwMZHLQtyLEX
+	 xlUpDUAbIoNw2GXyeCL3RK/RvUDai1l+vseyArl5A2E4CZuxi5QwgNUSb7dIGmY930A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=vq1DbUAh;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49085606A333
-	for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 09:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49085606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B12C606A31A;
+	Wed, 23 Dec 2026 10:49:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B12C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=vq1DbUAh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=vq1DbUAhCOawulU+nQnYp5f8+vuaOZ4pGCZZHkLtg78E5nBjSEDrUOqVgqylEb5aIHeOL2dbHAw6e
-	 R2+E4xNU+GhIo6HL6xLjs/q7P+icEn4zmZTDuEMZPH8Dg82mFVfMt0fYX+vpz0lRsBly/lHxzw5O4o
-	 uq2X//g85V/0B9Kg=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b2b990b87c-f13fa;
-	Wed, 23 Dec 2026 17:48:59 +0800 (CST)
-X-RM-TRANSID:2ee86b2b990b87c-f13fa
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b2b99074ac-85025;
-	Wed, 23 Dec 2026 17:48:59 +0800 (CST)
-X-RM-TRANSID:2ee36b2b99074ac-85025
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: sashiko-bot@kernel.org
-Cc: netdev@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Kees Cook <kees@kernel.org>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v4 3/3] virtio_net: keep the XDP program across suspend
-Date: Wed, 23 Dec 2026 01:48:49 -0800
-Message-ID: <20261223094856.5925-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-281651@kernel.org>
-References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com> <20261220130103.12506-4-yanhaishuang@cmss.chinamobile.com> <sashiko-outbox-281651@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798022948; x=1829558948;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
+  b=D+YvG3dIyzjc6Qhcxnz1oly+kFG2wF58DCkieDt+osIxfPmfL4iby+so
+   w5TjHYr5z97Dibp2x5vAa0hxeJGLuvdy0mNwA5G1E5rgt7gOJ9wl2o8W1
+   GsAiSACX6kbWGad+nX0NMCPqdEIchIRy2KrLIJrlXP5+Kw4+X8KytJEXI
+   p6ankZXVPsqn5MOliUUGpRRulcUHS1lczopSOQZAQRGoV6y+yIAbRi/G1
+   dz6aLfbWE2TqJ4pJ17YTWoWYwEjomO9eyCeMl/nDJbAahw3D3b2PiWAXP
+   ZoKea9aXvnHZ7Os9RPenei1IbJNerf3FsGU2brYr16WkZeDBauY5umBEE
+   A==;
+X-CSE-ConnectionGUID: tdFpX2xKQwO/S+OawUn7Dw==
+X-CSE-MsgGUID: wbVgcrNORNiJUkeDe+TBNw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7067507"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7067507"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:49:08 -0800
+X-CSE-ConnectionGUID: bMa+vLP7TmKUZaIbacCRwA==
+X-CSE-MsgGUID: /AQHANkfSCGLnFOFYBp43A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19967769"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:48:58 -0800
+Message-ID: <9b413359-7c52-4810-83f8-11631cc87cf7@intel.com>
+Date: Wed, 23 Dec 2026 18:48:55 +0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -76,82 +72,67 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 04/51] x86/tsc: Restrict recalibrate_cpu_khz() export
+ to p4-clockmod and powernow-k7
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-5-seanjc@google.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-5-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Low]
-> Can virtnet_clear_guest_offloads() skip clearing offloads that the reset
-> re-enabled?
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> Export recalibrate_cpu_khz() only for its two users, p4-clockmod.ko and
+> powernow-k7.ko, to help document that recalibration is relevant only to
+> ancient CPUs.
+> 
+> For all intents and purposes, no functional change intended.
+> 
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
 
-[ ... ]
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
 
-> Checking
-> vi->guest_offloads_capable instead of vi->guest_offloads avoids this.
-
-Done in v5.
-
-> [Severity: Medium]
-> Does calling virtnet_restore_xdp() here enable XDP transmit before
-> multiqueue pairs are activated on the reset device?
-
-[ ... ]
-
-> virtnet_xdp_get_sq() then submits and kicks TX virtqueues with index >= 1
-> before VIRTIO_NET_CTRL_MQ_VQ_PAIRS_SET or RSS activates them, which can
-> drop or stall XDP frames.
-
-QEMU does detach the tap queues beyond the first one on reset until
-VQ_PAIRS_SET, but tun still accepts writes on a detached queue (only a
-closed fd gets -EBADFD), so nothing is lost. I checked it with a 2 s delay
-inserted before virtnet_set_queues() and traffic sent while suspended: all
-101 XDP_TX frames, sent on TX queue 1, reached the host. Normal transmit
-has had the same ordering since multiqueue support was added, so matching
-probe's order would be a net-next cleanup, not part of this fix.
-
-On the second point: in v5, ndo_xdp_xmit() returns -ENXIO until the device
-is attached, which is now done under the same RTNL section, after
-virtnet_open() and the offload clearing.
-
-> [Severity: Medium]
-> Can releasing rtnl_lock() before handling a virtnet_open() error deadlock
-> in napi_disable()?
-
-[ ... ]
-
-> Calling _free_receive_bufs(vi) before rtnl_unlock() on virtnet_open()
-> failure closes this window.
-
-Done in v5.
-
-> [Severity: Medium]
-> Do these restore error paths leave driver XDP state out of sync after
-> dropping the program and freeing the queues?
-
-> [Severity: Medium]
-> Can virtnet_xdp_set() still dereference freed queues when
-> vi->frozen_xdp_prog is NULL?
-
-[ ... ]
-
-> Gating on device presence
-> (or clearing and checking vi->rq) instead of vi->frozen_xdp_prog would
-> cover all no-queue states.
-
-Done in v5: the guard is now !netif_device_present(), which is false
-exactly while the queues are freed, including after a failed restore. In
-that state a detach waits for running ndo_xdp_xmit() calls, drops the kept
-program and resets xdp_enabled, xdp_queue_pairs, curr_queue_pairs, the RX
-queue count and the NDO_XMIT feature; an attach is refused with -EBUSY;
-and ndo_xdp_xmit() returns -ENXIO.
-
-> [Severity: Medium]
-> Can releasing rtnl_lock() before remove_vq_common() race an XDP detach
-> with virtnet_xdp_xmit()?
-
-The device is already detached at that point (virtnet_freeze_down()), so
-in v5 ndo_xdp_xmit() returns -ENXIO and the detach takes the path above,
-which calls synchronize_net() before changing the queue counts. The
-snapshot is also taken only if XDP is still enabled, so a detach before it
-is not undone at restore.
-
+> ---
+>  arch/x86/kernel/tsc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
+> index bc4348585194..09bf10f322ba 100644
+> --- a/arch/x86/kernel/tsc.c
+> +++ b/arch/x86/kernel/tsc.c
+> @@ -943,7 +943,7 @@ void recalibrate_cpu_khz(void)
+>  						    cpu_khz_old, cpu_khz);
+>  #endif
+>  }
+> -EXPORT_SYMBOL_GPL(recalibrate_cpu_khz);
+> +EXPORT_SYMBOL_FOR_MODULES(recalibrate_cpu_khz, "p4-clockmod,powernow-k7");
+>  
+>  
+>  static unsigned long long cyc2ns_suspend;
 
