@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798100116;
-	b=fbyQMGoXD2DReAZxy4iFgGR/0kzzxHuswdYfC+fcwUNGZAOhdcITDuouQIRUSVPXjVDo
-	 +xtxt80Eh7KmrRzKG+w+UatsIkmzRx/CjBX9i/RhQJuBloip33p790q2cmXRr2bZaWjKd
-	 MHm8S8HHjVNDaxdWMz+QIoDKZ7IQGT3FNYaZNH3eF4GcpSo8Ay1SEe1yhKM12hY2Tnk2T
-	 JDw0OC90DyTAs28j7la7/+XvPjUidaoT9HkGge9YKAsuQq2FmhOZdevNICy+aBSWvhMw6
-	 GWSmXfB24wI1p1VrI7N41ZeWErY5T1KCkJIwy1QZpiuDVH8FqnHLOpU2iNJyb9DB5xQ==
+	t=1798100387;
+	b=rI7Y4RskzZjOB+mzfBHEnuVuNnryFcCTHnsRyDyyNVJJRkryEaP5qXBQc5KwhYi/x8h8
+	 L92UQHX+BP0oUtmFoZZ/uC8KojUeAhNMilWO0xr7v3cVAHCm3Gp1vhon2Ct0LMCYVRcJw
+	 YWx/zTPOJea7SoG+Ujn3RScuAq0xf+fEs5gQAmtCnElb6zNloAs19vhfni2WtViJhIzde
+	 HDMYsphOEKIVV9WwyCFgmnrWm19O1qqdMi0Lc8+ygCM0xB7yP/6do/5UIaZWyq4evrG1v
+	 Gun175MMUyMFMoyirOcH42Edsecel1riUB1+ZD2pgMuAxRu7buz2+eN+YglVdw6sqVw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dyn+rspP3K/OhIULuvHVB5tOBsISJTG6P9xhEkUIyks=;
-	b=5CVc1HokLv18n4hkHyN6OqLBu+zRssv84R9v3eb6tk5hR1gKJTpbie7QrdAfT4cWoNvh
-	 OtDmy6F05E/904IMyHRpFiyAyDM2qzaybKD9UnVvNPOWLvbCnUVF9IWhlu0MV21Vhb3fL
-	 +Zsl2z2srmYrziAvtuij8ZIfTr1ao6Qka9Xn37FCIBOIYYKHTsHi36Rozvm73BLsWfUzh
-	 kRw8o+MFfSOijFGwj/U8/8syF8z8gi8R45JUXRBGOyIJpaMal33wWIpFAQO+Ipg20Zl4F
-	 dk2HhUvEfnKDla/sZ1xQ0wmgz7zG1/fkIVHLMJjFFIXRvF9eAV6E6SXdG0QcEPjzh5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100387;
+	h=Received:DKIM-Signature:Received:Subject:From:To:Cc:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=5vuO+x/LyUNPTz0t5v2hvXz0V5094BYnJYxIT8otrHU=;
+	b=DEPCZOVomcL6Zb6VDmQuKMZ8696kWrJJd6AQlZGZ+1BQVHAoQcG2sgHLGzJ70P/KaFUW
+	 S3ifma5QI/d7OVX4BEggvMp0BpwEAyZ66j/OOxYdOb3NQr02PHZQlREK/BzGD8+vyMwR/
+	 /0kUa3ulSc8IHyDlhJqS7pIG+UEwb9kEhb9cSNSatbwGWv78V6r81Pzhmb4ixBmZcZPD/
+	 KsTnT5qaeN5PxgnSdVmCGOz4TBO3UBOIeqNeuhJZPk6GUjnVWUlAM2SRXrDDk7d5rMkN5
+	 RFPNyMflC1xGuXwl66Xab9uzEVy4fKXCbnEYB5EvvWhY3S/xZrCfrO6svUlxLoinDNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhnt8BUO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzGGXORf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883E9606A31A;
+	Thu, 24 Dec 2026 08:19:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzGGXORf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798100387;
+	b=y9pkk0Q08O2XIUqiHbnLMdSspYly3WdH44egTTmAXCV8smuVYbnHKPQ8KAJdnlyOUGI6
+	 Aq8OeydBTwcpI6ySEM/s7UuP8g6aYuliGp6vLYr3UFgmMbz9HFcZTS1gCQNct/wvBDrI7
+	 jD+y3V8/z0P8IndKPZ1fRGb4U6eC3cv09YCC0nzVj4BCHxfusCWwObM4C7b6M8zVjXThP
+	 6QjQqlFkeiqVhjvaffapzmz36hZuUyGHEyCdZblE1hqkopsqhb9vmffRGfecM4YxXOagd
+	 5q2ONYJaDZ69PusMJO+l+428E4uJLSjgsz983nDFQ5XFM91jZ0NJQufiIdGIqr9lfDA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798100387;
+	h=DKIM-Signature:Received:Subject:From:To:Cc:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=5vuO+x/LyUNPTz0t5v2hvXz0V5094BYnJYxIT8otrHU=;
+	b=dyDQlnCwcmB7a/ppzlOcAd+ngCxFDtYWHF2uHZYJWh+ouCbin71BUfbTtzFsCSLajKFY
+	 A9wh2lodl4G6mqM0w7iHYr8td4TRRJOwGx3uI8SZpiNiUsxu6HEGsBOf4KEVUZ3blm+iV
+	 spXfwpEzV0vVgowfUqMfDargWg0+CUx0Ev4LP2DU4yxGVo98RWtGDBptZaKCriXRmrV6r
+	 AZswQld01CRmIP++O9WSeGMhC1CblvKTmsxEDlFZNcpMErRUVqYaC/mOXxif7WwLoomMy
+	 b5sY2RuZSy01UlryF2XbQ8+c6uLDRQE9YYEOiuMckuLR29MdGWH0W9DmJohJloSL0SA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF22606A324
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 08:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF22606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fhnt8BUO
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c56c8410f28so511653566b.0
-        for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 00:15:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798100114; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E1239AYDQmUxbCIFrLzNLB1817z5uFp33I2Zj30KCFMk5fq3kTMSPOaIxWkZ/jpk7a
-         8ZJD5KbyuCt/1Me+TLS+z+5eZkWq60XKuURcjrEtDiixFrjqHm8HJ1B9XuPdsC3zDDNc
-         rxVHA6+EKwjEgmgu+9YIHrLQrOmX30kAtkYdhHacY2NsM/FlI6syT9GzSL2PyfvYdWMy
-         cUlbl7dvtlwYLQDnb1oy5MJIW8zTQbd6abW4URz8vhnDQTnEbRElJm5WHMgUk0CBBa67
-         sXJ+byZ0rVcrAByLgny1gFxsLoqcaJ9kOHgPRWypeD/rvbibuNCka8rVBqZjGavmM8wc
-         o9zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dyn+rspP3K/OhIULuvHVB5tOBsISJTG6P9xhEkUIyks=;
-        fh=viygQ0fs/QhlnAtjmDoyqRtkmdt/1p7ykMXEUoPugyY=;
-        b=GtYZV+othE5fbKvWn+DPoLRL8dcdz5M+OzG3XOS8KaQiOiMuB4apIRkZyvDdme9SWl
-         wkf0ycnQqE5g5qR/iH9rrWI1uh/5jzLVctfEo9t0jypfRPW3PAy+ipq8f6MG4aWaDZXG
-         R559+Ak0mrD926+hD3l1SbWvA7rwlveQYSbyqmrM4/oNdBBmgW6foRAfcSc3weP3VoGR
-         IC59l4pyd1OXsi25gz9Gd2Zh173R70OWnkKCsDBxXn+nMmRRDzRNSI1pkFtK3c44FS7s
-         S8Kd7OSu2VgPSq+7qjr2fOm9XVZkVHqbav60nJNGKTfhY5LWyf1scVlVFMdJL54BrOlI
-         ZU8w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798100114; x=1798704914; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dyn+rspP3K/OhIULuvHVB5tOBsISJTG6P9xhEkUIyks=;
-        b=fhnt8BUO2HCMf+5FJ469PXMLAr1DeR2foR5Hte28j+KsWJYCEAORB8ohFkJB7eFTDI
-         0+Dt/eKAbeYYhjdjJhwhH0EtMQgG8SJXy38OtY8P71JtWUtq7Ak7TNo9gr2X615uy1HD
-         DR/zLcjoshhUJhNGyVbI6OqVQ0YK6MiNvtfxfqQrfaSTLuBgFzJyoj+QkXvmFzJo5OU0
-         vb0Cjb0plYuZEAz0ZOX8hzH732bfdvWy7XumxPba1rMPNCtNexpyPkyI08o0+vD6TnpN
-         G7YLw6Pi9L8N+AnBdeBNXVtu7wvnTTvs2kl639AhnKkRmSEoebxE8Nid9jVXpXejSbrh
-         U0yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798100114; x=1798704914;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dyn+rspP3K/OhIULuvHVB5tOBsISJTG6P9xhEkUIyks=;
-        b=h0d9FavFDlJTOOyXMOJwKW2GGEy9Gx1Eh4QshXo6vCLjOlRKUaQRi08FCcUz4chU+Y
-         vJfHOBVt409yYu3co2iN5hfQawvoY2deVY/IixCGr57stHw1ZMpQ7XcEWHvnE7khXEzJ
-         OSJ6XnY0lKwiphMKmDw1BTSxedbBFg1C4lFiL0rcV4vdN2tkVVDE9v1P7sLaFLNYMmz3
-         wZBywNavthqH0UcqDmydjfCwbQaCMdqb7Mk1dl7uzUrjBdAWTH65MccIxQ2wz4ppugX5
-         rhOwCdbV+AYE5UkZGKg/2T2tRmb5OviUvXtlRUFqIZQ42wecElgM6vIy5+QGVjz3tutO
-         EQsA==
-X-Forwarded-Encrypted: i=1; AL+hErF0RTzV/x5pLqVFrMloEFEAQuNZszCb2lkH5ZwdcpkkTVuocOiKZiMzpZghZdWhOMuzDhEUdfOSRbLVSXfMOw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHA53ltIZGoeEqeZkZrHTNB4tWREL01S5E56ezDcd8NRjbtNptN
-	votvAnz4G2kCqcWPid8YtugWiDBYdWA8EwlWomHR3NVoxfF6tyzmcwjn8V5vFhvX3sdmK5v968u
-	JYOtg8/VzOpJ7uXIdndLiy799+p49trs=
-X-Gm-Gg: AZFdTZf50PQAK0jrgDHSYEYppHI48peLn2ELJPHf1CYvp6X7X1UQ4Q3YIx9JAlYQQgw
-	t2N24YmQvKjyFEVCKLTxavzLSX4eiI4medVPzxv1qacFIywfEFAyuk/S+f7nEIuHIAyxv22FCei
-	F80VRF/VrZrdHpgOY7PXAahlu5FfsG1kLsrB9dTrtSaCg7hUqGhVSdrFEJ8q0G1oTh4SbmcOlHo
-	12NOzOoBmxdH6TSp75Rk/2m7gNwhSM02zidwaIipYwLcasMDaDpahImnOQ+cHYNXteWq9ICCrOo
-	+/IysQoQXQ2DV5IdbX5vrnPgABuAuxG2d/FTb9UTMrS4AUnqsUWeEhEqdXnoLvVBNq8bl1J81OE
-	zBD5QIUVHVAyKN4FVxRDPpZ+SQVpxCMt4RY6xRpLEpumTbRd/qcU4prsd68f03t4XnFj6KkmzDO
-	opvLRPXz9YTs74
-X-Received: by 2002:a17:907:3ea5:b0:c56:5a5f:fa38 with SMTP id
- a640c23a62f3a-c59ea80c655mr523351566b.14.1798100113443; Thu, 24 Dec 2026
- 00:15:13 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 900111F000D9;
+	Thu, 24 Dec 2026 08:19:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798100387;
+	bh=5vuO+x/LyUNPTz0t5v2hvXz0V5094BYnJYxIT8otrHU=;
+	h=Subject:From:To:Cc:Date:Reply-To;
+	b=YzGGXORfTsfnT9q5CfUvbZFIRtBqFy8VvIE3Q8jp2nHDfcTpFxwGmh7aeaAOGGnOi
+	 aYb4+g+QJmlnaR39bEPMeKRXB0o97sMXQxOTfZUBB7Jks5TK58XqKg1y1y1IS97izK
+	 druqnPXQJGbiZXxvSzTZvUNFfqCM16MjDdcZY4Y3hX7SQekCuy8F5A5i/OYpe/myAH
+	 g3htVr4P2TAgO4AwRCGy4GO5KGHDh/6iFNFcu5mMPBwgHjnbbncctptwpMSy09LUyI
+	 CVQ6ZBEq9wWKjTakc+7hhJ9cNbLHd9BhN+pude70v0oOzOad/kAFsUzg/mcPxrvk5e
+	 Vv+S7+xw6Cg2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E05C157419;
+	Thu, 24 Dec 2026 08:19:45 +0000 (UTC)
+Subject: [PATCH] vdpa_sim: serialize vdpasim_set_vq_cb() with dataplane
+ worker
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: "Michael S. Tsirkin" <mst@redhat.com>, 
+ Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, virtualization@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+Date: Thu, 24 Dec 2026 08:19:41 +0000
+Message-Id: <20261224081941.162708-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,147 +91,60 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com>
- <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
- <fwcxf7kmfy4fwb74thn2uhdhw4dnyzx5ashn2kbtdulc4cqwtd@qewkccbmqf45>
-In-Reply-To: <fwcxf7kmfy4fwb74thn2uhdhw4dnyzx5ashn2kbtdulc4cqwtd@qewkccbmqf45>
-From: Anh Quynh <quynhanhhh75@gmail.com>
-Date: Thu, 24 Dec 2026 15:15:00 +0700
-X-Gm-Features: Aa3M54o6eHVz_7zeLzLjqVtKhHi0CjvXVVY7pxsDVi-9X8S7q3Z-rfjedoLKJXw
-Message-ID: <CAOzJNUT8NytyE3=TX6dXoZ0XjKKcoTzw+r+s_RvcJVLzSLmeQw@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] virtio_net: whitelist the vq index in
- device-stats reply records
-To: Janis Edvarts Lacis <janislacis06@gmail.com>
-Cc: netdev@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, mst@redhat.com, jasowang@redhat.com, 
-	xuanzhuo@linux.alibaba.com, eperezma@redhat.com, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	gregkh@linuxfoundation.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798100381; l=1723;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=AZ4ezoEE8xTeUihhasQz1RbgYiZMcx5j6YNpg8Xocqc=;
+ b=MhOxjC/+7RksBwukl7rZ4cFihVP2pfDZHrA7Tm05aHtJqS7uFGJr23mS5eSMOfKQNVqI4+bMu
+ dUgFkYZwO/9CCulrWjUrEcw9tr3Q80JDfp/ChBiIZwI9YOyld79OJ/y
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Lianjie,
+From: Bin Luo <luob87709@gmail.com>
 
-I independently hit the same issues in __virtnet_get_hw_stats() while
-reviewing drivers/net/virtio_net.c (ethtool path, reachable by an
-unprivileged guest user via ethtool -S), and posted a series for them
-earlier today which I have now withdrawn after Janis pointed me here.
-I went through your applied series and it covers everything my draft
-did:
+vdpasim_set_vq_cb() updates vq->cb and vq->private without holding
+vdpasim->mutex, while the dataplane workers (vdpasim_blk_work(),
+vdpasim_net_work(), and vdpasim_handle_cvq()) read and invoke them
+under vdpasim->mutex.
 
-  - 1/4 rejects records whose vq_index is outside the requested
-    queues, including the per-queue netlink path where the rx/tx type
-    also comes from vq_index (my draft only handled the ethtool path),
-  - 2/4 zeroes the reply buffer, closing the heap info leak,
-  - 3/4 keeps the record reads within the reply buffer,
-  - 4/4 reports a failed stats command as an error, which my draft had
-    missed.
+When vhost-vdpa handles VHOST_SET_VRING_CALL while traffic is running,
+it clears the callback via ops->set_vq_cb() before dropping the old
+eventfd_ctx in vhost_vring_ioctl(), and later installs the new callback.
+Without taking vdpasim->mutex in vdpasim_set_vq_cb(), the worker can
+observe a non-NULL vq->cb paired with a NULL vq->private (causing a NULL
+pointer dereference in vhost_vdpa_virtqueue_cb()) or continue executing
+an in-flight callback after vhost_vring_ioctl() frees the old
+eventfd_ctx.
 
-Measured bounds with all stat classes negotiated and curr_queue_pairs
-=3D 2, from a userspace mirror of the parse loop:
+Protect vq->cb and vq->private updates in vdpasim_set_vq_cb() with
+vdpasim->mutex so callback teardown waits for any in-progress worker
+callback and updates are atomic with respect to the dataplane.
 
-  - ethtool output array: 71 u64 =3D 568 bytes; reply buffer: 328 bytes
-  - one record with size =3D=3D 0: p never advances, the loop spun 45.9M
-    iterations in 2s before being killed
-  - record vq_index=3D5 (TX): first write lands +32 bytes past the
-    output array
-  - record vq_index=3D0xfffe (RX): first write lands +3,145,312 bytes
-    (~3 MB) past the array and faults there
+Fixes: 2c53d0f64c06 ("vdpasim: vDPA device simulator")
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/vdpa/vdpa_sim/vdpa_sim.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-For stable backports: the size =3D=3D 0 loop alone is reachable by an
-unprivileged guest user with ethtool -S and needs no capability, so
-2/4 is the one I would prioritize there.
+diff --git a/drivers/vdpa/vdpa_sim/vdpa_sim.c b/drivers/vdpa/vdpa_sim/vdpa_sim.c
+index 97d437d..06359e7 100644
+--- a/drivers/vdpa/vdpa_sim/vdpa_sim.c
++++ b/drivers/vdpa/vdpa_sim/vdpa_sim.c
+@@ -349,8 +349,10 @@ static void vdpasim_set_vq_cb(struct vdpa_device *vdpa, u16 idx,
+ 	struct vdpasim *vdpasim = vdpa_to_sim(vdpa);
+ 	struct vdpasim_virtqueue *vq = &vdpasim->vqs[idx];
+ 
++	mutex_lock(&vdpasim->mutex);
+ 	vq->cb = cb->callback;
+ 	vq->private = cb->private;
++	mutex_unlock(&vdpasim->mutex);
+ }
+ 
+ static void vdpasim_set_vq_ready(struct vdpa_device *vdpa, u16 idx, bool ready)
 
-I am preparing a boot test of the series with a modified device model
-and will follow up with a Tested-by.
 
-Thanks,
-Quynh Anh
-
-V=C3=A0o Th=E1=BB=A9 5, 24 thg 12, 2026 va=CC=80o lu=CC=81c 13:27 Janis Edv=
-arts Lacis
-<janislacis06@gmail.com> =C4=91=C3=A3 vi=E1=BA=BFt:
->
-> On 24 Dec 08:42, Quynh Anh wrote:
-> > hdr->vq_index of a device-stats reply record is not checked against the
-> > vqs the driver asked statistics for. vq_type() maps every even qid to a=
-n
-> > RX queue and every odd qid to a TX queue without any bound by
-> > curr_queue_pairs, and virtnet_fill_stats() then uses qid / 2 as the
-> > queue slot in the output buffer:
-> >
-> >       offset +=3D num_cq + num_rx * vi->curr_queue_pairs +
-> >                 num_tx * (qid / 2);
-> >       ...
-> >       ctx->data[offset + i] =3D le64_to_cpu(*v);
-> >
-> > The output buffer is sized from the requested statistics
-> > (get_sset_count()), so a backend returning a record with a large
-> > vq_index makes the driver write 64-bit values read back from the reply
-> > far past the end of the ethtool stats buffer. With all device stat
-> > classes negotiated and curr_queue_pairs =3D 2, the first write lands up
-> > to ~3.0 MB beyond a 568-byte allocation; both the offset (vq_index up
-> > to 0xffff) and the value are fully device-controlled. An unprivileged
-> > guest user triggers it with "ethtool -S".
-> >
-> > Only accept records for vqs the driver actually requested: 0 ..
-> > 2 * curr_queue_pairs - 1, plus the control vq (max_queue_pairs * 2)
-> > when control-queue statistics were requested. Records for anything else
-> > end the parse, the same way a malformed record is handled by the
-> > previous patch.
-> >
-> > Cc: stable@vger.kernel.org
-> > Fixes: 941168f8b40e ("virtio_net: support device stats")
-> > Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
-> > ---
-> >  drivers/net/virtio_net.c | 14 ++++++++++++++
-> >  1 file changed, 14 insertions(+)
-> >
-> > diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> > index b2bf34a..9692950 100644
-> > --- a/drivers/net/virtio_net.c
-> > +++ b/drivers/net/virtio_net.c
-> > @@ -5068,6 +5068,20 @@ static int __virtnet_get_hw_stats(struct virtnet=
-_info *vi,
-> >                       break;
-> >
-> >               qid =3D le16_to_cpu(hdr->vq_index);
-> > +
-> > +             /* Ignore records for vqs we did not ask statistics for.
-> > +              * vq_type() maps every even qid to an RX queue and every=
- odd
-> > +              * qid to a TX queue without any bound by curr_queue_pair=
-s,
-> > +              * and virtnet_fill_stats() uses qid / 2 as the queue slo=
-t, so
-> > +              * an unvalidated vq_index writes device-controlled value=
-s past
-> > +              * the end of the output buffer, which is sized from the
-> > +              * requested statistics.
-> > +              */
-> > +             if (qid >=3D vi->curr_queue_pairs * 2 &&
-> > +                 !(ctx->bitmap[VIRTNET_Q_TYPE_CQ] &&
-> > +                   qid =3D=3D vi->max_queue_pairs * 2))
-> > +                     break;
-> > +
-> >               virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
-> >       }
-> >
-> > --
->
-> This series seems to conflict with
-> https://lore.kernel.org/netdev/20261116092445.3391334-5-lian@is.s.u-tokyo=
-.ac.jp/,
-> Could you check whether the issues addressed in your series are
-> already covered by that series?
->
-> About the patch itself - the comments in both patches could be
-> significantly shortened. Much of the explanation is already covered
-> by the commit message.
->
-> Per documentation (https://docs.kernel.org/process/maintainer-tip.html):
->   "Instead, comments should explain the non-obvious details and document
->   constraints"
->
-> Best regards,
-> Janis
