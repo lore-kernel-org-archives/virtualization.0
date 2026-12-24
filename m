@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798094290;
-	b=pXeKeM3D8aWTwXtQvzTrd1HMculUL1yOKr12tVKIyxk57zz2k7dVuJmIQTeax4rrW89y
-	 oFfl4Y5/u+DvIit8t0a5FE1RrwD0N8vgSKghfXNYWAa1slcuDgPF8GPJkL8btlP15HKps
-	 Yu/MWdMriJybTdDRivIDyc99x7sG60e2GYF1dhEJZSJbhmnPSaWhzx/MreTrBmviyDbkd
-	 gGHYK7rvCJlI2sLGmrDm4nXCumWMaVUeN++BUGDbl5C8mXOi1QNYa1kMdP/FJDSmg7R8r
-	 Kt2xpQwkhKdK+qz4gtm5IY9L8FMkWVk66pvl9p94TBjSjJoTSl5Hyri25YfBkmWl3yw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094290;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6QF3U+aI5hWZuaXUOas++UNqCsnIrHtCJEha6AyRkn8=;
-	b=kzeSWnXb16a6j2gljiC2nUU4Bqwf7PK5LAmlFi2YY8KT0hwk8POTc0fu1Q5Bm33BSBYC
-	 1TqTy+aL6C2l8701eeRFoHXJVu1jyKEwxszHc26I7Cr1piFGhk0Am320ZKhJ8T6sGNWja
-	 dkU7JuPd95SiWFSy+NvA3ZX+cQ4Xt84U71FGPJ6QhIb2qfqPD6MPq6MoejqVbstY2CgVD
-	 H20G6FBJ0PG1oH3CYYgslyXTJYmCDHbTOXaGb5avBVLgBDtQl/UIMMlE/S/CuqanB1Uye
-	 vtr2SSIXvQlPhPgNRQgewN60OFBuHHFz7Yku4aJ3aGrfG1fdOfUE1bS6cnJBBXQfHvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxlNb5es;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798095960;
+	b=SNA5eZclR13NioSkwkGUqQmW/TlI0yUaWaGBi0yUe+Bleb3ggBXDuso2IrbxQ6xF5VM0
+	 8vFXnqxi4tMXcLPuGxx7nKpjY4jPEa9TLM11dCReG5edkHG/0dQW1quQqhMyv23mHqJeY
+	 09xiBd+698VIv8/kstYqaALLdAAl60vTLWvkqVE/TabsWr00S9ONiDK23XSFavLtMbgA3
+	 zpNlUHLP/DVfqprHVq8OKxZtQC9Da+ZjZVNIls+Te6RvLogyh/i4wrrdCL6ZsGz7rgXSX
+	 OGYDehSKmijI+YXmZjTDb86DYEjUy0WWpZ89pCy83H0WzU3stKHyYn679GtglZBuWbw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095960;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
+	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/wqzfmvG7B7APw+w27iiqFeMiMp6GCb/OdSbQFh9xaI=;
+	b=lSXIaCTaYi7KxjebScwp9V3Aa59nWGS3zSwgm6abghh4smkuyCyvh4t7n/57eIyKbUPE
+	 mMVo9YsJQgKQamAdUe7PHOV4i+WDuTgaQ3usmUEvy+J0NMiiS50UqZ1obdrbPQbCekAhW
+	 zzA2nVoVgVZrinB2VyXQEdjL+O2bqgoX4RF6egOP1UaQcZSEmaEn4Oe2yiw6KGTmjwgqN
+	 vJ+cntlxB4bNujDZoUZ+qxb5Iv/3v5K7QI/mx+lOk5t7HxUqsxIqTALKYi6rSkyWWWqLw
+	 Inc5167bs3RWrtPe3RTAa/JSOYcQ8A5S2rSb3ldIuZ5XbYMiXFVwUGLj5Vi70eLkgxg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hotmail.com;
+	spf=pass smtp.mailfrom=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ApIAw9pw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.19
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazolkn19010019.outbound.protection.outlook.com [52.103.43.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0156606A31A;
-	Thu, 24 Dec 2026 06:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E41606A31F
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 07:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81E41606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxlNb5es
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BF631F000DA;
-	Thu, 24 Dec 2026 06:38:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798094290;
-	bh=6QF3U+aI5hWZuaXUOas++UNqCsnIrHtCJEha6AyRkn8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZxlNb5es2k2hv7VPYH9NET+5rJrWamIqn7m9PutwxDqhRjbXsgLyXvjf6Z5lYQxMc
-	 xTnDjMXoAnNcjAVO7rhDvMe8QYJJH/TXJKv/EE5cDlmGSyvnIO4fW+PczLFzwHEMc2
-	 S1n8NWagIVSDLJEgMg7aV8Y7OihS42gRXGmDnkbwRPf1zBWVsMbJHBv/+NVBnOEmMW
-	 P+DF4tCT4JELFemBhwq1m2NXQuaRN7G9FQzjYUf+m1yhoMvsbKazi3HxHNhbWzrO14
-	 0xzfUVk0HoylubNWbG9Hv7c/fZcMC4cCJpNHpJA7XYU1eHrZVnHB1kw/18i2l4Lf5v
-	 +1jfqISj5mPEg==
-Message-ID: <sashiko-outbox-286944@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 24/25] drm/msm: Register the DCP backend
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-24-cc623f1deaa0@oss.qualcomm.com>
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-24-cc623f1deaa0@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=ApIAw9pw
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v4VQqJ87UMRd8Iq7BMhO+fAUjwI8qgm/f/Ei5eOKMTxz/7blynmGy+ndwPMPahjqf5Ql3Va2fUgzuGvKoeowur9tIVdxcAovwxr6QaGxE79mW+Ou1X+geDUWbYchZ8xLEo5CpYLYQvqZ5jtv1+6c/4VGZIOXE8BHKcZomr/7N8iQtvRFaCopWpxFGD9vRVFcWMc97ei9iRDVHRzx8f/5EzrpteKCLjkFUwSzwdEaGi8vBljF/xhkxbMnkHgIt6ZV8uE01JGkYuBT1KySCYtwXtTP+okCOoEfqd6RmeXpAfamGKIQrsY7YaHCZpGvVHxg9+WfYtnd+HjwV16hUWFEWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/wqzfmvG7B7APw+w27iiqFeMiMp6GCb/OdSbQFh9xaI=;
+ b=WjYGawaBaqALykW71NzIw+XtNyp81U8NW+wZSqsdYaw9YZ+eXzsADDzREPLu0M6/1fwM8I0THFl1F3pvNAyfnQy/4GdQ6pRud4nlKIK7DkfNe0CXpHBKO9jzjXEquNkx/3Em7zV9aOHdbMg6hJHgjwIOtqaMKgHuasgC88km+SQ9Nae6JDPbDWPxO65Lob7545rkGLakY16+1wjHkac7cs4SQ9KyYejF+WSQnOj3/tIZrmxcoUXtMbLkmcM9BUWTvDfrHa1ytQe8IYhTKW7lqqNOdVRlj67mpUSoDUdtNC6OUHUPkVVmSK0JKfy2/9RGQ+OysqOn6BuWcgpUblSWdQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/wqzfmvG7B7APw+w27iiqFeMiMp6GCb/OdSbQFh9xaI=;
+ b=ApIAw9pwuecQ8apEwb3iZxioiJBvw4uritnlcS4wHoLlZF+iCYUXFyRbhSDlk7qWn5PR33XQzI/gz7XqwagWaMCTxYJAMGXaO6b79SfxJwCtcYkVVvK5Ge4e1CwlW55TO0ZLwugRv9Hz+OKw7JOx3DZiY3lmoQD/Z3lOunqMo/CmTEBosuoBZ0F02twJRliK3LyBfGwWxSZaMBxcOXd1R70UNCDWTbCf4EVrlaLfrDF1a6SqV2QEvwIR0J5Xjtt2E4ZpbPNm/2mD6DooB1L06NMsgnukDJF+B9ZUI7NEaEt4fD33Di0zL8Ky0AGr9WYCArGjPeO4SCpCqxCpIXw4Ng==
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com (2603:1096:604:1e1::9)
+ by OSCPR01MB14804.jpnprd01.prod.outlook.com (2603:1096:604:3af::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 07:05:54 +0000
+Received: from OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9]) by OS3PR01MB10251.jpnprd01.prod.outlook.com
+ ([fe80::7edc:2a40:7b8f:56f9%3]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 07:05:54 +0000
+From: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Subject: =?us-ascii?Q?Re:_[PATCH_net]_net:_virtio:_fix_out-of-bounds_rea?=
+	=?us-ascii?Q?d_in_virtio=5Fnet=5Fhdr=5Ftnl=5Fto=5Fskb()?=
+Message-ID:
+ <OS3PR01MB1025154CE6F384FC861BF6C30E726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+To: <xmei5@asu.edu>
+Cc: <mst@redhat.com>, <jasowangio@gmail.com>, 
+	<eperezma@redhat.com>, <xuanzhuo@linux.alibaba.com>, 
+	<netdev@vger.kernel.org>, <virtualization@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>, <co%2Bf9eeccae9ffdde11@bugs.sh>, 
+	<stable@vger.kernel.org>
+In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
+References: <20261223190548.3010183-1-xmei5@asu.edu>
+Date: Thu, 24 Dec 2026 07:05:49 +0000
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: SE2P216CA0184.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c5::11) To OS3PR01MB10251.jpnprd01.prod.outlook.com
+ (2603:1096:604:1e1::9)
+X-Microsoft-Original-Message-ID:
+ <df6778f5-75dd-4489-a3f3-cf2340103005@milk.local>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,447 +99,152 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:38:09 +0000
-
-Thank you for your contribution! Sashiko AI review found 23 potential
-issues to consider:
-- [High] drm/msm/dcp: unsynchronized commit_pm_active races across
-  concurrent commits
-- [High] drm/msm/dcp: DMA cache coherency mismatch on dual-mapped DCS
-  buffers
-- [High] drm/msm/dcp: IPCC IRQ teardown race in dcp_virtio_hfi_cleanup()
-- [High] drm/msm/dcp: stack UAF on timeout in dcp_hfi_send_sync_on_vq()
-- [High] drm/msm/dcp: lock mismatch on hfi->caps_cache causes races and
-  NULL deref
-- [High] drm/msm/dcp: use-after-free of dcp_crtc and drm_device in HFI
-  callbacks
-- [High] drm/msm/dcp: GPU/KMS component conflict breaks binding with
-  Adreno GPU
-- [High] drm/msm/dcp: component_mutex self-deadlock in
-  dcp_dpu_kms_destroy()
-- [Medium] drm/msm/dcp: race between pending_kickoff_cnt and
-  pending_seq_id on kickoff
-- [Medium] drm/msm/dcp: NULL component_match dereference in
-  dcp_component_register()
-- [Medium] drm/msm/dcp: unbalanced double pm_runtime_enable() on
-  dcp_subsystem_dev
-- [Medium] drm/msm/dcp: missing dma_set_mask_and_coherent() on
-  dcp_subsystem_dev
-- [Medium] drm/msm/dcp: OF node ref leak on error path in
-  dcp_dsi_bridge_init()
-- [Medium] drm/msm/dcp: missing session_lock in
-  dcp_dsi_bridge_atomic_enable()
-- [Medium] drm/msm/dcp: unreserved IOMMU mapping in
-  dcp_dsi_dual_map_buf()
-- [Medium] drm/msm/dcp: missing drm_bridge ref for embedded dsi_host_dev
-- [Medium] drm/msm/dcp: resource_vote_work UAF from cancel order in
-  dcp_hfi_stop()
-- [Medium] drm/msm/dcp: unlocked reinit_completion() races with
-  dcp_power_handle_rx()
-- [Medium] drm/msm/dcp: unverified grandparent drvdata cast in
-  dcp_power_get_from_vdev()
-- [Medium] drm/msm/dcp: divide-by-zero in dcp_plane_calc_bw() when
-  vtotal =3D=3D vdisplay
-- [Medium] drm/msm/dcp: double msm_kms_init() leaks workqueue and
-  pending timer kthreads
-- [Low] drm/msm/dcp: signed truncation of caps->num_displays causes
-  negative shift
-- [Low] drm/msm/dcp: uninitialized stack buf in dcp_hfi_log_pipe_ids()
-  when count is 0
---
-
-commit 6bd8995fb6d6d3ff4b5eb20b574031761542a875
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-
-drm/msm: Register the DCP backend
-
-This commit registers the DCP backend during MSM DRM module initialization
-and unregisters it on module exit.
-
-> diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-> index 20bf751fb3605..3dc1fedf0650a 100644
-> --- a/drivers/gpu/drm/msm/msm_drv.c
-> +++ b/drivers/gpu/drm/msm/msm_drv.c
-> @@ -1222,6 +1222,7 @@ static int __init msm_drm_register(void)
->  	DBG("init");
->  	msm_mdp_register();
->  	msm_dpu_register();
-> +	msm_dcp_register();
-
-[Severity: High]
-Does registering the DCP backend break component binding on platforms that
-also have an Adreno GPU?
-
-msm_separate_gpu_kms_auto() counts only msm_count_mdss() + msm_count_mdp4()
-and omits DCP, so on a DCP-only SoC with one GPU it returns true by default
-and adreno_probe() creates a standalone GPU component master.  Meanwhile
-dcp_component_register() unconditionally calls msm_add_gpu_components()
-without the !msm_separate_gpu_kms_components() guard used in msm_drv_probe(=
-).
-
-Because a component can belong to only one aggregate device, whichever
-master claims the GPU and GMU components second never binds.  If DCP wins
-first, msm_drm_bind() binds it with msm_kms_driver (no render node or GPU
-ioctls) while Adreno stays unbound.  Gating msm_add_gpu_components() on
-!msm_separate_gpu_kms_components() and counting DCP in
-msm_separate_gpu_kms_auto() would avoid the conflict.
-
-[Severity: High]
-Can concurrent commits race on dcp_kms->commit_pm_active and leak a runtime
-PM reference or abort frames with -EIO?
-
-msm_atomic_commit_tail() calls enable_commit() before lock_crtcs() and
-disable_commit() after unlock_crtcs(), and msm_atomic_async_commit() calls
-disable_commit() after unlock_crtcs() as well.  Two commits on different
-CRTCs, or an async commit racing with the next commit on the same CRTC,
-share the single unlocked boolean dcp_kms->commit_pm_active:
-
-CPU0 (commit A)                   CPU1 (commit B)
-unlock_crtcs()
-                                  dcp_dpu_kms_enable_commit()
-                                    pm_runtime_resume_and_get()
-                                    commit_pm_active =3D true
-dcp_dpu_kms_disable_commit()
-  pm_runtime_put_autosuspend()
-  commit_pm_active =3D false
-                                  dcp_crtc_atomic_begin()
-                                    !commit_pm_active  <-- fails -EIO
-                                  dcp_dpu_kms_disable_commit()
-                                    skips put          <-- PM ref leak
-
-Two concurrent disable_commit() calls can also both call
-pm_runtime_put_autosuspend() and underflow the usage count.  Tracking the
-runtime PM reference per commit or with an atomic counter would fix this.
-
-[Severity: High]
-Are the dual-mapped DCS TX and RX buffers cache-incoherent between the CPU
-and the display SMMU on ARM64?
-
-dcp_dsi_bridge_init() allocates dcs_tx_buf and dcs_rx_buf via
-dma_alloc_coherent() on virtio@9be8000, which is dma-coherent and returns
-cacheable CPU mappings on ARM64.  dcp_dsi_bridge_map_buffers() then maps
-those same pages into kms->iommu_dev's ARM LPAE SMMU domain via
-dcp_dsi_dual_map_buf() passing only IOMMU_READ or IOMMU_WRITE without
-IOMMU_CACHE, creating non-cacheable SMMU PTEs.
-
-dcp_hfi_dcs_transfer() writes tx_buf, zeroes rx_buf right before DMA, and
-reads rx_buf back with no cache maintenance.  DSI DMA can therefore observe
-stale DRAM for TX commands, and dirty zeroed CPU cache lines can mask or
-overwrite RX readback data.
-
-[Severity: High]
-Can dcp_power_handle_rx() still run vring_interrupt() and schedule
-hfi->resp_work during dcp_virtio_hfi_cleanup() and dcp_virtio_freeze()?
-
-Both functions call dcp_hfi_stop(), virtio_reset_device(),
-virtio_synchronize_cbs(), and dcp_hfi_quiesce_queues() before
-dcp_virtio_del_vqs() clears power->resp_vq.  virtio_synchronize_cbs() does
-not synchronize the separate IPCC IRQ handled by dcp_power_handle_rx():
-
-CPU0 (dcp_virtio_remove)          CPU1 (<hardirq> dcp_power_handle_rx)
-dcp_hfi_stop()
-virtio_synchronize_cbs()
-                                  vring_interrupt(0, power->resp_vq)
-                                    dcp_hfi_resp_callback()
-dcp_hfi_quiesce_queues()
-  cancel_work_sync(&resp_work)
-  virtqueue_get_buf(resp_vq)
-                                      schedule_work(&hfi->resp_work)
-dcp_virtio_del_vqs()
-  dcp_power_set_resp_vq(NULL)
-devres frees hfi
-                                  dcp_hfi_resp_work()  <-- use-after-free
-
-Hardirq vring_interrupt() can also mutate resp_vq concurrently with
-virtqueue_get_buf() and virtqueue_detach_unused_buf().  Detaching
-power->resp_vq and synchronizing the IPCC IRQ before quiescing queues and
-canceling work would close this window.
-
-[Severity: High]
-Can a synchronous HFI command timeout cause a stack use-after-free in
-dcp_hfi_send_sync_on_vq() and dcp_hfi_dsi_wait()?
-
-Both functions allocate struct dcp_hfi_completion on the stack and, on
-timeout, lock hfi->resp_drain_lock, call dcp_hfi_pending_find() while
-ignoring its return value, and return.  However, dcp_hfi_resp_work() drops
-hfi->resp_drain_lock before calling dcp_hfi_complete_pending():
-
-CPU0 (dcp_hfi_send_sync_on_vq)    CPU1 (dcp_hfi_resp_work)
-wait_for_completion_timeout()
-  (expires)
-                                  spin_unlock(&hfi->resp_drain_lock)
-                                  dcp_hfi_complete_pending()
-                                    dcp_hfi_pending_find() -> comp
-dcp_hfi_pending_find() -> NULL
-return -ETIMEDOUT (pops stack)
-                                    memcpy(comp->resp_data, ...)  <-- UAF
-                                    complete(&comp->done)         <-- UAF
-
-dcp_hfi_dsi_configure() also ignores a NULL return from
-dcp_hfi_pending_find(hfi, packet_id3) on its header A submission error path.
-When dcp_hfi_pending_find() returns NULL, the caller needs to wait with
-wait_for_completion(&comp.done) before returning.
-
-[Severity: High]
-Can the lock mismatch on hfi->caps_cache corrupt its embedded completions
-and cause a NULL pointer dereference?
-
-dcp_hfi_dispatch_event() writes hfi->caps_cache and calls complete() on
-device_done and display_done under hfi->caps_lock, while
-dcp_hfi_get_capabilities() and dcp_hfi_send_device_init() hold only
-hfi->caps_cache_lock and never take hfi->caps_lock.  When
-dcp_hfi_caps_cache_stop() zeroes hfi->caps_cache with memset(), it zeroes
-the embedded struct completion wait queue heads while dcp_hfi_resp_work()
-is still active.
-
-A concurrent or late DEVICE_CAPS or DISPLAY_CAPS packet then causes
-complete() to traverse a zeroed wait queue head and oops.  In addition,
-dcp_hfi_get_capabilities() reads vig_buf, dma_buf, vig_r1_buf, and
-dma_r1_buf without hfi->caps_lock or waiting for pipe-caps completion,
-allowing torn capability reads during normal probe.
-
-[Severity: High]
-Can async HFI display callbacks dereference freed dcp_crtc and drm_device
-objects during teardown?
-
-dcp_virtio_remove() calls dcp_component_unregister(drv) before
-dcp_virtio_hfi_cleanup(drv), and an independent sub-component unbind runs
-msm_drm_unbind() without stopping HFI at all.  msm_drm_uninit() runs
-dcp_dpu_kms_destroy() and drm_dev_put(ddev), freeing ddev and all
-drmm-allocated dcp_crtc instances, while dcp_dpu_kms_destroy() leaves
-drv->kms, dcp_kms->num_crtcs, and dcp_kms->crtcs[] populated:
-
-CPU0 (dcp_virtio_remove)          CPU1 (dcp_hfi_resp_work)
-dcp_component_unregister()
-  msm_drm_uninit()
-    dcp_dpu_kms_destroy()
-    drm_dev_put(ddev)
-      frees ddev and dcp_crtc
-                                  dcp_crtc_hfi_vblank_cb()
-                                    dcp_crtc_find_by_session_id()
-                                      spin_lock(&dcp_crtc->spin_lock)
-                                        <-- use-after-free
-dcp_virtio_hfi_cleanup()
-
-Any VSYNC or frame scan event arriving before HFI work stops locks a freed
-dcp_crtc->spin_lock or passes a freed dcp_kms->dev to drm_err_ratelimited().
-
-[Severity: Medium]
-Can dcp_crtc_commit_kickoff() race with dcp_crtc_hfi_frame_scan_start_cb()
-and underflow pending_kickoff_cnt to -1?
-
-dcp_crtc_commit_kickoff() sets pending_kickoff_cnt from 0 to 1 before
-updating pending_seq_id, with no lock or ordering.  After a prior commit N
-times out in dcp_crtc_wait_for_commit_done(), pending_kickoff_cnt is reset
-to 0 while pending_seq_id stays at N:
-
-CPU0 (dcp_crtc_commit_kickoff)    CPU1 (dcp_crtc_hfi_frame_scan_start_cb)
-atomic_cmpxchg(cnt, 0, 1)
-                                  seq =3D=3D pending_seq_id (stale N)
-                                  atomic_cmpxchg(cnt, 1, 0)
-pending_seq_id =3D commit_seq_id
-dcp_hfi_display_commit() -> err
-atomic_dec(cnt)  <-- cnt becomes -1
-
-Once pending_kickoff_cnt reaches -1, every subsequent commit fails
-atomic_cmpxchg(cnt, 0, 1) and drops frames with -EBUSY forever; if
-dcp_hfi_display_commit() succeeds instead, dcp_crtc_wait_for_commit_done()
-returns prematurely before scanout.
-
-[Severity: Medium]
-Can dcp_component_register() pass a NULL match pointer to
-component_master_add_with_match()?
-
-When a DCP DT node has no populated graph ports (valid under qcom,dcp.yaml)
-and no GPU node is present, both dcp_dpu_kms_init_dsi_bridges() and
-msm_add_gpu_components() return 0 leaving match =3D=3D NULL.
-component_master_add_with_match() then unconditionally dereferences
-match->num, causing a kernel NULL pointer dereference during probe.
-
-[Severity: Medium]
-Does registering DCP trigger an unbalanced double pm_runtime_enable() on
-dcp_subsystem_dev on every bind?
-
-dcp_subsystem_dev_init() calls pm_runtime_enable(&drv->dcp_subsystem_dev->d=
-ev)
-during dcp_virtio_probe(), and dcp_kms_init() calls
-pm_runtime_enable(dcp_kms->pm_dev) a second time on the same device when the
-component master binds.  Every normal bind hits the "Unbalanced
-pm_runtime_enable!" warning, and teardown calls pm_runtime_disable() twice
-(in dcp_dpu_kms_destroy() and dcp_subsystem_dev_deinit()).
-
-[Severity: Medium]
-Does dcp_subsystem_dev_init() leave dcp_subsystem_dev with a 32-bit DMA
-mask?
-
-Standard MSM backends widen the master device DMA mask via
-dma_set_mask_and_coherent(master_dev, ~0) in msm_drv_probe(), which DCP
-bypasses.  Because of_platform_device_create() leaves coherent_dma_mask at
-DMA_BIT_MASK(32) and msm_gem.c:get_pages() maps every GEM buffer through
-dcp_subsystem_dev, 64-bit systems with more than 4 GiB of RAM fall back to
-SWIOTLB bounce buffering under IOMMU passthrough and fail GEM allocations
-once SWIOTLB fills up.
-
-[Severity: Medium]
-Does dcp_dsi_bridge_init() leak the dcp_np device_node reference on error
-paths?
-
-dcp_dsi_bridge_init() acquires a reference with
-dsi_bridge->dcp_np =3D of_node_get(dcp_np), but err_unwind_dma (reached if
-dma_alloc_coherent(), device_add(), or mipi_dsi_host_register() fails) never
-calls of_node_put(dsi_bridge->dcp_np), and its caller does not release it.
-
-[Severity: Medium]
-Can dcp_dsi_bridge_atomic_enable() race with dcp_dsi_host_transfer() on
-session_open and session_id?
-
-dcp_dsi_bridge_atomic_enable() reads session_open and session_id, calls
-dcp_hfi_display_post_enable(), and on error rollback tears down the session
-with dcp_hfi_display_disable() and dcp_hfi_display_post_disable() without
-holding dsi_bridge->session_lock, acquiring the lock only afterward to clear
-session_open.  A concurrent dcp_dsi_host_transfer() (for instance from
-backlight sysfs) can see session_open =3D=3D true and send DCS commands on a
-session being torn down, causing transfer errors or firmware session
-desynchronization.
-
-[Severity: Medium]
-Can dcp_dsi_dual_map_buf() collide with GEM framebuffer IOVA allocations in
-kms->vm?
-
-msm_kms_init_vm() gives the [0x1000, 0x100000000) IOVA range of
-kms->iommu_dev's domain to kms->vm's drm_mm allocator, and
-dcp_dsi_dual_map_buf() maps dcs_tx_iova and dcs_rx_iova directly into that
-same domain (within 0x84000000..0x88000000 on hawi) without reserving them
-in kms->vm.  msm_gem_vma_new() can therefore allocate those IOVAs to GEM
-framebuffers, failing with -EEXIST or unmapping live DCS SMMU PTEs on VMA
-teardown.
-
-[Severity: Medium]
-Can struct dcp_dsi_bridge be freed while its embedded dsi_host_dev still has
-live references?
-
-struct dcp_dsi_bridge embeds struct device dsi_host_dev inside a
-devm_drm_bridge_alloc() allocation owned by dcp_subsystem_dev, but
-dcp_dsi_bridge_init() never takes a drm_bridge_get() reference for
-dsi_host_dev and dcp_dsi_host_dev_release() only puts dev->of_node.  During
-dcp_virtio_remove(), of_platform_device_destroy() can free dcp_dsi_bridge
-while an external sysfs or driver-core reference to dsi_host_dev is still
-held, causing a use-after-free.
-
-[Severity: Medium]
-Can dcp_hfi_resp_work() re-queue hfi->resource_vote_work after
-dcp_hfi_stop() cancels it?
-
-dcp_hfi_stop() cancels resource_vote_work before resp_work:
-
-CPU0 (dcp_hfi_stop)               CPU1 (dcp_hfi_resp_work)
-                                  shutdown_in_progress =3D=3D 0
-shutdown_in_progress =3D 1
-cancel_work_sync(&resource_vote_work)
-                                  dcp_hfi_dispatch_event()
-                                    schedule_work(&resource_vote_work)
-cancel_work_sync(&resp_work)
-devres frees hfi
-                                  dcp_hfi_resource_vote_work()
-                                    <-- use-after-free
-
-Canceling resp_work and resp_repost_work before resource_vote_work avoids
-re-arming resource_vote_work after it has been canceled.
-
-[Severity: Medium]
-Can reinit_completion(&power->power_notify_done) in dcp_power_send_notify()
-race with hardirq dcp_power_handle_rx()?
-
-dcp_power_send_notify() calls reinit_completion() (an unlocked plain store)
-under power->power_notify_lock, while dcp_power_handle_rx() unconditionally
-calls complete(&power->power_notify_done) from hardirq under power->irq_lock
-on every shared IPCC interrupt.  This races on power_notify_done.done and
-lets an unrelated VirtIO response interrupt complete the wait before
-firmware acknowledges the power transition.
-
-[Severity: Medium]
-Can dcp_power_get_from_vdev() misinterpret an unrelated driver's drvdata as
-struct dcp_power?
-
-dcp_virtio_driver matches the generic { VIRTIO_ID_VENDOR, PCI_VENDOR_ID_QCO=
-M }
-ID and dcp_virtio_probe() checks only virtio,device34, after which
-dcp_power_get_from_vdev() casts dev_get_drvdata(dev->parent->parent) to
-struct dcp_power * without verifying that the grandparent is bound to
-dcp_power_driver or compatible with qcom,dcp-power.  If a non-DCP Qualcomm
-virtio,device34 device probes, dcp_power_set_resp_vq() locks and overwrites
-offsets inside an unrelated driver's private data.
-
-[Severity: Medium]
-Can dcp_plane_calc_bw() divide by zero when a mode has vtotal =3D=3D vdispl=
-ay?
-
-drm_mode_validate_basic() permits vdisplay =3D=3D vsync_start =3D=3D vsync_=
-end =3D=3D
-vtotal (giving vbp =3D=3D vpw =3D=3D vfp =3D=3D 0), and neither dcp_plane_c=
-alc_perf()
-nor the mode validation paths check vtotal > vdisplay.  dcp_plane_calc_bw()
-then executes do_div(prefill_bw, 0), corrupting the prefill bandwidth
-calculation or triggering a UBSAN divide-by-zero trap.
-
-[Severity: Medium]
-Does calling msm_kms_init() in both dcp_virtio_probe() and dcp_kms_init()
-leak a workqueue and MAX_CRTCS kthread workers on every bind?
-
-dcp_virtio_probe() calls msm_kms_init(&dcp_kms->base, &dcp_dpu_kms_funcs),
-allocating kms->wq and spawning MAX_CRTCS pending-timer kthread workers, and
-dcp_kms_init() then calls msm_kms_init() a second time on the same struct,
-overwriting kms->wq and kms->pending_timers[].  The same resources also leak
-if dcp_virtio_probe() fails after msm_kms_init() or removes before binding.
-
-[Severity: Low]
-Can min_t(int, max_crtc_count, dcp_kms->caps->num_displays) in
-dcp_dpu_setup_pipeline() cause a negative shift?
-
-caps->num_displays is a u32 populated from firmware with no upper-bound
-check, so values >=3D 0x80000000 turn negative when cast to int and cause
-undefined behavior in 1UL << max_crtc_count.  Using min_t(u32, ...) or
-validating an upper bound in dcp_hfi_get_capabilities() avoids the signed
-truncation.
-
-[Severity: Low]
-Does dcp_hfi_log_pipe_ids() pass an uninitialized stack buffer to dev_dbg()
-when count is 0?
-
-char buf[128] is never NUL-terminated before the loop, so when
-dcp_hfi_get_capabilities() calls it with count =3D=3D 0 (for example after
-parsing an R1 caps buffer with zero pipe indices), dev_dbg() reads
-uninitialized stack memory and can read past buf[128] under debug logging.
-
-[ ... ]
-
-> @@ -1243,6 +1244,7 @@ static void __exit msm_drm_unregister(void)
->  	msm_dsi_unregister();
->  	msm_mdp_unregister();
->  	msm_dpu_unregister();
-> +	msm_dcp_unregister();
-
-[Severity: High]
-Does msm_dcp_unregister() self-deadlock on component_mutex during teardown?
-
-dcp_dpu_kms_destroy() calls dcp_dpu_kms_cleanup_bridges() while
-component_mutex is already held by component_master_del():
-
-dcp_component_unregister()
-  component_master_del()
-    mutex_lock(&component_mutex)
-    msm_drm_unbind() -> ... -> dcp_dpu_kms_destroy()
-      dcp_dpu_kms_cleanup_bridges()
-        mipi_dsi_host_unregister()
-          dcp_dsi_host_detach()
-            component_del()
-              mutex_lock(&component_mutex)  <-- self-deadlock
-
-This wedges module unload, device unbind, and KMS init error unwinding, and
-tears down the DSI bridges before component_unbind_all() runs.
-dcp_component_unregister() already calls dcp_dpu_kms_cleanup_bridges() right
-after component_master_del() releases component_mutex.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D24
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PR01MB10251:EE_|OSCPR01MB14804:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9752743a-8564-4e18-9f64-08df618c5963
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|22091999003|25031999004|24121999003|24021099003|23021999003|15080799012|6090799003|25010399006|41001999006|4140399003|55001999006|19110799012|8060799015|5072599009|51005399006|261223233016899003|40105399003|1602099012|3412199025|4302099013|440099028|10035399007;
+X-Microsoft-Antispam-Message-Info:
+	=?utf-8?B?VzhJVXZOYkdzMXYwb1FFdzl6b2FpaEVGTnMrU0V3V2s2cDZESGJWMytIdzVw?=
+ =?utf-8?B?bUt3S3BUVG1hMFhkMTlzN2RiRVlPL0E2dlRCcU5NSGRsRkJkcVBUT2RpYlJK?=
+ =?utf-8?B?ZGJIMURBQmZnVFd5engyTTFJY2d6ZzZIcG4rcFZMUElDd3FVWXlOL2RMNEI3?=
+ =?utf-8?B?TVR5aFhhdjl3UmdXbWNMRXl5T3V5RWd6MktxdFVUcHBHcTJIUC85NWE3SXkv?=
+ =?utf-8?B?WDI4NEErZFEvRDdFazE0NzJ4MnRLcE9jZkpTZ2NYelltUVdLZmlxMWUwQyt4?=
+ =?utf-8?B?dFljL0dvR051dVZ4TjVJMzNYcHIzeWhrWThteFFVV3ZRc0ZqMDBSdnNyMUsw?=
+ =?utf-8?B?VENqMlJJUytIN1hKeWh3NGpKSVlOZldsQ0l0UEdIdnpxcXFiUWZVYXExY0du?=
+ =?utf-8?B?VFpjaTJxMFBTUGE4aSs5MUNDZ2pMeFg3NDh5UUpmemdQQ3BrWHZPKzl3aHhI?=
+ =?utf-8?B?UzBFdGdCdjBqalFYSkFuNDJyOGxjM3J0cFBqMDVpb1VEWUY4VnJCNHNjTDJQ?=
+ =?utf-8?B?ZUZxWVpNeVlnUUU5aVJNS2ZXNWJ4aG9jS1hsSEZiWlFDdmRKY3RzMi9rcXVL?=
+ =?utf-8?B?SXNOS0FWTmNpcmlocEg0eE5yMElHSVJxZ2M2UkhGWVdRWGxaekl0SU1zN1pB?=
+ =?utf-8?B?V0t5V0ZwaVV0Q0kxam1FTXhBRkF2dENybzJOZnlyVlh6c0F3c0tZK3hUelRL?=
+ =?utf-8?B?OUhydmZHQmhlaHdpanUvVllMd2hMaS9HOVhSdVQrbndac1lqVDFzMUI1alR5?=
+ =?utf-8?B?dnBaU1JDUHZkSUpIbjAzR2tEQ0RqblA5WnVWdWVWblNOdXpDcGdRbmFkbWhw?=
+ =?utf-8?B?QllRZEZpN0tESjFNYlFaR0JaWFlvZXlTYjRtMFA0a2xDZEh1VktXZ0RqdUpT?=
+ =?utf-8?B?ZnRtOFA0VXhxeHowNEtIb1RXNG82Z1cwNmdxMEJhU1BUcWlnSitVTFhHb0w0?=
+ =?utf-8?B?ZGtPNGVXTlpFbUNtazF4ZWVMQklyYlZLbWlIeENOUElUTTdRVDUrbERrYWFH?=
+ =?utf-8?B?Um00eVgzeXA0Z3ZSeUYxMTdTK0ZWdGV1L2NjSVFvaW1TbnVuSlUzSjJKRm1K?=
+ =?utf-8?B?OHBhOUsvdXJuV0pZMkdZR0Z5Tm44eW9NczNXYWIrSXRTS3J2YVVaS2wrbEVO?=
+ =?utf-8?B?V3BmNGtwcCttNjZVS2NNRVV4QWd0WWNidHBBbG82VHBweTNaZER6TXcrTzVr?=
+ =?utf-8?B?R3c1dFYzb3dyeEV6U1RRQlRranN4WkpKM040RDU1RVJvcklGd1kwLzBvTzhH?=
+ =?utf-8?B?c1ZyN2Niek9xd24wckk0b2JlUys5bUV0VTczVWIrTmhTWEJCck9hYk1XeVZO?=
+ =?utf-8?B?TTdXNVkrbkZMOE42TG1HdlFaVE1tWXFEV2ExS3l3SnhQVjNGa3dmMFhKclBs?=
+ =?utf-8?B?Q0ZMSzRWaHVTNlpFRWhXdWg3L0NSV3lFeitWaHZZdStMeDZoV1hBQjRNNmVQ?=
+ =?utf-8?B?MENtWDdrNzlzbzNQQVlyaXVCcUNSZUdhbEVCd0ZZeVZHeEgxMENSWEtLM1My?=
+ =?utf-8?B?aWJVU1NHTldvY0taZldhVkMxOEhyRzR5bEMvZERtRzlaSFptTUVCemdFN1Zr?=
+ =?utf-8?Q?QUp3TWDEOdgG3i1X0AyKVsHaU=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ano4Z3lJUUV4ZU9BSjlPMFBjYVRza3NXd2dZMWowcjE1WWFlYmVrMkl6R25y?=
+ =?utf-8?B?eHMrK3BsUjRsUUZqdUJlZDl0OFhBYmwwTUdPY3RPY0NJaks5cnhBZ2kwQnlP?=
+ =?utf-8?B?TStXMVVwSTBhN3BkQTRTb1VzYVNHVGlSVTJwS0ZFYzNnL0dTVXIwQ0pHQzA5?=
+ =?utf-8?B?U1d1L2IrVE9MTytyNFJSVXg1Nm5QeEdhckhTNk5leHZXYnFpZFAzTjQ4bmQ1?=
+ =?utf-8?B?ZVlVN3pOMEc4enNOUlV4SnFsSjdVK2s3RGZibU15dHllV2U0aExOT1pTZUsr?=
+ =?utf-8?B?VWRDZ25wY0diSHp1aG4wdXJJSVQ1aTE4eXcyS3U0azRDN05mRFRsRXZOdlZH?=
+ =?utf-8?B?ME5icWxzQW96aG1WTUJhQyt1UTFsY1Z4YkVXbmtjMU9FeHNTWmRFVjN0MjZ3?=
+ =?utf-8?B?UUtSUDhTNUJFa3owcDZ2alU4SUFnUFhQWURkOE5TSCtjRElRdUxnRFlhdzFU?=
+ =?utf-8?B?VTBDb2ZaK3hJWUM2THUrSlR5Mi96TytnTUczeGd5RWNxRU5QeHZ5VmNwUEdo?=
+ =?utf-8?B?cERFMXdmSE5YWnVQUG5TV1ZGWnhMYU9DeVArQi93SHhDcUwvUU5TaUhNOXpy?=
+ =?utf-8?B?TWxKcmVldjRoTGJnalRRMUVMVzRrN25FYjFDOWRaVzkvNitRbWRJTmUxOUNP?=
+ =?utf-8?B?b0I1a05ySXpEV1VSenhieDBFWTlWQjdWRjQxeHNVLzJ1ZjlDOFROMURrQWRp?=
+ =?utf-8?B?UlVFcjFiNElDWWthelRIaTgxNGJUZklYODRrSWk2SnNDcFlSUVF6ckQ4aUZq?=
+ =?utf-8?B?ZlEwanE5U3p6b3ZGSUlGbjlBSHJHNStkUzczeVVMaFhZVXRydU1hWU5FNUdv?=
+ =?utf-8?B?V0tDMnpTNU45ekc4dmlBYys3LzFMZm80TTdhRDdUZHQxSTJpK0JiRm1ZZmZ6?=
+ =?utf-8?B?Qmp6aEN6aXQ1K3l3Nm44MnpCYVExR0s5ckdNSTVyZEQ0aWFFK2FnU3c5c1RG?=
+ =?utf-8?B?d3M3Njl0bk1UN3YzWkV0dExQdFg5RVFPQ1BhdytINGQzSWczQUZ6QmpIUTF2?=
+ =?utf-8?B?a2RKRXRyRk9UTmwyd3RmdktIUVorTzBnN2FJVnBHU3VINDlBcUNaSjYwUEwx?=
+ =?utf-8?B?VG9XNC9uSld5STJMR2ovN3RPSU9KRGFRU05vT1kxaVlVZUU4OXVldm5relNB?=
+ =?utf-8?B?aVhIR2M2YlV2SFhsdjVOMmExa3IxQTZlL25iTEhhL2ZRZlhPb3RIWkhpNEpm?=
+ =?utf-8?B?cno0Q3BwbUVwamNGSVRBVUdaMFA3eUdPb1VSTFJ3N2NCcEpJdDBmQmZqVTRi?=
+ =?utf-8?B?RGhReFpVQURjcTdyNXU5NUhoaFR6UW9SUkcxakNVNFZGMEJ2MG1pcS8yZ2JY?=
+ =?utf-8?B?QTV2UWNPQjlsQkhOdHNJMmdSZ1JYVEJEc0RKMVFsWk15MWtUV1dkNUZZa1cw?=
+ =?utf-8?B?UDUxYUFGNWlMOFNBM0lBdzFaNU1FeVhKV1BwcEJCSXV4RHdIZVorQU8vektt?=
+ =?utf-8?B?RGJoczlzb2xaQ3VTQUhFa1N5YlhOOS9UTlNpRmtlTi9sTUdZOC9xdy9qMFRI?=
+ =?utf-8?B?YWhQWWtpUmJPdnY3VHgzWlU4UldXRElWVlA4aVExdzV2QktmUFJXbWxuR1Uv?=
+ =?utf-8?B?MTF2UGtnWktSY1lSaTc3cFlzSDNIMHBjK0x1RzhhTUhWOFpqYlpVb3gyRmNB?=
+ =?utf-8?B?YW1IUHQyS09RdlZQODVOTE1jdkpGMk5rd1NDQWJyaHRuUVdIakdWOS81cDJl?=
+ =?utf-8?B?R0tacW9relNuTzZWZkc1ZzgyK1NhOGVLNVduSCsxOURDNXFJQkRWclFrMUNW?=
+ =?utf-8?B?UThrRDRGS0lHcmxVblRWRlNVOE1QaUdkbmFCNlA0ZzNKTkJtdDYvU01XNWgv?=
+ =?utf-8?B?Mm9HanRRWjUxc1FLejRSWjBVRmZjYS9QSDFyVTZqNVRBYU83enpEN3UwNlh2?=
+ =?utf-8?B?R1dFYmRZVjZqL1o0bkQ5cVRDcEsyeWY3aXhYdFR0WndRNjM0VUlKaUc1L3Bk?=
+ =?utf-8?Q?Nabad0lMJbpDL7hVvf1f6GiB6sCfSBrG?=
+X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9752743a-8564-4e18-9f64-08df618c5963
+X-MS-Exchange-CrossTenant-AuthSource: OS3PR01MB10251.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 07:05:53.8955
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB14804
+
+dup MST's patch:
+
+https://lore.kernel.org/all/dfcede18b8d54519bf586b8e5099e89ec63bf014%2E1792=
+668082%2Egit%2Emst%40redhat%2Ecom/
+
+> inner_nh is never bounded against the frame directly.  It is bounded
+> through inner_th, which it must not exceed, and inner_th is csum_start,
+> which __virtio_net_hdr_to_skb() -> skb_partial_csum_set() checks against
+> skb_headlen().
+>
+> That chain breaks because the two ends read csum_start in different byte
+> orders: here with the caller's @little_endian, but the parsing below is
+> called with a hard-coded little_endian =3D true.  On a big-endian tun
+> device the two differ, nothing constrains inner_nh, and
+>
+> 	iphdr =3D (struct iphdr *)(skb->data + inner_nh);
+>
+> reads up to ~64K past skb->data.
+>
+> The tunnel offsets beside csum_start in the same header are __le16, and
+> the UDP tunnel GSO features are above bit 63, so a legacy mixed-endian
+> virtio device cannot negotiate them in the first place.  Little endian is
+> the only consistent reading here.
+>
+>   BUG: KASAN: slab-out-of-bounds in virtio_net_hdr_tnl_to_skb (include/li=
+nux/virtio_net.h:518)
+>   Read of size 1 at addr ffff8880218a3ec0 by task exploit/198
+>   CPU: 1 UID: 1000 PID: 198 Comm: exploit Not tainted 7.4.0-rc5 #32
+>   Call Trace:
+>    dump_stack_lvl (lib/dump_stack.c:94)
+>    print_report (mm/kasan/report.c:378)
+>    kasan_report (mm/kasan/report.c:595)
+>    virtio_net_hdr_tnl_to_skb (include/linux/virtio_net.h:518)
+>    tun_get_user (drivers/net/tun_vnet.h:203 drivers/net/tun.c:1972)
+>    tun_chr_write_iter (drivers/net/tun.c:2143)
+>    vfs_write (fs/read_write.c:667)
+>    ksys_write (fs/read_write.c:719)
+>    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+>    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+>   The buggy address is located 7872 bytes to the right of
+>    allocated 8192-byte region [ffff8880218a0000, ffff8880218a2000)
+>
+> Cc: stable@vger.kernel.org
+> Fixes: a2fb4bc4e2a6 ("net: implement virtio helpers to handle UDP GSO tun=
+neling.")
+> Reported-by: co+f9eeccae9ffdde11@bugs.sh
+> Signed-off-by: Xiang Mei <xmei5@asu.edu>
+> ---
+>  include/linux/virtio_net.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+> index fc9667176f23..3135dae031a4 100644
+> --- a/include/linux/virtio_net.h
+> +++ b/include/linux/virtio_net.h
+> @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+>  	inner_l3min =3D virtio_l3min(inner_isv6);
+>  	outer_l3min =3D ETH_HLEN + virtio_l3min(outer_isv6);
+>=20
+> -	inner_th =3D __virtio16_to_cpu(little_endian, hdr->csum_start);
+> +	inner_th =3D __virtio16_to_cpu(true, hdr->csum_start);
+>  	inner_nh =3D le16_to_cpu(vhdr->inner_nh_offset);
+>  	outer_th =3D le16_to_cpu(vhdr->outer_th_offset);
+>  	if (outer_th < outer_l3min ||
+> --
+> 2.43.0
+>
+>
