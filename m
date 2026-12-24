@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798122079;
-	b=T4X6yk1n5nt49JDu6XnBLeQ0zMMJFBBlGVmuq2adPl0o6i+VINzgZGHgKvs4btu/EB5h
-	 2mksOExuQ9LBYJPY4E+Ub6L6W+oTY6lKG8fUmvsLDjI3k5YFD/5E28ARqRnV4/OhWHA5J
-	 mLlLVXdBAr9kkvEMyWoAXoqgnniKYW0x70b9L7/xEBqG5rdo3OIu6hJgwjq3Gh9l/wh1p
-	 Vm41ORjF/i+W3ZmyWdFcKaka7SKrJGHfuRToYbkcXmXmPj4xM/8beTqpHLSSQJEC4CHJy
-	 8hwjtRcim1o9Yrz5/pKrYZMAxSgu7izyrsr67WySqepV3iC9oVBdkKYrrdp5Qc3EwxQ==
+	t=1798127084;
+	b=n+rY5Ow8kRX7/Lc8fj+xXaSQEbzx0YJEDehHhTkC2T5UU3jk0C07yWgb65a2TSYAbTKH
+	 qOOhkXdfRMPNR5B42aib4FWhs3Nx+zgP6KDWzE0FYg7yKJ6TF5bBU9tl/+xXbWAAHLB74
+	 MkjyQiIpZpMkECyzpXNBl6T0hSDq0mUn3WxvPKrZsGBfrvkJuOTqP/pQBvX1Ydf8p1xO+
+	 KHZd58i/PZGuZRh7+r/hJ9XFAi1RX3Ypq0AlLpdbBYm4uijh8sZ/DX7pQAu+E1R/nxPa2
+	 CxR8uRD5UMZDakU8Uqpl8aza00j+Y/wU1xDGu2wnfs0/jvT7EufNjNhuAjVwUzsXYvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798122079;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xIbq5eBddqQDvTWXiIxayUxl0e8yLsHRpngWWMTj89M=;
-	b=5I3etWx/JKqeKfXXsHV9i0CUTLQVbnxFw1tkSb4rG66mjYgj8gPjNLeg9R02989qaHm2
-	 q4mcs4bX4mE6BKHNnURXJed1l1cF7aik6oUsnG+oKoEeH4iNSs0J3epcehpaYaPRvqE7F
-	 y6VAfD+aqOs8HXBbb3Ef2GaxXOc3j2qDgMSxeLBOjb/VxNLpF/SPHqSJVG+Kuumdo0+sO
-	 3gzGQXeiLYXa7YDDFCAbcrICDJm1QgD3aLN7AszfuXyNlmsR9b2ccTKGx9jPuVw++JW6b
-	 +0xCXshJsKD/VFQfsVigLINA+U/QL486HySmrL6K/KKhViwPVGTmInKG8yuHYL/ov5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798127084;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=hUOZGwlo3FQM5J5pRn3SqZ8RqizcTtOHiOUzRk4Xhi4=;
+	b=VdJEKZXx06paHOXUkFkoOE6ouBoA60GJPNG3Pmj6/uYxzN+st9sr+WLOWSJ2ls2+Sti/
+	 UIxOeNeHwJTsYJYXfxKVbEar7hboSRh6hosLUZwcXkWf1PCCkIYwwgP15euaMaL9sR/eY
+	 /5sKR/3v4LgUU9WwIaKJyZswKSJmjoL87pQ0zZu/VeUkcjVsfFChSCWWT/w5XCxntTUjc
+	 MWsn53eiN0XID/JV1PdK18sVevpPugXam1HSbjg+hX04E2JhXRNhirAUThKcij3mh0ED8
+	 Sk5QDpNXjnGMpGxw8glqg/cmiiR3jLVt5OCAYc7aFQt91FE2MgrTvkdxCixihzUHZMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MOl/bEHE";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kn39rpZ8;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1164D606A31A
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 14:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D10B606A31A
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 15:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D10B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOl/bEHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776921F000D9;
-	Thu, 24 Dec 2026 14:21:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798122078;
-	bh=xIbq5eBddqQDvTWXiIxayUxl0e8yLsHRpngWWMTj89M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MOl/bEHEoeogkd3Jq1KU+lQvwBEG4rhlqHUyCh9dqRdmPXD2mMaEX5htKbEWezc8J
-	 XH3As4DKNIWoEw2oc6wPkWkeMkH+zYNLubrXGvQFllgXaYFqpW1SWJ89MnDCao0F3E
-	 LLcxNp/hXccmiM7nuMoaqXbbhhcNjHIF4UMxTeI5yjeoX123hSV284+BRS+EV0X9I/
-	 dH/ckCD7idWvvj+qr/qkHfYtcJeA+5T5e9K1nlMmwkC/CD4ld2kM85JQ/8maD4v83V
-	 OdxIxE3N6KDz8OfQ8cPUP88HVLrp4FJNXJBBW93i7ot42tWHEDhxXpSFK8gIwGkTSe
-	 KfK1m2o029clw==
-Message-ID: <sashiko-outbox-287422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] vdpa/mlx5: do not use a fixed Toeplitz key for the
- RX TIR
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Sawyer" <james@jamessawyer.co.uk>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-b4-vdpa-rss-key-v3-1-b7066af56459@jamessawyer.co.uk>
-References: <20261224-b4-vdpa-rss-key-v3-1-b7066af56459@jamessawyer.co.uk>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kn39rpZ8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=hU
+	OZGwlo3FQM5J5pRn3SqZ8RqizcTtOHiOUzRk4Xhi4=; b=kn39rpZ8LjnM0v8Z22
+	k9mlLxJDwjbvEHafyAmTsEdVrqgI22DPEkNDp+39vd1hgHZ9XUwVtqeYrFNV6gEf
+	JMPZQvnZP3rToHkUyximyur7Yj8EyxA/5JCXZ7ZJVGDomAyEDHlJxbgE/Eh922CS
+	a8O9BoujD5R0OfEs5IU10uLlo=
+Received: from liumingshu.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3vyPfPS1rCNaYRQ--.41669S2;
+	Thu, 24 Dec 2026 23:44:35 +0800 (CST)
+From: Mingshu Liu <17868388227@163.com>
+To: mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev
+Cc: xuanzhuo@linux.alibaba.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	byu@xidian.edu.cn,
+	Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Subject: [PATCH] virtio-net: ignore announce requests without GUEST_ANNOUNCE
+Date: Thu, 24 Dec 2026 23:44:17 +0800
+Message-Id: <20261224154417.75606-1-17868388227@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,33 +66,72 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 14:21:18 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3vyPfPS1rCNaYRQ--.41669S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFyDurW8Ar45KF15KFyUZFb_yoW5Gw13pr
+	Z0yryag34qgr4UGa4DJa4DWFy5ZF1vya9xCrWagwn8uwn8AFnrA345t3y7Way7AFZ7Jr17
+	Ar1Yq3s7XayDu3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWWlkUUUUU=
+X-CM-SenderInfo: bprxmlaytymjisx6il2tof0z/xtbC6QOtlWstPeMRtgAA3t
 
-> From: James Sawyer <james@jamessawyer.co.uk>
->=20
-> create_tir() programs a fixed, built-in Toeplitz key, so which receive
-> virtqueue a guest flow lands on depends only on its 4-tuple, and anyone
-> with the driver source can compute it. A remote sender can therefore
-> pick flows that share a chosen flow's virtqueue (and vCPU), defeating
-> the spreading the TIR exists to provide.
->=20
-> Give each device its own random key, generated when the device is added
-> and again on every reset that tears down the virtqueues, so the next
-> user of a /dev/vhost-vdpa-N device does not inherit a key the previous
-> one could have learned. The key is kept across mlx5_vdpa_change_map().
->=20
-> netdev_rss_key_fill() is not used, for two reasons. The guest can see
-> which virtqueue each of its flows arrives on, and Toeplitz is linear in
-> [ ... ]
-> while auditing unkeyed hash tables in the kernel. The assistant also
-> wrote the patch and this changelog. I have reviewed all of it.
->=20
-> Fixes: 1a86b377aa21 ("vdpa/mlx5: Add VDPA driver for supported mlx5 devic=
-es")
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 
-Sashiko has reviewed this patch and found no issues.
+virtnet_config_changed_work() treats VIRTIO_NET_S_ANNOUNCE as a request
+to send gratuitous packets and to acknowledge the request on the
+control virtqueue. The acknowledgment is sent through
+virtnet_ack_link_announce(), which calls virtnet_send_command(). That
+path hits BUG_ON(!VIRTIO_NET_F_CTRL_VQ) when the control virtqueue was
+not negotiated.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-vdpa-rs=
-s-key-v3-1-b7066af56459@jamessawyer.co.uk?part=3D1
+The driver already rejects a device that offers
+VIRTIO_NET_F_GUEST_ANNOUNCE without VIRTIO_NET_F_CTRL_VQ. It does not
+check the feature before acting on the status bit. A device that
+offers VIRTIO_NET_F_STATUS, does not offer GUEST_ANNOUNCE or CTRL_VQ,
+and sets VIRTIO_NET_S_ANNOUNCE in config space therefore reaches
+virtnet_send_command() and oopses. The same path is present on
+mainline.
+
+One observed configuration is a device with MAC, MRG_RXBUF, STATUS and
+GUEST_CSUM, and with status set to 0xaa. That value has
+VIRTIO_NET_S_ANNOUNCE set. On mainline the failing path is
+virtnet_config_changed_work() -> virtnet_ack_link_announce() ->
+virtnet_send_command() -> virtnet_send_command_reply(), which hits
+BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
+
+The BUG_ON executes ud2 and oopses in the events workqueue running
+virtnet_config_changed_work(). This happens while the guest is
+bringing the interface up. A malicious device can therefore oops the
+guest, and panic it if panic_on_oops is set. This is a denial of
+service.
+
+The virtio specification allows the device to request an announcement
+only after the driver has negotiated VIRTIO_NET_F_GUEST_ANNOUNCE, and
+that feature depends on VIRTIO_NET_F_CTRL_VQ. Ignore the status bit
+unless GUEST_ANNOUNCE was negotiated. Link status continues to be
+handled as before.
+
+Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+Cc: Bin Yu <byu@xidian.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+---
+ drivers/net/virtio_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c3..0e4e9f4 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
+ 				 struct virtio_net_config, status, &v) < 0)
+ 		return;
+ 
+-	if (v & VIRTIO_NET_S_ANNOUNCE) {
++	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
++	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
+ 		netdev_notify_peers(vi->dev);
+ 		virtnet_ack_link_announce(vi);
+ 	}
+-- 
+2.34.1
+
