@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093501;
-	b=Qo3Eqrcjaj5YH9GzIHmXYYd3cX7EE9SYZQO33B8kZG9pABAY7amPgomrf2tiPOiFBGkX
-	 7KE+Yi2C3bQ54sWvBKzLF+TsyaE3OkHw3GX5xWJLfOVNEQbsojaLp+kUoz0bt2+dfiDG7
-	 L0AUQPWDYzH74dKRN9ILyXzzLjp9Mskz1LKgN31Grf3VN2o/LXjfmgBBvXzavFC4u+RYw
-	 uS4/Sto0VW+4KvEvX0eQRCm+Cvvys14LKSlkz70Ago8y1ueC3dkkFBcg6xl1aIVie7PLh
-	 BUE+7/qRPBNU+9YB8WgNEoIzS7hVLFXjJ0M3AkzShpmk2rbzZZBAr7wHM66BL9bNKQA==
+	t=1798093622;
+	b=1Tw7jwf/mXKkZ47YR/Jl1I+80gJZxshaBjjPZ/i0FNMJ8fBmyQm0k4aghpNCbhysbGvt
+	 LL5eNKS6QsMIQrDqhqATKdGBzzCrDadXEn7gkBNbBLMuqhs2tDBHekaMxThDvTdmvorgY
+	 qEypeMCiGdODZg4Bvycqr9ZUoHG0x5YKtqUkbY5YbAEs/upiAWZkuKpnxbotIt9aJ4kHF
+	 SnvVczS1Hrk38OKqsRxrQNQf51zGsG49VOmrZ0Njjq9eVFzP7uT51xuplmNrr9wPDcXtf
+	 C7c/3fjjryuZeY/V85H9USHjJf8wcldXBcd0mLWAMUtRzKj5ZkYl4nPYB8vq+jGKBzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093622;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=OR2HZiEE/UWGk1KeJszNnv9l8kYM5KUABDmz5TafeNw=;
-	b=osNcIPGBeu862UnDPuY87lnF/atyRszlw6DAvVWo7khprlmiPTr7SEiTEfqdafR3nOJo
-	 VGrrVYGcLDQ/mTY3XUwyT5Y2YRID/gP9jp7MJ7gEXhOFx19xOEmLVS04ia6xgExYXdyYI
-	 nlb2d1+XRxcHkfjusXd2jhX10vjXwlu6C39HvKtnNOIvWxPw7/tEo6SVxVgiHJbxfxHTR
-	 A4EnL4fnR4jsH6fmzF2yLRHUY5DZKXgPz04QJu6ghzDOfWEnqCzvValkylNoovDxQdNDC
-	 cBD1S7yU4ARjelHmErmHWc2/+N+Bo8PD1Xz/rVPwWFfdsDv7CdIBMLUt+H2UUTyEqrA==
+	bh=YSf7ehvhB84bWmK65GZPb4Me7eBI5oa+bnqUeAnUipM=;
+	b=bRukfr+1eCATaKJh7pferkXX9UvhnqGxEIHbdaLNvxZ9htSFN9mbgGdP1Y+TagZjOYOJ
+	 Sop6fwzTMGXkyUIKXDRvzgy9jrkUHl2aVpXkZ3B4/Cg0bYWp01fiDerPSa9TABWv9v1Le
+	 7wiV5gxJ4uWVLOmCdoi780AvgoQSuKmoUslK6omn7XceZEBWHhCLwaslVdXe6CntnAHnq
+	 HcVk90ithTTj6m+wJuEbQPoycxJZdfYOb13pcdh2hjy7AehkS6Kp7HfeiUsUnLJ+TpiwJ
+	 8r23JxkTjFU1izD58Vd7Cfw1RPLaW5Bif95POEb7SnYsUIcCqI3GM55fWl5I5yEXVWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtpW4s20;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpjFi7FM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A655606A31A;
-	Thu, 24 Dec 2026 06:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FB4606A31A;
+	Thu, 24 Dec 2026 06:27:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtpW4s20
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67A7E1F000D9;
-	Thu, 24 Dec 2026 06:25:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpjFi7FM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAFD41F000D9;
+	Thu, 24 Dec 2026 06:27:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798093500;
-	bh=OR2HZiEE/UWGk1KeJszNnv9l8kYM5KUABDmz5TafeNw=;
+	s=k20260515; t=1798093622;
+	bh=YSf7ehvhB84bWmK65GZPb4Me7eBI5oa+bnqUeAnUipM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JtpW4s20EuNQ3nPt5MlhlW93BZo7jVtdo4MN9rigC9Gmt3aQGaciqapkT1lo2S1CY
-	 F82Wj/SbVCwfEY1DMVJXpGCgraB2FClV6700XCtqR5weN5orw9Y7AjN13XrnBlD/J+
-	 0t1RA3Wii+RTp1V31J9ut99yzmitalBio0vEOyNUeVI8PQ2aE7u6K/NdaPi2fWRa3k
-	 Weljd4nilbLFaVMCGMWuqa08lrk91XTGdxmbiQbcC18akESpM1E6GvqUSsBy8rcgXb
-	 ex71XLxPLb3G345SBZZqcdkOH7p3Lk5RoUt2TycQd1mPjoeqWFt7QrihAOttekCyp9
-	 xZyig4J/Cowvw==
-Message-ID: <sashiko-outbox-286934@kernel.org>
+	b=NpjFi7FMdxsmt1Lv37LNgXAS7EtUgj3UT21WG3q3iM+0cwIy6f+Nyk6W1gUSoIVRs
+	 8IuznAN6kxEiLB+go9z5qB+uwTaXlrFcbMa78oajT2Q+ApY4xBORiSOYo7j/mfHJ1u
+	 uQ4BmxvDUjcaAe1quNbYaKpJR2/056LSIahmU3o0AX0/VbkItkL2MvFK04DuiwC1eK
+	 WQHE85YahJlQNu4gr8ceCO1a7WvLOzTk5SasEuGjQyRIfSaFY19NSDfSKY6MPg4HOW
+	 iapCy4ICB3oetMmXncMrBmRH2nwB89D+l5IbSHF7OndpQxa/4SbiS6PauFSgURuyEG
+	 aNu9YK6QgWwkA==
+Message-ID: <sashiko-outbox-286935@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 18/25] drm/msm/dcp: Register DCP display pipeline
+Subject: Re: [PATCH v4 16/25] drm/msm/dcp: Add DCP DSI host and panel
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-18-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-16-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-18-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-16-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,481 +62,750 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:24:59 +0000
+Date: Thu, 24 Dec 2026 06:27:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 14 potential
+Thank you for your contribution! Sashiko AI review found 26 potential
 issues to consider:
-- [High] drm/msm/dcp: non-zero max_vblank_count corrupts vblank counter
-  accounting
-- [High] drm/msm/dcp: dcp_dpu_kms_cleanup_bridges() deadlocks under
-  component_mutex
-- [High] drm/msm/dcp: missing remote check and mismatched CRTC/encoder
-  pairing
-- [High] drm/msm/dcp: unsynchronized commit_pm_active races across
-  commits
-- [High] drm/msm/dcp: dangling drv->kms and crtcs pointers cause HFI UAF
-- [High] drm/msm/dcp: duplicated msm_kms_init() and unbalanced runtime
-  PM in dcp_kms_init()
-- [Medium] drm/msm/dcp: vblank_disable_immediate causes per-frame HFI
-  VSYNC RPCs
-- [Medium] drm/msm/dcp: encoder-to-CRTC display_id pairing mismatch in
-  pipeline setup
-- [Medium] drm/msm/dcp: invalid possible_crtcs masks when max_crtc_count
-  is clamped
-- [Medium] drm/msm/dcp: signed min_t(int) on caps->num_displays causes
-  stack UAF/UB
-- [Medium] drm/msm/dcp: dcp_dsi_bridge_init() leaks dcp_np ref on error
-  unwind
-- [Medium] drm/msm/dcp: dcp_dpu_kms_hw_init() maps/unmaps DCS buffers
-  unlocked
-- [Medium] drm/msm/dcp: unreserved DCS IOVAs in kms->vm allow IOMMU
-  collisions
-- [Low] drm/msm/dcp: check_mode_changed() reads modeset flags before
-  calculation
+- [High] drm/msm/dcp: unchecked and unsynchronized dcs_mapped in DCS
+  transfer path
+- [High] drm/msm/dcp: IOMMU mapping size mismatch on 16K/64K pages in
+  dcp_dsi_dual_map_buf()
+- [High] drm/msm/dcp: unreserved raw IOVAs mapped into display IOMMU
+  domain
+- [High] drm/msm/dcp: missing IOMMU_CACHE for coherent DCS buffers in
+  dual-map
+- [High] drm/msm/dcp: component_mutex deadlock and unsafe teardown on
+  cleanup
+- [High] drm/msm/dcp: UAF from conflicting refcounts on embedded
+  dsi_host_dev
+- [High] drm/msm/dcp: off-by-one DSC chroma and color space enums in HFI
+  config
+- [Medium] drm/msm/dcp: deprecated devm_drm_of_get_bridge() risks
+  unrefcounted bridge UAF
+- [Medium] drm/msm/dcp: duplicate dsi_host_dev name from %pOFn in
+  dcp_dsi_bridge_init()
+- [Medium] drm/msm/dcp: hardcoded 8 bpc for non-DSC panels breaks 10-bit
+  alpha scaling
+- [Medium] drm/msm/dcp: missing DSC slice geometry divisibility checks
+  in atomic_check
+- [Medium] drm/msm/dcp: temporary DCS session skips post_disable on
+  disable failure
+- [Medium] drm/msm/dcp: wrong read byte count and 0-param generic
+  failure in transfer
+- [Medium] drm/msm/dcp: OF node reference leak of dcp_np on error in
+  dcp_dsi_bridge_init()
+- [Medium] drm/msm/dcp: unsafe teardown order and dangling state in
+  dcp_dsi_bridge_cleanup()
+- [Medium] drm/msm/dcp: missing session_lock in bridge enable/disable
+  callbacks
+- [Medium] drm/msm/dcp: unsynchronized access to dsi_device->dsc during
+  atomic commits
+- [Medium] drm/msm/dcp: unsynchronized dsi_device access races with DSI
+  host detach
+- [Medium] drm/msm/dcp: blocking HFI mode_validate IPC on non-modeset
+  atomic checks
+- [Medium] drm/msm/dcp: broken DSC 1.2 4:2:0/4:2:2 setup and missing
+  slice checks
+- [Medium] drm/msm/dcp: missing runtime PM and PANEL_INIT before DSI HFI
+  calls
+- [Medium] drm/msm/dcp: hardcoded 8-bit HFI operating mode for 10-bit
+  DSI panels
+- [Low] drm/msm/dcp: stale comment in dcp_dsi_host_transfer() about
+  session creation
+- [Low] drm/msm/dcp: mix of guard/scoped_guard and goto error handling
+  in DSI bridge
+- [Low] drm/msm/dcp: stale session_id left set on -ENODEV in
+  prepare_session
+- [Low] drm/msm/dcp: hardcoded BUILT_IN_0 display type ignores dsi_idx
 --
 
-commit 43301feb79c86b4bd87175328924f7215a656bba
+commit 7c39aa0c3183047aadc250294ba0746ab7e68080
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Register DCP display pipeline
+drm/msm/dcp: Add DCP DSI host and panel support
 
-This commit wires up the DCP KMS backend by adding power and IOMMU setup,
-parsing firmware capabilities and the device-tree display graph, and
-registering the DRM planes, CRTCs, encoders, bridges, and connectors.
+This commit adds the DCP DSI bridge driver and MIPI DSI host implementation
+for firmware-delegated DSI displays, including bridge atomic state, DSC
+setup, DCS command transfers, and dual-mapped DCS buffers.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/=
-dcp/dcp_dpu_kms.c
-> index 61a4d85653594..67a4abd4fac2d 100644
-> --- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c b/drivers/gpu/drm/m=
+sm/dcp/dcp_dsi_bridge.c
+> new file mode 100644
+> index 0000000000000..9dc91c18b6ff0
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c
 
 [ ... ]
 
-> @@ -59,3 +78,644 @@ bool dcp_dpu_kms_needs_dirtyfb(struct dcp_dpu_kms *dc=
-p_kms,
-> +	vm =3D msm_kms_init_vm(dev, NULL);
-> +	if (IS_ERR(vm)) {
-> +		drm_err(dev, "SMMU/IOMMU init failed: %pe\n", vm);
-> +		ret =3D PTR_ERR(vm);
-> +		goto err_cleanup;
+> +	switch (dsi->format) {
+> +	case MIPI_DSI_FMT_RGB888:
+> +	case MIPI_DSI_FMT_RGB666:
+> +	case MIPI_DSI_FMT_RGB666_PACKED:
+> +	case MIPI_DSI_FMT_RGB565:
+> +	case MIPI_DSI_FMT_RGB101010:
+> +		break;
+> +	default:
+> +		dev_err(&dsi->dev, "unsupported pixel format %u\n", dsi->format);
+> +		return -EINVAL;
 > +	}
-> +	kms->vm =3D vm;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-> +		if (!dcp_kms->dsi_bridge[i])
-> +			continue;
-> +
-> +		ret =3D dcp_dsi_bridge_map_buffers(dcp_kms->dsi_bridge[i]);
 
 [Severity: Medium]
-Can scanout GEM allocations collide with the raw-mapped DCS buffer IOVAs
-in kms->vm?
+Does dcp_hfi_dsi_configure() send the wrong HFI operating mode for 10-bit
+panels?
 
-msm_kms_init_vm() gives kms->vm ownership of [0x1000, 0x100000000), which
-includes the HFI iommu-ranges window [0x84000000, 0x88000000).
-dcp_dsi_bridge_map_buffers() maps dcs_tx_iova and dcs_rx_iova directly
-into that same IOMMU domain via iommu_map_sgtable() without reserving
-those intervals in to_msm_vm(kms->vm)->mm.  If vm->mm later hands out an
-overlapping IOVA for a framebuffer, msm_iommu_map() fails with -EEXIST or
-subsequent unmap tears down active DCS PTEs and causes SMMU faults.
+dcp_dsi_host_attach() accepts MIPI_DSI_FMT_RGB101010 and
+dcp_dsi_bridge_setup_dsc() supports 10-bpc DSC, but dcp_hfi_dsi_configure()
+always packs an 8-bit mode instead of the 10-bit modes defined in
+hfi_defs_panel.h:
 
-[ ... ]
+drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c:dcp_hfi_dsi_configure() {
+    ...
+	p +=3D HFI_PACK(p, HFI_PROPERTY_PANEL_OPERATING_MODE,
+		       is_cmd_mode ? HFI_PANEL_CMD_MODE_8_BIT :
+		       HFI_PANEL_VIDEO_MODE_8_BIT);
+    ...
+}
 
-> +	dev->max_vblank_count =3D 0xffffffff;
-
-[Severity: High]
-Does setting max_vblank_count to 0xffffffff corrupt vblank accounting when
-DCP has no hardware vblank counter?
-
-dcp_crtc_get_vblank_counter() returns drm_crtc_vblank_count(crtc) rather
-than an independently advancing hardware counter.  During
-drm_crtc_vblank_on(), drm_reset_vblank_timestamp() sets vblank->last =3D N
-and increments vblank->count to N + 1, creating a permanent +1 offset.
-Because max_vblank_count is non-zero, drm_update_vblank_count() takes the
-hardware-counter path and computes diff =3D (cur_vblank - vblank->last) =3D=
- 1
-on every vblank disable, enable, or query, spuriously advancing
-vblank->count without any hardware vblank while never interpolating real
-vblanks missed while VSYNC is disabled.
-
-> +	dev->vblank_disable_immediate =3D true;
-
-[Severity: Medium]
-Does vblank_disable_immediate cause unnecessary VirtIO HFI VSYNC RPCs on
-every frame?
-
-msm_atomic_commit_tail() calls vblank_get() before flush_commit() and
-vblank_put() after wait_flush().  With vblank_disable_immediate set, DRM
-skips drm_vblank_offdelay and disables vblank right away in
-drm_handle_vblank(), so continuous page flipping triggers
-dcp_hfi_display_event_deregister_async() and
-dcp_hfi_display_event_register_async() over VirtIO on every commit.
+This leaves 10-bit panels configured in 8-bit mode in DCP firmware.
 
 [ ... ]
 
-> +err_cleanup:
-> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-> +		if (dcp_kms->dsi_bridge[i])
-> +			dcp_dsi_bridge_unmap_buffers(dcp_kms->dsi_bridge[i]);
-> +	}
-> +
-> +	if (kms->vm) {
-> +		struct msm_gem_vm *msm_vm =3D to_msm_vm(kms->vm);
-> +
-> +		if (msm_vm->mmu && msm_vm->mmu->funcs->detach)
-> +			msm_vm->mmu->funcs->detach(msm_vm->mmu);
-
-[Severity: Medium]
-Can dcp_dsi_bridge_map_buffers() and this err_cleanup path race with
-concurrent DCS transfers in dcp_dsi_host_transfer()?
-
-The MIPI DSI host is already registered in dcp_dpu_kms_init_dsi_bridges()
-before dcp_dpu_kms_hw_init() runs, so a probed panel can invoke
-dcp_dsi_host_transfer() under dsi_bridge->session_lock and dcs_lock.
-Neither dcp_dsi_bridge_map_buffers() nor dcp_dsi_bridge_unmap_buffers()
-acquires those locks before mutating dcs_mapped, unmapping the DCS IOVAs,
-or detaching the IOMMU domain, which can cause SMMU faults during an
-in-flight DCS transfer.
-
-[ ... ]
-
-> +static void dcp_dpu_kms_enable_commit(struct msm_kms *kms)
+> +static int dcp_dsi_host_detach(struct mipi_dsi_host *host,
+> +			       struct mipi_dsi_device *dsi)
 > +{
-> +	struct dcp_dpu_kms *dcp_kms =3D to_dcp_dpu_kms(kms);
-> +	int ret;
+> +	struct dcp_dsi_bridge *dsi_bridge =3D to_dcp_dsi_host(host);
 > +
-> +	ret =3D pm_runtime_resume_and_get(dcp_kms->pm_dev);
-> +	if (ret < 0) {
-> +		dcp_kms->commit_pm_active =3D false;
-> +		drm_err_ratelimited(dcp_kms->dev,
-> +				    "pm_runtime_resume_and_get failed: %d\n",
-> +				    ret);
-> +		return;
-> +	}
-> +
-> +	dcp_kms->commit_pm_active =3D true;
-> +}
-> +
-> +static void dcp_dpu_kms_disable_commit(struct msm_kms *kms)
-> +{
-> +	struct dcp_dpu_kms *dcp_kms =3D to_dcp_dpu_kms(kms);
-> +
-> +	if (dcp_kms->commit_pm_active) {
-> +		pm_runtime_put_autosuspend(dcp_kms->pm_dev);
-> +		dcp_kms->commit_pm_active =3D false;
-> +	}
-> +}
-
-[Severity: High]
-Can overlapping commits race on the unlocked commit_pm_active boolean and
-leak runtime PM references or abort frames?
-
-msm_atomic_commit_tail() calls enable_commit() before lock_crtcs() and
-disable_commit() after unlock_crtcs(), and commits on separate CRTCs or
-async cursor updates can run concurrently:
-
-CPU0 (commit A)                   CPU1 (commit B)
-msm_atomic_commit_tail()
-  enable_commit()
-    pm_runtime_resume_and_get()
-    commit_pm_active =3D true
-  lock_crtcs()
-                                  msm_atomic_commit_tail()
-                                    enable_commit()
-                                      pm_runtime_resume_and_get()
-                                      commit_pm_active =3D true
-                                    lock_crtcs() ... waits
-  unlock_crtcs()
-  disable_commit()
-    pm_runtime_put_autosuspend()
-    commit_pm_active =3D false
-                                    dcp_crtc_atomic_begin()
-                                      !commit_pm_active  <-- aborts -EIO
-                                    disable_commit()
-                                      skips put  <-- PM ref leaked
-
-Two concurrent disable_commit() calls can also both observe
-commit_pm_active as true and double-put, causing a runtime PM refcount
-underflow or premature suspend while another commit is active.
-
-> +static int dcp_dpu_kms_check_mode_changed(struct msm_kms *kms,
-> +					  struct drm_atomic_commit *state)
-> +{
-> +	struct drm_crtc_state *new_crtc_state, *old_crtc_state;
-> +	struct drm_crtc *crtc;
-> +	int i;
-> +
-> +	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state,
-> +				      new_crtc_state, i) {
-> +		if (!drm_atomic_crtc_needs_modeset(new_crtc_state))
-> +			continue;
-> +		if (!new_crtc_state->active)
-> +			continue;
-> +		new_crtc_state->planes_changed =3D true;
-> +	}
-> +
+> +	component_del(&dsi_bridge->dsi_host_dev, &dcp_dsi_component_ops);
+> +	dsi_bridge->dsi_device =3D NULL;
 > +	return 0;
 > +}
 
-[Severity: Low]
-Is dcp_dpu_kms_check_mode_changed() effective when called from
-msm_atomic_check()?
+[Severity: Medium]
+Can clearing dsi_bridge->dsi_device without a lock cause a NULL pointer
+dereference in dcp_dsi_link_clock()?
 
-msm_atomic_check() invokes kms->funcs->check_mode_changed() before
-drm_atomic_helper_check_modeset() computes mode_changed, active_changed,
-and connectors_changed, so those flags are still false from
-__drm_atomic_helper_crtc_duplicate_state() on normal modesets.  Setting
-planes_changed is also never read anywhere in DCP, and
-drm_atomic_helper_check_modeset() already adds affected planes on
-modesets.
+msm_drm_uninit() calls drm_dev_unregister() rather than drm_dev_unplug(),
+so an in-flight atomic ioctl on an already-open DRM fd can run concurrently
+with panel unbind:
 
-[ ... ]
+CPU0                              CPU1
+dcp_dsi_bridge_atomic_check()
+  if (dsi_bridge->dsi_device)
+                                  dcp_dsi_host_detach()
+                                    component_del(...)
+                                    dsi_bridge->dsi_device =3D NULL
+  dcp_dsi_link_clock()
+    dsi =3D dsi_bridge->dsi_device
+    dsi->format  <-- NULL pointer dereference
 
-> +static void dcp_dpu_kms_destroy(struct msm_kms *kms)
+dcp_dsi_bridge_prepare_session() also dereferences dsi_bridge->dsi_device
+under session_lock, which dcp_dsi_host_detach() does not acquire.
+
+> +static ssize_t dcp_dsi_host_transfer(struct mipi_dsi_host *host,
+> +				     const struct mipi_dsi_msg *msg)
 > +{
-> +	struct dcp_dpu_kms *dcp_kms =3D to_dcp_dpu_kms(kms);
+> +	struct dcp_dsi_bridge *dsi_bridge =3D to_dcp_dsi_host(host);
+> +	struct dcp_dpu_kms *kms =3D dsi_bridge->kms;
+> +	u32 session_id;
+> +	bool temporary_session =3D false;
+> +	ssize_t ret;
 > +
-> +	dcp_dpu_kms_cleanup_bridges(dcp_kms);
+> +	guard(mutex)(&dsi_bridge->session_lock);
+> +	if (!dsi_bridge->dcs_tx_buf)
+> +		return -ENODEV;
+> +
+> +	/* Serialize DCS transfers */
+> +	guard(mutex)(&dsi_bridge->dcs_lock);
 
 [Severity: High]
-Does calling dcp_dpu_kms_cleanup_bridges() here (and on error in
-dcp_dpu_kms_setup_bridges() and dcp_dpu_setup_pipeline()) self-deadlock
-on component_mutex?
+Can dcp_dsi_host_transfer() submit unmapped IOVAs to DCP firmware before
+dcp_dsi_bridge_map_buffers() runs?
 
-Both component bind and unbind hold component_mutex across these paths:
+dcp_dsi_bridge_init() registers the MIPI DSI host and synchronously probes
+child panel devices before dcp_dpu_kms_hw_init() calls
+dcp_dsi_bridge_map_buffers().  A panel issuing a DCS transfer during probe
+(or after dcp_dsi_bridge_unmap_buffers() on an error unwind) passes the
+!dsi_bridge->dcs_tx_buf check while dcs_mapped is false.
 
-msm_drm_unbind()  [holds component_mutex]
-  msm_drm_uninit()
-    msm_drm_kms_uninit()
-      dcp_dpu_kms_destroy()
-        dcp_dpu_kms_cleanup_bridges()
-          dcp_dsi_bridge_cleanup()
-            mipi_dsi_host_unregister()
-              dcp_dsi_host_detach()
-                component_del()
-                  mutex_lock(&component_mutex)  <-- self-deadlock
+In addition, dcp_dsi_bridge_map_buffers() and
+dcp_dsi_bridge_unmap_buffers() mutate dcs_mapped and the display IOMMU
+mappings without holding session_lock or dcs_lock, racing with concurrent
+transfers and risking SMMU translation faults.
 
-Because msm_drm_uninit() calls msm_drm_kms_uninit() before
-component_unbind_all() and drm_dev_put(), this also tears down
-dsi_host_dev, the bridge, DMA buffers, and mutexes while the component is
-still bound and the bridge is still on encoder->bridge_chain.  In
-addition, cleaning up and clearing dcp_kms->dsi_bridge[] on -EPROBE_DEFER
-breaks deferred bind retries; dcp_dpu_kms_destroy() should only unmap the
-display-domain DCS buffers and leave bridge teardown to
-dcp_component_unregister().
+> +	if (dsi_bridge->session_open) {
+> +		session_id =3D dsi_bridge->session_id;
+> +	} else {
+> +		/*
+> +		 * mipi_dsi_host_ops::transfer() may be called while the host is
+> +		 * disabled. Open a transaction-only DCP session in that case;
+> +		 * atomic_pre_enable() will create the full display session later.
+> +		 */
+
+[Severity: Low]
+This comment says atomic_pre_enable() will create the full display session
+later, which contradicts dcp_dsi_bridge_atomic_pre_enable().  That callback
+only checks dsi_bridge->session_open and records -ENODEV if false;
+dcp_dsi_bridge_prepare_session() creates the session.
+
+> +		ret =3D dcp_hfi_display_enable(kms->hfi, dsi_bridge->intf_idx,
+> +					     dsi_bridge->fw_display_id,
+> +					     &session_id);
+> +		if (ret)
+> +			return ret;
+> +
+> +		temporary_session =3D true;
+> +	}
+
+[Severity: Medium]
+Can HFI commands here and in dcp_dsi_bridge_atomic_check() run while
+kms->pm_dev is runtime-suspended or before PANEL_INIT?
+
+Neither dcp_dsi_host_transfer() nor dcp_dsi_bridge_atomic_check() calls
+pm_runtime_resume_and_get(kms->pm_dev), even though dcp_subsystem_dev uses
+runtime PM autosuspend and dcp_hfi_send_sync() does not resume it.  An
+off-screen backlight update or an atomic check after autosuspend can
+therefore fail or time out.
+
+A DCS transfer before the first active modeset also runs DISPLAY_ENABLE and
+DCS_TRANSFER before dcp_dsi_bridge_prepare_session() has called
+dcp_hfi_dsi_configure() to program the controller and DCS buffer addresses.
+
+> +	ret =3D dcp_hfi_dcs_transfer(kms->hfi, session_id, msg,
+> +				   dsi_bridge->dcs_tx_buf, dsi_bridge->dcs_tx_iova,
+> +				   dsi_bridge->dcs_rx_buf, dsi_bridge->dcs_rx_iova, 0,
+> +				   dsi_bridge->hfi_config.ctrl_indices[0]);
+
+[Severity: Medium]
+Does dcp_hfi_dcs_transfer() violate the mipi_dsi_host_ops::transfer()
+contract for read packets and 0-parameter generic transfers?
+
+mipi_dsi_host_ops::transfer() must return the number of bytes received for
+read packets, but dcp_hfi_dcs_transfer() always returns msg->tx_len:
+
+drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c:dcp_hfi_dcs_transfer() {
+    ...
+	if (msg->rx_len > 0)
+		memcpy(msg->rx_buf, rx_buf, msg->rx_len);
+
+	return msg->tx_len;
+}
+
+This breaks panel drivers that verify the returned byte count on multi-byte
+reads.  dcp_hfi_dcs_transfer() also rejects !msg->tx_buf || !msg->tx_len
+with -EINVAL, breaking valid 0-parameter generic DSI packets.
+
+> +	if (temporary_session) {
+> +		int cleanup_ret =3D dcp_hfi_display_disable(kms->hfi, session_id);
+> +
+> +		if (!cleanup_ret)
+> +			cleanup_ret =3D dcp_hfi_display_post_disable(kms->hfi, session_id);
+> +
+> +		if (ret >=3D 0 && cleanup_ret)
+> +			ret =3D cleanup_ret;
+> +	}
+
+[Severity: Medium]
+Does skipping dcp_hfi_display_post_disable() when dcp_hfi_display_disable()
+fails leak the temporary firmware session?
+
+Both the normal disable sequence and the rollback path in
+dcp_dsi_bridge_atomic_enable() still invoke dcp_hfi_display_post_disable()
+after a DISPLAY_DISABLE error so firmware tears down the session.
 
 [ ... ]
 
-> +	msm_kms_destroy(&dcp_kms->base);
-> +}
+> +	/* Fall back to the DCP INTF graph for directly attached panels. */
+> +	dsi_bridge->downstream_bridge =3D
+> +		devm_drm_of_get_bridge(dev, dsi_bridge->dcp_np,
+> +				       dsi_bridge->intf_idx, 0);
 
-[Severity: High]
-Can asynchronous HFI events use-after-free ddev and dcp_crtc after
-dcp_dpu_kms_destroy() or early dcp_kms_init() failures?
+[Severity: Medium]
+Should this call of_drm_get_bridge_by_endpoint() instead of the deprecated
+devm_drm_of_get_bridge()?
 
-dcp_kms_init() publishes dcp_kms->dev and drv->kms, and
-dcp_dpu_setup_pipeline() stores drmm-allocated CRTCs in dcp_kms->crtcs[]
-without synchronization.  Neither dcp_dpu_kms_destroy() nor the error paths
-clear drv->kms, dcp_kms->dev, or dcp_kms->crtcs[] or flush hfi->resp_work
-before drm_dev_put() frees ddev and the CRTCs:
+devm_drm_of_get_bridge() is deprecated for new drivers now that every
+drm_panel embeds a drm_bridge.  If the endpoint at dcp_np resolves to a
+non-panel bridge, devm_drm_of_get_bridge() falls back to
+of_drm_find_bridge(), which drops its bridge reference before returning and
+leaves dsi_bridge->downstream_bridge unrefcounted, risking a use-after-free
+if that bridge driver is unbound.
 
-CPU0                              CPU1 (hfi->resp_work)
-msm_drm_uninit()
-  dcp_dpu_kms_destroy()
-    (drv->kms, crtcs[] not cleared)
-  drm_dev_put(ddev)
-    frees ddev and dcp_crtc
-                                  dcp_hfi_resp_work()
-                                    dcp_crtc_hfi_vblank_cb()
-                                      drv->kms !=3D NULL
-                                      dcp_crtc_find_by_session_id()
-                                        spin_lock(&dcp_crtc->spin_lock)
-                                          <-- use-after-free
-
-During dcp_virtio_remove(), dcp_component_unregister() runs before HFI
-queues are stopped, leaving this window open whenever VSYNC or frame
-events are in flight.
+Using of_drm_get_bridge_by_endpoint(dsi_bridge->dcp_np,
+dsi_bridge->intf_idx, 0) acquires a counted reference uniformly and allows
+removing downstream_bridge_ref.
 
 [ ... ]
 
-> +int dcp_dpu_kms_init_dsi_bridges(struct dcp_dpu_kms *dcp_kms,
-> +				 struct component_match **matchptr)
+> +static int dcp_dsi_bridge_setup_dsc(struct drm_dsc_config *dsc,
+> +				    const struct drm_display_mode *mode)
 > +{
-> +	struct device_node *dpu_np =3D dcp_kms->dpus_np;
-> +	struct device_node *ep_np, *dsi_np, *child_np, *proto_np;
-> +	struct of_endpoint ep;
+> +	enum drm_dsc_params_type params_type;
 > +	int ret;
 > +
-> +	for_each_of_graph_port(dpu_np, port_np) {
-> +		u32 intf_idx, dsi_idx, fw_display_id;
-> +		struct drm_bridge *bridge;
-> +
-> +		ep_np =3D of_get_next_child(port_np, NULL);
-> +		if (!ep_np)
-> +			continue;
-> +
-> +		ret =3D of_graph_parse_endpoint(ep_np, &ep);
-> +		of_node_put(ep_np);
-> +		if (ret)
-> +			continue;
+> +	dsc->pic_width =3D mode->hdisplay;
+> +	dsc->pic_height =3D mode->vdisplay;
+> +	dsc->convert_rgb =3D !dsc->native_422 && !dsc->native_420;
+> +	dsc->slice_chunk_size =3D DIV_ROUND_UP(dsc->slice_width *
+> +					dsc->bits_per_pixel, 8 * 16);
 
-[Severity: High]
-Does omitting the remote-endpoint availability check here permanently hang
-component master binding when any port has no enabled panel?
+[Severity: Medium]
+Should dcp_dsi_bridge_setup_dsc() validate that mode->hdisplay and
+mode->vdisplay are divisible by the DSC slice dimensions?
 
-Unlike dcp_dpu_kms_setup_bridges(), this loop never checks
-of_graph_get_remote_port_parent(ep_np) or
-of_device_is_available(remote_np) before calling
-drm_of_component_match_add().  Because component_add() is only called in
-dcp_dsi_host_attach() when a downstream panel probes and attaches, an
-empty endpoint or disabled remote panel adds a match entry that is never
-satisfied, preventing component_master_add_with_match() from ever binding.
-This asymmetry also causes dsi_bridge[] entries for inactive ports to
-diverge from the encoders created in dcp_dpu_kms_setup_bridges().
+Userspace atomic commits can supply custom modes.  Without checking
+divisibility by slice_width, slice_count, and slice_height, an incompatible
+mode passes atomic_check and produces unequal integer-divided mixer ROIs in
+dcp_crtc_setup_mixer_rois() along with invalid DSC geometry in firmware.
 
 [ ... ]
 
-> +		bridge =3D dcp_dsi_bridge_init(dcp_kms, dsi_np, dpu_np,
-> +					     intf_idx, dsi_idx, fw_display_id);
-> +		if (IS_ERR(bridge)) {
-> +			ret =3D PTR_ERR(bridge);
-> +			of_node_put(dsi_np);
-> +			return ret;
-> +		}
-
-[Severity: Medium]
-Does dcp_dsi_bridge_init() leak the OF node reference taken on dpu_np when
-initialization fails?
-
-dcp_dsi_bridge_init() sets dsi_bridge->dcp_np =3D of_node_get(dcp_np), but
-its err_unwind_dma path returns ERR_PTR(ret) without calling
-of_node_put(dsi_bridge->dcp_np), and dcp_dsi_bridge_funcs has no .destroy
-callback to release it when devm frees the bridge.
-
-[ ... ]
-
-> +	max_crtc_count =3D min(max_crtc_count, DCP_DPU_MAX_CRTCS);
-> +	max_crtc_count =3D min_t(int, max_crtc_count,
-> +			       dcp_kms->caps->num_displays);
-> +	max_crtc_count =3D min_t(int, max_crtc_count,
-> +			       ARRAY_SIZE(dcp_kms->dsi_bridge));
-
-[Severity: Medium]
-Can min_t(int, ...) on u32 caps->num_displays produce a negative
-max_crtc_count and pass uninitialized primary_planes[] pointers to
-dcp_crtc_init()?
-
-dcp_hfi_parse_init_caps_kv() stores payload[0] into caps->num_displays
-with no upper-bound check.  If bit 31 is set, casting to signed int makes
-max_crtc_count negative, which causes undefined behavior in
-(1UL << max_crtc_count), leaves primary_planes[] unwritten with
-primary_idx =3D=3D 0, and then bypasses the CRTC loop bound because
-dcp_kms->num_crtcs >=3D max_crtc_count promotes max_crtc_count to unsigned
-int.  Using unsigned int for max_crtc_count, total_planes, and primary_idx
-with min_t(unsigned int, ...) avoids the sign conversion.
-
-> +	for (i =3D 0; i < total_planes; i++) {
-> +		enum drm_plane_type type;
-> +		unsigned long possible_crtcs;
-> +
-> +		possible_crtcs =3D ((1UL << max_crtc_count) - 1)
-> +				 << dev->mode_config.num_crtc;
-> +
-> +		if (primary_idx < max_crtc_count)
-> +			type =3D DRM_PLANE_TYPE_PRIMARY;
+> +	case 2:
+> +		if (dsc->native_422)
+> +			params_type =3D DRM_DSC_1_2_422;
+> +		else if (dsc->native_420)
+> +			params_type =3D DRM_DSC_1_2_420;
 > +		else
-> +			type =3D DRM_PLANE_TYPE_OVERLAY;
-> +
-> +		plane =3D dcp_plane_init(dev, U32_MAX, type, possible_crtcs);
-> +		if (IS_ERR(plane)) {
-> +			ret =3D PTR_ERR(plane);
-> +			drm_err(dev, "plane init failed: %d\n", ret);
-> +			goto err_cleanup_bridges;
-> +		}
-> +
-> +		if (type =3D=3D DRM_PLANE_TYPE_PRIMARY)
-> +			primary_planes[primary_idx++] =3D plane;
+> +			params_type =3D DRM_DSC_1_2_444;
+> +		break;
+> +	default:
+> +		return -EOPNOTSUPP;
 > +	}
 > +
-> +	max_crtc_count =3D min(max_crtc_count, primary_idx);
-
-[Severity: Medium]
-Can planes and encoders end up with invalid possible_crtcs bitmasks when
-max_crtc_count is clamped?
-
-possible_crtcs is computed before max_crtc_count is clamped to
-primary_idx, so when total_planes < max_crtc_count, planes advertise CRTC
-bits that are never created; when max_crtc_count is 0, orphan overlay
-planes with possible_crtcs =3D 0 are registered.  In dcp_dpu_drm_obj_init(),
-setting encoder->possible_crtcs =3D BIT(enc_idx) for every encoder also sets
-out-of-range bits whenever max_crtc_count was clamped below the encoder
-count, triggering WARN() in validate_encoder_possible_crtcs() during
-drm_dev_register().
-
-> +	dcp_kms->num_crtcs =3D 0;
-> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
-> +		u32 display_id;
-> +
-> +		if (dcp_kms->num_crtcs >=3D max_crtc_count)
-> +			break;
-> +		if (!dcp_kms->dsi_bridge[i])
-> +			continue;
-> +
-> +		display_id =3D dcp_kms->dsi_bridge[i]->fw_display_id;
-> +		if (dcp_dpu_kms_get_crtc(dcp_kms, display_id)) {
-> +			drm_err(dev, "duplicate firmware display ID %u\n",
-> +				display_id);
-> +			ret =3D -EINVAL;
-> +			goto err_cleanup_bridges;
-> +		}
-> +
-> +		crtc =3D dcp_crtc_init(dcp_kms, primary_planes[dcp_kms->num_crtcs],
-> +				     display_id);
-> +		if (IS_ERR(crtc)) {
-> +			ret =3D PTR_ERR(crtc);
-> +			drm_err(dev, "CRTC init failed: %d\n", ret);
-> +			goto err_cleanup_bridges;
-> +		}
-> +		dcp_kms->crtcs[dcp_kms->num_crtcs].crtc =3D crtc;
-> +		dcp_kms->crtcs[dcp_kms->num_crtcs++].display_id =3D display_id;
-> +	}
-
-[Severity: Medium]
-Can encoders be paired with the wrong CRTC fw_display_id on multi-DSI
-device trees?
-
-dcp_dpu_kms_setup_bridges() creates encoders in DT graph port order and
-skips ports without an available remote, while this loop creates CRTCs in
-ascending dsi_bridge[] index order without checking whether each bridge
-was attached, and dcp_dpu_drm_obj_init() assigns
-encoder->possible_crtcs =3D BIT(enc_idx) by ordinal position.  If
-dsi_bridge[0] has no active remote while dsi_bridge[1] is active, the
-DSI1 encoder is bound to a CRTC carrying DSI0's fw_display_id, so
-dcp_dpu_kms_prepare_crtc_session() targets the wrong bridge.
-
-[ ... ]
-
-> +	ret =3D msm_kms_init(&dcp_kms->base, &dcp_dpu_kms_funcs);
+> +	drm_dsc_set_const_params(dsc);
+> +	drm_dsc_set_rc_buf_thresh(dsc);
+> +	ret =3D drm_dsc_setup_rc_params(dsc, params_type);
 > +	if (ret)
 > +		return ret;
 > +
-> +	pm_runtime_enable(dcp_kms->pm_dev);
-> +	dcp_kms->rpm_enabled =3D true;
+> +	dsc->initial_scale_value =3D drm_dsc_initial_scale_value(dsc);
+> +	dsc->line_buf_depth =3D dsc->bits_per_component + 1;
+> +	ret =3D drm_dsc_compute_rc_parameters(dsc);
+
+[Severity: Medium]
+Is DSC 1.2 native_422/native_420 handling consistent with
+drm_dsc_compute_rc_parameters() and dcp_dsi_link_clock()?
+
+drm_dsc_setup_rc_params() looks up rc_parameters_1_2_422[] and
+rc_parameters_1_2_420[] using un-doubled effective bpp, whereas
+drm_dsc_compute_rc_parameters() divides slice_width by 2 and expects 2x
+container-pixel bpp.  Passing the same dsc->bits_per_pixel to both produces
+either half the required slice_chunk_size and PPS bpp, or a doubled link
+clock in dcp_dsi_link_clock().
+
+For native_420, second_line_bpg_offset, nsl_bpg_offset, and
+second_line_offset_adj are also left zeroed; native_420 and native_422 are
+not checked for mutual exclusion; and line_buf_depth =3D
+dsc->bits_per_component + 1 overflows the 4-bit PPS3 field at 16 bpc.
+
+[ ... ]
+
+> +	guard(mutex)(&dsi_bridge->session_lock);
+> +	if (dsi_bridge->session_open)
+> +		return 0;
+> +
+> +	dsi_bridge->session_id =3D dsi_bridge->fw_display_id;
+> +
+> +	if (!dsi_bridge->dsi_device)
+> +		return -ENODEV;
+
+[Severity: Low]
+Does returning -ENODEV here leave dsi_bridge->session_id set to
+fw_display_id while session_open is false?
+
+Every other failure path jumps to err_clear_session and resets session_id
+to 0.  Checking !dsi_bridge->dsi_device before assigning session_id keeps
+the closed-session invariant intact.
+
+> +	dcp_dsi_bridge_build_hfi_config(dsi_bridge, state, &cfg);
+> +	/* Publish checked DSC values for the panel's PPS command. */
+> +	if (dsi_bridge->dsi_device->dsc)
+> +		*dsi_bridge->dsi_device->dsc =3D state->dsc;
+
+[Severity: Medium]
+Can overwriting *dsi_bridge->dsi_device->dsc here race with
+dcp_dsi_bridge_atomic_check()?
+
+On a non-blocking commit, drm_atomic_helper_commit() swaps state and drops
+DRM modeset locks before queuing commit work, so prepare_session() writes
+the shared struct drm_dsc_config under session_lock while the next
+atomic_check() reads it without session_lock:
+
+kworker                           CPU1
+dcp_dsi_bridge_prepare_session()  dcp_dsi_bridge_atomic_check()
+  lock(&session_lock)               /* holds modeset locks only */
+  *dsi_device->dsc =3D state->dsc     state->dsc =3D *dsi_device->dsc
+                                      <-- data race / torn copy
+
+dcp_dsi_bridge_atomic_create_state() also copies *dsi_device->dsc without
+session_lock.
+
+> +	ret =3D dcp_hfi_dsi_configure(kms->hfi, dsi_bridge->dsi_idx,
+> +				    mode,
+> +				    dsi_bridge->dsi_device,
+> +				    &cfg);
 
 [Severity: High]
-Does dcp_kms_init() duplicate msm_kms_init() and pm_runtime_enable() that
-already ran during probe?
+Does dcp_hfi_dsi_configure() pack off-by-one DSC chroma format and color
+space enums into HFI_PROPERTY_PANEL_COMPRESSION_DATA?
 
-dcp_virtio_probe() calls dcp_subsystem_dev_init() (which enables runtime
-PM on dcp_subsystem_dev->dev) and msm_kms_init(&dcp_kms->base,
-&dcp_dpu_kms_funcs) before registering the component master.  Calling
-msm_kms_init() again here overwrites kms->wq and all MAX_CRTCS
-pending_timers[] workers, leaking the first workqueue and kthreads on
-every boot, while the second pm_runtime_enable() triggers an unbalanced
-pm_runtime_enable warning.  On removal, both dcp_dpu_kms_destroy() and
-dcp_subsystem_dev_deinit() also call pm_runtime_disable() on the same
-device.
+hfi_defs_panel.h defines 1-based enums (HFI_PANEL_CHROMA_FORMAT_444 =3D 1,
+HFI_PANEL_COLOR_SPACE_RGB =3D 1), but dcp_hfi_dsi_configure() sends 0-based
+values:
+
+drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c:dcp_hfi_dsi_configure() {
+    ...
+	if (cfg->dsc) {
+		u32 chroma_format =3D 0;
+		u32 color_space =3D 0;
+
+		if (cfg->dsc->native_422)
+			chroma_format =3D 1;
+		else if (cfg->dsc->native_420)
+			chroma_format =3D 2;
+		if (cfg->dsc->native_422 || cfg->dsc->native_420)
+			color_space =3D 1;
+    ...
+}
+
+Every RGB 4:4:4 DSC panel therefore sends invalid 0/0 to firmware, and
+4:2:2/4:2:0 panels send mismatched values.
+
+[ ... ]
+
+> +err_clear_session:
+> +	dsi_bridge->session_id   =3D 0;
+> +	dsi_bridge->session_open =3D false;
+> +	dcp_dsi_bridge_clear_session(dsi_bridge);
+> +
+> +	return ret;
+> +}
+
+[Severity: Low]
+This isn't a bug, but dcp_dsi_bridge_prepare_session() mixes guard(mutex)
+with goto err_clear_session, and dcp_dsi_bridge_atomic_enable() mixes goto
+err_disable with scoped_guard(mutex).  Kernel Cleanup API conventions
+prefer either scope-based cleanup or goto unwinding per function, not both.
+
+[ ... ]
+
+> +	if (dcp_dsi_bridge_get_state(dsi_bridge)->prepare_error)
+> +		return;
+> +	if (!dsi_bridge->session_open)
+> +		return;
+> +
+> +	ret =3D dcp_hfi_display_post_enable(kms->hfi, dsi_bridge->session_id);
+
+[ ... ]
+
+> +err_disable:
+> +	drm_err(bridge->dev,
+> +		"INTF%u: bridge enable failed; rolling back session\n",
+> +		dsi_bridge->intf_idx);
+> +	ret =3D dcp_hfi_display_disable(kms->hfi, dsi_bridge->session_id);
+> +	if (ret)
+> +		drm_warn(bridge->dev,
+> +			 "INTF%u: rollback DISPLAY_DISABLE failed: %d\n",
+> +			 dsi_bridge->intf_idx, ret);
+> +	ret =3D dcp_hfi_display_post_disable(kms->hfi, dsi_bridge->session_id);
+> +	if (ret)
+> +		drm_warn(bridge->dev,
+> +			 "INTF%u: rollback DISPLAY_POST_DISABLE failed: %d\n",
+> +			 dsi_bridge->intf_idx, ret);
+> +	scoped_guard(mutex, &dsi_bridge->session_lock) {
+> +		dsi_bridge->session_id   =3D 0;
+> +		dsi_bridge->session_open =3D false;
+> +	}
+> +	dcp_dsi_bridge_clear_session(dsi_bridge);
+
+[Severity: Medium]
+Can dcp_dsi_bridge_atomic_enable() race with dcp_dsi_host_transfer() during
+error rollback?
+
+dcp_dsi_bridge_atomic_enable() reads session_open and session_id outside
+session_lock and sends DISPLAY_DISABLE and DISPLAY_POST_DISABLE before
+taking session_lock to clear session_open:
+
+CPU0                              CPU1
+dcp_dsi_bridge_atomic_enable()
+  err_disable:
+    dcp_hfi_display_disable(...)
+                                  dcp_dsi_host_transfer()
+                                    lock(&session_lock)
+                                    if (session_open)  /* still true */
+                                      dcp_hfi_dcs_transfer(session_id)
+                                        <-- uses closing session
+    dcp_hfi_display_post_disable(...)
+
+dcp_dsi_bridge_atomic_pre_enable() also reads session_open without
+session_lock, and dcp_dsi_bridge_atomic_disable() logs session_open and
+session_id before acquiring session_lock.
+
+[ ... ]
+
+> +	mixer_count =3D dcp_dsi_bridge_get_mixer_count(&cfg, mode);
+> +	bpc =3D cfg.dsc ? cfg.dsc->bits_per_component : 8;
+> +	dcp_crtc_set_topology_state(crtc_state, mixer_count, bpc);
+
+[Severity: Medium]
+Does hardcoding bpc to 8 when DSC is absent break 10-bit alpha scaling on
+MIPI_DSI_FMT_RGB101010 panels?
+
+dcp_hfi_scale_alpha() in dcp_plane.c checks topology_bits_per_component >=3D
+10 to choose between unshifted 10-bit alpha and alpha << 8, so non-DSC
+10-bit panels get the wrong alpha scaling unless bpc is derived from
+dsi_bridge->dsi_device->format.
+
+[ ... ]
+
+> +	if (dsi_bridge->dsi_device) {
+> +		u64 link_clock =3D dcp_dsi_link_clock(dsi_bridge,
+> +						    &cfg, mode);
+> +
+> +		ret =3D dcp_hfi_display_mode_validate(kms->hfi,
+> +						    dsi_bridge->fw_display_id,
+> +						    mode, link_clock);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Should dcp_hfi_display_mode_validate() be gated on
+crtc_state->mode_changed || crtc_state->connectors_changed?
+
+drm_atomic_helper_check_modeset() calls mode_fixup() ->
+drm_atomic_bridge_chain_check() for every connector in the atomic state
+even without a modeset, so non-modeset commits touching a connector
+property (or TEST_ONLY checks) block on a synchronous VirtIO HFI round-trip
+while holding DRM modeset locks.
+
+[ ... ]
+
+> +	domain =3D iommu_get_domain_for_dev(kms->iommu_dev);
+> +	if (!domain)
+> +		return -ENODEV;
+> +
+> +	ret =3D dma_get_sgtable(dma_dev, &sgt, cpu_addr, iova, size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	mapped =3D iommu_map_sgtable(domain, iova, &sgt, prot);
+
+[Severity: High]
+Can mapping raw firmware-domain IOVAs directly into kms->iommu_dev's domain
+collide with msm_gem_vm scanout framebuffers?
+
+msm_kms_init_vm() gives msm_gem_vm's drm_mm allocator ownership of
+[0x1000, 0x100000000) on kms->iommu_dev, but dcp_dsi_dual_map_buf() maps
+iova directly without reserving [iova, iova + PAGE_ALIGN(size)) in vm->mm,
+and dcp_dsi_dual_unmap_buf() unmaps it directly.  When msm_gem_vma_new()
+allocates a scanout GEM VMA overlapping dcs_tx_iova or dcs_rx_iova,
+msm_iommu_map() hits an already-populated PTE and fails, or
+dcp_dsi_dual_unmap_buf() tears down an active GEM mapping.
+
+> +	if (mapped !=3D PAGE_ALIGN(size)) {
+> +		if (mapped > 0)
+> +			iommu_unmap(domain, iova, mapped);
+> +		ret =3D mapped < 0 ? mapped : -EIO;
+
+[Severity: High]
+Does this size check fail unconditionally on 16K and 64K PAGE_SIZE kernels?
+
+dcp_dsi_bridge_init() allocates SZ_4K buffers via dma_alloc_coherent(), and
+dma_get_sgtable() with unaligned size (4096) produces a 4096-byte
+scatterlist for vmalloc-backed IOMMU allocations in
+iommu_dma_get_sgtable().  On a 4K-granule SMMU, iommu_map_sgtable() maps
+4096 bytes and returns 4096, which does not match PAGE_ALIGN(size) (16384
+or 65536), failing dcp_dsi_bridge_map_buffers() with -EIO and breaking
+display initialization.
+
+Passing PAGE_ALIGN(size) to dma_get_sgtable() would match
+dcp_dsi_dual_unmap_buf().
+
+[ ... ]
+
+> +	cfg->display_type =3D HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0;
+> +	cfg->num_ctrls =3D 1;
+> +	cfg->ctrl_indices[0] =3D dsi_idx;
+> +	cfg->num_phys =3D 1;
+> +	cfg->phy_indices[0] =3D dsi_idx;
+
+[Severity: Low]
+Should cfg->display_type be derived from dsi_idx instead of hardcoding
+HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0?
+
+hfi_defs_panel.h defines HFI_PANEL_DISPLAY_TYPE_BUILT_IN_0 through
+BUILT_IN_4 for separate built-in displays, so a second DSI instance
+collides with DSI0's display type in firmware.
+
+[ ... ]
+
+> +	dsi_bridge->dsi_host_dev.parent  =3D dev;
+> +	dsi_bridge->dsi_host_dev.of_node =3D of_node_get(np);
+> +	dev_set_name(&dsi_bridge->dsi_host_dev, "%pOFn", np);
+> +	dsi_bridge->dsi_host.ops =3D &dcp_dsi_host_ops;
+> +	dsi_bridge->dsi_host.dev =3D &dsi_bridge->dsi_host_dev;
+> +
+> +	ret =3D device_add(&dsi_bridge->dsi_host_dev);
+
+[Severity: Medium]
+Does %pOFn cause a sysfs name collision when two DSI bridges are
+initialized?
+
+lib/vsprintf.c truncates %pOFn at '@', so both dsi@0 and dsi@1 under
+kms->pm_dev are named "dsi", causing the second device_add() to fail with
+-EEXIST.  Using %pOFP or incorporating dsi_idx avoids the collision.
+
+[ ... ]
+
+> +err_unwind_dma:
+> +	if (dsi_bridge->dcs_rx_buf) {
+> +		dma_free_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
+> +				  dsi_bridge->dcs_rx_buf,
+> +				  dsi_bridge->dcs_rx_iova);
+> +	}
+> +	if (dsi_bridge->dcs_tx_buf) {
+> +		dma_free_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
+> +				  dsi_bridge->dcs_tx_buf,
+> +				  dsi_bridge->dcs_tx_iova);
+> +	}
+> +	mutex_destroy(&dsi_bridge->session_lock);
+> +	mutex_destroy(&dsi_bridge->dcs_lock);
+> +	return ERR_PTR(ret);
+> +}
+
+[Severity: Medium]
+Does err_unwind_dma leak the of_node_get(dcp_np) reference taken earlier in
+dcp_dsi_bridge_init()?
+
+On error, dcp_dpu_kms_init_dsi_bridges() returns without calling
+dcp_dsi_bridge_cleanup(), so err_unwind_dma needs
+of_node_put(dsi_bridge->dcp_np).
+
+[ ... ]
+
+> +	ret =3D dcp_dsi_dual_map_buf(kms, dma_dev, dsi_bridge->dcs_tx_buf,
+> +				   dsi_bridge->dcs_tx_iova,
+> +				   DCP_DSI_DCS_TX_BUF_SIZE, IOMMU_READ);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D dcp_dsi_dual_map_buf(kms, dma_dev, dsi_bridge->dcs_rx_buf,
+> +				   dsi_bridge->dcs_rx_iova,
+> +				   DCP_DSI_DCS_RX_BUF_SIZE, IOMMU_WRITE);
+
+[Severity: High]
+Does omitting IOMMU_CACHE here break DMA coherency for DCS transfers on
+DMA-coherent platforms?
+
+dcp_dsi_bridge_init() allocates dcs_tx_buf and dcs_rx_buf with
+dma_alloc_coherent(dma_dev, ...), which produces cacheable CPU mappings
+when dma_dev (dcp_virtio) is dma-coherent, and dcp_hfi_dcs_transfer()
+accesses them with plain memcpy()/memset().  Dual-mapping those pages into
+kms->iommu_dev without IOMMU_CACHE (or coherency reconciliation) lets the
+display SMMU read stale RAM on TX and bypass CPU caches on RX.
+
+[ ... ]
+
+> +void dcp_dsi_bridge_cleanup(struct dcp_dsi_bridge *dsi_bridge)
+> +{
+> +	struct device *dma_dev =3D dsi_bridge->kms->hfi->dma_dev;
+> +
+> +	drm_bridge_remove(&dsi_bridge->bridge);
+> +	of_node_put(dsi_bridge->bridge.of_node);
+> +	of_node_put(dsi_bridge->dcp_np);
+
+[Severity: Medium]
+Can dropping bridge.of_node and dcp_np here before
+mipi_dsi_host_unregister() cause a use-after-free?
+
+dcp_dsi_component_bind() can still dereference dsi_bridge->dcp_np until
+mipi_dsi_host_unregister() detaches the component, and
+drm_bridge_atomic_print_priv_state() dereferences bridge->of_node whenever
+it is non-NULL while the bridge remains on bridge_lingering_list before
+drm_dev_put().  Neither pointer is cleared to NULL after of_node_put().
+
+> +	mipi_dsi_host_unregister(&dsi_bridge->dsi_host);
+> +	device_del(&dsi_bridge->dsi_host_dev);
+> +	put_device(&dsi_bridge->dsi_host_dev);
+> +
+> +	dcp_dsi_bridge_unmap_buffers(dsi_bridge);
+> +	dma_free_coherent(dma_dev, DCP_DSI_DCS_TX_BUF_SIZE,
+> +			  dsi_bridge->dcs_tx_buf, dsi_bridge->dcs_tx_iova);
+> +
+> +	dma_free_coherent(dma_dev, DCP_DSI_DCS_RX_BUF_SIZE,
+> +			  dsi_bridge->dcs_rx_buf, dsi_bridge->dcs_rx_iova);
+> +
+> +	mutex_destroy(&dsi_bridge->session_lock);
+> +	mutex_destroy(&dsi_bridge->dcs_lock);
+> +}
+
+[Severity: High]
+Does calling mipi_dsi_host_unregister() from dcp_dsi_bridge_cleanup()
+self-deadlock on component_mutex?
+
+On both driver unbind and bind error paths, dcp_dsi_bridge_cleanup() is
+invoked while component_mutex is already held, and
+mipi_dsi_host_unregister() detaches child DSI devices into
+dcp_dsi_host_detach() -> component_del():
+
+component_master_del()
+  lock(&component_mutex)
+  ...
+    dcp_dpu_kms_destroy()
+      dcp_dsi_bridge_cleanup()
+        mipi_dsi_host_unregister()
+          dcp_dsi_host_detach()
+            component_del()
+              lock(&component_mutex)  <-- self-deadlock
+
+In addition, msm_drm_uninit() runs dcp_dsi_bridge_cleanup() before
+component_unbind_all(), deleting dsi_host_dev before
+dcp_dsi_component_unbind() runs; dcs_tx_buf and dcs_rx_buf are freed
+without locking or setting dcs_tx_buf =3D NULL; and session_lock/dcs_lock a=
+re
+destroyed while the drm_bridge still has live references.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h b/drivers/gpu/drm/m=
+sm/dcp/dcp_dsi_bridge.h
+> new file mode 100644
+> index 0000000000000..9e62161a46518
+> --- /dev/null
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h
+
+[ ... ]
+
+> +struct dcp_dsi_bridge {
+> +	struct drm_bridge    bridge;
+> +	struct device        dsi_host_dev;
+> +	struct mipi_dsi_host  dsi_host;
+
+[Severity: High]
+Can embedding struct device dsi_host_dev inside a devm_drm_bridge_alloc()
+container cause a use-after-free when their refcounts drop in different
+orders?
+
+kfree(dsi_bridge) is tied solely to bridge.refcount in __drm_bridge_free(),
+while dsi_host_dev has an independent kobject refcount exposed in sysfs.
+dcp_dsi_bridge_init() does not take a drm_bridge_get() reference for
+dsi_host_dev:
+
+CPU0                              CPU1
+open("/sys/.../dsi/uevent")
+  get_device(&dsi_host_dev)
+                                  dcp_dsi_bridge_cleanup()
+                                    drm_bridge_remove(&bridge)
+                                    device_del(&dsi_host_dev)
+                                    put_device(&dsi_host_dev)
+                                  /* devm releases last bridge ref */
+                                  __drm_bridge_free()
+                                    kfree(dsi_bridge)
+close(fd)
+  put_device(&dsi_host_dev)  <-- use-after-free
+
+Calling drm_bridge_get(&dsi_bridge->bridge) when initializing dsi_host_dev
+and drm_bridge_put() in dcp_dsi_host_dev_release() keeps the container
+alive until dsi_host_dev is released.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D18
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D16
