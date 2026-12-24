@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112928;
-	b=4HDdc14TGGnM3YExltN8s9DKyiRxDA7sVi3srvFASfD2Z8pu9wqEk5LCafziQsvpe9AE
-	 AI85EvlHJcjCCvgQDpqvg8IsYH9fZkH4AZPGehEeZOcPMuj7S6d0wNanpze9f/n5WlEVt
-	 yzQpmQ17s+j6pAYoTxbzGMw0wiNfuShRIjIg68IgsqrU7vCGRCSBLL7JRLI4LQ8sjhdWX
-	 CZdVADCCu34Pi4votQF+88osqCrKnzJk7l71iJBmK6tZ9WxHBH8ao1Og638EzmpOS07uo
-	 iTVXuoN2F+Kv7esNCQRFBcfctUvUzARhZE0Ky2aUYXq1phKRHLXbsv+zYnAp2cAinnQ==
+	t=1798112937;
+	b=IUPQVNDWFosCfQLY0IMg+Zt/I1Q5nwf17DFIszBTxH+YNz76v5i/cp7cZjEgiRHDam/T
+	 VzgWDwLiZN/iy3a+YDyXZM/6FM70P3iya4cw9im7k8DHv2fs/HMGvp77Saa2ld2Jpo9fG
+	 NUq4WjVVluzDM0k4RWWUg4CJ2WuiKg7dlq+vW+VEaG65INjDJeOW300VcvyHpd+433ReR
+	 X2qcyVURrUNFUmcQ3mqOozp1Hzi4INmslmUwP8X7NBFZbix8pH+bQXSeLxgbyWhFq9TEa
+	 +7zBgT6xYGhv8TuSKBlA+B5c/A2FFRkNE8Y9489ldWJfmJKDP0PG7Mm8VjctggZhgSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798112937;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=;
-	b=GuFNGuQ3gcRgHyiSoqDQUnY6HLJ9lzbapHy2oJiL4MDX0iiOy1EiMUtK8ZjPagZZOBpH
-	 FHcYO7viHKyZgxWm2p/9r+5r/TrdteEwZmuTfMZKrm69uAI8RkY7SAKdhXNgUzvfg5k/k
-	 SVajpf1OA+F/0iHsHHUpptvTmxQtbfo11Fyo6c0+XMrA3XF1lMyrq5qzsV0uPg+iFtqeF
-	 VPdLBHZGbRYKEpuNT9Lm15BEeFgCrYEKrHkIYYriAZzy/02vG4x3/AQcr4frW7NE6BOhV
-	 T96eMgJzv3QH70U7dxTSFkODCj3MlVYFs0zfdBs9FzcOzUcu3xnBtm1t2LsD1G+HuvQ==
+	bh=pIfEubddR2pcpnMGyBUcV0RpWLk27H11lQvg0UYImfQ=;
+	b=XJlzgGXSKDUNY+qto1cMpcRMZk9mPgPKX8xgUTva02EZEZYMaloldKGIFu4SfgCjZHNx
+	 r8L7lV+Zzl8HtNGVVnXHlQ1690MOAdOnvJoA+DZa/5D7tYKDgKz/4JAGEfslOj/KnF7w5
+	 WbjUBxomXNXp4kvT7gQwMtON+/CpIlcbWtO7p0hkyktzUsG77X9wpg+LzzB61iXzAK0Db
+	 PKiNvsM4cMSz832QXwDSON+Su8+cbqPlC/eEXcm0RaiZafft/WJoPGhdZABEd2wCfDXf7
+	 xHdyYekr7332gW8YVdsxRbUiHOWevk0mi9pEyJcg9hnKnx9FEeUccsAMNipl27B06tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=juTLNxDk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="OJ/9amjD";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S+VsX2zw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ve7oHsuf;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77819606A326
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 11:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77819606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05AA606A31F
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 11:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E05AA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=juTLNxDk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OJ/9amjD
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOAYCn0150666
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 11:48:47 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S+VsX2zw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ve7oHsuf
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOAR44V2364862
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 11:48:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=; b=juTLNxDk7BoD6L0j
-	180dumI+ae297X8nvjZydtwFEHklcIVMepkjnSmHowQdxyWC8Fh9YSDnwCoVkrnl
-	sUIWDwEARXzFPtqss1K0gGVd7lnFLWV5cuWO3iYIiPR5QS9PfdF/YvwxHyuhOTym
-	4eE/aMqMpDsLY5iRsOp6X8BcW3H1OrxQ4LVxvnEkN2RGRT8lMo3voVjJX4NwJghL
-	3fm26LlXh6otIAhRIQ1gO22Urirl+7qBPaPhBn0rnEufIW6l0pFLnX+RkQ/wArW8
-	lyU8eAtn70v4C/PJEwCqsO1VYLbJq8uTVmzJitP1vg7+eVPOzMvxt0dGnuo9xg52
-	c5IlDA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1rng5vt-1
+	pIfEubddR2pcpnMGyBUcV0RpWLk27H11lQvg0UYImfQ=; b=S+VsX2zw+7RAkiJJ
+	iiqSLBqHp/ozCVLBtSyDirOVNCAOfJfpI1mmeAwvhIxiY4abEuproGlxBVAl+TJC
+	BD6S0G4WI0zsQohL74DK6TUfG8eodOz3p2DaBOG5OFUQOfooyYE+q56oUBXGeJnr
+	0szbqCneYMU0Ae1ovStESLpLbmPNXksUD0MYbHOCzVlt76dBn9JsHFIlQEeu8Tad
+	34+21O2oCY5dsTTjN7oVWZRcvlkjEgXl4aGsK19kr9gnhXD+i+y35Nd/WhXhzzy2
+	F3BBI/hisWErgwuZDMixQHNmkoMbE+ZQqlX6RyzM37tcaklCiIDp/ufNFKXVLyfV
+	+mN+0g==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1ndg6mj-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 11:48:46 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso3811176eec.0
-        for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 03:48:46 -0800 (PST)
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 11:48:56 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aac41160eso6351523eec.1
+        for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 03:48:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798112926; x=1798717726; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1798112935; x=1798717735; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=;
-        b=OJ/9amjD+lxwi8A7Gwu5eqmm2igc6QPzC1XPUWd/NvCx1SZ6QSzkhzPeaFFeD8hxM2
-         e4k4w1Dj42DXSisCGJc2JXF82CpwzNPNg7nQTwJGEakCBjUah6ZexxVqAZh88VVRBnLz
-         bdKwG0PU0NclOi8W2y/U3mJpLfmRiZJ0ODCMylJa9YP8kJWp/XXQGORSFeoTxmNvX3cv
-         SD49zN6+XwILT3TuSs3WhLbbOCOCSsUSeFSn3Yr7s0e8+WJw6pIlJ81pkyFroaN2WS6o
-         nvJflL9RO8Hy5CCSKFwC89RjhwWrTuSfSMhQEEJ5RrqrA6xiJrR69IFWq6vnliQJW3zS
-         pNYw==
+        bh=pIfEubddR2pcpnMGyBUcV0RpWLk27H11lQvg0UYImfQ=;
+        b=Ve7oHsufhzCvLjX7QoeHJ3SOAGA4J/4QNDJ7CtMUVVih7oVJEqyTnSa5iLf3FTqSCD
+         ZOhFUV6MdubifiAWTNUKmpN3w+8LcuUJIZr9mo8gihYRIJYDC3qdieFZzS43LLe2RYEU
+         XVtSnvq3/CsYWVOODeu0QGiu1VuAfqBqC4f9VMNUyFUetfIjkCO1xxtBckJcZEDllLqC
+         VTJ1xbV4eSXMxPHQ8kBHMoevczWi+13nhhbWGLGgPaJqwvGgzwSQnQobO+0Ucfch3RvH
+         CriXPOcvdF02QxO84Mg6tHMKVP8yNgEAj/Riyzqn6guZ8lT3iMK2uh1A63+mWp3r8tS9
+         N7qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798112926; x=1798717726;
+        d=1e100.net; s=20260707; t=1798112935; x=1798717735;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yNQ5k7Lo30MwkSwQyBzcU8mW0pHsnfJOU/RU7YgkDD8=;
-        b=ETbQjktT+Ejy4eVK+naDTv/f5OqncuBmDUJyrFrR0axs2M0ZSmxhMSzvxxaV5FwbER
-         C/iNtugiV3inEk5MhiSGAyFpwg5s3l5BDuzZL2aJyebM+LL7qqufdY34GiMyJxqvRng3
-         5Or2gm1fO1hABmNbtwexvKkaRSrUo4cKQLpp6TLSXq3o8AxwYhn8NaEsd1C0BLwZfOBO
-         UfGMIlpemBIb6e5yMgDKfULfDc4XN4ikE41ajBYMaK25ITMDebIaFk7IJ2Dqul/Z7z7l
-         eeo78dAW7uM38yHsFSKJGuPu6/15QtTV3Czm6HGb1cqD8OwL7WYCtE6aw9I4uHH22tn8
-         7lVA==
-X-Forwarded-Encrypted: i=1; AL+hErHs/Phf5E0JHEx2hinUx5pgHEIzNXwf7ORUxt6r9V/r17DeMyVTwKE9bCoWbZM4pz0YMhyweSSeSkCXxmF2jQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHZ6zbVtQkGkIUnvzhFpfUOoaUsKrWF4hQ+WD0Kxws3cpQUNus1
-	E/hbfdVHObInO9gNbJyec1+8BLTSq2Dqw6n9ctmaN+lOj7BYRb//zJOsepQlUxMwwg8qLes4NCq
-	CnpuIKKsagWGzZq7CLbS8n0t4h38E7/XRC4jPBdwezbx5CJDew+6rAfSONY3lPVq+pfpzyg==
-X-Gm-Gg: AZFdTZcKxISSKRlAp1a0PWUH28w+gZsIpE6bKSZH+IrIEyYRcS1h5mrhWBkUVdR20Vn
-	wKaoLTQx5q0nppYXqLxgQE9GF5xGq25fAZ1XcJgHa3ZSqZkaQ4FEFAcbX3sDL/XmXGgiL8SwmfT
-	VLnqg1ekzWq4mAJDfHSGSSi1WOPOWLYGX642TRnFpDGBvLrKZoqfRD2maGVA0NVL/VZaEyakSKp
-	OnYmVzxBVusYQurGtTDu4/e/GcfAbdvwcEthm68OPg4GJxf8wPkvF6vOalAoyqlzPjjJ+0/f2jP
-	ncjJwr4nn+rcz5BI94T+Bz6ldpu9jpCKiEFjCGrlI/2im6dDdMIoRntTnMDYM+kFRcOQmntscBi
-	NXR6qwIZrOWnv880Go2DyMOge/z/Qh2ButcTWKOfTP99Pp4cqJsYGrJP3HLdK9hU4PNlCxlgcFv
-	LTENWtVbSEktItDQv6ITc=
-X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr11311657eec.18.1798112925936;
-        Thu, 24 Dec 2026 03:48:45 -0800 (PST)
-X-Received: by 2002:a05:7300:434b:b0:38a:d694:e9b1 with SMTP id 5a478bee46e88-38b27905224mr11311616eec.18.1798112925422;
-        Thu, 24 Dec 2026 03:48:45 -0800 (PST)
+        bh=pIfEubddR2pcpnMGyBUcV0RpWLk27H11lQvg0UYImfQ=;
+        b=zcFBEW+WaECnQvETWdXIcGkJOKMk57kQ1EDRA7IMGHhMxDpFimTwXKjSgmwHj6630u
+         IlbBoT9C1zAc290nb8ROzXrwf5MtbBT4QfC9Br5esC8xWBjWI+j2z2c80EcjgaikqkKQ
+         mH2hBoft1RcB5OBa5ewpR4gHmRRS3Zhw5TRaFaImBmEKMADxhA5towUh6BLxtPbQVbWn
+         /Zj6i9nvrr4UMV/q2MBMiRU3gUtHw57IjlOvCJLVlZCtE49eC5ytV0Htn/I1+t9hdxeT
+         StoFB7cxADey3Ep/2gl2sMVXcGA8RYxXfTjIymlFQcsZZJO0utz+wCxbl7rd/K1Vws4Z
+         9FAw==
+X-Forwarded-Encrypted: i=1; AL+hErG+q4otfa4GuFZ4o4BcEH3ugxxfcK07Nnv/3jezdbQT+hHPrywU8xpLjbONjblnd9mDkU/YbXoMJhDlnIv1RQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHL59DkHtM9S3XXaaqedEYjHizdJjjEmgUx25+szg5p8UGuJkHW
+	WeftWYR/HCBxXHsbB1sNyowR1FKtuoNQwstIPwPGd3nxlnKBoFMPWTbQzpGxHkRpNcfxfO0pHmy
+	Gwp4IXPIk/FQuzMqH2lqhe3Kku7HwYsschQPOvmvwF+Um4AFzXk2kwszlZJuYwS/Iie6onw==
+X-Gm-Gg: AZFdTZdchUPScu+T+lAdRkUyBi8F+8yz07jlrc3zFrua+IBhG+Q/TwXBTbwf0DhCdmP
+	xW8YjuVKm3jEFTM1+zl9FYGuWPo0PJC+HUCiQ8LT4fp5DRJKrBCqqNS2rI5BYXbWLER37KrnyyW
+	9CcU0I2zC/zMqmiGuoZ87iROJbSqtYuHBoBsOAqMieYRmQnfjhMBGVZ9Rk4TSXtgDj1lSuJJwU3
+	E2yjI7zFycPNZhz2vrSkHSkfbFBn0bah38Qd9ya5QDUx7xQMA9MI0hjSKtSaFNbr1EAJzz2wuAL
+	1rmeDFzmVh77f2kBGlPKNyD7amBHgfeyfqcjx7m891HlLNc1XNr62VVIlmdJkqd4FFSClrjs+SW
+	cr/lJNRf0qC5VytfQG+JKO/UUWpUEfKEYiPItmlzsIxy91MKoVgzrKFSqTLXnWHm7NsZG7Ph3Nr
+	BqdmiUxK1/KgXruI/Azko=
+X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38b182068a6mr12867567eec.9.1798112935343;
+        Thu, 24 Dec 2026 03:48:55 -0800 (PST)
+X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38b182068a6mr12867491eec.9.1798112934787;
+        Thu, 24 Dec 2026 03:48:54 -0800 (PST)
 Received: from hu-vgarodia-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm6405806eec.12.2026.12.24.03.48.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm6405806eec.12.2026.12.24.03.48.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 03:48:45 -0800 (PST)
+        Thu, 24 Dec 2026 03:48:54 -0800 (PST)
 From: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 17:17:39 +0530
-Subject: [PATCH v9 2/4] iommu: Use resource_size_t for reserved region
- length
+Date: Thu, 24 Dec 2026 17:17:40 +0530
+Subject: [PATCH v9 3/4] iommu/of: Make OF_IOMMU depend on OF_ADDRESS
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
+Message-Id: <20261224-add_iommu_ranges-v9-3-9bf2b7ef71c7@oss.qualcomm.com>
 References: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
 In-Reply-To: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
 To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
@@ -146,210 +145,108 @@ Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
         kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         linux-media@vger.kernel.org,
         Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
         Krzysztof Kozlowski <krzk@kernel.org>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
         Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112895; l=7421;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798112895; l=2526;
  i=vikash.garodia@oss.qualcomm.com; s=20241104; h=from:subject:message-id;
- bh=Etx/tU+Qfrd/oRuTTvGdclBbAwDIFBpNXd2VhJch4LY=;
- b=BRBbQq4dvP4ITYLR4uttV8VoU/WmlIyxzzILRF8uIVSrJDRdVhU0GYZpfv5Wvz+O4wKyq3v3n
- GReELNaWZb/Bqc4jSb3Trh3ft+RuOpRr4BorB/HhcxizGkCTb1siVvs
+ bh=8VtOi8S+vuKc7RA+CVg3aczf+OtltBZNKbr3XIYNYKo=;
+ b=dCRqOcMpMGOXPlEmA2r+xmLT2gOS+yXviYQB1iXR2yVdySOUdJuqT1t3ULEPuJa+XmG4ZRbHw
+ 6NjyoV9hJqCDq6yPiNI5Klv3e0MR/XeH8LPAoL9S5t3o1iRo+Sg/5Jb
 X-Developer-Key: i=vikash.garodia@oss.qualcomm.com; a=ed25519;
  pk=LY9Eqp4KiHWxzGNKGHbwRFEJOfRCSzG/rxQNmvZvaKE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0NiBTYWx0ZWRfX57V7yB7NILUi
- jTwtXHDMDkr/ldQYBNMu4uIROwwfMEPTG2nmDHtb3o/sEXvbCbYDh29cTeQ5FHmFIA1h6VyHUOw
- iWeLH/IvRL68Uqtq2EODHQFAzZ0nh1fxyDKdFjpyi3bgHIi5JFyx0TGbua223vYvsxe7wpF1JMx
- NEAKyOhhlM7QrJnc5mLrBQsva1QKc888tdQHhosiM4G3sCReujkH4yMgNvtdvcXkJwJTV7pvl4Q
- j14Gn+4LJdQXOHkF/LmYVTcbiGG1LuPAN/xQc25HlkO21P6q59DR82/7K/973WndRyi/HZ9L6Db
- BuT+H41+uCdsMlyYogCxxWBXXMlY4TREkKb1dJ/2Hdtw3NIp40BI+Xl367QP+3m+it+Lu+jqTYc
- epBtZng0QOJ6fd2r1Cs1cJScWQvFq6ceO5jc3J+nDidPJGh7Qg8Ldx0nngUK5ru5f35ZifXPiYH
- d7F+J69rLPS4XQxYPkQ==
-X-Proofpoint-GUID: UUqwD2T8jfLQRT1TLLuDMktP7au2PFFX
-X-Proofpoint-ORIG-GUID: UUqwD2T8jfLQRT1TLLuDMktP7au2PFFX
-X-Authority-Analysis: v=2.4 cv=FPiOVOos c=1 sm=1 tr=0 ts=6b2d069e cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0NiBTYWx0ZWRfX3b/vtI8dK7D5
+ JlF3D/wx6o/b12mltjqhIQpotM4+GIJG9LQ7EQRIGFtTJuREP2zcdc0CWGT3f4x/jeq9QjEn2XP
+ Z6nTabR2PKWOCZM+N7bjRw6l/Lu84rw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0NiBTYWx0ZWRfXxDcNHdbXsLHe
+ qdxXQqcjseuYZI3pGyrUWBFb8D6cZId6HbXXjLw//ayTgTbyB8COQxmKMTKM2zgALYl/jwtsVuQ
+ 8g2GLf6N151MAIkAJmjXSW4GTRsedL1U6DZ0TNX43Nw/XOj/loIVSN76ST03Hzymk02/zEVUmcC
+ DYAQyjjfrC6wL6MB9lDfOYNtbzOSXPwoFrL9GZRr4hGE+7Sa2BJup+bLSmGSHMv74SaKxT+4elf
+ atIk/76vshNlZ6FmYDFDaxmm/DoqNL5lV3a/D4w0Bp+M5lFGqCIMl6UQ82Z32x3h4c9P+DeP494
+ 0M8TwsLq+MDyqyAZ7tGyPtN6uNfary3q0GK7rNc/Ic0NLQPSmUWd4m5GiHO6Ma2888NxrgYWa/N
+ x/JymHJoJ6xGcYMnr65xHZlaQIxE1c7zW2lPH5m5XEsxV0mrouKOuogTRoId9KU5b8VXRJJp8Oz
+ VKHJWb3EBxBPXP9tJ7Q==
+X-Proofpoint-GUID: oBlFd6ese3RXq574wZoXPng4pqFQMA3O
+X-Authority-Analysis: v=2.4 cv=ePqGH3p1 c=1 sm=1 tr=0 ts=6b2d06a8 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=OYu7oO-Aqzh5uGTkRJkA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0NiBTYWx0ZWRfX+wesi8B/UI0y
- 5DFfBT7Jy2klAgVvGK0ezWuuPOoxdiBvEoIJ2+Q0sOd8uOhQGybbpgZSkafLYYAJGLQExXqX5BE
- B6IhUDwf0mf8Xxzj0nREyNrjQIEly8M=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ntQ06SF4OG-o5Uha_HkA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: oBlFd6ese3RXq574wZoXPng4pqFQMA3O
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
- lowpriorityscore=0 phishscore=0 suspectscore=0 impostorscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612240046
+ suspectscore=0 clxscore=1015 adultscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 spamscore=0 bulkscore=0 lowpriorityscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240046
 
-On 32-bit systems with LPAE, physical addresses are 64-bit. A reserved
-region can be larger than 4GiB, but its length is stored as size_t,
-which is only 32-bit there. The length gets truncated.
-Use resource_size_t for the length so it matches the width of
-phys_addr_t and holds the full size of the region.
+Currently, the OF_IOMMU code is built when OF and IOMMU_API are enabled.
+However, the code also uses OF address parsing helpers, which are only
+available when OF_ADDRESS is enabled. Since this dependency is not
+expressed in Kconfig, when OF_ADDRESS is disabled the code relies on
+CONFIG_OF_ADDRESS guards and a __maybe_unused annotation to avoid
+compilation issues.
 
-Fixes: 2b20cbba3390 ("iommu: iommu_alloc_resv_region")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/d223ee9f-b262-408a-a201-8b16d310bbe0@oss.qualcomm.com
-Cc: stable@vger.kernel.org
+The only architecture supporting OF without OF_ADDRESS is SPARC, which
+does not use OF_IOMMU. Therefore, make the OF_IOMMU code depend on
+OF_ADDRESS so that it is built only when the required address parsing
+support is available, avoiding the CONFIG_OF_ADDRESS guards and
+__maybe_unused annotation in the code. No functional change is intended.
+
+Suggested-by: Rob Herring <robh@kernel.org>
 Reviewed-by: Krzysztof Kozlowski <krzk@kernel.org>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
 Co-developed-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 Signed-off-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 ---
- drivers/iommu/amd/iommu.c       | 2 +-
- drivers/iommu/intel/iommu.c     | 2 +-
- drivers/iommu/iommu.c           | 2 +-
- drivers/iommu/of_iommu.c        | 4 ++--
- drivers/iommu/virtio-iommu.c    | 2 +-
- drivers/of/address.c            | 2 +-
- drivers/vfio/vfio_iommu_type1.c | 2 +-
- include/linux/iommu.h           | 4 ++--
- include/linux/of_address.h      | 2 +-
- 9 files changed, 11 insertions(+), 11 deletions(-)
+ drivers/iommu/Kconfig    | 2 +-
+ drivers/iommu/of_iommu.c | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 82217d28f12b5632e82f8e3ad904b15f0fcaf92a..3c49f5020e76ac410fffbe398070c85c7334a24b 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -3202,7 +3202,7 @@ static void amd_iommu_get_resv_regions(struct device *dev,
+diff --git a/drivers/iommu/Kconfig b/drivers/iommu/Kconfig
+index 85a8d7fdfa30b64e21b8db0db1d5bc268c04f24b..c1e97bd885f933cae45fb7806183477f2d64cd5d 100644
+--- a/drivers/iommu/Kconfig
++++ b/drivers/iommu/Kconfig
+@@ -147,7 +147,7 @@ endchoice
  
- 	list_for_each_entry(entry, &pci_seg->unity_map, list) {
- 		int type, prot = 0;
--		size_t length;
-+		resource_size_t length;
+ config OF_IOMMU
+ 	def_bool y
+-	depends on OF && IOMMU_API
++	depends on OF_ADDRESS && IOMMU_API
  
- 		if (devid < entry->devid_start || devid > entry->devid_end)
- 			continue;
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index e4bfa1a4ad363b786855137ba86f08c6846948c8..ad52260361c5cbad6ee9f48238cff383b8dd310e 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -3565,7 +3565,7 @@ static void intel_iommu_get_resv_regions(struct device *device,
- 			struct device *type_dev = device;
- 			struct iommu_resv_region *resv;
- 			enum iommu_resv_type type;
--			size_t length;
-+			resource_size_t length;
- 
- 			if (i_dev != device &&
- 			    !is_downstream_to_pci_bridge(device, i_dev)) {
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index ad84d450eb926ba41e23ecd95d28c887cd535cf1..51c346b7c71728e85473da11b776b2e02dec234f 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -3087,7 +3087,7 @@ void iommu_put_resv_regions(struct device *dev, struct list_head *list)
- EXPORT_SYMBOL(iommu_put_resv_regions);
- 
- struct iommu_resv_region *iommu_alloc_resv_region(phys_addr_t start,
--						  size_t length, int prot,
-+						  resource_size_t length, int prot,
- 						  enum iommu_resv_type type,
- 						  gfp_t gfp)
- {
+ # IOMMU-agnostic DMA-mapping layer
+ config IOMMU_DMA
 diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
-index a18bb60f6f3dfdba853b6e16dd2a8616f6a731c7..5c266511db78910d6fd221af5437cecff4931c22 100644
+index 5c266511db78910d6fd221af5437cecff4931c22..6675fc900e6c2d55b34c61dc9effaeb48e24f18f 100644
 --- a/drivers/iommu/of_iommu.c
 +++ b/drivers/iommu/of_iommu.c
-@@ -170,7 +170,7 @@ int of_iommu_configure(struct device *dev, struct device_node *master_np,
- static enum iommu_resv_type __maybe_unused
+@@ -167,7 +167,7 @@ int of_iommu_configure(struct device *dev, struct device_node *master_np,
+ 	return err;
+ }
+ 
+-static enum iommu_resv_type __maybe_unused
++static enum iommu_resv_type
  iommu_resv_region_get_type(struct device *dev,
  			   struct resource *phys,
--			   phys_addr_t start, size_t length)
-+			   phys_addr_t start, resource_size_t length)
- {
- 	phys_addr_t end = start + length - 1;
- 
-@@ -246,7 +246,7 @@ void of_iommu_get_resv_regions(struct device *dev, struct list_head *list)
- 				struct iommu_resv_region *region;
- 				enum iommu_resv_type type;
- 				phys_addr_t iova;
--				size_t length;
-+				resource_size_t length;
- 
- 				if (of_dma_is_coherent(dev->of_node))
- 					prot |= IOMMU_CACHE;
-diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
-index ec30e02048a58215881457944d7b17dbe2caae3f..3956f2cd15e863a45634756a32f66d3a84cd6884 100644
---- a/drivers/iommu/virtio-iommu.c
-+++ b/drivers/iommu/virtio-iommu.c
-@@ -483,7 +483,7 @@ static int viommu_add_resv_mem(struct viommu_endpoint *vdev,
- 			       struct virtio_iommu_probe_resv_mem *mem,
- 			       size_t len)
- {
--	size_t size;
-+	resource_size_t size;
- 	u64 start64, end64;
- 	phys_addr_t start, end;
- 	struct iommu_resv_region *region = NULL, *next;
-diff --git a/drivers/of/address.c b/drivers/of/address.c
-index f6aceaea4a48609b69bc9c4e1f7d49440aacd71b..1716c784d2b5a5e641e5f78b80670800c92c2a03 100644
---- a/drivers/of/address.c
-+++ b/drivers/of/address.c
-@@ -655,7 +655,7 @@ EXPORT_SYMBOL(of_translate_dma_address);
-  * Returns a pointer to the cell immediately following the translated DMA region.
+ 			   phys_addr_t start, resource_size_t length)
+@@ -203,7 +203,6 @@ iommu_resv_region_get_type(struct device *dev,
   */
- const __be32 *of_translate_dma_region(struct device_node *dev, const __be32 *prop,
--				      phys_addr_t *start, size_t *length)
-+				      phys_addr_t *start, resource_size_t *length)
+ void of_iommu_get_resv_regions(struct device *dev, struct list_head *list)
  {
- 	struct device_node *parent __free(device_node) = __of_get_dma_parent(dev);
- 	u64 address, size;
-diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
-index 7723682c9b8995feedd88c6d31ecf349286cf355..26dd8226edc3d107ef6c6f943471163c1b3ba78f 100644
---- a/drivers/vfio/vfio_iommu_type1.c
-+++ b/drivers/vfio/vfio_iommu_type1.c
-@@ -164,7 +164,7 @@ vfio_iommu_find_iommu_group(struct vfio_iommu *iommu,
-  */
+-#if IS_ENABLED(CONFIG_OF_ADDRESS)
+ 	struct of_phandle_iterator it;
+ 	int err;
  
- static struct vfio_dma *vfio_find_dma(struct vfio_iommu *iommu,
--				      dma_addr_t start, size_t size)
-+				      dma_addr_t start, resource_size_t size)
- {
- 	struct rb_node *node = iommu->dma_list.rb_node;
- 
-diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-index ef5043752a3651419679316c5a20cdf049efeaba..1d8f9381a358ec2309503bfe2866f08a1f236b2b 100644
---- a/include/linux/iommu.h
-+++ b/include/linux/iommu.h
-@@ -306,7 +306,7 @@ enum iommu_resv_type {
- struct iommu_resv_region {
- 	struct list_head	list;
- 	phys_addr_t		start;
--	size_t			length;
-+	resource_size_t		length;
- 	int			prot;
- 	enum iommu_resv_type	type;
- 	void (*free)(struct device *dev, struct iommu_resv_region *region);
-@@ -968,7 +968,7 @@ extern void iommu_set_default_passthrough(bool cmd_line);
- extern void iommu_set_default_translated(bool cmd_line);
- extern bool iommu_default_passthrough(void);
- extern struct iommu_resv_region *
--iommu_alloc_resv_region(phys_addr_t start, size_t length, int prot,
-+iommu_alloc_resv_region(phys_addr_t start, resource_size_t length, int prot,
- 			enum iommu_resv_type type, gfp_t gfp);
- extern int iommu_get_group_resv_regions(struct iommu_group *group,
- 					struct list_head *head);
-diff --git a/include/linux/of_address.h b/include/linux/of_address.h
-index 0cff9036539168b0cf2826ee34417738a4836ace..ae6d96c8c110adad966f2c1bad2cbefaf55e5c57 100644
---- a/include/linux/of_address.h
-+++ b/include/linux/of_address.h
-@@ -56,7 +56,7 @@ static inline int of_range_count(const struct of_range_parser *parser)
- extern u64 of_translate_dma_address(struct device_node *dev,
- 				    const __be32 *in_addr);
- extern const __be32 *of_translate_dma_region(struct device_node *dev, const __be32 *addr,
--					     phys_addr_t *start, size_t *length);
-+					     phys_addr_t *start, resource_size_t *length);
- 
- #ifdef CONFIG_OF_ADDRESS
- extern u64 of_translate_address(struct device_node *np, const __be32 *addr);
+@@ -265,6 +264,5 @@ void of_iommu_get_resv_regions(struct device *dev, struct list_head *list)
+ 			}
+ 		}
+ 	}
+-#endif
+ }
+ EXPORT_SYMBOL(of_iommu_get_resv_regions);
 
 -- 
 2.34.1
