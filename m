@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093964;
-	b=ELzHDUDou/ols8PJNHGVGS0Ke0gncCTRrJVHqkapQbPalc6wTRVszwcQnrp1Tv4lNGEH
-	 Rb9U9sYECTRdeWsoWOBJKNcxLM0D4HnOhdLCG9RjHN2lN+YHSNcLOG9UZEoCkD9f6rRxx
-	 pyIybgJVoQOncZoYPjDFLVaRmyS1j8fIKyS0Fixm6lokPI4X9o51VkMECaR/51+sxxdNQ
-	 xvItNMdPXphMFlklhRTe+rJEcRciYaGAhfPmd4bhqPs+HRE8u/FAlA6AunrmA35h8GCvx
-	 5a/MRkhMz9WhTetUmqMngD8yF0iUjBJpQvjnWqvW2m6lFFN4xdIscYuBckXuDzXY7sw==
+	t=1798094020;
+	b=3AsohR4VFGKgsiiMhW6JlRlBXENfwzbmIg5XTiCJkHbfTn8p1OUO2n+oJQi7JWScY/3V
+	 u2DauMBDWijaNG5wuwuDEjxJZVVQmSanVsk4o9iiIQA9MWWden1Cw+DIxg8z9I5oWuTrf
+	 sxoiPclSCOT6dPX6Xqq8LJ9f4QXQrdmgfjvj2ysnBs3bKSu4qUJNVojM4FO+Lrhpz49/s
+	 abmbdcrnv/4cl8VObwuvogMI3v+2pw32H7z83g7tRcZd3Up7n1E0obCaXv7nzONErFeC4
+	 CpbRS2GxQkzsUjWu7I9iVwx8UG5sJOosMOIyW6YliKgJdA0iQHY+SE9auVuaOlvJNlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093964;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NnZ/Hx1fFbzvJ9uKsbHCne7O418edlLVaP8wyYLvZ7M=;
-	b=wkTPU3IZlcaa8ofufh0joyyZ/ku2s03XGnHHPd/d8rhbQ2iWxLwsPQBOlYqL2S8YHusF
-	 c3hlsVf9tvY7gM2ARiJK7PV7cHsaQvrnbLFbk2E9eeQ96Ggn/utzffiu53HIJgRC05ZOy
-	 /C+U48DUjafc9jGW/ztJI5KS5cmihIes/OwU51maTrT6ISxFBy5f+u72b/YWyCfTHQ2DP
-	 S+uSktQMw+cOE3HZjacUEZ28kvpbefQnIY0kuXkk5nkT+mBmDbk+YIfs7S6lhHG806hYy
-	 AXyVA8Xt17DnLXinczqQa1NSuEuJe5Jd+IQ4bfKnNpKlZymYrLhLs/Oi8Tye4mr1F3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798094020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/G928/pKFk2/7X+PiplzkI8u5xq7AYw2FQ3+huU5fK4=;
+	b=mAEz2CuQ42e+/3itp/w8WT4UO+8GgJ11tJ3qNnNjKT1MrHqffTtnYfFnd0J1QfxL/Mcj
+	 w4TZPJ9ACp54Bo3OwBpXd8uns+K8JHpJUfjKOTZmT2jVoiWlejoMad8SZ1mNBlMMlDqP3
+	 XyqPuOJp+6Phoga+GoeUvW7M3U9m39cBf+TmhF8IdKqX9vV+XNA4SanGEbHAzbWZaC80I
+	 v+fLNiOJ8ZsHt+GhsswalRryw1F9B9GqUeSx4sCxnEegBrw46uMUSsmrgU3hpNHGpmmtI
+	 lnNGnbKKJdMVtfpg3sTDOxZmHoWvUM1w1TCRX+M08QGoRsgcoBfuab0xprUQZOtrPMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeSQTwTN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boxjkGlp;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74386606A31A;
-	Thu, 24 Dec 2026 06:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFAF606A31F
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 06:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BFAF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeSQTwTN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859A91F000D9;
-	Thu, 24 Dec 2026 06:32:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798093963;
-	bh=NnZ/Hx1fFbzvJ9uKsbHCne7O418edlLVaP8wyYLvZ7M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BeSQTwTNPRlQkXQS7JDSICBdLN3uQqBtGxzVhe82zaPr8ssthkWBye3Si/lqC+UCU
-	 eg7v0MvM4gwcmS/ewmLwxpWStnu5uZ1usPTxmpv0/Io9Rm/KvmXbVvQbktR89RHBbV
-	 X9rc/AGA3BEFcsPCgPDHFrp1KC12Ok/RMIokq56WHCRQbGbYLJOueF0AwuKYdh9BJo
-	 AAEMASuzNcJgoiL0yZM4Heo7sBDgJdaCZ97XXvW/44WoJgvpHBVwRwA9f/Y3PbhJHY
-	 ac/q1ImJ6QorBKJUxE97PSGMo8Go3f3FIbOH5onE2URLPJGQB5wAIP/0LB8giEw4/s
-	 lsy/PZXJfeVIQ==
-Message-ID: <sashiko-outbox-286940@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 21/25] drm/msm/dcp: Add DCP power provider
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-21-cc623f1deaa0@oss.qualcomm.com>
-References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-21-cc623f1deaa0@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boxjkGlp
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a2a394335so3545490eec.1
+        for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 22:33:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798094019; x=1798698819; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/G928/pKFk2/7X+PiplzkI8u5xq7AYw2FQ3+huU5fK4=;
+        b=boxjkGlphwyt57UTYzfQ1LF2zZ+NljaZA8NPRQ7lGiKQtAeVJLCe1vaiKCWaoCUaIv
+         5iUj1gtUUKdUXotQqNz7r/3J89mTJ98q8x5fd7XzEp/mezVcLldxv5O2XxBf+MPjHjZd
+         +jCX2HdvS3BsOfcTmTEZEyPdUPPKbxqYeQqqMkU7CIZ7lYaaEG0FP4gTsstSFnJ3Ms27
+         DkWaeZs7WT+HN9P7uKFaNigbWXyRVvdjpHRsBDVgqI2r1ykN4wbpSTA/JYFp47KQ4t62
+         RQhdUkDtxkSOFlC55f1nV4q/Ny3Q6ycoxMPamTsgUijt+e6V1QYgm4qhp9SQ4JH7xFuz
+         34NA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798094019; x=1798698819;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/G928/pKFk2/7X+PiplzkI8u5xq7AYw2FQ3+huU5fK4=;
+        b=E2YOPeiBz+nDQnADPiY2u27k8h6qZsKOu+NwDQhCBtaOjTMRiOpUhM0CleXgN3YeAj
+         kuQyaG5b1KEqNaIfmE7keMPIcWZgYtERSdnD1iVpMLrL6weMqPQKwJnXUHzcymv2XEZM
+         497WFJ1gK6zbsa9PKAUn5bxA/oS2TEi1Uft4gnHQXyVYc3LddadmWSUjUtPTYpDadVis
+         DZQW242kfII3wZnCYxV7waHAZ4IrHgGuBDrIFvR09DH7NGg3BKzL+mSjFo36LlB2jxuD
+         RYgtKC9dvT5KY0BXHRcQp3RmU/czWRXbLQS6ClxnYkryBsaogT53HZs97pwKgMRE12ZZ
+         7nKA==
+X-Forwarded-Encrypted: i=1; AL+hErHghaC5QFMarX0oKBalK/1RFMEUbUJ9LolPi0QGaMZxMVuNaxKogZmWIZC4KMb1vWGN9Oz4BywWvHL0gi8Q0A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHp5yx3gzyfSMPUNp9wOemVVLKzHeML+K8AMxc+/sHp2hol7etX
+	apI+oV5oYhFbZD+uGvNuBT2Te88KhUlkXHiApR/0KzCTlgwOLnSWtcgR
+X-Gm-Gg: AZFdTZdqqXiI6+vf/unY91hiNEsI9AmekTJvnMuYQGieNKvYLlONSckNXe6CENHoe4y
+	vj9J7GSvk5VJF2JK/9/6I3Yjfl1qaP2ALGaEx0oDAuxMXHEH+ThZ0ktZngsI1FUXH4wUaI006ZT
+	bY3j63a7jbQm9Qw2hSDGcxP/6B6cCt3T681vTneSxXRrEUqoqz0V8FJc71soLSvfxkxZH6Q3gkV
+	mTCsVw6XeS3BLTIbA5Y4HVaLtYIFPz76g9dM7FWLF5dJZnu9ewpGyshFbUgDqwuBqAPlvMjlEo1
+	3TukPQ1TmXvimMUBBCK+CH85pIgOtilPMWoqo8gr1Q17zImJVAHyx0uwO2988fezL0fIHZK0Apy
+	7z/lTxSPO3sW0L6iNV+p8ogeLLB0dV7Zae1dZjawpYHqb/pfz4ctUFkLAe3oxV9lTcjtjuWVa92
+	+o7TpzXU7XBtNWYvL2bKDCf3gyYzJ5BSriEY2Ct1nFRLG/Ojdsczg4wuWsA1BE1xqOhnW67gPW+
+	Zz6F29pdLXzMoCnbuJdpfRiEBK55qfm9+wKQOkL6f8TjCxF7xsr2BPX/Cjc9aI/TDp0wXBa1tVg
+	dJHmqgKIdk6crT3tTacIssxWHEBhKq11ch+QvjneGbZ8pK93rszMgS2rKPWp4jUKF+7FtNcMyCH
+	wzEIijp8F9UMZmJXdQ6o=
+X-Received: by 2002:a05:693c:2293:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-38b277d405fmr10907476eec.31.1798094019015;
+        Wed, 23 Dec 2026 22:33:39 -0800 (PST)
+Received: from vps-3062.localdomain ([103.72.56.236])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm50851489eec.26.2026.12.23.22.33.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 22:33:38 -0800 (PST)
+From: Quynh Anh <quynhanhhh75@gmail.com>
+To: netdev@vger.kernel.org
+Cc: janislacis06@gmail.com,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	mst@redhat.com,
+	jasowang@redhat.com,
+	xuanzhuo@linux.alibaba.com,
+	eperezma@redhat.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	gregkh@linuxfoundation.org
+Subject: Re: [PATCH net 2/2] virtio_net: whitelist the vq index in device-stats reply records
+Date: Thu, 24 Dec 2026 13:33:32 +0700
+Message-Id: <20261224063332.369696-1-quynhanhhh75@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
+References: <20261223083546.248970-1-quynhanhhh75@gmail.com> <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com> <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,275 +108,28 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:32:43 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] drm/msm/dcp: missing parent driver check in
-  dcp_power_get_from_vdev()
-- [Medium] drm/msm/dcp: premature genpd publish and UAF unwind in
-  dcp_power_probe()
-- [Medium] drm/msm/dcp: devm genpd UAF on pm_genpd_remove() error in
-  dcp_power_remove()
-- [Medium] drm/msm/dcp: dangling power->virtio_pdev UAF in
-  dcp_power_remove()
-- [Medium] drm/msm/dcp: race on power_notify_done in
-  dcp_power_send_notify()
-- [Medium] drm/msm/dcp: dcp_power_suspend() notifies IPCC even when
-  genpd is off
-- [Low] drm/msm/dcp: pass 0 instead of slot index to
-  mbox_client_txdone()
---
+Hi Janis,
 
-commit d2d32e8a7a5719a84c870cb269589b2a4b5f9672
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+I checked. The series you linked ([PATCH net v3 0/4] virtio_net: fix
+out-of-bounds accesses and a heap info leak via the device stats reply,
+Lianjie Wang, Nov 16 2026) already covers everything this series fixes:
 
-drm/msm/dcp: Add DCP power provider
+  - the unvalidated vq_index OOB write is its 1/4 (including the
+    per-queue netlink variant, which mine did not cover),
+  - the size == 0 infinite parse loop and the reply-buffer info leak are
+    its 2/4 (kzalloc),
+  - the reads past the reply buffer are its 3/4.
 
-This patch adds the Qualcomm DCP power platform driver to handle IPCC
-power notifications, expose a generic power domain for the VirtIO-MMIO
-child device, and coordinate system suspend and resume.
+That series was applied to net-next main on Nov 19 2026 (patchwork-bot
+notification in the thread), so this series is a duplicate. Please drop
+it. Sorry for the noise.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_power.c b/drivers/gpu/drm/msm/dc=
-p/dcp_power.c
-> new file mode 100644
-> index 0000000000000..55b27256029d1
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_power.c
-> @@ -0,0 +1,358 @@
+Your comment-style point is noted as well.
 
-[ ... ]
+I am boot-testing the applied series with a reproducer and will follow
+up on that thread with the results and a Tested-by.
 
-> +static void dcp_power_handle_rx(struct dcp_power *power)
-> +{
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&power->irq_lock, flags);
-> +	if (!power->shutting_down) {
-> +		complete(&power->power_notify_done);
-> +		if (power->resp_vq)
-> +			vring_interrupt(0, power->resp_vq);
-> +	}
-> +	spin_unlock_irqrestore(&power->irq_lock, flags);
-> +}
-
-[ ... ]
-
-> +static int dcp_power_send_notify(struct dcp_power *power)
-> +{
-> +	unsigned long timeout;
-> +	int ret;
-> +
-> +	mutex_lock(&power->power_notify_lock);
-> +	reinit_completion(&power->power_notify_done);
-
-[Severity: Medium]
-Can reinit_completion() here race with complete() in dcp_power_handle_rx()?
-
-reinit_completion() writes x->done =3D 0 without holding power->irq_lock or
-the completion's wait.lock, while dcp_power_handle_rx() increments x->done
-from hardirq context on every IPCC RX interrupt, including HFI response
-wakeups:
-
-CPU0                                 <hardirq>
-dcp_power_send_notify()
-  mutex_lock(&power_notify_lock)
-                                     dcp_power_irq()
-                                       dcp_power_handle_rx()
-                                         complete(&power_notify_done)
-                                           tmp =3D x->done  (N > 0)
-  reinit_completion(&power_notify_done)
-    x->done =3D 0
-                                           x->done =3D tmp + 1  <-- lost re=
-set
-  mbox_send_message(...)
-  wait_for_completion_timeout(...)  <-- returns immediately without ACK
-
-An unrelated HFI interrupt arriving between reinit_completion() and
-mbox_send_message() also satisfies wait_for_completion_timeout() before the
-firmware acknowledges the power transition.  Tracking an armed notification
-state under power->irq_lock and only calling complete() when armed avoids
-both races.
-
-> +	ret =3D mbox_send_message(power->power_chan, NULL);
-> +	if (ret < 0) {
-> +		dev_err(power->dev, "IPCC power notification failed: %d\n", ret);
-> +		goto out_unlock;
-> +	}
-> +
-> +	mbox_client_txdone(power->power_chan, ret);
-
-[Severity: Low]
-Should mbox_client_txdone() receive 0 here instead of ret?
-
-When tx_block is false, mbox_send_message() returns the non-negative TX
-ring-buffer slot index from add_to_rbuf() rather than a 0 status code, so
-the second and later calls pass 1..19 as the completion status.  That is
-harmless today because tx_done is NULL, but passing 0 matches the mailbox
-API contract and other Qualcomm IPCC clients.
-
-[ ... ]
-
-> +static struct dcp_power *dcp_power_get_from_vdev(struct device *dev)
-> +{
-> +	struct device *power_dev;
-> +	struct dcp_power *power;
-> +
-> +	if (!dev->parent || !dev->parent->parent)
-> +		return ERR_PTR(-ENODEV);
-> +
-> +	power_dev =3D dev->parent->parent;
-> +	power =3D dev_get_drvdata(power_dev);
-> +	if (!power)
-> +		return ERR_PTR(-EPROBE_DEFER);
-> +
-> +	return power;
-> +}
-
-[Severity: Medium]
-Can dcp_power_get_from_vdev() return unrelated driver data as struct
-dcp_power?
-
-It casts dev_get_drvdata(dev->parent->parent) without checking that
-power_dev is bound to dcp_power_driver.  If a virtio,device34 node is
-instantiated under a transport whose grandparent is bound to another driver
-(such as simple-pm-bus), callers like dcp_power_set_resp_vq() and
-dcp_power_notify() will lock and write fields inside the wrong object,
-corrupting kernel memory; if the grandparent has NULL drvdata, this returns
--EPROBE_DEFER indefinitely instead of -ENODEV.
-
-Verifying power_dev->driver =3D=3D &dcp_power_driver.driver before reading
-drvdata avoids this, and works during synchronous child probing because
-really_probe() sets dev->driver before invoking probe().
-
-[ ... ]
-
-> +static int dcp_power_suspend(struct device *dev)
-> +{
-> +	struct dcp_power *power =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret =3D enable_irq_wake(power->power_notify_irq);
-> +	if (ret)
-> +		return ret;
-> +	power->irq_wake_enabled =3D true;
-> +
-> +	ret =3D dcp_power_send_notify(power);
-> +	if (ret) {
-> +		disable_irq_wake(power->power_notify_irq);
-> +		power->irq_wake_enabled =3D false;
-> +	}
-> +
-> +	power->system_suspended =3D !ret;
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Should dcp_power_suspend() skip the IPCC notification when power->genpd is
-off?
-
-dcp_power_probe() initializes power->genpd in GENPD_STATE_OFF and remains
-bound even if the child virtio_pdev fails or defers probe (or is later
-unbound), leaving the domain powered off.  If DCP firmware is unresponsive
-and deferred virtio_mmio probe, system suspend will still send an IPCC
-notification, stall for 10 seconds, and abort with -ETIMEDOUT; if firmware
-does respond, it receives unsolicited suspend and resume notifications while
-no consumer is bound.
-
-[ ... ]
-
-> +	power->genpd.name =3D dev_name(dev);
-> +	power->genpd.power_on =3D dcp_power_domain_on;
-> +	ret =3D pm_genpd_init(&power->genpd, NULL, true);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to initialize DCP power domain\=
-n");
-> +
-> +	ret =3D of_genpd_add_provider_simple(dev->of_node, &power->genpd);
-> +	if (ret)
-> +		goto err_genpd_remove;
-> +
-> +	platform_set_drvdata(pdev, power);
-> +
-> +	/*
-> +	 * Do not let virtio-mmio enumerate its registers until the power-domain
-> +	 * provider is available. Attaching the child to this genpd performs the
-> +	 * initial IPCC handshake before the virtio-mmio probe runs.
-> +	 */
-> +	if (of_get_available_child_count(dev->of_node) !=3D 1) {
-> +		dev_err(dev, "expected exactly one VirtIO-MMIO child\n");
-> +		ret =3D -EINVAL;
-> +		goto err_del_provider;
-> +	}
-
-[ ... ]
-
-> +err_del_provider:
-> +	platform_set_drvdata(pdev, NULL);
-> +	of_genpd_del_provider(dev->of_node);
-> +err_genpd_remove:
-> +	pm_genpd_remove(&power->genpd);
-> +	return ret;
-
-[Severity: Medium]
-Can this error unwind cause a use-after-free of power->genpd if a consumer
-attaches before probe fails?
-
-of_genpd_add_provider_simple() publishes power->genpd before validating the
-child DT node or creating the child device.  If a consumer attaches during
-that window and probe then fails, pm_genpd_remove() returns -EBUSY and
-leaves power->genpd on the global gpd_list, after which devres frees the
-devm_kzalloc()'d struct dcp_power.
-
-Validating the child DT node before initializing and publishing the genpd
-closes the malformed-DT window, and the backing memory must not be freed by
-devres if pm_genpd_remove() fails.
-
-[ ... ]
-
-> +static void dcp_power_remove(struct platform_device *pdev)
-> +{
-> +	struct dcp_power *power =3D platform_get_drvdata(pdev);
-> +	unsigned long flags;
-> +	int ret;
-> +
-> +	/* Unbind VirtIO and its function driver while IPCC is still available.=
- */
-> +	if (power->virtio_pdev)
-> +		of_platform_device_destroy(&power->virtio_pdev->dev, NULL);
-
-[Severity: Medium]
-Can power->virtio_pdev be a dangling pointer here under CONFIG_OF_DYNAMIC?
-
-dcp_power_probe() caches the raw pointer returned by
-of_platform_device_create() without taking a device reference.  If the child
-DT node is removed dynamically, of_platform_notify() destroys and frees the
-child platform_device on OF_RECONFIG_CHANGE_REMOVE, so dcp_power_remove()
-later passes a freed pointer to of_platform_device_destroy().
-
-Using device_for_each_child_reverse(&pdev->dev, NULL,
-of_platform_device_destroy) instead of caching virtio_pdev avoids the
-use-after-free.
-
-[ ... ]
-
-> +	of_genpd_del_provider(pdev->dev.of_node);
-> +	ret =3D pm_genpd_remove(&power->genpd);
-> +	if (ret)
-> +		dev_err(&pdev->dev, "failed to remove DCP power domain: %d\n", ret);
-> +}
-
-[Severity: Medium]
-Does logging and returning on pm_genpd_remove() failure here lead to a
-use-after-free of power->genpd?
-
-of_genpd_del_provider() runs only after child teardown, and if another
-consumer attached in the meantime (or remained attached), pm_genpd_remove()
-returns -EBUSY while leaving power->genpd on gpd_list and its power_off_work
-active.  Because struct dcp_power is devm_kzalloc()'d, device_unbind_cleanu=
-p()
-immediately frees it after dcp_power_remove() returns.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D21
+Thanks,
+Quynh Anh
