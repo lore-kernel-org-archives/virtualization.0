@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092547;
-	b=Y85LexI451eh94TqXZINVmFkmfMsJKl5Uo4PBFcrB7HLGdPBRvNo6cnyobpILiEjqeji
-	 ZDcUHXUKl91o2xFReep9uEX8FbEhiZMfzgihvKYkyIfWaVd3Utvs2k6aImGJ0wqmXvLF9
-	 g+jXQCBsgn8KGR8RlEIIBw/JL8Pdk8V+tP9qK6M89ORSgIgcEm2WQoSoKEQYmQ6UNHJFN
-	 trWA5vRg/D9QJW3IMBJAr3TfEshenMVsdqPGjdpXP0SJ/YAd4GbnnadTF4K6v4losoFmx
-	 QwUjjS7enfk8ZP4BjAMwfZbUc8MFwc6/zy7ItPoix1IV1vzuL0yhSHOi8j/RVIibP+A==
+	t=1798092563;
+	b=JrSlRxlx1XfbRCanOgOZOpeYB1riS5+I2Yfrm8NlYcUKhXGh3iz/wQrcoOjlIRmPz+bs
+	 +suxz/Wu8ohjSl4C+8YVVeF1+KmHdm2DyfCaBwYmVRH/izxQzJKBqUd5QZZ7MS88BHgDW
+	 Hmfb5TAQZFuKw7hbXkU2iOsizTSR6HJ+oFSM08iWFE28HyQ2lZVLbMeUQedhuDuBxRMQ5
+	 IZB+fyfe3F9TvLoGEfSXTVRxh1wo66nkx0TCPEhXCaVQc6uDWwoPuADJnOo4Ipc2+1OrQ
+	 JsNGKtZ8FDv8HyzcZ8e62CQcy5eVc7LCWxUwU6oVNJQazd12OcSbTQ1VRjXebMKE1Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092563;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0o2iH7Yln0teLBd75UQpIk1EAA1eA+wTVYN3ZjiXhew=;
-	b=OM2aNhqsTD1zFRqQfHqBd4S55+eP6e6f60SPBsf2uhfJ+nRzh0L1DmXTIJGiVexW9iNo
-	 Ytcd7HLX6i9E/tNi+sGFU3biW9HPmPAL3C1kXDJmHw8v1/igMUALXRIim8NMWcI092KXh
-	 9809iL0BlTzHr76Bep2jdC1DY3m9b6n7meWDXJfl6/p6mTDsRD8y6zRsfKehRPMMB27Pc
-	 B7IqcGt7ymEVCD2HPI4sOKL3p1iKlxUJFT6PRQGuiu8TiS6T2W4Z+W1oTCLKwhyBmrCFL
-	 GShnKu3aHNMUveT47rDpaCAmP/IpSrFPRHRwBYzjUZCN3kVTTbL50b0TRMkXk7E1CoA==
+	bh=ubVRnJeaiPLSScBP6LE4dZ9uzmoxFDU0gefZRYeNyzM=;
+	b=Auqr7w85Aygz5ZGKUgCUBW3iBUWufG5fIf7LofrP0nosmVIMW/9wYaAoDV+Lko/M/XJt
+	 063usfUraXB6Td+6Ajaa48GmIsqVwj6y+pukX13woEs/iTuVTDp2NFhpxqQfrc18q5Nv+
+	 CRB8I+gFoM5herAyjupesJ7N2x5JdLYXOCi0Gx4e7dPzn89aaaaBfaqbr4J/jfw9UwPnL
+	 etg3t+4yErSQPLswwojcnSKqzNCtyhjOKa3jSGAvJAi1TobSJf2ZIA46Lbt8Th35FrW8C
+	 /iuPZi634d7Iv+brjhfb8gXLIR+qw3wuQhSJBpXhzOKTO/v3d8Rf6FPe2dge6YGjCUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=La58EgDP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADG3mm5E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4AC606A31A;
-	Thu, 24 Dec 2026 06:09:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2FB606A684;
+	Thu, 24 Dec 2026 06:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=La58EgDP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DD81F000D9;
-	Thu, 24 Dec 2026 06:09:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADG3mm5E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96581F000DB;
+	Thu, 24 Dec 2026 06:09:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798092547;
-	bh=0o2iH7Yln0teLBd75UQpIk1EAA1eA+wTVYN3ZjiXhew=;
+	s=k20260515; t=1798092563;
+	bh=ubVRnJeaiPLSScBP6LE4dZ9uzmoxFDU0gefZRYeNyzM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=La58EgDPQl/Osmaw3R2G3SjmKjFycusby2wbDgEe17uQAolRtQAIBe++sYQApX9+0
-	 Phlvckyj7j6ZNy2amkbQDWVvHRdGC6CfbMg3T07jazYwDWHBxG8lwOHDPxqKK25BHd
-	 OkLM05VKM2CzZWbeRilXyj/y7JIEKnhJ05K9K2tXbq1hF7ze6nKcHzFQ+86XAFwMHa
-	 RMp3jzwUbEjlImbfE2Knnnp+0dCliWGLhNFwgM+TcVYGOux51caOJvKrcuk+CviO8s
-	 Eguc6H84f1z5nn8SWb6A3Gqer/31XqrB1FnBoc5hzKWVI0ikfhxJuc8I3CpmshH9l6
-	 mNyfvawQqLoDQ==
-Message-ID: <sashiko-outbox-286912@kernel.org>
+	b=ADG3mm5Ekm/XdF40LxRBYQS06dP1Zf/xmWK5uk0zH3dBZBx+tBxuW3cvV8BdCOYBy
+	 Lm910I1YEM8wvZ+dDNxtJsSZDY9Up8TDVAJJqyl378TLq/x3nTMO9pOHpXdgoy4L6T
+	 xXD7CPWYUyrNeCzdVB9kOnf1f/V08CVwfEt+r43SrN6UPE2PO/Pd6ZocbRa9CCv2h2
+	 q5IdrJ88f+0fy92nRRfKwyUxYtrzqpMdiIHaYYeXjrrL0PXXGhcBmAHGweZN9I4tNG
+	 0++UlTPhSR04G7sQVS4JUi7p+mmNnxnApBrn/wmYT6ACdCx68euztQzE2xehJ+fPBE
+	 +Ei1NfYZ5ANmg==
+Message-ID: <sashiko-outbox-286913@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 15/25] drm/msm/dcp: Add DCP encoder
+Subject: Re: [PATCH v4 01/25] virtio: Add vendor-specific device ID
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-jshekhar-dcp-v4-v4-15-cc623f1deaa0@oss.qualcomm.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-1-cc623f1deaa0@oss.qualcomm.com>
 References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
- <20261224-jshekhar-dcp-v4-v4-15-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-1-cc623f1deaa0@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,62 +61,69 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 06:09:06 +0000
+Date: Thu, 24 Dec 2026 06:09:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/msm/dcp: dcp_encoder_init() duplicates
-  drmm_plain_encoder_alloc()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] virtio: unallocated VIRTIO_ID_VENDOR (52) exposed in UAPI
+  before TC approval
+- [Medium] virtio: shared VIRTIO_ID_VENDOR breaks virtio_bus matching
+  and probe fallback
 --
 
-commit 36a276ba0cc23f658b23122d70e71cab3c993a3f
+commit 3ec90c828f0efba6767524ddffc66ca80f916bab
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add DCP encoder
+virtio: Add vendor-specific device ID
 
-This commit adds dcp_encoder_init() to allocate and initialize a managed
-struct drm_encoder for connecting a DCP CRTC to its output bridge.
+This commit defines VIRTIO_ID_VENDOR as device ID 52 in the VirtIO UAPI
+header for generic vendor-specific VirtIO devices.
 
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_encoder.c b/drivers/gpu/drm/msm/=
-dcp/dcp_encoder.c
-> new file mode 100644
-> index 0000000000000..e7a64c960bdc9
-> --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_encoder.c
+> diff --git a/include/uapi/linux/virtio_ids.h b/include/uapi/linux/virtio_=
+ids.h
+> index f9056af0c6223..9a8b6a6a03a48 100644
+> --- a/include/uapi/linux/virtio_ids.h
+> +++ b/include/uapi/linux/virtio_ids.h
+> @@ -70,6 +70,7 @@
+>  #define VIRTIO_ID_GPIO			41 /* virtio gpio */
+>  #define VIRTIO_ID_SPI			45 /* virtio spi */
+>  #define VIRTIO_ID_MEDIA			48 /* virtio media */
+> +#define VIRTIO_ID_VENDOR		52 /* virtio vendor-specific device */
+> =20
+>  /*
+>   * Virtio Transitional IDs
 
-[ ... ]
+[Severity: Medium]
+Should VIRTIO_ID_VENDOR be exposed in include/uapi/linux/virtio_ids.h before
+the OASIS VirtIO TC formally allocates device ID 52?
 
-> +struct drm_encoder *dcp_encoder_init(struct drm_device *dev, int enc_typ=
-e)
-> +{
-> +	struct drm_encoder *encoder;
-> +	int ret;
-> +
-> +	encoder =3D drmm_kzalloc(dev, sizeof(*encoder), GFP_KERNEL);
-> +	if (!encoder)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ret =3D drmm_encoder_init(dev, encoder, NULL, enc_type, "encoder%d",
-> +				dev->mode_config.num_encoder);
-> +	if (ret)
-> +		return ERR_PTR(ret);
-> +
-> +	return encoder;
-> +}
+Device ID 52 maps directly to fixed identifiers across transports, including
+PCI device ID 0x1074 in vp_modern_probe() and Device Tree compatible string
+virtio,device34.
 
-[Severity: Low]
-Can callers use drmm_plain_encoder_alloc() directly instead of adding
-dcp_encoder_init()?
+If the TC assigns 52 to another device or picks a different value, UAPI, DT
+bindings, and firmware will permanently collide because exported UAPI macros
+cannot be changed without breaking userspace ABI.
 
-drmm_plain_encoder_alloc() in include/drm/drm_encoder.h already allocates
-a plain struct drm_encoder with drmm_kzalloc() and initializes it via
-__drmm_encoder_init(), returning an ERR_PTR() on failure.
+[Severity: Medium]
+Can multiple drivers from the same vendor safely share VIRTIO_ID_VENDOR and
+distinguish functions via platform or DT description?
 
-Passing NULL for the name also lets __drm_encoder_init() generate the
-standard default name instead of formatting "encoder%d" from
-dev->mode_config.num_encoder.  With no driver-private state or ops,
-callers can use drmm_plain_encoder_alloc(dev, NULL, enc_type, NULL).
+virtio_dev_match() matches only on (id.device, id.vendor) and ignores
+of_match_table, so any driver sharing { VIRTIO_ID_VENDOR, vendor } enters
+virtio_dev_probe().  Before drv->probe() runs, virtio_dev_probe() sets
+VIRTIO_CONFIG_S_DRIVER, calls finalize_features(), and latches FEATURES_OK.
+
+When a mismatched driver returns -ENODEV, virtio_dev_probe() sets
+VIRTIO_CONFIG_S_FAILED without resetting the device.  Because
+virtio_reset_device() only runs once in register_virtio_device(), the next
+matching driver probes a device left in FAILED state with wrong features.
+
+virtio_uevent() also collides on MODALIAS=3Dvirtio:d%08Xv%08X, and
+virtio_device_of_init() and virtio-device.yaml only allow virtio,device34
+with no vendor or function discriminator.  Supporting shared vendor devices
+needs bus-level sub-identification before virtio_dev_probe() mutates status.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
-cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D15
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D1
