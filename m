@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077074;
-	b=NYT2znSEco6xrQ96H6uzUnBvwl+iEiJn6/wK+RkL9Av1y5LGeOKQoPLlWG0b/HXeZAfx
-	 qPi33x/DCNIE+leTNdtzriL1pyyt5oVt4BFZ7z/XYr6zIDeNTus8/G7mn6MlpzmKWgh3w
-	 vaYYoVQi9uFA8HIkOM+Z9rWHS4rzwN5LJIo3LiFhpdQ6HgfykJNICLo52H03rMQtkuPJA
-	 vkLheNAQ+j2SSHzF1JW1+0OIW4apfhTrvWsXqbuHVQI0aF5vRUi9BuJ3v8kLebJkHWjEQ
-	 ccbMBjqkP7W95+iZ1+VV7qvn8hKNEci82jyMiKeEvo02rHlCt9LdlmW3elz0pgev/tg==
+	t=1798077162;
+	b=qTrdYyVsVBErpYFkdU1TFBQke2GrUiVHs4CFCU29vy+vSWyICSW7dFYYICDwnvSG8zeF
+	 UVkacipVrggussfD0vaIEz2Y8CTF0m1YWioZrKiK4yLp6bcO2bp7iF/r7Sry5hTOaeG91
+	 Gpfsxxtf5FVzHG8PiJmxGOj6ZIiSn82rC9WmNHxoPPDmtTBvR6yaRh2Ov8uuhkwBpuSV2
+	 234mN0exhDESN+M0zwzj0h2Odo/52IOY5eSCD4NY1XUhEk6jfwWKveIfUqQxABlq6hq65
+	 rH5WhCZzYDJ5Mnz7sC66jfTqHCD39MeB2XfDHNiw2OUKfPLjGQvUuPFoUyBH81xgfjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798077162;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3snRYxj7kHjcS0j2Cv0zLlY1SYMsxjG29DZm+0KuPnE=;
-	b=ObAUhVXavGdq0pOGp++uzI/LlE4IvHV5COuYOAzbKR0yDDzxt8u5eZi3CBDhyBPiz5zB
-	 HlAwYgfJfIky4fe8naxGFOD42RcQPSjKdB0e9bK1D4RYkxJeh+ESCfDU8DgBWAh/JKMX6
-	 or+jkaqF1nQ6m5cGt3pqfm9CZowmNWl5bR3ZeZDCnKWgVhOXPtxmfqg0cwHGLDYvQRSMh
-	 dp2aWch/x3v4/xhfjV07Nln5Jsi5cHcZoyVy8vcTsXcjSw0SOoXRfKZVDqRqvRdsNtIfc
-	 UWryWFTK/Ap8zjO9A+R/2x5wztScZ6naAyfcSh6NkwtVMw1gODZFWlx2TogxpcRAgdg==
+	bh=EKSOOB2/I8BZroAFaBV9QkwKfZjM+G976GuRBepcd84=;
+	b=S9WSSwIxGIHoimdCrsbANsejgaT2hsCHg/OEYv9ozgDZRbuSLoPtpc6nJcBuV74sGssi
+	 tInxPhXOiQjCUBfc4IPBHIJxPe04+p77YTibh3Lu7CK5/QopycLMedkpUvue9eLz0ztHj
+	 GN+AYtLx1mqLivTCRSV6lTYsKoWgWuSa4yPclQEThYaZxBb6IgcQkR/k54R3i0MxdaGmD
+	 8wWKvocRshPfNWFryR4HkYGRu6rnGaGkKk/1QSw/HDNNzdqDwbcH8MrVY6c/3taP6HzQB
+	 R6l1yFRaXxofU2HwVSFSEIGLqFHm83NcS1knBH66CGE01FUCv/NB6x0FOqx+iz0+bLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWkjj8V9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLzTJ7Ty;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC80606A31A
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 01:51:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB46606A31A
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 01:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWkjj8V9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D451F000D9;
-	Thu, 24 Dec 2026 01:51:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLzTJ7Ty
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157DF1F000D9;
+	Thu, 24 Dec 2026 01:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798077074;
-	bh=3snRYxj7kHjcS0j2Cv0zLlY1SYMsxjG29DZm+0KuPnE=;
+	s=k20260515; t=1798077162;
+	bh=EKSOOB2/I8BZroAFaBV9QkwKfZjM+G976GuRBepcd84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fWkjj8V9tnpNWfJiyuFQHF4uQV1atWk0SgdCq1cp5qtYH5GFflmqDaW8mQjp0HEW6
-	 ySJJ9roXEenNoh5aoYh2RqVQNdiZojt9jrWPItE5YeKmY7G8824xpwhtYmHUdNbPwr
-	 UnSzJnWBhIfb9ND4jOwp3V4aDchtaN/GZjwbA0JMqMfJHw2k6C5QqppEQW4oLwBgqU
-	 NgFOWdRbM1VMmcoCNGGh7DcKReCbK+qsUN288PfvYgy/b+zjLaNIVK8XwDg2kV2xdq
-	 PeihrQfPcd9xksUfLDckxqrtm6d8B+bmDiEAIuq7wKTiJJUQw1LQjixC99oRgwdN7h
-	 GQ1FojdLQyMoA==
-Message-ID: <sashiko-outbox-286740@kernel.org>
+	b=fLzTJ7Tyb5kS2wHtn7SxizBzuSXsycuHVwg0/LxNFCqb1cxR07NL++nWYrZPL5OVv
+	 8N2OACQtkzUTH4SiDCZyil0svwWLL/b/45vIllsj8Jmvl4qiT6KGFMAb5YEiEkZ5ld
+	 uvG6brJrzZCh7+y/bkCNDKEPSN2VUQxaNSyZKDep/sLj6ECocybq0GXJx1MQh/cDz1
+	 O+0VNpCsx8xLCFluY4gd9trGX1W7HTjBs3aZMM1k/uZ25dVPqpc/zasXI0QWeyFoPF
+	 SVv3rj3ty0ib2PseqkjYOh+9Mmd7rGA29uWKXwI68NF04cCWitrzZjfHbUKCzNlo3G
+	 Hi0UAFdH6QuCg==
+Message-ID: <sashiko-outbox-286742@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] drm/virtio: Hold reservation lock in vram_mmap
+Subject: Re: [PATCH v3 3/3] drm/virtio: Add DMEM cgroup support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dorinda Bassey" <dbassey@redhat.com>, dri-devel@lists.freedesktop.org
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224013529.3536069-2-dbassey@redhat.com>
+In-Reply-To: <20261224013529.3536069-3-dbassey@redhat.com>
 References: <20261224013529.3536069-1-dbassey@redhat.com>
- <20261224013529.3536069-2-dbassey@redhat.com>
+ <20261224013529.3536069-3-dbassey@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,128 +61,324 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 01:51:13 +0000
+Date: Thu, 24 Dec 2026 01:52:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [Medium] drm/virtio: virtio_gpu_vram_mmap() propagates EINTR to
-  mmap(2) on signals
-- [Medium] drm/virtio: stale STATE_ERR in virtio_gpu_vram_map_deferred()
-  breaks mmap retry
-- [Medium] drm/virtio: holding obj->resv across map_lock and wait_event
-  stalls submissions
+- [Critical] drm/virtio: drm_vma_node_unmap() fails to zap VRAM PTEs on
+  eviction
+- [Critical] drm/virtio: eviction breaks DMA-BUF mappings and maps stale
+  vram_node
+- [Critical] drm/virtio: eviction frees vram_node before host unmap and
+  races map_state
+- [High] drm/virtio: missing vm_ops.fault causes SIGBUS on VRAM eviction
+- [High] drm/virtio: virtio_gpu_dmem_reclaim() ignores target cgroup
+  pool
+- [High] drm/virtio: vram->map_state desync on eviction, map callback,
+  and remap retry
+- [High] drm/virtio: unvalidated blob size before dmem charge triggers
+  eviction/wrap
+- [Medium] drm/virtio: virtio_gpu_vram_free() uncharges cgroup before
+  vram_node free
+- [Medium] drm/virtio: O(N) uninterruptible fence wait per busy BO in
+  reclaim scan
+- [Medium] drm/virtio: global map_lock held across blocking dmem charge
+  and reclaim
 --
 
-commit 2d3209679c4ca059544c2ac078c1b651e9245a87
+commit 77ee6b426f871c705a4bbea61661458f5932c53b
 Author: Dorinda Bassey <dbassey@redhat.com>
 
-drm/virtio: Hold reservation lock in vram_mmap
+drm/virtio: Add DMEM cgroup support
 
-This commit acquires the GEM object's dma_resv lock across the deferred
-mapping and io_remap_pfn_range() sequence in virtio_gpu_vram_mmap() to
-serialize against concurrent vram_node modifications.
+This commit registers the virtio-gpu host_visible VRAM region with the
+DMEM cgroup controller, tracks mapped VRAM objects on a GEM LRU, and
+adds charge, uncharge, and eviction paths.
 
 > diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virt=
 io/virtgpu_vram.c
-> index 20bba087e8f5f..8b9674eac027e 100644
+> index 8b9674eac027e..94e5a62d3ff7a 100644
 > --- a/drivers/gpu/drm/virtio/virtgpu_vram.c
 > +++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
-> @@ -45,14 +45,20 @@ static int virtio_gpu_vram_mmap(struct drm_gem_object=
- *obj,
->  	if (!(bo->blob_flags & VIRTGPU_BLOB_FLAG_USE_MAPPABLE))
->  		return -EINVAL;
-> =20
-> +	ret =3D dma_resv_lock_interruptible(obj->resv, NULL);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-Can dma_resv_lock_interruptible() leak -EINTR back to mmap(2) on a
-non-fatal signal?
-
-ww_mutex_lock_interruptible() returns -EINTR rather than -ERESTARTSYS
-when a signal is pending, and drm_gem_mmap_obj() propagates that return
-value unchanged to userspace, bypassing SA_RESTART.  Core mmap uses
-mmap_write_lock_killable() and helpers like drm_gem_shmem_mmap() use
-dma_resv_lock() so non-fatal signals do not cause spurious mmap(2)
-failures, and virtio_gpu_vram_mmap() sleeps uninterruptibly in
-wait_event() immediately afterward anyway.  Using dma_resv_lock() (or
-converting -EINTR to -ERESTARTSYS) would avoid spurious EINTR errors
-from mmap(2).
-
-> =20
->  	virtio_gpu_vram_map_deferred(vram);
-> =20
->  	if (vram->map_state =3D=3D STATE_INITIALIZING)
->  		virtio_gpu_notify(vgdev);
-> =20
->  	wait_event(vgdev->resp_wq, vram->map_state !=3D STATE_INITIALIZING);
-> -	if (vram->map_state !=3D STATE_OK)
-> +	if (vram->map_state !=3D STATE_OK) {
-> +		dma_resv_unlock(obj->resv);
->  		return -EINVAL;
-> +	}
-
-[Severity: Medium]
-Can a transient mapping failure leave vram->map_state stuck at STATE_ERR
-on subsequent mmap() retries?
-
-In commit "drm/virtio: Fix silent error in vram_map_deferred()",
-virtio_gpu_vram_map_deferred() sets STATE_ERR on error without resetting
-map_state to STATE_INITIALIZING before a retry:
-
-drivers/gpu/drm/virtio/virtgpu_vram.c:virtio_gpu_vram_map_deferred() {
-    ...
-	if (!drm_mm_node_allocated(&vram->vram_node)) {
-		ret =3D virtio_gpu_vram_map(&vram->base);
-		if (ret)
-			vram->map_state =3D STATE_ERR;
-	}
-    ...
-}
-
-After a transient error such as -ENOSPC leaves vram_node unallocated, a
-later mmap() retry succeeds in virtio_gpu_vram_map(), allocating
-vram_node and queuing VIRTIO_GPU_CMD_RESOURCE_MAP_BLOB, while map_state
-stays STATE_ERR.  virtio_gpu_vram_mmap() then skips virtio_gpu_notify()
-and wait_event() and returns -EINVAL; further mmap() calls see vram_node
-already allocated and keep failing with -EINVAL, leaving the BAR slot
-and queued command's GEM reference stuck until an unrelated command
-kicks ctrlq.  Resetting vram->map_state to STATE_INITIALIZING before
-calling virtio_gpu_vram_map() would fix the retry path.
 
 [ ... ]
 
->  	ret =3D io_remap_pfn_range(vma, vma->vm_start,
->  				 (vram->vram_node.start >> PAGE_SHIFT) + vma->vm_pgoff,
->  				 vm_size, vma->vm_page_prot);
+> @@ -20,6 +21,11 @@ static void virtio_gpu_vram_free(struct drm_gem_object=
+ *obj)
+>  		if (unmap)
+>  			virtio_gpu_cmd_unmap(vgdev, bo);
+> =20
+> +		if (vram->cgroup_pool) {
+> +			dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
+> +			vram->cgroup_pool =3D NULL;
+> +		}
 > +
-> +	dma_resv_unlock(obj->resv);
->  	return ret;
->  }
+>  		virtio_gpu_remove_from_restore_list(bo);
+>  		virtio_gpu_cmd_unref_resource(vgdev, bo, false);
+>  		virtio_gpu_notify(vgdev);
 
 [Severity: Medium]
-Does holding obj->resv across virtio_gpu_vram_map_deferred(),
-wait_event(), and io_remap_pfn_range() create cross-BO contention and
-stall command submission?
+Does uncharging vram->cgroup_pool here release cgroup quota before
+vram->vram_node is actually freed from host_visible_mm?
 
-Even when a VRAM BO is already mapped, every partial mmap() holds
-obj->resv while unconditionally taking the global map_lock inside
-virtio_gpu_vram_map_deferred().  If an unrelated BO is sleeping under
-map_lock (for example waiting for virtqueue space in
-virtio_gpu_queue_ctrl_sgs()), this BO holds obj->resv while blocked on
-map_lock, stalling virtio_gpu_execbuffer_ioctl() and transfer ioctls
-referencing it.
+vram->vram_node is only removed later when the host completes the unref
+and virtio_gpu_cmd_unref_cb() calls virtio_gpu_cleanup_object().  In
+that window, a concurrent virtio_gpu_vram_map() can pass
+dmem_cgroup_try_charge() and then fail in drm_mm_insert_node() with a
+spurious -ENOSPC.  Deferring dmem_cgroup_uncharge() to
+virtio_gpu_cleanup_object() alongside drm_mm_remove_node() would keep
+the two in sync.
 
-Holding obj->resv across the host round-trip in wait_event() and
-io_remap_pfn_range() also blocks concurrent submissions on that BO, and
-blocking on obj->resv under write mmap_lock stalls sibling threads' page
-faults and mmap/munmap calls whenever obj->resv is held across long
-waits such as dma_resv_wait_timeout() in virtgpu_dma_buf_import_sgt().
-Checking whether vram_node is already mapped before taking map_lock (or
-dropping map_lock once obj->resv serializes per-BO mapping) would avoid
-cross-BO convoying on already-mapped BOs.
+[ ... ]
+
+> @@ -161,6 +167,67 @@ bool virtio_gpu_is_vram(struct virtio_gpu_object *bo)
+>  	return bo->base.base.funcs =3D=3D &virtio_gpu_vram_funcs;
+>  }
+> =20
+> +static bool virtio_gpu_vram_evict(struct drm_gem_object *obj)
+> +{
+> +	struct virtio_gpu_object *bo =3D gem_to_virtio_gpu_obj(obj);
+> +	struct virtio_gpu_object_vram *vram =3D to_virtio_gpu_vram(bo);
+> +	struct virtio_gpu_device *vgdev =3D obj->dev->dev_private;
+> +
+> +	if (dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP,
+> +				   false, 10) <=3D 0)
+> +		return false;
+
+[Severity: Medium]
+Can waiting uninterruptibly for 10 jiffies on every busy buffer stall
+reclaim when active buffers sit at the head of vgdev->vram_lru?
+
+Buffers are only added to vram_lru at map time and never bumped on
+submission, so long-lived render targets stay at the front of the list.
+Unlike msm_gem_shrinker_scan(), there is no non-blocking pass to evict
+idle buffers first.
+
+When set_resource_max() lowers dmem.max, it retries up to 16 times on
+-ENOSPC while holding dmemcg_srcu, turning N busy buffers into up to
+170 * N jiffies of uninterruptible stalls and blocking
+synchronize_srcu() during device teardown.
+
+> +
+> +	spin_lock(&vgdev->host_visible_lock);
+> +	if (!drm_mm_node_allocated(&vram->vram_node)) {
+> +		spin_unlock(&vgdev->host_visible_lock);
+> +		return false;
+> +	}
+> +	spin_unlock(&vgdev->host_visible_lock);
+> +
+> +	drm_vma_node_unmap(&obj->vma_node, obj->dev->anon_inode->i_mapping);
+
+[Severity: Critical]
+Does drm_vma_node_unmap() actually zap any userspace PTEs for mapped
+VRAM buffers?
+
+virtio_gpu_vram_mmap() subtracts drm_vma_node_start(&obj->vma_node)
+from vma->vm_pgoff before __mmap_new_vma() calls vma_link_file(), so
+the VMA is indexed in anon_inode->i_mapping->i_mmap at offset 0 instead
+of the fake vma_node offset.  drm_vma_node_unmap() searches at the fake
+offset and misses every DRM-fd mapping.
+
+Exported DMA-BUF mappings are also missed because they are linked into
+dma_buf->file->f_mapping rather than obj->dev->anon_inode->i_mapping.
+In addition, virtio_gpu_vram_mmap() runs io_remap_pfn_range() and drops
+obj->resv before vma_link_file() runs, allowing eviction to miss a VMA
+that is still being linked.
+
+Because the PTEs remain live when drm_mm_remove_node() returns the BAR
+range to host_visible_mm, an evicted process keeps read/write access to
+the physical PFNs after they are reassigned to another user's buffer.
+
+[Severity: High]
+Once userspace PTEs are actually zapped on eviction, will subsequent
+CPU accesses to the mapping crash the process with SIGBUS?
+
+virtio_gpu_vram_vm_ops only defines .open and .close, with .fault left
+NULL.  When userspace touches a zapped PTE on a VMA without a .fault
+handler, do_fault() returns VM_FAULT_SIGBUS.
+
+Safe eviction of mapped buffers requires either a .fault callback that
+re-charges, re-maps, and inserts PFNs on demand, or refusing to evict
+buffers with active userspace mappings.
+
+> +	virtio_gpu_cmd_unmap(vgdev, bo);
+> +
+> +	spin_lock(&vgdev->host_visible_lock);
+> +	drm_mm_remove_node(&vram->vram_node);
+> +	vram->map_state =3D STATE_INITIALIZING;
+> +	spin_unlock(&vgdev->host_visible_lock);
+
+[Severity: Critical]
+Can evicting an exported VRAM object leave active DMA-BUF mappings
+pointing at freed BAR space, and let later imports map a stale
+vram_node?
+
+virtgpu_dmabuf_ops has no .pin/.unpin callbacks or dma_buf_move_notify(),
+and virtio_gpu_vram_map_dma_buf() maps vram->vram_node.{start,size} via
+dma_map_resource() without removing the object from vram_lru.  Eviction
+then returns that BAR range to host_visible_mm while the importing
+device can still DMA to it after it is reallocated to another user.
+
+drm_mm_remove_node() also leaves vram_node.start and vram_node.size
+populated, and virtio_gpu_vram_map_dma_buf() never checks
+drm_mm_node_allocated(&vram->vram_node), so an import mapped after
+eviction will blindly create a DMA mapping to the stale BAR address.
+
+[Severity: Critical]
+Is it safe to remove vram->vram_node from host_visible_mm before the
+host has processed VIRTIO_GPU_CMD_RESOURCE_UNMAP_BLOB?
+
+virtio_gpu_cmd_unmap() only queues an asynchronous unmap without a
+completion callback, discards queue errors, and neither it nor
+virtio_gpu_dmem_reclaim() calls virtio_gpu_notify().  Unlike the free
+path, which waits for virtio_gpu_cmd_unref_cb() before calling
+drm_mm_remove_node(), eviction immediately frees the GPA window back to
+host_visible_mm while the host still maps the evicted resource there.
+
+If a second buffer allocates that recycled GPA window while its own
+map_state is still stale STATE_OK from an earlier in-flight MAP_BLOB,
+virtio_gpu_vram_mmap() skips virtio_gpu_notify() and wait_event() and
+maps the recycled GPA directly while the host still backs it with the
+evicted user's VRAM.
+
+[ ... ]
+
+> +static int virtio_gpu_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
+> +				   u64 target_bytes, void *priv)
+> +{
+> +	struct virtio_gpu_device *vgdev =3D priv;
+> +	unsigned long nr_pages =3D DIV_ROUND_UP(target_bytes, PAGE_SIZE);
+> +	unsigned int nr_to_scan =3D min_t(unsigned long, nr_pages, UINT_MAX);
+> +	unsigned long remaining =3D 0;
+> +	unsigned long freed;
+> +	int idx;
+> +
+> +	if (!drm_dev_enter(vgdev->ddev, &idx))
+> +		return -ENODEV;
+> +
+> +	freed =3D drm_gem_lru_scan(vgdev->ddev, &vgdev->vram_lru,
+> +				 nr_to_scan, &remaining,
+> +				 virtio_gpu_vram_evict);
+> +
+> +	drm_dev_exit(idx);
+> +
+> +	return freed ? 0 : -ENOSPC;
+> +}
+
+[Severity: High]
+Why does virtio_gpu_dmem_reclaim() ignore its pool argument and evict
+from the device-wide vgdev->vram_lru?
+
+Because virtio_gpu_vram_evict() never checks vram->cgroup_pool or
+dmem_cgroup_state_evict_valuable(), a constrained cgroup evicts buffers
+belonging to unrelated and dmem.min/dmem.low-protected cgroups.
+
+When set_resource_max() lowers dmem.max, returning 0 after evicting an
+unrelated cgroup's buffer looks like progress without lowering the
+target pool's usage, so set_resource_max() loops without decrementing
+retries until it drains the entire device-wide vram_lru.  Similarly,
+virtio_gpu_vram_map() can burn all 16 retries evicting other cgroups
+and still fail with -ENOSPC even when the target cgroup has evictable
+buffers later in the list.
+
+[ ... ]
+
+> @@ -168,17 +235,43 @@ static int virtio_gpu_vram_map(struct virtio_gpu_ob=
+ject *bo)
+>  	struct virtio_gpu_object_array *objs;
+>  	struct virtio_gpu_device *vgdev =3D bo->base.base.dev->dev_private;
+>  	struct virtio_gpu_object_vram *vram =3D to_virtio_gpu_vram(bo);
+> +	struct dmem_cgroup_pool_state *pool =3D NULL;
+> =20
+>  	if (!vgdev->has_host_visible)
+>  		return -EINVAL;
+> =20
+> +	if (vgdev->cg_region) {
+> +		struct dmem_cgroup_pool_state *limit =3D NULL;
+> +		unsigned int retries =3D 16;
+> +
+> +		do {
+> +			ret =3D dmem_cgroup_try_charge(vgdev->cg_region,
+> +						     bo->base.base.size,
+> +						     &pool, &limit);
+> +			if (ret !=3D -EAGAIN || !retries--)
+> +				break;
+> +
+> +			ret =3D virtio_gpu_dmem_reclaim(limit,
+> +						     bo->base.base.size,
+> +						     vgdev);
+> +			dmem_cgroup_pool_state_put(limit);
+> +			limit =3D NULL;
+> +		} while (!ret);
+
+[Severity: High]
+Should bo->base.base.size be checked against host_visible_region.len
+before passing it to dmem_cgroup_try_charge() and
+virtio_gpu_dmem_reclaim()?
+
+verify_blob() accepts arbitrary userspace sizes up to
+DRM_FILE_PAGE_OFFSET_SIZE (~8 TiB on 64-bit, ~4 GiB on 32-bit).  On
+64-bit, an impossible size triggers full-LRU eviction when dmem.max is
+set, or permanently inflates dmem.peak before drm_mm_insert_node()
+rejects it.
+
+On 32-bit, DRM_FILE_PAGE_OFFSET_SIZE exceeds PAGE_COUNTER_MAX
+(LONG_MAX), so an oversized blob can trigger eviction even with no
+cgroup limit set or wrap page_counter usage modulo 2^32 to 0, bypassing
+dmem.max and causing page_counter underflow warnings.
+
+[Severity: Medium]
+Can running up to 16 blocking reclaim passes here while holding the
+file-scope map_lock stall unrelated cgroups and virtio-gpu devices?
+
+virtio_gpu_vram_map_deferred() holds the global map_lock across the
+entire virtio_gpu_vram_map() call.  When one constrained cgroup enters
+reclaim with fence waits, drm_vma_node_unmap() TLB shootdowns, and
+ctrlq unmaps, all deferred VRAM mmap() calls across every other cgroup
+and virtio-gpu instance are serialized behind it.
+
+[ ... ]
+
+>  	ret =3D virtio_gpu_cmd_map(vgdev, objs, offset);
+>  	if (ret) {
+>  		virtio_gpu_array_put_free(objs);
+>  		goto err_remove_node;
+>  	}
+> =20
+> +	drm_gem_lru_move_tail(&vgdev->vram_lru, &bo->base.base);
+
+[Severity: High]
+Can publishing the object to vram_lru while MAP_BLOB is still in flight
+desynchronize vram->map_state on eviction and remap retries?
+
+virtio_gpu_cmd_map() attaches no fence to obj->resv and does not notify
+the host, so virtio_gpu_vram_evict() can evict the object before the
+earlier MAP_BLOB completes:
+
+CPU0 (mmap / map)                 CPU1 (reclaim / irq)
+virtio_gpu_vram_map()
+  virtio_gpu_cmd_map()
+  drm_gem_lru_move_tail()
+                                  virtio_gpu_vram_evict()
+                                    drm_mm_remove_node()
+                                    vram->map_state =3D STATE_INITIALIZING
+                                  virtio_gpu_cmd_resource_map_cb()
+                                    vram->map_state =3D STATE_OK
+virtio_gpu_vram_mmap()
+  virtio_gpu_vram_map_deferred()
+    virtio_gpu_vram_map()
+  sees stale STATE_OK             <-- maps unmapped BAR offset
+
+In addition, if virtio_gpu_vram_map_deferred() fails transiently with
+-ENOSPC, it sets vram->map_state =3D STATE_ERR (returning -EINVAL from
+virtio_gpu_vram_mmap() instead of -ENOSPC), and a later successful
+virtio_gpu_vram_map() never resets map_state to STATE_INITIALIZING,
+leaving the newly mapped and charged object stuck failing with -EINVAL.
+
+vram->map_state is also accessed inconsistently: virtio_gpu_vram_mmap()
+reads it and virtio_gpu_vram_map_deferred() writes STATE_ERR without
+holding host_visible_lock, racing with virtio_gpu_cmd_resource_map_cb().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224013529.3536=
-069-1-dbassey@redhat.com?part=3D2
+069-1-dbassey@redhat.com?part=3D3
