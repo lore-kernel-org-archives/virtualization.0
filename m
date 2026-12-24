@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115646;
-	b=5qYsZ3c5i0xWVxEEBjSRZT1xaY/tc2XIEfAheRUony7i3ktK6EPfLq50NA82OxYA9S4D
-	 fRF8XLNCxAetvUl3HJ/b0QHvx7x/BjX66NIaqo2AWFO7BHORPYDQHX4sULwajOO3tsU1C
-	 VNUAVnO70VhI1i11ZJQ9D+9GyRHLIqQKQn8DdbMhwx/mr8Fl3vQbNs3781L0Dxapzqrni
-	 DDcf+/7sMzNzCYzArm54p5nQAV3EY7sLGfCQCNZYVuFjW4FImODwxJb6wmX8eLAgjsEEF
-	 m7sE5RMG2AGfj53yNqo1zVKIHZc/sCzoua8ybr8cTTwiIxCcyJaV5MGGITuYAtG9fSA==
+	t=1798115791;
+	b=dPqF1UFK003tLCPBd1HKr/OLUszXsUITDSFxIVNsQ+9CXvFcZ9GScy8pinLeUdENaPkK
+	 /0GjY3Z68wX2zk2JC4JbDOdNs92YLoMmeUpxNhWBmEez5YrXUwZJt3b8ixZC2cHwv7yUK
+	 qnRz10HlxI4EWJeU+IQSxdP8+RTR7I56fsQCuUq9rz2qt70lcgQK8HraAGy0TjWkWNBJ6
+	 md8t6Db2eBL5z4WAdAsAH9J9vK5sP3iTWNejYeHskMsZH76f0GNiKrBemq2Wpo2y3kzkF
+	 iPCC6brHfH/3oxdiQBMw9UYkSvBxRwr7XERUlN7A7Y1HtssjhFSnB8Ycc4pioIPykBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115646;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Xp493pbbUOxFjNn+Twu6G4P3WA+tHAt5JJFb37GZnL0=;
-	b=r6SnJZw6TKwn85b6xBnmBWNe3Ps+naPwD3QqkD/Z2o4iOqGZtdE5kDvgKB/Y6S4pA7Pg
-	 WRazTHsou5MiCRa+txww0NJG1QJFr7Oz96Hb+ru39Vs2kAhzadz2kw0Vb69bt+9f2Cugn
-	 oTSJWMwTEYditPQVxUCKARhS/WqLpZn/XiOp1X/oByfxhNTnQJuC41aWMRRdYp3/irWby
-	 lJYhWS1MJJWbXH3snTTA8NzNMd/RAxe6poMLdNdg7/bThP9mnTawTh7Mdz5gMBRmK8Raz
-	 0PmW/8Ihymkv9UYC/NVo9PUA5GTm0Jj97fh/ESlBPw0GjacZ1e6Wb5s71C4awH8lIdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115791;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3saf60IlrQrRJxW2qLc2AWUQLsSLOxpq+yol0pn8YI4=;
+	b=xSrYD7YdBU4//5S8l2mXqnKZL5Kx8brPYqD/YpjP/E8Q4kjh0hJJzXj48qKg6I+kfPT+
+	 AdOLLrLTDl/PRJtisxQ1qWO9a4J128oevOwFoYdN8ebYYwFik1zx+/G0e/FrpPDD7j01b
+	 fXv/iRSn8YkKIMzH4hZPgW7M+pBkIP3l4LCpuhyjSMmml42MmDtggt6MYTTmKBplZcDiQ
+	 e/a8OIoRI27jhd845Rn6NAsGPoIrS1YZWfM8Pp17tHqU0OSi2E+kxR4U32k8mlf3lbWcC
+	 6uX1gDNQ6XRVyA3v53CD8qb4zKvKoSkSRyhRu8KaEEuWy5cxElMNCvFe90XAj1xzW6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=dSMR4s7t;
-	arc=none smtp.remote-ip=117.135.210.6
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnaiIsyG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39374606A31A
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 12:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39374606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D66606A31A
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 12:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=dSMR4s7t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Xp
-	493pbbUOxFjNn+Twu6G4P3WA+tHAt5JJFb37GZnL0=; b=dSMR4s7t1KyFcetGcR
-	8y+1ffk72GsB2cA9GJ4U0ig08eYnx72XQ9HzHPhJHjy8L5OgGQer0rlywvkGWab3
-	oYRIZjfem8C6kA/Xbznt8csqcLnwER4JelXyLoNz1BL3uagldcF9z9a6OI8ieM6B
-	9PuUgk9Aykxg2r9IW51xtsTTc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnb6sUES1rthODCg--.49092S2;
-	Thu, 24 Dec 2026 20:33:25 +0800 (CST)
-From: wangsinggg@126.com
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowang@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	wangsong <wangsong01@kylinos.cn>
-Subject: [PATCH] virtio-net: remove redundant ctx array in virtnet_find_vqs()
-Date: Thu, 24 Dec 2026 20:33:06 +0800
-Message-Id: <20261224123306.848057-1-wangsinggg@126.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnaiIsyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21C3E1F000D9;
+	Thu, 24 Dec 2026 12:36:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798115791;
+	bh=3saf60IlrQrRJxW2qLc2AWUQLsSLOxpq+yol0pn8YI4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dnaiIsyGdtmlE577wUwrdu3t6FCD7pMwHGe8CkbsU8M/Rpd3PiMXHGlZUn+KiDD6a
+	 t101vfSSz4crmAZ016rvLCSyW5b2vcHCR/ImQMm+VVaJAPWN+Muml6c4z2hVfWPrhU
+	 oWMTRMj9FriJAfs7P/Q9ivTWlncY7+y9fG/1BuHskmN+ogx4DJnj74T6H1acfx3T/f
+	 fKEn8ax84W3960jRn70nJBlzi8qiFFJcvooVQlestgnTeNve7XHjFq/NcHWJ5ukhsx
+	 00HuUbRGOIzgVWjQGeG8Un+lp8PORt2ndfCpQyM1/iTYVo6n71shwuMIaESub6xm1L
+	 +oO5PlIp1xPUA==
+Message-ID: <sashiko-outbox-287321@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] virtio-net: remove redundant ctx array in
+ virtnet_find_vqs()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: wangsinggg@126.com
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261224123306.848057-1-wangsinggg@126.com>
+References: <20261224123306.848057-1-wangsinggg@126.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -69,76 +61,24 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb6sUES1rthODCg--.49092S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr1DXFyDZw15Cw15tr47urg_yoW8CFWrpa
-	1S934xKrWDJwnrXayDGF4agF1avanFyw17GrW2vwn5Ars8JryYvFy8Kw1jvFnFyFZ3Ar1I
-	gr18t345JanF9rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jGksgUUUUU=
-X-CM-SenderInfo: 5zdqw25lqjwwa6rslhhfrp/xtbBoxVvjWstERUlvAAA3P
+Date: Thu, 24 Dec 2026 12:36:30 +0000
 
-From: wangsong <wangsong01@kylinos.cn>
+> From: wangsong <wangsong01@kylinos.cn>
+>=20
+> The ctx array is never populated or read element-wise; it is only
+> used as a non-NULL flag to decide whether to set vqs_info[].ctx for
+> the RX queues. This is a leftover from the old find_vqs API which
+> took a per-queue ctx array.
+>=20
+> Replace it with a stack bool to remove the pointless allocation, its
+> -ENOMEM failure path and the err_ctx label.
+>=20
+> No functional change intended.
+>=20
+> Signed-off-by: wangsong <wangsong01@kylinos.cn>
 
-The ctx array is never populated or read element-wise; it is only
-used as a non-NULL flag to decide whether to set vqs_info[].ctx for
-the RX queues. This is a leftover from the old find_vqs API which
-took a per-queue ctx array.
+Sashiko has reviewed this patch and found no issues.
 
-Replace it with a stack bool to remove the pointless allocation, its
--ENOMEM failure path and the err_ctx label.
-
-No functional change intended.
-
-Signed-off-by: wangsong <wangsong01@kylinos.cn>
----
- drivers/net/virtio_net.c | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index f4adcfee7..2b79dc06b 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -6409,7 +6409,7 @@ static int virtnet_find_vqs(struct virtnet_info *vi)
- 	struct virtqueue **vqs;
- 	int ret = -ENOMEM;
- 	int total_vqs;
--	bool *ctx;
-+	bool use_ctx = vi->mergeable_rx_bufs || !vi->big_packets;
- 	u16 i;
- 
- 	/* We expect 1 RX virtqueue followed by 1 TX virtqueue, followed by
-@@ -6426,13 +6426,6 @@ static int virtnet_find_vqs(struct virtnet_info *vi)
- 	vqs_info = kzalloc_objs(*vqs_info, total_vqs);
- 	if (!vqs_info)
- 		goto err_vqs_info;
--	if (vi->mergeable_rx_bufs || !vi->big_packets) {
--		ctx = kzalloc_objs(*ctx, total_vqs);
--		if (!ctx)
--			goto err_ctx;
--	} else {
--		ctx = NULL;
--	}
- 
- 	/* Parameters for control virtqueue, if any */
- 	if (vi->has_cvq) {
-@@ -6447,7 +6440,7 @@ static int virtnet_find_vqs(struct virtnet_info *vi)
- 		sprintf(vi->sq[i].name, "output.%u", i);
- 		vqs_info[rxq2vq(i)].name = vi->rq[i].name;
- 		vqs_info[txq2vq(i)].name = vi->sq[i].name;
--		if (ctx)
-+		if (use_ctx)
- 			vqs_info[rxq2vq(i)].ctx = true;
- 	}
- 
-@@ -6469,8 +6462,6 @@ static int virtnet_find_vqs(struct virtnet_info *vi)
- 	/* run here: ret == 0. */
- 
- err_find:
--	kfree(ctx);
--err_ctx:
- 	kfree(vqs_info);
- err_vqs_info:
- 	kfree(vqs);
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224123306.8480=
+57-1-wangsinggg@126.com?part=3D1
