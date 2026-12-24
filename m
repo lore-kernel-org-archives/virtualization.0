@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077162;
-	b=qTrdYyVsVBErpYFkdU1TFBQke2GrUiVHs4CFCU29vy+vSWyICSW7dFYYICDwnvSG8zeF
-	 UVkacipVrggussfD0vaIEz2Y8CTF0m1YWioZrKiK4yLp6bcO2bp7iF/r7Sry5hTOaeG91
-	 Gpfsxxtf5FVzHG8PiJmxGOj6ZIiSn82rC9WmNHxoPPDmtTBvR6yaRh2Ov8uuhkwBpuSV2
-	 234mN0exhDESN+M0zwzj0h2Odo/52IOY5eSCD4NY1XUhEk6jfwWKveIfUqQxABlq6hq65
-	 rH5WhCZzYDJ5Mnz7sC66jfTqHCD39MeB2XfDHNiw2OUKfPLjGQvUuPFoUyBH81xgfjQ==
+	t=1798091843;
+	b=MBkQLm2lzNsNe//+tKiW/ZTtVoE5BsG3cM1DGdbdPvQIYIV9s9olyAZQtkt0av7M5D+K
+	 YridiF6KsiGr7FfO8f99Sf4SSMLt2S8WCUoLSw5hVx5cK3mR16TZfb7PzsK6iotRjJPM2
+	 tXCFgK5PxVwkbGThBti3+v2a8o7nNiyq8ZnIjNERSuu8opjtwh8fLmc2rJZa6CJ6FtjIf
+	 t+0GfUArFUXVvscBEDL3sOZ5Qp8LG+h2BkQwAEv7qAwdnSYJgOlQo51b/SiryxjqqIJtK
+	 BNTAlGKTISCCmxtAC33B+DWELes+6dRvdaIEyutwt4MYu11Ld09jwWOf0xIFctlXdYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077162;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EKSOOB2/I8BZroAFaBV9QkwKfZjM+G976GuRBepcd84=;
-	b=S9WSSwIxGIHoimdCrsbANsejgaT2hsCHg/OEYv9ozgDZRbuSLoPtpc6nJcBuV74sGssi
-	 tInxPhXOiQjCUBfc4IPBHIJxPe04+p77YTibh3Lu7CK5/QopycLMedkpUvue9eLz0ztHj
-	 GN+AYtLx1mqLivTCRSV6lTYsKoWgWuSa4yPclQEThYaZxBb6IgcQkR/k54R3i0MxdaGmD
-	 8wWKvocRshPfNWFryR4HkYGRu6rnGaGkKk/1QSw/HDNNzdqDwbcH8MrVY6c/3taP6HzQB
-	 R6l1yFRaXxofU2HwVSFSEIGLqFHm83NcS1knBH66CGE01FUCv/NB6x0FOqx+iz0+bLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091843;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=t/LPVB1GqUTMwcruUjd/BJnPSnxulckeC5Y5fW5aMzU=;
+	b=wwy3u8IGFDQTuCpL9V/kPleKcqptF83atFyTW+TBhrcWY3xdAaZrCwLomuCOK3ogIGmG
+	 99KA4r5jS2HZke1qQN/Z3KSURUHS9jiXA79OeruAKZvQPmETZEiK79gqrGBte60/cBGPx
+	 SBCD16HW+gIAj6RhIitTqbDoVqagHkEA2gcqn/e+VdtE3crnL+NbxkbRHmB/umeppPWFK
+	 SNpPJPyX/OqQA9de4ssdAs5qempUWDQlNjn9hkIjQZIkBNubkvTZyMEetkqdIWjvzUrx+
+	 gruk37jF+dtYlhpnid5MLgH6l9wdihcGZ4gt2sX3R3DcoXh1OUOa9WD0k6fWgmqzBag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLzTJ7Ty;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YzWFTxvp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UaUXhIMC;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB46606A31A
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 01:52:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C2D606A333
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 05:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C2D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLzTJ7Ty
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157DF1F000D9;
-	Thu, 24 Dec 2026 01:52:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798077162;
-	bh=EKSOOB2/I8BZroAFaBV9QkwKfZjM+G976GuRBepcd84=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fLzTJ7Tyb5kS2wHtn7SxizBzuSXsycuHVwg0/LxNFCqb1cxR07NL++nWYrZPL5OVv
-	 8N2OACQtkzUTH4SiDCZyil0svwWLL/b/45vIllsj8Jmvl4qiT6KGFMAb5YEiEkZ5ld
-	 uvG6brJrzZCh7+y/bkCNDKEPSN2VUQxaNSyZKDep/sLj6ECocybq0GXJx1MQh/cDz1
-	 O+0VNpCsx8xLCFluY4gd9trGX1W7HTjBs3aZMM1k/uZ25dVPqpc/zasXI0QWeyFoPF
-	 SVv3rj3ty0ib2PseqkjYOh+9Mmd7rGA29uWKXwI68NF04cCWitrzZjfHbUKCzNlo3G
-	 Hi0UAFdH6QuCg==
-Message-ID: <sashiko-outbox-286742@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] drm/virtio: Add DMEM cgroup support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dorinda Bassey" <dbassey@redhat.com>, dri-devel@lists.freedesktop.org
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224013529.3536069-3-dbassey@redhat.com>
-References: <20261224013529.3536069-1-dbassey@redhat.com>
- <20261224013529.3536069-3-dbassey@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YzWFTxvp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UaUXhIMC
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5Slbb3367574
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 05:57:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=t/LPVB1GqUTMwcruUjd/BJ
+	nPSnxulckeC5Y5fW5aMzU=; b=YzWFTxvpIBfPWFMP6vQ2MSMYiu/g7UQabAsiis
+	HozSvlHS35D/3CCFke+CEjla0t6j1DbD49B/lE28hOxWWOR73vhk0INXcJfXytbb
+	BCiocnWqhoBk5WL1JChA9HC34MGKlcFIcsK9WBD+yxlaZojeoQeDg2yxQFwsXqRM
+	qREaXAdPDu0DIAbrvr5MpGxNRkdIOilG+cyyhtbAtfdWB7bQ99Yii0yauxk20PgY
+	P+deY9xdhuZhcfQ4UjwHjDWSdI/5eWtug5vTkSHOUFOdjJnYhyTyKyhbq8C5iMMg
+	TUJCG9k3jQxLjM1N4GM2PQvEOEP9DvtfbLwI4u8mlanDspag==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrcc0u5fr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 05:57:21 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8f2299aeab4so1383883b3a.2
+        for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 21:57:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798091841; x=1798696641; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=t/LPVB1GqUTMwcruUjd/BJnPSnxulckeC5Y5fW5aMzU=;
+        b=UaUXhIMC6Ud4ZfVilctLvBNUldZ31VQAcMT6BNGJgG1QG/j5Ct+uYYLg5pODj/QM8o
+         6wKelcwDG4tGtFuTlF/Xn6jxDKUslqirHsqT9mG2M/4N9AWQU/iZiQX9vRun/jYBJwAd
+         H7eMqoqypvIV8ApddUT0nH2LGm9lWktGQ1d+LQ1A3sWBrRfLQaJyBKlEdZ6iOp/dkBUa
+         vJXONSbxhmdf65kIGxcTRF9t+0vwEs+bmhz9Ecm+nCAnw4iV9vXmXU7n5xaRh4mr7Vei
+         sYGd5xdFSAb+Rd/AM3Dqmw4ONFJrMYTUFFJDcdTebBjqr5UEV4pM8CeYIpZV3Ru4Utdg
+         eY8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798091841; x=1798696641;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=t/LPVB1GqUTMwcruUjd/BJnPSnxulckeC5Y5fW5aMzU=;
+        b=YR7+6YOdmWKfqu0eHswT4yhfwLGSp56/iwbX/g7DeeV0nvTp8g7ZmYxsEIqaH8C2z3
+         6tcGd4t9OsIWqjvu36u4BH6ERBNm7Q1tKxAcjwtn+ShWbCmBdwa3blQjdcORpsYBchmP
+         4AwWWNnRi09YPwceEZSv9vXE+1ZQgcu13En/P6lILSPU5I5y4Ml7EAyYPppV+fGkyyuo
+         GdMNge0QEkSI97FbbGK5FbRARQ0Edbe0IecwfawZ86o6Dwq70TKKSkUoMmMMls9xgqKD
+         cPF4K9mEQOGKy/2rLBltEt4hh8arPsirSsilmEHZ+mnuXrnLIN6sFC/LoUXbH1UtZeOg
+         LmcA==
+X-Forwarded-Encrypted: i=1; AL+hErEbHYht85ICnWS1jEVbsK7uQWAQDCu5V2KUVNTyegg1JfAewTDB5kEorl91a9PRIWYsJU+dKNQTK1muYC1VgA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGoxAePdWw9amYH7qr8vOyXOuecKDBV1SuvA3jL0MbgWwTsGMI6
+	cfn/8CnrxDYU6V31DdEKfEC7cLXmy1esgnj1BkxqFHExX6gKmnV2UL6J+mzTjoB6n7S8jPCPDVy
+	FVwGrANBeCYjdvlFVuAf5Qu0IcUIw/Ojeh49kBhgsEMMorU/tQUt0/SYPLxVXpPAujNA17Q==
+X-Gm-Gg: AZFdTZetCUWpFCU4l6RBZwsMys8q2zkT6IAgw1Q1+xEWNtRZj9F2kLlHN2gscc/YAZc
+	QOUsTr76GLeRpv9Ecgv8bKc1bvNrBOECA3i6UM+LILwONjPQ9cvpeEytOfB8/KHQaQbjl5Z0wvz
+	7hUzZf4NsaPKJQCVLZnLX/0mR7z1fTJpXgAWGSPz03KsLfNcyE2Ze2QTyGK+1NPi8ggQl71yYAK
+	7cUelL0rx2Rl8mRNoie5mRd2eiIAY3oU1l7gGdbdFYLzlRansiJUTiLKoLjYNHx8Thi4d6nFW4D
+	qdGzz/6lAYuErNOBzh0qx4sCXgKl4uyEv4ICEu2HH4Euy7lGt2VVNZNF1Is7KAIalhpMePA6/xF
+	jnGtVBa9/OVde5Jc7jNSKTgy6fGGMnufZA/05aRA69qS/Q5rlqURKFq9xflGCRwGLreX/fv8MY0
+	3Zc+xVLUkPC3V4FVUqEjc=
+X-Received: by 2002:a05:6a00:4219:b0:8df:f722:c19c with SMTP id d2e1a72fcca58-8f274e0dafdmr6660149b3a.57.1798091841011;
+        Wed, 23 Dec 2026 21:57:21 -0800 (PST)
+X-Received: by 2002:a05:6a00:4219:b0:8df:f722:c19c with SMTP id d2e1a72fcca58-8f274e0dafdmr6660099b3a.57.1798091840418;
+        Wed, 23 Dec 2026 21:57:20 -0800 (PST)
+Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm12490778b3a.21.2026.12.23.21.57.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 21:57:20 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Subject: [PATCH v4 00/25] drm/msm/dcp: Add Qualcomm DCP display support
+Date: Thu, 24 Dec 2026 11:27:00 +0530
+Message-Id: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,324 +115,347 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 01:52:41 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIACy0LGsC/y2Ny64CIRAFf2XC+pIA8hjmV4yLpul28EYdYTQmx
+ n8XH8tK6tR5iEa1UBPT8BCVbqWV86mD/RsEznDakyy5szDKeG20lYc20/8MVWZc5M1KlckBhE1
+ QHkVfLZW43D/F7e7L7ZoOhOs78zMqXa79av1qYoEV5340DUTI2XtwLo1sUkiGMeTg86gdAyIoO
+ 8as1LuToJHE8/FY1mlIkTw5Y73D6INOrJTfaKushsgjZ2dC4Ji02D2fL9iiQwv1AAAA
+X-Change-ID: 20261214-jshekhar-dcp-v4-0de5aa73706c
+To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Jean-Philippe Brucker <jpb@kernel.org>,
+        Sumit Semwal <sumits@kernel.org>,
+        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Saravana Kannan <saravanak@kernel.org>,
+        Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+        virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        iommu@lists.linux.dev,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091829; l=12207;
+ i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
+ bh=l4hx+HUF1Q9ZccMJYMxPtZoG0N7wmpZpoQJvxL3Nj0k=;
+ b=PRJNwfsddZRTmrwLo6i2LC6JdnKogjEWUnH/SvpX984l3M9B9rsXFucZNPXdtqtuF9OjBs9K6
+ RDFSRFfQuH0B0oNfCW9jxa6wQLRSCVMRRiR9fZm3Xw4mKKgITUBVH8Y
+X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
+ pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXwDTpJD0u6nm1
+ OB/y1miRK76kxToZEhH23KJ2iYS0VWG2rgYrfXrW/2Coj4Zz/1BTqjAu661CkD61xupLC8dmNeg
+ DWQEtZiupXZw6RD+ZLdM7Zmlqo+DS/W52M38JILObnrfsJwXE19feA79pK46Ex/79tc19rWq4bi
+ 3C9F9df7N+Z/bLZzg5wzB+j8VWBRqfgpOlqoXhIp3ferzqbDp2e/fjpQ3OexwabjqJlJabL/5Di
+ 7OzH1jJtBhIorIUj4yH3phaHo0EkspchIze3tfPflzWRXa9HxeEqtxCjdMJKjxoCwfJU0qOSwzD
+ ANQ5aZpj51lTnQ6gFF9Ax1tGl2geZ427nznL6nK9hp+3uAk8d0oeWvXIvzJDHgeVSGBIKqTgaxs
+ 7KDRRCdQgjMEAEusQl3SDfcbHseTB3wALXlEcsEyFrqNe2w27lXLvfECFkkZkO0HtL/mKNlgrkC
+ 3VdKAQjFIdGsjUVV6Og==
+X-Proofpoint-ORIG-GUID: CRQWeB5xYCPonjc3PgrjQRLxgZllp6yq
+X-Proofpoint-GUID: CRQWeB5xYCPonjc3PgrjQRLxgZllp6yq
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfXxu1k7F1rEoai
+ v7etqClUy73IoyT0FFCbL4z4F3DoXEcNMoLb2wya6XempiOubNHCpALCFeDeDcE5DGxwxCrFiUA
+ 4cjEtpzzE0lmAGOlw+2bJZ0hroRkaYU=
+X-Authority-Analysis: v=2.4 cv=B9QsQ+tM c=1 sm=1 tr=0 ts=6b2cb441 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=20KFwNOVAAAA:8
+ a=pGLkceISAAAA:8 a=SRrdq9N9AAAA:8 a=tVI0ZWmoAAAA:8 a=QyXUC8HyAAAA:8
+ a=zd2uoN0lAAAA:8 a=tA7aZXjiAAAA:8 a=7CQSdrXTAAAA:8 a=hD80L64hAAAA:8
+ a=e5mUnYsNAAAA:8 a=KKAkSRfTAAAA:8 a=gt-p2393iOkd2VtRUM4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=-BPWgnxRz2uhmvdm1NTO:22 a=kIIFJ0VLUOy1gFZzwZHL:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+ a=Vxmtnl_E_bksehYqCbjh:22 a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 bulkscore=0 adultscore=0 malwarescore=0
+ phishscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240023
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [Critical] drm/virtio: drm_vma_node_unmap() fails to zap VRAM PTEs on
-  eviction
-- [Critical] drm/virtio: eviction breaks DMA-BUF mappings and maps stale
-  vram_node
-- [Critical] drm/virtio: eviction frees vram_node before host unmap and
-  races map_state
-- [High] drm/virtio: missing vm_ops.fault causes SIGBUS on VRAM eviction
-- [High] drm/virtio: virtio_gpu_dmem_reclaim() ignores target cgroup
-  pool
-- [High] drm/virtio: vram->map_state desync on eviction, map callback,
-  and remap retry
-- [High] drm/virtio: unvalidated blob size before dmem charge triggers
-  eviction/wrap
-- [Medium] drm/virtio: virtio_gpu_vram_free() uncharges cgroup before
-  vram_node free
-- [Medium] drm/virtio: O(N) uninterruptible fence wait per busy BO in
-  reclaim scan
-- [Medium] drm/virtio: global map_lock held across blocking dmem charge
-  and reclaim
---
+On Qualcomm platforms using the Display Co-Processor (DCP), firmware owns
+and programs the display hardware. Linux cannot directly access the display
+controller, DSI controller or PHY, display clocks, or pipeline registers.
 
-commit 77ee6b426f871c705a4bbea61661458f5932c53b
-Author: Dorinda Bassey <dbassey@redhat.com>
+This series adds a DCP display-function driver as an MSM DRM/KMS backend.
+It discovers display capabilities through HFI over VirtIO and translates
+DRM atomic operations into firmware commands, while preserving the existing
+MSM DRM device and userspace interfaces.
 
-drm/virtio: Add DMEM cgroup support
+The series adds:
 
-This commit registers the virtio-gpu host_visible VRAM region with the
-DMEM cgroup controller, tracks mapped VRAM objects on a GEM LRU, and
-adds charge, uncharge, and eviction paths.
+- HFI protocol definitions, packet helpers, command and response handling,
+  capability discovery, and asynchronous display-event processing.
+- DRM planes, CRTCs, an encoder, a DSI host and bridge, and KMS integration
+  for firmware-owned display resources.
+- HFI-based DSI mode validation, display power and session management,
+  bridge configuration, and DCS transfers.
+- A DCP VirtIO function driver that carries HFI traffic over VirtIO queues
+  and handles the display function's DMA and IOMMU requirements.
+- A DCP power provider for IPCC notifications and power-domain sequencing.
+  It creates the virtio-mmio child after power setup.
+- Device-tree bindings and Hawi device-tree support for the DCP display
+  function, framebuffer IOMMU context, and DSI connections.
 
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_vram.c b/drivers/gpu/drm/virt=
-io/virtgpu_vram.c
-> index 8b9674eac027e..94e5a62d3ff7a 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_vram.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_vram.c
+The series uses the generic virtio-mmio transport instead of a separate
+Qualcomm-specific host-transport series. The DCP power provider handles IPCC
+power notifications and power-domain sequencing before creating the
+virtio-mmio device. The DCP function driver initializes HFI, discovers
+firmware resources, and registers the display backend with MSM DRM.
 
-[ ... ]
+DCP is integrated as an MSM KMS backend rather than a separate DRM device.
+Firmware reports the available display resources and owns the display
+pipeline. Linux retains standard DRM/KMS atomic, framebuffer, bridge, and
+event handling. Firmware delivers display events over HFI, so the display
+backend does not require a host-visible display IRQ.
 
-> @@ -20,6 +21,11 @@ static void virtio_gpu_vram_free(struct drm_gem_object=
- *obj)
->  		if (unmap)
->  			virtio_gpu_cmd_unmap(vgdev, bo);
-> =20
-> +		if (vram->cgroup_pool) {
-> +			dmem_cgroup_uncharge(vram->cgroup_pool, obj->size);
-> +			vram->cgroup_pool =3D NULL;
-> +		}
-> +
->  		virtio_gpu_remove_from_restore_list(bo);
->  		virtio_gpu_cmd_unref_resource(vgdev, bo, false);
->  		virtio_gpu_notify(vgdev);
+The initial implementation supports the DSI output described below.
+Split-pipe, multirect, cursor-pipe, partial-update, DisplayPort, and
+writeback support are deferred.
 
-[Severity: Medium]
-Does uncharging vram->cgroup_pool here release cgroup quota before
-vram->vram_node is actually freed from host_visible_mm?
+Testing/Validation:
+ - Platform: Qualcomm Hawi MTP with an NT37801 DSC command-mode panel:
+ - Display console screen comes up after kernel boots.
+ - Panel initialization and DCS transfers complete successfully.
+ - Suspend/resume works.
+ - modetest -M msm-kms -s 36:#0 -v runs at 120 fps.
 
-vram->vram_node is only removed later when the host completes the unref
-and virtio_gpu_cmd_unref_cb() calls virtio_gpu_cleanup_object().  In
-that window, a concurrent virtio_gpu_vram_map() can pass
-dmem_cgroup_try_charge() and then fail in drm_mm_insert_node() with a
-spurious -ENOSPC.  Deferring dmem_cgroup_uncharge() to
-virtio_gpu_cleanup_object() alongside drm_mm_remove_node() would keep
-the two in sync.
+Device-tree topology
+====================
 
-[ ... ]
+qcom,dcp-power
+  └── virtio@N (virtio,mmio; power-domains = <&dcp>)
+        └── display-subsystem (virtio,device34)
+              ├── framebuffer IOMMU context
+              ├── port@N ──────────────────> downstream display endpoint
+              └── dsi@N ───────────────────> DSI peripheral
 
-> @@ -161,6 +167,67 @@ bool virtio_gpu_is_vram(struct virtio_gpu_object *bo)
->  	return bo->base.base.funcs =3D=3D &virtio_gpu_vram_funcs;
->  }
-> =20
-> +static bool virtio_gpu_vram_evict(struct drm_gem_object *obj)
-> +{
-> +	struct virtio_gpu_object *bo =3D gem_to_virtio_gpu_obj(obj);
-> +	struct virtio_gpu_object_vram *vram =3D to_virtio_gpu_vram(bo);
-> +	struct virtio_gpu_device *vgdev =3D obj->dev->dev_private;
-> +
-> +	if (dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP,
-> +				   false, 10) <=3D 0)
-> +		return false;
+The INTF graph endpoint connects directly to the downstream display
+endpoint. Firmware-internal paths, including the INTF-to-DSI connection,
+are discovered and managed by firmware rather than described in DT.
 
-[Severity: Medium]
-Can waiting uninterruptibly for 10 jiffies on every busy buffer stall
-reclaim when active buffers sit at the head of vgdev->vram_lru?
+Runtime architecture
+====================
 
-Buffers are only added to vram_lru at map time and never bumped on
-submission, so long-lived render targets stay at the front of the list.
-Unlike msm_gem_shrinker_scan(), there is no non-blocking pass to evict
-idle buffers first.
+Linux DRM/KMS
+  └── MSM DCP KMS backend
+        ├── planes, CRTCs, encoder, and DSI bridge
+        └── HFI command and event handling
+              │
+              │ VirtIO queues
+              ▼
+        VirtIO core / DCP function driver
+              │
+              ▼
+        generic virtio-mmio device
+              │
+              ▼
+        DCP firmware
+          ├── display pipeline and resources
+          ├── DSI controller and PHY
+          └── display clocks
 
-When set_resource_max() lowers dmem.max, it retries up to 16 times on
--ENOSPC while holding dmemcg_srcu, turning N busy buffers into up to
-170 * N jiffies of uninterruptible stalls and blocking
-synchronize_srcu() during device teardown.
+Probe and initialization
+========================
 
-> +
-> +	spin_lock(&vgdev->host_visible_lock);
-> +	if (!drm_mm_node_allocated(&vram->vram_node)) {
-> +		spin_unlock(&vgdev->host_visible_lock);
-> +		return false;
-> +	}
-> +	spin_unlock(&vgdev->host_visible_lock);
-> +
-> +	drm_vma_node_unmap(&obj->vma_node, obj->dev->anon_inode->i_mapping);
+DCP power provider initializes IPCC notification and power sequencing
+  │
+  ▼
+Provider creates the virtio-mmio child
+  │
+  ▼
+VirtIO core binds the DCP function driver
+  │
+  ▼
+Initialize HFI queues, send DEVICE_INIT, and query capabilities
+  │
+  ▼
+Register the MSM DRM/KMS backend
 
-[Severity: Critical]
-Does drm_vma_node_unmap() actually zap any userspace PTEs for mapped
-VRAM buffers?
+The VPU IOMMU series provides IOVA handling required for firmware-visible
+DMA mappings:
+https://lore.kernel.org/all/20260926-vpu_iommu_iova_handling-v5-4-0322ca5dc10c@oss.qualcomm.com/
 
-virtio_gpu_vram_mmap() subtracts drm_vma_node_start(&obj->vma_node)
-from vma->vm_pgoff before __mmap_new_vma() calls vma_link_file(), so
-the VMA is indexed in anon_inode->i_mapping->i_mmap at offset 0 instead
-of the fake vma_node offset.  drm_vma_node_unmap() searches at the fake
-offset and misses every DRM-fd mapping.
+Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+---
+Changes in v4:
+ - Use generic virtio-mmio instead of a separate Qualcomm-specific
+   host-transport series; add an in-series DCP power provider for IPCC
+   notifications, power-domain sequencing, and virtio-mmio device creation.
+ - Update the Hawi DTS with the DCP power provider, virtio-mmio device,
+   display function topology, and panel connection.
+ - Register MSM DRM private data through devres and use the exported GPU
+   component-matching helper for the DCP backend.
+ - Split the DT binding updates into separate DCP display and VirtIO-MMIO
+   patches.
 
-Exported DMA-BUF mappings are also missed because they are linked into
-dma_buf->file->f_mapping rather than obj->dev->anon_inode->i_mapping.
-In addition, virtio_gpu_vram_mmap() runs io_remap_pfn_range() and drops
-obj->resv before vma_link_file() runs, allowing eviction to miss a VMA
-that is still being linked.
+Link to v1:
+https://patch.msgid.link/20261015-jshekhar-drm-msm-dcp-v1-v1-0-48aad0fe4f72@oss.qualcomm.com
 
-Because the PTEs remain live when drm_mm_remove_node() returns the BAR
-range to host_visible_mm, an evicted process keeps read/write access to
-the physical PFNs after they are reassigned to another user's buffer.
+Link to v2:
+https://lore.kernel.org/dri-devel/20261026-jshekhar-dcp-hlos-v2-0-7cf014efdee1@oss.qualcomm.com/
 
-[Severity: High]
-Once userspace PTEs are actually zapped on eviction, will subsequent
-CPU accesses to the mapping crash the process with SIGBUS?
+Link to v3:
+https://lore.kernel.org/all/20261126-jshekhar-v3-dcp-v3-0-f1e9d7505039@oss.qualcomm.com/
 
-virtio_gpu_vram_vm_ops only defines .open and .close, with .fault left
-NULL.  When userspace touches a zapped PTE on a VMA without a .fault
-handler, do_fault() returns VM_FAULT_SIGBUS.
+To: "Michael S. Tsirkin" <mst@redhat.com>
+To: Jason Wang <jasowangio@gmail.com>
+To: Eugenio Pérez <eperezma@redhat.com>
+To: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+To: Dmitry Baryshkov <lumag@kernel.org>
+To: Abhinav Kumar <abhinav.kumar@linux.dev>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Sean Paul <sean@poorly.run>
+To: Marijn Suijten <marijn.suijten@somainline.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+To: Jean-Philippe Brucker <jpb@kernel.org>
+To: Sumit Semwal <sumits@kernel.org>
+To: Christian König <christian.koenig@amd.com>
+To: Philipp Stanner <phasta@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+To: "Joerg Roedel (AMD)" <joro@8bytes.org>
+To: Will Deacon <will@kernel.org>
+To: Robin Murphy <robin.murphy@arm.com>
+To: Saravana Kannan <saravanak@kernel.org>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: virtualization@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: iommu@lists.linux.dev
 
-Safe eviction of mapped buffers requires either a .fault callback that
-re-charges, re-maps, and inserts PFNs on demand, or refusing to evict
-buffers with active userspace mappings.
+---
+Jayant Shekhar (25):
+      virtio: Add vendor-specific device ID
+      dt-bindings: virtio: mmio: add optional power-domains and iommu-ranges
+      dt-bindings: display: msm: Add Qualcomm DCP
+      drm/msm/dcp: Add HFI packet helpers
+      drm/msm/dcp: Add HFI device definitions
+      drm/msm/dcp: Add HFI display definitions
+      drm/msm/dcp: Add HFI panel definitions
+      drm/msm/dcp: Add HFI VirtIO transport
+      drm/msm/dcp: Handle asynchronous HFI responses
+      drm/msm/dcp: Add generic HFI display commands
+      drm/msm/dcp: Add HFI DSI and panel commands
+      drm/msm/dcp: Add DCP CRTCs
+      drm/msm/dcp: Add DCP planes
+      drm/msm/dcp: Route HFI display events
+      drm/msm/dcp: Add DCP encoder
+      drm/msm/dcp: Add DCP DSI host and panel support
+      drm/msm/dcp: Integrate the DSI bridge with KMS
+      drm/msm/dcp: Register DCP display pipeline
+      drm/msm: Export GPU component matching helper
+      drm/msm: Register DRM private data through devres
+      drm/msm/dcp: Add DCP power provider
+      drm/msm/dcp: Add DCP VirtIO driver
+      drm/msm: Support KMS backends without a display IRQ
+      drm/msm: Register the DCP backend
+      arm64: dts: qcom: hawi: Add DCP support
 
-> +	virtio_gpu_cmd_unmap(vgdev, bo);
-> +
-> +	spin_lock(&vgdev->host_visible_lock);
-> +	drm_mm_remove_node(&vram->vram_node);
-> +	vram->map_state =3D STATE_INITIALIZING;
-> +	spin_unlock(&vgdev->host_visible_lock);
+ .../bindings/display/msm/qcom,dcp-power.yaml       |  115 ++
+ .../devicetree/bindings/display/msm/qcom,dcp.yaml  |  177 +++
+ Documentation/devicetree/bindings/virtio/mmio.yaml |   13 +
+ arch/arm64/boot/dts/qcom/hawi-mtp.dts              |  108 ++
+ arch/arm64/boot/dts/qcom/hawi.dtsi                 |   54 +
+ drivers/gpu/drm/msm/Kconfig                        |   25 +
+ drivers/gpu/drm/msm/Makefile                       |   21 +
+ drivers/gpu/drm/msm/dcp/dcp_crtc.c                 |  744 +++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_crtc.h                 |   87 ++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c              |  721 ++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dpu_kms.h              |   60 +
+ drivers/gpu/drm/msm/dcp/dcp_drv.c                  |  215 ++++
+ drivers/gpu/drm/msm/dcp/dcp_drv.h                  |   43 +
+ drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.c           |  978 ++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_dsi_bridge.h           |   73 ++
+ drivers/gpu/drm/msm/dcp/dcp_dsi_config.h           |   72 ++
+ drivers/gpu/drm/msm/dcp/dcp_encoder.c              |   29 +
+ drivers/gpu/drm/msm/dcp/dcp_encoder.h              |   16 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi.h                  |  263 +++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_core.c             | 1174 ++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_crtc.c             |  169 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_dsi.c              |  166 +++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_dsi_config.c       |  633 +++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_encoder.c          |   60 +
+ drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c              |  325 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c            |   63 ++
+ drivers/gpu/drm/msm/dcp/dcp_hfi_priv.h             |   47 +
+ drivers/gpu/drm/msm/dcp/dcp_plane.c                | 1042 +++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_plane.h                |   36 +
+ drivers/gpu/drm/msm/dcp/dcp_plane_state.h          |   37 +
+ drivers/gpu/drm/msm/dcp/dcp_power.c                |  358 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_power.h                |   17 +
+ drivers/gpu/drm/msm/dcp/dcp_virtio.c               |  325 ++++++
+ drivers/gpu/drm/msm/dcp/dcp_virtio.h               |   12 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_device.h  |   78 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_display.h |  105 ++
+ .../drm/msm/dcp/hfi/hfi_commands_display_events.h  |   90 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_commands_panel.h   |   27 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_common.h      |  182 +++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_device.h      |   61 +
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h     |  464 ++++++++
+ .../gpu/drm/msm/dcp/hfi/hfi_defs_display_color.h   |  247 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h       |  287 +++++
+ .../gpu/drm/msm/dcp/hfi/hfi_pack_unpack_common.h   |   79 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.c           |  106 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packer.h           |   65 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_packet.h           |   76 ++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_device.h    |  102 ++
+ .../gpu/drm/msm/dcp/hfi/hfi_properties_display.h   |  480 ++++++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_properties_panel.h |  198 ++++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c         |  157 +++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.h         |   77 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.c            |   62 ++
+ drivers/gpu/drm/msm/dcp/hfi/hfi_utils.h            |   56 +
+ drivers/gpu/drm/msm/msm_drv.c                      |   28 +-
+ drivers/gpu/drm/msm/msm_drv.h                      |   12 +
+ drivers/gpu/drm/msm/msm_kms.c                      |    2 +-
+ include/uapi/linux/virtio_ids.h                    |    1 +
+ 58 files changed, 11312 insertions(+), 8 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261214-jshekhar-dcp-v4-0de5aa73706c
+prerequisite-patch-id: eecfd66a55b8f2b7b2fc7d76d815facca0489d00
 
-[Severity: Critical]
-Can evicting an exported VRAM object leave active DMA-BUF mappings
-pointing at freed BAR space, and let later imports map a stale
-vram_node?
+Best regards,
+--  
+Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-virtgpu_dmabuf_ops has no .pin/.unpin callbacks or dma_buf_move_notify(),
-and virtio_gpu_vram_map_dma_buf() maps vram->vram_node.{start,size} via
-dma_map_resource() without removing the object from vram_lru.  Eviction
-then returns that BAR range to host_visible_mm while the importing
-device can still DMA to it after it is reallocated to another user.
-
-drm_mm_remove_node() also leaves vram_node.start and vram_node.size
-populated, and virtio_gpu_vram_map_dma_buf() never checks
-drm_mm_node_allocated(&vram->vram_node), so an import mapped after
-eviction will blindly create a DMA mapping to the stale BAR address.
-
-[Severity: Critical]
-Is it safe to remove vram->vram_node from host_visible_mm before the
-host has processed VIRTIO_GPU_CMD_RESOURCE_UNMAP_BLOB?
-
-virtio_gpu_cmd_unmap() only queues an asynchronous unmap without a
-completion callback, discards queue errors, and neither it nor
-virtio_gpu_dmem_reclaim() calls virtio_gpu_notify().  Unlike the free
-path, which waits for virtio_gpu_cmd_unref_cb() before calling
-drm_mm_remove_node(), eviction immediately frees the GPA window back to
-host_visible_mm while the host still maps the evicted resource there.
-
-If a second buffer allocates that recycled GPA window while its own
-map_state is still stale STATE_OK from an earlier in-flight MAP_BLOB,
-virtio_gpu_vram_mmap() skips virtio_gpu_notify() and wait_event() and
-maps the recycled GPA directly while the host still backs it with the
-evicted user's VRAM.
-
-[ ... ]
-
-> +static int virtio_gpu_dmem_reclaim(struct dmem_cgroup_pool_state *pool,
-> +				   u64 target_bytes, void *priv)
-> +{
-> +	struct virtio_gpu_device *vgdev =3D priv;
-> +	unsigned long nr_pages =3D DIV_ROUND_UP(target_bytes, PAGE_SIZE);
-> +	unsigned int nr_to_scan =3D min_t(unsigned long, nr_pages, UINT_MAX);
-> +	unsigned long remaining =3D 0;
-> +	unsigned long freed;
-> +	int idx;
-> +
-> +	if (!drm_dev_enter(vgdev->ddev, &idx))
-> +		return -ENODEV;
-> +
-> +	freed =3D drm_gem_lru_scan(vgdev->ddev, &vgdev->vram_lru,
-> +				 nr_to_scan, &remaining,
-> +				 virtio_gpu_vram_evict);
-> +
-> +	drm_dev_exit(idx);
-> +
-> +	return freed ? 0 : -ENOSPC;
-> +}
-
-[Severity: High]
-Why does virtio_gpu_dmem_reclaim() ignore its pool argument and evict
-from the device-wide vgdev->vram_lru?
-
-Because virtio_gpu_vram_evict() never checks vram->cgroup_pool or
-dmem_cgroup_state_evict_valuable(), a constrained cgroup evicts buffers
-belonging to unrelated and dmem.min/dmem.low-protected cgroups.
-
-When set_resource_max() lowers dmem.max, returning 0 after evicting an
-unrelated cgroup's buffer looks like progress without lowering the
-target pool's usage, so set_resource_max() loops without decrementing
-retries until it drains the entire device-wide vram_lru.  Similarly,
-virtio_gpu_vram_map() can burn all 16 retries evicting other cgroups
-and still fail with -ENOSPC even when the target cgroup has evictable
-buffers later in the list.
-
-[ ... ]
-
-> @@ -168,17 +235,43 @@ static int virtio_gpu_vram_map(struct virtio_gpu_ob=
-ject *bo)
->  	struct virtio_gpu_object_array *objs;
->  	struct virtio_gpu_device *vgdev =3D bo->base.base.dev->dev_private;
->  	struct virtio_gpu_object_vram *vram =3D to_virtio_gpu_vram(bo);
-> +	struct dmem_cgroup_pool_state *pool =3D NULL;
-> =20
->  	if (!vgdev->has_host_visible)
->  		return -EINVAL;
-> =20
-> +	if (vgdev->cg_region) {
-> +		struct dmem_cgroup_pool_state *limit =3D NULL;
-> +		unsigned int retries =3D 16;
-> +
-> +		do {
-> +			ret =3D dmem_cgroup_try_charge(vgdev->cg_region,
-> +						     bo->base.base.size,
-> +						     &pool, &limit);
-> +			if (ret !=3D -EAGAIN || !retries--)
-> +				break;
-> +
-> +			ret =3D virtio_gpu_dmem_reclaim(limit,
-> +						     bo->base.base.size,
-> +						     vgdev);
-> +			dmem_cgroup_pool_state_put(limit);
-> +			limit =3D NULL;
-> +		} while (!ret);
-
-[Severity: High]
-Should bo->base.base.size be checked against host_visible_region.len
-before passing it to dmem_cgroup_try_charge() and
-virtio_gpu_dmem_reclaim()?
-
-verify_blob() accepts arbitrary userspace sizes up to
-DRM_FILE_PAGE_OFFSET_SIZE (~8 TiB on 64-bit, ~4 GiB on 32-bit).  On
-64-bit, an impossible size triggers full-LRU eviction when dmem.max is
-set, or permanently inflates dmem.peak before drm_mm_insert_node()
-rejects it.
-
-On 32-bit, DRM_FILE_PAGE_OFFSET_SIZE exceeds PAGE_COUNTER_MAX
-(LONG_MAX), so an oversized blob can trigger eviction even with no
-cgroup limit set or wrap page_counter usage modulo 2^32 to 0, bypassing
-dmem.max and causing page_counter underflow warnings.
-
-[Severity: Medium]
-Can running up to 16 blocking reclaim passes here while holding the
-file-scope map_lock stall unrelated cgroups and virtio-gpu devices?
-
-virtio_gpu_vram_map_deferred() holds the global map_lock across the
-entire virtio_gpu_vram_map() call.  When one constrained cgroup enters
-reclaim with fence waits, drm_vma_node_unmap() TLB shootdowns, and
-ctrlq unmaps, all deferred VRAM mmap() calls across every other cgroup
-and virtio-gpu instance are serialized behind it.
-
-[ ... ]
-
->  	ret =3D virtio_gpu_cmd_map(vgdev, objs, offset);
->  	if (ret) {
->  		virtio_gpu_array_put_free(objs);
->  		goto err_remove_node;
->  	}
-> =20
-> +	drm_gem_lru_move_tail(&vgdev->vram_lru, &bo->base.base);
-
-[Severity: High]
-Can publishing the object to vram_lru while MAP_BLOB is still in flight
-desynchronize vram->map_state on eviction and remap retries?
-
-virtio_gpu_cmd_map() attaches no fence to obj->resv and does not notify
-the host, so virtio_gpu_vram_evict() can evict the object before the
-earlier MAP_BLOB completes:
-
-CPU0 (mmap / map)                 CPU1 (reclaim / irq)
-virtio_gpu_vram_map()
-  virtio_gpu_cmd_map()
-  drm_gem_lru_move_tail()
-                                  virtio_gpu_vram_evict()
-                                    drm_mm_remove_node()
-                                    vram->map_state =3D STATE_INITIALIZING
-                                  virtio_gpu_cmd_resource_map_cb()
-                                    vram->map_state =3D STATE_OK
-virtio_gpu_vram_mmap()
-  virtio_gpu_vram_map_deferred()
-    virtio_gpu_vram_map()
-  sees stale STATE_OK             <-- maps unmapped BAR offset
-
-In addition, if virtio_gpu_vram_map_deferred() fails transiently with
--ENOSPC, it sets vram->map_state =3D STATE_ERR (returning -EINVAL from
-virtio_gpu_vram_mmap() instead of -ENOSPC), and a later successful
-virtio_gpu_vram_map() never resets map_state to STATE_INITIALIZING,
-leaving the newly mapped and charged object stuck failing with -EINVAL.
-
-vram->map_state is also accessed inconsistently: virtio_gpu_vram_mmap()
-reads it and virtio_gpu_vram_map_deferred() writes STATE_ERR without
-holding host_visible_lock, racing with virtio_gpu_cmd_resource_map_cb().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224013529.3536=
-069-1-dbassey@redhat.com?part=3D3
