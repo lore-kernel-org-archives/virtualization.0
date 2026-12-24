@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798093678;
-	b=Zuu+gw+Xl8+vzWt4nIoKvFEba5jIrbOIi7HVzGG5gXTHKHu4MB9uJrhN+70KYJ9xpSsn
-	 mLIsUCZR+6KDsuxhJ3JMpPsruS5/fANNDKc7k7lyLAa/I5DqfIPiTiNI5Nxy7zGjlOJ0f
-	 B5ARfo1NfLy62H6Ky5pB06EihbT5m3JkQUqZLdX6kwMTIG8RRTPQimbPIFXGlmHzZmsh7
-	 DeRpdDLuRG2dj1wBHrRqyYv/rWfvyjhKKIoMFXkCJVDs9FQ0KMmrSGqcu5KSsgcu0kvwg
-	 VGsCDXdYbwwUqG4E72OCvFczaAhl6MC3a57erbWSIae1WU6PEwWB+X54ZZ/eIfn0LSg==
+	t=1798093847;
+	b=iTx75fJALNcqKXE/j0J9bby4BENRsPDFkKrGISJm+CKVAFI3xQKcZ+e6bwbjz2Nf4OmA
+	 fGq/AkMijm0ByDwWB4N6nnkTd47sDF9LZO6keybgLLU6aJtCWfGoEvLrqri761DN+Pc03
+	 1nZZWqu4IoGysevzSRp7jSSGoxaxIg0PHwZKDiP8NDwBz+lu6HBCE4bJT+8je8KtegqKj
+	 q6IvcO2uOUUSnx1ILUL3SG+xB5KJMt4O1kbQmZ8CNwouQg4KZsFpw24w0v7YUoXMdp670
+	 KR4SAEJ5Y7OXGRW74ZZ3f8SMdYDwJo3ws7O+4DtvzwKOnLg4cZkyfly0ez+56780ung==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798093678;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yuAnaTbwA9NkwzT4KAssNhxxnbOa4FDSTPHd4ii7R6I=;
-	b=QxIBRi3i9XeZlzGB2tpypb/mMD8/3NdYTf8gZFX4HJSAoK/NaRZn9cvcvhr9O3vFVd6L
-	 t0ATlc/DR/SMlb/FZmGz+dwEeI/v4fswFpyCx1T7n7pq/aRhrbvSq2jtOT0RVis4GJe0W
-	 fripr3t9RlEhvzguZlSBAlk10BD0OcKaaFYkiWqH+4jTbU3I2PkrjCSz6l88PhRekLs/q
-	 Paa63bAez4Ev80QthrowLf2vv1Y+j+tFt6XkiYwpMTw88pSoDlsfciPUFpzZholWYWnrW
-	 q05WW6GsQKIlfQZTtQY42T4ITvdVhwR1EJBAxBx2bnAqWHTVyEM1UW+3si1on7mVHxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798093847;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=T9Oz0T+dpymdcBhByem0Aq/yt0U4w/dwVRCCiMiIT38=;
+	b=BzOvHkAiw8+mJknm2Ki+/V4RWm6nR/WZMCKTAqGm9bdQy5yUDTaJdQa9A5iem4IhJtuc
+	 cOo5nxVQYFSSl/N8I8uTp4nnliyPDyfanRdf965WQsEPcJZ09oriDPi5DMsV8qpRk9UxE
+	 RUNDCf8ca66qfJJHu3BtgnVz6ANP7+KhAG1ITKZ0B3cCIOrRajVM09mZD2OvS1AvVRJh6
+	 hVYdYOnP/b32MovLjffFj2t1tF8RmngtdCQwMF7BduPhKYjTVxDyv9uRjPuXyd8GJbpQK
+	 6EyK8u6pixCqRE6aZ+N+Ete+jHOYyboeYuzaUTqr4YoquaylC6XKSF2oqYt8oM7LmGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VBrVI27w;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCV2k2Ah;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EEA606A333
-	for <virtualization@lists.linux.dev>; Thu, 24 Dec 2026 06:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EEA606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30F9606A31A;
+	Thu, 24 Dec 2026 06:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VBrVI27w
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c5c110dab9so1666754e87.0
-        for <virtualization@lists.linux.dev>; Wed, 23 Dec 2026 22:27:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798093676; x=1798698476; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yuAnaTbwA9NkwzT4KAssNhxxnbOa4FDSTPHd4ii7R6I=;
-        b=VBrVI27wORHKS/SUgFkJlJHMm9A4z3u7j/xVUcTrIFwRuQZBB6FByd77ILYO+j2ajI
-         ylgvYiqqUXl7sSLy7ygzGFLukIiebQ3uFXNbE0QfVSQQKeVFb3R3sG6TvYgGoW2T9+vr
-         CSQIFXEdc15GRdkHFhRHcOD/VqvPy9wPi7H9d/3vau/r95HuVOfrQlDPXjfueIa8uANf
-         4swEw4eW03WeBE9qHzajSegqqvxfFEmChuoygH4+5oxYYkBce2CTUDIHCP5kszIYV/Uh
-         3Mjl7bFVvQ3uwlsgySB7PZCNdm+nK5U+SSBj4rIyq35AlE6K/ForRfZz//xECeZswSgc
-         j3SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798093676; x=1798698476;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yuAnaTbwA9NkwzT4KAssNhxxnbOa4FDSTPHd4ii7R6I=;
-        b=j3Qfl6XFbfCYXZqXfmxD2F6ZuoqDp2cP3zSthA97vIB+5SI86IqQCd73gZapGWmeQy
-         32bEEcxaydHBdVbz1zzNBaLVhkIfTMUubCfbwYrjGGHOsM5n0FLFaQc0YwCOGt7zhf4n
-         VSSTNOB3jjvkDSGqfO90ah0hRiI/JpQHgIK+OwDCFbxEp8IrjqIdCL/zreO8HffJxzse
-         hGs0lhM5fLq63SKWDIo0gK/AewSDUv0FsZkmGqfKq5PhJbuoYCHf9qrqLciN/fXBWLjn
-         OkRmy8hnWuTl3aIQcJBK9xHaqozs/N0I9iCLi9d25ss1RkyBHNlHeZP9e5s9cgjBEW1p
-         +Gfg==
-X-Forwarded-Encrypted: i=1; AL+hErHahb9Sct9mIPhUgn8AMG435muVHxUuzv2PJqolFEjEQcKrdllfgdrSdc40a8p75XU6TiGfR2aqXLh53ZDPKw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG7Qht3CB04tgXRJkyMIqIpwJaTN1DqFzodl1Udst589fS82i2+
-	F9MzMDhvtKSlznwaLOThe1ip7TsiGZaysYSUqr3gdThhNcoOg7Z5+Z9P
-X-Gm-Gg: AZFdTZf14GkUlSGuSaxthOHvrUWVrpU3cgp8m0s4L7fIqnXp3CB9xVybjxNULX9jTeH
-	ncYNA48rnbXDFxsnUguPJIfFwnJIWGVbKGTOKG1iyJCox4m82yUFjTKtNRFuIww08ZPqOHqQ0c3
-	ghJldKNpkl+vxtc429F/aXz7R/GonDHDea2ROhvSS2Cl6Bfc5/HmeFOeXOK8OLqgEWRcje+dZzk
-	lE7EFOth5YNcuSxBUOygNBGVhuHqveb4pBUtl3ch17iBYSmitJpL9l6HdPfEvZTX1hVYtU7Kju4
-	GrToAvkiNo4KRwqJ0jHmDYL40ng2vCUdkH9BTvTRJjpGXeExKGcL35s3wxYfEHylgSrhq9jYyL1
-	ioI9o3cuDcYkbTQXVZ7dPsjGeg0YIT5sGsyc4p6COKG9ReVB8UXPhfi9nHQj2tbqX3y1sg7ev/O
-	gYV3ABT/AIUrgRFawBSJBjDcTLoJB5Uv6Emj9PRX8PPmERiRXpo6sKCXTt222D33lifWlu3NxYK
-	/rkm0L3Q4QfpOfB0ApagsJKoePJzoxVryN3/XB0nybDJBIDU7BV56hmI87FEF2L9Gu1yh+zSBz4
-	meGp9pCdcKjHZiwqjiiF3dl85b37bJLXVzeBCsXdok2ytmyR594HTTyvAq8QICQ/529V1+QpDWi
-	7vXOfblMmCvUBPM6HwLW+LQzbyCCScn2dut86P1IgY3Eo8z+x3Qttd1ga
-X-Received: by 2002:a05:6512:b94:b0:5c5:85b8:2df5 with SMTP id 2adb3069b0e04-5c5a3ae5a9bmr2004815e87.1.1798093676089;
-        Wed, 23 Dec 2026 22:27:56 -0800 (PST)
-Received: from pc ([87.110.86.243])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c583a91aa7sm2762887e87.0.2026.12.23.22.27.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 22:27:54 -0800 (PST)
-Date: Thu, 24 Dec 2026 08:27:52 +0200
-From: Janis Edvarts Lacis <janislacis06@gmail.com>
-To: Quynh Anh <quynhanhhh75@gmail.com>
-Cc: netdev@vger.kernel.org, virtualization@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, mst@redhat.com, jasowang@redhat.com, xuanzhuo@linux.alibaba.com, 
-	eperezma@redhat.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, gregkh@linuxfoundation.org
-Subject: Re: [PATCH net 2/2] virtio_net: whitelist the vq index in
- device-stats reply records
-Message-ID: <fwcxf7kmfy4fwb74thn2uhdhw4dnyzx5ashn2kbtdulc4cqwtd@qewkccbmqf45>
-References: <861d40964ccb42293ddbb2e2396cd011e311652d.1798075773.git.quynhanhhh75@gmail.com>
- <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCV2k2Ah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 208C41F000D9;
+	Thu, 24 Dec 2026 06:30:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798093847;
+	bh=T9Oz0T+dpymdcBhByem0Aq/yt0U4w/dwVRCCiMiIT38=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=RCV2k2AhcGwzTMrsdAB3x+NyNRl0WgapoVFMFyLYhRdQQROGX1+MYAoDnvX3QHKHX
+	 /h9/qHih5Ce8I4DwDWe4iHJlLmDSQizqA0qz9kUASwGILHTCgSeVT2ySFgAuUBAaJw
+	 4wfMR8DOPTqTck+kYsQBr4aqEtw22HH/DjyysOXoKJFmKYMsS8JLQrR/xBwgEosAb+
+	 tACKRzrGArdw1qg5Ll5s/kmWgvwd75ow3D/Mz1AbxKruvD89yoPkVinHh5Fz3Pfi/b
+	 /cP9KJqrgP64+bRSopCC1CmtfHSLJ9dfQCwUWR+bIcNunt3AyyN/8PDebvri8k3OF2
+	 vk0Ib5WPqVTyA==
+Message-ID: <sashiko-outbox-286937@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 17/25] drm/msm/dcp: Integrate the DSI bridge with KMS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261224-jshekhar-dcp-v4-v4-17-cc623f1deaa0@oss.qualcomm.com>
+References: <20261224-jshekhar-dcp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com>
+ <20261224-jshekhar-dcp-v4-v4-17-cc623f1deaa0@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -101,83 +61,336 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <1386b2c790650136ff995bccb2d2ef49970d6d6e.1798075773.git.quynhanhhh75@gmail.com>
+Date: Thu, 24 Dec 2026 06:30:46 +0000
 
-On 24 Dec 08:42, Quynh Anh wrote:
-> hdr->vq_index of a device-stats reply record is not checked against the
-> vqs the driver asked statistics for. vq_type() maps every even qid to an
-> RX queue and every odd qid to a TX queue without any bound by
-> curr_queue_pairs, and virtnet_fill_stats() then uses qid / 2 as the
-> queue slot in the output buffer:
-> 
-> 	offset += num_cq + num_rx * vi->curr_queue_pairs +
-> 		  num_tx * (qid / 2);
-> 	...
-> 	ctx->data[offset + i] = le64_to_cpu(*v);
-> 
-> The output buffer is sized from the requested statistics
-> (get_sset_count()), so a backend returning a record with a large
-> vq_index makes the driver write 64-bit values read back from the reply
-> far past the end of the ethtool stats buffer. With all device stat
-> classes negotiated and curr_queue_pairs = 2, the first write lands up
-> to ~3.0 MB beyond a 568-byte allocation; both the offset (vq_index up
-> to 0xffff) and the value are fully device-controlled. An unprivileged
-> guest user triggers it with "ethtool -S".
-> 
-> Only accept records for vqs the driver actually requested: 0 ..
-> 2 * curr_queue_pairs - 1, plus the control vq (max_queue_pairs * 2)
-> when control-queue statistics were requested. Records for anything else
-> end the parse, the same way a malformed record is handled by the
-> previous patch.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 941168f8b40e ("virtio_net: support device stats")
-> Signed-off-by: Quynh Anh <quynhanhhh75@gmail.com>
-> ---
->  drivers/net/virtio_net.c | 14 ++++++++++++++
->  1 file changed, 14 insertions(+)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index b2bf34a..9692950 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -5068,6 +5068,20 @@ static int __virtnet_get_hw_stats(struct virtnet_info *vi,
->  			break;
->  
->  		qid = le16_to_cpu(hdr->vq_index);
-> +
-> +		/* Ignore records for vqs we did not ask statistics for.
-> +		 * vq_type() maps every even qid to an RX queue and every odd
-> +		 * qid to a TX queue without any bound by curr_queue_pairs,
-> +		 * and virtnet_fill_stats() uses qid / 2 as the queue slot, so
-> +		 * an unvalidated vq_index writes device-controlled values past
-> +		 * the end of the output buffer, which is sized from the
-> +		 * requested statistics.
-> +		 */
-> +		if (qid >= vi->curr_queue_pairs * 2 &&
-> +		    !(ctx->bitmap[VIRTNET_Q_TYPE_CQ] &&
-> +		      qid == vi->max_queue_pairs * 2))
-> +			break;
-> +
->  		virtnet_fill_stats(vi, qid, ctx, p, false, hdr->type);
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [High] drm/msm/dcp: bridge post_disable clears session before CRTC
+  disable
+- [Medium] drm/msm/dcp: unlocked const-cast write to
+  plane->state->needs_dirtyfb
+- [Medium] drm/msm/dcp: dcp_crtc_atomic_begin() opens session on
+  non-modeset commits
+- [Medium] drm/msm/dcp: skipped drm_crtc_vblank_on() on session error
+  corrupts refcount
+- [Medium] drm/msm/dcp: per-frame session_lock in
+  dcp_crtc_atomic_begin() stalls flips
+- [Medium] drm/msm/dcp: data race on dsi_device->dsc in
+  prepare_session() and check
+- [Medium] drm/msm/dcp: unlocked session access in bridge
+  pre_enable/enable()
+- [Medium] drm/msm/dcp: unlocked dsi_device read in
+  dcp_dpu_kms_needs_dirtyfb()
+- [Low] drm/msm/dcp: stale needs_dirtyfb retained on inactive CRTC or
+  hidden planes
+- [Low] drm/msm/dcp: commit message claims bridge setup/teardown absent
+  from diff
+--
+
+commit 6c0b66b5632008101ab648321e1ce28db29a1f67
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+
+drm/msm/dcp: Integrate the DSI bridge with KMS
+
+This commit adds dcp_dpu_kms_prepare_crtc_session() and
+dcp_dpu_kms_needs_dirtyfb() to look up the DSI bridge for a CRTC and calls
+them from dcp_crtc_atomic_begin() and dcp_crtc_atomic_check().
+
+> Set up and tear down the bridge and CRTC relationship, pass panel
+> configuration through KMS, and connect bridge-backed display operations
+> to the DCP HFI commands.
+
+[Severity: Low]
+Does this commit message match what the patch actually changes?
+
+This patch only adds dcp_dpu_kms_prepare_crtc_session() and
+dcp_dpu_kms_needs_dirtyfb() along with their two call sites in dcp_crtc.c.
+Bridge setup, teardown, and connector attachment are not implemented here.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_crtc.c b/drivers/gpu/drm/msm/dcp=
+/dcp_crtc.c
+> index 8a03dca280376..07536e0cc4282 100644
+> --- a/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_crtc.c
+
+[ ... ]
+
+> @@ -149,6 +150,12 @@ static void dcp_crtc_atomic_begin(struct drm_crtc *c=
+rtc,
+>  		return;
 >  	}
->  
-> -- 
+> =20
+> +	ret =3D dcp_dpu_kms_prepare_crtc_session(dcp_kms, crtc);
+> +	if (ret) {
+> +		cstate->hfi_error =3D ret;
+> +		return;
+> +	}
+> +
+>  	if (!dcp_crtc_get_session(crtc, &session_id)) {
 
-This series seems to conflict with 
-https://lore.kernel.org/netdev/20261116092445.3391334-5-lian@is.s.u-tokyo.ac.jp/,
-Could you check whether the issues addressed in your series are 
-already covered by that series?
+[Severity: High]
+Does tearing down the bridge session in dcp_dsi_bridge_atomic_post_disable()
+turn the cleanup in dcp_crtc_atomic_disable() into dead code?
 
-About the patch itself - the comments in both patches could be 
-significantly shortened. Much of the explanation is already covered 
-by the commit message.
+In the DRM atomic helper disable sequence (disable_outputs()), bridge
+post_disable always runs before CRTC atomic_disable.  When
+dcp_dsi_bridge_atomic_post_disable() runs, it sends DISPLAY_POST_DISABLE
+and calls dcp_dsi_bridge_clear_session(), which clears
+dcp_crtc->session_valid.
 
-Per documentation (https://docs.kernel.org/process/maintainer-tip.html):
-  "Instead, comments should explain the non-obvious details and document
-  constraints"
+When dcp_crtc_atomic_disable() executes next, dcp_crtc_get_session() always
+returns false.  As a result, every CRTC disable skips zeroing bandwidth and
+core clock votes, skips sending HFI_MODE_DPMS_OFF, and causes
+drm_crtc_vblank_off() -> dcp_crtc_vblank() to fail with -ENODEV without
+deregistering HFI_EVENT_VSYNC.
 
-Best regards,
-Janis
+[Severity: Medium]
+Can calling dcp_dpu_kms_prepare_crtc_session() unconditionally in
+dcp_crtc_atomic_begin() open a half-initialized session on a non-modeset
+commit?
+
+If an earlier modeset enable failed (for example,
+dcp_dsi_bridge_atomic_enable() rolled back session_open to false),
+crtc->state->active stays true while session_open is false.  On the next
+plane-only update, dcp_crtc_atomic_begin() reopens the HFI session and
+publishes session_id, but drm_atomic_helper_commit_modeset_enables() skips
+CRTC and bridge enable callbacks because drm_atomic_crtc_needs_modeset() is
+false.
+
+Without dcp_dsi_bridge_atomic_enable() running DISPLAY_POST_ENABLE and
+registering HFI_EVENT_FRAME_SCAN_START, every subsequent frame commit stalls
+for 500 ms in dcp_crtc_wait_for_commit_done().  Should session preparation
+be gated on drm_atomic_crtc_needs_modeset()?
+
+[Severity: Medium]
+Can a dcp_dpu_kms_prepare_crtc_session() failure during modeset re-enable
+corrupt the DRM vblank refcount?
+
+After a CRTC disable, drm_crtc_vblank_off() leaves vblank->inmodeset set and
+vblank->refcount at 1.  If dcp_dpu_kms_prepare_crtc_session() fails on the
+next modeset enable, dcp_crtc->session_valid stays false and
+dcp_crtc_atomic_enable() returns early before calling drm_crtc_vblank_on().
+
+Later in msm_atomic_commit_tail(), vblank_get() ignores -EINVAL from
+drm_crtc_vblank_get(), while vblank_put() still calls drm_crtc_vblank_put()
+and decrements the inmodeset sentinel refcount to 0.  On the next successful
+modeset enable, drm_crtc_vblank_on_config() decrements vblank->refcount
+again, underflowing it to -1.
+
+[Severity: Medium]
+Does calling dcp_dpu_kms_prepare_crtc_session() before
+dcp_crtc_get_session() introduce per-frame lock contention on
+dsi_bridge->session_lock?
+
+Every active page flip and async cursor commit runs dcp_crtc_atomic_begin()
+while holding kms->commit_lock, and dcp_dsi_bridge_prepare_session()
+unconditionally acquires dsi_bridge->session_lock just to check
+session_open.  Meanwhile, dcp_dsi_host_transfer() holds session_lock across
+synchronous HFI DCS transfers with a 10-second timeout, so runtime panel
+backlight updates or ESD checks can stall frame flips.
+
+Checking dcp_crtc_get_session() first and only calling
+dcp_dpu_kms_prepare_crtc_session() when no session is open would avoid
+taking session_lock on steady-state commits.
+
+[ ... ]
+
+> @@ -573,6 +583,8 @@ static int dcp_crtc_atomic_check(struct drm_crtc *crt=
+c,
+>  	if (!crtc_state->enable || !crtc_state->active)
+>  		return 0;
+> =20
+> +	needs_dirtyfb =3D dcp_dpu_kms_needs_dirtyfb(dcp_kms, crtc);
+> +
+
+[ ... ]
+
+> @@ -595,6 +607,15 @@ static int dcp_crtc_atomic_check(struct drm_crtc *cr=
+tc,
+>  	}
+> =20
+>  	dcp_crtc_aggregate_bw(crtc_state, true);
+> +	drm_atomic_crtc_state_for_each_plane_state(plane, pstate, crtc_state) {
+> +		struct dcp_plane_state *dcp_pstate;
+> +
+> +		if (!pstate->visible)
+> +			continue;
+> +
+> +		dcp_pstate =3D to_dcp_plane_state((struct drm_plane_state *)pstate);
+> +		dcp_pstate->needs_dirtyfb =3D needs_dirtyfb;
+> +	}
+
+[Severity: Medium]
+Can casting away const on pstate here race with a concurrent atomic ioctl on
+a sibling plane and corrupt live committed plane state?
+
+When a plane attached to the CRTC is not part of the current atomic state
+(for example, during a single-plane update or CRTC property change),
+drm_atomic_crtc_state_for_each_plane_state() falls back to the live
+committed plane->state without holding plane->mutex:
+
+CPU0                                  CPU1
+dcp_crtc_atomic_check()
+  /* holds crtc->mutex only */
+                                      drm_atomic_get_plane_state()
+                                        drm_modeset_lock(&plane->mutex)
+  pstate =3D plane->state /* fallback */
+  dcp_pstate->needs_dirtyfb =3D ...
+                                        dcp_plane_atomic_duplicate_state()
+                                          ... =3D old_pstate->needs_dirtyfb
+                                          <-- data race
+
+Writing into a live committed plane->state (including during
+DRM_MODE_ATOMIC_TEST_ONLY or failed commits) also breaks the pairing between
+dcp_plane_prepare_fb() and dcp_plane_cleanup_fb(), which both pass
+pstate->needs_dirtyfb to adjust the msm_fb->dirtyfb refcount.  Computing
+needs_dirtyfb on mutable new plane states in dcp_plane_atomic_check() would
+avoid both issues.
+
+[Severity: Low]
+Can planes retain a stale needs_dirtyfb flag when the CRTC is inactive or
+the plane is clipped offscreen?
+
+dcp_plane_atomic_duplicate_state() copies needs_dirtyfb from the old plane
+state, and dcp_plane_atomic_check() never resets it.  Because
+dcp_crtc_atomic_check() returns early when !crtc_state->active and skips
+!pstate->visible planes, a plane moved from a command-mode CRTC while
+invisible or attached to an inactive CRTC keeps needs_dirtyfb =3D true.
+
+Since dcp_plane_prepare_fb() unconditionally passes pstate->needs_dirtyfb to
+msm_framebuffer_prepare(), msm_fb->dirtyfb is spuriously incremented and
+DIRTYFB ioctls trigger unnecessary synchronous commits.
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c b/drivers/gpu/drm/msm/=
+dcp/dcp_dpu_kms.c
+> index 44b1c2200aee8..61a4d85653594 100644
+> --- a/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_dpu_kms.c
+> @@ -7,6 +7,27 @@
+>  #include <drm/drm_crtc.h>
+> =20
+>  #include "dcp_dpu_kms.h"
+> +#include "dcp_dsi_bridge.h"
+> +
+> +int dcp_dpu_kms_prepare_crtc_session(struct dcp_dpu_kms *dcp_kms,
+> +				     struct drm_crtc *crtc)
+> +{
+> +	u32 i;
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
+> +		struct dcp_dsi_bridge *bridge =3D dcp_kms->dsi_bridge[i];
+> +
+> +		if (!bridge)
+> +			continue;
+> +		if (dcp_dpu_kms_get_crtc(dcp_kms, bridge->fw_display_id) !=3D crtc)
+> +			continue;
+> +
+> +		return dcp_dsi_bridge_prepare_session(bridge,
+> +						      &crtc->state->adjusted_mode);
+> +	}
+> +
+> +	return -ENODEV;
+> +}
+
+[Severity: Medium]
+Can calling dcp_dsi_bridge_prepare_session() from commit_work cause a data
+race on *dsi_bridge->dsi_device->dsc with dcp_dsi_bridge_atomic_check()?
+
+On a nonblocking modeset commit, DRM modeset locks are dropped before
+commit_work calls dcp_dsi_bridge_prepare_session(), which overwrites
+*dsi_bridge->dsi_device->dsc under session_lock.  A concurrent
+DRM_MODE_ATOMIC_TEST_ONLY or modeset check only holds DRM modeset locks:
+
+CPU0 (commit_work)                    CPU1 (atomic check)
+/* modeset locks already dropped */
+dcp_crtc_atomic_begin()
+  dcp_dpu_kms_prepare_crtc_session()
+    dcp_dsi_bridge_prepare_session()
+      lock(&dsi_bridge->session_lock)
+                                      drm_atomic_helper_check_modeset()
+                                        /* holds DRM modeset locks */
+                                        dcp_dsi_bridge_atomic_check()
+      *dsi_device->dsc =3D state->dsc
+                                          state->dsc =3D *dsi_device->dsc
+                                          <-- data race
+
+This allows a torn read of struct drm_dsc_config on DSC-capable panels,
+corrupting DSC validation or computed PPS and link-clock parameters.
+
+[Severity: Medium]
+Now that dcp_dsi_bridge_prepare_session() can set session_open =3D true, do
+dcp_dsi_bridge_atomic_pre_enable() and dcp_dsi_bridge_atomic_enable() race
+with dcp_dsi_host_transfer() by accessing session state without
+session_lock?
+
+dcp_dsi_bridge_atomic_pre_enable() reads dsi_bridge->session_open without
+session_lock, and dcp_dsi_bridge_atomic_enable() runs post-enable, event
+registration, and error-rollback teardown before acquiring session_lock:
+
+CPU0                                  CPU1
+dcp_dsi_bridge_atomic_enable()
+  /* no session_lock held */
+  dcp_hfi_display_post_enable()
+  /* on error rollback: */
+  dcp_hfi_display_disable()
+                                      dcp_dsi_host_transfer()
+                                        lock(&dsi_bridge->session_lock)
+                                        if (dsi_bridge->session_open)
+                                          dcp_hfi_dcs_transfer()
+                                          <-- races with teardown
+  dcp_hfi_display_post_disable()
+  lock(&dsi_bridge->session_lock)
+  dsi_bridge->session_open =3D false
+
+An asynchronous DCS transfer (such as a backlight update or ESD check) can
+therefore submit HFI commands on a session being concurrently post-enabled
+or torn down in firmware.
+
+[ ... ]
+
+> +bool dcp_dpu_kms_needs_dirtyfb(struct dcp_dpu_kms *dcp_kms,
+> +			       struct drm_crtc *crtc)
+> +{
+> +	u32 i;
+> +
+> +	for (i =3D 0; i < ARRAY_SIZE(dcp_kms->dsi_bridge); i++) {
+> +		struct dcp_dsi_bridge *bridge =3D dcp_kms->dsi_bridge[i];
+> +
+> +		if (!bridge ||
+> +		    dcp_dpu_kms_get_crtc(dcp_kms, bridge->fw_display_id) !=3D crtc)
+> +			continue;
+> +
+> +		return bridge->dsi_device &&
+> +			!(bridge->dsi_device->mode_flags & MIPI_DSI_MODE_VIDEO);
+> +	}
+> +
+> +	return false;
+> +}
+
+[Severity: Medium]
+Can the unlocked double read of bridge->dsi_device race with
+dcp_dsi_host_detach() and trigger a NULL pointer dereference?
+
+dcp_dsi_host_detach() calls component_del() and then clears
+dsi_bridge->dsi_device =3D NULL without holding any lock.  Because
+msm_drm_uninit() calls drm_dev_unregister() rather than drm_dev_unplug(),
+in-flight DRM_IOCTL_MODE_ATOMIC ioctls on already-open file descriptors are
+not drained:
+
+CPU0                                  CPU1
+dcp_crtc_atomic_check()
+  dcp_dpu_kms_needs_dirtyfb()
+    if (bridge->dsi_device)
+                                      dcp_dsi_host_detach()
+                                        component_del(...)
+                                          drm_dev_unregister(...)
+                                        dsi_bridge->dsi_device =3D NULL
+    bridge->dsi_device->mode_flags
+    <-- NULL pointer dereference
+
+If panel teardown also frees the mipi_dsi_device concurrently, this becomes
+a use-after-free.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-jshekhar-d=
+cp-v4-v4-0-cc623f1deaa0@oss.qualcomm.com?part=3D17
