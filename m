@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114127;
-	b=IbNnDG36HW8Qhu8gzZL53w3fzbbAUYSzZbLXazBYRWOcbS39Uas3o20ZNhTT53pAEnBc
-	 wJCDr0GQ1tAfKv0S8hTXIHPDLUx0sd2/gadC6BBRYut2K5FLmzDDutbElLxf1DwdbtBxG
-	 qXO8Rt2bfsvFYqLAFQIV04BjntwFuUPEzHoGqS3FEhJvbnqZyajSnby+xmNybv19hKLIU
-	 H3iNz9rfBnGTPJdEuQYZFqH8y39z1YGroq31eZAZLzqV1VpuHmgwY6sTNBFkJrEd6PNyp
-	 xduaYBYvohx3Ud9nv/awsvx7LfHxodyC97UId6BSjDMDNK1UV0JGjRvJniZBbGYAvow==
+	t=1798114189;
+	b=Txpt5zpEgjDmsjOLbn/0SKWG55Bvi7Rt9LPXgwD3fW/KOVFHS4XEg/z8tVHopleMS180
+	 iD4X6NccAiEGe5L6/31XNst/uxLsLjqrqfoLWCyH0sROCAEWazFNHJuGdqBWlzYFHWxoC
+	 C6SvD4DXrHW2v9T/miMqNq9YKmS0DDwlWkbHSeforc0OIlxQbxvHfmzAZIAbNNVxYDaGg
+	 x7wwG0UiiARz2h7f1qTAGOAlLg4Uj+cFfHVKB4GaP5tFBin7PpYC8M/ENWDhLOZdryOk5
+	 PQR+iqDlCh8XL4t3ucncvI8N0aiKminPB5Ih/FHbM55KzRIHguzYAkDVURFWcD1ci4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114189;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tHW5VKdeVllBiGrY0VDr6Jva7JrX+H21dbede72valo=;
-	b=nDNwNVFh6LMivNdo8z0vp9xZgehVIPGBuyvXe6u5eRe8S6O8rehsL0dKg8+TnrgAb7aN
-	 LeijhRyHg5b2FBAey2DtwUZ5ROyYSOjgZSO6wVj0chnyjxtEVNZBdeanfUSgs0JO8linu
-	 3hu3F3RO+MDM72FSFIAciTBAVuSlsy+vjAlmtbOw58W63bX7igd9OIZSrP0Km3d8RBLHP
-	 C3lUHanREjJUDTTqBRSn79QpM8N3zLCtrS8HwrEXjhj1JfrEUdHVubQOC769indbTf1E7
-	 2yRo1gez4Pf8yHJe788pGoVgoAMqIB/YSnUQoVwBC4DmebGKA6ABX9hN93boQXWrSiw==
+	bh=04fdGkDVdwgJyN8xzj8WepdICtKAZpk/KccAPciFOsY=;
+	b=Z6hF0dZQ3o04pecQbpPx1Sy05YTNXBCqHVRTQjW/uEYOAg8X7XCvcZbNBv63affvZVTx
+	 o8ZOh416Z2FLpMJwUebMgZtHZugKvMKHhNYh+KHfFXUWUp/8SQrInceBYvEpYqrn7eygU
+	 +IB0KC3ZYUQzoiOVuKuHDnzzweNuU4lGq00ana+BPLdAIFvghl0VJbi6wDd+vCgLbBnv4
+	 yjLx6H1SPQF005158swuODbGWcD/k//tfwReBrE4Crr8ZqRNQPOPxQLB0stJW9LsWvq4K
+	 4FYndg2+S8zdDLV/u6vVyv2DY5bF/1Kb/PT/sOGRPe9yUmk1X9aQyNTBF/VuGY7cmQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4bUD1ul;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC3K2pIv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E382606A31A;
-	Thu, 24 Dec 2026 12:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9AB606A31A;
+	Thu, 24 Dec 2026 12:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4bUD1ul
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89F0A1F000D9;
-	Thu, 24 Dec 2026 12:08:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OC3K2pIv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBD81F000D9;
+	Thu, 24 Dec 2026 12:09:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798114127;
-	bh=tHW5VKdeVllBiGrY0VDr6Jva7JrX+H21dbede72valo=;
+	s=k20260515; t=1798114189;
+	bh=04fdGkDVdwgJyN8xzj8WepdICtKAZpk/KccAPciFOsY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O4bUD1ulQIozJR9BUNbzj/EjzzfGx1Q69I78HusehM9pcHOHjzfpfG1JvJ9ZhjagR
-	 DeQ+6twFUE9m9tZVXEtZuXeD9wQ4d/TzVi/daOS3ckoSvgkNXR3/nXMFqjZB6/PpTy
-	 Cs9T4sGpprrLlQysREz0gS0B5N+HuY3JjBETVIq45f2r02e2wx7aQD4uYHAoM7QzZr
-	 2dZ5dT/V7mUkI6xymgxEZs0G6TJubhPBmhqzrDS6qvdZ9hVe/zFS5oyelb9A2M8H38
-	 e+VjU1fBgShYpg83AxBd872HNe5GwehW2rg/itULozPXDS+tuO3FDdbwvsF/SYtZ6/
-	 GWRO2/xAw6ktw==
-Message-ID: <sashiko-outbox-287271@kernel.org>
+	b=OC3K2pIv9tOZ9Hs59IkM2Yh+apCrEYTdeHVBFjKlFXUk6uY2QkoM1N0dVSNRUIIZv
+	 ADZxpknnuVqVovJyNb38pdohf2JzRruQXjb8Q2oi3XC18tV1MZulChtdDPKsFM8BzC
+	 bSWilYCa6M1rKTuVe8AP/OifYvCcYty4IyaNF2O9czleTr8aL/VUsgTVFnyqGWN5Y1
+	 2zVBlTtf0QuRzYjjGpXDjWL8SS2KcwqM1RS5I3qhDFkDCfJOknFsPHctqTtdtyi7l3
+	 VP+6E3b9gZ+kIZUubrFvrudY/f8JMUO1zCG42AY3x/6LyckhnIXV7m7LuldnXL4FvT
+	 9WkK0oESJJUfA==
+Message-ID: <sashiko-outbox-287278@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 4/4] iommu/of: Add support for "iommu-ranges" on a
- device node
+Subject: Re: [PATCH v9 2/4] iommu: Use resource_size_t for reserved region
+ length
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vikash Garodia" <vikash.garodia@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, devicetree@vger.kernel.org, kvm@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261224-add_iommu_ranges-v9-4-9bf2b7ef71c7@oss.qualcomm.com>
+In-Reply-To: <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
 References: <20261224-add_iommu_ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com>
- <20261224-add_iommu_ranges-v9-4-9bf2b7ef71c7@oss.qualcomm.com>
+ <20261224-add_iommu_ranges-v9-2-9bf2b7ef71c7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,114 +62,128 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:08:46 +0000
+Date: Thu, 24 Dec 2026 12:09:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] iommu/of: of_iommu_derive_resv_regions() translates IOVAs via
-  dma-ranges
-- [Medium] iommu/of: off-by-one trailing reserved region omits
-  PHYS_ADDR_MAX
-- [Medium] iommu/of: OOB read on truncated iommu-ranges in
-  of_iommu_derive_resv_regions()
+- [High] iommufd: reserved region truncation in
+  iopt_table_enforce_dev_resv_regions()
+- [Medium] iommu: 32-bit overflow in
+  iommu_create_device_direct_mappings()
+- [Low] iommu/dma: 64-bit length truncated in
+  cookie_init_hw_msi_region()
 --
 
-commit 173e127d7ba5b96fa4550209128df8025ead9eaa
+commit 81006e1df98577cd889a5c9a26500c12a50d94d5
 Author: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
 
-iommu/of: Add support for "iommu-ranges" on a device node
+iommu: Use resource_size_t for reserved region length
 
-This commit adds of_iommu_derive_resv_regions() to parse the "iommu-ranges"
-property on a device node and derive reserved IOMMU regions for all IOVA
-ranges outside of them.
-
-Link: https://lore.kernel.org/all/CAL_JsqLGOz7Fh=3DAsM+g84=3DUko10YXU4QN1bu=
-ApD3CJMkOmsebA@mail.gmail.com/
-
-> diff --git a/drivers/iommu/of_iommu.c b/drivers/iommu/of_iommu.c
-> index 6675fc900e6c2..32f91c1c8125f 100644
-> --- a/drivers/iommu/of_iommu.c
-> +++ b/drivers/iommu/of_iommu.c
-> @@ -190,6 +190,108 @@ iommu_resv_region_get_type(struct device *dev,
+This commit widens reserved region length fields and parameters from size_t
+to resource_size_t across the IOMMU, OF, and VFIO code so regions larger
+than 4GiB are not truncated on 32-bit LPAE systems.
 
 [ ... ]
 
-> +static void of_iommu_derive_resv_regions(struct device *dev, struct list=
-_head *list)
-> +{
+> diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+> index ec30e02048a58..3956f2cd15e86 100644
+> --- a/drivers/iommu/virtio-iommu.c
+> +++ b/drivers/iommu/virtio-iommu.c
+> @@ -483,7 +483,7 @@ static int viommu_add_resv_mem(struct viommu_endpoint=
+ *vdev,
+>  			       struct virtio_iommu_probe_resv_mem *mem,
+>  			       size_t len)
+>  {
+> -	size_t size;
+> +	resource_size_t size;
+>  	u64 start64, end64;
+>  	phys_addr_t start, end;
+>  	struct iommu_resv_region *region =3D NULL, *next;
+
+[Severity: Low]
+Can cookie_init_hw_msi_region() now truncate the length of an
+IOMMU_RESV_MSI region on 32-bit LPAE?
+
+With size widened to resource_size_t, viommu_add_resv_mem() accepts
+VIRTIO_IOMMU_RESV_MEM_T_MSI regions of 4GiB or larger instead of returning
+-EOVERFLOW.  iova_reserve_iommu_regions() then passes the region to
+cookie_init_hw_msi_region(), which passes 64-bit (end - start) to
+iova_align().
+
+Because iova_align() takes and returns a 32-bit size_t on 32-bit LPAE,
+(end - start) is truncated modulo 4GiB.  For a 4GiB MSI region, num_pages
+becomes 0 and cookie_init_hw_msi_region() silently skips populating
+cookie->msi_page_list while returning 0.
 
 [ ... ]
 
-> +	maps =3D of_get_property(dev->of_node, "iommu-ranges", &size);
-> +	if (!maps)
-> +		return;
-> +
-> +	end =3D maps + size / sizeof(__be32);
-> +
-> +	while (maps < end) {
-> +		phys_addr_t iova, iova_end;
-> +		resource_size_t length;
-> +
-> +		maps =3D of_translate_dma_region(dev->of_node, maps, &iova, &length);
+> diff --git a/include/linux/iommu.h b/include/linux/iommu.h
+> index ef5043752a365..1d8f9381a358e 100644
+> --- a/include/linux/iommu.h
+> +++ b/include/linux/iommu.h
+> @@ -306,7 +306,7 @@ enum iommu_resv_type {
+>  struct iommu_resv_region {
+>  	struct list_head	list;
+>  	phys_addr_t		start;
+> -	size_t			length;
+> +	resource_size_t		length;
+>  	int			prot;
+>  	enum iommu_resv_type	type;
+>  	void (*free)(struct device *dev, struct iommu_resv_region *region);
+
+[Severity: Medium]
+Can iommu_create_device_direct_mappings() now overflow map_size or truncate
+IOVAs on 32-bit LPAE?
+
+drivers/iommu/iommu.c:iommu_create_device_direct_mappings() {
+    ...
+	dma_addr_t start, end, addr;
+	size_t map_size =3D 0;
+    ...
+	if (!phys_addr) {
+		map_size +=3D pg_size;
+		continue;
+	}
+map_end:
+	if (map_size) {
+		ret =3D iommu_map(domain, addr - map_size,
+				addr - map_size, map_size,
+				entry->prot, GFP_KERNEL);
+    ...
+}
+
+On 32-bit LPAE, entry->length, start, end, and addr are 64-bit, while
+map_size remains a 32-bit size_t and iommu_map() takes a 32-bit unsigned
+long iova.  For a 4GiB IOMMU_RESV_DIRECT region, map_size wraps to 0 and
+skips mapping the region while returning 0, causing DMA faults.
+
+For a region slightly larger than 4GiB (such as start =3D 0, length =3D 4Gi=
+B +
+4KiB), map_size wraps to 4KiB and addr - map_size truncates iova to 0 while
+keeping paddr at 4GiB, programming a non-1:1 mapping.
 
 [Severity: High]
-Should this read raw address and size cells instead of calling
-of_translate_dma_region()?
+Does widening length break reserved-region enforcement in
+iopt_table_enforce_dev_resv_regions() on 32-bit LPAE?
 
-of_translate_dma_region() calls of_translate_dma_address(), which
-translates through ancestor dma-ranges into CPU physical address space.
-iommu-ranges describes device-local IOVAs rather than CPU physical
-addresses, and parent dma-ranges does not apply to IOMMU masters.
+drivers/iommu/iommufd/io_pagetable.c:iopt_table_enforce_dev_resv_regions() {
+    ...
+	rc =3D iopt_reserve_iova(iopt, resv->start,
+			       resv->length - 1 + resv->start, dev);
+    ...
+}
 
-On DTs with a windowed or offset ancestor dma-ranges (for example in
-qcom/sm8550.dtsi or mediatek/mt8186.dtsi), valid IOVAs either fail with
-OF_BAD_ADDR and abort all reservations, or get shifted so the wrong
-IOVA ranges are reserved.
+iopt_reserve_iova() takes 32-bit unsigned long start and last on 32-bit
+LPAE without skipping resv->start > ULONG_MAX or clamping last to
+ULONG_MAX.  For a 4GiB reserved region starting at 0x80000000, last
+truncates to 0x7fffffff, inserting an inverted [0x80000000, 0x7fffffff]
+node into iopt->reserved_itree.
 
-[Severity: Medium]
-Can a truncated iommu-ranges property cause an out-of-bounds read here?
-
-The loop only checks maps < end, but of_translate_dma_region() takes no
-buffer bound and unconditionally reads na + ns cells.  If fewer than
-na + ns cells remain, it reads past the end of the property buffer and
-silently adds a range built from out-of-bounds memory.
-
-A 1-to-3-byte property also truncates size / sizeof(__be32) to zero and
-is silently ignored.  Verifying that size is a non-zero multiple of
-(na + ns) * sizeof(__be32) before looping would prevent reading past
-the property.
-
-[ ... ]
-
-> +		if (pos->end >=3D PHYS_ADDR_MAX - 1)
-> +			goto exit;
-> +
-> +		if (pos->end >=3D next)
-> +			next =3D pos->end + 1;
-> +
-> +		list_del(&pos->node);
-> +		kfree(pos);
-> +	}
-> +
-> +	region =3D iommu_alloc_resv_region(next, PHYS_ADDR_MAX - next, 0,
-> +					 IOMMU_RESV_RESERVED, GFP_KERNEL);
-
-[Severity: Medium]
-Does the trailing reserved region leave PHYS_ADDR_MAX unreserved?
-
-Consumers of struct iommu_resv_region compute the inclusive end as
-start + length - 1, so length PHYS_ADDR_MAX - next ends at
-PHYS_ADDR_MAX - 1, and exiting on pos->end >=3D PHYS_ADDR_MAX - 1
-likewise skips the last byte.
-
-On IOMMUs with aperture_end equal to PHYS_ADDR_MAX, VFIO and iommufd
-then expose a bogus 1-byte usable IOVA range
-[PHYS_ADDR_MAX, PHYS_ADDR_MAX] to userspace.
-
-Using PHYS_ADDR_MAX - next + 1 (and checking pos->end =3D=3D PHYS_ADDR_MAX)
-fixes the boundary, though iommu_insert_resv_region() would also need
-to guard top_end + 1 against unsigned wraparound.
+interval_tree_span_iter_next() then emits a hole starting at last + 1
+(0x80000000), leaving the reserved range unreserved for userspace DMA.
+Should iopt_table_enforce_dev_resv_regions() skip regions with
+resv->start > ULONG_MAX and clamp last to ULONG_MAX?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-add_iommu_=
-ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com?part=3D4
+ranges-v9-0-9bf2b7ef71c7@oss.qualcomm.com?part=3D2
