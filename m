@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798197310;
-	b=UQcDg/Mr6eaLsfUwG3oXX2gNT77TzADnVYoQkzgeiAoTDG15dFhsqFQU3/IImPeB4SM/
-	 DmpR24zzXA3R5j2C1DPrw2/DHP+pT2Qb6vrN0+4a/Pjh9bsWY6REjDKEvIvjWc34FI+oa
-	 KceU+hgHteXReaWroywH795cTsLMaJswfsVnYw8thkWQzw8kXC+JTyOrGhPuNrryOcJ/8
-	 wmJHLIr4rGwLnkKFhpm32SUr8CaMyJwr+VLAZCe3ooBpz2gq2LiWQP81gQqB+fnVzedvB
-	 UGkibVNNg+GwW/5TKkzEQlvWCoQsOv0i/Sns+F/n9iMhaMvMNSrPSFRUvlt8bhay1FA==
+	t=1798218096;
+	b=08MknlbCWELBRyk+Xz1z2u6O9UrWc97S9aJZlK1o3xxDJByHYbKLbkuj4B0rfyO8fWQP
+	 cwOQiFNR+DqTwqvjiHsdYWfy+/6IqZl5CCtekJ04N08Xwz1LiCX9djxeN1tcYuYugShJT
+	 sMQ6CJTNARuyQiOb+59f+6OMsJtJl1qCnmALk5aU59/my0wet+3JE8HyIC+BBQgndCNti
+	 ADbqAv3BpF6pAqs64rtvUzB1szIFvoLvGIiEFiHGSadq3MTCKm0C4D7aP2j/qxBBZdf1O
+	 iBoOWIPISPuDm1tMHmlFddTqk+SAiqRs2XEFb//HSZ0i4YZ4eBgD4t+0vH8rkMabU4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798197310;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798218096;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2vMFlgvg+zh5FWjRmY5ZMRB4TL7DUJ+cOLbacP5dbrk=;
-	b=F+o2hzb7cy3S6it5V+UsoLAVOrnRUlv4ZSQh26zNz1ipQe/CKJxPTVxCqCZRdIK/9V7p
-	 EuOHZg2fUz7hpr+4VMEFoUhjow5Vd8qXDNQV7oRJYvm6xe6kc6XgyojO/Ve27E72M82gT
-	 WkRkSdp+g4UgC10ZoBBqcfgLgL0Na7IlGV5rTH3Itb3Y8fwiU6l+MRJ7CyJ7UroECYpzr
-	 kzgk2CRzOQ26361YUc2o4o88AsFiFGViz+iAc8zWyEbKAgN6sHFHYMy3eVPd183hnWs5Z
-	 +ersR3Ei8M3UL/FExGHzoy6WW4SryhqeTXuXUEM5cpmFl3aFvMz2FxlVNeOVlbaHs9A==
+	bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+	b=bcDSBGX5Bnjg0O2CpvBJceq6RX8V6MwmjBxOKgTssmVyJ5xdQjYFZpuVLKvS3x9vCMOj
+	 sVVWPlb84+Nw/d+6WOvD9nXJo29tjWOo5/QlQJh79SZZV2XT3fc9GSyZ18/xI6l/h/mLr
+	 wZoA+P1es8bmsiuzzmq7jbBgErMej5HQLYE4YFHsEetWdgVkctXrm7Z8wK7aNyljUZ/Di
+	 xqjdWSnzfalrD2dOymmakr/n8zeyQv1bi1aainlVHlbkjl/V+8E9bG4h2jYaTI4kDzN1y
+	 UgD267yI3501BXj93XoMRUzc6KC7HMoc16MQB1DVS6EJFdEjd+y81u5+KUv2t98hbKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=stellman-greene.com;
+	spf=pass smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ooD3ig7s;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46171606A31F;
-	Fri, 25 Dec 2026 11:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46171606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:aeaab5f2-21b0-408b-9443-5f5cebbb9efc,IP:0,U
-	RL:70,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:70
-X-CID-META: VersionHash:7db8b62,CLOUDID:c4fdbeb869314c36e7d01fa58919e9e5,BulkI
-	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
-	|99,EDM:-3|-100,IP:nil,URL:11|14|99|82|1,File:nil,RT:nil,Bulk:nil,QS:nil,B
-	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_UPP,TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1207494373; Fri, 25 Dec 2026 19:15:03 +0800
-Message-ID: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-Date: Fri, 25 Dec 2026 19:14:59 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE14606A31A
+	for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 17:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ooD3ig7s
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92651848f35so16918856d6.0
+        for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 09:01:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1798218095; x=1798822895; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+        b=ooD3ig7ss7apzYbzopONvZGGyzGzMKMuyIQv5UmCDXKHfcGc2oRoqHvnVww9cN5yfT
+         F8McClZ2hOQY48mum9YkZjtJPhJWynHOLcJOiWHoJEQgSIN7BARilkxWHQs+tykav7iO
+         BcL/frjDoDdySUtRYPSzA4UTI6oP9sZdCyp8cFg8bdHHJSBY2IbDqkRxugbiDZdrL4F7
+         xK/ZMjsjcvdEl6+htBsgLxFSkHCCayoMi27zZBfKxnHCnUvfw5WmiBd1VtA/EHMfC24x
+         4hsCJM2KGDIOd/RKPOX5SRJnE7w/96AMwF3VSwLXoGQFE8xnI1K8D59LxYYj8xwo73DK
+         NJ4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798218095; x=1798822895;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EPAUMrLSd5eewHoSv6NEzMBQlVJvlyq2yT6Az06QpCE=;
+        b=SGDqaLn/up7l2esi8Z6wcCjCd0A/6NeM0m7/RjjFm+hCvKDBzDhVzeVxL8QUIAX2Sz
+         GqCxyAXLaJPF+yaTxTXWbmgK5QtjYc4KAQuoadk3lF8yW26UjD6H/Voqt5XDofdcS6kY
+         VwcbI7gF8mFly7FmRHtAe3vdNLFFWryK/m0XUSesMoYppFvtxWgwwT5mSkNHEfrRs4c9
+         h4U8K4jGVj4hHL2NcaMxkaxASuoba5kC9mP9GmjS2j8yXKeqdXjKGuD2NBfFTdPhyJXb
+         Qxmm56frcJsMaTxZMjAGFTPharhoN8/mJmV8A61XH8tYN1MRmFWScUs5Id+Y4FP39qCI
+         SBlA==
+X-Forwarded-Encrypted: i=1; AL+hErHvmgdRuxx8uUNqY80fjkP2yYCCzKsBleJm+MokPMCNKGjSVN8NBbNWHSZ25h8Wf/MOmC302XMFXX2HrkncwA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG25KEWDaMI7f30h4a8szhwUvJDM5U5sJigQJqvdQovDJPvbxY4
+	b2P82vuZoQN3WKZmLYj6PO0TmeP6sVHojPiDqmfeGdLXsIHmgA0u/Qwn1jbdKRdSCEE=
+X-Gm-Gg: AZFdTZdecC3nv0u/I2TBqbeRR3CTJyOIy+FYvf2IXANvO6IyKhRHKr3U3ZYLoxK6PBS
+	sTL+7W2RVLeOSXGOXHxzU1jUkS8uGAQGrnJcBuKjEr+BYHIn7kUosilvfbrmaAStyr4Y1HGgrhW
+	/Xd6GqfUAJVuUILVQs7BbcpVHrEKyaIHjQRxkmBUOaHZ+3Aud3s3ywAnAB1ny64GbIJaN0/CIsO
+	q6GxjJCQYBUHm8iUBl3shQK8tez6Iy5YPGgyX7D4BOAaTMHI2oi2RqunBYFZg6i+1Um4t5GwGzo
+	IlCjenPeCaY055JXjbn8Uw23AtjQARQoTWidNuq9gvBz0qR7pvjmd4BEJWO1jCaNkpVnIkHm6C6
+	0q0JUXxQw93MzeWcvck/jl0iIF5OQ7U6AhBPZl1vueIjZ4GUmLR6NsjpsLgMGvgqKBe9M6MfX0E
+	zMSWV/1Axi0oPfezNZcmCgr1pduUH4V3IKBqZS3YzvCPgKqirbCRxXTjqJeuoMVT5CCX+sVL8mT
+	CyuI6MzabXuaS4YRuMbchPOm4laGaeOpzEpt0BToG4l3pHlP9SHzKg0hDcJcgdUS8XMJIKuMu41
+	7Rgq4oFdyKMvCT8Q7tWVToUxY+/Xx3ybOEjV5i+/JX+O/eLejU+6aHn9v7fxQvjlWjMBbW8aiNf
+	sQxpNzTcbctV+wbeONBxVBxhGhKenw/bh7iVYHrwU9p1R
+X-Received: by 2002:a05:6214:2b8b:b0:924:6ef2:3358 with SMTP id 6a1803df08f44-9249fe87ce7mr215311856d6.52.1798218095305;
+        Fri, 25 Dec 2026 09:01:35 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:6ccf:d817:a75d:c8ae])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm157105446d6.9.2026.12.25.09.01.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 09:01:35 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] vhost: reject NEXT on indirect descriptors
+Date: Fri, 25 Dec 2026 12:01:33 -0500
+Message-ID: <20261225170133.6282-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -62,116 +100,53 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
- submount unmount
-To: samridh@modal.com, Miklos Szeredi <miklos@szeredi.hu>,
- German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>
-Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
- fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Samridh,
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-On 22/12/2026 10:33, Samridh via B4 Relay wrote:
-> From: Samridh <samridh@modal.com>
-> 
-> iput() called from fuse_release_end() can Oops if the super block has
-> already been destroyed. Only the last mount of a connection waits for
-> its requests before shutdown, so release requests on virtiofs are
-> synchronous at close.
-> 
-> Readahead holds its own reference to the fuse_file, though. If the file
-> is closed while readahead is in flight, fuse_readpages_end() drops the
-> last reference and an asynchronous release is sent. Nothing waits for
-> it when a submount is unmounted. The READ reply can also arrive after
-> the unmount and fault.
-> 
-> Count the release requests holding an inode of each fuse_mount and make
-> the unmount of any mount but the last wait for them. Only connections
-> with auto_submounts can have such a mount, so only they keep the count.
-> 
-> I wrote this patch with help from an AI coding assistant (Claude Code),
-> then reviewed and tested it.
-> 
-> Fixes: bf109c64040f ("fuse: implement crossmounts")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Samridh <samridh@modal.com>
-> ---
-> Changes in v2:
-> - Count only on auto_submounts connections, so other FUSE mounts do
->   not touch the counter (Sashiko).
-> - Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
-> ---
->  fs/fuse/file.c   | 15 +++++++++++++++
->  fs/fuse/fuse_i.h |  3 +++
->  fs/fuse/inode.c  |  9 +++++++++
->  3 files changed, 27 insertions(+)
-> 
-> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-> index f20982e2aa37..2917744a1efe 100644
-> --- a/fs/fuse/file.c
-> +++ b/fs/fuse/file.c
-> @@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
->  	return ff;
->  }
->  
-> +/* Only a submount of an auto_submounts connection waits for these */
-> +static struct fuse_mount *fuse_release_mount(struct inode *inode)
-> +{
-> +	if (!inode || !get_fuse_conn(inode)->auto_submounts)
-> +		return NULL;
-> +	return get_fuse_mount(inode);
-> +}
-> +
->  static void fuse_release_end(struct fuse_args *args, int error)
->  {
->  	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
-> +	struct fuse_mount *fm = fuse_release_mount(ra->inode);
->  
->  	iput(ra->inode);
->  	kfree(ra);
-> +	if (fm && atomic_dec_and_test(&fm->num_release))
-> +		wake_up_var(&fm->num_release);
+vhost_get_vq_desc_n() follows NEXT on an indirect descriptor, so a guest
+can chain up to vq->num indirect tables with a large len, and
+get_indirect() translates each whole table.  Fail the chain if a
+descriptor has both INDIRECT and NEXT.  vhost used to accept such chains.
 
-The wakeup action is only required when a release waiter truly exists, 
-as mentioned further down.
+The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I reviewed both of them.
 
->  }
->  
->  static void fuse_file_put(struct fuse_file *ff, bool sync)
-> @@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
->  {
->  	struct fuse_conn *fc = ff->fm->fc;
->  	struct fuse_release_args *ra = &ff->args->release_args;
-> +	struct fuse_mount *fm;
->  
->  	if (fuse_is_passthrough(ff))
->  		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
-> @@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
->  	 * synchronous, so we are fine with not doing igrab() here.
->  	 */
->  	ra->inode = sync ? NULL : igrab(&fi->inode);
-> +	fm = fuse_release_mount(ra->inode);
-> +	if (fm)
-> +		atomic_inc(&fm->num_release);
+Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
+Suggested-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: reject INDIRECT|NEXT, as Stjepan Poljak and the Sashiko review
+suggested, since v1's entry count could be bypassed.
 
-If readahead or writeback still holds ff, RELEASE is deferred past
-close. Count that case so a non-last submount unmount can wait. 
-A normal close with ff->count == 1 sends RELEASE here should not
-be counted. Otherwise, every virtiofs file close will unconditionally 
-goes through this atomic variable increment and decrement flow.
+Tested on mainline a3e4404bbb72 (arm64 QEMU, KASAN, preempt=none): a
+32768-descriptor INDIRECT|NEXT chain completed before and failed after.
 
-For virtiofs, asynchronous completion paths such as readahead and writeback 
-should also be modified to call fuse_file_put synchronously.
+A reproducer is available on request.
 
-Thanks,
-Li Wang
+v1: https://lore.kernel.org/r/20261211142516.94046-1-bugs@stellman-greene.com
+
+ drivers/vhost/vhost.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index a00151932e4e..bf2f0e8e155f 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3012,6 +3012,10 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
+ 			return -EFAULT;
+ 		}
+ 		if (desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_INDIRECT)) {
++			if (unlikely(desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_NEXT))) {
++				vq_err(vq, "Indirect descriptor has NEXT flag: idx %d\n", i);
++				return -EINVAL;
++			}
+ 			ret = get_indirect(vq, iov, iov_size,
+ 					   out_num, in_num,
+ 					   log, log_num, &desc);
+-- 
+2.53.0
+
