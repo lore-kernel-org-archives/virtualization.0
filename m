@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798241154;
-	b=TcJ0D6av8E3RFCGsgPbmETlDiQGRjZNE7atedNPRmzr+kWIAEsrZN/VXd4uqLj6n4LP7
-	 94R0MXBFXoI7Hgn4sM6HoNKoZyVimWiRK3ZqdREE6yzkXNCOHQGXt57GYJh5O949WOjEs
-	 rHOupFfbZLk4g9O/FZZnLjmy3mcZrNxrCS89zUiCojAXD3dhWKAJ1cS1seD07bEVz4LEa
-	 nixf1oFgkrUxem3eavs8nzhLJISbA8dcAvxviuyX9WjFcmVbmsbI4achXfzNoqpyw47kx
-	 GJ73ZX0qbDWweOi4SQ5nJosyjzkOuBM8El+hZHJu84ckIDQz0AtGSpA9lA3GKX+Gp2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241154;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798241968;
+	b=JPvcVHkUKi/oHd/1fjR7Hdpl9RSgPggD4ii4HFgIlPKzLprcURE1pI+uRCbYJSmd7+i+
+	 uh1e0BudUdm8/bVhy+YMmNedAJkZ64zKoD5c21TMZi79EVZAsfH1xWeVxLfKW+iHitOzM
+	 UXmrW+ebn8HWs7u8JUxA80S3lFI5lS3tmObxQ+rEAa70tkC0VPwfXONCbKXg6odAhGO2s
+	 oY8rolJp96j+UBGu5T7sdA7G5OAAs8TtkPrcyTXyYSV9I0aXuRw1N1RYLWnl+3YgREF/f
+	 ds1YNa7AP9W4bCXaqb4NRVtg5oLb5tyCk4D+HhZWhhIvTyhXfirhRrvU//JaMFcDULw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241968;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-	b=CF4vwjsfvx51FdcxE45C6JbUvqaYvbKqSLhz06ltmKlO1dfDZ08xAOv8aVoYT2/vgqe0
-	 9GCjI6wmWb3VOkCbspo+x8aw/Qpb4oLM2B97qN1BK2F+2pnT+Wwxxoh/oqdJt+srr2kIM
-	 KnGVO/8TVd63NUFy1dSEOG73yZoBXKsz4jdVoTRPd5ctJwy2yogvk3lx5oogUykGbMhFn
-	 XSCXLP8ICM7pP16Xj99khhZ+ldOQgLTl94kQHbllLcCvLPEo8YxpjIg18gcNo1BuSFsKL
-	 /z/U2Ocq393lhuI6Jtmbqubd2+8ouRdMnmlVbEgR6hoNNO87IG5dpgtoVhQTYnCy2Sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b="axBJ/c1S";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HgL9hUzl7H5ZoBaV95gErolebfQvZPpMQ8C+bZ50cBA=;
+	b=s/RDEPDs9ajoNAJ4jbTOWiI5ds8EJtJWjflT9TW32+hkWWCGznDGCJWsTinZEl3zKhOQ
+	 rjtmoUAwKo3jY+nBRsAaK4UnuiIjX5SRjYQB3QWmDrqwDyCP3hvRxzj9HXoLYP6c7cnod
+	 1Guc4FH5sa8WPcLHvb3D8wkA0BrSTp+7rmx6G4wKyZYB2H/7e4Q+eVzQEQjIaB5jFJS32
+	 sD9otvBZGWMfKxNDOelUmGfT9gsmXPW7daffaBcRt8fs1omq9Xcq/bM5SXdie+26IIzxz
+	 uPZxIt0+CL4uSrYNRE0WHO+Q601C3weDuRtGNNvVzXCgGetRabNy5LI8pfAv5mCPMVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=stellman-greene.com;
+	spf=pass smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=W+ZbBrwx;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7672D606A31F
-	for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 23:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7672D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72707606A320
+	for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 23:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72707606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=axBJ/c1S
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b9217a01f6so27742767b3.0
-        for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 15:25:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798241153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i5noKOkjYOmc+CYSsFvCU+lq8BX5ckyC7NCfSEbUnWsmHDU/wJGxS5diD3Wvn7ywrP
-         ysmWrUiLBkxfOfE9EjwKhkLpcl7XVxmuVHdtFmBWYKE20kow7EATBQch3HrPuP491Lgq
-         wv0kV9cQHyvCDL6FZKw+5zFds0FlIrXmU8EWyGuwcuqclydlBABHD0ebbmabycvvzZHG
-         +kEDEevwK+NIkkxxJ6O4s1n+y4KjaUkKTMR/W+ggbnlLMos0McFz0raQ5+NENw0SYcsw
-         kGZGQTQ28Spkls6OlzCwlm645w7en/LsqTpyzjkOdjx6jzJTmOGCLJpRnL6/rIsAyDZI
-         3ASQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-        fh=aKgmitijr/v0smpxkMmblKuVyPA4z9e/7ft3CBWF5N4=;
-        b=Kma/lAnA/eGxNwXXglQ/2bNxfkRcY1JsL3mr7Ny4SMGO0jRoKkQ90OXzt4f1hqIAGp
-         lcX9j2H6cu94ctkD6ep60EAe3PC9W2tMhTuydJ9JEp3XZFcTiIIKhIc12h/mXW4whaZL
-         1PnnuV3EvFoe8hmmr5YM86DJ2Dygmexwtmp8VVsX/5ge5sD0K6bVqfz4Zhf/V8Oq+t1s
-         H+eoTeKCNt5Rvy4wAxvVJ84mS7nld3OlmzGVgcpo5RC4P0gGd+ItAXyFGaR9she7bY/6
-         2qFY1QxSNdUelxEJ0y4k9umVlBMeajwSB0GQnqIq59j+j9XiSrk0oBQPouHb4RZ4c556
-         oOZA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=W+ZbBrwx
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c71ef500aso302509585a.2
+        for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 15:39:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1798241153; x=1798845953; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=stellman-greene.com; s=google; t=1798241966; x=1798846766; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-        b=axBJ/c1S0IOtFYRzTZ9nVE7oB/afbVvIfsgkdWDKUoXaRqFB9X1delJM6ouILN30O9
-         KuQRmuFbWO2iLtuPlwZqhRiv3EwDKcy8QpmDaHzema3zr6+s8mHFJnEQBD83U3WUFfLB
-         np9pBXiQq/Vl0x75xQTCf/ld0eJxJYSijueXVpwVeS6a78OtI9YLH+sgIJ7BAks9v49i
-         4TuJbuupZahGareVcDPZlgdLtM7VFhH2ehgfau1fwbiCJxRc4BfHpAwqTy6sAgY/IM1V
-         GzL0veSYIOUaDn2ui42H47i6k/AkYFzDzrNx2L+g+w84OZsAmYlbwf3YH4pGyt5WCjey
-         ZMxQ==
+        bh=HgL9hUzl7H5ZoBaV95gErolebfQvZPpMQ8C+bZ50cBA=;
+        b=W+ZbBrwxILhpv2Kr4N6N+D39un+ABDqYljHFEftYhW8zpzafytVhZ5X/tVddc74Lgz
+         OmD4o5PmdVtHg2v8LpiGc3m86nq9kpZsun2QKvgb4GqyFuQT3F9Ug9I57hHVPo2mI92B
+         mjTewiTGeQCOs2ONQ+woicLL/+JbHkmPWNpduPzg/c0x0q5KL25qaqnPqkmknOBh1Ymk
+         Pof2w/WPG1oQNbIbjdy62V2lBQBwcmNX4W7njsWw+P9yybGlyD3wdd707/jke4rkdyJd
+         WmEAVxHDN0c209FBkJviU1N4CSQWlER1wyYJIRX8pbvOEC61uwstwIwIQU6CPl/3uilO
+         5OMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241153; x=1798845953;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EiRE57APstiFvrBaoLPdlH2UvubkQEtx8qlP/bBYpdQ=;
-        b=vrZp1LyEYDxMBbuZaNbQogX0Xq+EkJcpsR4is1VhqnuL788g0xvSvWb5KKYROVEUC5
-         aqBfp+x7Ox9S/U7FETZh7yRKVAP5CrdvWHcMxycgXr+mjftt0cCTIjJOC2V+NhSxuu57
-         fzqo/pzU8yjuu2OEPcxfx2wWKBpvNTOMzSV5h84Pb2Y3oUbeonvzwvF+Ps1RPbq4JSfN
-         lON1irXaV5FTd32ngP4SjTguFuRPrBHD8vfaNwYV7vr3+QAyfI38c/+ZR7ZkCMMmztFn
-         5S0hyrGYF59c2QZ8lgy5pUv/6Z2kJWnaE0LQsjceafLOQ77SUw7x1+O9jAUr679vhC+l
-         BK5A==
-X-Forwarded-Encrypted: i=1; AL+hErH4TQKRiY6KEZkKBplzBuXyuCa4XZC2ta1saNSQQ0LqmdjKewPRCQJfio9WqeymmB5ZOem+KsaTs3UFXpUVeQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHaASc0SO/dM8rxnATT1qwL2RlYgkiOH11uqDLKWUDYx7REyexZ
-	3o7/QDuxtbn0+Dm8+C9CG88SRSWldU6YCgc8pGb25vGRR5+uH92l9E/2Wq6aHO2sWmFQjpzKEKz
-	clQ8zrdvAhxb8Puk25buvu4PVouGBARx5iyloEMaTcw==
-X-Gm-Gg: AZFdTZcn4dvc9udhaHE7a87dYUOs3lwY/7Bg2dzF9IwCIk30csIIcqy/ZVYaVNez3br
-	NFlJUlpOxStXc93SQMGQgChmbKLo0lrpM0qX4I4Qz7x1vFos8L2GOInolpA2GNdgeP/pj1aoMjP
-	W4t45te+CYjX26GkOLdSuR7j7frEKVcCBKOkf9jOx+IJWsoxlkbvyOwGTvJ38V2v3HTRLo+N8oj
-	eUrbZ7EiAO//wtg+mBD+7NI0JtFZcodRy++kSpoRuP29a/xDW4HybqU9B/Fhc2eBGk0UtiJKc47
-	InPymAYBoAbY3sFSNbdekVpK0P0FtRNHNtHlsJEJzt4bIFo3DxWZDUmdqL3OwmIMfb1Dc/RXmB3
-	MtvQ+FY/cdgXtpUAer8nVXg3JkQb0ZL0fnWIg3Yj62x2z4zcwYxcACoIfO5vdLZ0KpQw3lR9aBs
-	GcC7Z1Fsepk9Hq96U=
-X-Received: by 2002:a05:690c:9988:b0:8b9:318f:b095 with SMTP id
- 00721157ae682-8b9318fb4e0mr29125827b3.57.1798241153366; Fri, 25 Dec 2026
- 15:25:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798241966; x=1798846766;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HgL9hUzl7H5ZoBaV95gErolebfQvZPpMQ8C+bZ50cBA=;
+        b=KN2jLUzxXAhThabWphxAgDwgkXQBmpzX6X/o1lhZ6tavKD9ihYz4ST0LFKy7MCunUw
+         s3SQn5TpIPkhoO1Pcv19lpn8A8eUxQr2QhVYqq3vUnemBQoOo7j5+CQM7JjOtfBxXztj
+         zVOxRKNTizBfktlq5xc62v5VMLSb8Zldy1BSmd2x0mm9y+Ev6DttGN85ooV9e0lqg+hB
+         csAissruVo2XZNzv+/iGqFKDDn/fgrJSEUWge0Rn1y6kyjg1moBXgBxdujPT6f9CUdFI
+         4Os0vmwTcRBfwJ/HUT670U6aLHsUIbvj6ByyDxy165wSn1ZpmnKKVCHLvdL0G0uep/+/
+         GQXg==
+X-Forwarded-Encrypted: i=1; AL+hErFFzIXagZaofXZh0BsinbuTrJfEkeVjtcjqQ13CKtZ3axDr7XUTY7ovofWD9NcjjQcZ4AsHDO5lcXZ9BVAeog==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEvl9pcKwfHEKa2pM9zkXsMctq6XiJOVdNyfZKHlBWfpOvo/bo8
+	jJukVQ7a0lauURdWwmMW4g5QwR2686lf78q6gBnsm2L3H8XZA30TTTJ0ngqvAOUjJHg=
+X-Gm-Gg: AZFdTZf7vRayLvG8WWg++3VutKamtwSrNpe9Tk2Exo3Fs6w8JclhLt+syvW3UzdVMrr
+	FYYE3jxRYueRz6Kw6Ly2cNmZsv9rKDS0XxdaRYXEQ9GJI979sb8axVtXv1aGOFCpjq+oCy06mSs
+	L0BKcv+zm3ykelrtk50CfhD635YyJgvmmzMW9gr7oowHHDRzy8wcdk8JbCfYDeDLeyM2Y2jiBYI
+	A9JzOsOFP8GI/wI3iY7qN1iQK4fdQWuBX0CF0en6zTsYiGhEipNJcOTFDLlAg/W2HQzRtLb49KX
+	fXqq6hoeIL93Q5vvUdbGoqqNQbRZDNFFWDOo1bpi44nybzruU8Wc5htvySp3xdwIdpYgclYPIys
+	fVlXwD8vCRsHQg0gdXmWo1zjQ9Y//2IFuf3rZ9LfidvMvF8j1ZBGiESWhHbboKfXRaOcKQzWRqv
+	Ndl1YShIiEOZmNc/CO5IP4VjCpD3q+QVABRfMySXTgyeOhjX9ylflX2537SIihtnfiUqps34UeC
+	/9cNf+1oAdGVNOc+piu/O+aEFrbe4eHVQ+JcY1aGMXYe8LMVTOO9jTYzN98fC880dB1VVlTElQ2
+	2uAPOpPCUyHjqBzZwwSedyJfliOhE4a/ar0ATEb0mMEPkv8v73cAO3U6p+nv9kd+QH097TEEtO7
+	w+VBUn603oQXaOMBiDFqNwfA=
+X-Received: by 2002:a05:620a:aa01:b0:954:19b4:48c9 with SMTP id af79cd13be357-9562d278f5amr1902362485a.13.1798241965885;
+        Fri, 25 Dec 2026 15:39:25 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:6ccf:d817:a75d:c8ae])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-952b4454d0fsm1501255685a.22.2026.12.25.15.39.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 15:39:25 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Konstantin Shkolnyy <kshk@linux.ibm.com>
+Subject: [PATCH v2 1/2] vhost: log all IOTLB segments of used-ring writes
+Date: Fri, 25 Dec 2026 18:39:23 -0500
+Message-ID: <20261225233924.76890-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -104,36 +101,67 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
- <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-In-Reply-To: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
-From: Fnu Samridh <samridh@modal.com>
-Date: Fri, 25 Dec 2026 18:25:42 -0500
-X-Gm-Features: Aa3M54p40hM6w2OyTGUdkRtdUWkIHrILDon8ru8BcZFvLQ7NKxPH87hgwvDoHJc
-Message-ID: <CAKyepcTKRAOWxtzyyo22DqTXFEdGCZ_AzT5-0U79caSVxMcegg@mail.gmail.com>
-Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
- submount unmount
-To: Li Wang <liwang@kylinos.cn>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, German Maglione <gmaglione@redhat.com>, 
-	Vivek Goyal <vgoyal@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
-	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>, fuse-devel@lists.linux.dev, 
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> A normal close with ff->count == 1 sends RELEASE here should not
-> be counted.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-Ah right, I missed that. Will change it in v3.
+With a device IOTLB, log_used() stores the segment count from
+translate_desc() in ret and then reuses ret for each log_write_hva()
+result. The first successful call sets ret to 0 and ends the loop, so
+when dirty logging is on and a used-ring write spans more than one
+device-IOTLB mapping, only the first segment is marked in the dirty log.
 
-> For virtiofs, asynchronous completion paths such as readahead and writeback
-> should also be modified to call fuse_file_put synchronously.
+Keep the segment count in a separate variable.
 
-I tried this but got a deadlock. The RELEASE is sent from
-virtio_fs_requests_done_work() and then waits for a reply that needs the
-same work to run. Setting may_block for those requests fixes it for me.
-Is that what you mean? If so I'll add it to v3 as a second patch.
+The issue was found by Claude Opus 5.5, Claude Sonnet 5.5 and Claude
+Haiku 5.5 running Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; I reviewed both of them.
 
-Thanks for the review
-Samridh
+Fixes: cc5e71075947 ("vhost: log dirty page correctly")
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Reviewed-by: Konstantin Shkolnyy <kshk@linux.ibm.com>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v2: add the test Eugenio asked for as patch 2; this patch's code is unchanged.
+v1: https://lore.kernel.org/r/20261211142519.94248-1-bugs@stellman-greene.com
+
+Tested with patch 2 on mainline a79543c10b20 in arm64 QEMU/HVF with
+KASAN: the split case failed without this patch and passed with it.
+
+ drivers/vhost/vhost.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index 241a2e2a6e24..2fa4e8a46a41 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -2625,17 +2625,17 @@ static int log_write_hva(struct vhost_virtqueue *vq, u64 hva, u64 len)
+ static int log_used(struct vhost_virtqueue *vq, u64 used_offset, u64 len)
+ {
+ 	struct iovec *iov = vq->log_iov;
+-	int i, ret;
++	int i, n, ret;
+ 
+ 	if (!vq->iotlb)
+ 		return log_write(vq->log_base, vq->log_addr + used_offset, len);
+ 
+-	ret = translate_desc(vq, (uintptr_t)vq->used + used_offset,
+-			     len, iov, 64, VHOST_ACCESS_WO);
+-	if (ret < 0)
+-		return ret;
++	n = translate_desc(vq, (uintptr_t)vq->used + used_offset,
++			   len, iov, 64, VHOST_ACCESS_WO);
++	if (n < 0)
++		return n;
+ 
+-	for (i = 0; i < ret; i++) {
++	for (i = 0; i < n; i++) {
+ 		ret = log_write_hva(vq,	(uintptr_t)iov[i].iov_base,
+ 				    iov[i].iov_len);
+ 		if (ret)
+-- 
+2.53.0
+
