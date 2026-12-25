@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798168905;
-	b=sDuOrYzAM8pW1CifbCwk3nHh8DCLAZ9x0TyUPqt18tdB/GZH3uHGmOahS8219bQXseC2
-	 jSDBc6Qb6h05JWwQmDHSD+eL8uRZxcKikUgzvW9qAATvGeKNIfWZ4ub9XIPa9rKPg95uG
-	 eO3eot6s6oRCLGfyO8D3Pej7N7GDP7OVe7RPF2n8hfEUqbMK+S+FtD7p/RKn/uXduNtoJ
-	 nfo8Gi8DZ4h1uerN1WMLomAst+VWAfBe126ldj6Wr7zFDmMb2KpoqEVfD9UrXN65qfhPu
-	 dafM5PlHUL2g3PVDEbWcMV92QXPSJ+X0kTHt9f0D/f+4fAA79JetlUxMKlSThJCvr1w==
+	t=1798170308;
+	b=xOtTjQ8By9/irI0Exlt3/jjLL623fcDlixrcg55p0RDAyDWrsKaWn/pwjtlC75M5xg3A
+	 3QOVEMmRxIGb63plDb8tA8g9lM7QQJ+QWoIfsT1d+wrGrzjZyo6ETyaCt77Yhvfy5aZdD
+	 j0ptpcyXaLpYiR6CBA/zWv0GpcucwxUuskX0lIz29w43qEYtlnxGqmSUTMZ70jZG+t5xk
+	 O3mvyB274k9kcSWcNb4LlngvjxScF5Mt6GCRIckHvcroyap5WxPd8n9rKmf9pOwoUUG15
+	 kUSJbZ7ISZN7rhnbkUA20A79kg2W0GYnEQZ0uhtmxUOVLlidqNSm8eoZHaqUVPBWgQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798168905;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dHzmgmeEDIHkRLStuVpIsg8t0TZVlkc/6pqZgvgJXms=;
-	b=YAPovlnjK0bsfdMoqW9cL+t4mj5PcytMFruu5OMI7LM1kWRArFzOdqYtRcYNRV+B0yvF
-	 9j3QdVkbK6pbgOvZiomjwsKOeNKo7NtZRR08h2s2vnRi8XigBDJTdaDMUZPv6GWLnOO0F
-	 LSrjZTRqgRCv0wdmxwNQU+cxb+ER/W2TJV89AUG3uOnyhbeynf+iFvk0+4wi76U5XuHPB
-	 Eh5MPFXsN+ovIolrc1i2ylUhsc3eYz8e0xah02J5KcugVkRXm1TYzB9m0Z8LF3dUhSiNZ
-	 HgzeQRFHQ9+QmjXSQ9oWfxMeTlKJZm/HOr4xTvgIuxz6N5G4aeIPEwy4r789X3SMk2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798170308;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tGpXzQoBwnWNnZtNuQvyzvEXWEkdj595vCvKCfLmSMQ=;
+	b=5ST9tX/YmAam7Xn9TaNTx4oDCxwjhNAowHek45N4bUP0yDgnpkeSapHwdNUYp/ppXkdq
+	 P6KCPIoSbeeYB1/WV1Z9NZqUDuKzeNfCuwhvRGJ8ueiH/ElV/lTdeHVBI/TS5+zzkSE+w
+	 EQn45PwroPxNsLVlnNVoJ6SFcXpnE+3ppJunjKWxgJFefeXqgJn/GTUP/7/R6Pmimr107
+	 mGigz0N/hxRdzbn7+ZJCRqXxXiovhHwps0z6PWGBRDi1KQ13TftPJ1DJi0SNVEfucRueG
+	 NnzF9nVaQGQJCDha7PoHXNBR0DDZ27czTxNdmbMBWVWXMCA8pPxAqDDgfsXdkWa+6XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UMtw0mse;
-	arc=none smtp.remote-ip=220.197.31.7
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMnxwInC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9963F606A31A
-	for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 03:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9963F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B44606A31A
+	for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 03:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=UMtw0mse
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=Date:From:To:Subject:Message-ID:MIME-Version:
-	Content-Type; bh=dHzmgmeEDIHkRLStuVpIsg8t0TZVlkc/6pqZgvgJXms=;
-	b=UMtw0msenFdqyTgTTtk2NzcNPX+s+dgwfPlrenQAXXAVd7Zk2FP0khMoaiN+Jz
-	jA9tRMO7qboAvgJF0hfxSTqNyLetak6Al74uSKfLpO4SN2LTkw2waeVD3eQbRIM6
-	4EXsQNQBrlnMYtU6N7b1DUqQGlKAOWltNpVow7OM0H9ew=
-Received: from test-pc (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PykvCgDnL8Ub4S1rwSyiFw--.52628S2;
-	Fri, 25 Dec 2026 11:21:00 +0800 (CST)
-Date: Fri, 25 Dec 2026 11:20:59 +0800
-From: wangsong <wangsinggg@126.com>
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, xuanzhuo@linux.alibaba.com, eperezma@redhat.com,
-	andrew%2Bnetdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
-	kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	wangsong01@kylinos.cn
-Subject: Re: [PATCH] virtio-net: remove redundant ctx array in
- virtnet_find_vqs()
-Message-ID: <20261225032059.kvpamybjkw62qhni@test-pc>
-References: <20261224123306.848057-1-wangsinggg@126.com>
- <OS3PR01MB10251B7384185B2849EBA61DCE726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMnxwInC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EAD51F000D9;
+	Fri, 25 Dec 2026 03:45:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798170307;
+	bh=tGpXzQoBwnWNnZtNuQvyzvEXWEkdj595vCvKCfLmSMQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KMnxwInCS9gPMPrOqgWXcgeM5HKWagVMrOVPAia1RsRxkx84BEgGsmV7Y1yhHlebV
+	 RpKJlo3ols4xCfNxYf5NbazQ8exu1hDLJzHH2YHps1thsUMZuU0LcaxkxkBvv647Vt
+	 PcUk+6LVSERxFLzO3l4yrOidIhaUaSazn5kNtei5vO0Hh6s1O1a1PFmz2mriSNDhP7
+	 Ose8AALG3JFFwyZ7EnJd/VtnACa6IfPsz1mJisD4kh3U4e7q9x7GIQPiQjkkadlONQ
+	 oFJDuTOpbTWkyFgpWUvF+mDFlRNR8lUoMO66dyVn74S+MCmyY6lham36CtLy+PbCKR
+	 9I0B07RO1kRDg==
+Message-ID: <sashiko-outbox-287870@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] virtio-net: ignore announce requests without
+ GUEST_ANNOUNCE
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mingshu Liu" <17868388227@163.com>, virtualization@lists.linux.dev
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
+References: <20261224154417.75606-1-17868388227@163.com>
+ <20261225031413.95196-1-17868388227@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -64,57 +61,31 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <OS3PR01MB10251B7384185B2849EBA61DCE726A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-X-CM-TRANSID:PykvCgDnL8Ub4S1rwSyiFw--.52628S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF1xGw17Jr4xJFWrZw4fXwb_yoW8JFWDpa
-	ySgw18Ka9rJasrXFykJFy3Zr1akws7Ary3t3yxC3Z0yry5AryY9FyUtw4Y9F95AFnYkFsa
-	qr48t343GFs7ur7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2NtxUUUUU=
-X-CM-SenderInfo: 5zdqw25lqjwwa6rslhhfrp/xtbBsBylw2st4RxZlwAA3-
+Date: Fri, 25 Dec 2026 03:45:07 +0000
 
-Hi Jiaming,
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+>=20
+> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
+> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
+> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+>=20
+> A device may use this status bit for announcement only after
+> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
+> means the device cannot use it for any other purpose.
+>=20
+> Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
+> handling is unchanged.
+>=20
+> The issue was found while testing virtio-net feature and config
+> combinations.
+>=20
+> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
+> Cc: Bin Yu <byu@xidian.edu.cn>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
 
-Thanks for the review.
+Sashiko has reviewed this patch and found no issues.
 
-On Thu, Dec 24, 2026 at 04:45:28PM +0000, Jiaming Fan wrote:
->> @@ -6409,7 +6409,7 @@ static int virtnet_find_vqs(struct virtnet_info *vi)
->>  	struct virtqueue **vqs;
->>  	int ret = -ENOMEM;
->>  	int total_vqs;
->> -	bool *ctx;
->> +	bool use_ctx = vi->mergeable_rx_bufs || !vi->big_packets;
->
->The code looks a bit odd;
->
->local variables are ordered from longest to shortest, right?
->
-
-Fixed in v2: the initializer is moved out of the declaration block.
-
->> @@ -6447,7 +6440,7 @@ static int virtnet_find_vqs(struct virtnet_info *vi)
->>  		sprintf(vi->sq[i].name, "output.%u", i);
->>  		vqs_info[rxq2vq(i)].name = vi->rq[i].name;
->>  		vqs_info[txq2vq(i)].name = vi->sq[i].name;
->> -		if (ctx)
->> +		if (use_ctx)
->>  			vqs_info[rxq2vq(i)].ctx = true;
->can we modify it like this ?
->
->vqs_info[rxq2vq(i)].ctx = vi->mergeable_rx_bufs || !vi->big_packets;
->
->This doesn't even require local var :)
->
->Reviewed-by: Jiaming <fan.jiaming@hotmail.com>
->>  	}
-
-I did remove the if and assign directly, but kept the local bool:
-inlining the condition would exceed 80 columns and re-evaluate it on
-each loop iteration. I also kept the name "ctx" rather than "use_ctx"
-to keep the diff minimal and consistent with the .ctx member of struct
-virtqueue_info.
-
-Thanks,
-wangsong
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225031413.9519=
+6-1-17868388227@163.com?part=3D1
