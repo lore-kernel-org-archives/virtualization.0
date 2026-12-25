@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798193377;
-	b=A0jeXb0FctWVCKYOfZSYlTC5LIcj4CZeq7YNcU3lWp6rPOLnUvPPBM9Dgjlxzt2geElD
-	 asT4UZv/0Y/zMNzJFIMCcMY6pMTQGqIQrBVT2gK9v/sSOD9gUquaHJZuLuQ3RazhrHsuO
-	 W0dFt3sYsqzEuV5sapeaJBrHcFLodHGur3683AiWEUJHO6hhg9PW08ANm1HMywwctwbAz
-	 QXeT5zEQqvoIe4MMNFWO9dMATx9g5WxYog8tJWwmArp7mbs8LlTMut/z7ezqGTUv0J85H
-	 TlfpCeMTCS9N7pEpTIrAQyFxzvql2GjBtOqqze9BuudXneQysAxwfrZYdzeJDw9F9SA==
+	t=1798197310;
+	b=UQcDg/Mr6eaLsfUwG3oXX2gNT77TzADnVYoQkzgeiAoTDG15dFhsqFQU3/IImPeB4SM/
+	 DmpR24zzXA3R5j2C1DPrw2/DHP+pT2Qb6vrN0+4a/Pjh9bsWY6REjDKEvIvjWc34FI+oa
+	 KceU+hgHteXReaWroywH795cTsLMaJswfsVnYw8thkWQzw8kXC+JTyOrGhPuNrryOcJ/8
+	 wmJHLIr4rGwLnkKFhpm32SUr8CaMyJwr+VLAZCe3ooBpz2gq2LiWQP81gQqB+fnVzedvB
+	 UGkibVNNg+GwW/5TKkzEQlvWCoQsOv0i/Sns+F/n9iMhaMvMNSrPSFRUvlt8bhay1FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798193377;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Disposition;
-	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-	b=Yi9Wru7VMi1KCyOurWKF2P6z4BfSghV5/kv0YFjAL5WekkrMDj4HNyf3EsPi4lcRl3wd
-	 Pvi+RAdEZ9R3fYUjdzZ/iFiwhrlIz6I4hOtWmaKidn6XDDb+iDoIc434lU5v4tV0MaUgn
-	 siioJdtGvl9D1Hvud1kbQ21B6z+ogTkpGH9l5iw/5cA7DZNUTs+RA1qM3LL1pp6ufM/NZ
-	 StNvH4OIq3GQNUqLzkmCgUisuP8qWmQ6gcjjaHObaC6SCKR3g/f+SnaE5myi3iLByJJg5
-	 B+LtbaVKZ/VjqMba+KGH8ldze1WrvrzXJWXiqcOphL+NyZ+YKLrhKuWz+MFxouf4jeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798197310;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2vMFlgvg+zh5FWjRmY5ZMRB4TL7DUJ+cOLbacP5dbrk=;
+	b=F+o2hzb7cy3S6it5V+UsoLAVOrnRUlv4ZSQh26zNz1ipQe/CKJxPTVxCqCZRdIK/9V7p
+	 EuOHZg2fUz7hpr+4VMEFoUhjow5Vd8qXDNQV7oRJYvm6xe6kc6XgyojO/Ve27E72M82gT
+	 WkRkSdp+g4UgC10ZoBBqcfgLgL0Na7IlGV5rTH3Itb3Y8fwiU6l+MRJ7CyJ7UroECYpzr
+	 kzgk2CRzOQ26361YUc2o4o88AsFiFGViz+iAc8zWyEbKAgN6sHFHYMy3eVPd183hnWs5Z
+	 +ersR3Ei8M3UL/FExGHzoy6WW4SryhqeTXuXUEM5cpmFl3aFvMz2FxlVNeOVlbaHs9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iukAm+G4;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71A9606A321
-	for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 10:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71A9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iukAm+G4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798193376;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-	b=iukAm+G43nPZnzvodsNPIB41SVkAGQmm0nSHB3M5qiDiwVTDBhuaQNHQ76UOUimO7l479i
-	vCJ3A73AlTvSCHfj9so8iLFSkiCGMCZEG4iKsAAK9F26frtupiZmOBtxZiax7yTxcMexZa
-	dI+E9H+/LBLTN1QY5RUrNCjJpnlmqXM=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-517-i8z-nl_QNTy4ByV7Hxc8SQ-1; Fri, 25 Dec 2026 10:09:34 +0000
-X-MC-Unique: i8z-nl_QNTy4ByV7Hxc8SQ-1
-X-Mimecast-MFC-AGG-ID: i8z-nl_QNTy4ByV7Hxc8SQ_1798193373
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so46996185e9.3
-        for <virtualization@lists.linux.dev>; Fri, 25 Dec 2026 02:09:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798193373; x=1798798173;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jhYCwTSW9Nn2Di7Ii50Mpd9aVYd5UU5ROW/7ak9/gVo=;
-        b=PJIqFye0Z1+wk4JvQM5pMhq8JBxJq1zxzMq5mIKbEBvkew42mWHqfv/KjKdK+C+XA0
-         VlGmIvtqcTaHNdGX49izZ7CqeuT1GTq26SLwPbuAzxnJtald6TjBRVdMKprEgyFEzPQy
-         giVf+NaYhItZp+mOvupZ9iBBrvHxVwnLcIDSCHnb8DAKG1b8kgdcrn0MplzoxmmwJ5J+
-         TKhHtGiUD+JEbrTk+eAlutZIPu/5cmPFLyvebDPwanMO6jiIlOL3mBuv3gH50M/aV+iC
-         3qKFqTuhDfPXdMIXJdEoP+xyv19+JXe4RdRsbTAsWcCHc9krlRCIASexZMyQDpHlQBcw
-         13Hw==
-X-Forwarded-Encrypted: i=1; AL+hErF5w0rgmBufxlaz626WPNemKN+gygQPT/vRkBAkvEKeR8eYCvMEXBM6bOBZ3CtEknwLKY9oqlA8R1vryZGTDw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFSqIXmgLJsw0Zg7Ea41X0y76uCA6WJ7hmz9nOw2sYUja23e/Im
-	ek0sHOunAlESisaSpYw2hV5k5HimZqCuuAB7wRGRz6LcPDF2w65WmTEt1SYLkE7TmljDqoSJctr
-	ZO1/4UFSoKVIo/PiecESX5TClWPHraQjCPrarJgAXzCoYIFcXip2dRyW3CHfEZW0eyRPP
-X-Gm-Gg: AZFdTZcPQjw6kzN46ZWs94IjW7Q5hGgF2/eyC5oTBIsyYyF1V1rlQPZpS4y51hrIE45
-	7v8cLZKqQXdqSsCMEpJz3h/zsjl4EcP9qDSKVmnOgGIrUaK/NhZFHfxIbnX+eXxH6fvKvDibBxs
-	gy+lKmrAJAygVNplWTYCXgWS2T8i9QaJlixHAmKRuZ/Ug5chsntnO9s2r36HY+TSuKgGucuF/qC
-	FV4903Zw72JQ8KdL1S+PYuHzH/qvSNEaYP/Kpa249rF5Ur5jBbab2V825MJsf/MACbP8cUYB/Qn
-	VAa1JQM+nCrFu8qJhWa15LVaiLImtn7xPmTSCbx/09vTztD3bEwpGCTrEa6jCuIBRavMlsqbGaL
-	BNJo1kWjspQ9CHOqMCMIO+PsbqfsFd1bvOMxKBu/FrTmn1h9SKt5MfQ==
-X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160186185e9.4.1798193372559;
-        Fri, 25 Dec 2026 02:09:32 -0800 (PST)
-X-Received: by 2002:a05:600c:8b84:b0:4bd:d20f:7999 with SMTP id 5b1f17b1804b1-4bdd20f7cf6mr160185715e9.4.1798193371969;
-        Fri, 25 Dec 2026 02:09:31 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1503:5600:8d78:c0aa:572c:214a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm538745025e9.3.2026.12.25.02.09.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:09:30 -0800 (PST)
-Date: Fri, 25 Dec 2026 05:09:28 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Mingshu Liu <17868388227@163.com>
-Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: Re: [PATCH v2] virtio-net: ignore announce requests without
- GUEST_ANNOUNCE
-Message-ID: <20261225050900-mutt-send-email-mst@kernel.org>
-References: <20261224154417.75606-1-17868388227@163.com>
- <20261225031413.95196-1-17868388227@163.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46171606A31F;
+	Fri, 25 Dec 2026 11:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46171606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:aeaab5f2-21b0-408b-9443-5f5cebbb9efc,IP:0,U
+	RL:70,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:70
+X-CID-META: VersionHash:7db8b62,CLOUDID:c4fdbeb869314c36e7d01fa58919e9e5,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|136|865|898,TC:nil,Content:0|15|50
+	|99,EDM:-3|-100,IP:nil,URL:11|14|99|82|1,File:nil,RT:nil,Bulk:nil,QS:nil,B
+	EC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_UPP,TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6e77b42c005411f29a56ed5b684f684d-20261225
+X-User: liwang@kylinos.cn
+Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liwang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 1207494373; Fri, 25 Dec 2026 19:15:03 +0800
+Message-ID: <0a3395a9-69de-4d02-953d-a7946e6bc81b@kylinos.cn>
+Date: Fri, 25 Dec 2026 19:14:59 +0800
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,64 +62,116 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261225031413.95196-1-17868388227@163.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: KxzARJnh-EPlNSMpaa3HZv5WgFKGQMGXvY4N3Yz-Wmo_1798193373
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] virtiofs: wait for pending release requests on
+ submount unmount
+To: samridh@modal.com, Miklos Szeredi <miklos@szeredi.hu>,
+ German Maglione <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>
+Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ Greg Kurz <gkurz@redhat.com>, Zhihao Cheng <chengzhihao1@huawei.com>,
+ fuse-devel@lists.linux.dev, virtualization@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Language: en-GB
+From: Li Wang <liwang@kylinos.cn>
+In-Reply-To: <20261221-samridh-virtiofs-submount-release-v2-1-9066c8b75b0f@modal.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 25, 2026 at 11:14:13AM +0800, Mingshu Liu wrote:
-> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+Hi Samridh,
+
+On 22/12/2026 10:33, Samridh via B4 Relay wrote:
+> From: Samridh <samridh@modal.com>
 > 
-> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
-> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
-> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+> iput() called from fuse_release_end() can Oops if the super block has
+> already been destroyed. Only the last mount of a connection waits for
+> its requests before shutdown, so release requests on virtiofs are
+> synchronous at close.
 > 
-> A device may use this status bit for announcement only after
-> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
-> means the device cannot use it for any other purpose.
+> Readahead holds its own reference to the fuse_file, though. If the file
+> is closed while readahead is in flight, fuse_readpages_end() drops the
+> last reference and an asynchronous release is sent. Nothing waits for
+> it when a submount is unmounted. The READ reply can also arrive after
+> the unmount and fault.
 > 
-> Ignore the bit unless GUEST_ANNOUNCE was negotiated. Link status
-> handling is unchanged.
+> Count the release requests holding an inode of each fuse_mount and make
+> the unmount of any mount but the last wait for them. Only connections
+> with auto_submounts can have such a mount, so only they keep the count.
 > 
-> The issue was found while testing virtio-net feature and config
-> combinations.
+> I wrote this patch with help from an AI coding assistant (Claude Code),
+> then reviewed and tested it.
 > 
-> Fixes: 586d17c5a01b ("virtio-net: send gratuitous packets when needed")
-> Cc: Bin Yu <byu@xidian.edu.cn>
+> Fixes: bf109c64040f ("fuse: implement crossmounts")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
-
-
-But this needs PATCH net
-
-
+> Signed-off-by: Samridh <samridh@modal.com>
 > ---
-> v2:
->   - rewrite the commit log
->   - describe the status bit handling instead of the observed
->     feature set and status value
-> v1: https://lore.kernel.org/netdev/20261224154417.75606-1-17868388227@163.com/
+> Changes in v2:
+> - Count only on auto_submounts connections, so other FUSE mounts do
+>   not touch the counter (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261218-samridh-virtiofs-submount-release-v1-1-ae2e196b38a3@modal.com
+> ---
+>  fs/fuse/file.c   | 15 +++++++++++++++
+>  fs/fuse/fuse_i.h |  3 +++
+>  fs/fuse/inode.c  |  9 +++++++++
+>  3 files changed, 27 insertions(+)
 > 
->  drivers/net/virtio_net.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3..0e4e9f4 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6369,7 +6369,8 @@ static void virtnet_config_changed_work(struct work_struct *work)
->  				 struct virtio_net_config, status, &v) < 0)
->  		return;
+> diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+> index f20982e2aa37..2917744a1efe 100644
+> --- a/fs/fuse/file.c
+> +++ b/fs/fuse/file.c
+> @@ -94,12 +94,23 @@ static struct fuse_file *fuse_file_get(struct fuse_file *ff)
+>  	return ff;
+>  }
 >  
-> -	if (v & VIRTIO_NET_S_ANNOUNCE) {
-> +	if ((v & VIRTIO_NET_S_ANNOUNCE) &&
-> +	    virtio_has_feature(vi->vdev, VIRTIO_NET_F_GUEST_ANNOUNCE)) {
->  		netdev_notify_peers(vi->dev);
->  		virtnet_ack_link_announce(vi);
->  	}
-> -- 
-> 2.34.1
+> +/* Only a submount of an auto_submounts connection waits for these */
+> +static struct fuse_mount *fuse_release_mount(struct inode *inode)
+> +{
+> +	if (!inode || !get_fuse_conn(inode)->auto_submounts)
+> +		return NULL;
+> +	return get_fuse_mount(inode);
+> +}
+> +
+>  static void fuse_release_end(struct fuse_args *args, int error)
+>  {
+>  	struct fuse_release_args *ra = container_of(args, typeof(*ra), args);
+> +	struct fuse_mount *fm = fuse_release_mount(ra->inode);
+>  
+>  	iput(ra->inode);
+>  	kfree(ra);
+> +	if (fm && atomic_dec_and_test(&fm->num_release))
+> +		wake_up_var(&fm->num_release);
+
+The wakeup action is only required when a release waiter truly exists, 
+as mentioned further down.
+
+>  }
+>  
+>  static void fuse_file_put(struct fuse_file *ff, bool sync)
+> @@ -318,6 +329,7 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+>  {
+>  	struct fuse_conn *fc = ff->fm->fc;
+>  	struct fuse_release_args *ra = &ff->args->release_args;
+> +	struct fuse_mount *fm;
+>  
+>  	if (fuse_is_passthrough(ff))
+>  		fuse_passthrough_release(ff, fi ? fuse_inode_backing(fi) : NULL);
+> @@ -356,6 +368,9 @@ static void fuse_prepare_release(struct fuse_inode *fi, struct fuse_file *ff,
+>  	 * synchronous, so we are fine with not doing igrab() here.
+>  	 */
+>  	ra->inode = sync ? NULL : igrab(&fi->inode);
+> +	fm = fuse_release_mount(ra->inode);
+> +	if (fm)
+> +		atomic_inc(&fm->num_release);
+
+If readahead or writeback still holds ff, RELEASE is deferred past
+close. Count that case so a non-last submount unmount can wait. 
+A normal close with ff->count == 1 sends RELEASE here should not
+be counted. Otherwise, every virtiofs file close will unconditionally 
+goes through this atomic variable increment and decrement flow.
+
+For virtiofs, asynchronous completion paths such as readahead and writeback 
+should also be modified to call fuse_file_put synchronously.
+
+Thanks,
+Li Wang
