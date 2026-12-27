@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798402735;
-	b=N0/Ym+Uywgv4ek7A/q4Oh3EiZW89/qAsG20OYyopYlVnpTEgvWSzYAt7TLQqNZwgI39k
-	 OdZ1Qt3gvPkWMD+CjeBO1A8PDLehObCtw6bAo/idupee5NePvj+M2kjZ07wdyupxhC+vO
-	 T2MkSVdWC/0B6cxC72ZeNwHg95GwuxUTqPNvuviiUgmdIjNU2ZJDbQvSESBt0wNXw/GvB
-	 j3ZjtysFHEaYrIrVBgCoyaJaIrj2W/CmSHj9Ir10B34f8J9W3lGzZToplNELq4ddCrn5H
-	 m8yP/5OD0oNwA3nQl6ZhW79/D18gjp9GqBgCztiyLxjpszgL9lbxtSxr40+ThMJkQlw==
+	t=1798402745;
+	b=FqUv0OK/dO3G2RyvsNxYK59JYihgM4uJWnB3udI80dlwHsXV/C2Mko/c1nnagdfg1lWo
+	 O68y1MBHZ7VHfaSvCfFs5l7znWk3rIL01cPaDZF+CgiM93y922o2ek1v4yd8ZhTKhiQqZ
+	 pbBB5UoLb2Mkg/0vYT5zU0Iqd3U9pMYjPCnIFc1+tk6Q4DjFbY8xzJSfZUHbg83GgIhO3
+	 6c9z4q/0IEuYKpiLKsI03Oju2n8/R5sZ2qKU5TQLn+cTifBvLNOCaubrb8+LCZDEVsn7h
+	 HxmGPrZEfjmeletl0WA8FNK18vNjvfThcJ4vzwWJE07IDUsVnp6onRdHqzNLFhd2B5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798402735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402745;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mT1CX/diIY96r0dzJi73rpuAnXmJKVcgLTyUkxPjD90=;
-	b=LcaSPzzSpHDfyunWHRq5WQpLN0TWiCVdHTcrZoEDwClm6Cob4n/ihAXKNI+KAi4dGZeq
-	 E+atgr8XrxNvgoILzBtjz8v3jc9sVJihzM1j1Y64lvEEqM3ZQ/mM18aA9s7caTG6YXC6s
-	 N2GVGfPhPgUfWWcXX6Wk/jolth+AdHSc6jwj3SaHUBaAdbDQ2c4tkyedlN+XoBveLSLSi
-	 IE97XDOd9ewgfdc2rw+DRRKxGXSsL3ir6COwukX/7eZiygX+H4cq/jxsS6q0NFFooW+S4
-	 C7nPmqwiq5vRyUwnlw8oK+kR0u32DGUTEesgTMTzaxrIB5OarGaMr2PWsfpPugXyJrw==
+	bh=Mzje1lqLyunWlmWav9IX/a7adFJuo/w97zXQBDNNT4M=;
+	b=2th4zQ0+2skETFTsbSXkarkW36diutozubHdBslm2qac3r2yngPx9ryFcn3QqNtSWLAq
+	 iwgn/tR7C0BtPEqJpTxVGbIPCo5l+EDvy1yBjUIoqOhnC/arGLSv6keebP7fp2ws98Lug
+	 6gj24a6qJdAIr7tRy9/A6GiVtnVSGNQEwUjSjZd+i6fyGn6q2xOp3MVaCMMx520qPvDSf
+	 4D1HWkVc6JGMY14GR4XcTk9G8H4QivtJAG0K7rrjbQys3AGzNQEWDwjKSqO3A1oyJv6/o
+	 PFA32zKqmPtdb+/Ej7f3SM8luxMMAHdYCuF4ZWfX4J8UlruhOJZcphk+dPn6jdxKedg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVhts7aa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eYUnF/yp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA84606A31A
-	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 20:18:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C5A606A31A
+	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 20:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVhts7aa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55A71F000D9;
-	Sun, 27 Dec 2026 20:18:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYUnF/yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8C21F000D9;
+	Sun, 27 Dec 2026 20:19:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798402734;
-	bh=mT1CX/diIY96r0dzJi73rpuAnXmJKVcgLTyUkxPjD90=;
+	s=k20260515; t=1798402745;
+	bh=Mzje1lqLyunWlmWav9IX/a7adFJuo/w97zXQBDNNT4M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eVhts7aaUU/PVSGFU/pRUZ/dt/DHse3QJxK+qOKmde+Yg5YYE2jQ+0iFUEofXTLZB
-	 nTMppOlRIWf6rcAVZT85zvTxK2F1NaB3d59PdME6EaZWnIxUH2jSQyP4CnuubDD2f0
-	 vnMyKhQlnZKqa3aaJM/6r/Pbrn1N+TuBnxrfX+Jvc5WOpk7A9CiAdKaafEbZz+YXMW
-	 1/kFpB/DerzDC3rUC/uEqm5/sWTofXYCrGwyk7G2lkoPsTln6d8ubHoQzf83hxYSBH
-	 8hoYrK82Kt7lyubTYxsk6/4DOB7VOhOJBAqEmrIaghoaTB63ltHD4+HRtNH4VlGgVj
-	 56xFFVLOon+UA==
-Message-ID: <sashiko-outbox-289783@kernel.org>
+	b=eYUnF/yphz3gqOB77j8K7rLCdDq95Sv+gJXJrvjlEubVG7wC0eiUaiZHSiMCLaaBI
+	 7qdT1j0r40psccuvRRpaF4KcnHsJ9xOlDkUcT0vY+Te5VBCDwaR2BDltjbZj+IgwIe
+	 3X/uegUhPKp6aATBaYWBI3eXpuLMJC5sK2prXorFuMmbIYoykNh1A9gteszpFsrv8K
+	 Erb0tTZUZnz8da6Yu8Xftb8cxQpW60MXGy/2PWEgjBW3pKc95fY7Se7hWtknCeWSnq
+	 xj7WXzzkCIl6c9m343+MVc/ckpLqC0h+NaPDktB9pac4OUaFs//yuAN1RPL9zdr2rw
+	 hvXQXy4bfFH6A==
+Message-ID: <sashiko-outbox-289784@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] vringh: bound indirect descriptors walked per
- request
+Subject: Re: [PATCH v3] vhost: reject NEXT on indirect descriptors
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andrew Stellman" <bugs@stellman-greene.com>
 Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261227201001.8912-1-bugs@stellman-greene.com>
-References: <20261227201001.8912-1-bugs@stellman-greene.com>
+In-Reply-To: <20261227200956.8732-1-bugs@stellman-greene.com>
+References: <20261227200956.8732-1-bugs@stellman-greene.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,33 +60,40 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 20:18:54 +0000
+Date: Sun, 27 Dec 2026 20:19:04 +0000
 
 > From: Andrew Stellman <astellman@stellman-greene.com>
 >=20
-> __vringh_iov() walks an indirect table and adds each buffer to an iovec
-> array, which doubles in size whenever it fills up. The walk stops with
-> -ELOOP after as many descriptors as the table claims to have, and the
-> guest sets that number.
+> vhost_get_vq_desc_n() follows NEXT on a descriptor that also has INDIRECT
+> set, so one request can use as many indirect tables as the ring has
+> entries. get_indirect() walks up to 65536 descriptors in each table and
+> starts counting again for the next one, so one request can walk up to the
+> ring size times 65536 descriptors.
 >=20
-> A guest can queue one request with an indirect table that claims to be
-> huge, and set NEXT with next =3D 0 on the table's first descriptor so it
-> points back to itself. __vringh_iov() then adds that buffer again and
-> again. Each iovec is 16 bytes, so an array of 262144 is 4MB, which is
-> KMALLOC_MAX_SIZE with 4K pages. The next doubling asks for 8MB, so the
-> allocation fails with a warning. With panic_on_warn=3D1, the host panics.
+> A guest can use that to make one request take a long time. I measured it
+> with a user process driving /dev/vhost-net in place of a guest. With a TX
+> ring of 32768 entries, the most vhost accepts, one request took 16 to 23
+> seconds. With 256 entries, QEMU's TX limit for a tap backend, it took 0.19
+> seconds. The vhost worker can be preempted and I didn't see a soft lockup,
+> but the worker does nothing else until the walk ends.
 >=20
-> I used a table that claims 300000 descriptors, but any number over 262144
-> [ ... ]
+> Fail the request if a descriptor has both flags set. The virtio spec says
+> a driver must not set both, and Linux's virtio_ring doesn't. A driver that
+> does set both works with vhost today. With this patch vhost reports an
+> error and the request never completes.
+>=20
+> The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+> Quality Playbook, an LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
 > The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
 > Claude Opus 5.6; I reviewed both of them.
 >=20
-> Fixes: dbd29e075228 ("vringh: Fix loop descriptors check in the indirect =
-cases")
+> Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
+> Suggested-by: Stjepan Poljak <stjepan.poljak@gmail.com>
 > Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 
 Sashiko has reviewed this patch and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227201001.8912=
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227200956.8732=
 -1-bugs@stellman-greene.com?part=3D1
