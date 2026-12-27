@@ -1,50 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.76.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798397246;
-	b=qtLoTLPXjycwGPuAnQjysWBEg/o1hhBkeAej6b4wj5CWpCZEenEIBBmocfnbF6DjeZV/
-	 UJMEKtgWfCmISuajWP9hXU+oO55xXibaIMUcZv64z3K31OiCCwrC0Ums5vyzTOSQTELRy
-	 nEecmHWywVujB5fLQRQLKmzma5c191CVJb0eM42R/qcPUOQFsO+E5+RyNuByPjOBx7pV0
-	 ApnzrJ+qiOKmkNjrmw/+4I15fs3IBEqSKn277aREBLPXDvnCQCuB2rREpT38NntboaJE5
-	 9nObUhdfkpH1uJL6tzrZyx1hzY88UWkfnWBGRZrnIDhbLyXiXVC5W4AP9wdl+jQwTrA==
+	t=1798398949;
+	b=PxRgihsVu1KljYMUmwG4Q5q090T82WO3QXlV/HaN5vmis4hxGxGdDuMjhtFOxDD8Qqfh
+	 uYAryZGFitgvDL7VQGn7V2yHtaUZLRfkYWdIWvp4zVyjk++K/ktpu7WR6CxqKEqcEZHx3
+	 Fnk3gkkFZHRqaOuiejNcFBq16LsLPr8FVggkBx2a2uZJYOFWOWQADOnT+CqZ+sA517/ES
+	 jK0llgSx8mAqv2g5VkYvUQGkFQMMac6hF9fXV0RW+9KGo/Vioo8hIdAufz1FaGqCAD4WI
+	 KDkKQjsU7yLdWXRP+XH8Su5Maei1bNyUNK7IMiTzm34v8qlJL80AsaS+jT2h688u82Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397246;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:
-	 Content-Type:Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=ENv1tlitzQRgoDc4YtR+zctl6h/G7XF1WIcGS7jBz6U=;
-	b=kAs8VcZtzax98WrtwIOciPC6bHyJqUaRJcaCenMUGpcKFyqN/w0wXJV9aMJ4NYAljbDH
-	 5ygJFoayxNtq7X1efWJLLoi2RUK+RKral2gdbteMeZ+iUAjLZQXqV0IiLYocirfpsgWCu
-	 xfQLRKyqffOXglbOgeqQGyvqSioAm8Aj7QWJVM8b5kdhvzUtV5c4lX/csU1LtWnrYkaZN
-	 9drejmYsu4nFOgR1jS8i3E5A60/6vdg75ac0uEYRvShFN/xw6xFsGq+cmmSnCyXz8j3Jl
-	 dJv4ecTcclodAqtpPyaf2Oe5l7q3V0SeGZxve15/AXiSUH04Nmu4ztqfhcAGtZ4GHIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398949;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DxZiiZsQeBvbkE9WVWSZh9TUqPg+G0ezI1Udv4/jU9s=;
+	b=WGflaNYyBzUcwRdP2hJztP24x3e6AsyWcmkKGmAeCp7OzejQFUDJkb7v9QJ5iHqijJvI
+	 yXJ4DkZ54mYz+2BcD0nUspPbWOMFDvOsd52IKasi0r8bSyFfBszj2TxOMTqKhKAMqkLRv
+	 Q1yKQSoXywH6i8MQf4oo/+B7WLPO6T3Hh7tbp87n23uyUAt7+UeOoyHFt1Tg4IoPfAmPg
+	 5C/9N/RSRlauid3AInl2eLdor8hJp2SrOqRpyRxaW9QRPzsOJF34DAhsArzX7F2IxkXGJ
+	 UMFx7qX9CGzVsCNSVZpzciZY9foRWY78hsQJ3rsWz63JOgWP/b9FlOZbzHmeXcijW+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=C+N3CffW;
-	arc=none smtp.remote-ip=57.103.76.48
-Received: from outbound.st.icloud.com (st-2001k-snip4-5.eps.apple.com [57.103.76.48])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8ZqrNRg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44815606A31A
-	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 18:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44815606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A999A606A31A;
+	Sun, 27 Dec 2026 19:15:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=C+N3CffW
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-1 (Postfix) with ESMTPS id 950621800252;
-	Sun, 27 Dec 2026 18:47:24 +0000 (UTC)
-X-ICL-RepId: 01a2b8d4-34ad-71a2-924a-ae61e362087a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798397245; x=1829933245; bh=ENv1tlitzQRgoDc4YtR+zctl6h/G7XF1WIcGS7jBz6U=; h=From:Content-Type:Mime-Version:Subject:Message-Id:Date:To:x-icloud-hme; b=C+N3CffWH5Q7qjTYWOg3E8GjRT6DmSx+d4SO8Vb+vZLbi5zFNPUtsvEwvrmYyNTghmyNwziNpOWZtEsFO3xVy6XIVvBD0mLfgvW4ri7Y8bPpiUoEuMFnK3QPjHU1nQMtMYDa7QdNEhaiSA8Mp+H3HnIqJkP77wcpVM4oZl4VbUwH2VBOHpZ08I7maawBRfDY7XMJ7QCoUCIWCQaZmQkGUMdVWsumNwioo17lNZ33UatcxCe0CQzQBCftQjJFm1I4LbF+a1vf4edaWHOYpdE7nXuyHgrfUINr4xX8Em4AnK1JTN3cGFLOGcD2N/XaF3Xra8Qz4s2315OBQRJ0e6iW/Q==
-Received: from smtpclient.apple (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-1 (Postfix) with ESMTPSA id F14E7180018B;
-	Sun, 27 Dec 2026 18:47:22 +0000 (UTC)
-From: dominik.a.frisch@icloud.com
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8ZqrNRg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BC61F000D9;
+	Sun, 27 Dec 2026 19:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798398949;
+	bh=DxZiiZsQeBvbkE9WVWSZh9TUqPg+G0ezI1Udv4/jU9s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=V8ZqrNRgY3NvUYcKG/KPI21o/wMhxFW53e2EDPIcgmRPUuv7Y8a8IGwbq66Riu5Kt
+	 51CCxzsqczMipk/cnnoU4jRkf7BCk8LPDBmtEybw8mUs7TaJStgKdA6sdldmdycurJ
+	 3zH5Ptolj2WHGBb+QILRQb8G+s6kSQNfsTo2134nAhKJMHCr6+BtWt6P/jMBxtlHjU
+	 6vpzPaY9cjkt5rpvTWiziR1I7glHvC0qjpC2aRLiDa74ASM0iNCEV05B8RZT8NN1tF
+	 cIlsd75oDIwRSXQofm449SWJc8w6h7KYdlDzQ6SeRbTQdWj8auPDbUgKZ6lRnc2ceS
+	 8iNheubgClgcA==
+Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
+ virtio_net_hdr_tnl_to_skb()
+From: netdev-bot+sashiko@kernel.org
+To: xmei5@asu.edu
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ xuanzhuo@linux.alibaba.com, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ co+f9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org, kuba@kernel.org
+Date: Sun, 27 Dec 2026 19:15:48 +0000
+Message-ID: <179839894824.179043.7200011403570772270@kernel.org>
+In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
+References: <20261223190548.3010183-1-xmei5@asu.edu>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -53,234 +63,211 @@ List-Subscribe: <mailto:virtualization+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: vhost/vsock: host connections stay established after a guest reset
-Message-Id: <C5FBAAC5-846A-4E45-980A-4B6DFB153DC8@icloud.com>
-Date: Sun, 27 Dec 2026 19:47:11 +0100
-Cc: bobbyeshleman@meta.com,
- mst@redhat.com,
- jasowangio@gmail.com,
- eperezma@redhat.com,
- andrey.drobyshev@virtuozzo.com,
- kvm@vger.kernel.org,
- virtualization@lists.linux.dev,
- netdev@vger.kernel.org
-To: stefanha@redhat.com,
- sgarzare@osdev.it
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Proofpoint-ORIG-GUID: dc68omS4ViZQ1LjXKXqMbUXAKRnFR3BT
-X-Proofpoint-GUID: dc68omS4ViZQ1LjXKXqMbUXAKRnFR3BT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3NCBTYWx0ZWRfXz4k79RUHw5MP
- p5JR2arcQM0poIVRooUpc6t8POoCTK7B1OxjfxHYSGVlfoczC0kn6BB8uaNHi0lYPnFsm4t9lUX
- JV+fmOMO9Qwukr0w/ugQeGHTfCLOIg4=
-X-Authority-Info-Out: v=2.4 cv=WdqZ+EhX c=1 sm=1 tr=0 ts=6b315d3c
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
- a=EmTZQha9bAnfYDchpHGQ:22 a=VAQadxmspFnCwYoQy_MA:9 a=CjuIK1q_8ugA:10
- a=kDRN1zNAVXdPjLfRn5YA:9 a=5E2Q1Ldc8e8A:10 a=O8hF6Hzn-FEA:10
- a=fevkW4FQPjwxl2FDC1wA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3NCBTYWx0ZWRfX/nG15zbAE/oE
- hEagKho2NqKpjYXXTFkgG9lgAYtlvjqXgICRbQ8Xn5uQAhDLTw2t9e1XFDMbEKXzhBJOq1P2P38
- 5lX6C3re7zVuzdFUD00wWwQ8ZZl0d3zAf3HjEonWC7S/Nj8rYzTgLWnbV38IeHuhP6UwvYQiZ5P
- ZLi9A5koODSrflNdWLgwMZMYNeja/b7xY5ljgApiJ3RJ3eB+Tmyhc0BQ++kBBiFBwU/KNHKAxFm
- 9bo5M+aoZlw90tqPAFsDPVr+htS5Et2IMRINO5pvgg9KsidNfsT9DUpFWR2wckaW5HMrYtCNAf6
- 5puWXBVrJnF52XGeeCDpIresTV2aZfeieYhLJC6W5cUfjusG8Ds0v3IrRB7bDY=
-X-JNJ: AAAAAAABo/aUb58uWE1yswBWyFDWs5NjGzG4N0WR76/L9/yqTcGsO/WzxUlPL7p8JPakEC
- etVrBvkbt3/ZQdTrluf6rvqFEpRgX8nttFYpn2QstWLw6kK9rfjuTCSeGwgy5BdY+tVjUJ
- OUTHW0KFjF6FcJa6FykknEpnsGgS3VMLi3Ys7FflfLTuqNkSwDC7Pv6vqTqbwVlfVDEkVt
- zbRu6ONcNrfT9kTpM27V2M2NwcQYrGKzzLi9EUurtUAFIboRcwdDo4gVWMVVwsFvN5fXA+
- g0owy4Eysu5dgaGBr1bNgjVU2XVTusuILi9WGUSlNYCWpp8VJLqAnsjKrmXIsUbfq3mQjc
- 61gV4AmOuXJh1CibGj2yFhKZTi0XKpLLV5RlSALkiXt/Zhth83t+yB3cw54DWi3Q/iGJ96
- EvkuZJkyOzTtDEnP7qPbFSUZ9NFVePCMyU/8WzUQtku3z1wga/Xbm6ddzmvJGR3nRQIIcf
- QtUM4pss7BTtpEkPNY/grH5XIEsbs8aDlatBPWXTaCJvOHeu4UIFL/R/hi9ltw1MCwn3gM
- 8B0Db6gU/IaSGLCULRBSyrqKLabkcjVnE0lOzo8sTwe/BlzIR/BkYfndYHpkZ7W71+IVCd
- a7ajdTiyLVGcLrRqdtZtomGl9DQnN2q3MUJDylLgdNoJQfRcZNzV0iNdsaf/Y8vzuzwDsL
- 3EQDzEmvA7OK/E4k14mMgb12p1U+hsgQFyUONdO3PlqkvU8nF37TiXBOm1Wgz00sM41svn
- YoDjJdOzyb7iG5VtUSO/neE4/S6F0Zr247OLPa4MaEjQXnXr2t6XQ0YNXWw2QHFWEn+mXi
- rWbUNWX+e723ACZ+M8z81MWFH0uCkyyXzR1jut7IQ9OkQof1n/0EoasKvuu2weyY2iDtwq
- EZyeAOB2OQVaGGjR77n/ZxDD/QHMi/Rc45T6g6mghpBkcx9Hn066I3IFl9hONmle9IlywC
- kIhfPlrm7bbDKgE2evEDcL70A9wnDLc33InGPJv5EynwhGdRLj2QWqLH4+F8IWXZyvRuXx
- WerL04F4yHru9xyixz4a4SHzW4G5WjyOsllbmA1NVX/NNayFBv6J/VMj1Ea7UyPi3OU6dL
- DwXRAUPPlhjdRD3pob+5Y8jhd8EwyzKifOWpdoChR8Yih7jUw/m9KXboYFaRaTKjTaj78C
- zKGl4IC98TbJAduakulrovDhIX4uFAsCt9eKTr6OJn0anTQLOzEa0ayFTyVSA8jsUo3cT/
- QZ2p21ZKsVCKE+rrE59CM6Q3U5S1whXNF9q70IfYKpGVop1ps65b6XfMQjTabKcSk639Q2
- NQav9C4zZXDLvmwJLRgzv7
+MIME-Version: 1.0
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=us-ascii
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0 (2)
 
-Hi,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-When a guest resets while the VMM keeps its vhost-vsock device open, the
-host's connections to that guest stay established and silent:
+- [Medium] The patch makes virtio_net_hdr_tnl_to_skb() read csum_start of
+  a UDP tunnel GSO header as little endian regardless of the device…
 
-- The host gets no event, and SO_ERROR stays 0. The longest wait was 300
-  seconds. The new guest had been answering under the same CID since =
-second 6.
-- The host's first write is accepted and its data lost.
-- The new guest's reset then arrives, but the host sees POLLIN | =
-POLLRDHUP and
-  no error: the next write fails with EPIPE, and recv returns 0. That =
-looks
-  like an orderly close by the peer.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  virtio_net_hdr_tnl_to_skb() (include/linux/virtio_net.h:526-533) sets…
+- [Medium] This problem wasn't introduced by this patch, but the outer
+  transport offset check in virtio_net_hdr_tnl_to_skb()…
+- [Low] This problem wasn't introduced by this patch, but the selftest
+  helper build_virtio_net_hdr_v1_hash_tunnel()…
+- [Low] This problem wasn't introduced by this patch, but the error path
+  of tun_vnet_hdr_tnl_from_skb() (drivers/net/tun_vnet.h:251-261)…
 
-This happened every time, for SOCK_STREAM and SOCK_SEQPACKET: three =
-resets
-each by QMP system_reset, by sysrq-b and by a guest panic. When QEMU =
-exits
-instead, the host gets POLLERR and ECONNRESET at once.
+--
 
-I saw it with the host on current master (a79543c10b20, itself running =
-in a
-KVM guest) and on 7.3.9 (a Fedora-based distribution kernel, on =
-hardware,
-where I did the 300 second run). The guest ran Debian's 6.12.122.
+net: virtio: fix out-of-bounds read in virtio_net_hdr_tnl_to_skb()
 
-The attached vhost-reset.py reproduces it, together with guest-echo.py =
-from
-the same directory. It needs a guest disk with python3 and an SSH login =
-that
-ssh_config names "debian":
+This commit makes virtio_net_hdr_tnl_to_skb() always read csum_start of a UDP
+tunnel GSO header as little endian, matching the later call to
+__virtio_net_hdr_to_skb(). Before this, a non-little-endian tun device could
+pass the offset checks with an unbounded inner_nh, leading to an
+out-of-bounds read of the inner IP header.
 
-    vhost-reset.py system_reset 3 15 71 22901 disk.qcow2 ssh_config
+> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+> index fc9667176f23c..3135dae031a4d 100644
+> --- a/include/linux/virtio_net.h
+> +++ b/include/linux/virtio_net.h
+> @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+>  	inner_l3min = virtio_l3min(inner_isv6);
+>  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
 
-In the source, vhost_vsock_reset_orphans() runs only from
-vhost_vsock_dev_release(). vhost_vsock_stop(), which the VMM reaches =
-through
-VHOST_VSOCK_SET_RUNNING when the guest resets the device, leaves the =
-sockets
-alone.
+[Severity: Medium]
+This is a pre-existing issue, but should outer_l3min in
+virtio_net_hdr_tnl_to_skb() include ETH_HLEN when has_eth is false?
 
-I know that a stop cannot simply reset them: since 8f2c2fb94a01
-("vhost/vsock: add VHOST_RESET_OWNER ioctl"), a CPR migration relies on
-connections that survive one. But a guest reset looks the same to the =
-kernel,
-and there the peer is gone for good.
+tun_get_user() in drivers/net/tun.c passes has_eth = false for IFF_TUN:
 
-Is the VMM expected to tell the two apart, and if so, with what? Or =
-should
-applications use their own keepalive? I have no patch, because this =
-seems to
-need a decision about the interface first.
+	bool has_eth = (flags & TUN_TYPE_MASK) == IFF_TAP;
 
-I found this with Claude Code, an AI coding tool, which also wrote the
-scripts and drafted this mail.
+Those frames start at the L3 header, so outer_th is 20 for IPv4 without
+options and 40 for IPv6 without extension headers. The minimum computed here
+is 34 or 54, so this check returns -EINVAL:
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87
-Content-Disposition: attachment;
-	filename=vhost-reset.py
-Content-Type: text/x-python-script;
-	x-unix-mode=0644;
-	name="vhost-reset.py"
-Content-Transfer-Encoding: 7bit
+	if (outer_th < outer_l3min ||
 
-#!/usr/bin/env python3
-"""Does a host's AF_VSOCK connection notice that the guest was reset?
+Using a larger outer_th doesn't help, because virtio_net_tnl_offsets_ok()
+requires it to equal the real transport offset.
 
-vhost-reset.py HOW ROUNDS SILENCE CID SSHPORT DISK SSHCONF
-HOW: system_reset (QMP), reboot-b (sysrq b), panic (sysrq c), poweroff-qemu (control: the VMM exits)
-The guest needs python3, sshd and the virtio vsock driver. The disk is not changed.
-"""
-import errno, json, os, select, socket, subprocess, sys, tempfile, time
-how, rounds, silence, cid, port, disk, conf = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5], sys.argv[6], sys.argv[7]
-here = os.path.dirname(os.path.abspath(__file__))
-tmp = tempfile.mkdtemp(prefix="vhost-reset-")
-KINDS = (("stream", socket.SOCK_STREAM, 5000), ("seqpacket", socket.SOCK_SEQPACKET, 5001))
-def say(*a): print(f"[{how}]", *a, flush=True)
-def ssh(cmd, data=None, t=8):
-    try: return subprocess.run(["ssh", "-F", conf, "-o", f"Port={port}", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2", "-T", "debian", cmd],
-                               input=data, capture_output=True, text=True, timeout=t)
-    except subprocess.TimeoutExpired: return None
-def boot_id(old=None, limit=90):
-    end = time.time() + limit
-    while time.time() < end:
-        r = ssh("cat /proc/sys/kernel/random/boot_id")
-        if r and r.returncode == 0 and r.stdout.strip() != old: return r.stdout.strip()
-        time.sleep(0.5)
-    sys.exit(f"[{how}] the guest did not come up")
-def name(e): return errno.errorcode.get(e.errno, str(e))
-def attempt(f):
-    try: return f"returns {f()!r}"
-    except OSError as e: return f"fails with {name(e)}"
-def events(s, seconds):
-    p = select.poll(); p.register(s, select.POLLIN | select.POLLRDHUP); t = time.time()
-    r = p.poll(seconds * 1000)
-    if not r: return None
-    names = [n for n in ("POLLIN", "POLLERR", "POLLHUP", "POLLRDHUP") if r[0][1] & getattr(select, n)]
-    return f"{'|'.join(names)} after {time.time() - t:.2f} s"
-def connect(kind, p, limit=20):
-    end = time.time() + limit
-    while True:
-        s = socket.socket(socket.AF_VSOCK, kind); s.settimeout(3)
-        try: s.connect((cid, p)); return s
-        except OSError:
-            s.close()
-            if time.time() > end: raise
-            time.sleep(0.3)
-q = subprocess.Popen(["qemu-system-x86_64", "-machine", "pc,accel=kvm", "-cpu", "host", "-smp", "2", "-m", "1G", "-display", "none", "-monitor", "none",
-    "-netdev", f"user,id=net,hostfwd=tcp:127.0.0.1:{port}-:22", "-device", "virtio-net-pci,netdev=net",
-    "-drive", f"file={disk},if=virtio", "-snapshot", "-device", f"vhost-vsock-pci,guest-cid={cid}",
-    "-qmp", f"unix:{tmp}/qmp,server=on,wait=off", "-serial", f"file:{tmp}/serial"])
-bad = 0
-try:
-    boot = boot_id()
-    say("host", os.uname().release, "guest", ssh("uname -r").stdout.strip())
-    qmp = socket.socket(socket.AF_UNIX); qmp.connect(tmp + "/qmp"); qmp.recv(4096)
-    def command(c): qmp.sendall(json.dumps({"execute": c}).encode()); return qmp.recv(4096)
-    command("qmp_capabilities")
-    for n in range(1, rounds + 1):
-        ssh("cat > /tmp/e.py; setsid python3 /tmp/e.py >/dev/null 2>&1 </dev/null &", open(here + "/guest-echo.py").read())
-        cs = []
-        for label, kind, p in KINDS:
-            s = connect(kind, p); s.sendall(b"hello"); assert s.recv(16) == b"hello"; cs.append((label, s))
-        start = time.time()
-        if how == "system_reset": command("system_reset")
-        elif how == "reboot-b": ssh("echo 1 >/proc/sys/kernel/sysrq; echo b >/proc/sysrq-trigger", t=2)
-        elif how == "panic": ssh("echo 1 >/proc/sys/kernel/panic; echo 1 >/proc/sys/kernel/sysrq; echo c >/proc/sysrq-trigger", t=2)
-        else: command("quit"); q.wait(20)
-        if how != "poweroff-qemu":
-            boot = boot_id(boot); say(f"round {n}: guest is back under CID {cid} after {time.time() - start:.1f} s")
-            # The new guest's driver answers: nothing listens there yet.
-            probe = socket.socket(socket.AF_VSOCK, socket.SOCK_STREAM); probe.settimeout(3)
-            say(f"round {n}: a new connect", attempt(lambda: probe.connect((cid, 5999)))); probe.close()
-        for label, s in cs:
-            left = max(0, silence - (time.time() - start)) if how != "poweroff-qemu" else 5
-            e = events(s, left); s.settimeout(3)
-            say(f"round {n} {label}: {time.time() - start:.0f} s after the reset:", e or "no event", "| SO_ERROR", s.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR))
-            if e: say(f"round {n} {label}: recv", attempt(lambda: s.recv(16))); s.close(); continue
-            bad += 1
-            say(f"round {n} {label}: first send", attempt(lambda: s.send(b"lost")), "| then", events(s, 5) or "no event")
-            say(f"round {n} {label}: second send", attempt(lambda: s.send(b"more")), "| recv", attempt(lambda: s.recv(16)))
-            s.close()
-finally:
-    if q.poll() is None: q.terminate(); q.wait(20)
-    for f in os.listdir(tmp): os.unlink(f"{tmp}/{f}")
-    os.rmdir(tmp)
-say("connections that saw no event:", bad)
+Does this mean UDP tunnel GSO frames with a normal outer IP header are always
+rejected when written to an IFF_TUN device?
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87
-Content-Disposition: attachment;
-	filename=guest-echo.py
-Content-Type: text/x-python-script;
-	x-unix-mode=0644;
-	name="guest-echo.py"
-Content-Transfer-Encoding: 7bit
+>  
+> -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
+> +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
 
-# Runs in the guest: echoes on a stream (port 5000) and a sequenced-packet socket (port 5001).
-import socket, threading
-def serve(kind, port):
-    l = socket.socket(socket.AF_VSOCK, kind)
-    l.bind((socket.VMADDR_CID_ANY, port)); l.listen(4)
-    while True:
-        c, _ = l.accept()
-        threading.Thread(target=echo, args=(c,), daemon=True).start()
-def echo(c):
-    while (d := c.recv(4096)): c.sendall(d)
-threading.Thread(target=serve, args=(socket.SOCK_SEQPACKET, 5001), daemon=True).start()
-serve(socket.SOCK_STREAM, 5000)
+[Severity: Medium]
+This closes the out-of-bounds read, but do the callers still read csum_start
+in a different byte order?
 
---Apple-Mail=_F6F63162-72E6-48CE-AB70-1773052CAA87--
+The commit message gives the byte order disagreement as the root cause and
+says:
+
+    Little endian is the only consistent reading here.
+
+tun_get_user() calls __tun_vnet_hdr_get() before the tunnel parser runs, and
+that helper uses the device byte order for every gso_type:
+
+drivers/net/tun_vnet.h:__tun_vnet_hdr_get() {
+	...
+	hdr_len = tun_vnet16_to_cpu(flags, hdr->hdr_len);
+
+	if (hdr->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) {
+		hdr_len = max(tun_vnet16_to_cpu(flags, hdr->csum_start) + tun_vnet16_to_cpu(flags, hdr->csum_offset) + 2, hdr_len);
+	...
+	if (hdr_len > iov_iter_count(from))
+		return -EINVAL;
+	...
+}
+
+Take a tun fd with a vnet header size of at least TUN_VNET_TNL_SIZE and
+TUNSETVNETBE set, or a big-endian host without TUNSETVNETLE. A little-endian
+tunnel header with csum_start = 100 and csum_offset = 16 is read here as
+25600 and 4096, so hdr_len becomes at least 29698.
+
+Smaller frames then fail with -EINVAL. Larger ones continue with the wrong
+hdr_len, which tun_get_user() uses for its linear and copylen sizing.
+
+Writing the fields as big endian satisfies __tun_vnet_hdr_get(), but
+virtio_net_hdr_tnl_to_skb() then misreads them.
+
+vhost_net_build_xdp() in drivers/vhost/net.c has the same pattern:
+
+	if ((gso->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) &&
+	    vhost16_to_cpu(vq, gso->csum_start) +
+	    vhost16_to_cpu(vq, gso->csum_offset) + 2 >
+	    vhost16_to_cpu(vq, gso->hdr_len)) {
+
+Could these helpers decode the fields as little endian when gso_type carries
+a UDP tunnel bit, or could tunnel GSO be refused on non-little-endian
+devices? If not, could the commit message say that only the out-of-bounds
+read is addressed?
+
+>  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+>  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but does the selftest helper
+build_virtio_net_hdr_v1_hash_tunnel() need cpu_to_le16() conversions to match
+these reads?
+
+In tools/testing/selftests/net/tuntap_helpers.h it uses host-endian
+assignments:
+
+	vh_tunnel->outer_th_offset = eth_hlen + outer_iphlen;
+	...
+	vh->csum_start = vh_tunnel->inner_nh_offset + inner_iphlen;
+	vh->csum_offset = __builtin_offsetof(struct udphdr, check);
+	...
+	vh->hdr_len = hdr_len;
+	vh->gso_size = gso_size;
+
+On a big-endian host, an outer_th_offset of 34 is read back here as 8704 and
+the header is rejected.
+
+There also doesn't appear to be a net selftest using TUNSETVNETBE or
+TUNSETVNETLE. Could one be added to cover the configuration fixed here?
+
+>  	if (outer_th < outer_l3min ||
+
+[Severity: High]
+This is a pre-existing issue, but can virtio_net_hdr_tnl_to_skb() leave a
+tunnel gso_type on an skb that isn't GSO?
+
+When gso_size is at least the inner payload length,
+__virtio_net_hdr_to_skb() in include/linux/virtio_net.h returns 0 without
+setting gso_size or gso_type:
+
+	/* Too small packets are not really GSO ones. */
+	if (skb->len - nh_off > gso_size) {
+		shinfo->gso_size = gso_size;
+		shinfo->gso_type = gso_type;
+
+virtio_net_hdr_tnl_to_skb() then sets the tunnel bit without checking
+gso_size:
+
+		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL_CSUM;
+	} else {
+		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL;
+	}
+
+If that skb is forwarded, for example over a bridge, to a tun device using
+IFF_VNET_HDR without NETIF_F_GSO_UDP_TUNNEL, netif_needs_gso() is false
+because skb_is_gso() only tests gso_size. The stale bit is kept and the
+following path is reached:
+
+tun_put_user()
+  tun_vnet_hdr_tnl_from_skb()
+    virtio_net_hdr_tnl_from_skb()
+      if (!tnl_hdr_negotiated)
+              return -EINVAL;
+    WARN_ON_ONCE(1);
+
+Can a guest or a local tun user trigger this host warning, and lose the
+packet, with a crafted tunnel GSO header? This comes from reading the code,
+not from running a reproducer.
+
+If the destination does have the tunnel feature, the emitted header has a
+tunnel type with no inner GSO type, which virtio_net_hdr_tnl_to_skb() rejects
+on the receiving side.
+
+Would it make sense to set the tunnel bits only when gso_size was set?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should the error path of
+tun_vnet_hdr_tnl_from_skb() in drivers/net/tun_vnet.h also treat these
+headers as little endian?
+
+For tunnel GSO skbs, virtio_net_hdr_tnl_from_skb() writes the base header as
+little endian:
+
+	ret = virtio_net_hdr_from_skb(skb, hdr, true, false, vlan_hlen);
+
+If that call fails because of an unsupported inner GSO type, the error path
+decodes the fields in device byte order:
+
+	int hdr_len = tun_vnet16_to_cpu(flags, hdr->hdr_len);
+	...
+		   tun_vnet16_to_cpu(flags, hdr->gso_size),
+
+On a non-little-endian tun device, wouldn't the netdev_err() values and the
+hex dump length be wrong? The dump length is still capped by
+min(hdr_len, 64).
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223190548.3010183-1-xmei5%40asu.edu
