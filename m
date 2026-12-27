@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798383965;
-	b=hZqsmTVD8Wk1jjoGfNWU5y6RkJOKCsfDPVUDPVefzYrlbmSpftdrB+eA3B1j98ZqZfdr
-	 RYMHubh7+XM8pZTeqid61c2/K6Zy4whpjY74/sh1fVkSADIGLgqxeR1zQn27Y1ch5ohb3
-	 0khugDMnY6WVYoxQXHWdFkBQpZtoEm2I8vI1+JW/3L1fwKaMktnmeGAxsYELK2DUjnHMf
-	 UFahW1xpKytb8+ym/X2Qrde90h3In+6Sm530WDEfzSjSV/xFzGZkVt99ePGbPqX4SGda0
-	 2ZZidVhqpY3ACeN52nInwlhllZRHhmGe1G/ICEhzvFHnYuDx4pDnI7L+GL99LPQBN8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383965;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
-	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
-	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=4+yYURzTNzmp2JRXvGKCY2uXzNrZklfO9WTRyv29o0M=;
-	b=2N3TSf9azuPXHP3R2upOW4dKe52WuPY6QiNLGnEWIjnNsGzcs4yXWWmW1BDP5Gvxnp2e
-	 tOCz1AySR0r49XmjE3CHbIv/UcM1BUFNf2LyoN5KaNMRmT74h+oNAFRcZJBKYNTEGmy2+
-	 C0j5Fb714YbZFjr2lmUwz7UTIvM/irNDXy/ZyF+COpaTzNJIKjdzohkZSh/B1wa57iVqF
-	 QWn+LvjaLeq2+IGEOyCIznJFy2i+mTudqX5padwdetP6FlhQJbE1IkPfukswahy3gJe1R
-	 DPLTQGdz1/TCfn5bnZ2WUlzMFlZ4ryTq88eJurQod7cFz28R4qppSeDd6MiiGh8jI9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valla.it;
-	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=uLAHdnly;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=rRvvLU6Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.2
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798391713;
+	b=XJI1beDPLra2dz8wZr8OPj37hpsC8trfPefQaTTcAROnXUvslOWKVxnXO9glRpHnPCpj
+	 1p17jsg4DMLxVW25tTBdsZxcOjerMecaDk0xsqvJ0QXootW9PntOzPu5jBnVDnfBsZTQo
+	 K95Px8RlrzEQ6192V4ZbdshKvkerd8Y1idyt6ZgcCQUfqdvdzKvEWa0esIhLD+gEZAri5
+	 hbX5lhGrkfoOJJhTmVYwYIfJy55hKmu3Xhkuor60PCKG8iCEtHepalpc+BQ4qWtlFLXwS
+	 XbvfAz8CWoyyJUB/A9sNRputAx5qwIcNVxd08Fd+JpvkHPTmllbYjCtHyBncNEt+mJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
+	b=b2UYmoq9W7H0WNL3NnyTOltqOt6F3HgFddDMVMOAmI8o/OE6dsa8MYqKM/Z3yFocK7tV
+	 z7vAB0PNKx1fyKCjnX5L4bWW/nZ40v/3FcQjGL0P0gnEVKuXUfMS+2UdQT22HcRpf8XtE
+	 0bnJ6dbDGINg3dG/BDVmGoGWd6ow1zHkK8BqCoL43Xd8ka9YV3WcpQGudHFpWbiTyr3U9
+	 N3egwzFIwNE7zx4FK6EsjNare8YXSjRK2b9ipvHYBBXhEeoC3HGs/BsnNOMwq0nsltTsJ
+	 X5TY3aRyv6ma3byAmL4MaA3h0oYKUVcztf6RVyHD6yah9ybPFWD3Gs8iahkTJZqD33Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CYM9i11V;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDD8606A31F
-	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 15:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDD8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648A2606A323
+	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 17:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648A2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=uLAHdnly;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=rRvvLU6Q
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1798383964;
-	 b=YT5lpaPSo81To0h7GWzBeWoReQ+eG1fnxOy2XhbKZCB0mFzKqJKoI3JOEsyVkPjj02LrhxarWe
-	  NGallQcCVXj0RaDywi3JoL7XWWNQhf/vpuSx24yPxIWxkgfdTfKIXLvnCkszC9UEPqeS45OiXd
-	  i9pdk6TQgWHv2ch+HgB8On7vkHYzUlM0L14BsC+F0WDyXpgk0zJXA5l04ECAWQlPGtgwGBGy/G
-	  bS3e5lhw9vk4fcZxk3AhNPljK0TvsmoOutpRs8apsOKDvZfEl92rZkPThxx/aEP5a85QSPWjvI
-	  Z2sDA9xvkBs8l0weKuOWWJ+uz2sSz59xT24D68Ynw6dsEQ==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1798383964;
-	bh=YvNQW+0MzBIW5h2rEYUF4iaA327lYMzxYNfLgExACbE=;
-	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
-	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
-	  DKIM-Signature;
-	b=mVDXeCQwWDJIm04OPYvJz9RbcNhJ2iJPAgHqtUKRSoSlFFXWCfTgwS+0zY9GMdu0aCBswvqPeD
-	  QfryDjpqV0P9uGBysJqH57xqX2SUOTmD7vpXIQITGADzJ0FTF85lZ+DJYv41HUGj8to2Q+IgiM
-	  hy3so+3rZ30kjh15JVUl3VxR8c0VSddqC4fbX/SoWCofg1Lxg9PSE+Crc1QjsxdAgsCP4eibRq
-	  3fipirmE/AagufeJ9UUJ0HpRPg8lMgXh42RKS66OJm2yOEyr7R5/GTwOY4aiu4apFdQKn3ngwz
-	  ag/9YJCK5uCoqleSNqVx2DI+5oDvnT+mAHLDJYNEam1M/w==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=4+yYURzTNzmp2JRXvGKCY2uXzNrZklfO9WTRyv29o0M=; b=uLAHdnly8w+V4xsyxiJzfYSbxB
-	vgDXUyQcBMStk+kKvxjGj19vVxglf38spjHS8JW+4QBkR4/cRUbRVFt8jG6cT/kuWijc+u1s2vHqu
-	cPOc27VIQJQ0KlWOTp99fqmTCWflhDSMfgala7D4scIcyTqs0WDZFXtMIW3ab7U87pbg=;
-Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-h034.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xhpoq-0000000HJ2S-1wi3
-	for virtualization@lists.linux.dev;
-	Sun, 27 Dec 2026 15:05:57 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
-	list-subscribe:list-post:list-owner:list-archive;
-	bh=4+yYURzTNzmp2JRXvGKCY2uXzNrZklfO9WTRyv29o0M=; b=rRvvLU6QK+KPryQV261cWFfw7p
-	/4jljUOMF6mr3254Ic6H9IKf9DmSwyi3ns9R70god5Bko1dp96ptY2ZaXD8TprAz6OzPZesfUM/lf
-	zG8Z6BLwYqOjRBYfXR27jGdX45e8nV/1Z0nk9pjM/5X1pisAJcBnwWmZFbeUOBe7W5tQ=;
-Received: from [87.15.232.140] (port=64218 helo=[192.168.178.175])
-	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xhpom-000000004VY-1wrD;
-	Sun, 27 Dec 2026 15:05:52 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CYM9i11V
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3282db206d3so7034298eec.0
+        for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 09:15:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798391711; x=1798996511; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
+        b=CYM9i11VaVj3pQOJ6fBUs2vlQoMdeO+VMe6Ke8zu5BcDHJBK/g2K8v2ZNLwzHJt475
+         zvgZydrEUJaDzbzkK5zEQ8Epfn2fnVXJ+1JFZPOIZsToSZb84zoRz1k04NF5XxuxCKbw
+         GSIHie4r7L8Z8ddLEiJtEni32h6+bh9dyGr7u3+1M+G7xHFbWUdiJ7cXEchtfN8MiU0J
+         5fSlpxDVtTLDGaQhAQceJI/izXn7lM+/hq+s/KFeLtTiSesZ0LS7EcPWFmBnLB+UhAtV
+         haUy9boj16jjVlr/dubk40xmrt/8ivffddKEtTOqzpS+KYKAGZioCubXZF4dXW8n6Y0Y
+         STIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798391711; x=1798996511;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
+        b=kyjJmfGdjsOta5RDPG6jaNMCIlni9Wt3vLb2xv37DtDhjb4tsRHSM4CW51zgNnaAo8
+         QjEkzGOZc4+H38kEyaCczOj88uCVP50xKHf/WnWdPanhnHIGg1l2eJnnVqd+Ppm+I9kC
+         kpPAaUUQBHPS9qaQbHdn2RgKYxd7Nw3YJ+yRf1eW4Ik0Qgm1niUvGj7hEpQ4LHEmc81L
+         rR2GggeY5agl2vIVreX01PPA1Fflm9TM+eI6xkXUviGJyg1cSrPJ245gIegqDE0GTo84
+         JdegX+ClCb8jPo6Bb04rHid+012iWGOLCv0yMPJurDiAjlNXbIyJxAVNJ9V8chdZVruJ
+         LM/A==
+X-Gm-Message-State: AB4q+uHKKz03/ilUijSZ3C94B3d1167KBGidBnDSeiiqW/D3Y/Kcdix2
+	JFJTD8GIlv/OEaAtl6ALQvYM2lUrx6eZR2+vUf+21a3TTYjX7DaFJmAw
+X-Gm-Gg: AZFdTZftZmgZ9AYO05KESMGU41h0MCNKy188AcdqPklh/dbbfHnVzw9pkwGTXNlmbLb
+	TbbqVB/BlUXcLcr/rlRD80QGxRVWLIHRDvvPcsuTOqaagmeMKhpA6jZ/61mr/bK3VPqY+WuO7zn
+	XcsvLmm79qKx4YvcSEYlYtB1hDowe1hJvNZSw1IpPo91qZ5WumNyVfBvs7eiwAN0pzFIlfxVJ6N
+	G8swfl6FMtOiMi65jUSS1M6GH0fD8AoOjXigPwASyBt9mC8llP1IJE+rkz90Hn47D66XRb69j7r
+	JwGs3C9WIH7f1XNAJaLBevehCalPX2cvyYw3nsOR+nbpS6PRfRos2l4IK13FPyLNBRWTIp+cfek
+	/HfI4o8hM+acphVOfFCJ+GOdJxpvZYFBqoz2GoO7cSnRZ1HUV5jvzhsq0nZlfps/1N5GmJkL4F2
+	tYI1rZdvAs8L3cEqd+ubicc4sn7Jh8andFbix+5QYyypd2imG57Df8FRIAOUrXPEjWYQULs46Dx
+	7gD5la87TyWubJvl95IqSMCWl3zU8vIMmNNnUQgqj/1Z+vuiVxPc9bamssXE8BcT/sYjzNBj8Ly
+	FrqhWseWfOiHlAu6/7dN9m1ZSIDgMrXMtnUtyB48QV2O0VrMjhAHPwiE5v3rbCEtIH8qnDcZE9/
+	gtoYpyfa8meJQYgMExoMoD8w=
+X-Received: by 2002:a05:7300:6115:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38b2790c569mr26968641eec.14.1798391711458;
+        Sun, 27 Dec 2026 09:15:11 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm35329603eec.11.2026.12.27.09.15.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 09:15:11 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: virtualization@lists.linux.dev,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+705c4b84e2357b9d@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
+Date: Sun, 27 Dec 2026 09:14:48 -0800
+Message-ID: <20261227171446.1873479-3-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -95,114 +101,58 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] spi: virtio: reject short successful responses
-From: Francesco Valla <francesco@valla.it>
-To: Shawn Shao <shawnq1@163.com>
-Cc: Francesco Valla <francesco@valla.it>, Mark Brown <broonie@kernel.org>, 
- virtualization@lists.linux.dev, linux-spi@vger.kernel.org
-In-Reply-To: <20261224073555.1581786-1-shawnq1@163.com>
-References: <20261224073555.1581786-1-shawnq1@163.com>
-Date: Sun, 27 Dec 2026 16:05:45 +0100
-Message-Id: <179838394500.207923.14408819359159599047.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2506; i=francesco@valla.it;
- h=from:subject:message-id; bh=YvNQW+0MzBIW5h2rEYUF4iaA327lYMzxYNfLgExACbE=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmGmt4rn55aKzk/dKNVmVhikSdXxJ2tx4PlRfe3fE7OY
- dpvWhvQUcrCIMbFICumyBKy7sa9PXPNv6VtYHwEM4eVCWQIAxenAExE+C0jw9m0SWZTpgpe3TyN
- p2Z7ovjUK5xf9lh0+rluSnxuw/pjRybDf6dyli7p96J5u9dEsL//fHRpvlO5VMuGtGPH7Wyf9qR
- V8gEA
-X-Developer-Key: i=francesco@valla.it; a=openpgp;
- fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - esm19.siteground.biz
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - valla.it
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-SGantispam-id: 44cf86a0c3e0f714e6fd1cd08badd6e0
-X-AntiAbuse: ID - 44cf86a0c3e0f714e6fd1cd08badd6e0
-AntiSpam-DLS: false
-AntiSpam-DLSP: 
-AntiSpam-DLSRS: 
-AntiSpam-TS: 1.0
-CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xhpoq-0000000HJ2S-1wi3-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
+Content-Transfer-Encoding: 8bit
 
-Hello Shawn,
+virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
+channel map's hda_fn_nid. When a device reports at least one PCM
+substream on one functional group node ID and a channel map on another
+node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
+entry with zero substreams.
 
-thank you for your patch!
+The first loop of virtsnd_pcm_build_devs() skips entries with no
+substreams and leaves vpcm->pcm NULL, but the final loop lacks that
+check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
+a NULL pointer dereference in preallocate_pages_for_all() during
+virtsnd_probe():
 
-> virtio_spi_msg_done() discards the used length returned by the virtqueue. A
-> short response can leave the zero-initialized result status as TRANS_OK, so
-> the SPI core accounts an RX transfer as complete although the device did not
-> supply all requested data. A spidev read can then return stale bytes from its
-> RX buffer to userspace.
-> 
-> Record the requested RX length and convert a short successful response to a
-> transfer error. Keep an explicit device error status unchanged.
-> 
-> A QEMU fake-device test exercised short successful and error responses with
-> the driver and SPI core. The driver and full x86_64 kernel build passed.
-> 
-> Fixes: f98cabe3f6cf ("SPI: Add virtio SPI driver")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
->
-> diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
-> index 76d73d4a696e..cc4694208a2b 100644
-> --- a/drivers/spi/spi-virtio.c
-> +++ b/drivers/spi/spi-virtio.c
-> @@ -29,6 +29,7 @@
->  struct virtio_spi_req {
->  	struct completion completion;
->  	struct spi_transfer_head transfer_head;
-> +	unsigned int rx_len;
->  
->  	__dma_from_device_group_begin();
->  	struct spi_transfer_result result;
-> @@ -45,8 +46,15 @@ static void virtio_spi_msg_done(struct virtqueue *vq)
->  	struct virtio_spi_req *req;
->  	unsigned int len;
->  
-> -	while ((req = virtqueue_get_buf(vq, &len)))
-> +	while ((req = virtqueue_get_buf(vq, &len))) {
-> +		/* A short response must not be mistaken for TRANS_OK. */
-> +		if (req->result.result == VIRTIO_SPI_TRANS_OK &&
-> +		    (len < sizeof(req->result) ||
-> +		     len - sizeof(req->result) < req->rx_len))
-> +			req->result.result = VIRTIO_SPI_TRANS_ERR;
-> +
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404)
+  Call Trace:
+   virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
+   virtsnd_probe (sound/virtio/virtio_card.c:244)
+   virtio_dev_probe (drivers/virtio/virtio.c:349)
+   really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
 
-The logic is fine, but I'd prefer not to modify the actual response
-received by the device. A possible approach here would be to record the
-received length in this callback and then do this comparison directly
-inside virtio_spi_transfer_one(), using the RX length information
-already available there. What do you think?
+Skip entries with a NULL vpcm->pcm in the final loop of
+virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
 
->  		complete(&req->completion);
-> +	}
->  }
->  
->  /*
-> @@ -214,6 +222,7 @@ static int virtio_spi_transfer_one(struct spi_controller *ctrl,
->  
->  	/* Prepare sending of virtio message */
->  	init_completion(&spi_req->completion);
-> +	spi_req->rx_len = xfer->rx_buf ? xfer->len : 0;
->  
->  	sg_init_one(&sg_out_head, th, sizeof(*th));
->  	sgs[outcnt] = &sg_out_head;
+Found with an LLM-assisted code review and reproduced in QEMU; fix and
+changelog drafted with AI assistance and build-tested.
 
-Regards,
-Francesco
+Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream hardware descriptors")
+Cc: stable@vger.kernel.org
+Reported-by: <co+705c4b84e2357b9d@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com
+---
+ sound/virtio/virtio_pcm.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
+diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
+index ec2a0a883b2b..629104d7072c 100644
+--- a/sound/virtio/virtio_pcm.c
++++ b/sound/virtio/virtio_pcm.c
+@@ -472,6 +472,9 @@ int virtsnd_pcm_build_devs(struct virtio_snd *snd)
+ 	}
+ 
+ 	list_for_each_entry(vpcm, &snd->pcm_list, list) {
++		if (!vpcm->pcm)
++			continue;
++
+ 		for (i = 0; i < ARRAY_SIZE(vpcm->streams); ++i) {
+ 			struct virtio_pcm_stream *vs = &vpcm->streams[i];
+ 			struct snd_pcm_str *ks = &vpcm->pcm->streams[i];
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Francesco Valla <francesco@valla.it>
+2.56.1
+
