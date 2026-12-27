@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798401712;
-	b=vfNV0LIaQQh5h4V287qo3dcx3+4MY0Wgf0nm1FJvXHdXtfmy247qn21k2i2+t3tR2daP
-	 bnakRCLPztQzW9v7w+TbMnW8h22NlIF0sFZbOMZvpAfz+VuUBiehw5G6BLDXunOMO9mlw
-	 E57wPgUy9KCyoaqnzEJkPfzvpLVXJle/j0g/ls6xtE0Wu2i59Yh+Yc3dmy4ijr8e3i1MD
-	 JU1XroCzYWWaNdQ2U0cziT3r+QiDVF0nSYGyLZkAznLTs5vuK84zHs6gtfEGfn10GQ3by
-	 onAu/Wmn4ws+3dLGhZoTIj7gQBYBWlKELnztaV1G0DmEK7CzkCZpuB7fIOBEUrwP1Lg==
+	t=1798402200;
+	b=NiuyIQOycQ9LcALEJ1eoALZaFtjyms1VMtBh210ihq9/Ue0ANvGDG6Z2XRcP+SNCM2yW
+	 GuuC2iWAaMugjl1Pdbxl+2v9cXpz//vQ1S5K7U/vSE2krNCKH889KVZ4bXaocC5O4cvEo
+	 vmS7AX73QvWymO7VNLsO7pjJxoaCe2v3ghRU3bFIBkIQl2WoOFs80zLIhQLhYoYTz7lPk
+	 POtFPL10GwFh8GiaL9CrUdHIyJ/oEDxDVg4gCk6OW3oMrM2LB/4pssJdnqgIGm5UX2/T1
+	 TFT1NmMDbQI9t2A0W5+oR926Kouwl6I1vjaN4dJYNRNPTOJWGvpeDgH776X9f6eG+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798401712;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lsSnEObbSKWIk9mzgnb9SGaLN37XjBtLG1SRBFsG4x4=;
-	b=4CZ7DaqB5w/JBgbTmWbI7PX4hwwyGbkLX1x+zwEiUm5kX9Q2NG4tHRYY33JHDKli+KK6
-	 DbPdt5kWDCXsj/wdrDqabP1cp0bsYivkeD8MKfVqkfCx6WHmyBEfu6Cw6X9msmODO+bQf
-	 gBXx7zl7EIlUF9tWuuXugPZCVpBaIjC7JW15MO4L6kK04FRMGLLsKB2iZCdv4UhrotaRD
-	 UyEW00rsmfsWfViafMCH/romaS1H8IDI/V8urdIEvKJeiRx+fJG56beOIgGfjFKBc3jp9
-	 IA/Jqh8yUKiLDyj4XEKK55Q83GfI07J52Iy6MF4EUcmJqCsCFnqOAs9POicsGLFKg0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ouXiAxTbqjtatEQMX5tgppXpUNxVVpwzNPHV4BRoBQo=;
+	b=RssSv9rLmWrmaqbwkS8uxuVbgHX6olMuaHYNNiW4WI5yYhY/r77cfGqqP4r8bd42lSUP
+	 hexF+GZIcqOZUu3DgpIhWN5Ql55HbFrcvk8gmDHn9npDmJPNwCeRlAq5wf4rP1U/9EsDk
+	 tkbAWvE80uvFdSyiJm+mkAOceZHCF8aaAuH8TDvwC8Zqr5FcmJ76nQ01fR/KvoX8S35nc
+	 hzBJfdj7jGo/HbH72ygYPHH1O5gPyHRYaM3lv0lnI/UHo1bNh3Y8YC+rtmLNB7Xknkoln
+	 WFfY8v44D7UWKsCHfhgrxgnoTdj0KCaIO50CsxBGzyR6H9jpX04sbpGSvitVyOQMPow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MG9UZLOC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=pass smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=TAg52QKU;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF04606A31A
-	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 20:01:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C5E606A31A
+	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 20:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C5E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MG9UZLOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3F71F000D9;
-	Sun, 27 Dec 2026 20:01:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798401712;
-	bh=lsSnEObbSKWIk9mzgnb9SGaLN37XjBtLG1SRBFsG4x4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MG9UZLOCWFx6VQLoHDxqSOnr1qokmjsW5qFXskKNLsXN2NT2uWp8NWSXrALGU9hxn
-	 V1HvPeal76YWksAkmd/pHqCwNiaTgK8CufAan0bJRXuFo26s5yCsjTu7+br8O5Y9yy
-	 CsNSoTuqz9843+0VO6X4Tg82W+lvPALMnWo25FzZOfDAcpQBmP58cl6ERcSNacy5G8
-	 wFp63th5ohGZyUvA6G8hsXfb3wvrECJHfOPhC2jvozfqtSRdQHkkiMaUfUXPo8pfyg
-	 f+7R7CHxG7Ks1WLjMqcpGAKth5k4n16nOg1+IgMWpKVI8kDwp2JRT5w7BTsAwWabKU
-	 iTbJ5eH5m1TrQ==
-Message-ID: <sashiko-outbox-289779@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] selftests: virtio_net: require a random MAC after
- feature filtering
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Harshit Mogalapalli" <harshit.m.mogalapalli@oracle.com>, virtualization@lists.linux.dev
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261226200121.1605345-1-harshit.m.mogalapalli@oracle.com>
-References: <20261226200121.1605345-1-harshit.m.mogalapalli@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=TAg52QKU
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9264bb8f4d1so36451256d6.2
+        for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 12:09:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene.com; s=google; t=1798402198; x=1799006998; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ouXiAxTbqjtatEQMX5tgppXpUNxVVpwzNPHV4BRoBQo=;
+        b=TAg52QKUYxFQLcRwnqGXipRt9sVQceRs7R1RlEISHMFi4/WEnk9gzbzoPZq9OGVVdY
+         nVBhzuWSreQsRZ4gJyeknpmfz/bNVWO3oRMCTSTYiBSJsSWzodjZHKalXsNCSknW9zOp
+         Lwkt22w/+IV8leOW+ex8ITfaKTQEdU2OX3jvAqoTk28Wc4MYmNDRuHYYt5cPsqEil+ik
+         M4vRdqiY+HZ7GvfPP3NYpAEXCS/PHojWc6FrryHgMjmuKZKuBTWoVYLMwSApHf/bSo/v
+         jg1S3YRXFsb57rn4UEWO3KHmTPhAN9p3tPQIee8vuMST1CEHb/Wr3JQG2inZcMeT4+tG
+         4EVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798402198; x=1799006998;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ouXiAxTbqjtatEQMX5tgppXpUNxVVpwzNPHV4BRoBQo=;
+        b=e16uRqEc8ZhA71ymmfmq6hp2BJDyPxWgkXaCxW+LoiRM+dmMaPJty9r4yHMhI+QouZ
+         1CpH6pvefNOxnDTfb4QrIyODMF/cDJhMgxmr1bfVLt9BdHXYry0Wh5D+7q96BYxsZUMc
+         vhWt5u1WW65N3vxpbUXHFWcggHFbeadYnaP/DPW4xce+d9Eds1q1fOp67cngm3pL/bZ/
+         NgluJBmEauWaYKRSw5lNVJ/+9k6GZVrbdwry8UOnUXuyD9snYgO06h6bvJLXWE7WjfyQ
+         A8iaGDmFp3OYNi3WnjdJK9uYvlpMwPpRJ07SxWpzd6EZJLe0cgdnpdHNUMyZs9z+qDXm
+         CeXg==
+X-Forwarded-Encrypted: i=1; AL+hErHcDdMtuAZDT0VxLYcpcRWQTEgRG/9jom4LReupMHosIMuWgapeEeA8V/qEtrRLvcNnAZEtzbRBBTFY8F1DiQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHMNwkOHEmr/ORyRTcjO490A7+NSR1dge4d+N2QYqlZ36oM0xAK
+	GmgPw/Wrf8Q5VQqaeWMdb7bkvZW4j78MivTnF/efNEFYR+THMCEk/y+cSRX2tH4ATFQ=
+X-Gm-Gg: AZFdTZcRtjWTvtflbBFBkuCUxyxmcIvNxYDRbnUjPRhF5zFMsKZ9CPFNNgGBn5Ostxf
+	dGV6MJenXtt9WI5Xbg5KOnBanCWREg8SB5TOxfoCyQUguJRyvUfPL7CMqpihcm1CFekcbjlA+it
+	CUkfx+m9RD4dsHeCJYscaN6nC90Vgo7lkMnNUXGzUnsRjD6gP7RqkWb03+PizNvV6ZAAJCf2NFE
+	mp0cEZDtkLYgB46tBJ6/JPAX57jCTky5H1xXr3Sf8f5NJUlW2RZYFuBeeGQxxlZkL0BqNdq0zej
+	5HsQ+cioJNBcGHvTXSTvM36I8d0oL91j+BzeyUXPvJj2ze+6s7roytvJWX8Sj5KLia97UEqBibf
+	YfrCqjZkWh2mfeg/BtgbspwQ5cKTy1HMi14OO7dHd4zfrICGgjNseN980+2gEPCNwI2ZjlM8T0f
+	r0xnO5ZGAaL+lP8SYq3Sctt52A3I0y4BcyvrlutPVh/QpDyZRfzuEyFaesVDmDZqk496nj3i8BB
+	8KpSzJM/EazV7LDRvocYlL7yDE7UvVlRxNnYqq1v0FvxiCNod7ifv5j5JMSvX/N8eVn6J8Aj+fY
+	CE2P4Z6uzrbLBYbRFEc0u4GHF+ZTNHLg7Q9B17y2+Yj0TCI7qz5w0Ipaag7UoliyxHLuGPVyjLa
+	vkA/f90AY/uBU4lTGBjLz7Q==
+X-Received: by 2002:a05:6214:4689:b0:924:95a3:834a with SMTP id 6a1803df08f44-9249fda5df4mr350862966d6.32.1798402198564;
+        Sun, 27 Dec 2026 12:09:58 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:604c:cacf:e580:f13])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm218011386d6.8.2026.12.27.12.09.57
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 12:09:58 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] vhost: reject NEXT on indirect descriptors
+Date: Sun, 27 Dec 2026 15:09:56 -0500
+Message-ID: <20261227200956.8732-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,59 +100,70 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 20:01:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] selftests: virtio_net: f_mac_test() breaks with
-  MACAddressPolicy=3Dpersistent
---
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-commit fd0e3c17a881431d1c173e8a50dfd81d17fe3a46
-Author: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+vhost_get_vq_desc_n() follows NEXT on a descriptor that also has INDIRECT
+set, so one request can use as many indirect tables as the ring has
+entries. get_indirect() walks up to 65536 descriptors in each table and
+starts counting again for the next one, so one request can walk up to the
+ring size times 65536 descriptors.
 
-selftests: virtio_net: require a random MAC after feature filtering
+A guest can use that to make one request take a long time. I measured it
+with a user process driving /dev/vhost-net in place of a guest. With a TX
+ring of 32768 entries, the most vhost accepts, one request took 16 to 23
+seconds. With 256 entries, QEMU's TX limit for a tap backend, it took 0.19
+seconds. The vhost worker can be preempted and I didn't see a soft lockup,
+but the worker does nothing else until the walk ends.
 
-This commit updates f_mac_test() to require addr_assign_type to equal 1
-(NET_ADDR_RANDOM) via grep -qx and check_err() after filtering out
-VIRTIO_NET_F_MAC.
+Fail the request if a descriptor has both flags set. The virtio spec says
+a driver must not set both, and Linux's virtio_ring doesn't. A driver that
+does set both works with vhost today. With this patch vhost reports an
+error and the request never completes.
 
-> diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_feature=
-s.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> index cf8cf816ed48c..ec0bbe90b0eff 100755
-> --- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> +++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> @@ -72,10 +72,10 @@ f_mac_test()
->  	virtio_filter_feature_add $h2 $VIRTIO_NET_F_MAC
->  	setup_prepare
-> =20
-> -	grep -q 0 /sys/class/net/$h1/addr_assign_type
-> -	check_fail $? "Permanent address assign type for $h1 is set when F_MAC =
-feature is filtered"
-> -	grep -q 0 /sys/class/net/$h2/addr_assign_type
-> -	check_fail $? "Permanent address assign type for $h2 is set when F_MAC =
-feature is filtered"
-> +	grep -qx 1 /sys/class/net/$h1/addr_assign_type
-> +	check_err $? "Random address assign type for $h1 is not set when F_MAC =
-feature is filtered"
-> +	grep -qx 1 /sys/class/net/$h2/addr_assign_type
-> +	check_err $? "Random address assign type for $h2 is not set when F_MAC =
-feature is filtered"
+The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
+Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+Claude Opus 5.6; I reviewed both of them.
 
-[Severity: Medium]
-Can requiring addr_assign_type to be 1 break f_mac_test() on hosts running
-systemd-udevd with its default MACAddressPolicy=3Dpersistent?
+Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
+Suggested-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v3: rewrite the changelog to answer Michael's questions. No code change.
+v2 said it was tested with preempt=none. That was wrong: this arm64
+kernel doesn't support preempt=none and used full preemption.
+v2: reject INDIRECT|NEXT, as Stjepan Poljak and the Sashiko review
+suggested, since v1's entry count could be bypassed.
 
-When setup_prepare() rebinds the devices without VIRTIO_NET_F_MAC,
-virtnet_probe() sets NET_ADDR_RANDOM (1).  While wait_for_dev() waits for
-the interfaces, udev's net_setup_link programs a persistent MAC on them,
-which causes netif_set_mac_address() to set addr_assign_type to 3.
+Tested on mainline a3e4404bbb72 in arm64 QEMU, without KASAN and with
+full preemption. With this patch the same requests fail in under 0.1 ms.
 
-This regresses basic_features.sh on standard systemd hosts where it
-previously passed.  To reject unreadable attributes without failing under
-MACAddressPolicy=3Dpersistent, this could accept both 1 and 3 (for example
-with grep -Eqx '1|3').
+A reproducer for the long walk is available on request.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226200121.1605=
-345-1-harshit.m.mogalapalli@oracle.com?part=3D1
+v2: https://lore.kernel.org/r/20261225170133.6282-1-bugs@stellman-greene.com
+v1: https://lore.kernel.org/r/20261211142516.94046-1-bugs@stellman-greene.com
+
+ drivers/vhost/vhost.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index a00151932e4e..bf2f0e8e155f 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3012,6 +3012,10 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
+ 			return -EFAULT;
+ 		}
+ 		if (desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_INDIRECT)) {
++			if (unlikely(desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_NEXT))) {
++				vq_err(vq, "Indirect descriptor has NEXT flag: idx %d\n", i);
++				return -EINVAL;
++			}
+ 			ret = get_indirect(vq, iov, iov_size,
+ 					   out_num, in_num,
+ 					   log, log_num, &desc);
+-- 
+2.53.0
+
