@@ -1,57 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798392229;
-	b=MQgo1Cbvh5BqgVhcqxoszlXo1Zy4dWgE8iWaAoRiBSLbSSWys3vciN1lSrW4+NsfNJrq
-	 5lmkfOFdHg+2G4D9SMjvZcgBF5jERIt3ywDYGrMZnxaQ+dlLwSVfL1G5KUDXCkOLtSo0P
-	 1h8BIfiLApUzgMl/mVU8G1oKgSGygtX3jo2JkP2dwHap5hmuo/RaVPMYFzcYPF+byCtCL
-	 +r5g5TzzbUj/WQbPBvO2y4grNI94ZfeT0HCyjoypAeMT8p+KTr2RTXVrEVJhTVBsinkeJ
-	 GZOsffISZXgktis9ayaMANjT6WFfDrArdNcbNICkl9tl5zCMMwBvplgb8F9XMpdYV9g==
+	t=1798394628;
+	b=Wi9xUMSeaLmdRlIp6nb0lS1x3NNOFpp3X95nGejSBO+IaiFp8ZvmVgIXHc/Xis0NgV7t
+	 liSz3fZ2doT8HdSTJhiUexdZk1qL3wdL9qL0r9pryGaqQDWJXkt/VqICUItiSEbgCYLMz
+	 YHtziXMVvYonnBFAbbSz3e2Zd52KOI2hzWJhPxEL4hmDnGszKzKWg+YgU3whumNqqgXVU
+	 kioEA7UCQcEy88i5BW+LXbW59pYGYU9eOczx4tBRacdFTZ46gT0OlS0YltKE5Mk8Hgwk9
+	 ktnojg0/uKMO1hVaY2nKmNzKM1OiN7mGkjnEVRTuGjJS2skase33qOBZjUfrypa28sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798392229;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QklsOcyD1Wnq1vKYikjnkOqoTKESCBFbHuw4ChxVTqY=;
-	b=GqEQvPmzU2MGfwEcEzZowHzz86ej44qQkz5n4v38LhjTYbBTBHeds3T47uA1qzlf+BuD
-	 +Ju+nZ9lUS7YYsZ0wcYlqBlTvX5DkMwvhHpuiUzgPPrU4H280GucYns8Fo89NBZOaNhvX
-	 WyHFwn7H/sBmrQf096J03sgwdhapB3zyU7gYZgE35YfiLK+O92cc05vP9aHsNrCxtMQSH
-	 z5rgk4Ktq9u0sps66EznB9qXQflRcZaeHj3y04Xbdpjz5Q27aylzEExlgHftS5Rieck/S
-	 Jrlfr99EowjF82sUmScPlHjhThOw57EsnX9l8U7JGjpJtRdVUoV1/V40UjQN6AlKyQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394628;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=t0otcEPM/oiatDkGZdR9tUbo2wxJE9Vnf20bYJ9WvfA=;
+	b=viLX8lLcLrObW4M7hXZU1sh3Wqp5YW2lyhiR7Viv6V/w35rOB8vKQyW2o1NSHU9AQR3w
+	 YmGhEn7kJggZxIi7UYITZmnSfLkS0CvsxfvmTDv0VKu/7ayoctZp13DkJ5XU9xt4x0pWe
+	 6w19iQUNi99BpnKr1QR8Kk4wTGYV5WtanKdkp6gXOFihJe3Tu/SvC+D2dvwTmeDyG5O94
+	 X3u19ZuwL7Gp5Yw5r82nSA8rALU/0LTni1f+BtWFgY7j07wvuz7EKXAWJmiZeRCJNSid7
+	 k0cpPFm8UofOUjp2b3ILDqCFTdFpYd1wkK5NUKlirhDLNl7xFDEA7t04YWEWITnPcgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6ljB6Ut;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cfbb7mpQ;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D49606A31A;
-	Sun, 27 Dec 2026 17:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DA8606A31F
+	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 18:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5DA8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l6ljB6Ut
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5A0D1F000D9;
-	Sun, 27 Dec 2026 17:23:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798392228;
-	bh=QklsOcyD1Wnq1vKYikjnkOqoTKESCBFbHuw4ChxVTqY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l6ljB6Utk++flbAwlFJKH6I0uZQvPCake8/o1KpXhIJ/34qSlVH54ziP5gkDI3OUj
-	 yCCcJK50r2aJ3oW3tDGULb/j58QCXjhmZHR9gJTDBkOE3dUI1wH2VvmrYqTbUy2qRl
-	 /+E3tDlDXn4i2LKcr0V60GxKzHItnCFBqX5qmgowlZV9CRAH/V7XAhHW4fe6Wo63qB
-	 k2tWzbhuXGgxlfaYCJem8FgkPCj2gWCw3aaAryAuQ++Q4Nz41wTZK8e5lgm0Pqmmsr
-	 Ex0VVhRNHlq513Z+TBGB/4hufOSBNzs5V0YBNW+aW2P3kpKGGDLwu/rzs7Lg8HkdHF
-	 StE4fmiQ3vBaA==
-Message-ID: <sashiko-outbox-289699@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ALSA: virtio: skip PCM-less entries in
- virtsnd_pcm_build_devs()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Weiming Shi" <bestswngs@gmail.com>
-Cc: virtualization@lists.linux.dev, linux-sound@vger.kernel.org, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261227171446.1873479-3-bestswngs@gmail.com>
-References: <20261227171446.1873479-3-bestswngs@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cfbb7mpQ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so33742225e9.0
+        for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 10:03:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798394626; x=1798999426; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t0otcEPM/oiatDkGZdR9tUbo2wxJE9Vnf20bYJ9WvfA=;
+        b=cfbb7mpQxAvpt89FFdhrjqZYwzae4Uez65DPm4eTgrBd2XjkfwgIhoP5K5pJlL4087
+         5gl9AUNK0USEw8JXunhXm1cdzfAXthx6Iuw7wKxZ+keExJ3sDmKULPQDKq526yDu9JjP
+         dGFiDcQIzNpLimDVl3rqmZRvs8gfE6e/svQJKZ2fHbaA5W4k24BrEfbZj9zXghRnLVXQ
+         /4UTEi4iqVGIvmv3yWkHhFwqaP1GbtbbjICi/rZQ5oKMW/f3MYlExQFjzd5XT93KkN2f
+         FSnXTRT+b0g1asDEkSkuo6VEXJwMah6l7UaUY3H92czKMNxqObOcQZ1BwpXM6y4dWn1R
+         ZrRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798394626; x=1798999426;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t0otcEPM/oiatDkGZdR9tUbo2wxJE9Vnf20bYJ9WvfA=;
+        b=XgoKUe26/d3MDyybJxUnaHHvx/hTCTVQTcDNcTRt8sfC4NJkAuAv1JoWHyMLLoTJV7
+         +DnbfYOXvYFX9+DENwhiGTCGzwkAfKOeikl/0VKrrBrK8Z8cCIqzFnZERPBOtKSilUa7
+         cNJM/pv87oN8qJWJi0owv9/1APlP9MmSgspnzmpKDoNDpCjk+W3gez6g6CSNWDkD0WZL
+         OgutwpCRD4SAhJqmZ0V+Ty5fNwwpZkKMKeejnWCtPwh2Xa8MfiwYTEkV2Lkl0Avc0PVx
+         sF7sA7ZeNTYnp9AShHaDiaQaMrKBhz5DBwf2NkFhCNg6dD+1FpdnLav2Hrvd3GSO7pBW
+         25Dw==
+X-Forwarded-Encrypted: i=1; AL+hErGlaTRABd+PzTz0s30wfTIIS7Xh+bovRLV00G9GaidWYFvw6cWcm/HUQe73BgSszQCDqFvnpxq0DeNonJSRwQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGb2XgjiiESXFsI+6o7Vm754z0H5tKEID4D3N0DDunjtVyIvcHY
+	KssQJow6rz+l7D38vr9fVEtQf4nVe24MENAXFTrdNp8bGYf8R6jnGh69
+X-Gm-Gg: AZFdTZeHnRy7ydemVvni4McZ4u9cHZ5RrdpgjOJj8bKxtisboy3TfY2eE9E1xHqzm9V
+	tc6sj7BY8WfFwtTraRif2QzAbRsna8EzxeRL2XsrkO8J9HiMe1XUZeIJpPp4E9taXscUH6wXGkR
+	iBzIPEs9HzprzIpxyfc1GjjXQ5awifluRaW/BcGsUkA7Wy4Yof1evbN9QDPelPSqdrGlWbQGWdm
+	yo5N1VRPE234UVQ73QhEwOWbYuXPpQ/gcz+RxvhQiJuXuNP1yKWfv52fAoQYwDqLz6a+nh6FLFB
+	XF+oLluzGgGs2vYscnqDkN4r71SaZ9AMzY5i2kZjgsDSNf5bSkeU/QVbzmgRVFCUvqN8W4CcpgA
+	6bv8pkWhLHlPYBttc9T8e0bxuwNo4RvvKu7KInRdrPQb8t+/bFvz7uyFyHTX8PHEohCThnem0wy
+	YW13PMPnpmrNtRnudb7JwEMnTxz4F9RIJe7ewmnUU/dUCj40dFVEsmpB5DqAmyH5N5K33+HbPC7
+	kPZ2ACNu3PDyfdlDQx3TXg5QDxawavMH64XlAcF4140+SnKXCXD4jA5XEm1jff7SiiM6n+prRRR
+	g7xl04WhWRSEsbfs3NVCBszDn57j/P7xnDlEvAG27tNFeDYI
+X-Received: by 2002:a05:600c:6995:b0:4bd:a1a5:4503 with SMTP id 5b1f17b1804b1-4bdcf80943bmr280735095e9.0.1798394625959;
+        Sun, 27 Dec 2026 10:03:45 -0800 (PST)
+Received: from fedora ([2a0e:424:1894:0:1f95:4ca9:4558:4644])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm353897325e9.2.2026.12.27.10.03.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:03:45 -0800 (PST)
+From: Alessio Maroni <alessiomaroni0@gmail.com>
+To: yury.norov@gmail.com,
+	akpm@linux-foundation.org,
+	david@kernel.org,
+	mst@redhat.com,
+	jasowang@redhat.com,
+	eperezma@redhat.com
+Cc: linux-kernel@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	Alessio Maroni <alessiomaroni0@gmail.com>
+Subject: [PATCH v6 0/2] bitmap: add bitmap_empty_from() and bitmap_full_from()
+Date: Sun, 27 Dec 2026 19:03:42 +0100
+Message-ID: <20261227180344.65232-1-alessiomaroni0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,58 +100,25 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 17:23:48 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ALSA: virtio: malformed Signed-off-by trailer missing closing
-  angle bracket
---
+Add bitmap_empty_from() and bitmap_full_from() to check whether all
+bits in a bitmap region are clear or set. Use these helpers in
+virtio-mem to replace open-coded bit-search checks.
 
-commit f2ad3db9e16c268d435d51e87b34bec71df177f5
-Author: Weiming Shi <bestswngs@gmail.com>
+Changes in v6:
+- Route start >= end through the find-bit helpers.
+- Remove tests for empty intervals.
 
-> ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
->
-> virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
-> channel map's hda_fn_nid. When a device reports at least one PCM
-> substream on one functional group node ID and a channel map on another
-> node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
-> entry with zero substreams.
->
-> The first loop of virtsnd_pcm_build_devs() skips entries with no
-> substreams and leaves vpcm->pcm NULL, but the final loop lacks that
-> check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
-> a NULL pointer dereference in preallocate_pages_for_all() during
-> virtsnd_probe():
->
->   KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
->   RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404)
->   Call Trace:
->    virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
->    virtsnd_probe (sound/virtio/virtio_card.c:244)
->    virtio_dev_probe (drivers/virtio/virtio.c:349)
->    really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
->
-> Skip entries with a NULL vpcm->pcm in the final loop of
-> virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
->
-> Found with an LLM-assisted code review and reproduced in QEMU; fix and
-> changelog drafted with AI assistance and build-tested.
->
-> Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream hardw=
-are descriptors")
-> Cc: stable@vger.kernel.org
-> Reported-by: <co+705c4b84e2357b9d@bugs.sh>
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com
+Alessio Maroni (2):
+  bitmap: add bitmap_empty_from() and bitmap_full_from()
+  virtio-mem: use bitmap_empty_from() and bitmap_full_from()
 
-[Severity: High]
-The Signed-off-by trailer is missing the closing '>' on the email address,
-which fails Developer Certificate of Origin trailer validation.  It should
-be:
+ drivers/virtio/virtio_mem.c | 11 +----
+ include/linux/bitmap.h      | 39 ++++++++++++++++
+ lib/test_bitmap.c           | 92 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 133 insertions(+), 9 deletions(-)
 
-  Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+-- 
+2.98.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227171446.1873=
-479-3-bestswngs@gmail.com?part=3D1
