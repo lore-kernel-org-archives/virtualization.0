@@ -1,62 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365161;
-	b=arvqO2U11HKhlDSsMwXhPvA/yAsuixjqXwf67b5TO96fzSS9QASzcg2COqeL9LVa0Jh3
-	 9S7Lq64JJEO/fU5ZeOi5eyPOHQfKoIAkKBiEn0WtotjEzXXyh7tb2sv6WcZbcuWpjVIy9
-	 j8Z85HkSN1kkIUETGtvJWyxnD9BHYeko/Y9dslPrvxK+ijftTK6C5gllG/qq3Jyv27Q0q
-	 PVCfM25rk+VWk2DnDJuI1aT0EHL3qs5/iNhA/aJSUhKX8Kqfa0JfsYg1OKtzjAEL4Cbc8
-	 N3M0tD+QV4BnqRG+Hx1feKxVtpb1rZwP8tte6eAecml8ZvTOHI/8BWd+g8cUufRuhPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365161;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=mwj8hoyKRAgYkiszLp9DY5rz37xotzREc8yv7NEDqWM=;
-	b=oq647D6sPOo89SqozANrrotAFe9CMdMaHkXS+MgLx0XF5tSM7DKRW+Ahfn6OFa3NvQDV
-	 uLZKwuKjUX7nZw3qSQPjOHbmAzMW2JaeKT1MXglUi+NgcNPOJCSXm47NbAAkhGytw1oxc
-	 mqA44oU6l8AxFQHa8BSCh6pQp+XU4oV7AldYzZk11hD72rVmMdT0UdKG06JsOpV6gphzp
-	 aJZf+gh1YQdR/+Fc1iPADCoQ/qPQvHn6cm7Kse2JqimtS87D3l0C7j2uarMxj3TLbwhQC
-	 KBRJnQhdR6HsvO3hK5Xr5gXrpFFw5/CuDGskhdeRc4LTRpT5V6NLpmg4ulT4jkAzZPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbRrA13h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798383965;
+	b=hZqsmTVD8Wk1jjoGfNWU5y6RkJOKCsfDPVUDPVefzYrlbmSpftdrB+eA3B1j98ZqZfdr
+	 RYMHubh7+XM8pZTeqid61c2/K6Zy4whpjY74/sh1fVkSADIGLgqxeR1zQn27Y1ch5ohb3
+	 0khugDMnY6WVYoxQXHWdFkBQpZtoEm2I8vI1+JW/3L1fwKaMktnmeGAxsYELK2DUjnHMf
+	 UFahW1xpKytb8+ym/X2Qrde90h3In+6Sm530WDEfzSjSV/xFzGZkVt99ePGbPqX4SGda0
+	 2ZZidVhqpY3ACeN52nInwlhllZRHhmGe1G/ICEhzvFHnYuDx4pDnI7L+GL99LPQBN8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383965;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
+	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
+	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
+	bh=4+yYURzTNzmp2JRXvGKCY2uXzNrZklfO9WTRyv29o0M=;
+	b=2N3TSf9azuPXHP3R2upOW4dKe52WuPY6QiNLGnEWIjnNsGzcs4yXWWmW1BDP5Gvxnp2e
+	 tOCz1AySR0r49XmjE3CHbIv/UcM1BUFNf2LyoN5KaNMRmT74h+oNAFRcZJBKYNTEGmy2+
+	 C0j5Fb714YbZFjr2lmUwz7UTIvM/irNDXy/ZyF+COpaTzNJIKjdzohkZSh/B1wa57iVqF
+	 QWn+LvjaLeq2+IGEOyCIznJFy2i+mTudqX5padwdetP6FlhQJbE1IkPfukswahy3gJe1R
+	 DPLTQGdz1/TCfn5bnZ2WUlzMFlZ4ryTq88eJurQod7cFz28R4qppSeDd6MiiGh8jI9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valla.it;
+	spf=pass smtp.mailfrom=valla.it;
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=uLAHdnly;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=rRvvLU6Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.2
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6638B606A31A;
-	Sun, 27 Dec 2026 09:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDD8606A31F
+	for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 15:06:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDD8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbRrA13h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 173551F000D9;
-	Sun, 27 Dec 2026 09:52:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798365161;
-	bh=mwj8hoyKRAgYkiszLp9DY5rz37xotzREc8yv7NEDqWM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EbRrA13hW9gA32eUOotyydeAUAjHVpfhD1Ek+BlEHuhXRXTFLsEy6EWBMM8Vk4Cl9
-	 Kw/PF54J3hWSyK1aA44ib1oNMX7sFZL5GFtuqrsY9IG0o8MqaWW5j/6rLubEee5xpZ
-	 H5jFJaWDneIkcFVUulhRojqoAytPPWq+uC6ixtoXSgUJRO+BurkB13tOVKj/mh9bAV
-	 JjLmTNcP3U9MzvhSw5QXqkgo/jm5MGMvd6TxH0T9eZZJuPn+sSl00DnRHfB9PiaS5k
-	 CVpAkevewG2dXZ1yPq68/2Jgj1baHq4oFwVrVoi5c6y/dHlwEScZrlaCmwrxDeHs9R
-	 x1c36/tFNceFw==
-Subject: Re: [PATCH net v5 1/3] virtio_net: restore the MAC address on resume
-From: netdev-bot+sashiko@kernel.org
-To: yanhaishuang@cmss.chinamobile.com
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
- eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, kees@kernel.org,
- virtualization@lists.linux.dev, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:52:39 +0000
-Message-ID: <179836515963.179043.18397735439784973477@kernel.org>
-In-Reply-To: <20261223093744.5708-2-yanhaishuang@cmss.chinamobile.com>
-References: <20261223093744.5708-2-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=uLAHdnly;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=rRvvLU6Q
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1798383964;
+	 b=YT5lpaPSo81To0h7GWzBeWoReQ+eG1fnxOy2XhbKZCB0mFzKqJKoI3JOEsyVkPjj02LrhxarWe
+	  NGallQcCVXj0RaDywi3JoL7XWWNQhf/vpuSx24yPxIWxkgfdTfKIXLvnCkszC9UEPqeS45OiXd
+	  i9pdk6TQgWHv2ch+HgB8On7vkHYzUlM0L14BsC+F0WDyXpgk0zJXA5l04ECAWQlPGtgwGBGy/G
+	  bS3e5lhw9vk4fcZxk3AhNPljK0TvsmoOutpRs8apsOKDvZfEl92rZkPThxx/aEP5a85QSPWjvI
+	  Z2sDA9xvkBs8l0weKuOWWJ+uz2sSz59xT24D68Ynw6dsEQ==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1798383964;
+	bh=YvNQW+0MzBIW5h2rEYUF4iaA327lYMzxYNfLgExACbE=;
+	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
+	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
+	  DKIM-Signature;
+	b=mVDXeCQwWDJIm04OPYvJz9RbcNhJ2iJPAgHqtUKRSoSlFFXWCfTgwS+0zY9GMdu0aCBswvqPeD
+	  QfryDjpqV0P9uGBysJqH57xqX2SUOTmD7vpXIQITGADzJ0FTF85lZ+DJYv41HUGj8to2Q+IgiM
+	  hy3so+3rZ30kjh15JVUl3VxR8c0VSddqC4fbX/SoWCofg1Lxg9PSE+Crc1QjsxdAgsCP4eibRq
+	  3fipirmE/AagufeJ9UUJ0HpRPg8lMgXh42RKS66OJm2yOEyr7R5/GTwOY4aiu4apFdQKn3ngwz
+	  ag/9YJCK5uCoqleSNqVx2DI+5oDvnT+mAHLDJYNEam1M/w==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:List-Unsubscribe;
+	bh=4+yYURzTNzmp2JRXvGKCY2uXzNrZklfO9WTRyv29o0M=; b=uLAHdnly8w+V4xsyxiJzfYSbxB
+	vgDXUyQcBMStk+kKvxjGj19vVxglf38spjHS8JW+4QBkR4/cRUbRVFt8jG6cT/kuWijc+u1s2vHqu
+	cPOc27VIQJQ0KlWOTp99fqmTCWflhDSMfgala7D4scIcyTqs0WDZFXtMIW3ab7U87pbg=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
+	by instance-europe-west4-h034.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xhpoq-0000000HJ2S-1wi3
+	for virtualization@lists.linux.dev;
+	Sun, 27 Dec 2026 15:05:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
+	list-subscribe:list-post:list-owner:list-archive;
+	bh=4+yYURzTNzmp2JRXvGKCY2uXzNrZklfO9WTRyv29o0M=; b=rRvvLU6QK+KPryQV261cWFfw7p
+	/4jljUOMF6mr3254Ic6H9IKf9DmSwyi3ns9R70god5Bko1dp96ptY2ZaXD8TprAz6OzPZesfUM/lf
+	zG8Z6BLwYqOjRBYfXR27jGdX45e8nV/1Z0nk9pjM/5X1pisAJcBnwWmZFbeUOBe7W5tQ=;
+Received: from [87.15.232.140] (port=64218 helo=[192.168.178.175])
+	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xhpom-000000004VY-1wrD;
+	Sun, 27 Dec 2026 15:05:52 +0000
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -66,219 +95,114 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] spi: virtio: reject short successful responses
+From: Francesco Valla <francesco@valla.it>
+To: Shawn Shao <shawnq1@163.com>
+Cc: Francesco Valla <francesco@valla.it>, Mark Brown <broonie@kernel.org>, 
+ virtualization@lists.linux.dev, linux-spi@vger.kernel.org
+In-Reply-To: <20261224073555.1581786-1-shawnq1@163.com>
+References: <20261224073555.1581786-1-shawnq1@163.com>
+Date: Sun, 27 Dec 2026 16:05:45 +0100
+Message-Id: <179838394500.207923.14408819359159599047.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2506; i=francesco@valla.it;
+ h=from:subject:message-id; bh=YvNQW+0MzBIW5h2rEYUF4iaA327lYMzxYNfLgExACbE=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmGmt4rn55aKzk/dKNVmVhikSdXxJ2tx4PlRfe3fE7OY
+ dpvWhvQUcrCIMbFICumyBKy7sa9PXPNv6VtYHwEM4eVCWQIAxenAExE+C0jw9m0SWZTpgpe3TyN
+ p2Z7ovjUK5xf9lh0+rluSnxuw/pjRybDf6dyli7p96J5u9dEsL//fHRpvlO5VMuGtGPH7Wyf9qR
+ V8gEA
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: 44cf86a0c3e0f714e6fd1cd08badd6e0
+X-AntiAbuse: ID - 44cf86a0c3e0f714e6fd1cd08badd6e0
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xhpoq-0000000HJ2S-1wi3-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hello Shawn,
 
-Critical: 0 · High: 0 (2) · Medium: 1 (1) · Low: 0
+thank you for your patch!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] virtnet_restore_up() discards the return value of
-  virtnet_send_mac_address().
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but if
-  virtnet_restore() fails, vi->rq, vi->sq and usually vi->ctrl are left…
-- [High] This problem wasn't introduced by this patch, but
-  virtnet_freeze_down() checks netif_running() before taking RTNL and…
-- [Medium] This problem wasn't introduced by this patch, but on a
-  VERSION_1 device without VIRTIO_NET_F_CTRL_MAC_ADDR,…
-
---
-
-virtio_net: restore the MAC address on resume
-
-This commit sends the interface's MAC address to the device again during
-restore, because the reset done at suspend puts it back to the default. The
-programming code is split out of virtnet_set_mac_address() into a new helper,
-virtnet_send_mac_address(), which virtnet_restore_up() calls before the
-queues are enabled.
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 1cd64f9e12e74..cb336f9cc5b39 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -3667,45 +3667,54 @@ static bool virtnet_send_command(struct virtnet_info *vi, u8 class, u8 cmd,
-
-[ ... ]
-
->  	} else if (virtio_has_feature(vdev, VIRTIO_NET_F_MAC) &&
->  		   !virtio_has_feature(vdev, VIRTIO_F_VERSION_1)) {
->  		unsigned int i;
+> virtio_spi_msg_done() discards the used length returned by the virtqueue. A
+> short response can leave the zero-initialized result status as TRANS_OK, so
+> the SPI core accounts an RX transfer as complete although the device did not
+> supply all requested data. A spidev read can then return stale bytes from its
+> RX buffer to userspace.
+> 
+> Record the requested RX length and convert a short successful response to a
+> transfer error. Keep an explicit device error status unchanged.
+> 
+> A QEMU fake-device test exercised short successful and error responses with
+> the driver and SPI core. The driver and full x86_64 kernel build passed.
+> 
+> Fixes: f98cabe3f6cf ("SPI: Add virtio SPI driver")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+>
+> diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
+> index 76d73d4a696e..cc4694208a2b 100644
+> --- a/drivers/spi/spi-virtio.c
+> +++ b/drivers/spi/spi-virtio.c
+> @@ -29,6 +29,7 @@
+>  struct virtio_spi_req {
+>  	struct completion completion;
+>  	struct spi_transfer_head transfer_head;
+> +	unsigned int rx_len;
 >  
->  		/* Naturally, this has an atomicity problem. */
-> -		for (i = 0; i < dev->addr_len; i++)
-> +		for (i = 0; i < ETH_ALEN; i++)
->  			virtio_cwrite8(vdev,
->  				       offsetof(struct virtio_net_config, mac) +
-> -				       i, addr->sa_data[i]);
-> +				       i, addr[i]);
->  	}
+>  	__dma_from_device_group_begin();
+>  	struct spi_transfer_result result;
+> @@ -45,8 +46,15 @@ static void virtio_spi_msg_done(struct virtqueue *vq)
+>  	struct virtio_spi_req *req;
+>  	unsigned int len;
 >  
-> +	return 0;
-> +}
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens here for a
-VERSION_1 device that does not offer VIRTIO_NET_F_CTRL_MAC_ADDR?
-
-Neither branch of virtnet_send_mac_address() in drivers/net/virtio_net.c runs
-in that case, and the function returns 0. virtnet_set_mac_address() then
-commits the new address:
-
-	ret = virtnet_send_mac_address(vi, addr->sa_data);
-	if (ret)
-		goto out;
-
-	eth_commit_mac_addr_change(dev, p);
-
-The device was never told about the new dev->dev_addr.
-virtnet_rx_mode_work() doesn't compensate, since it fills the unicast table
-only from the secondary addresses:
-
-	netdev_for_each_uc_addr(ha, dev)
-		memcpy(&mac_data->macs[i++][0], ha->addr, ETH_ALEN);
-
-Can a device that enforces its unicast filter then drop packets sent to the
-new address? The code before this refactor had the same two conditions and
-the same silent success.
-
-[ ... ]
-
-> @@ -5813,13 +5822,15 @@ static int virtnet_restore_up(struct virtio_device *vdev)
->  
->  	virtio_device_ready(vdev);
->  
-> -	if (netif_running(vi->dev)) {
-> -		rtnl_lock();
-> +	rtnl_lock();
+> -	while ((req = virtqueue_get_buf(vq, &len)))
+> +	while ((req = virtqueue_get_buf(vq, &len))) {
+> +		/* A short response must not be mistaken for TRANS_OK. */
+> +		if (req->result.result == VIRTIO_SPI_TRANS_OK &&
+> +		    (len < sizeof(req->result) ||
+> +		     len - sizeof(req->result) < req->rx_len))
+> +			req->result.result = VIRTIO_SPI_TRANS_ERR;
 > +
-> +	virtnet_send_mac_address(vi, vi->dev->dev_addr);
 
-[Severity: Medium]
-Should virtnet_restore_up() in drivers/net/virtio_net.c check the return
-value here?
+The logic is fine, but I'd prefer not to modify the actual response
+received by the device. A possible approach here would be to record the
+received length in this callback and then do this comparison directly
+inside virtio_spi_transfer_one(), using the RX length information
+already available there. What do you think?
 
-virtnet_send_command() returns false if virtqueue_add_sgs() fails, if the
-kick fails, or if the device doesn't answer VIRTIO_NET_OK. The helper then
-returns -EINVAL, which is dropped, so the interface is still opened and
-attached and restore reports success.
+>  		complete(&req->completion);
+> +	}
+>  }
+>  
+>  /*
+> @@ -214,6 +222,7 @@ static int virtio_spi_transfer_one(struct spi_controller *ctrl,
+>  
+>  	/* Prepare sending of virtio message */
+>  	init_completion(&spi_req->completion);
+> +	spi_req->rx_len = xfer->rx_buf ? xfer->len : 0;
+>  
+>  	sg_init_one(&sg_out_head, th, sizeof(*th));
+>  	sgs[outcnt] = &sg_out_head;
 
-If VIRTIO_NET_CTRL_MAC_ADDR_SET fails after the reset, can the device keep
-its default MAC address while dev->dev_addr holds the user's address? That
-would leave unicast packets being dropped after resume, with only the
-dev_warn() to show for it.
-
-Nothing appears to retry later. virtnet_open() doesn't program the primary
-address, and virtnet_rx_mode_work() sends only promisc, allmulti and the
-secondary address table.
-
-The other senders treat this failure as an error: virtnet_set_mac_address()
-doesn't commit the address, and virtnet_probe() returns -EINVAL.
-
-If continuing after a failure is intended, could a short comment at this call
-say so?
-
-> +
-> +	if (netif_running(vi->dev))
->  		err = virtnet_open(vi->dev);
-
-[Severity: High]
-This is a pre-existing issue, but the suspend-side counterpart of this check,
-virtnet_freeze_down() in drivers/net/virtio_net.c, still tests
-netif_running() before taking RTNL:
-
-	if (netif_running(vi->dev)) {
-		rtnl_lock();
-		virtnet_close(vi->dev);
-		rtnl_unlock();
-	}
-
-Can a concurrent close make virtnet_close() run twice? Network namespace
-cleanup runs on netns_wq, which isn't freezable, so it can overlap with
-suspend:
-
-freeze path                           netns cleanup
-virtnet_freeze_down()                 default_device_exit_batch()
-                                        rtnl_lock()
-  netif_running() is true
-  rtnl_lock() waits
-                                        netif_close()
-                                          __dev_close_many()
-                                            virtnet_close()
-                                        rtnl_unlock()
-  virtnet_close()
-    virtnet_disable_queue_pair()
-
-The first napi_disable() leaves NAPIF_STATE_SCHED and NAPIF_STATE_NPSVC set,
-and napi_disable_locked() in net/core/dev.c has no timeout:
-
-	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-		usleep_range(20, 200);
-		val = READ_ONCE(n->state);
-	}
-
-Would the second call then never return, with RTNL held?
-
-The opposite order also looks like a problem. virtnet_freeze_down() leaves
-__LINK_STATE_START set after closing the device, and __dev_close_many() calls
-ndo_stop even when the device is detached.
-
-If the cleanup work closes the device after remove_vq_common() has run, does
-virtnet_close() walk the already freed vi->rq and vi->sq?
-
-Taking RTNL before the netif_running() check and holding it through
-netif_device_detach() would close the first window. The second case would
-also need virtnet_close() to skip a device that isn't present.
-
-> -		rtnl_unlock();
-> -		if (err)
-> -			goto err_destroy_pools;
-> -	}
-> +	rtnl_unlock();
-> +	if (err)
-> +		goto err_destroy_pools;
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what state is the device left
-in when virtnet_restore_up() fails, here or earlier in init_vqs() or
-virtnet_create_page_pools()?
-
-virtnet_restore() in drivers/net/virtio_net.c just returns the error. The
-netdev stays registered, with __LINK_STATE_START set if it was running, and
-the driver stays bound.
-
-virtnet_free_queues() has freed the queue arrays without clearing the
-pointers:
-
-	kfree(vi->rq);
-	kfree(vi->sq);
-	kfree(vi->ctrl);
-
-If the interface was up and is then set down, does virtnet_close() use the
-freed vi->sq and vi->rq?
-
-__dev_close_many()
-  virtnet_close()
-    virtnet_disable_queue_pair(vi, i)
-
-Device removal looks affected as well. virtnet_freeze() has already called
-virtnet_cpu_notif_remove(), and virtnet_remove() calls it again
-unconditionally:
-
-virtnet_remove()
-  virtnet_cpu_notif_remove()
-    __cpuhp_state_remove_instance()
-      hlist_del()
-
-Can this second hlist_del() dereference the list poison left by the first
-one? If execution got past that, remove_vq_common() would use the freed queue
-arrays and free them again.
+Regards,
+Francesco
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223093744.5708-1-yanhaishuang%40cmss.chinamobile.com
+Francesco Valla <francesco@valla.it>
