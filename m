@@ -1,101 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471532;
-	b=4WJwXwQPdUW4V+gLKwn4KBx8Tzo3R06WfO7oV9lKu3f2bUl13CnfDIADzpV+EJ9JCAeX
-	 moDONsmutF46U9vhEwSJcI6JdpUxte148Yime29XyqaFQDbbzFehmopoTn+Jf3tv5ypkD
-	 M4h1o7E1w9rzSxP0Vnw6VrfJCw3rziDvPdzzhm5UnRexE3QIxZG6+jhiLmTXKu8z89loE
-	 yRFRbwjeS30h38IiwLpVT1NHmNVty+h+MvFNZo3/OIwNjweQhRk5o1KP2tU2PZ2yz9KR6
-	 wCdn3H7FbW+WyIVb1WzJ+N6jYBtAMsN9Zorl2ibnks13xMhA9txsI4hK5uVEJWE1v9Q==
+	t=1798472445;
+	b=ZkC82vBLZJlIM3caLbwCk+sKNInNLLaAjuQwkTt3oITWXFFp6zrElszdJajq49jIGLr/
+	 mjOAvZf7HS56L0L9kmSWCPRS3U2ke1hdlQnBOs1y7cfKMvJW/liSuHVaIPV2IykQpboZ6
+	 rEZBFPo0cX+7L1EqRxYC3TZ2AZ1c6vfLjKTV8McM+0GZMv1Z18OqzRkXgMz/NJktmdP9g
+	 Rs7nijor7gBSPUE7tDuZ/V4uyIF1oQ5EYO5wCSvrEkRU8W1op+3qjgNdKZ2GIjX8aHy0i
+	 Z98b+KoP/LC1stTdsvxEBOKE+r2pJQBW460MFrxc5It/Vs3s9wfXKpiKLNLJS6WpMcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471532;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-	b=FQ11mV1I60IIxiACpSpPltuEZYPeFskxeCalQere1Efg7Afa8Ek65oPrSPN3zJeJLkHE
-	 oyU9ECo6iArmxlEF5RL+W18dtcZdNy4lTpmzEPa3XaW13jj3H9ZDOqb/CcgtxBT8m/5bV
-	 so1edVN1T279EQbDYOpRGPn1Ws9uY+B2Uhs4AADEm7g3MvUC3sujF+UOgMMRI3lsa/Sav
-	 MKdm9k6uXFuYh7S5Hu8GOW0WZODsXQ7hrFhN4milcTjEMSX1O+hxS5KbbufGQRdb3A8d5
-	 2g+i8WMnJZ3vUUgFZopHmOfnkGlXL0Ee1KfDc5ftereYV/tarqC+VGy3IOgumFwXSPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798472445;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Type:Content-Disposition;
+	bh=cEcMtzZT41BKnGvcG0vowEWUHz0SMmHhGjBNcMgYr7Q=;
+	b=AXfylKxCJTPGci6H0PHAmWjaQ3j6zx7NUZ9sVsjDgO8yHHuNKLKFF4LiDd/oQYh0ua5W
+	 PxQf2F+laPO+qfxQEj7yDpJrWII8orMUGyUOnJfrqNRcqRdqm9Qq01l2RLoCgXYlJHkin
+	 lX6QC4XNNq/YlRAHq8SRCYsawl5yQWH32rJXfF0hP+9GFgx/FVKtRNNbsxwXurIuKs/lM
+	 VMHepriaQJUkAGi4oV9CZQZLHNhpyr0hJX2NJl+VR3gxzGSUa+XU7DWpf5fDsugknfw4C
+	 arjphDdrbrfVkAm8NgVNEUM8mgm7rJOwavBvfsvGBJYVOTHBpDpirMFQk3bYd1XSp4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ad3wmN+5;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBB5606A682;
-	Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBB5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88542606A31F
+	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 15:40:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88542606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798471532; x=1830007532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
-   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
-   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
-   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
-   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
-   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
-   w==;
-X-CSE-ConnectionGUID: rzQTvwN1RuqZGKV/WNrwRg==
-X-CSE-MsgGUID: X2kBukbfSPWKMJ0Q1TOjHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546611"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7546611"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
-X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
-X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22206351"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiCbC-000000003l5-2yFD;
-	Mon, 28 Dec 2026 15:25:22 +0000
-Date: Mon, 28 Dec 2026 16:25:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
-References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ad3wmN+5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798472441;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cEcMtzZT41BKnGvcG0vowEWUHz0SMmHhGjBNcMgYr7Q=;
+	b=ad3wmN+5qtCtflzENfqWLVI1/ifL4EDtdAkDyJw96OaAsOgCT7/GOUqfKcDInfk2NW2WPz
+	6szjrjBapK3R14vSqH8+GsdMzyn7Miwg61QnJe0qrD+gPLNRQOA8JQElV3zF8LlNJIPiDk
+	Y/R7UKI+nesQkYbRbrfc11hDtEznmQo=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-632-D_6RIT-YN0-E488j_YbEPQ-1; Mon, 28 Dec 2026 15:40:35 +0000
+X-MC-Unique: D_6RIT-YN0-E488j_YbEPQ-1
+X-Mimecast-MFC-AGG-ID: D_6RIT-YN0-E488j_YbEPQ_1798472428
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4efeee02543so3402332f8f.1
+        for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 07:40:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798472428; x=1799077228;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cEcMtzZT41BKnGvcG0vowEWUHz0SMmHhGjBNcMgYr7Q=;
+        b=uHnPQz/K57uYOq03YXPaUYakjCdB6jxWWpDlUlwRFCES3NLvgjt7lhHt0f7kqJY69o
+         xjr3S7w4ScSIFd+AzCp5+9SQiHl6jB5miHPt2yeTh/DA+8JXK2yaovcYsc0PaK2k/opD
+         b9/PYfhtGJTHZ2IAC8zLLo/SmbhVQQn5u8yQuyNYgHRGJyFMdOdnGHhvs3ilJLELuGYC
+         GMVRbVXEOD2nrFX6QpK8EUa1jk4lijExr2Ptwj5op1d4pXxPK+LY3f6+wgMw5KYPCEnZ
+         xJAhftfPG5xkFMk1fWoOol2Gk/TycqD8UogOqkxnnsKa1eQED7CoGypoLDZBr9AE/xyJ
+         WvrA==
+X-Forwarded-Encrypted: i=1; AL+hErFBD3JPcYsy7+jjHx1MOJv9dNmI4B6XwHWSdALGWyo+N8RUZ3of5cJHr4gvfSFzkGcY/18+jdCLsyJaiUbkIQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGZbPjBOP1Z4wGnmQP36Sn9BbXHLhT0U5jauF06bDgqHok1avCA
+	c80/FowW2relUkOZqgWHk/RJaDn30vqUTnqjcvl2qd8jNYqEpd6uyZbUyGXWu+ENNjQecHtzQHP
+	CJEpUVZx/nu3mDV5ddRG1No/A2/vhx7wOgD8Yw2VN4jeloE7h8YfovUE8OWJyTn7AH+cztuQ4wj
+	Xe
+X-Gm-Gg: AZFdTZdO1VmlfM4q4xX7Vxu72dKQX1AeQp9c5seT2cprPZ86ElMYexcTTt7JSEK0e6g
+	cpmz3qbAlMqOXIXT1zpfDYqePg/3w70Tu4EnMqfrKnqoZ0zuzKNh0s6xg9qvH9mTPtvHriQq/NR
+	eI8FjrOlWqGL8BqwB5Yg+s1QwFY57u/z7FQZQOhUHXsVBanKZEaReVbtKEuvuekWNq3LJtiFZi7
+	g699glyqtCWdXzfUdbjhAARAh1dRZLFNTZlJg5rK0Fq4cIHyUm9BRxQdcOByS3ALkz4rt/b+vBg
+	ELMK8MmZ9ThJ5iAndMZkCHGVDXTz6upS543I14MiuHax9sMQEpfuHdUwUt5q77TaVhjIHua4iDY
+	CguT19X4Up1N/BxRuejR/F/avufzTE+2s9nXGT0cba3tV7OuSpph1GrBL
+X-Received: by 2002:a5d:6608:0:b0:4e8:f317:f845 with SMTP id ffacd0b85a97d-4f00dc04037mr26648427f8f.23.1798472428499;
+        Mon, 28 Dec 2026 07:40:28 -0800 (PST)
+X-Received: by 2002:a5d:6608:0:b0:4e8:f317:f845 with SMTP id ffacd0b85a97d-4f00dc04037mr26648393f8f.23.1798472428090;
+        Mon, 28 Dec 2026 07:40:28 -0800 (PST)
+Received: from redhat.com ([37.168.8.201])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16fd8fdc8sm2415209f8f.12.2026.12.28.07.40.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:40:27 -0800 (PST)
+Date: Mon, 28 Dec 2026 16:40:18 +0100
+From: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
+To: forfortuna@naver.com
+Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
+	Francesco Valla <francesco@valla.it>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] can: virtio: fix virtqueue use before DRIVER_OK
+Message-ID: <azKC4sNaUUXhVsKT@redhat.com>
+References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
+ <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,64 +110,84 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+In-Reply-To: <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 7_L3louxjejn9AvB4phrp9UpVyInkswTVkHlRbODr6k_1798472428
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
 
-Hi Hongyu,
+Thanks for this!
 
-kernel test robot noticed the following build warnings:
+On Fri, Nov 20, 2026 at 03:56:04PM +0900, Seonghyeon Lim via B4 Relay wrote:
+> From: Seonghyeon Lim <forfortuna@naver.com>
+> 
+> virtio_can_probe() and virtio_can_restore() fill the RX virtqueue and
+> kick it before the device is set DRIVER_OK. The virtio specification
+> does not allow the driver to notify the device before DRIVER_OK.
+> 
+> In restore, if the interface was up, virtio_can_open() then sends a
+> START control message and waits for the reply. DRIVER_OK is only set
+> by the virtio core after restore returns, so the device may never
+> handle the request and the wait never completes, which hangs system
+> resume:
+> 
+>   task:kworker/u4:5 state:D
+>   Workqueue: async async_run_entry_fn
+>   Call Trace:
+>    __wait_for_common
+>    virtio_can_send_ctrl_msg
+>    virtio_can_open
+>    virtio_can_restore
+>    virtio_device_restore_priv
+>    dpm_run_callback
+>    device_resume
+> 
+> In probe, an ndo_open() right after register_candev() can likewise
+> send the START message before DRIVER_OK.
+> 
+> Call virtio_device_ready() before the first virtqueue use in both
+> probe and restore, as virtio-net does. Config change callbacks are
+> still deferred by the virtio core until probe or restore returns, and
+> virtqueue callbacks that arrive before NAPI is enabled are handled in
+> virtio_can_napi_enable().
+> 
+> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Seonghyeon Lim <forfortuna@naver.com>
+> ---
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261221]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Reviewed-by: Matias Ezequiel Vara Larsen <mvaralar@redhat.com>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
-     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
-     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
-
-   500	
- > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-   502	{
-   503		if (cpu >= nr_cpu_ids)
-   504			return false;
-   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
-   506	}
-   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
-   508	
- > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-   510	{
-   511		if (cpu >= nr_cpu_ids)
-   512			return 0;
-   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
-   514	}
-   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
-   516	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>  drivers/net/can/virtio_can.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+> index 9055d7e43235..549e8d789d74 100644
+> --- a/drivers/net/can/virtio_can.c
+> +++ b/drivers/net/can/virtio_can.c
+> @@ -925,6 +925,9 @@ static int virtio_can_probe(struct virtio_device *vdev)
+>  		err = -ENOMEM;
+>  		goto on_failure;
+>  	}
+> +
+> +	virtio_device_ready(vdev);
+> +
+>  	virtio_can_populate_rx_vq(vdev);
+>  
+>  	err = register_virtio_can_dev(dev);
+> @@ -979,6 +982,9 @@ static int __maybe_unused virtio_can_restore(struct virtio_device *vdev)
+>  		virtio_can_del_vq(vdev);
+>  		return -ENOMEM;
+>  	}
+> +
+> +	virtio_device_ready(vdev);
+> +
+>  	virtio_can_populate_rx_vq(vdev);
+>  
+>  	if (netif_running(ndev)) {
+> 
+> -- 
+> 2.43.0
+> 
+> 
