@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437434;
-	b=GXxbkPiZiaqmvPP7x1/WaM6Eey8dt50liouQ9ONnloqqIeU9Bj2N5B9AtfA/qdZkTZnB
-	 LJT5wKFcK9DPM+3olbK5d2llqrDXqipKrDoq2b5eTUilLgbiQs/BlLhKSC3kVPdDba1Xq
-	 yWyHSe0W41JbzhD3MJxaC1wNHgQXSQAXY/q3oXYAF/W+1xk7xfrIrE67+IzFT7+k4wAGw
-	 2qxVlAIfxUA2Au7nSGc+EBeE1NSfBgTz0wotJEj+dsAeJ0HxXNRZKUb1fQiUEvsTWUzOB
-	 xcNn0p3RkzI75dm/b6o4fsj9er2QdmslljmdwZLAfKJEt4oFsgFhtNwdfIj2aXdiwTA==
+	t=1798437444;
+	b=FhA/k/zZLTH7WA9kcHrve7QL5uyr2YU4DUbRzNebu21/M+CRMaGcFAYIkkQ2eQKGEbc/
+	 PwfouZEZf1l6yGlTRvyhtetDgatk48x0a3pC2tV+bun7KuZ9A1RgVKB+wprYGDySU4Kr+
+	 zo3hz94AALIhjVZpYpKaZrgreEEmQy5OxQbucdyJzDnQonK78wjtyoADx8PpjxSsGk0Ji
+	 mffHFa2GxYHdLmbjULUY1jXe4PJUeMOMHQ1mosZzdNKwlVZLsQJyeNk6HpjbyFWFK9so3
+	 7XxWF209W4Nc7o8WjTYpGWiNP+8nRmvbwtl48rtokNw3WcIQchHwDvf85pW3CglMRgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437444;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ekZYlU7MxufNPQRA0MWxLPmjxcHZOq0jDtWVs5xcORs=;
-	b=xegaOMDL09hgJ8XzXQRCMSibpKsV3f8neCTkOyPsbUnsxs+NMSoXVOgM6pWBfchXgsJe
-	 kAcSDcSGq6FzYsEb/N5tbV/pSW5YgGQato4rgeFLapSvNLwsfDxuJYOX6HxkUfbtaeX1d
-	 C4LWkADcQffxEP+Btgfy2V3TyS/pLGGmzcc6Jx2RMqlMx+8N6eMoS1lJZYXbuSehEx3tt
-	 WNibQ4pc85C63GE/8dWUEzwMW9GsuwytKcBG4yfyJo/kUQHbCAT+SuiF/X8nBHXRYZ1r6
-	 gONz4yiKDINOjmU3uR1ViARmFuWHljYPfozGn+TB9lMiZ7Usagnd1jYktmzPampzRsg==
+	bh=vxZOThDMaFDTVi3e0FVnqNxVx5K5cXHJBTjCRy7zKnU=;
+	b=JvSiVrdPYt1kIF4p1gLnSvGvr+/zXibsWdxGTOQuX4a5KBkDBx00N7AjA1SzW7aMtMJg
+	 hV8NE1tvn2cPMJ9ogVNI9mDucqREgkUMj2KelI7k/1PuaN2PWarcSpLoGQgktqse0lGZ3
+	 5NOO5ZxvHZXVChnmqc6LUTtg1P2z5zvv9zn4UNOOiE/xVzhmFk8KLRQzWg2LEYZeug9iD
+	 vSlZo/kAkjBXMw1vG6EEk2/dVNYG1y/uyoIg0DHCwXPunznVgHPkEHT4sXiXKj7wkbjsc
+	 he0Vc/VWmdCBJg5m8Ejg0kz67BqaNeq8gkVbRyS2kiuc9Nsgc0wxem8L11n278e1cvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9DB606A684
-	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 05:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF9DB606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585A7606A685
+	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 05:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585A7606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so1812700b3a.0
-        for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 21:57:13 -0800 (PST)
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so3909959a12.1
+        for <virtualization@lists.linux.dev>; Sun, 27 Dec 2026 21:57:23 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798437433; x=1799042233;
+        d=1e100.net; s=20260707; t=1798437443; x=1799042243;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ekZYlU7MxufNPQRA0MWxLPmjxcHZOq0jDtWVs5xcORs=;
-        b=ecFNih8zhFWv8sVWnZUoEOnjV6HxP321SGWPNDFTd1Wf9EMyNmaVdJLvG/sUwqASPM
-         j+7fcOYBiDZsDU1qbcqdqdcIHc3AOOYLcLVAx7UgcBOoXz9k0PKxDoUfgPOXJ4iUGCHZ
-         tToUTIoep3EPHN+vS9dz67MYoclDPqkjtgD/TMfN28mXmmPIx9j4q0j2//thUlM0M9UR
-         mLSUN17TF0xCmOIFvlVpKja9uu8LTY83F3o12fYup4UX9BmBtKbKu/GgDkXz/uiyuWhK
-         qYXGQwnTykMNInrCetQnq+SDeInafcjJGzdIAYHRrJDj4Rpgw2GUY2Mv09ZOD+PibP+1
-         o6TQ==
-X-Forwarded-Encrypted: i=1; AL+hErGag+X5eSfuhBL3t6eDhe9MIcIzt6otZ7u7V2NoHeHbJkOt6Sp7zRHMIQxx3QCWYzB8iO6C1DvT6NzDuprvCg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHKI+CP69kRed2yqy6/VV6XgAZs4eigF2Vg/kmBuRzweBK263j6
-	aKx+kMBb/W8Otg9SbbamnAJk5fLFAIIsCL+6bZGnjBfjLTobpOYVgx1T
-X-Gm-Gg: AZFdTZc/mVUS7lLCfSgY4efagn0G0vIgD6kDzB8GD7dCOOb/oagclICVprvmvCEsqNZ
-	iXAa554ibBK27WIcbBVpeCs/Ba3ghyUeQncjfsPKPaAjtC+R4EEmWlRCueYoEkukbaQB9UMRYOm
-	T5/LMOPXDQuPiu0h6SmnB9fdXdKH4FrP5SiCxgMrkxbXYCzYeOE1p/5sMA6Rf3GIx0YZ0tgqu1h
-	5tPArZhauqQGfAroxWtRovQ6ApXAQMycOwyUm6UtWv+v1Vyeck8I0LWjH1dqCpk/6LtiAJvzW2E
-	FhQntOsCzA0W8eWggPwO3VHkMUN6iKM4fEHT0R7/CZYuziZ1z/99srGyt2OZvrUZGMgwGHsd297
-	Ifi+d1ggjC52XYPdgp54HxdE6T/tBgIb1ObgPbTB6hC3CUvXcG4qLRkGumwMG1As5VtGO2Lh69H
-	3mg8mc5XX6dEgvMD0f4zQJohn3dyRXlrFSCWfbODM1Aw6X+59o+EhExSROMRGlYtnLT6i6pDdtq
-	MWT3MXNrAaEIcIZVh1LoN/wsyhHlh1VtCI1qyUR1tcclG9I/qwoY0bok0pUQPdbpXfRdOH3O9wL
-	y6LKurm67M8da8QIznSBhAoKynQ0hFmYYcUtW48vAmihDamAcXTJTVG2KdeRIMCBUb5k4r3ORwi
-	4X8o7nVsuxxl3A4O5YAfxRw==
-X-Received: by 2002:a17:90b:3f87:b0:3b9:58e1:d521 with SMTP id 98e67ed59e1d1-3bbbb45558bmr15350352a91.32.1798437433073;
-        Sun, 27 Dec 2026 21:57:13 -0800 (PST)
+        bh=vxZOThDMaFDTVi3e0FVnqNxVx5K5cXHJBTjCRy7zKnU=;
+        b=UzaL76x3/dEViQELRk4y8agnXQeF4CkvVPns8zwBOxVeGPD73kPHiwbIMIchoYrc89
+         8ETCdHVA5mkTNj3QHBKsomgUbVee3TUcHy+Q/ThqWVx0ng30ljW0GJXZKgHum0VltRNu
+         acJVTahR5vxdSLSwu4+mhPiZJr4VUL8zH2N4NvPIO2vh1wpd6OsnqVKx8yJM0sSvDsHX
+         vEpypxe0li0rnJriGvpOaEkkn/zR6P4Q9xtqL2x75DYItwIXDL24ipe2OOlbqbG0vx1C
+         sZ8JeNeSCkMctexMovQQJeciStfXKd1rpYnuORV8SeckHq9BGc855qtMNaSQoYo7E4gd
+         jpJQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5J6VkFgoce9TbdyMhxBls1SZTIm5t+E6AXrJZwIILN8Aq12w/8Vsbzj/1cAsZVarJ+rdCKC1h6GPbH6FhcQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFvlUbN8y1MMblTHoelFBCYztG1uJAEm+9zyh5t271mEIpoDxBY
+	9shlPSj0A9A/2hBSc+v5twu0BfwQGYvWByKcJOBTwPfjU73yBx+yY5r/
+X-Gm-Gg: AZFdTZdNM2G7EPbomNYcSWikrDgNA1ioMlYp324h3kx5MH6L7MB7u26xRkW5d8aEORv
+	jbpsgUUZBdkBe7OR5YCvhwXGpaexzEImG4GdBRXT7MmlaxSZzCtJFkGL+veBYi+75eREgwKpO6J
+	GIdrLIQqOwHEXVd/fYiTKJfsHUSb88ZWkvfPf1PeD4OUx0YSaNajPiLiXODvlpORy2zpYbnjP0D
+	ktgdoerLLBvXqI2YYwlKprFuGLWml6RkiB5N4JAo+NgmfV/qD7S408BtIhw2lX3neTh+xSdTREJ
+	vH/vi7OogJOLZeCRS6O2du+Bd/raoQhGME4desOoMCsHFeEROjdV1h+UGzowZpJHZsT1AhKyFwn
+	8GHu42gs+ImA8xsR645RBdk20sM4d428xoxXlCKMj40AfSyAL40Jh3Od6w0ocjgT6iBKE5QIavs
+	FN7bJuxGEnEEPFaIDwoihIvUbNqtw4jbqd1r0JsXm/U8KUE2AY0a4FKggk4XewhIvha2h54AV7i
+	Th4wxEsRkwYvnEZCxgCYO2beTcbPSSBLJoDPP+v/70Yg1402DBRU+qZNnkWIRR9xVhT5TrGJGKS
+	/DXPWM3Q+omeCZjJblrPOxpP2ugkmeCkHvUkQ+EM4lkv4zsDP0veVBL9yXMbzSGLOXLO7LhkcCz
+	G
+X-Received: by 2002:a17:90b:4d88:b0:3bb:f584:301e with SMTP id 98e67ed59e1d1-3bbf584309cmr11482361a91.21.1798437442364;
+        Sun, 27 Dec 2026 21:57:22 -0800 (PST)
 Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm22276555a91.2.2026.12.27.21.57.05
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm22276555a91.2.2026.12.27.21.57.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:57:12 -0800 (PST)
+        Sun, 27 Dec 2026 21:57:22 -0800 (PST)
 From: Hongyu Xie <xiehongyu1@kylinos.cn>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH 2/7] arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
-Date: Mon, 28 Dec 2026 13:56:41 +0800
-Message-Id: <20261228055646.13626-3-xiehongyu1@kylinos.cn>
+Subject: [PATCH 3/7] watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+Date: Mon, 28 Dec 2026 13:56:42 +0800
+Message-Id: <20261228055646.13626-4-xiehongyu1@kylinos.cn>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
 References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
@@ -113,242 +113,285 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On arm64 virtualized guests, arch/arm64 falls back to
-asm-generic/kvm_para.h where kvm_check_and_clear_guest_paused() always
-returns false. When a VM or vCPU is paused by the host (e.g., hypervisor
-overcommit, live migration, or QMP stop/SIGSTOP), guest stall detectors
-that consult kvm_check_and_clear_guest_paused() can emit false-positive
-softlockup, RCU CPU stall, or workqueue stall warnings upon resume
-(Scenario S2).
+During a kernel panic on arm64 servers, an active short-timeout
+hardware watchdog such as ARM SBSA GWDT can assert a WS1 reset before
+pstore/ramoops flushes, panic console output, panic_timeout delay, or
+crash_kexec_post_notifiers kdump transitions complete (Scenario S7).
 
-Provide an arm64-specific asm/kvm_para.h and implement
-kvm_check_and_clear_guest_paused() in arch/arm64/kernel/paravirt.c
-using the standard SMCCC PV_TIME_ST stolen-time clock. Track per-CPU
-stolen-time deltas under local_irq_save() with guest-execution decay
-against a threshold of max(2 * watchdog_thresh / 5, 1s) (matching one
-watchdog sample_period so split checks across softlockup, workqueue, and
-RCU stall callers neither lose heavy steal bursts nor accumulate low
-trickle steal indefinitely). When a pause is detected, reset the
-softlockup, workqueue, clocksource, RCU CPU stall, hung-task, and local
-NMI touch state. (Asymmetric single-vCPU pauses still checked remotely
-by an unpaused buddy CPU or PMU cycle counter remain governed by their
-respective detector paths.) On bare metal or without PV_TIME_ST,
-static_branch_unlikely() short-circuits with zero hot-path overhead.
+Introduce a generic WDOG_STOP_ON_PANIC flag, watchdog_stop_on_panic()
+helper, and atomic panic_notifier_list hook (plus the global
+watchdog.stop_on_panic override parameter) in watchdog_core so opted-in
+hardware watchdogs with atomic-safe MMIO stop callbacks are stopped on
+panic. Expose sbsa_gwdt.stop_on_panic to opt into stopping SBSA GWDT on
+panic, and document both parameters along with the
+crash_kexec_post_notifiers requirement for kdump and the atomic-stop
+constraint on watchdog.stop_on_panic=1.
 
 Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- arch/arm64/include/asm/kvm_para.h |  32 +++++++++
- arch/arm64/include/asm/paravirt.h |   7 ++
- arch/arm64/kernel/paravirt.c      | 110 ++++++++++++++++++++++++++++++
- 3 files changed, 149 insertions(+)
- create mode 100644 arch/arm64/include/asm/kvm_para.h
+ .../admin-guide/kernel-parameters.txt         | 20 ++++++
+ .../watchdog/watchdog-parameters.rst          | 11 ++++
+ drivers/watchdog/sbsa_gwdt.c                  | 10 ++-
+ drivers/watchdog/watchdog_core.c              | 62 +++++++++++++++++++
+ include/linux/watchdog.h                      | 15 +++++
+ 5 files changed, 117 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/include/asm/kvm_para.h b/arch/arm64/include/asm/kvm_para.h
-new file mode 100644
-index 000000000000..68c6c2ec341a
---- /dev/null
-+++ b/arch/arm64/include/asm/kvm_para.h
-@@ -0,0 +1,32 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_ARM64_KVM_PARA_H
-+#define _ASM_ARM64_KVM_PARA_H
-+#define _ASM_GENERIC_KVM_PARA_H
-+
-+#include <uapi/asm-generic/kvm_para.h>
-+
-+#ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
-+bool kvm_check_and_clear_guest_paused(void);
-+#else
-+static inline bool kvm_check_and_clear_guest_paused(void)
-+{
-+	return false;
-+}
-+#endif
-+
-+static inline unsigned int kvm_arch_para_features(void)
-+{
-+	return 0;
-+}
-+
-+static inline unsigned int kvm_arch_para_hints(void)
-+{
-+	return 0;
-+}
-+
-+static inline bool kvm_para_available(void)
-+{
-+	return false;
-+}
-+
-+#endif /* _ASM_ARM64_KVM_PARA_H */
-diff --git a/arch/arm64/include/asm/paravirt.h b/arch/arm64/include/asm/paravirt.h
-index cb037e742372..331dc61f8214 100644
---- a/arch/arm64/include/asm/paravirt.h
-+++ b/arch/arm64/include/asm/paravirt.h
-@@ -6,6 +6,13 @@
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index de5236193de1..4c0307d46942 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -6882,6 +6882,15 @@ Kernel parameters
+ 			cost of significant additional memory use for tables.
  
- int __init pv_time_init(void);
  
-+#if IS_ENABLED(CONFIG_KUNIT) && defined(CONFIG_PARAVIRT_TIME_ACCOUNTING)
-+u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec);
-+bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-+				u64 *last_steal, u64 *last_mono,
-+				u64 *accum_ns, bool *inited, u64 thresh_ns);
-+#endif
++	sbsa_gwdt.stop_on_panic=
++			[HW,WDT,ARM64]
++			Format: <bool>
++			Opt in to WDOG_STOP_ON_PANIC so ARM SBSA Generic
++			Watchdog is stopped atomically on kernel panic
++			(default: N). When using kdump, also specify
++			crash_kexec_post_notifiers so panic_notifier_list
++			runs before __crash_kexec().
 +
- #else
+ 	sched_proxy_exec= [KNL]
+ 			Enables or disables "proxy execution" style
+ 			solution to mutex-based priority inversion.
+@@ -8607,6 +8616,17 @@ Kernel parameters
+ 			or other driver-specific files in the
+ 			Documentation/watchdog/ directory.
  
- #define pv_time_init() do {} while (0)
-diff --git a/arch/arm64/kernel/paravirt.c b/arch/arm64/kernel/paravirt.c
-index ef77fcab7f61..7fec876b9c37 100644
---- a/arch/arm64/kernel/paravirt.c
-+++ b/arch/arm64/kernel/paravirt.c
-@@ -9,10 +9,17 @@
- #define pr_fmt(fmt) "arm-pv: " fmt
++	watchdog.stop_on_panic=
++			[HW,WDT]
++			Format: <-1|0|1>
++			Override WDOG_STOP_ON_PANIC policy across registered
++			watchdog devices (-1 = honour per-driver opt-in
++			[default], 0 = never stop on panic, 1 = force stop
++			on panic). Setting 1 invokes ops->stop in atomic
++			panic context and must only be used when active
++			watchdog drivers use atomic-safe MMIO stop callbacks.
++			Combine with crash_kexec_post_notifiers for kdump.
++
+ 	watchdog_thresh=
+ 			[KNL]
+ 			Set the hard lockup detector stall duration
+diff --git a/Documentation/watchdog/watchdog-parameters.rst b/Documentation/watchdog/watchdog-parameters.rst
+index f648be2b77e2..52e8825bef57 100644
+--- a/Documentation/watchdog/watchdog-parameters.rst
++++ b/Documentation/watchdog/watchdog-parameters.rst
+@@ -31,6 +31,14 @@ watchdog core:
+     stop_on_reboot:
+ 	Stops watchdogs on reboot (0 = keep watching, 1 = stop).
  
- #include <linux/arm-smccc.h>
-+#include <linux/clocksource.h>
- #include <linux/cpuhotplug.h>
-+#include <linux/cpumask.h>
-+#include <linux/irqflags.h>
-+#include <linux/ktime.h>
-+#include <linux/rcupdate.h>
- #include <linux/export.h>
- #include <linux/io.h>
- #include <linux/jump_label.h>
-+#include <linux/kvm_para.h>
-+#include <linux/nmi.h>
- #include <linux/printk.h>
- #include <linux/psci.h>
- #include <linux/reboot.h>
-@@ -20,6 +27,8 @@
- #include <linux/types.h>
- #include <linux/static_call.h>
- #include <linux/sched/cputime.h>
-+#include <linux/workqueue.h>
++    stop_on_panic:
++	Controls stopping running watchdogs via panic_notifier_list
++	(-1 = follow driver WDOG_STOP_ON_PANIC opt-in [default],
++	0 = keep watching, 1 = force stop on panic). Only enable 1
++	when active watchdog drivers implement atomic-safe MMIO stop
++	callbacks; pass crash_kexec_post_notifiers if kdump should run
++	after panic notifiers.
++
+ -------------------------------------------------
+ 
+ aaeon_mcu_wdt:
+@@ -518,6 +526,9 @@ sbsa_gwdt:
+ 	(default=kernel config parameter)
+     early_enable:
+ 	Watchdog is started on module insertion (default=0)
++    stop_on_panic:
++	Stop SBSA GWDT on kernel panic via WDOG_STOP_ON_PANIC to
++	preserve crash logs or post-notifier kdump (default=0)
+ 
+ -------------------------------------------------
+ 
+diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
+index b91f4c372783..c0a9ac8c29f2 100644
+--- a/drivers/watchdog/sbsa_gwdt.c
++++ b/drivers/watchdog/sbsa_gwdt.c
+@@ -132,6 +132,11 @@ module_param(early_enable, bool, 0);
+ MODULE_PARM_DESC(early_enable,
+ 		 "Watchdog is started on module insertion (default=0)");
+ 
++static bool stop_on_panic;
++module_param(stop_on_panic, bool, 0444);
++MODULE_PARM_DESC(stop_on_panic,
++		 "Stop watchdog on kernel panic to preserve kdump/crash logs");
++
+ /*
+  * Arm Base System Architecture 1.0 introduces watchdog v1 which
+  * increases the length watchdog offset register to 48 bits.
+@@ -408,6 +413,8 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	watchdog_stop_on_reboot(wdd);
++	if (stop_on_panic)
++		watchdog_stop_on_panic(wdd);
+ 	ret = devm_watchdog_register_device(dev, wdd);
+ 	if (ret) {
+ 		if (early_action)
+@@ -415,8 +422,9 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	dev_info(dev, "Initialized with %ds timeout @ %u Hz, action=%d.%s\n",
++	dev_info(dev, "Initialized with %ds timeout @ %u Hz, action=%d%s.%s\n",
+ 		 wdd->timeout, gwdt->clk, action,
++		 stop_on_panic ? ", stop_on_panic=1" : "",
+ 		 watchdog_hw_running(wdd) ? " [enabled]" : "");
+ 
+ 	return 0;
+diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog_core.c
+index 2948fe52e093..26b067e1f7ce 100644
+--- a/drivers/watchdog/watchdog_core.c
++++ b/drivers/watchdog/watchdog_core.c
+@@ -35,6 +35,8 @@
+ #include <linux/err.h>		/* For IS_ERR macros */
+ #include <linux/of.h>		/* For of_alias_get_id */
+ #include <linux/property.h>	/* For device_property_read_u32 */
 +#include <kunit/visibility.h>
++#include <linux/panic_notifier.h>
+ #include <linux/suspend.h>
  
- #include <asm/paravirt.h>
- #include <asm/pvclock-abi.h>
-@@ -30,6 +39,12 @@ struct pv_time_stolen_time_region {
+ #include "watchdog_core.h"	/* For watchdog_dev_register/... */
+@@ -48,6 +50,11 @@ static int stop_on_reboot = -1;
+ module_param(stop_on_reboot, int, 0444);
+ MODULE_PARM_DESC(stop_on_reboot, "Stop watchdogs on reboot (0=keep watching, 1=stop)");
+ 
++static int stop_on_panic = -1;
++module_param(stop_on_panic, int, 0444);
++MODULE_PARM_DESC(stop_on_panic,
++		 "Stop watchdogs on panic (-1=driver default, 0=keep watching, 1=stop atomic-safe watchdogs)");
++
+ /*
+  * Deferred Registration infrastructure.
+  *
+@@ -176,6 +183,40 @@ static int watchdog_reboot_notifier(struct notifier_block *nb,
+ 	return NOTIFY_DONE;
+ }
+ 
++VISIBLE_IF_KUNIT void
++watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
++				    int param_override)
++{
++	if (param_override != -1)
++		assign_bit(WDOG_STOP_ON_PANIC, &wdd->status, param_override);
++}
++EXPORT_SYMBOL_IF_KUNIT(watchdog_apply_stop_on_panic_policy);
++
++VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device *wdd)
++{
++	if (watchdog_hw_running(wdd) && wdd->ops && wdd->ops->stop) {
++		int ret = wdd->ops->stop(wdd);
++
++		if (!ret)
++			clear_bit(WDOG_HW_RUNNING, &wdd->status);
++		trace_watchdog_stop(wdd, ret);
++		return ret;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_IF_KUNIT(watchdog_handle_panic_device);
++
++static int watchdog_panic_notifier(struct notifier_block *nb,
++				   unsigned long code, void *data)
++{
++	struct watchdog_device *wdd;
++
++	wdd = container_of(nb, struct watchdog_device, panic_nb);
++	watchdog_handle_panic_device(wdd);
++	return NOTIFY_DONE;
++}
++
+ static int watchdog_restart_notifier(struct notifier_block *nb,
+ 				     unsigned long action, void *data)
+ {
+@@ -352,6 +393,23 @@ static int ___watchdog_register_device(struct watchdog_device *wdd)
+ 				wdd->id, ret);
+ 	}
+ 
++	/* Module parameter to force watchdog policy on panic. */
++	watchdog_apply_stop_on_panic_policy(wdd, stop_on_panic);
++
++	if (test_bit(WDOG_STOP_ON_PANIC, &wdd->status)) {
++		if (!wdd->ops->stop) {
++			pr_warn("watchdog%d: stop_on_panic not supported\n", wdd->id);
++		} else {
++			wdd->panic_nb.notifier_call = watchdog_panic_notifier;
++
++			ret = atomic_notifier_chain_register(&panic_notifier_list,
++							     &wdd->panic_nb);
++			if (ret)
++				pr_warn("watchdog%d: Cannot register panic notifier (%d)\n",
++					wdd->id, ret);
++		}
++	}
++
+ 	return 0;
+ }
+ 
+@@ -411,6 +469,10 @@ static void __watchdog_unregister_device(struct watchdog_device *wdd)
+ 	if (test_bit(WDOG_NO_PING_ON_SUSPEND, &wdd->status))
+ 		unregister_pm_notifier(&wdd->pm_nb);
+ 
++	if (test_bit(WDOG_STOP_ON_PANIC, &wdd->status) && wdd->ops->stop)
++		atomic_notifier_chain_unregister(&panic_notifier_list,
++						 &wdd->panic_nb);
++
+ 	watchdog_dev_unregister(wdd);
+ 	ida_free(&watchdog_ida, wdd->id);
+ }
+diff --git a/include/linux/watchdog.h b/include/linux/watchdog.h
+index 5a3c35968cc8..d5f0247aefb2 100644
+--- a/include/linux/watchdog.h
++++ b/include/linux/watchdog.h
+@@ -87,6 +87,7 @@ struct watchdog_ops {
+  * @restart_nb:	The notifier block to register a restart function.
+  * @pm_nb:	The notifier block to stop watchdog on suspend and restart it
+  *		on resume.
++ * @panic_nb:	The notifier block to stop watchdog on panic.
+  * @driver_data:Pointer to the drivers private data.
+  * @wd_data:	Pointer to watchdog core internal data.
+  * @status:	Field that contains the devices internal status bits.
+@@ -116,6 +117,7 @@ struct watchdog_device {
+ 	struct notifier_block reboot_nb;
+ 	struct notifier_block restart_nb;
+ 	struct notifier_block pm_nb;
++	struct notifier_block panic_nb;
+ 	void *driver_data;
+ 	struct watchdog_core_data *wd_data;
+ 	unsigned long status;
+@@ -126,6 +128,7 @@ struct watchdog_device {
+ #define WDOG_HW_RUNNING		3	/* True if HW watchdog running */
+ #define WDOG_STOP_ON_UNREGISTER	4	/* Should be stopped on unregister */
+ #define WDOG_NO_PING_ON_SUSPEND	5	/* Ping worker should be stopped on suspend */
++#define WDOG_STOP_ON_PANIC	6	/* Should be stopped on panic */
+ 	struct list_head deferred;
  };
  
- static DEFINE_PER_CPU(struct pv_time_stolen_time_region, stolen_time_region);
-+#ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
-+static DEFINE_PER_CPU(u64, pv_last_steal_ns);
-+static DEFINE_PER_CPU(u64, pv_last_mono_ns);
-+static DEFINE_PER_CPU(u64, pv_pause_accum_ns);
-+static DEFINE_PER_CPU(bool, pv_steal_inited);
-+#endif
- 
- static bool steal_acc __initdata = true;
- static int __init parse_no_stealacc(char *arg)
-@@ -78,6 +93,10 @@ static int stolen_time_cpu_down_prepare(unsigned int cpu)
- 	kaddr = rcu_replace_pointer(reg->kaddr, NULL, true);
- 	synchronize_rcu();
- 	memunmap(kaddr);
-+#ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
-+	this_cpu_write(pv_pause_accum_ns, 0);
-+	this_cpu_write(pv_steal_inited, false);
-+#endif
- 
- 	return 0;
+@@ -172,6 +175,12 @@ static inline void watchdog_stop_ping_on_suspend(struct watchdog_device *wdd)
+ 	set_bit(WDOG_NO_PING_ON_SUSPEND, &wdd->status);
  }
-@@ -165,3 +184,94 @@ int __init pv_time_init(void)
  
- 	return 0;
- }
-+
-+#ifdef CONFIG_PARAVIRT_TIME_ACCOUNTING
-+VISIBLE_IF_KUNIT u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec)
++/* Use the following function to stop the watchdog on kernel panic */
++static inline void watchdog_stop_on_panic(struct watchdog_device *wdd)
 +{
-+	/*
-+	 * Match one watchdog sample_period (2 * watchdog_thresh / 5, 4s at
-+	 * default 10s) with a 1s floor so any host pause lasting at least
-+	 * one watchdog hrtimer period is caught within a single interval.
-+	 */
-+	return max_t(u64, (u64)thresh_sec * NSEC_PER_SEC * 2 / 5, NSEC_PER_SEC);
++	set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
 +}
-+EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_thresh_ns);
 +
-+VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-+						 u64 *last_steal,
-+						 u64 *last_mono,
-+						 u64 *accum_ns,
-+						 bool *inited, u64 thresh_ns)
-+{
-+	u64 dt_steal, dt_mono, dt_run, accum;
-+
-+	if (!*inited || now_steal < *last_steal || now_mono < *last_mono) {
-+		*last_steal = now_steal;
-+		*last_mono = now_mono;
-+		*accum_ns = 0;
-+		*inited = true;
-+		return false;
-+	}
-+
-+	dt_steal = now_steal - *last_steal;
-+	dt_mono = now_mono - *last_mono;
-+	dt_run = (dt_mono > dt_steal) ? (dt_mono - dt_steal) : 0;
-+	*last_steal = now_steal;
-+	*last_mono = now_mono;
-+
-+	accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
-+	accum += dt_steal;
-+	if (accum >= thresh_ns) {
-+		*accum_ns = 0;
-+		return true;
-+	}
-+
-+	*accum_ns = accum;
-+	return false;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_check_pause);
-+
-+bool kvm_check_and_clear_guest_paused(void)
-+{
-+	u64 now_steal, now_mono, thresh_ns;
-+	unsigned int thresh_sec = 10;
-+	unsigned long flags;
-+	bool paused;
-+	int cpu;
-+
-+	if (!static_branch_unlikely(&paravirt_steal_enabled))
-+		return false;
-+
-+#ifdef CONFIG_LOCKUP_DETECTOR
-+	thresh_sec = READ_ONCE(watchdog_thresh);
+ /* Use the following function to check if a timeout value is invalid */
+ static inline bool watchdog_timeout_invalid(const struct watchdog_device *wdd,
+ 					    unsigned int t)
+@@ -235,4 +244,10 @@ int watchdog_set_last_hw_keepalive(struct watchdog_device *, unsigned int);
+ /* devres register variant */
+ int devm_watchdog_register_device(struct device *dev, struct watchdog_device *);
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++void watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
++					 int param_override);
++int watchdog_handle_panic_device(struct watchdog_device *wdd);
 +#endif
-+	thresh_ns = arm64_pv_steal_thresh_ns(thresh_sec);
 +
-+	local_irq_save(flags);
-+	cpu = smp_processor_id();
-+	now_mono = ktime_get_mono_fast_ns();
-+	now_steal = para_steal_clock(cpu);
-+	paused = arm64_pv_steal_check_pause(now_steal, now_mono,
-+					    this_cpu_ptr(&pv_last_steal_ns),
-+					    this_cpu_ptr(&pv_last_mono_ns),
-+					    this_cpu_ptr(&pv_pause_accum_ns),
-+					    this_cpu_ptr(&pv_steal_inited),
-+					    thresh_ns);
-+	if (paused) {
-+		int c;
-+
-+		touch_softlockup_watchdog_sync();
-+		touch_all_softlockup_watchdogs();
-+		for_each_online_cpu(c)
-+			wq_watchdog_touch(c);
-+		clocksource_touch_watchdog();
-+		rcu_cpu_stall_reset();
-+		reset_hung_task_detector();
-+		touch_nmi_watchdog();
-+	}
-+	local_irq_restore(flags);
-+
-+	return paused;
-+}
-+EXPORT_SYMBOL_GPL(kvm_check_and_clear_guest_paused);
-+#endif /* CONFIG_PARAVIRT_TIME_ACCOUNTING */
+ #endif  /* ifndef _LINUX_WATCHDOG_H */
 -- 
 2.32.0
 
