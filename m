@@ -1,44 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.61.118.208
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=20.188.111.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453627;
-	b=WtPGHHP4tCKqrx3gmY1IxarKxxGr8CF4G4kbug8hMYeq0dyBJLpTOmLW7m1SpfXqkDtG
-	 MgPiDv9ictBeWL1XELUYa0Yh6qYId7xWN/V9MBu9kSIDEXM6HJ9JvdE3RKTL/udkhIyix
-	 djE+iRrQp9cHH1LnGZXllcLul7Gs3VxCuUW4Vz3bQyR4zRI7BYsiYuIBs8Zq9oCt0ISXS
-	 s5lgVvgPyse6jHNbmwfTMkcD36dEKrTDBnewFqynfsbgns3oKjiHU84dSuo6BBeD0Xb+Y
-	 Fin9gHXuZd9A/dRo6XrG7RWwFyrOzgyanfFRcwXKGrk6wLO/VLXzjxoSUTj0+rMwpGQ==
+	t=1798453665;
+	b=zP6KA3RAC6CEXJVIB5jdD9tR4d+nkeJ/6LgI0uoOATU3XhXzEDr1dc2u7YVTMLb+Oi/v
+	 EvKXo6LrS4IVPwzRoaSaVB5B8qOmPpwKZAsLK/jXNkEJewAPpi6B1NmTsZ/8OQVTsrVed
+	 xlrR0fVe+wtJbEiJiYAAOCKan5S1EuU/1MEUJR/UhEbApShhDF+sSBL3rld9Ha9ePmAf1
+	 vkzIg5cek7VXmRXu4TIsSRTW2D9i7uY/HzxKtxJ9rHTQg2F8bbM6HG7CyWv1zF5m1ZUTm
+	 j8G1ZH8PO0RPQRGTuaMYwKTzbs6Kzp2PSZ1436W+4cWUXjF5lxZX9k2ImveDfaF4nGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453665;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=YPsNWmXAq8jS5RFr4BrkGLqbSBT69jIBw9oKvBUcqbM=;
-	b=bUXQjOKVmqwlXc7fvTiV1rUBKIpxof/+LYg2fY9NIln2VY8pAcAfGL68TK4Qv5ZJ+wrV
-	 Ln89itDiPN1HEoetGEPpLMF8OyhpK2GD+bfppEk4xHjqOj9pMa1beOmYbR9IEHDPf4nfC
-	 t+OyI2hnWqEH+/BdR7t52nsxToU8pIDskQkggbGRXq331dyE+39LD0iAieJ81g3UQ4ekW
-	 GuepEpv2Rq0AgyiLBqM2V/2lSi3x6X5MFO4GmeYoSFKGAz3VAceD8MljdsdDtGv28PebP
-	 Ee1KFIVwmXXkODB+i0Lq+272QDX7qbXkjv78dvoKSoyTloYd6aDAjzj7BMTvQMHJQhQ==
+	bh=X1qBo8mVGipslAvYMNXFP1t80fvvf4K58bLbRwB3heI=;
+	b=cW2fVWoZuKwgzdatEHTSXel0HaZ+0RmfGD8wTL6KavVWnsupOSnG4l1AVJ6cpd3L2Qvl
+	 LSFoC+iuKsPxBYKqshM3w5lRKXDkLXTTmenOLvGxwxb9mPjrhIOpflwYE7THfE0GQzjz4
+	 r1JAvwxZPkeSYhrPhOnjyUud8bxWsH5gClLMDOVCMIInfxYT7pN/qtCj/Zh9eaqK7SFnM
+	 yIC/Bi4d3XCe/BVD6PB01g/cvGvJaAPgf8Z3AwriVeb4OkU2i1IVbi2pxXyws4RhQZxq2
+	 XAXZ6NQApPAXg3Ej+FJTH2vijk8vEykzGB2WKu4fSDU+3IdCKCgtUQ3AvVUVAgxuhUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ncti-gba.cn;
 	spf=pass smtp.mailfrom=ncti-gba.cn;
-	arc=none smtp.remote-ip=130.61.118.208
-Received: from fraoci-sdnproxy-2.icoremail.net (fraoci-sdnproxy-2.icoremail.net [130.61.118.208])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 50A85606A689
-	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 10:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A85606A689
+	arc=none smtp.remote-ip=20.188.111.126
+Received: from azure-sdnproxy.icoremail.net (l-sdnproxy.icoremail.net [20.188.111.126])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 43E80606A31F
+	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 10:27:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E80606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
 Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
-	by ud-1 (Coremail) with UTF8SMTPA id MgGowECWnhJgOTJrmowxAA--.59253S2;
-	Mon, 28 Dec 2026 18:26:55 +0800 (CST)
+	by ud-1 (Coremail) with UTF8SMTPA id MgGowEAGjxh7OTJr4YwxAA--.59256S2;
+	Mon, 28 Dec 2026 18:27:35 +0800 (CST)
 From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 To: mst@redhat.com,
 	jasowangio@gmail.com,
 	eperezma@redhat.com
 Cc: xuanzhuo@linux.alibaba.com,
-	virtualization@lists.linux.dev
-Subject: [PATCH] tools/virtio: Kick pending buffers before sleeping in ringtest
-Date: Mon, 28 Dec 2026 18:26:36 +0800
-Message-Id: <20261228102636.1685876-1-zengwenzheng@ncti-gba.cn>
+	virtualization@lists.linux.dev,
+	surenb@google.com
+Subject: [PATCH] tools/virtio: Fix the ptr_ring benchmark build
+Date: Mon, 28 Dec 2026 18:27:05 +0800
+Message-Id: <20261228102705.1685920-1-zengwenzheng@ncti-gba.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
@@ -50,67 +51,68 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:MgGowECWnhJgOTJrmowxAA--.59253S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tF4xur1DZw13Wr15tFyxKrg_yoW8Ww4DpF
-	ZFkrnIyr4kur93twn3G3W5try09rs3Ar1fWrWrZa48Cw17X3Z2kr1fKry0qFW7Zr1rXw18
-	Zr48WFy3K348AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:MgGowEAGjxh7OTJr4YwxAA--.59256S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zr1kKw1rAw1rJw1fAF47urg_yoW8Cr47pF
+	Wak345Aws5ZFy3Gwn7Aa43Ww15uws7Gr1kJw1fZ34UZ3W3J3W0v3s7KF1agFy2vr40y3WU
+	ur1vvr1rtF4qvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
 	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
 	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8Jw
 	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l
 	c2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
 	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
 	AVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
-	CY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
+	CY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
 	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa
-	7IU5L4S3UUUUU==
-X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMRAmsyEOwXJAAAsF
+	7IU5kkuDUUUUU==
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMRAmsyEOwXJAABsE
 
-In sleep mode the guest only checks whether to kick the host after
-submitting a full batch. If the ring fills up before then, the guest
-can wait for a completion while the host is asleep waiting for a kick.
-The same can happen with a partial batch at the end of a run.
+The ptr_ring benchmark includes the kernel ptr_ring.h directly and
+provides its own userspace allocation helpers. The header now uses
+kmalloc_array_noprof(), kvmalloc_array_noprof(), alloc_hooks() and
+data_race(), which are missing from the benchmark. This breaks the
+ptr_ring target and the default ringtest build.
 
-For example, the following command can hang with both threads asleep:
+Map both array helpers to the existing userspace kmalloc_array() and
+evaluate the wrapped expressions directly, since the benchmark does
+not use kernel allocation profiling or KCSAN.
 
-  ./ring --sleep --ring-size 4 --batch 8 --run-cycles 16
+Built all six ringtest binaries with -Werror and ran ptr_ring for
+100000 cycles each with ring sizes of 8, 64, 256 and 1024.
 
-Check for a pending batch before enabling completion notifications and
-use kick_available() to honor the host's event suppression. Reset the
-batch counter so the next batch starts fresh. Leave polling unchanged.
+OpenAI Codex reproduced the failure, wrote the fix and commit message,
+and ran the build and runtime tests.
 
-Tested ring, virtio_ring_0_9, virtio_ring_inorder and virtio_ring_poll
-with short and full batches, a ring smaller than the batch, index
-wraparound and polling.
-
-OpenAI Codex identified the issue, wrote the fix and commit message,
-and ran the tests.
-
-Fixes: 481eaec37e91 ("tools/virtio: add ringtest utilities")
+Fixes: 2c321f3f70bc ("mm: change inlined allocation helpers to account at the call site")
+Fixes: d748047af135 ("ptr_ring: disable KCSAN warnings")
 Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
 ---
- tools/virtio/ringtest/main.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ tools/virtio/ringtest/ptr_ring.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/tools/virtio/ringtest/main.c b/tools/virtio/ringtest/main.c
-index e471d8e7cf..0037d7e7cf 100644
---- a/tools/virtio/ringtest/main.c
-+++ b/tools/virtio/ringtest/main.c
-@@ -148,6 +148,11 @@ static void __attribute__((__flatten__)) run_guest(void)
- 		assert(completed <= bufs);
- 		assert(started <= bufs);
- 		if (do_sleep) {
-+			/* The host may be asleep with a partial batch pending. */
-+			if (tokick != batch) {
-+				kick_available();
-+				tokick = batch;
-+			}
- 			if (used_empty() && enable_call())
- 				wait_for_call();
- 		} else {
+diff --git a/tools/virtio/ringtest/ptr_ring.c b/tools/virtio/ringtest/ptr_ring.c
+index c9b26335f8..ea0e664124 100644
+--- a/tools/virtio/ringtest/ptr_ring.c
++++ b/tools/virtio/ringtest/ptr_ring.c
+@@ -58,9 +58,14 @@ static void kfree(void *p)
+ 		free(p);
+ }
+ 
+-#define kvmalloc_array kmalloc_array
++#define kmalloc_array_noprof kmalloc_array
++#define kvmalloc_array_noprof kmalloc_array
+ #define kvfree kfree
+ 
++/* The userspace benchmark has neither allocation profiling nor KCSAN. */
++#define data_race(expr) (expr)
++#define alloc_hooks(expr) (expr)
++
+ static void spin_lock_init(spinlock_t *lock)
+ {
+ 	int r = pthread_spin_init(lock, 0);
 
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
