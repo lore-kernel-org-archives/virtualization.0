@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466639;
-	b=OGRoFQH8Xb6vhmUfNYd7dxcAGK1AlLk+wYzVwWvMiDejiD85tsHx4jikEr+/sUHtiiZv
-	 Iv8OkYwKyQOnxwVuz+TygWh8MabOrhvUYmFDTnxTtVwHxdQXhydKRDzl4XcUo+HjKsPTJ
-	 HCmL1VRM48cclTA09RbwjTxssWoWBwwmqanR2FjFHtjYcORacbXWLRyGsrRQQurS+q1i5
-	 Uj+hqPjn/psDn/aucw9ZBbF52sBr1PgLot8yOa3XhaNY/A12o24vXTC4+gy5+mpxXy2jy
-	 J85EQTUomEORgPxEOz7tFXnenAx3exnVclpIo/R6rgC2ZGk5aXChvMTWYNYMrs1uTVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466639;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798467091;
+	b=m8k8jmMv3sFlMFv/G/V5XEhPvVQXtJYCPmY3CoeTsZnHbvvkYgoKc9RXtB9dlyguvZZz
+	 kD2YedP57iZ6cY9H6h4MNgdnJeuvP6DMyLdRbNwM1Wcfs82hVf/HcnozUUUTIpiy+Sow+
+	 pb0FGAKSAYh2e/4XcXzAM3MYPQ81PSZ79fYjRlnZTiOibfUeXaWI0Zmjq7F9eXwCsZSRb
+	 /N8Mcf1XbiFMN5qSyiPuLeLIdjfvv6zYsi/0Eic+Ay6G0RbVk9b6EEXnjDfWcul+mHRUz
+	 2gjGW/zeldDGV0cH7ChOlVLxWOIrfFfZQSA0EWfMEYxAkzcm69MX7QD8HiziEi/nKRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467091;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UliUyotl4O0PammrttktDIl5P+9L8dLp7tex4JMAAlg=;
-	b=tydzmXP4q7pwKaEQT6EqMEidPztU9nLl0c4vFPoZJ+G1FhzCSNQS4vUgmPhqOVnfFYGx
-	 SZqCAxf52vGSpwSyUXLEcfDEGGYmy1jRB42++rh2j/fbQup4QmMR9N9r7nBEk5kC3fTmU
-	 X4K175wo+VwtrpMEqy2sis//DcEbI99hevHgPj9qawPvYNkKSyT1ejw5GMjs/Xhd9sogY
-	 z5csmgUm0gteuu+QbMdVKg8ilyWmMpQfDaakopQXPHv7LGCviPCJjidj8ewQW5oCDUNQe
-	 GwR/k1eUDOVb3JhW+o1GooZy2/HIVVnXib0zvaNAd7FIBFd+sbxRyeFcjsK3CuEzahQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
+	b=mhMazQ+u8FH/MsiZ2ykg/UtMjTdrjIWMdgmPTKgJYKfM13nOybP1hl/bA0w6LZZIGFHF
+	 Zgrfc2wjxRFzUrZhgmA+D7mE/tPdUmBVtbiYZC+Qn1L6TEB9VVTssLh3+Y+FzzRky6H3a
+	 C8CjpGs76YgAlQNcfaQ0YwNmuw81iURqKcMlafDxeqORMKswcvU6lXuy5dQFeV42x92jc
+	 ZrpgFi7a8k/6OeOTJjDIHFp6qicIg4SkYVDJLAgxZxcwo63Es/VNafzyU2PB8ePodLMBz
+	 lo98hkP8h8NhNbiv8moX4gSNkePCl6waJOd5JLwrNjEM46FF4n8KwGMO7/CN35iyqTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="I/TOtdbc";
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dk0v8qGM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF70606A685
-	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 14:03:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF70606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B52606A31F
+	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 14:11:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B52606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I/TOtdbc
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so31545095e9.1
-        for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 06:03:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dk0v8qGM
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso3290779a91.2
+        for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 06:11:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798467090; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N/Hu1Fvz+l2VWSVNCquRbei71q9CPmGHPjfcDogIN83BKAIYF5/HxsAZKedlawBInU
+         HvsvCs0MDlzFK0WmamK/umspgdftmvTF0ESAPwh1FikNx5bbLcSPb9tbhorbiH5c8VR3
+         7zcvAhgAkmKvZhGDe0zAJzxJT7e2eGFz4TJ/16UJ34ab+d8uGwa9lb6UPHD3ERMZQP0/
+         OH+/D08nsCvcZW+tBoaIEggIWYIcu/EA70qDyXF2vPJGN9M7bGvZPN6T15+jaFodyKeZ
+         CbBH163JDKzFs1+t89WFWGHLY+2MgAQ/NICUf1ELNjh2X5BYoIu+LAzgRhUrmxnhS/6s
+         q2bg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
+        fh=M9GupUmkQPrmVm5j1BrJi/ACaYKp5TbVoQrtTAsAFGE=;
+        b=ln8fLRjc2fHxCfr0P4YvGALWIYiooYMXBTyj0hqRhRRl2gkr3ZkHE148fSNwqovDIF
+         eGlXMRQFrJQycO/rXe0jLpHzxgM4Ou8928+b/nvonwL2UMfT9D6iW88ZNqkSOAArmzVb
+         8DRwmas35JSMk8RFmIXVs0eWHm+eC0CrYw7cdaiMjU+pZH44wXBZoDU37vXurqvMNS32
+         HGWaFKjfrCHZJBD1A+5QUr1eAkcFZBlLvwFwfDSeeAVJrnL/kpUq+m+iT1pNRg9+QjEt
+         dYolMirRY3eUBm78mxoOm1JgWo21hHS/4/4xBqKDLhN/csME4A8Zs//FBrAlP7mQX2jJ
+         2MaA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466638; x=1799071438; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UliUyotl4O0PammrttktDIl5P+9L8dLp7tex4JMAAlg=;
-        b=I/TOtdbc/966lxzWLAfDngUPI4ASxadOCzL5m2QZezkHyzuE5+GaHf8DMbrBtLCccs
-         d/8hHB9ViWQsKghucYahGMRrBLeEZbfSESaR2hRT0i9LKGpDXwLDAper2hZH38g+hhYM
-         j82lxOPnMnXq0g3QFJF6smM75GXmKZEt+pMTaFvinDe4DwihMNmorpHWIpi5UFGlGnW9
-         sDGGgON4DYyOElksqBQ1iAEHdfBQbCp0XTCWDTj1BPjikHofhkD8GKKKxeRgLPXUvG1M
-         EGINmgDMa0ndNM97uaOEy+TJky5OMKST4rkWHE8k3syPrL1WePHRBQbmjf7CBAIqrYcA
-         8h1Q==
+        d=gmail.com; s=20260707; t=1798467090; x=1799071890; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
+        b=dk0v8qGMgBB+dGeuHGiYRo1JeFzWdkEUOiBM7Jfq/9H3psNlZNkshnBOiIhwUmaSpF
+         GEC+SGbl6hzgG5Ko1+b0bOHGg0MmkUDTMEmhIJPdVQWeze0qIP/x5oJAY61wjfceMOa/
+         VF4Vrl0pebDn3r/qtm/dkt6HQnCIRcVQXbjcjB/ANDzmWz0Ju0Lu0JnpVSLr052V8ncy
+         VnjC5xY6nsYVVQfr1VlIwJv2vKE433ROwT869nnLRiHmcBLX7Sm/o4v0ZaXBiEgfguI3
+         +IRnb7aVT90Hx1NBDWm1zXPq8oDxI8Qbav1MtnQ4nIUvmhW66pdK0dPYlcS5etDEBNKD
+         hOkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466638; x=1799071438;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UliUyotl4O0PammrttktDIl5P+9L8dLp7tex4JMAAlg=;
-        b=PhiIQnYVyGiIfey41C0y2oYAe5/2TR25GhrkJmSSDnAWMRInRMsLJw5j9ErZZdHKm9
-         QgcEooA3JZJO2ZEx2uVjwax7Ul5zfUe8wXfL3J3HyRhVKkAMngLDGTH/6zzKjDf5jsja
-         IrF7hoYYyh0O/JGWzFvcIzPrA+yaMagUf+AWhE4l5W9j/Im6c8ag5kgCY5SN4ydvCM+Z
-         2StQkQko09t6wFmhh1DKPwrjIm4r0gn0xzTe4vNrBHGO6hcSUlto0uWlzcszJ1Tz8RXj
-         oRh8sfdqMfc+ocagn9R2MPsd9cy66mNmE31BRcjiKS+E+metGXYKN883C9XyOHcFydqj
-         9TGg==
-X-Forwarded-Encrypted: i=1; AL+hErFbPwZ0pdHY0d9SRWm3kShTdxIwsH0q9GNcitKmnTxGXIc9wa+oXNx6xff4/86J1fDlt3sdvDfnDcp6CboMhQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHe0Oro9BFl8BR8bWiYso/YGviUyfZ3J62xYaedjxbufvlprkEO
-	SdLvbf8fx/3YGIb6D13vDoUtQrOJydNOBfUlvJnTq+0veelzLHTIIpSL
-X-Gm-Gg: AZFdTZfOeh5x2+utUhwntlAbvcalP5407eKRyIJtc93tcHesOEFMl/C3//7B8v7fqej
-	OAeZtY5/R5+I2ChlNB4uJpj8R52Ok3DzXtnZdrRw6aQHzT1MRES2FvnTSt35xYNzp2E8RC04UBu
-	BuZOZiOp7rvBLN41yUb5c596iEJwemGFjJK1TqOBWYFDW6NAemmVKJdDA7HqkJMahbLAHUIT+Gh
-	B03CeXKXFxsbe1PTq/KHO1mTViswCkt8UYg3/glnLP0GFIEN6YAiTWcqQRTtEmd8H6NY6Grd6aL
-	RIYpuym9QdCtL8lUJ3WJ9GESBKvJcy6sUj5Q9QYEJoJWb/QSM4kuDoZZPJxIAxk5hhFlqnb3KvR
-	lTgsTCFY6WPhW44ZBkM1nPvDFJHvczSK+Gp3PafN+3H9kyLIdtqt3dRtwR/Z7DMgsQp2TcwUgxM
-	FNZgwz8qH+5aDsLMFZ4G6D4CTKDcSvY5vr57m9bT+fq61nYDBODOKdvzGlJqhVoDftyM5eLcIQN
-	IqsEPG/qfJb0IrYQniVx/IYD0HlXBXf3k40FlpiB5+MVafpQiu6uRmTrdtqkQo1+kTPXxCOp/TD
-	Jvi0b321STnSY4zgSl6+UNfnQbVR4ShuGMLgewOaKHqX+GYG
-X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id 5b1f17b1804b1-4bdcf8abc58mr328695165e9.14.1798466637628;
-        Mon, 28 Dec 2026 06:03:57 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm320976525e9.2.2026.12.28.06.03.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:03:56 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
-Date: Mon, 28 Dec 2026 16:51:19 +0300
-Message-ID: <20261228140258.290752-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798467090; x=1799071890;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mRRkFvUAVRuiLgoEmLG57GmHvp6MwmlhSdgOIqqFTr4=;
+        b=QSDBIWsD4r0hAx4JnGFIOA4pMCCr1a7WKOphqsX5wi9Nj86mADr5cXcvWNoabz/pM0
+         EmBFr6hiZRIr/oWWp6L05WfrV9Y0nvC0b/aayA8zWp0AH75CDTXndl3ecpWle4I5UxT4
+         8v5A3tTKWWG+faxTIk92XehbKy5J6zKZbz4tR0cWpQs8oNdV7nPM1hs7ImoLFWEYgq6b
+         kQ66BCMLQIR+HL1RhnIRZB87EgH5jIWKlXN4NlPbQjZTKZS9x8/zYCn6926D4+CvoFyI
+         T/BLLqAJvtjKkJee4eAYvcXF7JSUk8KHre1wKkoo9tV3r6smEGweriqD/wJ93sItZbLP
+         5UOA==
+X-Gm-Message-State: AB4q+uFPoQzLk3t7kWPykXCODhFU3OQD0hJr27pyNapdyMU2Dfzfn0/K
+	nDUTnq/YvChH+3hnFDSoxPIxeG9kZKuiPDt1+RG5TybgBgG/PHjYugYpaj2rwvYre5vIUmNV9he
+	mLpSEeps5BtdBOaVH79b1C2ysl4+vQmA0nhFZbxAb9g==
+X-Gm-Gg: AZFdTZdt2JskJAvcPD0tgYGjFqkAzaSbu7rhVOLMqNF+C7Uc2MsfqUetZQufzRe03vi
+	FXfhmvEdzWdAGvVgYephz+vu+kzO3Wcdug+9mn4xETIcYbXmO//9MyTWDZ+/Rd9FvZ5fhFvcgbO
+	CAHMQGkp/p/S3LbwoI0+7GTuc65761qcE3zpTNU4nzzYce3jjdBciRvLd4GivdtOFlAeSTHyu4h
+	rnm5IlZvy58rowpPyFVzHLJzYH5CtjRUzqb5ggnCXb68wS/WtjCECDMzOkGKtZYLwtwpWC8fFmr
+	GeJWyVGwi2ANuVgwMhFyzj72mL/rYiUJd+TODsuOQrElXeTc6fZbam0HicDpPMTZSlTS8oxjypi
+	VEc8bGse1qspPa2a9BzsCjJRugztsZ6O8eT79WlqCz/XruLN0b64FZaEFhOU=
+X-Received: by 2002:a17:90b:56c4:b0:3bb:f927:d8a5 with SMTP id
+ 98e67ed59e1d1-3bbf927da8dmr12305446a91.3.1798467090478; Mon, 28 Dec 2026
+ 06:11:30 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -98,42 +99,75 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?B?0JLQu9Cw0LTQuNC80LjRgCDQkNCx0YPQsdCw0LrQuNGA0L7Qsg==?= <vladimirkrylov800@gmail.com>
+Date: Mon, 28 Dec 2026 17:11:19 +0300
+X-Gm-Features: Aa3M54rhxNnC-DBk-D7pv_r-SiJ9SHsyen8iRcrU6N2tUrcjJR00trShnyRvjDE
+Message-ID: <CAFM6pFWS=bQnFj-FbzU-+RvKkg73n1tz4ns81D2pXJgfCSqggA@mail.gmail.com>
+Subject: [RFC] drm/virtio: Suggest design for recovery from GPU backend restarts
+To: virtualization@lists.linux.dev, dmitry.osipenko@collabora.com
+Cc: dri-devel@lists.freedesktop.org, kraxel@redhat.com, airlied@redhat.com, 
+	abubakirov.vladimir@h-partners.com, skorodumov.dmitry@huawei.com, 
+	"matvejzenkov354@gmail.com" <matvejzenkov354@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-vhost_net_busy_poll() disables and enables notifications on the paired
-virtqueue without checking that it has a backend. The ring addresses are
-only validated when a backend is set, so vhost can write to a ring that
-is not in use or was never validated.
+Hi,
 
-Skip busy polling if the paired virtqueue has no backend.
+I am working on the following feature:
 
-Found by Sashiko. Reproduced in QEMU with a backend on
-the TX queue only: used->flags of the idle RX ring is overwritten without
-this patch and stays untouched with it.
+When a vhost-user-gpu backend crashes, the guest virtio-gpu driver is
+left with in-flight commands, fences, and host-side resources that no
+longer exist. This mechanism lets the guest survive without rebooting
+or losing DRM file descriptors: if the application supports
+`GL_ARB_robustness` it can recover its context and re-render; if not,
+the application is aborted and the compositor is effectively
+restarted.
 
-Fixes: 030881372460 ("vhost_net: basic polling support")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
- drivers/vhost/net.c | 5 +++++
- 1 file changed, 5 insertions(+)
+We have a working prototype with KDE plasma and kwin_wayland. The
+current implementation consists of approximately 1,300 insertions and
+450 deletions.
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 2adfe3678f76..0be4981a344d 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -566,6 +566,11 @@ static void vhost_net_busy_poll(struct vhost_net *net,
- 	if (!mutex_trylock(&vq->mutex))
- 		return;
- 
-+	if (!vhost_vq_get_backend(vq)) {
-+		mutex_unlock(&vq->mutex);
-+		return;
-+	}
-+
- 	vhost_disable_notify(&net->dev, vq);
- 	sock = vhost_vq_get_backend(rvq);
- 
--- 
-2.43.0
+Design
+The mechanism is split across three layers: virtio-gpu driver, QEMU
+vhost-user-gpu frontend and Mesa (virgl) + application. Currently only
+OpenGL via virgl is supported.
 
+QEMU frontend
+QEMU detects socket disconnect/reconnect, reinitializes and validates
+the backend, and raises the config interrupt with RESET_START or
+RESET_FINISH.
+
+Virtio-gpu driver
+Reset is generation-based and driven by config interrupts: RESET_START
+and RESET_FINISH.
+At RESET_START  the driver bumps internal generation counter, fails
+pending fences, and rejects stale work with -EIO error code.
+At RESET_FINISH the driver resets the device and queues (with
+SET_STATUS=0), revalidates capsets/display info. Also (for some
+reasons, not explained here) reissues create commands for both
+guest-backed and host-backed resources with stable IDs and reattached
+contexts; host memory contents are lost.
+
+UAPI changes:
+1. New DRM_IOCTL_VIRTGPU_RESET_INFO ioctl that returns the current
+driver-local generation counter and a reset-in-progress flag.
+2. New DRM_IOCTL_VIRTGPU_WAIT_RESET_COMPLETE ioctl that waits for
+reset completion.
+3. New generation field in DRM_IOCTL_VIRTGPU_EXECBUFFER.
+
+Userspace supplies the generation obtained from the new
+DRM_IOCTL_VIRTGPU_RESET_INFO ioctl, and the driver rejects submissions
+whose generation does not match the current driver-local generation
+counter with -EIO.
+
+Mesa and application
+Mesa detects the reset through a failed submission (-EIO) or
+reset-info, marks the virgl context lost, and reports the loss to the
+application through GL_ARB_Robustness extension.
+While reset is in progress Mesa rejects old-context work and the
+application issues no rendering.
+After reset completes the application destroys/recreates its context
+and re-renders host-backed contents. Non-robust contexts wait for
+reset completion and abort.
+
+Best regards.
+Vladimir Abubakirov
