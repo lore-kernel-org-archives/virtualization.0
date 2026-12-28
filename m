@@ -1,56 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441619;
-	b=OO7L0BqTKvS4lyaZiwcrSCJuui5jA6lYZFDZzoDv7d5JKyDCE79Kq8rgRde8tRD2xelZ
-	 wEnGqb/8K6j1MlVYgEf7ukAOlr2vrYcvmob9xMqB2LRToQZgT4w6kW/D3oq/ZfsXYicve
-	 ZFq5A2tqOg352ZgyY0OY1h5nT+pMptgsqyGdE5a2ViMG5Gs1RLEvQEwPIeUFGCN+AatGq
-	 pGoXYxP+UfrMIMKRcJundtIGlr5Dzv6WPtKnMcu1R8gmeSOLO6RmXmVqTOMzbDtLUW/1H
-	 IUresRMGfDfK637DVzrURrSwJdZhbLyfh5chsoeVjMzWboDmgm6Ppeh0Jb92nPUDCjA==
+	t=1798441697;
+	b=mAidEsW7TCZDJkqVnYO9tJVf19GNuM/AkaFpGmNn8WAy9LCQgUCohhF33ShW/dXnJH+I
+	 LViErFs7HlA2OzE8e0PXTilMLecUAajR+SjuD6PrLNw15RS3WyiIrPPN1j8UKBxa9Xylg
+	 lMVVRVz0ds2aWu2O7zp+0tHW0aqmCmUq5tlr5w2YrGNHEuwgV/U92622W6iQ+inJ9yeCU
+	 vFSoM9xdQYaegI1GlAt7en7e+GrUqB1aDG879OF2Ha6Z8bkpVO6DUTMxojd1jIXMmLbTV
+	 /APCWt3fgjDzgm5Pp9MK3i8wLN+RqJF4sy6xh9B04sAM5Hrds0wHSl0ZGjx8bUmjeWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441619;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/Ru5kskvPjACBTZfJ4ANUvbNTGlRDB7rG+c2Jz3Nrdo=;
-	b=JQqsMy7JEwekSiLuso+a+nj5rL1iXMlclcYjHYqbHys9PfiZADCeeBO1cuU/o5wTdgHq
-	 RkKtKtZ0WrstAiXWuYgYk/2frfRkI9xDr4H8ZrjAV72YBj0rXkIj29Qq8nmBisX03d0aB
-	 KHxpG9lbGK/nFxYx7sqE/4cZNhEWTwb46nN6I16pjqakOub1HkjEHZ0E7h8G0LYkVnjIZ
-	 X6az1czZLSCu/jw0LRA45fU/uEuS3KBIIxVUqn8Y3JnWg872iv346WKC+GqBhaJYN9gqD
-	 BNXxjGUYGg40bWC+0iGjtAn0M2C+pp/Pq8TEgLLPqzCDC64z4ssIg/c3kFdPINK7RfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441697;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qO5DX9Ue9MUfCIDccmHYk2WTeHg30Ogz+YRNrSGpsGI=;
+	b=zNf0fD6132VbO5QrVqqLu3fN4VHiIltA3SFk6P+z0tZePxACWy2mGN3kmFiIm9AA1K7f
+	 iMgsH+uyg9ZALSv5LkOkxx0y4v7UmvQKqj2edowwvP3aq78w+ZPwSPzVWu4n+W/ktDqNp
+	 tc11DlGkPfRLEBVBfdomvVDqJNjHDgQbNqRGjuC6aI/kSTkuNmLAB5qmYZqJHtezk+ZNl
+	 r8QDJDllnE050ekSosVlyEfqWBbm6KVmqIeCbX2RGmDG97gW81rPTWCodlgcWsPbkZEUR
+	 43q5WpOlRu/0MofsHENyy1F4KZOaynkQnFVmeEkyx+bPnlbB8namsBULwsx2ypJGzRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0Z0spbu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08707606A685
-	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 07:06:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0Z0spbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70DBE1F000DB;
-	Mon, 28 Dec 2026 07:06:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798441618;
-	bh=/Ru5kskvPjACBTZfJ4ANUvbNTGlRDB7rG+c2Jz3Nrdo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j0Z0spbu+CH3JYKUdtmCkX/eh309Y2iuFs7/UaV8XWaTQ24AIV22tVMhRfMBA0+lV
-	 SUjMRSExftM4q7QHfJueT2S0otxDCFyphF6MpJRnPD0vwJKv/GDia0gxvTz+p0PUtz
-	 1hX8VFCfHihcLPvBTHo7J7+4yON1NuXiv1NuqX3uHGHgv/N+kWGN3Xci4BzEYJyWoV
-	 KM66DhUOEmw2jxdAr2/DtQnMVsLvabrQw3RpzkqXp1ZGmzCgb803kYJ6OA2o09LcjQ
-	 UDEPxbHBwOT+6BfDVHmGGZOl0oLG9E2I7RZat13JqTV9Gtn58XmP0AQBpOPAJCVZ1N
-	 mbaRHINekPUnA==
-Message-ID: <sashiko-outbox-290092@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
- CTRL_GUEST_OFFLOADS
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mingshu Liu" <17868388227@163.com>, virtualization@lists.linux.dev
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
-References: <20261228065653.506891-1-17868388227@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=none header.from=ncti-gba.cn;
+	spf=pass smtp.mailfrom=ncti-gba.cn;
+	arc=none smtp.remote-ip=52.229.205.26
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F0AE1606A31F
+	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 07:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0AE1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ncti-gba.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncti-gba.cn
+Received: from kevin-virtual-machine.localdomain (unknown [120.230.113.226])
+	by ud-1 (Coremail) with UTF8SMTPA id MgGowEB2fRGiCjJrfuEwAA--.58164S2;
+	Mon, 28 Dec 2026 15:08:04 +0800 (CST)
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+To: mst@redhat.com,
+	jasowangio@gmail.com,
+	eperezma@redhat.com
+Cc: xuanzhuo@linux.alibaba.com,
+	zhaoguohan@kylinos.cn,
+	virtualization@lists.linux.dev
+Subject: [PATCH] tools/virtio: Track header dependencies for vhost_log_test
+Date: Mon, 28 Dec 2026 15:07:08 +0800
+Message-Id: <20261228070708.1672455-1-zengwenzheng@ncti-gba.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,32 +50,57 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 07:06:58 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:MgGowEB2fRGiCjJrfuEwAA--.58164S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ury8ZF47Aw1DtFWUArWxtFb_yoW8GF4kpw
+	1rKr9Iya1kZw13K3WfJFyaqr1Fkan2vry0gFy2g3WjkF1Yq3WUJrsFgayIgr4xArW8ZrWr
+	Zay0gry5Ka4DCaUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv2b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r126r1D
+	MxkIecxEwVAFwVW8CwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s
+	026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_
+	JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20x
+	vEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE
+	14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa
+	7IU5JOzDUUUUU==
+X-CM-SenderInfo: 52hqw4xhq2xvtqj60ulwlnwufdof0/1tbiAwMRAmswv2tT-QABsz
 
-> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
->=20
-> virtnet_validate_features() requires VIRTIO_NET_F_CTRL_VQ when a
-> feature that uses the control virtqueue is offered. The check does
-> not include VIRTIO_NET_F_DEVICE_STATS or
-> VIRTIO_NET_F_CTRL_GUEST_OFFLOADS.
->=20
-> Both features send control virtqueue commands. Without CTRL_VQ,
-> those commands hit BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
->=20
-> Reject devices that offer either feature without CTRL_VQ.
->=20
-> The issue was found while testing virtio-net feature combinations.
->=20
-> Fixes: 3f93522ffab2 ("virtio-net: switch off offloads on demand if possib=
-le on XDP set")
-> Fixes: 941168f8b40e ("virtio_net: support device stats")
-> Cc: stable@vger.kernel.org
-> Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-> Cc: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+vhost_log_test overrides CFLAGS to avoid the virtio kernel shims.
+This also drops -MMD, so make leaves the binary unchanged after
+an update to drivers/vhost/test.h or the installed UAPI headers.
 
-Sashiko has reviewed this patch and found no issues.
+Add -MMD to the target-specific flags so the existing dependency
+file handling picks up vhost_log_test.d.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228065653.5068=
-91-1-17868388227@163.com?part=3D1
+OpenAI Codex identified the issue, generated the change and commit
+message, and tested incremental builds with GNU make.
+
+Fixes: c74d1bd01a6a ("tools/virtio: add a vhost dirty log test")
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+---
+ tools/virtio/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/virtio/Makefile b/tools/virtio/Makefile
+index a4af5140a1..8a3903850c 100644
+--- a/tools/virtio/Makefile
++++ b/tools/virtio/Makefile
+@@ -6,7 +6,7 @@ vringh_test: vringh_test.o vringh.o virtio_ring.o
+ vhost_net_test: virtio_ring.o vhost_net_test.o
+ vhost_log_test: vhost_log_test.o
+ # This test uses only the userspace API, without the virtio kernel shims.
+-vhost_log_test vhost_log_test.o: CFLAGS = -g -O2 -Wall -Wextra -Werror -pthread -I../../usr/include
++vhost_log_test vhost_log_test.o: CFLAGS = -g -O2 -Wall -Wextra -Werror -MMD -pthread -I../../usr/include
+ 
+ try-run = $(shell set -e;		\
+ 	if ($(1)) >/dev/null 2>&1;	\
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.34.1
+
