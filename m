@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469658;
-	b=YKT3Bhw1Ul4Czny7q4u2S3IGgubAuuetFw/qNr+fTyAksnd9gTr2Nb0ER/7OZ5BZRK0F
-	 2w+HIe/cGWIvpU/V9yKb/HKfZ3zJbmcyElnxMLfdhTvcK7bNhqCsKKhPKdtXn7t2LTjMN
-	 a/eIJJ24GBAsghPHiZFnezFBtQvp57R00cNM9Z4HPk89ASDvWYyZHOuzH9MCO0rGxodXE
-	 9I2WMu1Jhml/UaQZYCZ0yiL0tVyXo++qpBl7E+66oTt59dQGoy3majG1OfU/RBED3h1cJ
-	 /S13Axl2HasuTPYei7RZJISUIOvwUrbY+nUidUWYHYE9Armg5k+MmMcHjB7yUF9GfLA==
+	t=1798471532;
+	b=4WJwXwQPdUW4V+gLKwn4KBx8Tzo3R06WfO7oV9lKu3f2bUl13CnfDIADzpV+EJ9JCAeX
+	 moDONsmutF46U9vhEwSJcI6JdpUxte148Yime29XyqaFQDbbzFehmopoTn+Jf3tv5ypkD
+	 M4h1o7E1w9rzSxP0Vnw6VrfJCw3rziDvPdzzhm5UnRexE3QIxZG6+jhiLmTXKu8z89loE
+	 yRFRbwjeS30h38IiwLpVT1NHmNVty+h+MvFNZo3/OIwNjweQhRk5o1KP2tU2PZ2yz9KR6
+	 wCdn3H7FbW+WyIVb1WzJ+N6jYBtAMsN9Zorl2ibnks13xMhA9txsI4hK5uVEJWE1v9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oUd0hL3wUJoJFf4qSfEIaBOFOok27O0ZKAHHO6ItlrA=;
-	b=tFK04H4+C0X0M6sFwyschnZWVwHr2LQtVKiEjpwy941aZlT/KcVlFoVpw3eSYPE2tFKl
-	 PYGo49ise+P4T/FGPfUfXL4D5H94O/DQXTbcIWgLH1owI5YRycPyZ9HGoSPv3S1gPRIJN
-	 yN74CRO7InFkGbODyoFs5mNL+xzGrOlPsBz8Oj6yPJDDnACJbBROL2HNGiw3syYEK6AVQ
-	 Uq9JxoqxwngPa7E8xWDCNE2CFF1TaMqh2zu0ziQQcznF1c+23mF3n50fuulqcsVLHHiSI
-	 wZ6oLxZk7nZmHrhuG0CvfKv1WilLSqqabACGKgxornlW5X52H9Sk/jiyUJyQMsTUvrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471532;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
+	b=FQ11mV1I60IIxiACpSpPltuEZYPeFskxeCalQere1Efg7Afa8Ek65oPrSPN3zJeJLkHE
+	 oyU9ECo6iArmxlEF5RL+W18dtcZdNy4lTpmzEPa3XaW13jj3H9ZDOqb/CcgtxBT8m/5bV
+	 so1edVN1T279EQbDYOpRGPn1Ws9uY+B2Uhs4AADEm7g3MvUC3sujF+UOgMMRI3lsa/Sav
+	 MKdm9k6uXFuYh7S5Hu8GOW0WZODsXQ7hrFhN4milcTjEMSX1O+hxS5KbbufGQRdb3A8d5
+	 2g+i8WMnJZ3vUUgFZopHmOfnkGlXL0Ee1KfDc5ftereYV/tarqC+VGy3IOgumFwXSPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EKSt078k;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821C6606A31F
-	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 14:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821C6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBB5606A682;
+	Mon, 28 Dec 2026 15:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBB5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EKSt078k
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so37597495e9.2
-        for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 06:54:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469656; x=1799074456; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oUd0hL3wUJoJFf4qSfEIaBOFOok27O0ZKAHHO6ItlrA=;
-        b=EKSt078kmn//mB1b9wD3x+ZctrBgxMprISJSRhQquUpqfOOKDs1ZS/4SlJfI3t0MLA
-         XSuX8VlnLdqoHTzlwbYiWH8zbPwqd59fOv0JQVDD6oz/kjR6naIA1sWPSqaLwIPwz71z
-         DFhRg6aI0vO7GU5p3xpsOpi1LfIH1+IKgY/kMOHCa8x9ePqMYvCKWZTQv2cHiFOOBCH9
-         N3+H9BYPw0uVzP7GvIeNRS32bSgx3gjzoyzgPcXFN33ITvg87EceAh0BtPiB6nbqYJvF
-         mp0C5pwiJbzjY/rVJLQEI9fXkogoo2hZP4teImYGBhV2MhYSGrB3ZH4ZC9uxyfqQ/Err
-         2Igw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469656; x=1799074456;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oUd0hL3wUJoJFf4qSfEIaBOFOok27O0ZKAHHO6ItlrA=;
-        b=OsQneScdlwBwsQWSkXZNiSHGS9oTp78SZT4q1G7hlLAonXkh18P8/qC+SQ/33IClYs
-         p+RLawjtMMqwGzZdMyN2pYWBjbghQtVOJnW4lLP6K+rxf4Pqv68o8kLpGe/teiWipCl5
-         Z9Pb0lso+E4NWqNLGqo45DdzpEAdgAIE6lqx1BsNMlAwgkhw7c/3eerw93gwYN7GY0G/
-         B2GSMMsWfVtV/8dwu8ALFPkuuhLsMy1GcAHMu1Dx9DgySklN36JbWVz269cVGhldQtxv
-         F/RO68N8Zp5T5m/iuyOdqolJgpUXmwK3mjDdM0Nh8uNdEPnbpOlR8vc6NsS2vFGRUZFO
-         GscA==
-X-Forwarded-Encrypted: i=1; AL+hErHJAUPVytfcV3OQEllbfhTgsqb2/rvUiFtRkeKKaPnHjVVwAWf//XPYO3FQ3qjmuuhGQs2W31fyb2gijqFUhQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFPG3JYg8f8gioRc7Zz5aocnKBrETP8fo1jYJAJMCNZ4c0yy5Pq
-	SL1Rh4nqusZbyVAsV15jUCsr4Lv9nlp12HE9QVcXHzrCoBdH71hj55eg
-X-Gm-Gg: AZFdTZdP3DyXnetW5A6CIHoxeep2kIhPs6VCYC3B/BYF4qhdGlnCBNrG/bWiVcBINlk
-	OJRb09sNMjyBWnWHxnxK8rrd/hSX15GWCBKTgMdN+Cwvy/4EwYEyjnCulnLJD+ZQ23rneZsBWuh
-	di9i2TG20X1kgwf93Vepmclr2O664nw/RPWL+ZZckx3qo9w64cy269ojtnqg8TSofv6UZwcvKvD
-	c3sI6xBzmyIECpp/fmLb6wsbeQ2gi2mHbqYnwKW8L5mb6DNQBS8euFYA5zuoKht25zEI3f8IDff
-	J0cUPfozxlVUM4twBEbOSmvgVKMEGP40BASKAcu1GwqUwbu3+U+8grsswH5f7TsPytzoHNoI+px
-	jea5ZSWQTIoppW6Nfpy5XFQ5XP83OyT/rzMM8hehBw6gFzk8OdkD7YssmlZDp/QvSd+Id4+KcCr
-	BFHu6e85ZKv+SoRh1YvTiUFh5TFuu4EmW63Sj6YrSAmYYvvZMpxK2JQ+P7ALpPtXvkLN+gXDmGf
-	MNmBk1QwNa4SSaRM5fJWqvnNTGFZzEJUb51WcW8uXmKjuyr8LORDjtwD1Fztyzt3Lvl2Rx2b+zt
-	7HV1vUxFIxR7DHiWUGn4I+KOCs63JvLWaeiOHwCPyVP2VyFX4bsBbVQU46q3hU1fOyQVNyg=
-X-Received: by 2002:a05:600c:8708:b0:4bd:ac38:3db8 with SMTP id 5b1f17b1804b1-4bdcf8d62e6mr322090185e9.24.1798469655858;
-        Mon, 28 Dec 2026 06:54:15 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm706914785e9.11.2026.12.28.06.54.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:54:15 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Dust Li <dust.li@linux.alibaba.com>,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org
-Subject: [PATCH net] virtio_net: fix out-of-bounds send queue index for XDP
-Date: Mon, 28 Dec 2026 17:25:29 +0300
-Message-ID: <20261228145343.299794-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798471532; x=1830007532;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
+  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
+   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
+   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
+   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
+   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
+   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
+   w==;
+X-CSE-ConnectionGUID: rzQTvwN1RuqZGKV/WNrwRg==
+X-CSE-MsgGUID: X2kBukbfSPWKMJ0Q1TOjHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546611"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7546611"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
+X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
+X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="22206351"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiCbC-000000003l5-2yFD;
+	Mon, 28 Dec 2026 15:25:22 +0000
+Date: Mon, 28 Dec 2026 16:25:04 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
+ nohz_full heartbeat monitor
+Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
+References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -110,59 +105,64 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
 
-When there are not enough queues for XDP, xdp_queue_pairs is 0 and XDP
-has to share the regular send queues. virtnet_xdp_get_sq() instead
-checks curr_queue_pairs > nr_cpu_ids, which can also be true in that
-case. It then picks sq[curr_queue_pairs + cpu], past the end of the
-array, and does so without the tx lock.
+Hi Hongyu,
 
-Test xdp_queue_pairs, which says whether dedicated queues exist.
+kernel test robot noticed the following build warnings:
 
-Found by Sashiko. Reproduced in QEMU with 8 queue
-pairs, 2 CPUs and XDP_TX: KASAN reports slab-out-of-bounds in
-__free_old_xmit() without this patch. With it, XDP_TX works and KASAN
-is quiet.
+[auto build test WARNING on linus/master]
+[also build test WARNING on next-20261221]
+[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Fixes: 97c2c69e1926 ("virtio-net: support XDP when not more queues")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
- drivers/net/virtio_net.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
+patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
+config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 2b58b7e4f059..ac87a87574ef 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -1589,7 +1589,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 	return 0;
- }
- 
--/* when vi->curr_queue_pairs > nr_cpu_ids, the txq/sq is only used for xdp tx on
-+/* when vi->xdp_queue_pairs is not zero, the txq/sq is only used for xdp tx on
-  * the current cpu, so it does not need to be locked.
-  *
-  * Here we use marco instead of inline functions because we have to deal with
-@@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 	typeof(vi) v = (vi);                                            \
- 	unsigned int qp;                                                \
- 									\
--	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
-+	if (v->xdp_queue_pairs) {                                       \
- 		qp = v->curr_queue_pairs - v->xdp_queue_pairs;          \
- 		qp += cpu;                                              \
- 		txq = netdev_get_tx_queue(v->dev, qp);                  \
-@@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_info *vi,
- 	typeof(vi) v = (vi);                                            \
- 									\
- 	txq = netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
--	if (v->curr_queue_pairs > nr_cpu_ids)                           \
-+	if (v->xdp_queue_pairs)                                         \
- 		__netif_tx_release(txq);                                \
- 	else                                                            \
- 		__netif_tx_unlock(txq);                                 \
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
+     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
+         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
+     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
+         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
+
+   500	
+ > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
+   502	{
+   503		if (cpu >= nr_cpu_ids)
+   504			return false;
+   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
+   506	}
+   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
+   508	
+ > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
+   510	{
+   511		if (cpu >= nr_cpu_ids)
+   512			return 0;
+   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
+   514	}
+   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
+   516	
+
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
