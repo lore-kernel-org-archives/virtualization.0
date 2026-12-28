@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798424216;
-	b=SjX5AUREAb1cKpbHi+F9h7BKj5zk0A2az58NxwQPy/MoBwOBUZH9Dmh2zbvyMrjI1oq3
-	 EK3+QDIe7sRIe61hLJc3SQzs66iTVsGvJS51mcYcpYJsm+jXLvD8ukHcBWnXmu6UPwGyV
-	 R/nD7WjTELwZR7WopfYofMEtv3B4yCYYZ7a4CiO8DlQp5LBTqt5Y6/nlAtN7cOuHN/daY
-	 iwP32WGPIRrU06s5F9NUBBQW/7Cl/qpIrTAWNzobS4igi57foEURX5vggf/E6YF3CFq3W
-	 piU/DcPKwX/d1Q8iz5yiTNiVGsWZ6foUEY9mUNbVRxh5avhHJYpRQ7FF6zRU3l9QcmA==
+	t=1798424958;
+	b=R7/7LfLC04OmSUQzUsxxXaVHUkRJ5pQUdEhcJl782fmasyzrPCxs4RgPz9NWzJvjdUvy
+	 0HD208eC4z7bG+ThEx37Fj5Hj8BYhj41SWy8FButc//CIjh2co742uUUsop5g8T5FvOG5
+	 T+BxSebpGo2QCJnPlfwPvc0P1sBiA8f3NBf1SQI8Q3LsbkD85XwkTrtTlsZiLNswgYB1s
+	 jk3XRmLHRT/muAPepzPNraTExc4VZHTz1f2SonmjCNFLmvEqwp0K2oif7ok73uFtrVp0W
+	 xhLcKXefJVL5JCV3YfIqFtFOI027apjHkBTG25ztNgdDS9fcoYQ1E65kJSdkoxyrvEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798424216;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QRx/qzCxtGRT8uykNk2//n3Vv/u0e33su6c+o/YZdhM=;
-	b=JlJxSvnWX4v2L96/WcTEFDoI9O+BFsCV6t3HOaNnASA0XDiqtoawhaz6jsMF+JU+/NSF
-	 otlwDYTHqM3UB/ECf0tZdZrxETzjMu8VApw6Cj5CQMeFa3fwX3OsexfWnLUOFZc4H2bzE
-	 wzvtEgadGiUcCpp/oB+eL7yQRQCAx2OntcivzNAeuInhXE1jAvPE1i6T81xHyIiBwrbH6
-	 vD+e2XJGKtf/OV2f3gac6TPQGzoqYhLDGAoJU7cDmZBBMtS95GbaFGjNJcQ62rOa1gUww
-	 ej32ApiJTWFl3P8CuFvihy5RQyumcU3FvQLsT8xZD55iR+Rv1BobZUwo2d9HvtXXQ5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424958;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=swKxgDLJAdPTX31/5nJhATzqpujQWwTu2asFvyv12vo=;
+	b=BNHLcblZEZv6wvryjMIj+9rpZ3MqSrGGxZAF0U0LsR+frAMdzVEozALMpBr3ZLGWDwtg
+	 chAzoyXCf6vHcS9BNRpV0uIOasSY7WX4OMc/WGvtUKCdtYtQxUTT3RlWhmWuxDdbt5NpH
+	 4MyzVd9Y2qtn5pdVavVjlWGfdPnfxBEUaD4Hjwsr8WsuIcr6hZfTbhGmlAVpBhIYasWK7
+	 TXnvy/69Os29L8zUZ/iabxQL31Oh00MvgABmynxuLIrWJdlvVag8XSJxaH3aH2Lcpf06T
+	 3XlWM8v5Kprh8gtirJ6ILrnzPUsKaFIoEaJEytj/03qsBqeGV5Z6fdhlkLThJz8sJCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNjIzaL5;
-	arc=none smtp.remote-ip=91.218.175.79
-Received: from out-79.mta0.migadu.com (out-79.mta0.migadu.com [91.218.175.79])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJBAq6jm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B0F606A682
-	for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 02:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96B0F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 952EA606A31F;
+	Mon, 28 Dec 2026 02:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QNjIzaL5
-X-Envelope-To: virtualization@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=meIQTJIELgHqdeH40EQ58VxAq2b36WW+XRp9yMHjG9I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798424212; v=1; x=1799029012;
- b=QNjIzaL5fyGsO0I51ObLksCz8y/oDo/OEukIGFSrfOaXiFvJQgcCBJNQAmILmqRKY3/3TWA5
- e+JQ7ENwTM92lmVv+Fg+FqMXpZF0qzTkhb7wqjFK5Hkd1FWO1uquE+QzSH2cxNqW/FwUJutp6pX
- umEYYR6cNgAEjcDR637tWy/g=
-X-Envelope-To: virtualization@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id d0550110f646811e;
-	Mon, 28 Dec 2026 02:16:52 +0000
-X-Mizu-Trace-ID: d0550110f646811e
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 10:16:34 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-	xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, shuah@kernel.org, petrm@nvidia.com,
-	jiri@resnulli.us, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net] selftests: virtio_net: check the second MAC feature
- prerequisite
-Message-ID: <azHGgkLas1m8SNlm@fedora>
-References: <20261226194441.1603231-1-harshit.m.mogalapalli@oracle.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJBAq6jm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0F71F000D9;
+	Mon, 28 Dec 2026 02:29:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798424958;
+	bh=swKxgDLJAdPTX31/5nJhATzqpujQWwTu2asFvyv12vo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KJBAq6jmucVZoCBAgsC2cdjgU/er2FAnIlHYMUGhnmTvIVL0htAOID9uyy+o6atAU
+	 Pt5eV/XmztpCtru9GHuQovqZ3qEOZb1cDJOrvBD+8xCo+qCkyUE3/3HZssRLpJUn1z
+	 sLU9Ca6FqmCyFlnAbLyO3e9pCfucRgxvL+LsDdobWoQ5+h3Le8BYOPkT0kUvBXEMbs
+	 zaqX7t/AltORL2ZRbgxuzpAJV+Ct59MY5ZLj8mS63DEdy1Lh7WQoWJ8kmc3avpiTok
+	 KMboLXI2Km7qHjLHWLnX7v8yZnPqhcBk7VzUCP2ZIaMeQ2KtEWZLeH7shHo7CSXzCk
+	 nj556xEAid8CA==
+Message-ID: <sashiko-outbox-289930@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v6 2/3] virtio_net: restore the VLAN filter table on
+ resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
+Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
+ <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -68,38 +62,81 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226194441.1603231-1-harshit.m.mogalapalli@oracle.com>
+Date: Mon, 28 Dec 2026 02:29:17 +0000
 
-On Sat, Dec 26, 2026 at 11:44:41AM -0800, Harshit Mogalapalli wrote:
-> f_mac_test() checks h1 twice before filtering VIRTIO_NET_F_MAC on
-> both interfaces. If h1 supports the feature but h2 does not, the test
-> continues instead of reporting the missing prerequisite.
-> 
-> Check h2 in the second prerequisite check, matching the diagnostic.
-> 
-> Fixes: ccfaed04db5e ("selftests: virtio_net: add initial tests")
-> Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-> ---
->  .../testing/selftests/drivers/net/virtio_net/basic_features.sh  | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> index cf8cf816ed48..31e3dc7096d9 100755
-> --- a/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> +++ b/tools/testing/selftests/drivers/net/virtio_net/basic_features.sh
-> @@ -53,7 +53,7 @@ f_mac_test()
->  		log_test_skip "$test_name" "Device $h1 is missing feature $VIRTIO_NET_F_MAC."
->  		return 0
->  	fi
-> -	virtio_feature_present $h1 $VIRTIO_NET_F_MAC
-> +	virtio_feature_present $h2 $VIRTIO_NET_F_MAC
->  	if [ $? -ne 0 ]; then
->  		log_test_skip "$test_name" "Device $h2 is missing feature $VIRTIO_NET_F_MAC."
->  		return 0
-> -- 
-> 2.55.0
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] virtio_net: virtnet_restore_vlans() under-reports or skips
+  broken-cvq warning
+--
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+commit 71230b082f8d92f9f7ca36ae3f56b557290e855d
+Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+
+virtio_net: restore the VLAN filter table on resume
+
+This commit records active VLAN IDs in a per-device bitmap when they are
+added or removed and replays them to the device via the control virtqueue
+during resume.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1fab45cd8c5d1..091e26caaee88 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+
+[ ... ]
+
+> @@ -5824,6 +5830,36 @@ static void virtnet_freeze_down(struct virtio_devi=
+ce *vdev)
+> =20
+>  static int init_vqs(struct virtnet_info *vi);
+> =20
+> +static void virtnet_restore_vlans(struct virtnet_info *vi)
+> +{
+> +	unsigned int vid, failed =3D 0;
+> +	struct scatterlist sg;
+> +	__virtio16 *_vid;
+> +
+> +	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
+> +		return;
+> +
+> +	_vid =3D kzalloc_obj(*_vid);
+> +	if (!_vid) {
+> +		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
+> +		return;
+> +	}
+> +	sg_init_one(&sg, _vid, sizeof(*_vid));
+> +
+> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
+> +		*_vid =3D cpu_to_virtio16(vi->vdev, vid);
+> +		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+> +					  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+> +			failed++;
+> +		if (virtqueue_is_broken(vi->cvq))
+> +			break;
+> +	}
+> +	kfree(_vid);
+> +
+> +	if (failed)
+> +		netdev_warn(vi->dev, "Failed to restore %u VLAN IDs\n", failed);
+> +}
+
+[Severity: Low]
+Can breaking out on virtqueue_is_broken(vi->cvq) under-report or suppress
+the failure warning in virtnet_restore_vlans()?
+
+When multiple VLAN IDs are active and vi->cvq breaks on an early command,
+the loop exits immediately without counting the remaining skipped IDs in
+failed, so the warning reports too few failures and does not mention that
+restoration aborted early.
+
+If a command completes with VIRTIO_NET_OK and vi->cvq becomes broken right
+before virtqueue_is_broken(vi->cvq) is checked, the loop breaks with failed
+still zero and leaves the rest of the table unrestored with no warning.
+
+Logging a warning when breaking on a broken control virtqueue would make
+either case visible.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227022852.1228=
+6-1-yanhaishuang@cmss.chinamobile.com?part=3D2
