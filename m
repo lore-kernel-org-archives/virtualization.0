@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.58
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561110;
-	b=wImUinpG8/ToXb/eXwNOi8nb+7UeGvN5oskO2Rj2veyL1/qRNnVHOKxJhOMwYJCFhSBM
-	 aQH/QgUHk8vHvaynPN8DlrgUJTXK0ff0LNtl55y5YDTTmCg0m4aaRZgttfeJtKPbXr/UG
-	 dqxS2wNwPen2v7jrjhwzXcl8vnxR0fHXwHDlYmg8M80RWiEQ6ZUisrOptbXkRPWM5A99L
-	 s5y8LOgVB/+XVJXch+3m2Ys0N0s6QMnBGGZQAIj6+fnD5vqIAm2NFuQ+MdBk50Le6Hdf5
-	 9VfCuFMDhmtWhD82DSCC+loTti5vJ6f71BRZQu5mV2YkngJSyW1E48r7DoZDeEOHT0g==
+	t=1798561116;
+	b=UXIAc0JdMZ3+jcsFwdwJT4kjIYOk/hYUdVHpHLDxeidU8BRrLB6TtDI+rhqjW2J8kE/K
+	 ypB4VUelM8vQF+tWNDgp2BHd9Oq4skNSAQ2ZS9ZgZor9+fyz12k1UFKiR2NfNjng40hCZ
+	 D5hS/hp0JXLVAN/acy9kl16rw4Mj0S1/NcrAqO7sDAlaeccnkQ/OEV7bogPoDfZP8387L
+	 /rxR3KFhbyPbHCMkuStfRFVqydXGx4z8II6ZnBgkJtq7G4PWkkKaW+2o7Xh8bSZpo71x2
+	 TYgbK2NGIBsTs/YWZnapmFeSh5Y3RtjN333GyGODun3zZYeDpzErrd24GjebQPpftKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561116;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -24,54 +24,54 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DRYb6yMxtxbk0HEudx2lGGbKJyD7Ok7qR4jkEnlZ9wg=;
-	b=svvr10ItjD/twOH+PWsWYDHr54KDcltDcjUqzw96WYQNplWFt4pIQwfYmdL6wMGrOIs3
-	 o8VZv3q8rCOW4O6kNoVTT31GXHNFQk6wpZTz5hsNC40YchYkn4FxYNWz40zZKcT3X0aYB
-	 e9SM1cFe1Ao3pN8LiLI9Ngld9gr+KjW+lYJ/nw+owkjs5nmAU2sG4RW4JfXYVn/bM3RWW
-	 SFRkiY8eNlQNsTcOmYpoF5SFx+EyyUgnxl4CcEaZcGWCzhFO1NT9B4LiV+7VhjPy0bTKq
-	 O67nAQVGU7Ie8aLsSYP9j1PviZXPgFM2arqojrLKRQjxUqIdlXQ4KSspDybJ9iEsJUA==
+	bh=3u4JQVi36wN6EBWXqq2nVxacZMAtuh/BX5ZgoQ2ZAww=;
+	b=RkPfp5yXqqhmShAEjIXZMnqRbkymxYYZU7fj+mkAaXo2e7ELALg0Bh7dfqzwAywe+O+Y
+	 eaiYC15fotXTFJJRlcakQ7wgudfUNj7ZymboKix+4Z3dlxBIAWnnmeYIpB6vNFsYyZHNk
+	 Au0dVKcEAxJypX+vcrF7nEdUHNjL94B4WsFv7DcCVMgCWb/UQMnAgh+jDuTQmhwjHMK4L
+	 uQlIGFQdCTvaaEx2HfvkUXOVLlg0Ro2tN50kynrAFjo6RBIpC/N2Dgw2Z/QBdsMuz75kG
+	 bSrkm/kdd99YSPQwk4BdpqOADy1TAq+bowaS5zjelKJQBSEnRfENKRS/K5dNGMM/RVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=luu+3zsD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012065.outbound.protection.outlook.com [40.107.209.65])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NtqzxRPu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.58
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011058.outbound.protection.outlook.com [40.107.208.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FC4606A31F
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 16:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0FC4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D21606A685
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 16:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D21606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=luu+3zsD
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NtqzxRPu
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KEoYHnsLsZJCQreMkmWq3lGEWp47yz8v6sz4hlYaMqqBIIu2O6EDQfBKagwvRpWQLKXGTcEQfTCwQAw1E6YBZWlzO9TIiaVRU88H8rOYCIq0YXawGez+th5JxKsVTppFJ/so9Uz7lexahiDq2ZSZi08gPkIsnt52tg/yExHOEdl+jvaC5+h/KRA482JiT0rxCpIel6cE6YvzCBOTokL4GBS91feuAZm/NdeAkRMdM6xLxvTLX+KBD3MdYNbEuYi8tVeEkh3d6RTNDN+0Lr2MlrsIwRgcYofODEHE75zZT2ucI83bG5Z4YfIwbxF8bWex2TJMO4YoJX/RoZZE6XDefg==
+ b=B8Qrm/a07+zrLKTPKAzSZI/fVRB008k871hF9BXRqECYfFkOgL0yFWfGMbCdGlG6/vHenMCFj7rH2nuZh9nPK6u832VhKUG9pYUV/+EFRUN97PMn96jGU+aS6qNSJ4Yiw1aSpniPVlqNRvOc9xpUlLl9es7/ylxEVBXkrsR7NOb1ILFAXmbU96yUPuZcjGMxYigIHlhzoBar6jo/pEOTiGltAbxP9cN/nVeSm57n93i6xsNUSsHqh15LDy+A6RAnv6oJyt8WyGLSQjqhLcxpJfoKNn7uVNbY+LXlWIeBxmMmSUYS/i8oLRoxbNjJy8cjxfG6/oiA+JmziSCqO5ZIAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DRYb6yMxtxbk0HEudx2lGGbKJyD7Ok7qR4jkEnlZ9wg=;
- b=aHwuH2M0eJ8/WYwbYYXW49c70I9PkyeWv+SvrKMs9rm80d/UmC88QsbV2uu3UM3Lwd8vA9w43AeKPpiYGWvRRqVwVYCOxJJF8JZublqvGX+qnz1MGOp+XzQSk/rg0iNXKydVDYCfYwiGNrKzfBNt7EIoAVkMC7CsFuBjIxvOC7SwFEBUIDv6DeLPrhMcdNXenu9XHX3nuQVWd8ehhMhVfNJClt4fFO6T3EVxkLunA3YwA04Ckcqw6gRXrTFqw0M3qcxO8JxwjgVR5Oeyq1v6sJUAUQa1331ZI3GCIPVz4otWVjuu4wMlyAqKjD+SINNlysSSZ8HwHtfWgtiENMyh4Q==
+ bh=3u4JQVi36wN6EBWXqq2nVxacZMAtuh/BX5ZgoQ2ZAww=;
+ b=cj2oZF1LSDBUTVsgrbeKVYAjflIfmNZU4d56J+uSbJGvMw8ptbMlZxVLb8pSyaucRlqPWjXkHYHYzLju+3oe+wnj8NYfWyBXqYlMCPYhWxtT24eRHR2WE1ueBAuvGmyzLXQD9PXqqJmwxdvFaMLnk1yeqPEQh0a3Ox7cPWVuIlTzAYQc8z7VZxvSnkuj1E138jqiHROVTyDry9IFG7Is8PrRxPI5rvs3M15+7bAS5E5F/1TIhbAoCBX5/pL7m4DwQDLvMQA5eGf8irZE3m+v9gRvKmz8CnHu74qMxoZNWcQ8rBlKxha+b/3itvY/meC67G+Ww3toYkPIOObciCjP8A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DRYb6yMxtxbk0HEudx2lGGbKJyD7Ok7qR4jkEnlZ9wg=;
- b=luu+3zsDxMzU7unQlA56YU41wCC3sZNTXKDv33UKcZi1XK4tMAxvu/sRcg2XFLL3JhHF6W6qvP/3pM+IhpWzGdXfdj3QGQLi14WY1f+AyHKg6Q2CtIcmr+yeJ2siA5UvJlZyS0kMZIjWLPd0xqaZNnNxJYyGIB5wTQgv1iEZBMogQjKTqivGpUddFUDYC2HLhFuHg0WWRT/c6pVgkfVDIIhwHxZP4pR8bd2zzeizm48wVfi6gaHY2YTe5hsQ/cCuCKUQuIn3LvD5wYa2XIgVKsvZZHWayc2+2nhussMLjBl0IvBqUCRR0Bph2Ja/5s3I+as2jYI1T/5FJaaHdLk3gA==
+ bh=3u4JQVi36wN6EBWXqq2nVxacZMAtuh/BX5ZgoQ2ZAww=;
+ b=NtqzxRPuGSVEUlqOFjqBJ0QLcU+dybwHWB0kWex1+x/UMO4u+I5DnvK+SZedv4/kS1SB8bloGKbb8tt8g7OYrrCJo0vjUbD+6LjYEbAU/YT/mlcxPdxmHSpFUgz/KPdABgQLLG96nldNQbRNBZb9duwwFFlw7Xlb3uE5qZ6yxcZeSbZrhD3qM88Pq9VFHtLK0GM7YyFBZ1l8UVYdoi14zG9Dtb/NH0LqusjQyCe5yfO1SrVjQXtldyux/p8BzZ7kFmAwvTsQ3/LaTpZf2etUaPiwziBYn5Em8qkYLgdkhGf/XAMEL0OdRKD2BZLz4MqyQBHdLdsMB4fYVa/pSe9WeA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
  by BL1PR12MB5754.namprd12.prod.outlook.com (2603:10b6:208:391::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 16:18:26 +0000
+ 2026 16:18:29 +0000
 Received: from BL0PR12MB5505.namprd12.prod.outlook.com
  ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
  ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0779.004; Tue, 29 Dec 2026
- 16:18:26 +0000
+ 16:18:29 +0000
 From: Shahar Shitrit <shshitrit@nvidia.com>
 To: netdev@vger.kernel.org,
 	mst@redhat.com,
@@ -91,9 +91,9 @@ Cc: virtualization@lists.linux.dev,
 	danielj@nvidia.com,
 	gal@nvidia.com,
 	tariqt@nvidia.com
-Subject: [PATCH v2 2/3] virtio_pci: Fix admin virtqueue use-after-free after driver unbind
-Date: Tue, 29 Dec 2026 18:19:04 +0200
-Message-ID: <20261229161905.37776-3-shshitrit@nvidia.com>
+Subject: [PATCH v2 3/3] virtio_pci: Access the admin virtqueue only under its lock
+Date: Tue, 29 Dec 2026 18:19:05 +0200
+Message-ID: <20261229161905.37776-4-shshitrit@nvidia.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <20261229161905.37776-1-shshitrit@nvidia.com>
 References: <20261229161905.37776-1-shshitrit@nvidia.com>
@@ -113,158 +113,158 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BL0PR12MB5505:EE_|BL1PR12MB5754:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7fabfcf8-0c67-4723-a75c-08df65c75e30
+X-MS-Office365-Filtering-Correlation-Id: 2706912b-9f16-45f8-fb27-08df65c75fd7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|261223233116899003|1800799024|11063799006|56012099006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|10067099003;
+	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|261223233116899003|1800799024|11063799006|5023799004|56012099006|261009223027099003|3023799007|18002099003|22082099003|261102123227099003|261021121427099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	mTXs6XQH6iD082AMVxtYKc3fWxS7nLx3RF6THEjWBNFgZIUeavEkocombWOTWXlBwEoMchgL2x02NavweODPXZ51SzcEc/jxHLaAV6zugcdT4s2G/BePM/N4s45HlZGvPKIzUE650K+FCJ/tBdJ3qdrnQqAvriv8GuM9jXfJCw6rpAacXythziBw/4mJx+6vzXHTnpZUlc1lBvCkS+4aaTFsjMC6UIt+11s2NU8148s1TY5jT6zLweLqr7e6wg0sao9SH2qq2DM0n4OByCmnyvuviHxEP8ghC4mBkNXe19avdGXYws02/ONuGFzVmcD9/AHKUc8O0R8BRuWdBnedgWzHr7MYLliR3cnZKLjkiB7QbWK6j58s2dniqRbjaXaIL8UuXja48rs5dmr1GB83Dw2HloQ5my9+y33CNHI7LytpzIhJTr3mEJ/fvZGO1mldS/k5WEbg8TuFUKAUDaeR+C0vkvo227gI0PReEHojqBIW9ekKpuO/OMDKi+3P+mUK1AyRLEw9/vfchECdRDTI1JKpuE8PfDgdlZYBqkTy0otAAehMHg7S88Kx5pwKnuUY7om+4uEFIEEgsaoDavxy57mK6Lj3eJHWQkxUahd/cKwk/x9AAKv17sLpJC3Sm8/1dG81hxLqL4GXnHK7zqJy4j4fXCONoG95Xn9Rogl5OVY=
+	PuP3P2TCl7uUPCLbkwtWB4HO0naFQTD5trS724LJUkmA/5rcR9zRCIWGjFhoPupYO9bkQU0/kt5+fm75w8nVaMgkdHV+YXvUqUD3TbYv7GZqv+5vQjzaXj7GMkhQ2UrQniSrvkeCK3B4E+FWVszdiug4QKmHCKJuAX9UnJodHprbxqAn/0IRWA3pihFdjzonM/abOdaeOAJJUO5dxgLk3h11b1Oltdxy7v8QKcE1/WCDGtwWy9Q0MTrPflru9dJK79tDzt+QJ60yDCQJc33TkwlAoMGS55wDK0+acs2SIhWidAYlucSnF3Sc8ebLfEdmlsvdy4kMSS0otWF4KLJu37cch1s93cStfYPsaGJr+vueA6Bxr56TJJfrJSheWxA7bUr60HcP9c3KLwLQYL6Bbfyi/2KLflTxxh/5a3Ch8IH10xpJhygf51ZV100rHpjP3tqlyJ35KJyD4OVOz1s/6ijnD9CZuDNPbs1R9tTo4rK7x3jrfKRPGzNPKQflBra+vHC3vuwfY4Vg7ZXgi098jw7N4z6y4p5XTF+REFaE4M9olo4YwCNFLqKk8DzMR9QR1dGeo7mQK7dS098FKA7A+zm/zU4gwZP8pCtEW+o8UJchppXaftSDg05AIuNVqjCYJbhPBEFVFc3FS7rIxuqaEFKbEcUbcQqocvZY7EYCXC8=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(261223233116899003)(1800799024)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(261223233116899003)(1800799024)(11063799006)(5023799004)(56012099006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?A3ABK5s3TJsRsr5DBYwfmmZUpuB5cDgrbji4eEMx23tJ7rBs4+T3xDmGLhdx?=
- =?us-ascii?Q?Vdhe0KA5ML1a6Cu9CYozzEsOjGM32kIx03Jy5ocHw2bJmH9TxPN7B6EiclGc?=
- =?us-ascii?Q?6fQs01H6yWUMrQ/zFtQA6zRK7M1xFOcfoWP4Zewl8VxtmDJ+WOSQ/DnFxq4B?=
- =?us-ascii?Q?ug79zblX3sIIF4DnSGL3hr3hNmAvc04dQbPb/gi+sSYjDgIgqiYQhvXeZdEl?=
- =?us-ascii?Q?twpsFPliVKqB0qVpSB4wNWOBXhYWaWlnnxaWIxA63BO0KuukAE1bFhhdJsY0?=
- =?us-ascii?Q?5Y2UuXpDgu5Wv2rma7wn6DWterDChO/sBCHcM38xIqPaZzOVa5C71MITHyK1?=
- =?us-ascii?Q?a3Yw0/gfQrcz2LtTYB6wLUID+ZfudXX76B2hphV/2Q3LPkarRcS88wu7xfdO?=
- =?us-ascii?Q?+Qj0v87Zq5GfeXWBRK4VYoMQDd8T+DUPinl8Vl+x/dbpMj/Fl/MSVhstd6Gr?=
- =?us-ascii?Q?Uy9+WKjUpkJrawXVwXIuc69ijgX8YLtSm7tw6hd0gdZ9E14vDZ1VvClQ5GNc?=
- =?us-ascii?Q?787UUXGe5D2Qf5HB+hcDMxOJpwz9CAInk5Tfcpz53Dnji9JEkMOrkjMXbPTU?=
- =?us-ascii?Q?I9DKB0JG0BavYvR8LSDfPvV4scORQF3MqIqBjabIGHnrUQkPf+FkuhKP8i1b?=
- =?us-ascii?Q?kmhwGHEgys2qeVQHJIbURplj54GDB17PwZv+E9GaR+YzuriaZkuzmNZVv6fO?=
- =?us-ascii?Q?JxU4oFfYRIQCKVYr2aHebaAcSaGEoiTE46ul7yv+/JX1wTMlLVjwkuYQcQHZ?=
- =?us-ascii?Q?Oy5AwUeHmzwT+URo9XUZ04VqDvpBg/eQF7u5f906CCo7ADBPyAF96Q44KWFB?=
- =?us-ascii?Q?X73Wx4FVf5OxxObNOSFopGGCP8/0pJezzk4bT9KQulT6rToU78kD4eorgVJi?=
- =?us-ascii?Q?zaVifnc7RrqgR4FWj6/KjR5hZG6vMoVCNhrRpAA+C40sE/IeV9fheofs4pSN?=
- =?us-ascii?Q?oDjx0p+TyY/gf7ZJGQr536O2yb+bIwTwKhFXjyrKHdVpKeoYUBTaA4ws6rb2?=
- =?us-ascii?Q?IJp3qOAI3z3REsrBZNlSvIFoJYQu9T4fjX/rEJ1fens7vZTL0h8x7fHmtLEA?=
- =?us-ascii?Q?q/rcthRtFdmxNOhfUmU/xnHA9xYceDX/5e8hNMY/TrIDdEolSbqhTdfuc3qO?=
- =?us-ascii?Q?tfFGUlWT3rXUxdYelth+L7ObPkEh54NrcggduXKTl64bjYbioplMuIO/WRn6?=
- =?us-ascii?Q?DqhrLgTGwcuFWZwIfO05QFeiOzx1+uxmqmfJfOfS7H3JJ6EolanWeOuV2oDl?=
- =?us-ascii?Q?uqNcR73KtGcrPdAYgfvpFk5WUgDtU5kJH5jo/wbV7aD45vJ6txve1XUJWV3K?=
- =?us-ascii?Q?+rsZVjbQ9Ubas0miSVdbBfZFOQHkm+gzc9o6KwKwfn+MigMW23OYg3yrM+wf?=
- =?us-ascii?Q?+NOKNxU0j8OSg1oiCLpNCfbwyZwKOC6vSGqdwzvCeTzRzKCHE41Dv1UJ4pEI?=
- =?us-ascii?Q?eedYsQ8E/Lk157qG4epaTClQG4ISX7fmHpPHmlmAWPNfXkuHi0eqqFYgsEIn?=
- =?us-ascii?Q?cWAG6mV+A5iRooRYAmXcmOo2rSqk0JHF0Q5jScUu9fsUqZQ2XcLBdFwFoIP4?=
- =?us-ascii?Q?ooYT1Tl8jtMzvXueIEn8HiSS4mYZH+kmH2ZeEgZ1S3xT1K3oIBO017qqFxlo?=
- =?us-ascii?Q?cPX0bvggzmT1orAx66Se0rtBT3yh50i4h0UmN7Q3koXFIZ+nONpGEEzIxWDB?=
- =?us-ascii?Q?9PmM3Kp0OqEoLE83Z2EyjMKy+EYIZ8o6cp4r/u+ZnQlQMfmr7lkVuTeqMQIr?=
- =?us-ascii?Q?Wbnttn8pZg=3D=3D?=
+	=?us-ascii?Q?LNsobGWpBWccZ5VorVf7iG/76o5rgmLtZYtqscBg406mmnI055qALHXEDN1Z?=
+ =?us-ascii?Q?fOd9mSBOn46gnJqTNeCCLhgPN+P8uBBdagNj2CxByDUU8OHS9nalwb6OxMJN?=
+ =?us-ascii?Q?KNug/jrWCUiPW75wv3diYMR1YukcH5iqrCEJoCql79Lacpg8J/12CRBnboUu?=
+ =?us-ascii?Q?oP/6VsOkZPWyePJReawXln0Of6PyeSvnNn+DDiXMMJ6W1VNWwsbY/8y2G4do?=
+ =?us-ascii?Q?7zO2OEmKZZXVVJzeljmpKle0QlhmBYMNOvXQq26YNYjP9FYY7m7tCoNz2itp?=
+ =?us-ascii?Q?cJhru5yaU69Nq9pl7qLnEqVeK/I/l5WjL7+lSRoY8daNDMzmmR+TYh2VlK33?=
+ =?us-ascii?Q?JRmzwlyBP3vLFC5k8LjElalZYo+YcETD7iqq5XQIu16t5KnxpBrJhHUOgzTv?=
+ =?us-ascii?Q?rESYLAzmB2l26+iTA8ikpoThyKQ4WTrcqCiN7Zznt4pt2vBs6JKI2NU1TL9S?=
+ =?us-ascii?Q?w30U6qf1W5vpP5JT1zzdMe9/2Y3kXqzlY313bf7A0CA6E8/Qp4PM1Yp8vTae?=
+ =?us-ascii?Q?Wixhx1+4wNks0Z7MVgK/zsRFhvQ607oqPhcZL3PiDOKEjOksNQVXr3pywfQU?=
+ =?us-ascii?Q?q7iiI6Cka7G1PqwANgQsZ7kn3FAnhjMIx2eEVqqINtvrQOTQ57A5v4i7LQQY?=
+ =?us-ascii?Q?5HLgONZfq3BmmUVWE9pPD1G1f69DiiWg41lALUq4E1PMg32sJMItpU8sd2p8?=
+ =?us-ascii?Q?GOk6AccFkGKu2CaD4gcfUrcB+JMwZLhJzbiSOn4maJ1aYeEg/t9+bLted9HA?=
+ =?us-ascii?Q?dnwI53ndrvM7Dn6Xbm2W06LKfkZdpGbCdtQ3eE9UGQFcSE2EfPx0N0DPkLA/?=
+ =?us-ascii?Q?ha0aa7q9DRJV1MYS7zpEfX73a+hgQEDtEBiTaH707R9USd0gQz3qpF43gIT9?=
+ =?us-ascii?Q?s439biayPZSN74ARtRnXqPcP+j1oQCBkymuMfucFCXoIWb1DjpqDTYDUFAu5?=
+ =?us-ascii?Q?r4iJE1dLV6qOms5c5d4tPOqYAo42fygOWkGNTMYAR8sPT4q2wlztg8SkqfnK?=
+ =?us-ascii?Q?MfMQELCvsnEdJ43jAxrdl64iFWw4/LM4Hb93j9VGwchrm1qcldu/lp2i20rZ?=
+ =?us-ascii?Q?gKs9iVT3fyU1sVY49ZwxXbKzvt9DumlzGXYec1zlaOEhYw7BpzKLRS+MQiq9?=
+ =?us-ascii?Q?FZtvcssIi7MmmWETbjrULv9Gp+rdVbN8n0bE1rlnq/srlHgGz0WyHEyNFlI6?=
+ =?us-ascii?Q?q9iLP6cUa59QrLxJaO0zSA8UA+navnl/XEtps1n0g3YLgRVeMtG4R9I4EBV7?=
+ =?us-ascii?Q?Xu3VGXMjMIv/L2vA4eonp7ZQpnL8aXj/uGCo698D9v6ZKN1RwzX4FhFGP0XW?=
+ =?us-ascii?Q?GUThb8fqhNqP9IqqetcPPAYTKcYXFAvLf+GfTFwm1ioSzmWieaxYYNr+blRe?=
+ =?us-ascii?Q?zwQ/zEwsJ9r/AiE/YHt8B9y0wyS92CumZbuasitX4laoK5NXlkHg2Bni7EFs?=
+ =?us-ascii?Q?lUWkRXk2ZyzYqvdS2ImjcsAQENin8ESllX6Co6liGWbFBHthI9+NVI8JUjod?=
+ =?us-ascii?Q?TH9WgCLZ8ocrWi4qwXSBLhRdGy4XoAKH1oqZoXjK7G4CZZVX6/0NB65o4koN?=
+ =?us-ascii?Q?nyMihj8SJHPmorRTlPAPiHq3o+0G/dyFntAzSOcoT1kPrUBsJrDkvAUX2MC7?=
+ =?us-ascii?Q?JIgozfdsvsB3NgbO1w7l7FiTU6bQi3/zrM9kWCEvOz3fOEBDEXR7E6lED9UW?=
+ =?us-ascii?Q?7gyA04d/EgTk2LB9KqgjqpRJF/dlce+YkDuqh6tYUg5XIFCT+5/nJ7tYJEYK?=
+ =?us-ascii?Q?Fd6k/rK7yw=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7fabfcf8-0c67-4723-a75c-08df65c75e30
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2706912b-9f16-45f8-fb27-08df65c75fd7
 X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 16:18:26.4088
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 16:18:29.2164
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LQfvl93yQENeubq2G6yImodUkXktHs3kBQf8KttqeTgr50+6kq+QSoM8BHyG46BCTVt3AUgcXpAq04OdmIW4mA==
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1kfGTcgrFVr/Bi6mYCpXseLlwbXkVtH7li90qgy0Qlj1SEulRReUCdsSAUMTk++ENKB3101DCBmN835jhfcZjQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR12MB5754
 
-vp_del_vqs() frees the admin virtqueue but leaves vp_dev->admin_vq.info
-pointing to the freed memory. When the virtio type specific driver
-unbinds from the virtio device, the PF remains bound to virtio-pci,
-so virtio_vfio_pci can still send admin commands through it for its VFs.
+Admin commands and the admin virtqueue deletion access admin_vq.info
+under the admin virtqueue lock. However, the setup and the cleanup of
+the admin virtqueue still touch it without the lock. Setup runs when
+the virtio type specific driver (e.g. virtio_net) binds, cleanup when
+it unbinds. The PF stays bound to virtio-pci at that time, so
+virtio_vfio_pci can send an admin command for a VF while they run:
 
-For example, unloading virtio_net from the PF and then stopping a VM
-with a VF bound to virtio_vfio_pci triggers an admin command to stop
-the VF. This command accesses the freed admin virtqueue and crashes
-the host.
+- Setup writes admin_vq.info while an admin command may read it. The
+  write was done under the admin command lock until the series that
+  made admin commands run in parallel dropped the lock, assuming that
+  no VF exists before the queue is set up.
 
-The pointer used to be cleared on deletion, under the same lock that
-admin commands ran under, so such a command failed with -EIO. The
-cited commit removed both, assuming that no VF exists once the admin
-virtqueue is deleted. That is not the case. The admin virtqueue
-belongs to virtio-pci, but it is deleted with the other virtqueues
-when the type specific driver unbinds. The VFs are removed only when
-virtio-pci itself unbinds from the PF.
+- Cleanup fails the commands that are pending on the queue. An admin
+  command may add itself to the queue while the cleanup runs or right
+  after it. Nothing completes such a command, since the queue is
+  deleted next, and its sender waits forever. The cleanup was added by
+  the same series and never took a lock.
 
-Clear admin_vq.info under the admin virtqueue lock when deleting the
-queue, and check it under the same lock before sending a command.
-Return -EIO if the queue is gone, and skip admin virtqueue cleanup
-if it has already been deleted.
+Take the lock in both flows, and mark the queue broken in the cleanup.
+A command is then either on the queue before the cleanup and failed by
+it, or comes later and fails with -EIO.
+
+Parallel execution of admin commands still works: the lock is held
+only while the queue is accessed, not while a sender waits for the
+reply to its command.
 
 Fixes: 4199107e3912 ("virtio_pci_modern: treat vp_dev->admin_vq.info.vq pointer as static")
+Fixes: 4c3b54af907e ("virtio_pci_modern: use completion instead of busy loop to wait on admin cmd result")
 Signed-off-by: Shahar Shitrit <shshitrit@nvidia.com>
 Reviewed-by: Feng Liu <feliu@nvidia.com>
 ---
- drivers/virtio/virtio_pci_common.c | 11 +++++++++--
- drivers/virtio/virtio_pci_modern.c | 15 ++++++---------
- 2 files changed, 15 insertions(+), 11 deletions(-)
+ drivers/virtio/virtio_pci_common.c | 9 ++++++++-
+ drivers/virtio/virtio_pci_common.h | 2 +-
+ drivers/virtio/virtio_pci_modern.c | 8 +++++++-
+ 3 files changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
-index 79d3395f3705..806d26dedc8d 100644
+index 806d26dedc8d..2975463b95c7 100644
 --- a/drivers/virtio/virtio_pci_common.c
 +++ b/drivers/virtio/virtio_pci_common.c
-@@ -274,11 +274,18 @@ void vp_del_vqs(struct virtio_device *vdev)
- 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+@@ -241,7 +241,14 @@ static struct virtqueue *vp_setup_vq(struct virtio_device *vdev, unsigned int in
+ 		INIT_LIST_HEAD(&info->node);
+ 	}
+ 
+-	*p_info = info;
++	if (vp_is_avq(vdev, index)) {
++		/* Admin commands may look for the queue at any time. */
++		spin_lock_irqsave(&vp_dev->admin_vq.lock, flags);
++		*p_info = info;
++		spin_unlock_irqrestore(&vp_dev->admin_vq.lock, flags);
++	} else {
++		*p_info = info;
++	}
+ 	return vq;
+ 
+ out_info:
+diff --git a/drivers/virtio/virtio_pci_common.h b/drivers/virtio/virtio_pci_common.h
+index 4ce903e7d3a9..b7b581fcc423 100644
+--- a/drivers/virtio/virtio_pci_common.h
++++ b/drivers/virtio/virtio_pci_common.h
+@@ -48,7 +48,7 @@ struct virtio_pci_vq_info {
+ struct virtio_pci_admin_vq {
+ 	/* Virtqueue info associated with this admin queue. */
  	struct virtio_pci_vq_info *info;
- 	struct virtqueue *vq, *n;
-+	unsigned long flags;
- 	int i;
- 
- 	list_for_each_entry_safe(vq, n, &vdev->vqs, list) {
--		info = vp_is_avq(vdev, vq->index) ? vp_dev->admin_vq.info :
--						    vp_dev->vqs[vq->index];
-+		if (vp_is_avq(vdev, vq->index)) {
-+			spin_lock_irqsave(&vp_dev->admin_vq.lock, flags);
-+			info = vp_dev->admin_vq.info;
-+			vp_dev->admin_vq.info = NULL;
-+			spin_unlock_irqrestore(&vp_dev->admin_vq.lock, flags);
-+		} else {
-+			info = vp_dev->vqs[vq->index];
-+		}
- 
- 		if (vp_dev->per_vq_vectors) {
- 			int v = info->msix_vector;
+-	/* Protects virtqueue access. */
++	/* Protects the info pointer and access to its virtqueue. */
+ 	spinlock_t lock;
+ 	u64 supported_cmds;
+ 	u64 supported_caps;
 diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
-index 78b9972fbb16..698383227112 100644
+index 698383227112..0ef73a422b30 100644
 --- a/drivers/virtio/virtio_pci_modern.c
 +++ b/drivers/virtio/virtio_pci_modern.c
-@@ -85,10 +85,6 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
- 	unsigned long flags;
- 	int ret;
+@@ -347,18 +347,24 @@ static void vp_modern_avq_cleanup(struct virtio_device *vdev)
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
+ 	struct virtio_admin_cmd *cmd;
+ 	struct virtqueue *vq;
++	unsigned long flags;
  
--	vq = admin_vq->info->vq;
--	if (!vq)
--		return -EIO;
--
- 	if (opcode != VIRTIO_ADMIN_CMD_LIST_QUERY &&
- 	    opcode != VIRTIO_ADMIN_CMD_LIST_USE &&
- 	    !((1ULL << opcode) & admin_vq->supported_cmds))
-@@ -97,10 +93,11 @@ static int virtqueue_exec_admin_cmd(struct virtio_pci_admin_vq *admin_vq,
- 	init_completion(&cmd->completion);
- 
- again:
--	if (virtqueue_is_broken(vq))
--		return -EIO;
--
- 	spin_lock_irqsave(&admin_vq->lock, flags);
-+	vq = admin_vq->info ? admin_vq->info->vq : NULL;
-+	if (!vq || virtqueue_is_broken(vq))
-+		goto unlock_err;
-+
- 	ret = virtqueue_add_sgs(vq, sgs, out_num, in_num, cmd, GFP_ATOMIC);
- 	if (ret < 0) {
- 		if (ret == -ENOSPC) {
-@@ -354,10 +351,10 @@ static void vp_modern_avq_cleanup(struct virtio_device *vdev)
  	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
  		return;
  
--	vq = vp_dev->admin_vq.info->vq;
--	if (!vq)
-+	if (!vp_dev->admin_vq.info)
- 		return;
++	spin_lock_irqsave(&vp_dev->admin_vq.lock, flags);
+ 	if (!vp_dev->admin_vq.info)
+-		return;
++		goto unlock;
  
-+	vq = vp_dev->admin_vq.info->vq;
+ 	vq = vp_dev->admin_vq.info->vq;
++	/* No command may be queued once the pending ones are failed. */
++	__virtqueue_break(vq);
  	while ((cmd = virtqueue_detach_unused_buf(vq))) {
  		cmd->ret = -EIO;
  		complete(&cmd->completion);
+ 	}
++unlock:
++	spin_unlock_irqrestore(&vp_dev->admin_vq.lock, flags);
+ }
+ 
+ static void vp_modern_del_vqs(struct virtio_device *vdev)
 -- 
 2.49.0
 
