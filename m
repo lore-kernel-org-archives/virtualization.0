@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573999;
-	b=vR+IfZ19hmjxaOomToHReNcfuM0WSgOAgM1ykXnBOXzVNVUvU/TU9PO2KFH3EupnGwX4
-	 ksopstEwblFa9RIj6MR5F2wHEHgUDEF5WySHKKuQaFfZm30r9ibffwJwLkuaXqGYSqcmR
-	 mCj9tx70R5yLLNxux6CnlTyO3TekKdSfKlVXbdwUGeCqXFKjBVM5nxaw8WmT8ZfTLj2nX
-	 eF+fbVR2ezUFUhNxCHGKe1ngBU3LgQqVb8iFARxt+XYUGgIbRNuKjBttzvvILpBS/yOcx
-	 /YKdBQ8znSRfjeu3SOdpFPizW4B67c4hGRTTrsYi6dahjt76htmLn2Dqw2nP/10SqAA==
+	t=1798574141;
+	b=jkRzcdwXrd6rB4HCkqEKTm6DoMNXeE44BlJFDlCsYcg9xk//nrAxRI30PYjXD54pPSeT
+	 PhhPxJCRxuepT7yOJA85atO+d9DpCR2WvZd443R8mThIL7Mi4+FjtedtSURDnFc2Z6lP9
+	 T2Mg+3YpWKJ2J/HzKq7VCRlNhAGaIxC2cP589mhm3hPlQ2CsNy1Lt8aaVgVjEX0h0EpQG
+	 eZYjjvjdPeqktTFj0h4yviR2jajms8OVeRb/Uch07OV3jkekBVdHQhSDGz4hlKTRaQj3K
+	 pEplISW9LZoijMQGbXYihyQcrkLWdRRExto4IipDLNRfVRXsk6S33NrRSgDR3T6Pbwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574141;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=pFlWnGJu3YH4eZEtIaNXrJGGUeUkhS7Tqc32w+B9m/E=;
-	b=RHRmUmYAIXT6ts3eG/nAfgzmYgGbJpghSVPjLt9obJc6VFxPM6tcDltB69iyQHm4qVih
-	 G35HHSZizQDRfd+eQRMCWcUyZsTdje8/TQ7DQDCPBWn9jrBrO0Iz7iqWAwzfvAT3HmAxv
-	 A1AykVrc9FDR5pyN56iYIXw3kWcKXU3MRR+qxGLaOH6ejr2RrFVceySmLjVCkbegnQ9iA
-	 sJiERLsV2+3buKTP7cRbGRAWIWmb8mQWc+lCFzyJOdKAVLU9SJKJ+PTEm14uOPW0kz+Pj
-	 BQMWKQ/Ialse7ChxoegQIJECFERdku771+3/YoJPaY7gjWmWN3JtWqcqrsT0p1J0pOg==
+	bh=AnulqMuDPC1rHDrxj/DNqmXo0bRXSrKbt4oLhE8E/iI=;
+	b=MQLJCy1Erk5ayx8E+7Ox8Jfl8EI7Y1GWJgWpVy1SQ/RZDkSFVeHbppL5h8btaSHtPcdB
+	 UTh8Eb4TaRZ1NVVd6R28dCRGLgjljONy5LadAVz1Y7riymTlrZMSyEr2vcjkeLSVmpLOu
+	 J8H3qkPmPrZomRB33Pyl+E4i6J8MUXubIcDP251V6vtsppkk4RiHHp+N5CmXVcoWcLOW7
+	 cCUj6sLDudg5JYVSC+UuyEJmXNAG6suT+7d9TSpF/BMKtTMFYP2iqGyZ28fTZYrSw+F9o
+	 50/v5F9mCZJrcioCjFk9OTzPG2z4j1r26fJw0l4o8/GM0oZ5TMdLtPuWHLsqMvv7kBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEui+RXq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPIUg37O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A0E606A31F
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 19:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B9B606A31F
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 19:55:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEui+RXq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8961F000D9;
-	Tue, 29 Dec 2026 19:53:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPIUg37O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31521F000D9;
+	Tue, 29 Dec 2026 19:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798573999;
-	bh=pFlWnGJu3YH4eZEtIaNXrJGGUeUkhS7Tqc32w+B9m/E=;
+	s=k20260515; t=1798574140;
+	bh=AnulqMuDPC1rHDrxj/DNqmXo0bRXSrKbt4oLhE8E/iI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WEui+RXq8I0J5c8wq/o79f96rKzc/vD8SK393CMrsX80gKfqeg9vU6aiu1PZODuby
-	 0Z935aalWsfm15DLfeJXRU+q+bYGjvvFUJRBpyFB7QHXarPuZDTam2TdvEXZq79cyo
-	 eGHGI967AwshgimnBnDgx1bBTVF940+pxtMI8bktGxuL9dD3l9cA6oxI1RYMGzhNeh
-	 QS7opx74CDDg3bIqjX2pVjxWb0DCH8rFZQslqT71qezCXND3srRs5Mq/6aMAaYi1q3
-	 7fGYNzwtQtsWfoyJIXRBiLK6mKyjPv+FS/3KTunQY0NEa56nuht3Q+gSIpXEz03sTU
-	 //yyb6U4aOUhg==
-Message-ID: <sashiko-outbox-292033@kernel.org>
+	b=iPIUg37OSLrTo7p9dKTyul//U6UO/fiT8/kfzuKrXPpZgHrc8r/heivoGk1xPe6fv
+	 tB6s+hM901aff6Qczc2LXDuIKJCtmJHkFkGH32jEnyUkTKid0RzCIY+7d2LXidgxw9
+	 +dLufpq+kVI33qjkVat6FXB/H+kDZgc0f6UsObcv8HQBJUtLZilV26p4irmnkiGbS4
+	 KRDvLC6wC4NvbfWQcZ6GoAFqC2yD5FIPSUC05LhT9slHrhUob1iWjHbOgWDvh8KSYT
+	 KSduALNavh+c6Pan7GDe51QLSsCFSby/jlIiXPLKyBuvjwVse+kiARf9mqHYx2bYbX
+	 PIOTKEApp5rbg==
+Message-ID: <sashiko-outbox-292036@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/4] drm/atomic-helper: release the suspended state
- on shutdown
+Subject: Re: [PATCH v6 4/4] drm/virtio: fail ioctls with -ENODEV after a
+ failed resume
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wahid Khan" <wahidzk0091@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229194259.3341229-4-wahidzk0091@gmail.com>
+In-Reply-To: <20261229194259.3341229-5-wahidzk0091@gmail.com>
 References: <20261229194259.3341229-1-wahidzk0091@gmail.com>
- <20261229194259.3341229-4-wahidzk0091@gmail.com>
+ <20261229194259.3341229-5-wahidzk0091@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,80 +62,89 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:53:18 +0000
+Date: Tue, 29 Dec 2026 19:55:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm: suspend_state still leaks without
-  drm_atomic_helper_shutdown()
-- [Low] drm: wrong Fixes tag cites virtio-gpu commit instead of
-  4e076c73e4f6
+- [Medium] drm/virtio: missing ctrlq.vq check in
+  virtio_gpu_crtc_atomic_check()
+- [Low] drm/virtio: virtgpu_gem_dma_buf_funcs omits open check for
+  missing ctrlq.vq
 --
 
-commit 0e744329cda32df7db8e340bf5d1e790c2ecac24
+commit 278ba3023149309a19b756eef996da656a526171
 Author: Wahid Khan <wahidzk0091@gmail.com>
 
-> drm/atomic-helper: release the suspended state on shutdown
->
-> drm_mode_config_helper_suspend() keeps a duplicate of the modeset state in
-> dev->mode_config.suspend_state until drm_mode_config_helper_resume() uses
-> it. The state holds a reference on the drm_device. A driver whose device
-> fails to resume does not get that far, so unbinding it leaves the
-> reference in place and the drm_device is never released. virtio-gpu does
-> this when it cannot set up its virtqueues again.
->
-> Drop the state in drm_atomic_helper_shutdown(), which drivers call when
-> they are unbound.
->
-> Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support sus=
-pend and resume")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+drm/virtio: fail ioctls with -ENODEV after a failed resume
+
+This patch returns -ENODEV from virtio-gpu ioctls, plane updates, and
+dma-buf export/import paths when vgdev->ctrlq.vq is NULL after a failed
+resume.
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_gem.c b/drivers/gpu/drm/virti=
+o/virtgpu_gem.c
+> index d2f0b8a3f172b..fd59389ae9647 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_gem.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_gem.c
+
+[ ... ]
+
+> @@ -106,6 +109,9 @@ int virtio_gpu_gem_object_open(struct drm_gem_object =
+*obj,
+>  	struct virtio_gpu_fpriv *vfpriv =3D file->driver_priv;
+>  	struct virtio_gpu_object_array *objs;
+> =20
+> +	if (!vgdev->ctrlq.vq)
+> +		return -ENODEV;
+> +
+>  	if (!vgdev->has_virgl_3d)
+>  		goto out_notify;
 
 [Severity: Low]
-Should the Fixes tag point to 4e076c73e4f6 ("drm/atomic: Fix potential
-use-after-free in nonblocking commits") instead?
+Should virtgpu_gem_dma_buf_funcs in drivers/gpu/drm/virtio/virtgpu_prime.c
+also wire up .open =3D virtio_gpu_gem_object_open?
 
-Commit cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support
-suspend and resume") only added a virtio-gpu caller, while the core commit
-added the drm_dev_get() that creates the cycle.  Citing virtio-gpu keeps
-older stable trees from picking up this fix.
+It currently only sets .free, so when has_resource_blob is set without
+has_virgl_3d, opening an already-imported foreign dma-buf via
+DRM_IOCTL_GEM_OPEN skips this check and returns a new handle to a dead
+resource instead of -ENODEV.
 
-> diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_at=
-omic_helper.c
-> index ccfe3840d5052..e0bffd56e79ec 100644
-> --- a/drivers/gpu/drm/drm_atomic_helper.c
-> +++ b/drivers/gpu/drm/drm_atomic_helper.c
-> @@ -3694,6 +3694,15 @@ void drm_atomic_helper_shutdown(struct drm_device =
-*dev)
->  			ret);
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/vir=
+tio/virtgpu_plane.c
+> index 60768f06f949a..7893f42dd377c 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_plane.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
+> @@ -109,12 +109,17 @@ static int virtio_gpu_plane_atomic_check(struct drm=
+_plane *plane,
+>  										 plane);
+>  	struct virtio_gpu_object *bo;
+>  	bool is_cursor =3D plane->type =3D=3D DRM_PLANE_TYPE_CURSOR;
+> +	struct virtio_gpu_device *vgdev =3D plane->dev->dev_private;
+>  	struct drm_crtc_state *crtc_state;
+>  	int ret;
 > =20
->  	DRM_MODESET_LOCK_ALL_END(dev, ctx, ret);
-> +
-> +	/*
-> +	 * A device which is removed without having been resumed still has the
-> +	 * state saved by suspend, which holds a reference on it.
-> +	 */
-> +	if (dev->mode_config.suspend_state) {
-> +		drm_atomic_commit_put(dev->mode_config.suspend_state);
-> +		dev->mode_config.suspend_state =3D NULL;
-> +	}
->  }
->  EXPORT_SYMBOL(drm_atomic_helper_shutdown);
+>  	if (!new_plane_state->fb || WARN_ON(!new_plane_state->crtc))
+>  		return 0;
+> =20
+> +	/* The update would be dropped. Disabling a plane still has to work. */
+> +	if (!vgdev->ctrlq.vq)
+> +		return -ENODEV;
 
 [Severity: Medium]
-Does dev->mode_config.suspend_state still leak for drivers that do not
-call drm_atomic_helper_shutdown() on disconnect or remove?
+Can a CRTC-only atomic modeset or enable commit still bypass this check
+when no plane has a framebuffer attached?
 
-For example, udl_usb_suspend() calls drm_mode_config_helper_suspend(),
-while udl_usb_disconnect() only calls drm_dev_unplug() (sysfb drivers and
-tilcdc_pdev_remove() do the same).  Unplugging a suspended device leaves
-suspend_state and its drm_dev_get() reference behind, leaking drm_device.
+Because virtio_gpu_crtc_atomic_check() in virtgpu_display.c always
+returns 0, such a commit succeeds instead of failing with -ENODEV.
+virtio_gpu_crtc_mode_set_nofb() then queues a SET_SCANOUT command that is
+silently dropped and virtio_gpu_crtc_atomic_enable() turns vblank on.
 
-Releasing dev->mode_config.suspend_state in drm_modeset_unregister_all(),
-which drm_dev_unregister() and drm_dev_unplug() call for all modeset
-drivers, would cover these paths as well.
+Checking new_crtc_state->enable && !vgdev->ctrlq.vq in
+virtio_gpu_crtc_atomic_check() would reject CRTC enable and modeset
+commits while still allowing drm_atomic_helper_disable_all() on unbind.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229194259.3341=
-229-1-wahidzk0091@gmail.com?part=3D3
+229-1-wahidzk0091@gmail.com?part=3D4
