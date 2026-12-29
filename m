@@ -1,59 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500104;
-	b=a1lGrFRk5WDW8tJ0OhSyIX/vG6QTOCtyxVNxBo8sKkBApFfFI237Ttlwo1/xqPdFBiPA
-	 Z83+8JsbRjt8wmhTTwFPJ6TY8WVmW2vwxY8lPw/CoyMuoBvTJMO3XRd57jU/1nRwX033w
-	 yDfr2iZNueuAWu3fKz7mamqcoCVhWUWPmOFfz6/gnQ+rixIgaiH6e45XNU/lw3kgTDWWY
-	 IF2sLnKd+cP+APooOw5ZHEwpoUUe2LYE0XMyBtVocJWHii5G9oCPf/k5DLtCX99dwVG5k
-	 O1/iK927H6meiTbZ3t5pRrx9R9g5FqD+SjuUxBPoXfFHYjZqx/dHJYjuLFlDlwAcHVw==
+	t=1798505319;
+	b=Xm3oPRjbWZFp1Ig+p2l/dUTLWzC3kFkqr8kvhj1iC88pcS1EZ3JtUo01VxtS2EW9xjt0
+	 K2kg/ERqGWtX4Lc+oeO7lzLBz0p3y1aT1cW+Mp2TOT25YSNPX/VmZeSFZDIArJfveKp76
+	 c/jHl5w+67XBX5WqSSHr4Z3Nbz2J6/4L5VN+y2mpvFCcs3kUL4q6XUE3hCTLFoxpE6SyH
+	 AHfs+duiRI/S57ioRPMcGiYpMpCm6yKkCIrujW+hLvYgj2X70XGGh0JDjux7fD0Nrmwqw
+	 Zn+R8WpmjtUSuh7aXLXDNB+pRgA8b6msb5GSR1Lgkp8LqMfMjxG/juNGDxY7w9PDePQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500104;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9cyGRxcUNSFXevU4ipwnMgVD6khIepmQy4kHvDVU7OM=;
-	b=OMFcptVvltd0ujEgmTYbBEs5AZGBEj6YnHSl8SkekMFJ+OjbBgt2VwWYsVaX9mx1uuCC
-	 22iDcEf+XtyAahfWldifeTPBE+/aov9FI5Zzbe2sHgYDBS6aL+ybvkAvM65KMrdaYwTXi
-	 NsxFACIeDntYy37UzzUwsZWNK2NoBkDvNz8N9YZxN7nYE4GmZ8NDMTwWSugjM7jPCmA7R
-	 dzk6z2qI28hD6bCaF1irTQlniyVevMxSaQRumrwHQWYbwTUJtwASour393aE3V+JaXE3L
-	 OaFwChQItro6c0xBxHRrn9LKBU6l4RRFOWaDUoa+4OXqNnfLp6xZF8MBaiMFqn7dMjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798505319;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uNJwZ/AOAvdwQgWL5NQikDy+cCD8rUl4zcfS94lJ0i0=;
+	b=E7PlO0IMc/uS6jvz1EbD9gYPSvXgxcdVwCwA2NeioJddBfK1MtnmSrbii0QBNYMlGxeO
+	 VVkAIvr3Ie+yFhug7FU0bZkKMXdU9ozvJcBxFj8QlUbCPJMCGW6gJKQjclabD5PWeNl9u
+	 cnKAhRXkuCmdTTqmX6YcXskIIUp43xWSPhds93g6aZlTO5srN4NLY5UAwCq5ojIKjMiY7
+	 v7exV1+K+sg9j+g42VkX7aFC3qvsBvsYPMa4bHpJ5bFhmTkmyTZf6uxU4ehrAilzcJWNn
+	 JvHqElGl5yfKyhsl1huWxgzBKDKAKftWDoE2b6BtUZXeYtZjdSMyQvD8r+mmpdZP2qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMEbd4LO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED3B606A31F;
-	Mon, 28 Dec 2026 23:21:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UMEbd4LO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEDC11F000D9;
-	Mon, 28 Dec 2026 23:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500104;
-	bh=9cyGRxcUNSFXevU4ipwnMgVD6khIepmQy4kHvDVU7OM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UMEbd4LO73EQg9udvLw7jh4ilyPiWPc2o1QMhHBJKI0LROQ/mALaUpUEwqqBTD8Mf
-	 VqLBAULcq9wX829gVQ4bHIcKTV50dwFMl7nvB1ia/kE/4ejVszCAUi/uvQoHZH90PZ
-	 Wa1+hj/tTsYOFzJvti7Sqbg7aIdTWFLgaOicEeZZyyNxLWV1EZ/sEkFOeqFOOc6pVV
-	 rtzovv9j+UMOdxSotfdVQ/+LgisspiIc0VHRB0OY87pSYnS8FJXtGfHhBKaGlPyJfE
-	 fzCgpBMabx2WW2Hgec8M3YoSRoaDK2/qQUa1wh9WG7W0zJharov5VKfNw/k0E1mGm1
-	 YR9sky4GgIpiQ==
-Message-ID: <sashiko-outbox-290991@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 7/7] lkdtm/bugs & watchdog: add KUnit white-box and
- arm64 hardlockup fault-injection tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongyu Xie" <xiehongyu1@kylinos.cn>
-Cc: linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev, virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org, "Oliver
- Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>, "Michael S.
- Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261228225512.92926-8-xiehongyu1@kylinos.cn>
-References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
- <20261228225512.92926-8-xiehongyu1@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6FF606A330
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 00:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C6FF606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 92801bf0032111f29a56ed5b684f684d-20261229
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:bb518c12-3c69-4f96-9940-71510d148fa8,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:88d3d88bbac776ba9c7a667625b70657,BulkI
+	D:nil,BulkQuantity:0,SF:80|81|82|83|102|123|865|898,TC:nil,Content:0|15|50
+	|99,EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:
+	0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 92801bf0032111f29a56ed5b684f684d-20261229
+X-User: zhaoguohan@kylinos.cn
+Received: from ubuntu.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zhaoguohan@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 433104317; Tue, 29 Dec 2026 08:48:32 +0800
+From: zhaoguohan@kylinos.cn
+To: zengwenzheng@ncti-gba.cn
+Cc: eperezma@redhat.com,
+	jasowangio@gmail.com,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
+	xuanzhuo@linux.alibaba.com,
+	zhaoguohan@kylinos.cn
+Subject: Re: [PATCH] tools/virtio: Track header dependencies for vhost_log_test
+Date: Tue, 29 Dec 2026 08:48:28 +0800
+Message-ID: <20261229004828.11829-1-zhaoguohan@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261228070708.1672455-1-zengwenzheng@ncti-gba.cn>
+References: <20261228070708.1672455-1-zengwenzheng@ncti-gba.cn>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -63,223 +73,38 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 23:21:43 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] lkdtm: unpinned lkdtm_NOHZ_HB_STALL() kicks wrong CPU
-  heartbeat counter
-- [Medium] lkdtm: unpinned lkdtm_CPUHP_AP_STALL() can starve timeout or
-  miss target
-- [Medium] lkdtm: lkdtm_HARDLOCKUP_WFI() wakes immediately on pending
-  GIC IRQs
-- [Low] lkdtm: lkdtm_NOHZ_HB_STALL() msleep() can exceed hung-task
-  timeout
-- [Low] watchdog: unpinned p6_s4_nohz_heartbeat_stall_and_api_test()
-  kicks wrong CPU
-- [Low] lkdtm: missing mutex and TOCTOU registration race in
-  lkdtm_NOHZ_HB_STALL()
-- [Low] watchdog: unpinned kick/TOCTOU in
-  p6_s4_nohz_heartbeat_stall_and_api_test()
---
+The change looks correct to me.
 
-commit 3d0f22e620440a3724141a49781067f8779468a4
-Author: Hongyu Xie <xiehongyu1@kylinos.cn>
+Reviewed-by: Khan Zhao <zhaoguohan@kylinos.cn>
 
-lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injec=
-tion tests
-
-This commit adds KUnit tests for the hardlockup watchdog extensions in
-kernel/watchdog_kunit.c and new hardlockup, cpuhp stall, and nohz_full
-heartbeat fault-injection crash types in drivers/misc/lkdtm/bugs.c.
-
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..d6dfec937d9cc 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
-
-[ ... ]
-
-> +static void lkdtm_HARDLOCKUP_WFI(void)
-> +{
-> +#ifdef CONFIG_ARM64
-> +	asm volatile("msr daifset, #3" ::: "memory");
-> +	for (;;)
-> +		asm volatile("wfi" ::: "memory");
-> +#else
-> +	pr_info("XFAIL: this test is arm64-only\n");
-> +#endif
-> +}
-
-[Severity: Medium]
-Won't pending GIC interrupts keep waking WFI here instead of parking the
-core in clock-halted standby?
-
-Setting PSTATE.I and PSTATE.F with msr daifset, #3 leaves SYS_ICC_PMR_EL1
-unmasked.  The next timer tick wakes WFI without being acknowledged and
-remains pending, turning the loop into a busy spin where PMCCNTR_EL0 keeps
-advancing just like HARDLOCKUP_DAIF.
-
-On CONFIG_ARM64_PSEUDO_NMI kernels, raw daifset #3 also blocks pseudo-NMIs
-directly instead of masking normal IRQs via PMR while leaving pseudo-NMIs
-unmasked.
-
-[ ... ]
-
-> +static void lkdtm_CPUHP_AP_STALL(void)
-> +{
-> +	unsigned int target;
-> +	int state;
-> +
-> +	mutex_lock(&lkdtm_cpuhp_stall_lock);
-> +	cpus_read_lock();
-> +	target =3D cpumask_any_but(cpu_online_mask, raw_smp_processor_id());
-> +	cpus_read_unlock();
-> +	if (target >=3D nr_cpu_ids) {
-> +		pr_info("XFAIL: requires at least 2 online CPUs\n");
-> +		mutex_unlock(&lkdtm_cpuhp_stall_lock);
-> +		return;
-> +	}
-> +
-> +	WRITE_ONCE(lkdtm_cpuhp_stall_target, target);
-> +	state =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-> +				  "lkdtm/cpuhp_ap_stall:online",
-> +				  lkdtm_cpuhp_stall_cb, NULL);
-> +	WRITE_ONCE(lkdtm_cpuhp_stall_target, UINT_MAX);
-
-[Severity: Medium]
-Can the unpinned caller migrate onto target and starve the 15-second
-wait_for_ap_thread() timeout timer?
-
-Because migration is not disabled and cpus_read_lock() is dropped before
-cpuhp_setup_state(), waiting for earlier CPUs in
-__cpuhp_setup_state_cpuslocked() can wake the caller on target right before
-the target iteration:
-
-caller (migrated to target)       cpuhp/target
-__cpuhp_kick_ap(target, ...)
-  wake_up_process(st->thread)
-  wait_for_ap_thread()
-    add_timer() on target base
-                                  lkdtm_cpuhp_stall_cb(target)
-                                    local_irq_save()
-                                    mdelay(17000)  <-- starves 15s timer
-
-With target's IRQs disabled for 17 seconds, the 15-second timeout cannot
-fire before mdelay() finishes, silently defeating the AP stall diagnostic.
-Dropping cpus_read_lock() early also lets target go offline before
-cpuhp_setup_state() runs, skipping the stall altogether.
-
-Pinning the caller with migrate_disable() and holding cpus_read_lock()
-across cpuhp_setup_state_cpuslocked() would prevent both.
-
-[ ... ]
-
-> +	cpu =3D raw_smp_processor_id();
-> +	if (watchdog_nohz_heartbeat_is_registered(cpu)) {
-> +		pr_info("XFAIL: CPU%u already has a live nohz heartbeat monitor\n",
-> +			cpu);
-> +		return;
-> +	}
-> +
-> +	pr_info("registering nohz_full heartbeat on CPU%u (thresh=3D%us)\n",
-> +		cpu, thresh);
-> +	watchdog_nohz_heartbeat_register(cpu);
-
-[Severity: Low]
-Is there a TOCTOU race if two NOHZ_HB_STALL calls or a live registrant
-target the same CPU concurrently?
-
-Unlike lkdtm_CPUHP_AP_STALL(), lkdtm_NOHZ_HB_STALL() holds no mutex, and
-watchdog_nohz_heartbeat_register() unconditionally overwrites active
-per-CPU monitor state.  When the first caller finishes, its
-watchdog_nohz_heartbeat_unregister(cpu) tears down the other registration.
-
-> +	for (i =3D 0; i < 20; i++) {
-> +		get_cpu();
-> +		watchdog_nohz_heartbeat_kick();
-> +		put_cpu();
-> +		msleep(50);
-> +	}
-
-[Severity: Medium]
-Can task migration across watchdog_nohz_heartbeat_register() or msleep(50)
-cause watchdog_nohz_heartbeat_kick() to increment the wrong CPU's counter?
-
-watchdog_nohz_heartbeat_kick() updates the current CPU's per-CPU beats
-counter non-atomically under a single-writer contract.  If the task
-migrates off cpu, the registered CPU goes unkicked while an unchecked CPU
-receives spurious non-atomic beat increments.
-
-Holding migrate_disable()/migrate_enable() across the check, registration,
-and kick loop would keep the caller pinned to cpu.
-
-> +	pr_info("stopping nohz_full heartbeat kicks on CPU%u for %us\n",
-> +		cpu, thresh + 2);
-> +	msleep((thresh + 2) * 1000);
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-
-[Severity: Low]
-Can this msleep() trip the hung-task detector when watchdog_nohz_thresh is
-set to 118 seconds or higher?
-
-kernel.watchdog_nohz_thresh allows up to 600 seconds, so msleep() can keep
-the task in TASK_UNINTERRUPTIBLE for 602 seconds, exceeding the default
-120s hung-task timeout and blocking signals.  Using msleep_interruptible()
-while still unregistering cpu on wakeup avoids false hung-task reports.
-
-[ ... ]
-
-> diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
-> new file mode 100644
-> index 0000000000000..13bef4a243eba
-> --- /dev/null
-> +++ b/kernel/watchdog_kunit.c
-
-[ ... ]
-
-> +	/* Do not clobber an active live nohz heartbeat monitor */
-> +	cpu =3D raw_smp_processor_id();
-> +	if (watchdog_nohz_heartbeat_is_registered(cpu))
-> +		kunit_skip(test, "CPU%u already has a live heartbeat monitor",
-> +			   cpu);
-> +
-> +	watchdog_nohz_heartbeat_register(cpu);
-> +	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-> +
-> +	/* Capture beats inside get_cpu()/put_cpu(), assert outside atomic ctx =
-*/
-> +	kcpu =3D get_cpu();
-> +	b0 =3D watchdog_nohz_heartbeat_read_beats(kcpu);
-> +	watchdog_nohz_heartbeat_kick();
-> +	b1 =3D watchdog_nohz_heartbeat_read_beats(kcpu);
-> +	put_cpu();
-
-[Severity: Low]
-Could the KUnit thread migrate between raw_smp_processor_id() and
-get_cpu(), kicking an unchecked CPU?
-
-watchdog_nohz_heartbeat_register() sleeps on cpus_read_lock(), so kcpu can
-differ from cpu, letting watchdog_nohz_heartbeat_kick() issue a non-atomic
-increment on an unchecked CPU with a live monitor.  Wrapping this section
-in migrate_disable()/migrate_enable() ensures kcpu =3D=3D cpu.
-
-> +	KUNIT_EXPECT_EQ(test, b1, b0 + 1);
-> +
-> +	watchdog_nohz_heartbeat_unregister(cpu);
-
-[Severity: Low]
-Can the unlocked check-then-register sequence overwrite and silently tear
-down a concurrent nohz_full heartbeat monitor on cpu?
-
-Because watchdog_nohz_heartbeat_register() and
-watchdog_nohz_heartbeat_unregister() unconditionally set and clear
-mon->registered, a concurrent registrant entering after
-watchdog_nohz_heartbeat_is_registered(cpu) is overwritten and torn down.
-
-Without migrate_disable() across registration and kick, the thread can
-also migrate to a different CPU kcpu and perturb an unchecked monitor.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228225512.9292=
-6-1-xiehongyu1@kylinos.cn?part=3D7
+On Mon, 28 Dec 2026 15:07:08 +0800, zengwenzheng wrote:
+>
+> vhost_log_test overrides CFLAGS to avoid the virtio kernel shims.
+> This also drops -MMD, so make leaves the binary unchanged after
+> an update to drivers/vhost/test.h or the installed UAPI headers.
+>
+> Add -MMD to the target-specific flags so the existing dependency
+> file handling picks up vhost_log_test.d.
+>
+> OpenAI Codex identified the issue, generated the change and commit
+> message, and tested incremental builds with GNU make.
+>
+> Fixes: c74d1bd01a6a ("tools/virtio: add a vhost dirty log test")
+> Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+>
+> ---
+> tools/virtio/Makefile | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/tools/virtio/Makefile b/tools/virtio/Makefile
+> index a4af5140a1..8a3903850c 100644
+> --- a/tools/virtio/Makefile
+> +++ b/tools/virtio/Makefile
+> @@ -6,7 +6,7 @@ vringh_test: vringh_test.o vringh.o virtio_ring.o
+>  vhost_net_test: virtio_ring.o vhost_net_test.o
+>  vhost_log_test: vhost_log_test.o
+>  # This test uses only the userspace API, without the virtio kernel shims.
+> -vhost_log_test vhost_log_test.o: CFLAGS = -g -O2 -Wall -Wextra -Werror -pthread -I../../usr/include
+> +vhost_log_test vhost_log_test.o: CFLAGS = -g -O2 -Wall -Wextra -Werror -MMD -pthread -I../../usr/include
