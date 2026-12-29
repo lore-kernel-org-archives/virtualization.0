@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798532767;
-	b=tMZH5+/BPct7EbAqFVlCYLCJevKJ4HQk2GuEZHiKqI3xI9M0usA/HEtcfAtOqMVXDCuL
-	 HhRfPeY1WtV+IitmeH3LONmt1LrnZnjr8NRJPqjOfn/KR8uGhWd5n7rH/XuW31CZb3EnP
-	 pqoZqsZLfBBRubAYxJUJaVn0r06toeS10TzE93azpSkBLRWkCHEvpm9M3Y/UMcJQ46ZVX
-	 FMYX4uI171dx7LhPYkvFiZia4a7B2mjIywrTEyFjSH3Mh9uJrw9PbYbcb/dMEHCcKgdAH
-	 UMj3+G1CvVAnD0QwWHA8Ozas+35AeLH8Vtc7pwBHMLKqB6duZnCeHt6FUM/l7rGrDxg==
+	t=1798533919;
+	b=z5EFvWpyuAlMyE6auD/BgrHD/f6pBRNBM5Gbn5OnOjyOthdvdsL8BIeVwymOGWNnUbsQ
+	 IhoGBvtlbuRlMJKzwjYu3ll7j4FBEdPm0E7J0fSXJUuhb10Slbq2kbbPSePt+3l8mufXS
+	 Pg54ZRkybB3/8VST42E/ymZwsxmiMln629AaC4ah9wTgq0IC7fbGTGcOAu4cu58SLsXzT
+	 iR7YIvGZ3gg5ZwH+axG/n2i52kMU+elOXQ/XEZx3ROyljuYPLmLs6PC5s1ib+YZJf0lLT
+	 gK8ltdtYqL14XC74aPZQVNksl1UG0Q7FqsLH9Xi+g/R244NuwNsZ3MB2tsf0r4cRHBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532767;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=i37an3Ate77AEc9hNneLEDx4NnxZT2IX2lJENgcc+nk=;
-	b=wX9XyGGbrQdkui4po2F3OeMX2TzQhI+PW00joS/TP7orop/rqfRs3JDRm2PSHBH1HXBJ
-	 TOTi4NG5bbS7jdYcsNsyooHF5R3aAQCiV5ClbkPISG5Fg+RuEgPhFRKCawnMM6Ubrk2Mu
-	 55hMpK+vmhIzYLZAdIi3pK+LnDZ2SrOtxmQCQutlJGy9vXCdygb7Zj7uqTWCck+1C3+k5
-	 uqLqgqeuSZpNCJX4c4EoiGnYM6X+dzQuH2n9XnBtUc9rZEt1DHOOEPnIQqJCUr6JjIYzf
-	 JtcIjw1uMaRwEvzBtoV5U/6tWdaf9C83qm88d7gcDbk8e9iw4oCVziTNGOTEBAwkFlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533919;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
+	b=sNyUorvqxQcK5yfnelQvsaFRsosFrzetmf82IF1Z94aZ+NFDmZovpKTlDJlCLC58EI/I
+	 67Hqr+ZswFTbfgQUOq41hvo6oeEjriLPc3G7CPcgib/MBH6h2Db8RGXf3lykcj3yQCq6O
+	 v0ZkBicywryqvFDx0yDdHGlPqneo644cmRw+OULT/NDZ0Yo19g/lVB2ebpFhbzCtnN9F/
+	 o9j+2cj/90neu7h/VMEFV68LFkTMy6fnlmACDQe0OQunSoyS9Wnfodmf0iIEjAD6VnPgA
+	 3pfR+Cp9Ypr9U/IiYqYIhJVX3KyODc3KTkz1hBV/Lbu19Tv/WVCINh3J9TfRWIPvW0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9JeGrNa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FoMK/SON";
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C9EA606A31F
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 08:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FDF606A330
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 08:45:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FDF606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9JeGrNa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA27C1F000DA;
-	Tue, 29 Dec 2026 08:26:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798532767;
-	bh=i37an3Ate77AEc9hNneLEDx4NnxZT2IX2lJENgcc+nk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m9JeGrNakpDLJEIFEDo48tloToVKTRK0XKSl1QOSkAStRjMkKdPtm/N0ETICB/17R
-	 IwBx1OZRo/d86FETiLlrOmhokR88bvpYlEmQFOgx5UzJ3Cgk1BsWby2eBXywKGk276
-	 fo/NsR2bTITQYA5tvL7VjwAJ5/mQ7mAFK3QH4PhIGD5I4APIqyI/a37VVaboNy/x20
-	 usJkZF+Uh9IcdV7jI1yCeYCDLK7LkdysE+yCBiNOmTSqwUt6pUZ7RqYeFeglnZCw0/
-	 n5Cj6HPL57bp0cT2dxq672PnSz9glSrs+/SyBOFgXUJ2fFK7eMIgALFwp15e25T9VX
-	 4V0/8twy+tYmw==
-Message-ID: <sashiko-outbox-291273@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/virtio: don't use freed virtqueues after a failed
- resume
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FoMK/SON
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso8622978c88.0
+        for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 00:45:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798533918; x=1799138718; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
+        b=FoMK/SON64cvuNpCtT/Gqyao+bKfMWP0CVGSLBXEPwJFXjY2fWhB2JVAcDxgfYg3Uz
+         uEltpcIcBIAJSwjPOS6mE3yHjsZAYoUwcJrRTgesWrbntc6766uo2yrQ+4gTqeH5YkF3
+         1bN08fu2bHwwF2dxcjf7vr6rBtzEvoJSVSJCIQXDaNNf+YvRsBWRo16CzocOfny2WmvH
+         Nfyb2NvGFcEXTjX7jhY/WAGEmWjkBLXJI5TPl+nQNQINoX/AZXd/BpK1URRUEk7dVQ3O
+         MOIsy9waiFNyNUXa6/eHXoJGEYI/UJlixMQwdRSmPRrBdUNI0FDE92CBdWA/KrOufWv6
+         2UWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533918; x=1799138718;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BhKBrToThTOc62I5I6VJkplmqPWga9MYPU33ALV1N/Q=;
+        b=Eg/Eiy3HRb9yVBbeOTnL/DMZhVwmwWhM7eB+eUZIEytzEUcqbEXXYOeMghUkANEewV
+         dT+HbKs64FfUa02EzUDkyGszvovk7yLMIP4C6a8BLgySJ2AEodfD6JhCzr7bJc/lctP8
+         MCT38akYgh7qNm67D8bB8UjFthBKC82honbjhgH0f3HRoVlyqUiaxz6/mUoAsyrrEsti
+         LfThUYqXi5SHs00O9GCXeM34gwFGWPQiI6vQy/LxgavJRTEfdoEOCJu2C4n6ZctiNf/J
+         o5VyJOFgtpnAeBOwtDj74LY7peGCtO8UUUsi+9oRgXmeZtyoH1j6TOClVJ6g9Evg5QLx
+         1wgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqS/3+m+OWh9+piIGgTWBknbHo2o6SR3wqKAFP6na4aE53EAS6aEZ1cY7fvcPRFRswd9c0P05iT0fDwxaGew==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGuIHNKVvaL2KkfordHgCCN0LzfBJ3inwxT4RwXxryLFrT3aiTF
+	LlqyOxxLpRWkE8GNO5cj3AzNjNPTQzEfh1Hq0AAPB7dFfia5ARbu0w84
+X-Gm-Gg: AZFdTZenZtqSiyYGvMrSSbREOAbw8hKeh4lpSNoVyxn6pReMNrNGpTZUkF5BDh7iT/h
+	FePaUWH1dKurj0fRNc4pqUmiB+xz0U+2/jqrd0ys3Nfy9Od0AwTnRBRuVrpYEN5xJ3+As3qlU0m
+	pb45demI6nsePTh50FiQiakE3HmOJztQy6NlCo8eEqh7HSA4xc8OEEOJnemelF3h9gaucBBEeiU
+	/4uTkZH5QDFlwY/I+j240qBbnBLBs/o04BUnUNHJyR1aHxGRvB9Mp3aCzvORXZQeB1pHYcYnY/1
+	0S5uoO75AjR5xq1kR8xFE7VNBZI93X8/U5IpqwXm1vZxrSbKFhtCAMfbBuKOIFZWIIhfBhuw+hP
+	2vd8DVVtTFMllHA9IMzGtG8tizt9Jp/Qk75ZGizc47ceUbWW0g7PKZFKcVmA4xXb3VSA2FSwqr6
+	3N+gNysM6nd8pADEm2qprjQzNw3TrIViib0KSxEVEoXaWmMZRiI83lQF6Q+EHqNkBnWfmi4gjcX
+	AG2nkeiHjU+2moXFOMKFmWm6/FWvrLl9/GEWslWgt8MW+WJJqyrucVuOorHkh6K/9GJ+eO87VJ9
+	vvSMiSuAwicwjfUI6iUeQ03ysw2/ffXPfZ5HZMlPpIyns4xKLwbVRHvg1ueNMX4262jk747qMRw
+	Lpc9Om5j2F26zsLICmyMrg0CY/AUTNjHxzg==
+X-Received: by 2002:a05:701a:8152:10b0:1b7:7bb5:2d6 with SMTP id a92af1059eb24-1c9b373473emr24973587c88.3.1798533917775;
+        Tue, 29 Dec 2026 00:45:17 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm89018870c88.7.2026.12.29.00.45.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:45:17 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: airlied@redhat.com,
+	kraxel@redhat.com,
+	dmitry.osipenko@collabora.com
+Cc: gurchetansingh@chromium.org,
+	olvaffe@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	simona@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wahid Khan <wahidzk0091@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] drm/virtio: don't use freed virtqueues after a failed resume
+Date: Tue, 29 Dec 2026 14:15:09 +0530
+Message-ID: <20261229084509.2891465-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229080949.2868013-1-wahidzk0091@gmail.com>
 References: <20261229080949.2868013-1-wahidzk0091@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,362 +109,200 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 08:26:06 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 13 potential
-issues to consider:
-- [High] drm/virtio: NULL deref in virtio_gpu_notify() and
-  virtio_gpu_panic_notify()
-- [High] drm/virtio: UAF from del_vqs() before nulling vq pointers and
-  unlocked reads
-- [High] drm/virtio: UAF from virtio_gpu_drop_vbuf() scheduling
-  obj_free_work on unplug
-- [High] drm/virtio: execbuffer leaks fence event and exports unemitted
-  fence on !vq
-- [High] drm/virtio: permanent wait_event() hang in vram_mmap and
-  get_uuid on !vq
-- [High] drm/virtio: unemitted fence wait hangs cursor commit worker
-  when ctrlq.vq NULL
-- [Medium] drm/virtio: guest/host state desync when dropping commands
-  with NULL ctrlq.vq
-- [Medium] drm/virtio: hibernation object restore skipped after failed
-  hibernation resume
-- [Medium] drm/virtio: skipped obj_free_work flush and early vq publish
-  on restore
-- [Medium] drm/virtio: virtio_gpu_cmd_get_capset() poisons cap_cache on
-  NULL ctrlq
-- [Medium] drm/virtio: leak of mode_config.suspend_state on unbind after
-  failed resume
-- [Medium] drm/virtio: missing DMA CPU sync and flag reset in
-  virtio_gpu_drop_vbuf()
-- [Low] drm/virtio: leak of vbuf and objs in
-  virtio_gpu_panic_queue_ctrl_sgs()
---
+virtgpu_freeze() deletes the virtqueues but keeps ctrlq.vq and cursorq.vq,
+and virtgpu_restore() replaces them only when virtio_gpu_find_vqs()
+succeeds. If it fails, or if the virtio core fails the resume before
+calling it, the driver stays bound and the render node stays usable, so
+the next command is added to a freed virtqueue. An ioctl from an
+unprivileged client of the render node does that:
 
-commit c9b64bd94b52222f29b79b94c0c7fc72f6ccbc13
-Author: Wahid Khan <wahidzk0091@gmail.com>
+  BUG: KASAN: slab-use-after-free in virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
+  Call Trace:
+   virtio_gpu_queue_fenced_ctrl_buffer+0x1146/0x13e0
+   virtio_gpu_cmd_create_resource+0x326/0x420
+   virtio_gpu_object_create+0x883/0xa10
+   virtio_gpu_resource_create_ioctl+0x431/0x9e0
+   drm_ioctl_kernel+0x1e8/0x3d0
+   drm_ioctl+0x5f7/0xbc0
 
-drm/virtio: don't use freed virtqueues after a failed resume
+Unbinding the driver afterwards hits a BUG_ON() in
+virtqueue_detach_unused_buf().
 
-This commit clears ctrlq.vq and cursorq.vq when virtgpu_freeze() deletes
-the virtqueues, drops commands when those pointers are NULL, and skips
-virtqueue teardown on a second suspend or deinit.  It also adds
-virtio_gpu_drop_vbuf() to release objects attached to dropped commands.
+Clear the pointers when the virtqueues are deleted. Commands are then
+dropped as they are once the device is unplugged, a second suspend returns
+early, and deinit leaves the virtqueues alone. A later resume which
+succeeds sets the pointers again. virtio_gpu_resource_create_ioctl() queues
+without notifying, so the notify functions check the pointer too.
 
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virti=
-o/virtgpu_drv.c
-> index 52c174f9bff7f..5b80a2c72e0cb 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-> @@ -199,6 +199,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
->  	struct virtio_gpu_device *vgdev =3D dev->dev_private;
->  	int error;
-> =20
-> +	/* A failed resume left nothing to suspend and no virtqueues. */
-> +	if (!vgdev->ctrlq.vq)
-> +		return 0;
-> +
+A dropped command never released the objects it carried. That happens on
+unplug too, but now userspace can reach it, so release them. Without this,
+unbinding after such a later resume warns "Memory manager not clean during
+takedown".
 
-[Severity: Medium]
-Can a later suspend/resume recovery skip restoring hibernation objects?
+Reproduced with KASAN in QEMU: suspend with pm_test=devices and use
+failslab to fail the allocations under virtio_gpu_find_vqs(). With this
+patch there are no reports after the failed resume, on unbind, or when a
+second suspend and resume brings the device back. Suspend without the
+fault still works, on virtio-gpu and virtio-gpu-gl.
 
-During hibernation freeze, virtgpu_freeze() calls
-virtio_gpu_object_unref_all() to drop host-side resources.  If
-virtgpu_restore() then fails before virtgpu_hibernation_restore(),
-virtio_gpu_pm_notifier() still clears vgdev->hibernated on
-PM_POST_HIBERNATION.
+Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+---
+v2, all from the Sashiko review:
+- Release the objects of a dropped command directly. v1 scheduled
+  obj_free_work, which on unplug could be after virtio_gpu_deinit() had
+  flushed it, and then run on a freed vgdev.
+- Check the pointer in virtio_gpu_notify() and virtio_gpu_panic_notify().
+- Clear the pointers before del_vqs(). This narrows, but does not close,
+  the window against a reader which does not hold the queue lock. That
+  window was there before this patch.
 
-When a subsequent S3 suspend/resume brings the device back via this early
-return, virtgpu_hibernation_restore() sees vgdev->hibernated as false and
-skips virtio_gpu_object_restore_all(), leaving pre-hibernation resources
-missing on the host when drm_mode_config_helper_resume() restores displays.
+Also tested with a client which keeps its fd and a buffer open across the
+failed resume, closing before or after unbind. Closing after unbind warns
+on the destroyed obj_restore_lock, with or without this patch.
 
-[Severity: Medium]
-Does skipping flush_work(&vgdev->obj_free_work) here let obj_free_work race
-with virtgpu_restore() before virtio_device_ready()?
+Not covered: after a failed resume the ioctls still run and their commands
+are dropped, so a client waiting on a fence or a blob map from a dropped
+command can hang. This patch only closes the use after free. Should
+restore() also stop userspace, for example with drm_dev_unplug()? That would
+not help when the virtio core fails the resume before calling restore().
 
-Commands dropped via virtio_gpu_drop_vbuf() schedule vgdev->obj_free_work
-on the non-freezable system_wq.  On the next restore, virtio_gpu_find_vqs()
-publishes ctrlq.vq before virtio_device_ready() clears vq->broken and sets
-VIRTIO_CONFIG_S_DRIVER_OK:
+ drivers/gpu/drm/virtio/virtgpu_drv.c |  7 ++++++
+ drivers/gpu/drm/virtio/virtgpu_kms.c |  7 ++++--
+ drivers/gpu/drm/virtio/virtgpu_vq.c  | 32 +++++++++++++++++++---------
+ 3 files changed, 34 insertions(+), 12 deletions(-)
 
-CPU0 (virtgpu_restore)            CPU1 (obj_free_work)
-virtio_gpu_find_vqs()
-  vgdev->ctrlq.vq =3D vqs[0]
-                                  virtio_gpu_free_object()
-                                    virtio_gpu_cmd_unref_resource()
-                                      virtio_gpu_queue_ctrl_sgs()
-                                        virtqueue_add_sgs() <-- -EIO
-virtio_device_ready()
+diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
+index 52c174f9bff..5a1d7dcde76 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_drv.c
++++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
+@@ -199,6 +199,10 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	struct virtio_gpu_device *vgdev = dev->dev_private;
+ 	int error;
+ 
++	/* A failed resume left nothing to suspend and no virtqueues. */
++	if (!vgdev->ctrlq.vq)
++		return 0;
++
+ 	error = drm_mode_config_helper_suspend(dev);
+ 	if (error) {
+ 		DRM_ERROR("suspend error: %d\n", error);
+@@ -226,6 +230,9 @@ static int virtgpu_freeze(struct virtio_device *vdev)
+ 	}
+ 
+ 	virtio_reset_device(vdev);
++	/* Commands must fail until virtgpu_restore() finds new ones. */
++	vgdev->ctrlq.vq = NULL;
++	vgdev->cursorq.vq = NULL;
+ 	vdev->config->del_vqs(vdev);
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
+index 1d4d3bf46a2..368b45779d0 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_kms.c
++++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
+@@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
+ 	flush_work(&vgdev->cursorq.dequeue_work);
+ 	flush_work(&vgdev->config_changed_work);
+ 	virtio_reset_device(vgdev->vdev);
+-	virtio_gpu_reclaim_vbufs(vgdev);
+-	vgdev->vdev->config->del_vqs(vgdev->vdev);
++	/* There are no virtqueues left after a failed resume. */
++	if (vgdev->ctrlq.vq) {
++		virtio_gpu_reclaim_vbufs(vgdev);
++		vgdev->vdev->config->del_vqs(vgdev->vdev);
++	}
+ 	mutex_destroy(&vgdev->obj_restore_lock);
+ }
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio/virtgpu_vq.c
+index d99fb9e326e..1f43358f4a6 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_vq.c
++++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
+@@ -397,6 +397,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	if (vgdev->has_indirect)
+ 		elemcnt = 1;
+ 
++	if (!vq)
++		return -ENODEV;
++
+ 	if (vq->num_free < elemcnt)
+ 		return -ENOMEM;
+ 
+@@ -425,6 +428,19 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *vgvq, unsigned int num_elem)
+ 	return 0;
+ }
+ 
++/* A command which cannot be queued still has to give up its objects. */
++static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
++				 struct virtio_gpu_vbuffer *vbuf,
++				 struct virtio_gpu_fence *fence)
++{
++	if (vbuf->objs) {
++		if (fence)
++			virtio_gpu_array_unlock_resv(vbuf->objs);
++		virtio_gpu_array_put_free(vbuf->objs);
++	}
++	free_vbuf(vgdev, vbuf);
++}
++
+ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 				     struct virtio_gpu_vbuffer *vbuf,
+ 				     struct virtio_gpu_fence *fence,
+@@ -436,10 +452,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 	struct virtqueue *vq = vgdev->ctrlq.vq;
+ 	int ret, idx;
+ 
+-	if (!drm_dev_enter(vgdev->ddev, &idx)) {
+-		if (fence && vbuf->objs)
+-			virtio_gpu_array_unlock_resv(vbuf->objs);
+-		free_vbuf(vgdev, vbuf);
++	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
++		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+ 		return -ENODEV;
+ 	}
+ 
+@@ -459,9 +473,7 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_gpu_device *vgdev,
+ 		 * synchronize_srcu() wait in drm_dev_unplug().
+ 		 */
+ 		if (vgdev->vqs_released) {
+-			if (fence && vbuf->objs)
+-				virtio_gpu_array_unlock_resv(vbuf->objs);
+-			free_vbuf(vgdev, vbuf);
++			virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
+ 			drm_dev_exit(idx);
+ 			return -ENODEV;
+ 		}
+@@ -580,7 +592,7 @@ void virtio_gpu_panic_notify(struct virtio_gpu_device *vgdev)
+ {
+ 	bool notify;
+ 
+-	if (!atomic_read(&vgdev->pending_commands))
++	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+ 		return;
+ 
+ 	atomic_set(&vgdev->pending_commands, 0);
+@@ -594,7 +606,7 @@ void virtio_gpu_notify(struct virtio_gpu_device *vgdev)
+ {
+ 	bool notify;
+ 
+-	if (!atomic_read(&vgdev->pending_commands))
++	if (!vgdev->ctrlq.vq || !atomic_read(&vgdev->pending_commands))
+ 		return;
+ 
+ 	spin_lock(&vgdev->ctrlq.qlock);
+@@ -620,7 +632,7 @@ static void virtio_gpu_queue_cursor(struct virtio_gpu_device *vgdev,
+ 	int idx, ret, outcnt;
+ 	bool notify;
+ 
+-	if (!drm_dev_enter(vgdev->ddev, &idx)) {
++	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
+ 		free_vbuf(vgdev, vbuf);
+ 		return;
+ 	}
+-- 
+2.56.1
 
-With CONFIG_VIRTIO_HARDEN_NOTIFICATION, __vring_new_virtqueue() starts
-with vq->broken =3D true, so virtqueue_add_sgs() fails with -EIO, triggering
-WARN_ON(ret) while virtio_gpu_queue_ctrl_sgs() still returns 0 and leaks
-both the vbuf and the object.  Without it, virtio_gpu_notify() can kick
-the virtqueue before DRIVER_OK is set.
-
-[ ... ]
-
-> @@ -227,6 +231,9 @@ static int virtgpu_freeze(struct virtio_device *vdev)
-> =20
->  	virtio_reset_device(vdev);
->  	vdev->config->del_vqs(vdev);
-> +	/* Commands must fail until virtgpu_restore() finds new ones. */
-> +	vgdev->ctrlq.vq =3D NULL;
-> +	vgdev->cursorq.vq =3D NULL;
-> =20
->  	return 0;
-
-[Severity: High]
-Can clearing vgdev->ctrlq.vq without resetting vgdev->pending_commands
-cause a NULL pointer dereference in virtio_gpu_notify() and
-virtio_gpu_panic_notify()?
-
-Ioctls such as virtio_gpu_resource_create_ioctl() increment
-vgdev->pending_commands without calling virtio_gpu_notify().  If those
-buffers complete and displays are off so drm_mode_config_helper_suspend()
-does not notify, virtgpu_freeze() clears vgdev->ctrlq.vq while
-pending_commands is still non-zero.
-
-After a failed resume, the next virtio_gpu_notify() (or
-virtio_gpu_panic_notify() from virtio_gpu_panic_resource_flush()) sees a
-non-zero pending_commands and passes NULL to virtqueue_kick_prepare().
-virtio_gpu_notify() also re-reads vgdev->ctrlq.vq outside ctrlq.qlock
-before calling virtqueue_notify().
-
-[Severity: High]
-Can freeing the virtqueues in del_vqs() before clearing ctrlq.vq and
-cursorq.vq cause a slab use-after-free?
-
-virtgpu_freeze() flushes obj_free_work before ctrlq.dequeue_work and
-virtio_gpu_wait_queue(), so responses draining during freeze can
-re-schedule obj_free_work on system_wq.  virtio_gpu_queue_ctrl_sgs()
-snapshots vgdev->ctrlq.vq outside ctrlq.qlock and never re-checks it under
-the lock:
-
-CPU0 (virtgpu_freeze)             CPU1 (obj_free_work)
-                                  virtio_gpu_queue_ctrl_sgs()
-                                    vq =3D vgdev->ctrlq.vq
-vdev->config->del_vqs(vdev)
-                                    spin_lock(&ctrlq.qlock)
-                                    virtqueue_add_sgs(vq, ...)
-                                      <-- use-after-free
-vgdev->ctrlq.vq =3D NULL
-
-virtio_gpu_queue_cursor() has the same unlocked snapshot,
-virtio_gpu_panic_queue_ctrl_sgs() can observe a dangling ctrlq.vq between
-del_vqs() and the NULL store, and virtio_gpu_find_vqs() publishes the new
-pointers without qlock or release ordering.  Clearing the pointers under
-qlock and flushing obj_free_work before del_vqs() would close this window.
-
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virti=
-o/virtgpu_kms.c
-> index 1d4d3bf46a202..368b45779d0af 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-> @@ -352,8 +352,11 @@ void virtio_gpu_deinit(struct drm_device *dev)
->  	flush_work(&vgdev->cursorq.dequeue_work);
->  	flush_work(&vgdev->config_changed_work);
->  	virtio_reset_device(vgdev->vdev);
-> -	virtio_gpu_reclaim_vbufs(vgdev);
-> -	vgdev->vdev->config->del_vqs(vgdev->vdev);
-> +	/* There are no virtqueues left after a failed resume. */
-> +	if (vgdev->ctrlq.vq) {
-> +		virtio_gpu_reclaim_vbufs(vgdev);
-> +		vgdev->vdev->config->del_vqs(vgdev->vdev);
-> +	}
->  	mutex_destroy(&vgdev->obj_restore_lock);
->  }
-
-[Severity: Medium]
-Does unbinding after a failed resume leak dev->mode_config.suspend_state?
-
-virtgpu_freeze() saves the duplicated atomic state in
-dev->mode_config.suspend_state via drm_mode_config_helper_suspend().  When
-resume fails, drm_mode_config_helper_resume() never runs, and neither
-virtio_gpu_deinit() nor drm_mode_config_cleanup() releases suspend_state.
-
-The leaked atomic commit keeps references on active framebuffers and
-connectors, triggering WARN_ON splats in drm_mode_config_cleanup() during
-teardown.
-
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_vq.c b/drivers/gpu/drm/virtio=
-/virtgpu_vq.c
-> index d99fb9e326e81..9975c917909c5 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_vq.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_vq.c
-> @@ -397,6 +397,9 @@ static int virtio_gpu_panic_queue_ctrl_sgs(struct vir=
-tio_gpu_device *vgdev,
->  	if (vgdev->has_indirect)
->  		elemcnt =3D 1;
-> =20
-> +	if (!vq)
-> +		return -ENODEV;
-> +
->  	if (vq->num_free < elemcnt)
->  		return -ENOMEM;
-
-[Severity: Low]
-Does returning -ENODEV here leak vbuf and vbuf->objs?
-
-virtio_gpu_panic_update_dumb_bo() allocates objs, takes a GEM object
-reference, and allocates vbuf from vgdev->vbufs before calling into this
-function, and virtio_panic_flush() does not clean them up on error
-(virtio_gpu_panic_cmd_resource_flush() also ignores the return value).
-When exercised via CONFIG_DRM_PANIC_DEBUG debugfs after a failed resume,
-the leaked vbuf and GEM reference trigger teardown warnings on unbind.
-Checking !vgdev->ctrlq.vq before allocating would avoid the leak without
-freeing in panic context.
-
-[ ... ]
-
-> @@ -425,6 +428,19 @@ int virtio_gpu_wait_queue(struct virtio_gpu_queue *v=
-gvq, unsigned int num_elem)
->  	return 0;
->  }
-> =20
-> +/* A command which cannot be queued still has to give up its objects. */
-> +static void virtio_gpu_drop_vbuf(struct virtio_gpu_device *vgdev,
-> +				 struct virtio_gpu_vbuffer *vbuf,
-> +				 struct virtio_gpu_fence *fence)
-> +{
-> +	if (vbuf->objs) {
-> +		if (fence)
-> +			virtio_gpu_array_unlock_resv(vbuf->objs);
-> +		virtio_gpu_array_put_free_delayed(vgdev, vbuf->objs);
-> +	}
-> +	free_vbuf(vgdev, vbuf);
-> +}
-
-[Severity: High]
-Can scheduling vgdev->obj_free_work from virtio_gpu_drop_vbuf() on the
-post-unplug path cause a use-after-free of vgdev?
-
-virtio_gpu_deinit() flushes obj_free_work and destroys obj_restore_lock
-during virtio_gpu_remove(), while open fds keep dev->ref alive.  When the
-last 3D client closes its fd, virtio_gpu_gem_object_close() calls
-virtio_gpu_cmd_context_detach_resource() right before drm_minor_release()
-tears down the device:
-
-CPU0 (drm_release)                CPU1 (obj_free_work)
-drm_close_helper()
-  virtio_gpu_gem_object_close()
-    virtio_gpu_queue_ctrl_sgs()
-      !drm_dev_enter()
-      virtio_gpu_drop_vbuf()
-        schedule_work(&obj_free_work)
-drm_minor_release()
-  drm_dev_put()
-    virtio_gpu_release()
-      virtio_gpu_free_vbufs()
-    drm_managed_release()
-      kfree(vgdev)
-                                  virtio_gpu_array_put_free_work()
-                                    spin_lock(&vgdev->obj_free_lock)
-                                      <-- use-after-free
-
-virtio_gpu_release() does not flush obj_free_work, so the worker accesses
-freed vgdev, destroyed obj_restore_lock, and destroyed vgdev->vbufs.
-
-[Severity: Medium]
-Should virtio_gpu_drop_vbuf() sync the sgtable back for the CPU and clear
-bo->from_host_pending when vbuf->sync_for_cpu is set?
-
-virtio_gpu_cmd_transfer_from_host_3d() calls dma_sync_sgtable_for_device()
-and sets vbuf->sync_for_cpu and bo->from_host_pending before queuing.
-Dropping the vbuf bypasses virtio_gpu_dequeue_ctrl_func(), leaving the
-sgtable owned by the device while userspace accesses the shmem pages and
-leaving bo->from_host_pending stuck true after a later resume, which
-forces unnecessary dma_resv_wait_timeout() waits in
-virtio_gpu_transfer_to_host_ioctl().
-
-> @@ -436,10 +452,8 @@ static int virtio_gpu_queue_ctrl_sgs(struct virtio_g=
-pu_device *vgdev,
->  	struct virtqueue *vq =3D vgdev->ctrlq.vq;
->  	int ret, idx;
-> =20
-> -	if (!drm_dev_enter(vgdev->ddev, &idx)) {
-> -		if (fence && vbuf->objs)
-> -			virtio_gpu_array_unlock_resv(vbuf->objs);
-> -		free_vbuf(vgdev, vbuf);
-> +	if (!vq || !drm_dev_enter(vgdev->ddev, &idx)) {
-> +		virtio_gpu_drop_vbuf(vgdev, vbuf, fence);
->  		return -ENODEV;
->  	}
-
-[Severity: High]
-Does dropping commands on !vq cause virtio_gpu_execbuffer_ioctl() to export
-an unemitted fence and leak struct virtio_gpu_fence_event?
-
-virtio_gpu_cmd_submit() and virtio_gpu_submit() discard the -ENODEV return
-value, so ret stays 0 in virtio_gpu_execbuffer_ioctl() even though
-virtio_gpu_fence_emit() never ran.  It then exports a fence with
-seqno =3D=3D 0, which hits WARN_ON_ONCE(f->seqno =3D=3D 0) in
-virtio_gpu_fence_signaled() and can never signal.
-
-Because ret is 0, the cleanup path also skips drm_event_cancel_free() for
-ring-polled fence events.  drm_events_release() only unlinks
-pending_event_list on fd close without freeing, permanently leaking each
-virtio_gpu_fence_event and depleting file->event_space.
-
-[Severity: High]
-Can dropping MAP_BLOB or RESOURCE_ASSIGN_UUID on !vq cause a permanent
-uninterruptible hang in virtio_gpu_vram_mmap() and
-virtgpu_virtio_get_uuid()?
-
-virtio_gpu_cmd_map() ignores -ENODEV from virtio_gpu_queue_ctrl_buffer()
-and returns 0 with vram->map_state left at STATE_INITIALIZING.  When
-userspace mmaps the blob, virtio_gpu_vram_mmap() blocks forever in
-uninterruptible wait_event(vgdev->resp_wq,
-vram->map_state !=3D STATE_INITIALIZING) while holding mm->mmap_lock, even
-after a later resume restores the virtqueues.
-
-virtio_gpu_cmd_resource_assign_uuid() similarly ignores -ENODEV and leaves
-bo->uuid_state at STATE_INITIALIZING, causing virtgpu_virtio_get_uuid() to
-hang permanently in wait_event().
-
-[Severity: High]
-Can virtio_gpu_cursor_plane_update() deadlock an atomic commit worker on an
-unemitted fence when ctrlq.vq is NULL?
-
-virtio_gpu_cmd_transfer_to_host_2d() ignores -ENODEV when !vq skips
-virtio_gpu_fence_emit(), and virtio_gpu_cursor_plane_update() then calls
-dma_fence_wait(&vgplane_st->fence->f, true) with no timeout.  For
-nonblocking atomic commits, drm_atomic_helper_commit() runs this on a
-system_dfl_wq kworker that cannot receive userspace signals, permanently
-wedging the commit worker and blocking later commits and unbind.
-
-virtio_gpu_resource_flush() likewise ignores -ENODEV and calls
-dma_fence_wait_timeout() on the unemitted fence, hitting
-WARN_ON_ONCE(f->seqno =3D=3D 0) and stalling 50 ms per update.
-
-[Severity: Medium]
-Does dropping commands silently while expecting a later resume to recover
-desynchronize guest and host state?
-
-Most virtio_gpu_cmd_* callers ignore -ENODEV and commit guest state
-changes anyway.  For example, virtio_gpu_driver_postclose() returns ctx_id
-to ctx_id_ida even though CTX_DESTROY was dropped, allowing context ID
-collisions after recovery, while virtio_gpu_cmd_create_resource() still
-marks bo->created =3D true and virtio_gpu_cmd_unref_resource() frees the
-guest BO and hw_res_handle without unreffing it on the host.
-
-Note also that virtio_device_restore_priv() sets VIRTIO_CONFIG_S_FAILED on
-a failed restore, which virtio_device_freeze() and
-virtio_device_restore_priv() preserve across a second suspend/resume.
-
-[Severity: Medium]
-Can virtio_gpu_cmd_get_capset() permanently poison vgdev->cap_cache when
-ctrlq.vq is NULL?
-
-virtio_gpu_cmd_get_capset() links a new cache_ent with is_valid =3D=3D 0 on=
-to
-vgdev->cap_cache before queuing the command, then ignores -ENODEV when !vq
-drops it.  Even after a subsequent resume restores the virtqueues, every
-later DRM_IOCTL_VIRTGPU_GET_CAPS for that capset matches the invalid entry,
-stalls 5 seconds in wait_event_timeout(), and fails with -EBUSY until
-unbind.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229080949.2868=
-013-1-wahidzk0091@gmail.com?part=3D1
