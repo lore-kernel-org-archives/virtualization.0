@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798517307;
-	b=R0FxI6lsf0LJtxqLw/Is/CtIxpYb5wWXpaLn4/1VrZID71mto2VABKo1/817skR2MUTn
-	 wXkUsp6FDHpCUvBg8z6W1MvwnDy3uKhXERWGC7SQF+dS/nyrconUhBJ8rSz1PSGLZ+9Z/
-	 9cNMevDTfRwVenXwBD8xc2nvfBv/HPKyL+MHDeNdJl53pF1Qv6ToleyCn3BAx58QxGszO
-	 HEb65pcPagX4CWO/6IWkIC23vJO8Vxo9JokjW0JL39gHJVSw7EP1gyLT/Ic9k+ldOVskT
-	 lYcN3re9RY4H+2oFtEb7F1COmFq8HwtWBEQ/FeN7CdIwTkeASHEMIio4CRh+q5oNevw==
+	t=1798523930;
+	b=QYJJo/fKFExvlQjRUvG7jzET9S8Vh/I1m88qB+bL3Mw3ntPjiPwfv0ZmnuE8gT5kUPxS
+	 RpJoU8TrRZ+aLpEN0L9yPjo0M+CxUl1LYh9ES3hTNu3uVgAalk2w4Utv3MyYdiFlP+YbS
+	 DtRkfcoF6qMdyBYiWVl+Nfj/zaT/Wnm8gc14vDYmNhW0NW/32bDOWa4X7QkA8w6d+P3kn
+	 5xyFhek+UYAAxpwLPuPptgCJHI08dvBWokxL6PbwOUfBlPC4Xhf+CM8JHyT+xaUkbVScL
+	 j8Nl3z0FugsH6p4f0oLyTrJCFHGgV0Byd79+Dr9gLNaGk8/6jEKii7sbNVVFxKuoDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517307;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qZ9wAAFlzOi0FY4uohsv0tmvt/kHKSZprCOaI0mpMX0=;
-	b=T5/bfSlqN/bftNnhWhTxCIbtU195PHoxY6tFMIj+YrOtud7+HtJZonHc8MS3hn5KFXd7
-	 FSNRTUoQZG0roeDLElfnIVAZB7zEMGFYoc1rWjURlpTXIMmLT7GB8oxOzgxWpJmOzStgj
-	 p7TBEeEUdvm7QGa0xdZW28x7bPMa7yESlxz8kRp+IWDnSwllXMY2274ogW0vvSyTxkdWN
-	 8X6TlEcc4OlW/kFec7v2MDkY5Mi3PZWGq0bs/bLjqGY1GB7BCY+x7J9XMrtpttCoimriS
-	 QHniCuV7BN9K6ARdaYhOtXsvXlVv7cS7UjKcZW9QF/hHdxJpUOq0YmubeZP3LhZVY3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+	b=3Q5lOTtyu9pIapZKKj8BY3ZYlsS2pNf8LdHnu2LADV20wToB6FjYAJ2aMFgercLgn6tP
+	 v5urAPBsppj6lCd1xjh5fMlHAI914wrsryyYpCRmcA3w9BcDKbBtw9qaeJyC8ibDANY85
+	 USq4WnbwPxoi8QkOV/7N56swEUJqnsbCQxjTqHcItILTK0pn8OqbATV5Jl9mCGptDTF1l
+	 DJNAxYlMgLE0qpwdNSqNdrOT5QU1yXRhcIh7V3RgD8crA178SBDvUTXIIk3r2D8gCadIO
+	 VeEJYg4mWI0UB0xmqmGYakvz7H3FOVbY8E7zKofK+tkrN4l5PV7GjG11R7mp6cM01lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdOJEVP8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugWtIJnD;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052BA606A69C
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 04:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68391606A682
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 05:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68391606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdOJEVP8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7BF1F000DC;
-	Tue, 29 Dec 2026 04:08:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798517306;
-	bh=qZ9wAAFlzOi0FY4uohsv0tmvt/kHKSZprCOaI0mpMX0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JdOJEVP8jCWB954o8jnNWwGNTsEk7gVgV5w7Bs/MXqICeslUvTEnIazS6leN1HqsV
-	 1Zn85jJFIJBBuMb+w9poEBLnDdIkI5SVufOAj2can0eK4dbJFm4JAqKS1s01iptXdr
-	 pyT4aw/bw/EvAvmS5VlKwgccOvnGKMj/N/W+pJfuTxAWwHraJKObrw0jFeApbqgyRT
-	 BxP84IJmOQqgj7la9Dvz5L46DY3ya94spT7+RfGthxV3d9Og0Gb4aY2Mr4pjqfDUuW
-	 wn7OcyGWmW6NIkZuI1RLvzgkCagyDuuJhF/Ls4zem2m98o7YXXbN0Frfri5gq7SzNr
-	 625/L1gjHIv4g==
-Message-ID: <sashiko-outbox-291140@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] virtiofs: DMA-map the reply header from argbuf
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Li Wang" <liwang@kylinos.cn>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229035550.28268-1-liwang@kylinos.cn>
-References: <20261125093908.48619-1-liwang@kylinos.cn>
- <20261229035550.28268-1-liwang@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ugWtIJnD
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f23e273f34so2638273b3a.1
+        for <virtualization@lists.linux.dev>; Mon, 28 Dec 2026 21:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798523930; x=1799128730; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+        b=ugWtIJnDZBVkh1cojawttNBq7rsGs/18Yjqa51H9ibgAa9swX75gruD3qYhIRo9u0O
+         RbSCcPRPRbJ+DMsN4rTuAoNS3AQLEyeA9O7R+xUJ0ho81rC8KyQXnBUD7TEwrw1XGb9y
+         KoTlnatKu6TZuUTssAFvet1E1YO5jHhajLZs60XD/zeV6MjLU81u1mv5ZZFo/5rANzT4
+         kMgJkowxeNf05wDlXwPmBPRrtI3L0ZLsXzJ69c5VBOnUYxFGjHrWGCoI7MFck80CBlyD
+         0kuxZ7Ob5O1h+NJfxRowZL3Y/jZqPglh4kfqdVwlmaa4ZHWg65DjoxxRjlFciOCQPeJN
+         8hOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798523930; x=1799128730;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+        b=1QSOpI+/B5diolgOTg/zqU6Zd+ZgOkGm0rrIG1JzyHThILIQ5Ro9g4CAoRv4sW9Q9o
+         j8huo/qysUCblLQ687GtrZeX6N9L1Fd0vDG5fuGjm7W88rs7iLFaDuU3tkj9JV5o2Ydo
+         L8hRKTRvbkH1ZVN0I4jJASgS2T0+iWWsx+N3zZifXQvAp5YMRsw1kDOkTxENKY6YHr8f
+         1jcJB7dZF5YjF3cKsX6RirOP9lrOnsvWKFp3yJ8vGA1ybj87tnlXqgCIa5A27LhCWlFT
+         Yr+oFLMdL0Cs20plj0BGR4yOQYQE1aQJHlZGZj2OwQZhcP9gCPFLUjcjgPGvH7Yj9TR9
+         1new==
+X-Forwarded-Encrypted: i=1; AL+hErEhSZAOKAoTgv+4rkjPWLomDC95BjVB//DOol0R8/tuLkI4M7cS54UHy38Gcl8vj26QwHVBQCN7YG3iKWxiwg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFWZ7sO9oh2vAccUeEFopXQCvqZywmf0McDG6sNJ5tJPuO1D7oJ
+	YDFsKd3xcbrGUdCm8WZeWmgDS0k/z8w7avPrV+lYmZaJInoKjwkdFPJV
+X-Gm-Gg: AZFdTZevhBZao2AJQ+J4+DG+EooOzpMEIWaTF0ivRjwXVQSTgj9eZTbKcNCFm+5GM4b
+	3CgeaRpNThiRF/uINYk8HwYU/0YnZ7NyrszTtJsSmEFznD5iBMcWwUjkLYJuW7VlI8V46KwVrk6
+	DLE8gpUwxjzVoZde5CeczZWdr2OpbW9L5Q86yBUq71oZEIp8yEWAXTPC8kMEowT4ASUQZd65Mwk
+	Dg2w6mVS3Ev4+eNNsojkg6hugQo9+1nuawDre+6b93OCvDmSLYdeEndoA7BFDFJkbVPb9cdanh+
+	3JY2qnlZB8LWmtQI6j0BW5zbq9G3JaZ3CDsCHoKl8uEXveM4Z97x8gx45Fq36io+CsM8Nibk9SD
+	wO5gXp93/csNo2h8a+8IBIG17mRFI4gPKx5pgukdUVbG5WsQwOmkTmK3IxzxiinVCInZZ6mN2fS
+	4/tnBNKfgAQ/hGJWn59hfGapjt5n1hgdWGEhxISh+JT4lj/B8I2yuxF7XWzWwHLTej+f/UxaOWZ
+	vHgoiIFRXKRQQBOif3gHPuY/i6UHKb1FF+M/gaZhcmd8xYeOfEimpt4I07oiwfuCj7B6zf3gT0P
+	3qPJhvzKmUoIiNa8z74BYl4v4Q79uiRSdI7+P/KKarAdakL+seYFmtFHg0U=
+X-Received: by 2002:a17:90b:1cc5:b0:3bb:f927:d8c1 with SMTP id 98e67ed59e1d1-3bbf927da62mr12805427a91.7.1798523929234;
+        Mon, 28 Dec 2026 21:58:49 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm52158464a91.0.2026.12.28.21.58.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:58:48 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Stefano Garzarella <sgarzare@osdev.it>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] hv_sock: release sock lock before sock_put() in hvs_open_connection()
+Date: Tue, 29 Dec 2026 13:58:41 +0800
+Message-Id: <20261229055841.218990-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,104 +108,53 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 04:08:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] virtiofs: combined argbuf defeats dma_kmalloc_needs_bounce()
-- [Low] virtiofs: missing Fixes trailer for commit a62a8ef9d97d
---
+In hvs_open_connection(), vsock_find_bound_socket() takes a reference on
+sk before lock_sock(sk), but the out: path calls sock_put(sk) before
+release_sock(sk).
 
-commit 0723de6d687a52c747415f67e6762a66a322ec07
-Author: Li Wang <liwang@kylinos.cn>
+If the socket is closed via __vsock_release() between
+vsock_find_bound_socket() and lock_sock(sk), it is removed from the
+bound table and its other references are dropped, leaving
+hvs_open_connection() with the last reference on sk. When jumping to
+out: (for example on a state mismatch or vmbus_open() failure),
+sock_put(sk) can free sk before release_sock(sk), causing a
+use-after-free.
 
-> virtiofs: DMA-map the reply header from argbuf
->
-> virtio_fs_enqueue_req() maps fuse_req::out.h in place for
-> DMA_FROM_DEVICE. The 16-byte header shares a cache line with waitq,
-> and request_wait_answer() updates waitq while that mapping is active.
-> DMA rules do not allow a DMA_FROM_DEVICE buffer to share a cache line
-> with fields the CPU still writes. On a non-coherent DMA path, unmap
-> of this DMA buffer can corrupt waitq and/or out.h.
->
-> virtio-fs already allocates a per-request argbuf for arguments that
-> cannot be mapped in place. Put out.h in that buffer for reply
-> requests, DMA-map it from there, and copy it back to req->out.h when
-> the request completes. fuse_req layout is unchanged, so other FUSE
-> users are unaffected.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-41eaaf0f-0eb9-4809-99cf-5f83439eb=
-848
-> Signed-off-by: Li Wang <liwang@kylinos.cn>
+Call release_sock(sk) before sock_put(sk), matching
+hvs_close_connection() and hvs_close_timeout().
 
-[Severity: Low]
-This fixes a non-coherent DMA corruption bug in the original virtio-fs
-implementation.  Should this include:
+Found by static analysis and manual code inspection. The race was not
+reproduced at runtime. Built hyperv_transport.o with W=1 and tested the
+patched kernel with KASAN enabled on Hyper-V (WSL2, VMBus 6.0) across
+20 concurrent hv_sock sessions.
 
-  Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Fixes: b4562ca7925a ("hv_sock: add locking in the open/close/release code paths")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ net/vmw_vsock/hyperv_transport.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-> index 6ddb2f181a16d..0295e9814a749 100644
-> --- a/fs/fuse/virtio_fs.c
-> +++ b/fs/fuse/virtio_fs.c
+diff --git a/net/vmw_vsock/hyperv_transport.c b/net/vmw_vsock/hyperv_transport.c
+index 551eabe..7746807 100644
+--- a/net/vmw_vsock/hyperv_transport.c
++++ b/net/vmw_vsock/hyperv_transport.c
+@@ -427,10 +427,10 @@ static void hvs_open_connection(struct vmbus_channel *chan)
+ 	sk->sk_state_change(sk);
+ 
+ out:
++	release_sock(sk);
++
+ 	/* Release refcnt obtained when we called vsock_find_bound_socket() */
+ 	sock_put(sk);
+-
+-	release_sock(sk);
+ }
+ 
+ static u32 hvs_get_local_cid(void)
+-- 
+2.34.1
 
-[ ... ]
 
-> @@ -708,7 +709,10 @@ static int copy_args_to_argbuf(struct fuse_req *req,=
- gfp_t gfp)
->  	in_len =3D fuse_len_args(num_in, (struct fuse_arg *) args->in_args);
->  	out_len =3D fuse_len_args(num_out, args->out_args);
-> =20
-> -	req->argbuf =3D kmalloc(in_len + out_len, gfp);
-> +	if (test_bit(FR_ISREPLY, &req->flags))
-> +		out_hdr_len =3D sizeof(req->out.h);
-> +
-> +	req->argbuf =3D kmalloc(in_len + out_hdr_len + out_len, gfp);
->  	if (!req->argbuf)
->  		return -ENOMEM;
-
-[ ... ]
-
-> @@ -1477,16 +1495,15 @@ static int virtio_fs_enqueue_req(struct virtio_fs=
-_vq *fsvq,
->  	out_sgs +=3D sg_init_fuse_args(&sg[out_sgs], req,
->  				     (struct fuse_arg *)args->in_args,
->  				     args->in_numargs, args->in_pages,
-> -				     req->argbuf, &argbuf_used);
-> +				     req->argbuf, 0, &argbuf_used);
-> =20
->  	/* Reply elements */
->  	if (test_bit(FR_ISREPLY, &req->flags)) {
-> -		sg_init_one(&sg[out_sgs + in_sgs++],
-> -			    &req->out.h, sizeof(req->out.h));
->  		in_sgs +=3D sg_init_fuse_args(&sg[out_sgs + in_sgs], req,
->  					    args->out_args, args->out_numargs,
->  					    args->out_pages,
-> -					    req->argbuf + argbuf_used, NULL);
-> +					    req->argbuf + argbuf_used,
-> +					    sizeof(req->out.h), NULL);
->  	}
-
-[Severity: High]
-Can mapping only the reply slice of req->argbuf bypass
-dma_kmalloc_needs_bounce() on non-coherent DMA paths?
-
-dma_kmalloc_needs_bounce() checks only whether kmalloc_size_roundup(size)
-is cache-line aligned, assuming the buffer came from kmalloc(size).  Here
-req->argbuf combines in_args, out.h, and out_args in one allocation while
-only the interior reply slice is mapped for DMA_FROM_DEVICE.
-
-On 128-byte cache-line arm64, FUSE_GETATTR (16B in, 104B out) moves from
-kmalloc-128 to 64-byte-aligned kmalloc-192 once out.h is included, so
-adjacent slots share a 128-byte cache line.  Because the 120-byte reply
-slice rounds up to 128, dma_kmalloc_needs_bounce() skips SWIOTLB bouncing.
-
-If the CPU writes to a neighboring kmalloc-192 object while the request is
-in flight, non-coherent DMA unmap can corrupt the FUSE reply or the
-neighboring object.  Allocating the reply buffer separately from in_args,
-or aligning the reply offset and allocation size, would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229035550.2826=
-8-1-liwang@kylinos.cn?part=3D1
