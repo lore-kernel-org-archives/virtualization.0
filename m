@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566358;
-	b=MQo7wMnSOTr1Mid/aYG53HcRgo5bjgluc3WGTbnWuCmkUu9gGxyqt40AFFhhx0FifFha
-	 P22Ed2p9hKLVYVBejDQzdb32OT4tfKvx01KXNATIuo4yPObcGhyDtbUe5zHA5+dDtfnNw
-	 3qPGkPPbsxwcmGDMmFb2E+QPs12h4foqwIh/IlivNBkexP5DZ8UX2KW9BppIOC7iAmarC
-	 cat31/ROqoGLm1p/N+232CUMV3kl0BL647vyu8hsP/JxjezL2PBQGxkoFK7iKMaRuVmf5
-	 FUDkK3OfIQdxHA+GWgdhS5dCQKoCQ7/zl0lqgWg1cmfhM27FJQUe0lK7m4C4HZ+dFGg==
+	t=1798566466;
+	b=TWarP7nE4fBQiyRyzfTNF3hP1p+jqveOyaO4s+ZydS5576OmlVLvhuo1gZoJZcvOv2UL
+	 x4MBthJ5aOXPqCcIGCozeCWwHhg6q6wxWiQtSJKAtzMNouRdWCmHYo1ZQ2boj6Wl3Hb+2
+	 9GtaqzsPdGJ2AG/wb1cfSj2ler49QpssX+uMglmLZQK1JNJqTxVr3GYhTJuQccKrhWI8Q
+	 gSknoD/smLvWIGu4bf04h2pjAxoKqAxUcK5ElQsdqPX2Q953w0sLjyv28b4AzinBWEjjg
+	 fV/dIdn2lr1+26iSGI9cLEmyfscPKoKI/HlBNVwPQJ7taC5qciBPXWbtmFkhaufDKFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
-	b=rHTVLyvzWneiG8B5y7vcxDVGTfpcnWs3wpOH9dEbYh0HZfu/0leLZkHnEXlwwRGbJs/A
-	 H8K3HM/7nTbX3t2lQ/VcRtNEb6nrSfFf8PvvlL2rzy9EjhPw6ZbqjijQB+T55+CAiQyJg
-	 J/wa12N1rpyHeQ65TtDJUEU7G0Aw0AIHCS51NCxB4n4cGivuP66Pnry0+l2Ft7A6XDb+g
-	 7RQwAM9mcouGZyJFmi5bF/Da3rhCSVMAdt13zGXgX6rpNWUz+LV5V5zGbBpcoLImSXF/A
-	 NE3VDmw8YpqZjecRHiRZdpakolnUnmDJiqRtqAvoseftDVGYN/fIXkibNDtFB5xMnpA==
+	bh=6n+tePUPA2ARIkkecjHqPQfRc7CghCCjvR9lQOdYef0=;
+	b=L0SDLCiqvOxmG/VQHoN01bPQcGW0yprBUepk1pTeXze4/+YB2qXNw4Y4VfuyZJNeUSda
+	 qGuc2zqgJ95VcxgQo0gN3P8BY9axqwBaWSKur/+Qbxgy17B9Fa+Yo+Ko4bRENE592cY5k
+	 BkgaeWQJxJsOMtmUo+V75aHD7EMB+uFqGqIR+aS3eIWALc2HahpeAKgH+tP8qgDsmu+Tg
+	 nhjnOpcedURdnyjzdKvI+wEtzHGZDA9KakFQHzLt9m870yFcXBBxU1MMcJFrMfjtNk6KZ
+	 S7vg07IbRukEm0zOvzQH315nCGoVqTuLKvnyKQ3HQPi17cgOQiL33hVJeqLBJcFQ6Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lo2TI7dA;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5KoTsIp;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA87606A335
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 17:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EA87606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47029606A682
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 17:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47029606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lo2TI7dA
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efce28383aso3912345f8f.1
-        for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 09:45:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5KoTsIp
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so47048465e9.2
+        for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 09:47:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798566357; x=1799171157; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798566464; x=1799171264; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
-        b=lo2TI7dAXBaVZZljxaHK2ebAZRUT8K+UibVnTZNRRRpAOjdR2Jg52KrZZCNyIGCg7Z
-         0wVOosY0stgtgi/8ya/85eubuDWKyZ9vgUWNjOSQk3ijQE7QhbNxs7MwV+ZxFVr5G/OE
-         9eKeNysHZZDd1+5FCUDKCUWVAB49ArbKrOO+uG3VZU11Yg2zbc95KQEjwfzjs0IuEyFB
-         xn3c7h8Hb85P4umQxKnDyGxw7SuqRYALef8Ow7t+K1SQMx3EEPzN4baWb5C/fPatyfVD
-         IJstkcKPBjwdpiK7iqaYdbR4JEOK5wVdX21YExPlORBo5mRSpVP6KpmsbEx02fgQVsPP
-         k5rA==
+        bh=6n+tePUPA2ARIkkecjHqPQfRc7CghCCjvR9lQOdYef0=;
+        b=J5KoTsIpIPKU6uv9f7m6nQlTO0MsHJ2FTh3j5SKkG2Fmw3cHXkCctNCwkDHW+Vlq8H
+         bE8vo19sOgC9Vebw68x7CknaDOlTkZbLD+wxeG6rWyjWar/O8C74UVrohQiIGSRtTKaj
+         nJVvLYgOIOj2pyxBd2jcdOdYldNgcVy2P2PwIfhV20t8I8YZRZJNecUqQcRToYSmIuDc
+         5u0lYhiGkdNhp8YGIqvKEiITYPX0OSnmnj2cH7L9yc8g4WMfCoFK5Uc2W/+mLa4oODVc
+         7ZPgiTRYBXN9eypBSGgb0Lhi8Kt8eR7/2wQIt9iosBlMormaN6IJWkJjrbZ3s0XU8Xnk
+         MsPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798566357; x=1799171157;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WMR5JqyvyFOzIJMLzsroi2cwZxOv0fLnJ08jLNHIUHo=;
-        b=Ds9Htx66ggjoqD+1LF2KcKf15PCCv8qHVjA8OGXlONOLivexRG1KpWVIgUaKFS41bu
-         ofNMjk4LF9U1xUZahTyupS/TuCLeX3BvfDPa8O/wT6E7rWJna9EH2PIPl8mawLrOTm2W
-         qedm5mtoWOIoh4SMPSaiF9qBjFGWaVGDUodkXu1CPDcsWxi6QsFmYmN15IrTNISf7NCR
-         M2AcWwl4jjdpNW54EySocIBWz8LX1wNuZJqmq1TdDoeB8jfLPffmlSTx4bAvwCvzXYIM
-         JhSCHf5lLw+cJgRBqIi1c+GXdyGeVsrFYOjAHtjxqBKPt/DA0I8njIBv7w4fWRDVv4Iz
-         wkIg==
-X-Forwarded-Encrypted: i=1; AL+hErEW6KiVEgnWCapR6roi2xInFsFP7SiT6lyR3ZPnRwPMFOEvBhcUsWOLtM7LKoewFsTwZwU/QiGew8081PTOng==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGke0K1pzrDypTfyGsvk3kfUvUP4AYm+YQCh/1qBeVocl5X22/H
-	zxM40snc6vyNo9vEn2c/CON8dVBeDjb8KQpMrYVM+Gudx1pReSfJOXkPDZbMA7Cn
-X-Gm-Gg: AZFdTZcB4Jpy95Ci4q28/9dCKrW+1Ye4odTH6rfhKWZwhCuLoRWe50aN5rHjY28Frl/
-	zymGdESjJBaL51Q9RfkKUQ0yw7XH11UvGdc9VORNMLvit/ay7JxToTgkIi5/xCuRwi+95UIyvTQ
-	ewxyQO3f9p/2k/muQw8v0vL6j9cXWyN43hB7KXspIIfcXWtf3Fu6mCfdNl3lX8qC/lwZRweqZ8/
-	kpahlI/Te5GOOZYkCMKmCmkhPhe4TK0/fHfDxSecpntG8POOdtc3DPVESOS2U2juSv+xDOlJEM8
-	T5oudbxjRRb83qi+JYTOvmpWIAO6Mu3CuhtqgmrIjVzJQoUSRSzAn+FQAnZU+bUtMuOINVWvgCW
-	AaobfBkNhoxFVNGTQTK0JR3IRYQgIgfREC1KQWDx97C7evCH+Wm7ajBKpca2G2OLUR23GVwslPG
-	/C6Vr9+36gLVVX0bnH51EWJARWQnBZ2D8C19oEyPIW8OPvZL5xhoCHr+bCJrBrnVpdNg5PyToa2
-	w/QAQfDfiiguM73FgKdrLuQMEVdkXDYORux8BrALMPKFRslZfPSENp5MbkLGfSH/o7rTXsNPORx
-	dYnWEtQ0Wm+Bndm9ACB+a1jq5QHiw2lfTpU44qJgvapHbmXW
-X-Received: by 2002:a05:6000:240f:b0:4f1:5b83:6e2e with SMTP id ffacd0b85a97d-4f15b8370e1mr22112499f8f.6.1798566356547;
-        Tue, 29 Dec 2026 09:45:56 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm50055262f8f.48.2026.12.29.09.45.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:45:56 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: [PATCH v2] vhost_net: do not busy poll a virtqueue without a backend
-Date: Tue, 29 Dec 2026 20:41:41 +0300
-Message-ID: <20261229174537.576145-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+        d=1e100.net; s=20260707; t=1798566464; x=1799171264;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6n+tePUPA2ARIkkecjHqPQfRc7CghCCjvR9lQOdYef0=;
+        b=FZAae+XlZFi8dt7UKNjkw35yCGwbKbelh8Y6oHSLv15JvP290MFnSMgMFFC6QRaS9u
+         zUFHYtwBByVGmAbF2E4k1OkSlcjZjPvdeMf1Hs+cKzQFYhBLqHi++UiF/0LI9nDGnKH4
+         BgA4khZ+YZQI6hOxB0REVv0uvtba59eje1SoGLFvGFKoT4R2+KpYblPXq8A+1ZAhww8N
+         wr7awKh5jaA5xap8N1mBXlxq6OHWTGNdgFkNSApLfZQTLh51QEF7c0VHd+JNCF+PFJ+e
+         vdGBnc0Q3aYuSGa+thZ9MCEVqW0AcRCNweph2sGG7tb3xvO+TzdUXl9IvQs+sy1B1yKh
+         xXtA==
+X-Forwarded-Encrypted: i=1; AL+hErHBuKuNaxEkB6EMmwbwFC3gBvN848fBhNsgtokGOW1SMQcAiJKcBpRCmgNfhxV9SiIfSYEqoM18K++tuDo0nQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGNLW6ZA7QwmN9neDIhGJIUpJqxO30Cfg/y+JxeyPZtHUaIj8U+
+	TQqPNrSt8ykKW6utlINTWqWcPrfgDOdmIPwn0w0ayyqa7pofxX3c6yRS
+X-Gm-Gg: AZFdTZfWhXlNuROZJOFkhXqQBq4xIqR3HQPqZ5x2J4J3tZCtmqZTV5w6rb3jpV4axnq
+	HWZZcR4Q4nWKJi9Oil6beWJUkz7jrbjAH53oBkpOkgnLUTrvwtkDPe/Yk5hMYOZO6x6Cd8Ycn41
+	3GMXpLkAQKBKhjbZHAK580WICeO1HglWqvduPQIYPCJ/DF6ZjDQIzy+9iF7VIXq/TnGE+5wTlSv
+	GLlljMM7/ehtpU29asWEko0U9Pym5D5iQ8fQJD34T7E5eoaD5QAqC0m+KZxnqiGJn8sC0Co3wP0
+	UJxEHbTDMkXP+xvk+rLcitVRJD7RvuGkRslbl/tDeQsWRP7wMXb7ebiDv6JO49bmRF7bUjmi/cd
+	F/kJsWOqxU66+IEH2KvsfQ12eYBKXzkTw9EtVpMIdPZFJ4O4avACNlaHgDlHnZB9K9QcmvUwjDa
+	mNHKAhRkfDdXxivX54rIfyDeJ9cs/GWnsylvNg94+clBzRSOWq7h/ItW+6yi1FvNGwi+ImPITPo
+	z6mkwr/0Fi5BYF0kLnOvSgwSoFUx3QANO5chZ8+15zVWDux0DCNm8DfpVeQU+mDgd6zPyE5yOVN
+	8M2CKpZoNcHe6ThYs+E4SYwnGtLOwGbmm54QrP/XgMT9ALPlLzeuEZctVaM8
+X-Received: by 2002:a05:600c:64c8:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bdcf85bf2amr349745945e9.1.1798566464523;
+        Tue, 29 Dec 2026 09:47:44 -0800 (PST)
+Received: from [192.168.18.21] ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm495078125e9.0.2026.12.29.09.47.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:47:44 -0800 (PST)
+Message-ID: <21547b5c-995c-491e-8a30-f2f204b0cbcc@gmail.com>
+Date: Tue, 29 Dec 2026 20:47:41 +0300
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -98,85 +92,75 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a
+ backend
+To: Jiaming Fan <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org
+References: <20261228140258.290752-1-omermetekaya0@gmail.com>
+ <OS3PR01MB102518CC4E72478B7D38C38DCE722A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+Content-Language: en-US
+From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
+In-Reply-To: <OS3PR01MB102518CC4E72478B7D38C38DCE722A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vhost_net_busy_poll() disables and enables notifications on the paired
-virtqueue without checking that it has a backend. When polling from the RX
-path it also reads the avail ring of the TX virtqueue. The ring addresses
-are only validated when a backend is set, so vhost can access a ring that
-is not in use or was never validated.
 
-Leave the paired virtqueue alone if it has no backend and keep polling the
-active one.
 
-Found by Sashiko. Tested in QEMU with a backend on
-one queue only, in both directions. used->flags of the idle ring is
-overwritten in 30 of 30 runs without this patch and in none with it. With
-only a TX backend, busy polling still picks up a descriptor that was
-queued without a kick.
+On 12/28/26 21:05, Jiaming Fan wrote:
+>> vhost_net_busy_poll() disables and enables notifications on the paired
+>> virtqueue without checking that it has a backend. The ring addresses are
+>> only validated when a backend is set, so vhost can write to a ring that
+>> is not in use or was never validated.
+>>
+>> Skip busy polling if the paired virtqueue has no backend.
+> 
+> Does this mean that when the paired queue has no backend, we also skip busy polling the current queue?
+> 
+> Is this an intentional trade-off? It could potentially increase latency for certain workloads.
+> 
+> Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
 
-Fixes: 030881372460 ("vhost_net: basic polling support")
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-Changes in v2:
-- Keep polling the active virtqueue when the paired one has no backend,
-  v1 returned early (Suggested by Jiaming Fan)
+Not intentional. With only a TX backend, v1 stops polling the TX queue
+aswell. v2 only leaves the paired virtqueue alone and keeps polling. I
+did not carry your Reviewed-by over because the logic changed.
 
- drivers/vhost/net.c |   16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+Thanks for the review!
 
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 2adfe3678f..7c09dac23d 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -558,6 +558,7 @@ static void vhost_net_busy_poll(struct vhost_net *net,
- 	unsigned long endtime;
- 	struct socket *sock;
- 	struct vhost_virtqueue *vq = poll_rx ? tvq : rvq;
-+	bool has_backend;
- 
- 	/* Try to hold the vq mutex of the paired virtqueue. We can't
- 	 * use mutex_lock() here since we could not guarantee a
-@@ -566,7 +567,12 @@ static void vhost_net_busy_poll(struct vhost_net *net,
- 	if (!mutex_trylock(&vq->mutex))
- 		return;
- 
--	vhost_disable_notify(&net->dev, vq);
-+	/* The ring of the paired virtqueue is only validated when a backend
-+	 * is attached. Without one, poll the active virtqueue alone.
-+	 */
-+	has_backend = vhost_vq_get_backend(vq);
-+	if (has_backend)
-+		vhost_disable_notify(&net->dev, vq);
- 	sock = vhost_vq_get_backend(rvq);
- 
- 	busyloop_timeout = poll_rx ? rvq->busyloop_timeout:
-@@ -583,7 +589,8 @@ static void vhost_net_busy_poll(struct vhost_net *net,
- 
- 		if ((sock_has_rx_data(sock) &&
- 		     !vhost_vq_avail_empty(&net->dev, rvq)) ||
--		    !vhost_vq_avail_empty(&net->dev, tvq))
-+		    ((!poll_rx || has_backend) &&
-+		     !vhost_vq_avail_empty(&net->dev, tvq)))
- 			break;
- 
- 		cpu_relax();
-@@ -591,11 +598,14 @@ static void vhost_net_busy_poll(struct vhost_net *net,
- 
- 	migrate_enable();
- 
-+	if (!has_backend)
-+		goto out;
-+
- 	if (poll_rx || sock_has_rx_data(sock))
- 		vhost_net_busy_poll_try_queue(net, vq);
- 	else if (!poll_rx) /* On tx here, sock has no rx data. */
- 		vhost_enable_notify(&net->dev, rvq);
--
-+out:
- 	mutex_unlock(&vq->mutex);
- }
- 
--- 
-2.43.0
+v2:
+https://lore.kernel.org/all/20261229174537.576145-1-omermetekaya0@gmail.com/
+
+> 
+>> Found by Sashiko. Reproduced in QEMU with a backend on
+>> the TX queue only: used->flags of the idle RX ring is overwritten without
+>> this patch and stays untouched with it.
+>>
+>> Fixes: 030881372460 ("vhost_net: basic polling support")
+>> Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+>> ---
+>>  drivers/vhost/net.c | 5 +++++
+>>  1 file changed, 5 insertions(+)
+>>
+>> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+>> index 2adfe3678f76..0be4981a344d 100644
+>> --- a/drivers/vhost/net.c
+>> +++ b/drivers/vhost/net.c
+>> @@ -566,6 +566,11 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+>>  	if (!mutex_trylock(&vq->mutex))
+>>  		return;
+>>  
+>> +	if (!vhost_vq_get_backend(vq)) {
+>> +		mutex_unlock(&vq->mutex);
+>> +		return;
+>> +	}
+>> +
+>>  	vhost_disable_notify(&net->dev, vq);
+>>  	sock = vhost_vq_get_backend(rvq);
+>>  
+>> -- 
+>> 2.43.0
+>>
+>>
+
