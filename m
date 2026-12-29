@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582197;
-	b=MFQIhr4GDsX4Ws+nG08Zzkgeakadi448F4bLH99/sFHzIE6tpvrmIyPuvBUOD4hKHv+B
-	 OttDj7ZfgNI0QOccoUA1CZTgx+HHfPq77VKRRCvMp+xtV6e4E6EV952RaYHxZEGZQgGUh
-	 29H66A9o4Ga0gAzLG731+uIh8KKIGHSQFhulsL0k5hcuQUUnqib8aeiS7CIVyEVptB0T2
-	 /ivxx/Ho+a4nBPBXsLt9mqc4g5n6APpe/mKFrVID3UAEsleOzOo6+5mqF3sNP8PoKqbJV
-	 9BZxGmo1UTFkJzX/nOWPG6SPyAtSBTzzXVT/+uUn1jqhIVRh3pEc5JnJSxPPK3JCipQ==
+	t=1798582346;
+	b=N8HdrimZauBTKI9vRLhzJKB5diDYS0QKqnJJLLaEYF9aRUG8OD1dv0vRrZ0O60i+COrM
+	 y5bLPPAv4YYrd7TQAiNe7Ed+eY0uIO+Bmduge+Oj2ibO7zekIPs0ILU4fVhuMhhZxQT6n
+	 2/2ZahzCLIB6JdrcIogJ2B2DblBbeEWsiBUcprYWx1HCAlnQJQy/bIGI1/JAHSysTuRm9
+	 XOPffJCDyuCfbkn84Y9qnDVH9v8roSihd64BzRElKeARFApPSac4GXCkJfBkY257XRH6N
+	 qLMZVxUVlHWaau6OluH2OT0SPqV+cniS4HS+SXtkSh15HMGLiW5610XkaYeSG1pwZCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798582346;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=npLFcUbGgYcGVylLU+RdRFD8g9gYXrOwRNLqS+vWTRs=;
-	b=HIuqoB9YyFSqlgMXq0W6IA2l874nlSMkNtGMeCDFtfLv9wgh5e/3UGZkGzBK7ZbzJsQF
-	 /vxAL7C9bhL8boP3PR5YHq5/yvO3ebanSpepCIOP5OUy/1frAr9EdG6WBCUrlRfl4hQKv
-	 z4zxvijizjRfAUo8uYrTMrImWPfim5bDupLHRjo/oX8fuzzT/ZoFoTRoQVUi18ZRlzVH4
-	 fYvuc+11qZAEEbQrO0QJYEhuSOU2sDazpUjq29yWk+3GxzQYH9VEe2Xu26kXhrN64QcnA
-	 cSqk+mqmcOrRJD5m9zo2+XHZ/n/83jZOvDb1L+rCYj4onobO8kQpnWIoCFJZKkTvEkA==
+	bh=j2WuSuA7/zGMpRWWBME27owttn8kJp4bGLpjiFxkrqg=;
+	b=i7r4YQzyaB1Q3MYJrWjiHLA+OaHx1k9JnkAJPqHktaEOlptvTNoABtoUJ6E/F0jLi59g
+	 WrnCIreNiwca2qvIMlsvjuro/7edPkjMVYXJdOPm0IBZrlDo8KI4S/Fh1JCit8GHe6lDC
+	 eRACu5gOoJr4nWnoqnJNkOOoiUCdEO+UFWQdhypsLybcrYExS1SJEKyRYbaFhaCaTz3Q8
+	 B2QtvkX3IGWSPF7sVKrls+ZGTFxYm8+cHFZ7YwzhbS+n4JIwD3InrFFH48GN7Iur46vcA
+	 cxiyumUiX3BoNVMvw+b7Eh8f+YnJkf7hOxpOqst56URut23rCVeQwtptNd6daluzMVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqlE0YNi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIgcbGE0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ED3606A31F
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 22:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1D4606A31F
+	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 22:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GqlE0YNi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145E81F000DA;
-	Tue, 29 Dec 2026 22:09:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIgcbGE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222101F000D9;
+	Tue, 29 Dec 2026 22:12:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798582197;
-	bh=npLFcUbGgYcGVylLU+RdRFD8g9gYXrOwRNLqS+vWTRs=;
+	s=k20260515; t=1798582346;
+	bh=j2WuSuA7/zGMpRWWBME27owttn8kJp4bGLpjiFxkrqg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GqlE0YNi8jnVzj765VLB+csre2DlBZzryp8pZJEDixcXxWybQB6uKgFmM7F+VFc1N
-	 S2TbiS5ly2dDr28Zzgs0lfBiDZa5yM7ihTG7XRcKUUsSpr4sDRAMUsgZv5QCPpuGtF
-	 PJgFN44LMzcvfI0Dh6Yrp6sXCIsmTvMk4eOc+4sQ5mN8zroVCQdutfbp4xUyTXF9/i
-	 Lc1wkhBesRZLMauvf0bLQQRQgTld79EjHNnomKX4d8ZES5290KTKIBqIKB1ddZfcbP
-	 v1LMcafRAmIk4drQ7Yx+FoCjScDcz4mzVZEVmatM6VEnYGQFmKGPrdexkqm5Y7PjmV
-	 TX8hWgPIyEotA==
-Message-ID: <sashiko-outbox-292122@kernel.org>
+	b=VIgcbGE0F3sY+u5oYqoU8c6qRqGAT8QWfP8LyLYNiWFenyhML2JKyAQVKB9n3NIGS
+	 jeIy6SLd9IFpIByGwcSJO+JPscltJ/6BBfOEzJxVa9y63A8EJQzL1dcb/yqpOhpWKx
+	 Qbu0B/uMiQ+Tkdch6tIR9q8lMaIjChVw0W55Wv9ojNTlLmnp2HJos1MUY41SuNGMJt
+	 YAHkMXSDHwPDA+O4v6bBE+OgR4I0rDaItlIzpV3iGPh/kxUXpcFZtEruOzGMogxVTg
+	 dOtGEkJN8fu7uheXQbQN3dJreR296A1FQmwjuiruNbHms1EKHQlZoUf1Ti4KW3MtBS
+	 2PsHjd4DCk/RQ==
+Message-ID: <sashiko-outbox-292125@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 4/4] drm/virtio: fail ioctls with -ENODEV after a
- failed resume
+Subject: Re: [PATCH v8 0/4] drm/virtio: fix failed resume and suspend races
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wahid Khan" <wahidzk0091@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261229215320.3412961-5-wahidzk0091@gmail.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261229215320.3412961-1-wahidzk0091@gmail.com>
 References: <20261229215320.3412961-1-wahidzk0091@gmail.com>
- <20261229215320.3412961-5-wahidzk0091@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,119 +60,18 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 22:09:56 +0000
+Date: Tue, 29 Dec 2026 22:12:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/virtio: missing ctrlq.vq check in virtio_gpu_vram_mmap()
-- [Low] drm/virtio: plain ctrlq.vq checks race with virtgpu_freeze() and
-  restore
---
+Sashiko has finished reviewing this 4-patch series:
 
-commit 62365646ed6438061a56749e1e5c07e9eb1e6271
-Author: Wahid Khan <wahidzk0091@gmail.com>
+- Patches 1 and 2: no issues found.
+- Patch 3 ("drm: release the suspended state when the device is..."): 3
+  potential issues (3 Medium)
+- Patch 4 ("drm/virtio: fail ioctls with -ENODEV after a failed..."): 2
+  potential issues (1 Medium, 1 Low)
 
-drm/virtio: fail ioctls with -ENODEV after a failed resume
-
-This commit adds checks for a missing ctrlq.vq across ioctls, GEM/PRIME
-hooks, and atomic check callbacks so that userspace requests fail with
--ENODEV after a failed resume instead of silently dropping commands.
-
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_display.c b/drivers/gpu/drm/v=
-irtio/virtgpu_display.c
-> index dfc3aed03b8e0..8f94ef92e376a 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_display.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_display.c
-
-[ ... ]
-
-> @@ -122,6 +123,15 @@ static void virtio_gpu_crtc_atomic_disable(struct dr=
-m_crtc *crtc,
->  static int virtio_gpu_crtc_atomic_check(struct drm_crtc *crtc,
->  					struct drm_atomic_commit *state)
->  {
-> +	struct virtio_gpu_device *vgdev =3D crtc->dev->dev_private;
-> +	struct drm_crtc_state *crtc_state =3D
-> +		drm_atomic_get_new_crtc_state(state, crtc);
-> +
-> +	/* The modeset would be dropped. Turning the CRTC off has to work. */
-> +	if (!vgdev->ctrlq.vq && crtc_state->enable &&
-> +	    drm_atomic_crtc_needs_modeset(crtc_state))
-> +		return -ENODEV;
-> +
->  	return 0;
->  }
-
-[Severity: Low]
-Can this unlocked read of vgdev->ctrlq.vq race with virtgpu_freeze() and
-virtgpu_restore()?
-
-Even with CONFIG_SUSPEND_FREEZER enabled, non-freezable system_wq work
-such as drm_client_sysrq_restore_work_fn() -> drm_client_dev_restore()
-can reach virtio_gpu_crtc_atomic_check() and
-virtio_gpu_plane_atomic_check() concurrently with queue teardown and
-recreation:
-
-CPU0 (suspend)                    CPU1 (system_wq)
-virtgpu_freeze()
-  drm_mode_config_helper_suspend()
-  virtio_gpu_stop_queue(&ctrlq)
-    WRITE_ONCE(ctrlq.stopped, true)
-                                  drm_client_sysrq_restore_work_fn()
-                                    drm_client_dev_restore()
-                                      ...
-                                        virtio_gpu_crtc_atomic_check()
-                                          !vgdev->ctrlq.vq  <-- data race
-  vgdev->ctrlq.vq =3D NULL
-
-The same plain store happens on restore in virtio_gpu_find_vqs() before
-virtio_gpu_start_queue() clears ctrlq.stopped, and when
-CONFIG_SUSPEND_FREEZER is disabled all twelve new ctrlq.vq checks are
-exposed.  This causes a plain-access data race on vgdev->ctrlq.vq and
-lets an atomic check accept a commit while ctrlq.stopped is already true
-so its host commands are dropped.
-
-Checking READ_ONCE(vgdev->ctrlq.stopped) instead would avoid both the
-data race and the stopped-vs-vq window across these checks.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/vir=
-tio/virtgpu_ioctl.c
-> index 81e70a12b3569..11887c766b1d2 100644
-> --- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-> +++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-
-[ ... ]
-
-> @@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(stru=
-ct drm_device *dev,
->  	struct virtio_gpu_fpriv *vfpriv =3D file->driver_priv;
->  	struct drm_virtgpu_resource_create_blob *rc_blob =3D data;
-> =20
-> +	if (!vgdev->ctrlq.vq)
-> +		return -ENODEV;
-> +
->  	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
->  			&guest_blob, &host3d_blob))
->  		return -EINVAL;
-
-[Severity: Medium]
-Should virtio_gpu_vram_mmap() also check for missing virtqueues and
-return -ENODEV?
-
-For a pre-suspend deferred-mapping VRAM blob, virtio_gpu_vram_mmap()
-calls virtio_gpu_vram_map_deferred() -> virtio_gpu_vram_map(), which
-inserts vram->vram_node into vgdev->host_visible_mm and queues
-VIRTIO_GPU_CMD_RESOURCE_MAP_BLOB.  Because virtio_gpu_cmd_map() catches
-the dropped-command error, sets STATE_ERR, and returns 0, vram->vram_node
-remains allocated until object destruction and mmap() returns -EINVAL
-instead of -ENODEV.
-
-For a pre-suspend VRAM blob already in STATE_OK, virtio_gpu_vram_mmap()
-calls io_remap_pfn_range() on the reset device's host-visible PCI BAR
-and reports success to userspace instead of -ENODEV.
+Detailed reviews have been sent as separate replies to patches 3 and 4.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229215320.3412=
-961-1-wahidzk0091@gmail.com?part=3D4
+961-1-wahidzk0091@gmail.com
