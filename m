@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553460;
-	b=Cpk3B1Vha21b4MJzrcO5SIITQAKfjColPWQTb3fF7ITbJ+1CafkvkiPARFzZiugzcVf4
-	 JaSKJ0tKb1Fm5q/G1YnieSVOHMN/fnOR1zAdhBAouwSHHT34LZHVlmoWGS3eA9LY9zOqd
-	 /V/jRLNn2ZgGswHA+g13mONFrIPsMmaobVtN3tt5XJ0CqsLZ/Pj+bNKiymHEv+CuYWYOe
-	 nX5c0aplGlM20vYfRtPf+8JAXKyQ1ASEslVmD1b/i3GGK2tqSqBNw3fqQv42vseKIz+Ke
-	 /CJM6aShax1SOzg9VRauzi1fUaCEuJMpKGucqOc+ddZsYU73FazJwgr6Swllr389MxQ==
+	t=1798556067;
+	b=sFW57WwWWpFg62WtQO+HYNGD4wCBsjxK9kg1ZSm/zDsnxeLVyPa1OuyBW9qH/qpcLs4T
+	 RgkeqvFHWTYHQRt7jOAiFne3N6HqowK1IJUJmseicMip2SGSifmTOWEZcrVuC6FbVf4Xy
+	 v5x98T1o9TBHFmAlcq2GQpUX7zqP8eEN0FRtHX6lTgkNLxyf6HetY4oUzWrflNk4jIUkj
+	 7qjIMRIjBNEAhr+eR0mOS2c/7HkjwcUj2Lx5waE+MjuFTZqjlClzRfZzP1TDCvNhptqmd
+	 CQds9at0oPzoPcBmByr945REU8t9WN8NEJcxM8EvY9/83SkbHa2UP8daDcgLP2jKzGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553460;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
-	b=bTpI14UNy9GmHU51xS+sy2o8jufpHqzorx9HWjbueySsW7CgbLAqapx8fjjAa0L8/vqV
-	 66ZAJ1ji9/TAiP+ERIsvOjOlMjryCIHc5GJVxWbp6U6igE3DhBCkmi6Ah7oArFxjwzbTS
-	 o37s0WtdPauu2SKAILwWyAUXcUd76L91EH9uzN/r7mE+tNuODH6lVZXFaB25aqpzXjrOB
-	 rAP7FhzQHHt/a2uCLOOavUF0KLgQLXZYlDQSGd6yjXFDW9Xb1jUb1K0FPb+ZehpYn780q
-	 /djJNKpSKaunKfbUR1aKoXBjjvC9wWvwcLls95sNP5Jy0TMoKf/mZU3x48gcQUTp/dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556067;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=82i+UILeZE2VDxpbrmzZAQkJU6EvfYNIS4C5zNbmq2I=;
+	b=ANZUnTDLw4Exe4RI3CT7Mp+fpVAaZgq/ZiyoDW/0K99LaMlHhNN/eR5P+GQF1IQL5dHg
+	 td2ieyxhUsbYRdEPXB6KAoJotW8EgqUevAEL9F+vqqOqxxMfuAlViy61QSNR4ifX58m83
+	 bxVY3Vo3uoW5BcBdYtyDsTwVu6aPurqTsn1EHwo/YTLA3hMdvRH4ME6ZLqvv0O8Bi7zKW
+	 ju/okLsQyMY5TDfN4LUvWiOkHxkSYFxiWCMMWowt7ureNy8oSG3JCNJi4TXMVJ05sJ1LG
+	 o+BEAOfd/Ggi2RvQ+0Z+RkqwU9HfE44atEX53j1OSsNOQBdKAilCyq9UC6bdV3KwAWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=leGBzO5Y;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQMlH2Wu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37B3606A31F
-	for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 14:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37B3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E23606A31F;
+	Tue, 29 Dec 2026 14:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=leGBzO5Y
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso41720865e9.1
-        for <virtualization@lists.linux.dev>; Tue, 29 Dec 2026 06:10:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798553458; x=1799158258; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
-        b=leGBzO5YMYHegAHP5eAy+2f60K4M9DZyBb759TzEeae6IWSJQ4y10XjHS8F46PikAO
-         AVgwGn2ZCJSyTDBIRe0RYet8cob90nQh6LXgV09rqMtDyOYaaycUu/3qQwaYiHWbixAX
-         4Ir9WmfG5WyiS6kHah5B3II5L4qnrbjKoxjQ4q38RvblbDNIV3bKoMyBeOVnks84eOo7
-         Su7uewS1Nods4olC1axmMCAcNvPTr3p/llykAnXeO2uMtB7HL0aXPlK3kLWt12UlxNU8
-         06EbfZvoB1W9hMs/HIshNb9/sx0Pw98bx+YrKG27xI9IvIKXe3uLZCX/3QmX5Gj7W3H5
-         oTIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553458; x=1799158258;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DFh9xeoc+LUzdGuYDlrPbcR71GRr/yNTL5u4+l+9l5k=;
-        b=L8QGp9Rg5e0+CLgix0cNqH9miP3HQIdiu04MCFMa7b96rYxJGGWhiqN+8LTRMNe+B4
-         72NFMUTqnPjFAGXkvAILtBigAc6FuoS8bqSAKuVgogDVWNhoWWZCfybsO9dzXNQYRUm1
-         P6z1xK6hQu7Peiw0Q7Nadesv4Qy8E6PiFJVRoDAiVfVQFpxEU781t77/L4AlX1vOFGVU
-         ox930/SuE+JM5BOc9prE/IZONChNQIH+BBxOdPQPh1tBDVCx+5aWE9SLf2AC823NVsJT
-         k0dJhRttbY2ukejCmq0PXH5hDL7er4/bMqJPSechciMEi7WxOVki1rvHq4CI2AJjrUCl
-         Agww==
-X-Forwarded-Encrypted: i=1; AL+hErHyJjlqCv0K30QWgGzQtZaPENeL4KwcQD+lZd2mUT5u8RgR5AQmcRv7ZGdyfQIuO9D0LHARrESwpzOC87mhGg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uH+iLKISHPWvIupryYO2fgkB6yCaCWKFWOUQ+yvLRG6NDXGs70z
-	pPjCoy8NnTKhqvkjyfJNdGwwcbQcz+W/OIJH7dak5zfte1oVg2lvfOci
-X-Gm-Gg: AZFdTZfLPY8kQdEHjFMoorVaw9wJBNhOgLn2iTgdZ7fC3LjRi7AKRue3op15M0I9B+Q
-	nQ8cDRVL7E1rFmI8FZAHFX15WbFZbGCup+h4QIM1kll4WETb7lquOn7QSIfM/4hQty3jHdbwWMZ
-	VLQP13JWXo07xim038OpTuSopWNsld86CSrQ2LfkBHatyM9SceyldrzGE18sOKNFPMUL78oXYRA
-	b7dbufwzde2NR4Vp/va4JScYG2SCQHGf9DuOjFQkKsnSawR4nMo+SPUSm5hhuarC9lpuADD0FIg
-	phXn40z8KVOU5WVebiknUmhrQrAdMt4D1FTrzlcyWNaowSQJwvvyocoVZNp1OhYzKl6pXsblvI/
-	yIghjBtGXqSatVK8P141wXXBNJx/FqS+HvDr1TXvKXmjpvpYLs+cKxSr5Q84jgMruZ7L/K/x2Sx
-	C3l6qm6fBs1mPuObR6SEzydHyob4jCy7J5yOdIL2GcJjHM+cA6J+i3piwpZ4OUeu0/dNUf6znkX
-	8hx/orHdj9HACxT4RPjWSTpRNBRoowHeTWg0ElDZ7vf+A5wozMgCaGOx+54i3LSsOPU1DIl15nv
-	GjJNU+IZKS/bIrpOL3MIjvYOeB4oyeePFaAaH9M5hbl0aFycDfmzB5Mxj3En
-X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id 5b1f17b1804b1-4bdcf8cd934mr274955165e9.22.1798553458026;
-        Tue, 29 Dec 2026 06:10:58 -0800 (PST)
-Received: from [192.168.18.21] ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm391774205e9.9.2026.12.29.06.10.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 06:10:57 -0800 (PST)
-Message-ID: <69986266-09e2-4114-951c-865ba9814156@gmail.com>
-Date: Tue, 29 Dec 2026 17:10:56 +0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQMlH2Wu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 537171F000D9;
+	Tue, 29 Dec 2026 14:54:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798556067;
+	bh=82i+UILeZE2VDxpbrmzZAQkJU6EvfYNIS4C5zNbmq2I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MQMlH2WuAUx8sO1SJVW0pwN3AFECr3wU7vZ+fLEoG0ge9Fm4VxAXCAdaY61q+CQNu
+	 TSoRCiD6OejRJgnZQHsqW6auNfKA51IITooSGjQwMuh+5lqVl/Ix2T0pBGd3oPYIfU
+	 MUcdayBVVW+aYDD7A4MOByDQj7XWLEq9DB+6tOXFvhi5Z+p25HqHKhWW1LxWv3o/to
+	 R7ZekhUHHv1UQ1+DkDBUqX7Uew0H/6yXhzo8lchx42iQXYaZHdHF4dEmxl0VbleFMU
+	 7Vf2lNq45PFJ92ow0+028pIHmUThcyEX3z7GPOFdTiRWXiT1C8wvy43DFWFxE3/yyc
+	 sn0sfXUSBnMpw==
+Message-ID: <sashiko-outbox-291662@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] virtio_net: fix out-of-bounds send queue index for
+ XDP
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
+Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261228145343.299794-1-omermetekaya0@gmail.com>
+References: <20261228145343.299794-1-omermetekaya0@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -92,29 +61,81 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a
- backend
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, kvm@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org
-References: <20261228140258.290752-1-omermetekaya0@gmail.com>
- <20261228145114.299232ff@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-In-Reply-To: <20261228145114.299232ff@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 14:54:26 +0000
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] virtio_net: OOB queue index and unlocked TX in
+  virtnet_xdp_get_sq() with RSS
+--
 
+commit 54676ce3150b3fe8250ffd3104be676fd23da0ab
+Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
 
-On 12/29/26 01:51, Jakub Kicinski wrote:
-> On Mon, 28 Dec 2026 16:51:19 +0300 Ömer Mete Kaya wrote:
->> Subject: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
-> 
-> Please don't tag vhost changes as [net] unless you specify a reason why
-> they should go via netdev and not virtio tree.
+virtio_net: fix out-of-bounds send queue index for XDP
 
-Okay I thought net.c should go to net like virtio_net.c, thanks for the
-info.
+This commit changes virtnet_xdp_get_sq() and virtnet_xdp_put_sq() to check
+v->xdp_queue_pairs instead of v->curr_queue_pairs > nr_cpu_ids when choosing
+between dedicated lockless XDP send queues and locked shared send queues.
+
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 5eef2c3159638..69dc55b4e2636 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
+
+[ ... ]
+
+> @@ -1603,7 +1603,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
+fo *vi,
+>  	typeof(vi) v =3D (vi);                                            \
+>  	unsigned int qp;                                                \
+>  									\
+> -	if (v->curr_queue_pairs > nr_cpu_ids) {                         \
+> +	if (v->xdp_queue_pairs) {                                       \
+>  		qp =3D v->curr_queue_pairs - v->xdp_queue_pairs;          \
+>  		qp +=3D cpu;                                              \
+>  		txq =3D netdev_get_tx_queue(v->dev, qp);                  \
+> @@ -1621,7 +1621,7 @@ static int __virtnet_xdp_xmit_one(struct virtnet_in=
+fo *vi,
+>  	typeof(vi) v =3D (vi);                                            \
+>  									\
+>  	txq =3D netdev_get_tx_queue(v->dev, (q) - v->sq);                 \
+> -	if (v->curr_queue_pairs > nr_cpu_ids)                           \
+> +	if (v->xdp_queue_pairs)                                         \
+>  		__netif_tx_release(txq);                                \
+>  	else                                                            \
+>  		__netif_tx_unlock(txq);                                 \
+
+[Severity: High]
+Can this regression underflow qp or access active regular TX queues without
+the TX lock when VIRTIO_NET_F_RSS is negotiated without VIRTIO_NET_F_MQ?
+
+With VIRTIO_NET_F_RSS and without VIRTIO_NET_F_MQ, virtnet_probe() reads
+max_queue_pairs > 1 and sets vi->curr_queue_pairs <=3D num_online_cpus().
+On XDP attach, virtnet_xdp_set() calls virtnet_set_queues() to add
+nr_cpu_ids queues, which returns 0 without updating vi->curr_queue_pairs:
+
+drivers/net/virtio_net.c:virtnet_set_queues() {
+    ...
+	if (!vi->has_cvq || !virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ))
+		return 0;
+    ...
+}
+
+virtnet_xdp_set() then sets vi->xdp_queue_pairs =3D nr_cpu_ids while
+vi->curr_queue_pairs remains <=3D num_online_cpus().  Previously,
+v->curr_queue_pairs > nr_cpu_ids was false and XDP took the locked shared
+queue branch.
+
+Testing v->xdp_queue_pairs now enters the unlocked branch instead.  When
+num_online_cpus() < nr_cpu_ids, v->curr_queue_pairs - v->xdp_queue_pairs
+underflows unsigned int qp and indexes dev->_tx and vi->sq out of bounds.
+
+When num_online_cpus() =3D=3D nr_cpu_ids, qp selects active regular TX queu=
+es
+without taking __netif_tx_lock(), racing with start_xmit() on sq->vq and
+sq->sg.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228145343.2997=
+94-1-omermetekaya0@gmail.com?part=3D1
