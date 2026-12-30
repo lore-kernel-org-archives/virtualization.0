@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611869;
-	b=Y94R/7z5lAJl1wVzIs7P0nN3LxflvDRn6DoWBPAKs/KUHB1k9pRaFoxnirJGZYQIsFLV
-	 Bei/yGHEgD5GN9Wpk0Rc5h5y5KnV9kQvjvE774rmGpKbBDr2FtPx5MgzfcflHEb2lkb86
-	 YiK90sYhP1f2t1CJIhOUkm0FmjcJJ5j6W69w6f593kbuuQ5Kw3VrD7xamWaRqixF88aJk
-	 Ymx0Qc9PAK6y4BiiHkFp8XwXUWTG/UnGROkVtLjzG6J3XcVAkZcJSQaBGWdWyQBG2mPnh
-	 IV7ijLl8Dt7ZZgftl1gav+swWY6Jk05kh4yR7NQ7S+ZC4xro4m7uoiIFcEHxhpDEs5g==
+	t=1798611957;
+	b=yKx/OROhdRQ0E7t8j6tFixJqaGG7XXjwpWKPDVGZkkmlO1/B4INatNZxVmfBhfi3DD4O
+	 j8HfvQYrlVlH8dFZuiLXggzTDYTytwmz+WSOnoTeGLUvQfAi+iGkNNOG+jw13BBcx7mWR
+	 xSmFN09HSRKRAIXulZd58MZm+IRWfF2ORAzFihIj/KA1tTaWDBlRVlDBUV1/JhVlFrqyZ
+	 wU0TkRI7gWzfiJY6QOY7BeDfx87DoOAVhbujwh+3YVYvNa1tgQa8Q5luowQKvZ5s1QBod
+	 HHZK7wvc5+ZsOQ1EFxKmmxwQkW9TvWs2+v3JBNJmVnEAHAKn88oXrgJLtcjtD6olK3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611957;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wfGsvofljEMs1HOLdi5X+GCFt6dwb0cY3J006oAae3Y=;
-	b=yHAAgrgFNvvR6w1z76ZFbexVpRdOq+7RLrKtISlilMO9SCuBY5PgfxLFWs/jtN5t1KG3
-	 /7JypVOWMHlOTQRBXYJhXyxdHC/QvlYiiHmv4Ui4eJ0Ze0JjUP6dJwU4sdc8SdzE5tsfq
-	 sM2bslLN1lhh/uOJLXe2pAFkUbntxrkqop7ykkmHBxPiOx+suLJdxpIhYkFvCnLwIKMhn
-	 v31rVGHaqmj4oMAATyWAAVbtXl+pnA6Nin1C4M+/TLQ4J/DjW372te0g7wNfTTHHquevL
-	 utFawZVIkLOYMhwMJI+kBA8fg+lzIG79q31Is8Fdw0wYjkWwzF7LM0aw9JWfxPlPyqA==
+	bh=6e7NUp/EDtFTr0qZ7zu7gwM2IJj6w00Bn6c9B6asF0Y=;
+	b=XxtBI4ynFQ3IOYXCu6e2MWv54MA1ZlQVAihZUG4HljZdrff8g1TcNKflW0X+6McW2Eun
+	 U22Ltg62hhzBh3REB5lu9md/D9ICr80aSQRTd0a0rtKr80+B7x0OlgCqbgAADafulgQE3
+	 iEiHLgQrUjaqdbZusLbMTEw2hgv+76XPrVcf+R9PNoBjTIfFDgPFjAwr3lL2kyab6tQLm
+	 gH3yIRxv+CZBjiK8H726xE7ZJm5wdWq1PC0j1TRL6pyY6gw/9DC2Fi//Kr6rMRqr+Pc5z
+	 fk4/zdtfcbHyItOwFRPVgB11azPowDG5qJOtSvpCUSuH8wgG8FVNSYQRU3B57Bbymkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAXWuTII;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orYZjZH0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8421C606A31F;
-	Wed, 30 Dec 2026 06:24:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B97606A31F;
+	Wed, 30 Dec 2026 06:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAXWuTII
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E78DB1F000D9;
-	Wed, 30 Dec 2026 06:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orYZjZH0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4453D1F000D9;
+	Wed, 30 Dec 2026 06:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798611869;
-	bh=wfGsvofljEMs1HOLdi5X+GCFt6dwb0cY3J006oAae3Y=;
+	s=k20260515; t=1798611957;
+	bh=6e7NUp/EDtFTr0qZ7zu7gwM2IJj6w00Bn6c9B6asF0Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cAXWuTIIfvhpu2uVQx/soD/ufQxpGjIoqLqOKKblfhu4y/zDFPnIdc3tvz+vmqL8p
-	 51EVFSUkR0xGbgLqeopAZiBCDzR94o3ZSjtSjOBhXcWyw8bnK2vPp07CzxzQAGGHJO
-	 WT2mnpn3IHFe00qWL1AFeP7JO6NaBKXiddft8lsdzwIWGib28m760m33qYw0GwgOZw
-	 PWaxfbkwL9lHazS/MXSOobgnY5jO+b0URWDMlFQrAF2xmdiAXsoHGRx3vVsUneDqeR
-	 pfYJA+HtUv8VwG0puXOhgQvsnGetIbzT09NLLuifn9xvQJ27V3WxwoEB5B/Y/N5aR7
-	 TlBVkuyRtYuWA==
-Message-ID: <sashiko-outbox-292344@kernel.org>
+	b=orYZjZH0/lkqYXWzgAhFXCUZlmkVviFnqlFMdvdHvQi0MfvOMlvTCqb5T55qdjWAX
+	 XrhdWDKwfWb+TCJUt27lvAmrkKfLq0WEHUWSFDfl0YooOviOKYpqDhu2n0zxbQ0WWr
+	 NAOGruuOksQHfVckZO7tg7VfHxPhTWTOJ6cEwo5R9p6ZHgrczV30SclaGQ7TXRfdK/
+	 zgfInBaGFtDcjSYnfjPdL5Ci9yoEwqe+JJxjVmyH7i5eEFzIxDLlYRM2VFEgsF4pWW
+	 4b+y5sX8xC01DSDBOBlMHYFVcZdpV/8IOAxWF2qAWQdvuTrIDtDRgRfb0ubQ++hMyd
+	 fKfKmXmvgB3sA==
+Message-ID: <sashiko-outbox-292346@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 15/25] drm/msm/dcp: Add DCP encoder
+Subject: Re: [PATCH v5 07/25] drm/msm/dcp: Add HFI panel definitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261230-jshekhar-dcp-v4-v5-15-a036104d5bbf@oss.qualcomm.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-7-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
- <20261230-jshekhar-dcp-v4-v5-15-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-7-a036104d5bbf@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,65 +61,94 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:24:28 +0000
+Date: Wed, 30 Dec 2026 06:25:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/msm/dcp: dcp_encoder_init() duplicates
-  drmm_plain_encoder_alloc()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] drm/msm/dcp: decimal-as-hex gaps in enum
+  hfi_panel_dcs_command_type
+- [Low] drm/msm/dcp: missing BGR order in enum
+  hfi_panel_color_order_type
 --
 
-commit a77b29a7562c90fe5a990e80b4f6da3895ede796
+commit 1ceb59591b6fe3be12189f4604903aaeb7c90419
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-drm/msm/dcp: Add DCP encoder
+drm/msm/dcp: Add HFI panel definitions
 
-This commit adds a DCP encoder helper to allocate and initialize a
-managed DRM encoder for connecting a DCP CRTC to its output bridge, and
-wires it into the MSM display Makefile.
+This commit adds the HFI panel command IDs, property identifiers, and
+panel data structures used to initialize DSI panels and issue DCS
+transfers through DCP firmware.
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/msm/dcp/dcp_encoder.c b/drivers/gpu/drm/msm/=
-dcp/dcp_encoder.c
+> diff --git a/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h b/drivers/gpu/d=
+rm/msm/dcp/hfi/hfi_defs_panel.h
 > new file mode 100644
-> index 0000000000000..e7a64c960bdc9
+> index 0000000000000..a38d778898b2d
 > --- /dev/null
-> +++ b/drivers/gpu/drm/msm/dcp/dcp_encoder.c
-> @@ -0,0 +1,29 @@
+> +++ b/drivers/gpu/drm/msm/dcp/hfi/hfi_defs_panel.h
 
 [ ... ]
 
-> +struct drm_encoder *dcp_encoder_init(struct drm_device *dev, int enc_typ=
-e)
-> +{
-> +	struct drm_encoder *encoder;
-> +	int ret;
-> +
-> +	encoder =3D drmm_kzalloc(dev, sizeof(*encoder), GFP_KERNEL);
-> +	if (!encoder)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ret =3D drmm_encoder_init(dev, encoder, NULL, enc_type, "encoder%d",
-> +				dev->mode_config.num_encoder);
-> +	if (ret)
-> +		return ERR_PTR(ret);
-> +
-> +	return encoder;
-> +}
+> +enum hfi_panel_color_order_type {
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_RGB   =3D 0x1,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_RBG   =3D 0x2,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_BRG   =3D 0x3,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_GRB   =3D 0x4,
+> +	HFI_PANEL_COLOR_ORDER_RGB_SWAP_GBR   =3D 0x5,
+> +};
 
 [Severity: Low]
-Can callers use drmm_plain_encoder_alloc() directly instead of adding
-dcp_encoder_init()?
+Is a BGR entry missing from enum hfi_panel_color_order_type?  The MSM
+DSI hardware enum dsi_rgb_swap in
+drivers/gpu/drm/msm/registers/display/dsi.xml defines all six RGB
+permutations with SWAP_BGR placed between SWAP_RBG and SWAP_BRG.
 
-drmm_plain_encoder_alloc(dev, NULL, enc_type, NULL) already performs
-the same drmm_kzalloc() and drmm_encoder_init() sequence for a plain
-struct drm_encoder with NULL funcs.
+If DCP firmware uses the same 1-based hardware ordering (as other DSI
+enums here do, such as enum hfi_panel_fps_traffic_mode), omitting BGR
+shifts BRG, GRB, and GBR off by one and selects the wrong channel swap.
+Even if firmware omits it, BGR panels cannot be represented.
 
-Passing NULL for the name also lets __drm_encoder_init() generate the
-standard name from the encoder type and object ID instead of reading
-dev->mode_config.num_encoder directly to format "encoder%d".
+[ ... ]
+
+> +enum hfi_panel_dcs_command_type {
+
+[ ... ]
+
+> +	HFI_DCS_CMD_PRE_RES_SWITCH              =3D 0x00000008,
+> +	HFI_DCS_CMD_RES_SWITCH                  =3D 0x0000009,
+> +	HFI_DCS_CMD_POST_RES_SWITCH             =3D 0x00000010,
+> +	HFI_DCS_CMD_VIDEO_MODE_SWITCH_INS       =3D 0x00000011,
+> +	HFI_DCS_CMD_VIDEO_MODE_SWITCH_OUTS      =3D 0x00000012,
+> +	HFI_DCS_CMD_COMMAND_MODE_SWITCH_INS     =3D 0x00000013,
+> +	HFI_DCS_CMD_COMMAND_MODE_SWITCH_OUTS    =3D 0x00000014,
+> +	HFI_DCS_CMD_PANEL_STATUS                =3D 0x00000015,
+> +	HFI_DCS_CMD_LP1                         =3D 0x00000016,
+> +	HFI_DCS_CMD_LP2                         =3D 0x00000017,
+> +	HFI_DCS_CMD_NOLP                        =3D 0x00000018,
+> +	HFI_DCS_CMD_PPS                         =3D 0x00000019,
+> +	HFI_DCS_CMD_ROI                         =3D 0x00000020,
+> +	HFI_DCS_CMD_TIMING_SWITCH               =3D 0x00000021,
+> +	HFI_DCS_CMD_POST_MODE_SWITCH_ON         =3D 0x00000022,
+> +	HFI_DCS_CMD_QSYNC_ONS                   =3D 0x00000023,
+> +	HFI_DCS_CMD_QSYNC_OFFS                  =3D 0x00000024,
+> +	HFI_DCS_CMD_MAX                         =3D 0x00000025
+> +};
+
+[Severity: Low]
+Are the hex gaps in enum hfi_panel_dcs_command_type intentional?  The
+values jump from 0x0000009 (also missing a leading zero) to 0x00000010,
+skipping 0x0a through 0x0f, and again from 0x00000019 to 0x00000020,
+skipping 0x1a through 0x1f.
+
+Sibling HFI enums such as enum hfi_display_event_id in
+drivers/gpu/drm/msm/dcp/hfi/hfi_defs_display.h use contiguous
+hexadecimal values across 0x9 to 0x10.
+
+If DCP firmware expects contiguous IDs (0x00 through 0x18), every
+command from HFI_DCS_CMD_POST_RES_SWITCH onward sends the wrong wire ID.
+Even if firmware froze these values, HFI_DCS_CMD_MAX evaluates to 37 for
+25 entries, leaving 12 unmapped holes below the sentinel.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
-cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D15
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D7
