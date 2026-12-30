@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594387;
-	b=OwMWhcaaDH3SzydzokQBa/Pu4lvWwaF8MkW2Qc/1lh7b4PU1RsM2Y/XJ4wFWJbbmUr7L
-	 +tNairasY0/A/EH0o5PH8a2YHciC94/NbvolcVkwxl5xi1JRq+BwhxFwcIHF/6QgNljy/
-	 pgluZ+V5ffwD/sMb9XchBC8uzEi2V2ZH1IPibWvbfU4wWj3zQ2I8ldaGCQ/t6z7y6aWo+
-	 e/siFiVLe4UnxZaZQG4EoOlhGBwSJS6/hMgUdTOUZ6reMEVQgcLttk9G3VmKKbV9gtuyD
-	 T9UoyjJV+U/+xrr62SaqNuC8ZMcEIs1Yoii4z/r/otSdl2A0KhTzrbwaz6tQ9Z+HS/A==
+	t=1798595582;
+	b=vln659i32cK2ztxKgFtbU4lXvlX36d0vlITT8dm3GYNKE+DrDRUrmNejclLv1k5YiDHQ
+	 4MgXV9Pd4XA/s80A3RV9AzH0lz2PD/MeMaIuaJADyK6PSVH/3kb+7NAjNtt6L9F3B/N90
+	 QxtI+LUBxvxbwbnbaSbPR6GZ/KJyN540elrgYNRUB1bDCbrZTapmVtB6mnRIFRTWV3Z4d
+	 nxbC30BP1xXtwJbeGItF/vrUxT0Ig+wf4pwND8iVJGRRR+vBIGammlddkzscolOkstGCR
+	 5dwAvPxuMgj1ab6soxHqV5MfAoVz7k3madJGO3ElDWKtIZPZZuqeA6sCVlRP2WhMsNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594387;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HoNG4AXVRYmibVIUb5dZGjcH7gRgEGrcpKChbLejSOk=;
-	b=uDhvbNJNBlCxOuTtojMKI1rzf26l3+E3ZGv9PKs48LH8csK/UTdNFJQf4DTUetn5Hs2H
-	 RqNav45vLsZaUDDgVICqLiGuGQby8DeO0kr7XV6njCYTy8ZwP/wlYEXxe2rg6RDWt43rU
-	 nzj/++1jWXgNOsCvqglB9J4EXsGMtojJRZKlo73sUKqo63bJff6Gyen6Qh3ptr/Pg/mPp
-	 VZSLMqWZDSjWtd5MkMb5ZDHkBF+JaowEgPu8owiV1QO/ssyLOdOuS+xY8MWKxvPZxxDMm
-	 QFrIrlUKRYo5urUdfUBVVbZpjpgN/oKyiAObiF9F13f0J95924Cll6jxxcEKnHoUw7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595582;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=kRa/dul97wtkKNH10f/w7WbrRJ/0i4DX16fzMh4rD3k=;
+	b=rh+NlzPJm9Zdt01qR4COLg7Z4p4LbSfdg/+W244nxf2A9FopOZ+hVo66wF+AI+gHieLr
+	 R9rrOtGJvVpMeg/7hFUYaq9LZX/Rdh36jYXweUG6ugGLoJyGr9FIEzJQGX1r8g5kIEyS3
+	 g5fg7b9DvDEOTw+06J/ctcE+s0uFoqZ4oD1mq1aANtDwSEmU0GaOYza4oAu1kQe73Nf/W
+	 8cIT55d+H/4G8YhvMeJuiWgP6/6K6U0Itl7TCj7lIK1W5TK6iup9ZKygF60sd3zqlPp9V
+	 3AwRRnh2y6fJEjSzkioSHVvwcBqRmUyzIVaP0d+vlOf6UuZG7jAhSsETUIenPQv+J+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHQl38W5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgtMicbH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CF9606A31F
-	for <virtualization@lists.linux.dev>; Wed, 30 Dec 2026 01:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A50D606A31F;
+	Wed, 30 Dec 2026 01:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHQl38W5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEBE71F000D9;
-	Wed, 30 Dec 2026 01:33:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgtMicbH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF801F000DA;
+	Wed, 30 Dec 2026 01:53:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798594387;
-	bh=HoNG4AXVRYmibVIUb5dZGjcH7gRgEGrcpKChbLejSOk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cHQl38W5rV7u4TfvcToJT73xk45OQ//OLnRH4vd0Ech7u+LljS8rW9E1TZN0QxBsq
-	 8Lnawbk3q9j5XcE2Ohg9exT+eUNdcO8kiFHsadxA8YHS+QX85fKA6qoQasecmNwzHm
-	 O1UfSo67ti+6fzNZMT4gV41yMTzqj3PxHHoBRaf3UbLShM9Lz6TkQNW+ZYkyQWzLpG
-	 UQVXzSNrarwvSj41973UWduboNjBtiHsGJPzqv+l0BY5M4OHlWZbl3WmSpkJw3ihPa
-	 Mmj0WWf6LyT2VWH0Zt68VSVk+A9YRLF35XQIEfUSwCBa8Uxf6F/3/TDxGtpVZRUFr4
-	 lNN6/B6rrw87A==
-Message-ID: <sashiko-outbox-292228@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] virtio_balloon: free returned hint pages outside the
- spinlock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: lirongqing <lirongqing@baidu.com>, virtualization@lists.linux.dev
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261230012507.2370-1-lirongqing@baidu.com>
-References: <20261230012507.2370-1-lirongqing@baidu.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798595582;
+	bh=kRa/dul97wtkKNH10f/w7WbrRJ/0i4DX16fzMh4rD3k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CgtMicbH/Fz500NgW59BQFWixw0MQ9V3G+NlUrxzVAVjxgQUWOvOnKiU2r/y6aS/A
+	 TeGYjYEye+7u1g+GxlFJmdJ6gXZaFi6urJ3t7jxDzNgdTXdCsW4v5seKiqg389tIVn
+	 0eO0A6aBfrSNa12RDL1l/2P/Qy3SUEghRpcFFbYd28IGb9307SW3+221vpIXLTPCOy
+	 oJYV53Y+uxoOVx/cC1RVNULR3CidnQhQK5m22vJBwbWUW2Pj4HMpedLw5gkSTPeMlD
+	 TydkUykf4SJjT4SZj4tk/+ZtYF9gU/nN55E3+PZKrWWjZl1s0xsrn8gZSqm9TUqa6J
+	 h537VWekcHXYQ==
+Subject:
+ Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
+From: netdev-bot+sashiko@kernel.org
+To: omermetekaya0@gmail.com
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ kuba@kernel.org
+Date: Wed, 30 Dec 2026 01:53:01 +0000
+Message-ID: <179859558122.2435140.17166489554112557339@kernel.org>
+In-Reply-To: <20261228140258.290752-1-omermetekaya0@gmail.com>
+References: <20261228140258.290752-1-omermetekaya0@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,116 +63,174 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 01:33:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] virtio_balloon: bulk-detaching hint pages before freeing
-  starves reclaim
-- [Medium] virtio_balloon: O(N) IRQ-off walk and double pass in
-  return_free_pages_to_mm()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new guard in vhost_net_busy_poll() (drivers/vhost/net.c:573)
+  only tests that the paired virtqueue has a backend.
+- [Medium] The early return added to vhost_net_busy_poll()
+  (drivers/vhost/net.c:573-576) abandons all busy polling when the…
+- [Low] The commit message understates the impact for the older kernels
+  covered by its Fixes: tag.
+
 --
 
-commit 8ba07fffc66c529bc20f03935bf633a0a4ced8a5
-Author: Li RongQing <lirongqing@baidu.com>
+vhost_net: do not busy poll a virtqueue without a backend
 
-virtio_balloon: free returned hint pages outside the spinlock
+This commit makes vhost_net_busy_poll() return early when the paired
+virtqueue has no backend. The aim is to stop vhost from changing
+notification state on a ring that is not in use or was never validated.
 
-This commit changes return_free_pages_to_mm() to move hinted pages from
-vb->free_page_list onto a local list under free_page_list_lock, drop the
-lock, and then call __free_pages() on the detached pages.
+> vhost_net_busy_poll() disables and enables notifications on the paired
+> virtqueue without checking that it has a backend. The ring addresses are
+> only validated when a backend is set, so vhost can write to a ring that
+> is not in use or was never validated.
 
-> diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_ball=
-oon.c
-> index eb84ed9d93cb5..639704749a942 100644
-> --- a/drivers/virtio/virtio_balloon.c
-> +++ b/drivers/virtio/virtio_balloon.c
-> @@ -511,6 +511,7 @@ static unsigned long return_free_pages_to_mm(struct v=
-irtio_balloon *vb,
->  {
->  	unsigned long num_returned =3D 0;
->  	struct page *page, *next;
-> +	LIST_HEAD(pages);
-> =20
->  	if (unlikely(!num_to_return))
->  		return 0;
-> @@ -518,14 +519,18 @@ static unsigned long return_free_pages_to_mm(struct=
- virtio_balloon *vb,
->  	spin_lock_irq(&vb->free_page_list_lock);
-> =20
->  	list_for_each_entry_safe(page, next, &vb->free_page_list, lru) {
-> -		list_del(&page->lru);
-> -		__free_pages(page, VIRTIO_BALLOON_HINT_BLOCK_ORDER);
-> +		list_move(&page->lru, &pages);
->  		if (++num_returned =3D=3D num_to_return)
->  			break;
->  	}
->  	vb->num_free_page_blocks -=3D num_returned;
->  	spin_unlock_irq(&vb->free_page_list_lock);
-> =20
-> +	list_for_each_entry_safe(page, next, &pages, lru) {
-> +		list_del(&page->lru);
-> +		__free_pages(page, VIRTIO_BALLOON_HINT_BLOCK_ORDER);
-> +	}
-> +
->  	return num_returned;
->  }
+[Severity: Low]
+This isn't a bug in the code, but could the commit message say more about the
+impact on the older kernels covered by the Fixes: tag?
+
+vhost_vring_set_addr() in drivers/vhost/vhost.c only calls vq_access_ok() when
+a backend is attached:
+
+	if (vq->private_data) {
+		if (!vq_access_ok(vq, vq->num,
+
+so a virtqueue without a backend can carry an arbitrary used pointer.
+
+In this tree vhost_put_user() uses put_user(), which rejects kernel addresses.
+Before commit 3b34d6324d1f ("vhost: use "checked" versions of get_user() and
+put_user()") it used __put_user(), which has no range check on x86.
+
+On kernels without that commit, can a process with access to /dev/vhost-net
+do the following?
+
+  - set an arbitrary used address on the RX virtqueue and never attach an
+    RX backend
+  - attach a TX backend, set a TX busyloop_timeout and kick TX
+  - have vhost_net_busy_poll() write to a kernel address of its choosing
+
+If so, would it make sense to describe that here and add an explicit
+Cc: stable tag?
+
+> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+> index ed5f5e467af0c..8b86113117030 100644
+> --- a/drivers/vhost/net.c
+> +++ b/drivers/vhost/net.c
+> @@ -570,6 +570,11 @@ static void vhost_net_busy_poll(struct vhost_net *net,
+>  	if (!mutex_trylock(&vq->mutex))
+>  		return;
+>  
+> +	if (!vhost_vq_get_backend(vq)) {
 
 [Severity: High]
-Can detaching all hinted blocks onto a local list before freeing them starve
-direct reclaim and trigger premature OOM kills?
+Is the backend check in vhost_net_busy_poll() enough to guarantee that the
+paired ring addresses are valid? There seem to be two states where the backend
+is set but the ring is unset or was never validated.
 
-During free-page hinting, send_free_pages() drains most free guest memory
-onto vb->free_page_list.  On VIRTIO_BALLOON_CMD_ID_DONE,
-report_free_page_func() calls return_free_pages_to_mm(vb, ULONG_MAX) in
-preemptible workqueue context:
+The first is when VIRTIO_F_ACCESS_PLATFORM is toggled with backends attached.
+vhost_net_set_features() calls vhost_init_device_iotlb() or
+vhost_clear_device_iotlb() without requiring the backends to be detached, and
+the ring addresses are cleared while private_data is left alone:
 
-kworker                              direct reclaim
-report_free_page_func()
-  return_free_pages_to_mm(..., ULONG_MAX)
-    spin_lock_irq(&free_page_list_lock)
-    move all blocks to local list
-    vb->num_free_page_blocks =3D 0
-    spin_unlock_irq(&free_page_list_lock)
-    /* preempted or in __free_pages() */
-                                     do_shrink_slab()
-                                       virtio_balloon_shrinker_count()
-                                         returns 0, skips scan
-                                     should_reclaim_retry() <-- OOM
+drivers/vhost/vhost.c:vhost_vq_invalidate_access() {
+	vq->desc = NULL;
+	vq->avail = NULL;
+	vq->used = NULL;
+	...
+}
 
-Each __free_pages() call walks all tail struct pages in
-__free_pages_prepare() and may zero or poison the block, so freeing gigabyt=
-es
-takes milliseconds to seconds.  The kworker can also be preempted after
-spin_unlock_irq() while holding the entire pool on its stack list.
+If userspace then issues VHOST_SET_VRING_ADDR for TX only and kicks TX, can
+this happen?
 
-Throughout this window the detached blocks are invisible to both
-virtio_balloon_shrinker_count() and NR_FREE_PAGES, allowing direct reclaim =
-to
-fail allocations or invoke the OOM killer.
+handle_tx()
+  vq_meta_prefetch(tvq)            <- passes, TX was reprogrammed
+  vhost_net_tx_get_vq_desc()       <- TX ring is empty
+    vhost_net_busy_poll()
+      vhost_vq_get_backend(rvq)    <- non-NULL, new check passes
+      vhost_disable_notify(rvq)    <- rvq->used is NULL
+      vhost_enable_notify(rvq)     <- rvq->used is NULL
 
-Detaching and freeing in small bounded batches per lock/unlock cycle would
-keep remaining blocks visible on vb->free_page_list for concurrent shrinker
-calls.
+With VIRTIO_RING_F_EVENT_IDX the write goes to &used->ring[num], an offset
+from the NULL base that may be mapped for a large ring. In IOTLB mode, address
+0 can also be a valid GIOVA.
+
+The second is IOTLB mode in general, where attaching a backend does not
+validate the ring addresses:
+
+drivers/vhost/vhost.c:vq_access_ok() {
+	/* If an IOTLB device is present, the vring addresses are
+	 * GIOVAs. Access validation occurs at prefetch time. */
+	if (vq->iotlb)
+		return true;
+	...
+}
+
+If the RX used ring is remapped read-only, vq_meta_prefetch() would reject it
+because it asks for VHOST_MAP_WO. Busy polling from TX does not call
+vq_meta_prefetch() for the RX virtqueue, and the fallback in
+__vhost_get_user_slow() always translates with VHOST_ACCESS_RO.
+
+Could that let vhost write through a read-only IOTLB mapping?
+
+handle_tx() and handle_rx() check both the backend and vq_meta_prefetch()
+before touching their own ring. Should the paired ring get the same treatment
+here?
+
+	if (!vhost_vq_get_backend(vq) || !vq_meta_prefetch(vq)) {
+		mutex_unlock(&vq->mutex);
+		return;
+	}
+
+> +		mutex_unlock(&vq->mutex);
+> +		return;
+> +	}
 
 [Severity: Medium]
-Does the first loop still hold free_page_list_lock with interrupts disabled
-for O(N) time on full drains, while adding a second pass over the list?
+Does this early return in vhost_net_busy_poll() also stop polling of the
+caller's own active queue?
 
-Because virtio_balloon_register_shrinker() leaves shrinker->batch at 0,
-do_shrink_slab() caps each scan at SHRINK_BATCH (128 pages), so the shrinker
-only ever requests one block at a time.  Multi-block calls come only from
-report_free_page_func() and remove_common(), which both pass ULONG_MAX.
+With a backend and busyloop_timeout on TX only, vhost_net_tx_get_vq_desc()
+finds the ring empty and calls vhost_net_busy_poll(). Before this patch the
+loop still polled the TX ring, because sock_has_rx_data() handles a missing RX
+backend:
 
-On large guests holding tens or hundreds of thousands of 4 MiB blocks, head
-struct pages sit 64 KiB apart in vmemmap, so the IRQ-off list_move() walk
-still takes O(N) time with dependent cache and TLB misses.  The second loop
-then revisits every head struct page, doubling DRAM traffic past cache size.
+	if (unlikely(!sock))
+		return 0;
 
-Draining in small bounded batches per lock/unlock/free cycle would make the
-IRQ-off section O(1) and keep each batch cache-resident between the two
-loops.
+Now the function returns before the loop, so tvq->busyloop_timeout has no
+effect and that branch looks unreachable.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230012507.2370=
--1-lirongqing@baidu.com?part=3D1
+The RX-only case looks similar. rvq->busyloop_timeout is ignored and the RX
+socket is no longer polled, which doesn't match this comment in
+vhost_net_rx_peek_head_len():
+
+	/* Both tx vq and rx socket were polled here */
+	vhost_net_busy_poll(net, rvq, tvq, busyloop_intr, true);
+
+VHOST_SET_VRING_BUSYLOOP_TIMEOUT is a per-vring setting, with no documented
+dependency on the other vring having a backend.
+
+Would it work to skip only the accesses to the paired virtqueue (the
+notification changes, its avail check and the trailing
+vhost_net_busy_poll_try_queue() or vhost_enable_notify() call) and keep polling
+the caller's own queue?
+
+If losing that polling is intended, could the commit message mention it?
+
+> +
+>  	vhost_disable_notify(&net->dev, vq);
+>  	sock = vhost_vq_get_backend(rvq);
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228140258.290752-1-omermetekaya0%40gmail.com
