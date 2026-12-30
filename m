@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595582;
-	b=vln659i32cK2ztxKgFtbU4lXvlX36d0vlITT8dm3GYNKE+DrDRUrmNejclLv1k5YiDHQ
-	 4MgXV9Pd4XA/s80A3RV9AzH0lz2PD/MeMaIuaJADyK6PSVH/3kb+7NAjNtt6L9F3B/N90
-	 QxtI+LUBxvxbwbnbaSbPR6GZ/KJyN540elrgYNRUB1bDCbrZTapmVtB6mnRIFRTWV3Z4d
-	 nxbC30BP1xXtwJbeGItF/vrUxT0Ig+wf4pwND8iVJGRRR+vBIGammlddkzscolOkstGCR
-	 5dwAvPxuMgj1ab6soxHqV5MfAoVz7k3madJGO3ElDWKtIZPZZuqeA6sCVlRP2WhMsNw==
+	t=1798600342;
+	b=BtJdYeZ+MKApJrPf1SYTvtWW0oax+FbGb5zSI39KPHRZgQLDPdXCrlAHi0w5f8SN32Nm
+	 R7Ll974xFeK7rQzN13OOXVowWVmDNBk6Uh8NcKPAvImefefYdn3Dz+fOiiXIzykH8jNH+
+	 7NZW3dw+BVvxmkBtKQEiaSArL6VHMsJpzKTvXnXBcMMQZyLsvxWpM1JRX8g35ZNfUeWaH
+	 pDG92T5cegmkON2ynIV6R3a+SPCegV/1hJHoZjoBBwi/Ia+Dp5/tEqXnFwqIZyBtThzZg
+	 90efOjKTcHQ829CsN/ICitaThDAsh6gz+Oqm8gZ2Bw4WOfkvjfSNQ3T+EdCIy88UWSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595582;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=kRa/dul97wtkKNH10f/w7WbrRJ/0i4DX16fzMh4rD3k=;
-	b=rh+NlzPJm9Zdt01qR4COLg7Z4p4LbSfdg/+W244nxf2A9FopOZ+hVo66wF+AI+gHieLr
-	 R9rrOtGJvVpMeg/7hFUYaq9LZX/Rdh36jYXweUG6ugGLoJyGr9FIEzJQGX1r8g5kIEyS3
-	 g5fg7b9DvDEOTw+06J/ctcE+s0uFoqZ4oD1mq1aANtDwSEmU0GaOYza4oAu1kQe73Nf/W
-	 8cIT55d+H/4G8YhvMeJuiWgP6/6K6U0Itl7TCj7lIK1W5TK6iup9ZKygF60sd3zqlPp9V
-	 3AwRRnh2y6fJEjSzkioSHVvwcBqRmUyzIVaP0d+vlOf6UuZG7jAhSsETUIenPQv+J+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600342;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=qLZ/J43l4/kigTTm6KLL/7/8qshDsNb/uqHgLjOUC0Y=;
+	b=kSBZf/EaKRI+RnO0mG82FAsA3zL4IrGM2bPY+lvI0fBZHAbaLX93WlxpNS5IOadwtww3
+	 afPeyi6wmC6O7OjJ7rrkpvESRDJtSCm4QYfYdISaGvrs7Z+mKjt6HOsZRtBBe9KPGQm+o
+	 ue7030sqLWtdu8f6E1RcJLCbbaC43NtjEsqRBgbiKmFXdMTAlPyyYo5uKoxRQsiFl13xm
+	 EaumK3tO1EIsuFYLDkdQbsWFefgW5Oa5zwbyxlC3xd5OICvFhd9SPqLLa39sGukIb89uu
+	 0CXUZY3EGO8QqtBKpc7Yh+JovZswcuRw9sQG+rMXwiuzpJpRVEeofUjBgMywHtpboZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgtMicbH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+426xaX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A50D606A31F;
-	Wed, 30 Dec 2026 01:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69285606A31F
+	for <virtualization@lists.linux.dev>; Wed, 30 Dec 2026 03:12:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgtMicbH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACF801F000DA;
-	Wed, 30 Dec 2026 01:53:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+426xaX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E811F000D9;
+	Wed, 30 Dec 2026 03:12:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798595582;
-	bh=kRa/dul97wtkKNH10f/w7WbrRJ/0i4DX16fzMh4rD3k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CgtMicbH/Fz500NgW59BQFWixw0MQ9V3G+NlUrxzVAVjxgQUWOvOnKiU2r/y6aS/A
-	 TeGYjYEye+7u1g+GxlFJmdJ6gXZaFi6urJ3t7jxDzNgdTXdCsW4v5seKiqg389tIVn
-	 0eO0A6aBfrSNa12RDL1l/2P/Qy3SUEghRpcFFbYd28IGb9307SW3+221vpIXLTPCOy
-	 oJYV53Y+uxoOVx/cC1RVNULR3CidnQhQK5m22vJBwbWUW2Pj4HMpedLw5gkSTPeMlD
-	 TydkUykf4SJjT4SZj4tk/+ZtYF9gU/nN55E3+PZKrWWjZl1s0xsrn8gZSqm9TUqa6J
-	 h537VWekcHXYQ==
-Subject:
- Re: [PATCH net] vhost_net: do not busy poll a virtqueue without a backend
-From: netdev-bot+sashiko@kernel.org
-To: omermetekaya0@gmail.com
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- kvm@vger.kernel.org, virtualization@lists.linux.dev, netdev@vger.kernel.org,
- kuba@kernel.org
-Date: Wed, 30 Dec 2026 01:53:01 +0000
-Message-ID: <179859558122.2435140.17166489554112557339@kernel.org>
-In-Reply-To: <20261228140258.290752-1-omermetekaya0@gmail.com>
-References: <20261228140258.290752-1-omermetekaya0@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798600342;
+	bh=qLZ/J43l4/kigTTm6KLL/7/8qshDsNb/uqHgLjOUC0Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=a+426xaXywQMB4zk4yj1NtTkzhqj9d1bGtwSb8wy+eDudrMi7/w+iXdaG6QkeyXqa
+	 3K2AWaWA3PtVUSXzRoHvvwpt5Bzbi9R+aJ0L+T1WtJJ6xx+ZZm5gocmEB91OVkOG+4
+	 Oob8Ig2F1ydkHobkjBjK98QI0O4I2TfMmuKWhFXzrZ1qfnhE3aCWVZz615GDmDw6qA
+	 h3LiyExZUWPqtECufJj2vrgdBOMHbxovP2r/etla6MLNkwZlVsfuB8fYHwpVZ56iWy
+	 pBJQb4gHhxfVl0hQn7Uv2uAICUl4i2bnaiokRKFE01ysPcFDxetKQP1exkWsEC9HxN
+	 TJj9eiDEUYGtQ==
+Message-ID: <sashiko-outbox-292273@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v7 2/2] virtio_net: restore the VLAN filter table on
+ resume
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261229031147.4958-3-yanhaishuang@cmss.chinamobile.com>
+References: <20261229031147.4958-1-yanhaishuang@cmss.chinamobile.com>
+ <20261229031147.4958-3-yanhaishuang@cmss.chinamobile.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -63,174 +62,74 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 03:12:21 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new guard in vhost_net_busy_poll() (drivers/vhost/net.c:573)
-  only tests that the paired virtqueue has a backend.
-- [Medium] The early return added to vhost_net_busy_poll()
-  (drivers/vhost/net.c:573-576) abandons all busy polling when the…
-- [Low] The commit message understates the impact for the older kernels
-  covered by its Fixes: tag.
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] virtio_net: unlocked active_vlans read in
+  virtnet_restore_vlans()
 --
 
-vhost_net: do not busy poll a virtqueue without a backend
+commit 9938c270d72c58a5ac48732b8ed7b2c78576a6ee
+Author: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-This commit makes vhost_net_busy_poll() return early when the paired
-virtqueue has no backend. The aim is to stop vhost from changing
-notification state on a ring that is not in use or was never validated.
+virtio_net: restore the VLAN filter table on resume
 
-> vhost_net_busy_poll() disables and enables notifications on the paired
-> virtqueue without checking that it has a backend. The ring addresses are
-> only validated when a backend is set, so vhost can write to a ring that
-> is not in use or was never validated.
+This commit tracks active VLAN IDs in a bitmap as they are added or removed
+through ndo_vlan_rx_{add,kill}_vid(), and re-adds them to the device during
+virtnet_restore_up().
 
-[Severity: Low]
-This isn't a bug in the code, but could the commit message say more about the
-impact on the older kernels covered by the Fixes: tag?
+> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+> index 1fab45cd8c5d1..f7e1d926446b6 100644
+> --- a/drivers/net/virtio_net.c
+> +++ b/drivers/net/virtio_net.c
 
-vhost_vring_set_addr() in drivers/vhost/vhost.c only calls vq_access_ok() when
-a backend is attached:
+[ ... ]
 
-	if (vq->private_data) {
-		if (!vq_access_ok(vq, vq->num,
-
-so a virtqueue without a backend can carry an arbitrary used pointer.
-
-In this tree vhost_put_user() uses put_user(), which rejects kernel addresses.
-Before commit 3b34d6324d1f ("vhost: use "checked" versions of get_user() and
-put_user()") it used __put_user(), which has no range check on x86.
-
-On kernels without that commit, can a process with access to /dev/vhost-net
-do the following?
-
-  - set an arbitrary used address on the RX virtqueue and never attach an
-    RX backend
-  - attach a TX backend, set a TX busyloop_timeout and kick TX
-  - have vhost_net_busy_poll() write to a kernel address of its choosing
-
-If so, would it make sense to describe that here and add an explicit
-Cc: stable tag?
-
-> diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-> index ed5f5e467af0c..8b86113117030 100644
-> --- a/drivers/vhost/net.c
-> +++ b/drivers/vhost/net.c
-> @@ -570,6 +570,11 @@ static void vhost_net_busy_poll(struct vhost_net *net,
->  	if (!mutex_trylock(&vq->mutex))
->  		return;
->  
-> +	if (!vhost_vq_get_backend(vq)) {
-
-[Severity: High]
-Is the backend check in vhost_net_busy_poll() enough to guarantee that the
-paired ring addresses are valid? There seem to be two states where the backend
-is set but the ring is unset or was never validated.
-
-The first is when VIRTIO_F_ACCESS_PLATFORM is toggled with backends attached.
-vhost_net_set_features() calls vhost_init_device_iotlb() or
-vhost_clear_device_iotlb() without requiring the backends to be detached, and
-the ring addresses are cleared while private_data is left alone:
-
-drivers/vhost/vhost.c:vhost_vq_invalidate_access() {
-	vq->desc = NULL;
-	vq->avail = NULL;
-	vq->used = NULL;
-	...
-}
-
-If userspace then issues VHOST_SET_VRING_ADDR for TX only and kicks TX, can
-this happen?
-
-handle_tx()
-  vq_meta_prefetch(tvq)            <- passes, TX was reprogrammed
-  vhost_net_tx_get_vq_desc()       <- TX ring is empty
-    vhost_net_busy_poll()
-      vhost_vq_get_backend(rvq)    <- non-NULL, new check passes
-      vhost_disable_notify(rvq)    <- rvq->used is NULL
-      vhost_enable_notify(rvq)     <- rvq->used is NULL
-
-With VIRTIO_RING_F_EVENT_IDX the write goes to &used->ring[num], an offset
-from the NULL base that may be mapped for a large ring. In IOTLB mode, address
-0 can also be a valid GIOVA.
-
-The second is IOTLB mode in general, where attaching a backend does not
-validate the ring addresses:
-
-drivers/vhost/vhost.c:vq_access_ok() {
-	/* If an IOTLB device is present, the vring addresses are
-	 * GIOVAs. Access validation occurs at prefetch time. */
-	if (vq->iotlb)
-		return true;
-	...
-}
-
-If the RX used ring is remapped read-only, vq_meta_prefetch() would reject it
-because it asks for VHOST_MAP_WO. Busy polling from TX does not call
-vq_meta_prefetch() for the RX virtqueue, and the fallback in
-__vhost_get_user_slow() always translates with VHOST_ACCESS_RO.
-
-Could that let vhost write through a read-only IOTLB mapping?
-
-handle_tx() and handle_rx() check both the backend and vq_meta_prefetch()
-before touching their own ring. Should the paired ring get the same treatment
-here?
-
-	if (!vhost_vq_get_backend(vq) || !vq_meta_prefetch(vq)) {
-		mutex_unlock(&vq->mutex);
-		return;
-	}
-
-> +		mutex_unlock(&vq->mutex);
-> +		return;
-> +	}
+> @@ -5839,6 +5878,9 @@ static int virtnet_restore_up(struct virtio_device =
+*vdev)
+> =20
+>  	virtio_device_ready(vdev);
+> =20
+> +	/* The device is detached, so active_vlans can't change */
+> +	virtnet_restore_vlans(vi);
+> +
+>  	rtnl_lock();
+> =20
+>  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
 
 [Severity: Medium]
-Does this early return in vhost_net_busy_poll() also stop polling of the
-caller's own active queue?
+Can virtnet_restore_vlans() race with an in-flight VLAN callback updating
+vi->active_vlans?
 
-With a backend and busyloop_timeout on TX only, vhost_net_tx_get_vq_desc()
-finds the ring empty and calls vhost_net_busy_poll(). Before this patch the
-loop still polled the TX ring, because sock_has_rx_data() handles a missing RX
-backend:
+virtnet_freeze_down() calls netif_device_detach() outside rtnl_lock(), so it
+does not drain a caller that already passed netif_device_present() in
+vlan_{add,kill}_rx_filter_info().  Non-freezable workqueues such as netns_wq
+can still run cleanup_net() under rtnl_lock() across suspend and resume:
 
-	if (unlikely(!sock))
-		return 0;
+CPU0 (suspend/resume)             CPU1 (netns_wq)
+                                  cleanup_net()
+                                    rtnl_lock()
+                                    vlan_kill_rx_filter_info()
+                                      netif_device_present(dev) =3D=3D true
+virtnet_freeze_down()
+  netif_device_detach(vi->dev)
+...
+virtnet_restore_up()
+  virtnet_restore_vlans(vi)
+    for_each_set_bit(...)         virtnet_vlan_rx_kill_vid()
+                                    clear_bit(vid, vi->active_vlans)
+                                      <-- data race on active_vlans
+  rtnl_lock()
 
-Now the function returns before the loop, so tvq->busyloop_timeout has no
-effect and that branch looks unreachable.
+This causes a data race between the non-atomic bitmap reads in
+virtnet_restore_vlans() and set_bit()/clear_bit() in the VLAN callbacks,
+which can miss an added VLAN ID or replay a deleted one.
 
-The RX-only case looks similar. rvq->busyloop_timeout is ignored and the RX
-socket is no longer polled, which doesn't match this comment in
-vhost_net_rx_peek_head_len():
+Calling virtnet_restore_vlans() under rtnl_lock() alongside
+virtnet_send_mac_address(), and serializing netif_device_detach() with
+rtnl_lock() in virtnet_freeze_down(), avoids the race.
 
-	/* Both tx vq and rx socket were polled here */
-	vhost_net_busy_poll(net, rvq, tvq, busyloop_intr, true);
-
-VHOST_SET_VRING_BUSYLOOP_TIMEOUT is a per-vring setting, with no documented
-dependency on the other vring having a backend.
-
-Would it work to skip only the accesses to the paired virtqueue (the
-notification changes, its avail check and the trailing
-vhost_net_busy_poll_try_queue() or vhost_enable_notify() call) and keep polling
-the caller's own queue?
-
-If losing that polling is intended, could the commit message mention it?
-
-> +
->  	vhost_disable_notify(&net->dev, vq);
->  	sock = vhost_vq_get_backend(rvq);
->
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228140258.290752-1-omermetekaya0%40gmail.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229031147.4958=
+-1-yanhaishuang@cmss.chinamobile.com?part=3D2
