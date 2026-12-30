@@ -1,64 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613808;
-	b=HsPVRNTtcQuSL6fSw+cvJgHufsFgceLMKQpONMgGkSHKIZUV8LrdHOU1q0yc6Q0bTJIs
-	 FT/JpTMW7X7QWhIYOMZ/IhDsn98BXCGANy/Be73iOAX1zqgjAgG5LkkSdFO9DC40c4hqF
-	 DcJ94o0KdYpjGAyfXg126VN2NChK8YF/onAF/7xL2eCJ3V8oR+BRgM5+yQJCPNIB1rL0c
-	 Z190VfjYiEKOOc9rF7lIxvmIgAQ33YmCdcxFQ1iDBWuKAXoK1sYY9PBIx8N3BtCQuFA+x
-	 tkd4pnfPjvQePNU3MqNWCu+koSg1wY7eVzeK/wPUcoTr6FFvIK+MPX0zPbVqvXp2ulA==
+	t=1798618161;
+	b=0X0Wki+0I05lfHSqw/+GAJ0Xn4r87Qg1UUUCSI+D/agzBBHATi/4cuCDByBdb1DNV5ry
+	 AMjocrfF/GS3RjBjH9mgSyYmLTrm/D00efXvXRS5l8v04pfpk1e3lftXYiutf4vTSG70z
+	 /JTdVmdJcVElkZMZZ7pKehPKgwSXOKa8FBxtkHS9rJhbJxburFxSwyQWzFQcoFjhnztea
+	 a/W3jxpYDebTzUm3nv/AGtUsyDz5ybq6Vlm/Q+Eu6eZXZWYFyWSeXXkPNGa14JvlnazO8
+	 H+w+cImpaUXTV9x/a9qEX0PI7vYZ9ld5ma/Bfd2IXsCR9B/l6k4TSTMrEx6L6hO0WTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613808;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=QEGfHbHrtW/zkbwfXEPOv8XD8wQIDWJko+YLJ2Z9jTaQ5hSjtNzOB0kAkDAL9zAZIMMc
-	 eUDOCd83XXv00IMROzQOzRA5W3j8tIAV9pLifAs99UBtWyeQdxacEG0PkfMx4vKTuR8xd
-	 kYf5VJAxfOl2OfkpsyP+IGEc+nuD1PraXNMUTIqNi4cqnDW+HQaDfv41evvVvmeEAkR7z
-	 9cXDJO8cwSrPHXhNFtwiZqrE841FWOTCIo4g90LZx4Hsee+ScTwHlhqohWk527dqwFxtu
-	 C28DeUg2mFpq6iRM5Xg6NqWmVRui8uAiQGjxerZMk/seIW01HqU46APbwbwM5q9070A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
+	b=Ef6IJ8PWPWQtFBgV0ATtYho47btpm54ZOhWX+pdmdRzIE8+C7PJiJ/EoVfcBJg3fSSD6
+	 2+tw4rVHoNAM4jWEZVHp/njSx+e6kCfVrAm/lSQrImWiJr4u0yAUdOoM3aeLEKv7Rdhdd
+	 /2Kly+Wl366AgeeDR8FkKDbJXqNgD1KO4JqEJLEOa4pSXGCgmbb96L0ivqNqeAhe8sJ8c
+	 PgXHy2t7OSVPqd3VweENgRXD3/lMtAUbt4pK8Gci/SdTBbOtTXhkkiagQ/xFJ1SeCt9wl
+	 xm9BJDNXGWx5DRKZkPs/Nqbea1naDX+A/sJMxLjyp+9m825W88x57udA0dpllb490pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNME2BlZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE61606A31F;
-	Wed, 30 Dec 2026 06:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6372B606A31F;
+	Wed, 30 Dec 2026 08:09:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNME2BlZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75D11F000D9;
-	Wed, 30 Dec 2026 06:56:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292171F000D9;
+	Wed, 30 Dec 2026 08:09:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798613808;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VNME2BlZ3ImMNaEaMpBZsO2RhgBEBlKh+gsLTzRvGSOKdcVVbyn4hNbaJjb9Oq2WQ
-	 zl7p3TttkrZQdJcqGPvZZs8Elpe+Ej1d159rftmqfn8fyCBS/MkrXr8ib7rjM84HpK
-	 6X2RtBhgRVg/qlqnR3zHkz1XP1y3CkNspqroMc7V1QNGmIZpA8NPe/vSAqHD8YYRMF
-	 6ElBgcEmPJq99wHJz1ri9XtlVS3RLP2io7NSeTuin4qnCmOUYZE2qNN165FwLDYSTK
-	 1bJIqCmLwwkIT2Xf2TnNmUDhWov68nkv2yfv43fodpuonyLsMP6B+L4iAGPp/a+vpY
-	 8c7KnCNvtkn9A==
-From: netdev-bot+sinfo@kernel.org
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Tal Gilboa <talgi@nvidia.com>, "Michael S. Tsirkin" <mst@redhat.com>,
- Jason Wang <jasowangio@gmail.com>,
- Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- virtualization@lists.linux.dev
-Subject: Re: [PATCH net] net: dim: clear dev->irq_moder and free after
- unregister_netdev
-Date: Wed, 30 Dec 2026 06:56:47 +0000
-Message-ID: <179861380716.3287.1704634883027934169@kernel.org>
-In-Reply-To: <20261230064942.2565771-1-zihengw03@163.com>
-References: <20261230064942.2565771-1-zihengw03@163.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1798618161;
+	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CGo7hiIJr38rXxfkCf14a0BUGGaidxuzImfaAfNekfZd2Uzb80FR8+eW/5amZRiLs
+	 bFpJqwK6E/EhmyL/26Xr4PPKv2jA1GgK2ExYdIqHyccEMji92aqLrLjXxOcwJTsM2e
+	 TAh3t3dV7s3hv46Q2F7CNxBFhW3ahdczgYx3IeDlHibmmyUJrJQ5E9HC/B/LR4Qwil
+	 F0rpgm57u8PbomeGDXY4H8km3kSFoq9UdV1Dh+Ezunpg3LLuONqTgJqmbpjeoIwCcy
+	 nXLZF7dfi38MpRGd8U1PnuBb7X6pGyzslymzNQJgAiwjZCkCr0l6RU7YEs9iXdzYzL
+	 yq46/LNg37b2Q==
+Date: Wed, 30 Dec 2026 09:09:16 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
+Subject: Re: [PATCH v5 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+Message-ID: <20261230-thick-aardwolf-of-attraction-fde4c3@quoll>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -68,22 +73,53 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
 
-Hi!
+On Wed, Dec 30, 2026 at 11:42:37AM +0530, Jayant Shekhar wrote:
+> Add a binding for the Qualcomm DCP VirtIO display function.
+> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
+> indices, and connections to the external display chain. Firmware-owned
+> display resources and internal paths are discovered at runtime.
+> 
+> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> ---
+>  .../bindings/display/msm/qcom,dcp-power.yaml       |  96 +++++++++++
+>  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 177 +++++++++++++++++++++
+>  2 files changed, 273 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> new file mode 100644
+> index 000000000000..4d827d39c711
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> @@ -0,0 +1,96 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-power.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Display Co-Processor (DCP) host interface
+> +
+> +maintainers:
+> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> +
+> +description: |
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Do not need '|' unless you need to preserve formatting.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
+> +  subsystem. Its host interface comprises a VirtIO-MMIO register window and an
+> +  IPCC mailbox channel with an interrupt for notification signaling.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,dcp-power
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+As discussed some time ago, you need SoC specific compatibles. Only.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Best regards,
+Krzysztof
+
