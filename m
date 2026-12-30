@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.177.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661422;
-	b=FJ57Cvio2JNte2qjFObum+c2WS8A/o0tUNENerHkeW9A7b7S5osyntdWvtyIU3gFPZ0Y
-	 e1/mLEBiI2avMEvXCgw7K4aFFf+Octj2AWrQ9sySuGQHSdWYfxtB4+/pCjsnVxkgiJ9BX
-	 6VCJW6HRvUXtEY6yPvM3tXEjFmEUXFqR4RJq39pYGvEOGFkWNmARb7xPcbun3uK2FNDB0
-	 VD+8s3junchyrpMWKQxRHRUN0E1dOO9j9dQldlsNn2/CfCK9nspO8DGY1rriArEYknVL5
-	 +68bIsj2/sbpmPo8hhduPtoB7H5+kUyGR0QtL8RPRD+sQ3jYnu5FomVXV/Z2LjFhVoA==
+	t=1798661794;
+	b=nbR/ZULL2gfVqhLXCxFqJCFCFxXOt5G6ay2tcWHSKgDiwDEPLA3BT4TV3/mTYlua+DvD
+	 NPmvCK536M98csy1ZB54gv6O3Bs5+p5tVrx3Ie+6U2gD9/GvvuezStpWXe13U1Kzx8NES
+	 GW/KECp8aWUM+qaS9da6IbJi9/q+mdpDpC1RV6CPILXgQOmO5IkbI271H+DY7RwUySzqf
+	 z0aRYChsqfosnKycuIAg4N+m+HwSqM2N9rscXj1mW48yZwq+OGD32Tjv7YUXv5tLhDd7b
+	 U6u6iC1InroYxQmrdI5mA5g3Mb/RhHVow316j9KwVYjvQjBHCdmO8CjeDlcYAEn5G0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661422;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID;
-	bh=k6APlIZ4GKML3M9GlVToj+wUuiH3TD8AGWCaPG3c2sY=;
-	b=cvkRozAm3iYCfCirgAEjFntU7BtgLdNcR7SwXtOdpSsma7LxWkiwRw0njcc8Q3MeYhzo
-	 W22hCW1Wog6XUce//LBMXu/HRXbYeePt7bL06wBXxgLsf1iYwK0KnPKb6c/VRX1whMA00
-	 owGWx451V9nyLndMYxvuMz7I6430HnoxWIkvL6r7vFQqJKdjKFu8knPuxiJFOOupsq8QQ
-	 p91c935nkyTHx7wr/2LQNnjZRxpDgFU6QW7wxVluSX3G4oOkAolknW3JuVTzn+jvUvfKc
-	 o3v1w+2ulcnlKRwqK3FZbeIbvSpJhDzuv2NprkqwNsbe9nrJAYL5rYc7Kl9/zF/EkNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661794;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qY5UkJ+00OnNbf5ye7kOGUfHy1bIhiU8foh15zNoRRo=;
+	b=zDDYcvWwLxEgmsMIE276Z10hjpEWuRoveIR9EtedDnj2+1xUD/mitw+nvsgpNQ8FTRcp
+	 OWJ1ZLFl9F5ZaT3kfpQ1u/GjIa7ukp4sb4CfGaosvsMzl81gj8otRFv0N7vBNlSA1zSR7
+	 C3CWw7F4z/jEsmQNsFmAD96nBmQHVHjD9ZG8pTsMeo+OSjfwsiOmCvCc/w6hQgDYVUHn7
+	 BuKFSdMVIcP7xhzVV+Y5On1k76mfaX3C+YmJtzeeS6qvrgiGskyBm92sTIqQ5CQYOqCZb
+	 QyYwba0ErtQbsWppeWt2S9C6vyEZZeUnzN+rvxdwDw7WlXEsyBwbLZcFHpLZ9J/OPaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=dXfbRfZW;
-	arc=none smtp.remote-ip=205.220.177.32
-Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKmfKtkS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E01606A31F
-	for <virtualization@lists.linux.dev>; Wed, 30 Dec 2026 20:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E01606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18785606A31F;
+	Wed, 30 Dec 2026 20:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=dXfbRfZW
-Received: from pps.filterd (m0246632.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUC51xV3896356;
-	Wed, 30 Dec 2026 20:10:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=corp-2026-11-19; bh=k6APlIZ4GKML3M9GlVToj+wUuiH3T
-	D8AGWCaPG3c2sY=; b=dXfbRfZWhW2vQUFtcVt3Czo5R8CnrJMAXOA2LMAoUkVav
-	iNoD7c9CkRHwt+8MiuN8ENa1aiufl67w4WSqoxUsymaOSHW485ISB+883p71hy1E
-	qVCeI0ISpuVKaXddh08lK+8qgCeZGSizuKjewcmlj0SUm+xwp6iCVZpjTAHDietJ
-	KSbdytW/f02jfZGkjb6YVvhS3PPT3n8CFvXkttDIaSSTdU5ckuIwyMGDuMhsZmDB
-	5T6cgYsSnFXbI38KVR8jEtLsdyKSbTf3/e6tJoi2AnODybUUp11CxkezMg8aHhAy
-	RDwBzqqbrAPKXoyGJe8G3G1wMvcPOyzoQsCqDdlwQ==
-Received: from phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta01.appoci.oracle.com [138.1.114.2])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt56rm0cd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 30 Dec 2026 20:10:06 +0000 (GMT)
-Received: from pps.filterd (phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIvH2H1656968;
-	Wed, 30 Dec 2026 20:10:06 GMT
-Received: from ca-dev112.us.oracle.com (ca-dev112.us.oracle.com [10.129.136.47])
-	by phxpaimrmta01.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTP id 4jw4ysuwd1-1;
-	Wed, 30 Dec 2026 20:10:05 +0000 (GMT)
-From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-To: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
-        xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        graalfs@linux.vnet.ibm.com, rusty@rustcorp.com.au,
-        netdev@vger.kernel.org, virtualization@lists.linux.dev
-Cc: harshit.m.mogalapalli@oracle.com
-Subject: [PATCH net] virtio_net: check for control command completion
-Date: Wed, 30 Dec 2026 12:10:04 -0800
-Message-ID: <20261230201004.2705650-1-harshit.m.mogalapalli@oracle.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKmfKtkS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A19A61F000DA;
+	Wed, 30 Dec 2026 20:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798661793;
+	bh=qY5UkJ+00OnNbf5ye7kOGUfHy1bIhiU8foh15zNoRRo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iKmfKtkSRjGuee1KvzQWqMrmtT5Nf82lHY9bAupvj2UxbBffAvHTLsPjZU23kbdIl
+	 zi8YE00jXDBfs2C2i1P8K4jgtfITOuvduR/gNpCZIxcbGKNcf3E3BguD/RsKDerLtb
+	 J7UZmRPPFdg/27vERuZIqKxZclV/+nie5e2pNATWwcZXQWFEnpncnx5B5zny8pCNtI
+	 1rRZATjBENknu90STqYSUxCIR6Zu3aSENiumvtECvlZrs+1Z45R8oxS+ysICEpgMEc
+	 fRs1q01KvASxZrfgZBPaYaXULaMpKtgE6fyXE2AaNCLiEJC2H0TqKoxZZcHm9E16+n
+	 mg5oiDLZ7DR2g==
+Date: Wed, 30 Dec 2026 12:16:32 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "Jiaming Fan" <fan.jiaming@hotmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang"
+ <jasowangio@gmail.com>, "Eugenio =?UTF-8?B?UMOpcmV6?="
+ <eperezma@redhat.com>, "Paolo Abeni" <pabeni@redhat.com>, "Haishuang Yan"
+ <yanhaishuang@cmss.chinamobile.com>, <netdev@vger.kernel.org>,
+ <virtualization@lists.linux.dev>
+Subject: Re: [PATCH net v3] virtio_net: fix teardown and queue access after
+ a failed restore
+Message-ID: <20261230121632.6bdd9c58@kernel.org>
+In-Reply-To: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+References: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -78,79 +62,55 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_04,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- lowpriorityscore=0 mlxlogscore=999 malwarescore=0 mlxscore=0 spamscore=0
- suspectscore=0 bulkscore=0 adultscore=0 phishscore=0 classifier=spam adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300078
-X-Proofpoint-ORIG-GUID: 6kheXDMmN-mu1xWrQxkHUcBq9xjcafB1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3OCBTYWx0ZWRfXx/nWgOYb4C4d
- 6ibhR4/6x8U8vaYzlU9Ptf0/0fl6Wo+nwRJJOmh0vQPNd4LAGfG1HCZPe7lytjuGo8mZW+wtnvt
- BQOLOYNoSZdg+aFgV39F5oFT+SNUYZcH9u0o6G4WhKkL8Wul5RxSVXs34rPfZlyC6R5piWJqpqv
- mq/FPMdls5GRUza4EeUx2Zkte3dEM5VcJzsawT0YTtWhGBnomTKAQ1BIP4AWpBDWsH91rnuPKIi
- LuxptgFExEmCpNENd/IpjMhiBHAi0qPjXna5sL3TEuLYz+lnTZxyX/XncVe+mON21j5kmy5sTPb
- V1ml/rfXkgpNWPl90d9zTpV8woo3mLfRgyxlDlTPijO8y8JeeANpknVfmbqSAF9Ho3EijCdyHJm
- O0VaJJ8/wewzqS7qEFR8AQ8d70xi6HWz69HL2a/tQc2nSddteERN5fjSFKHNYIihI96JQEo73/o
- u+2UwJ/UgMh+DVFEWFw==
-X-Authority-Analysis: v=2.4 cv=D7DSufRj c=1 sm=1 tr=0 ts=6b35651f cx=c_pps
- a=XiAAW1AwiKB2Y8Wsi+sD2Q==:117 a=XiAAW1AwiKB2Y8Wsi+sD2Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=3I1J8UUJPc9JN9BFgKH3:22 a=yPCof4ZbAAAA:8 a=v-ADtSzn1Uiw9GdDaPMA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3OCBTYWx0ZWRfX2UZncDh0ynuH
- DvD0KjoXH8WgMygaicRssE6b3cnL7dL6iHvIPo2UqP+i5e6tyFqf1Fwa0WRreimaPL/y9PzSOkx
- kw3tinY1sgl2zfMYZCUEkXGWTpklw6HjuGU/c78MPmGVA8olMiws
-X-Proofpoint-GUID: 6kheXDMmN-mu1xWrQxkHUcBq9xjcafB1
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-If the control virtqueue breaks before virtqueue_get_buf() returns the
-command buffer, an OK status can make the driver report success before
-the command completes.
+On Sun, 27 Dec 2026 06:12:37 +0000 Jiaming Fan wrote:
+> On suspend, freeze tears down the queues. If restore then fails, the
+> queues are gone but the driver does not know it. Reading the stats later
+> uses the freed queues (use-after-free), and unbinding the driver does
+> the teardown a second time (oops).
+> 
+> freeze sets the detached flag on the netdev, and it stays set until
+> restore succeeds. So use that flag: if it is set, do not touch the
+> queues.
+> 
+> Open and attach must be atomic, so do both under RTNL. Otherwise close
+> can run after open but before attach. It still sees a detached netdev,
+> so it does nothing, and NAPI stays enabled on a netdev that is down.
+> 
+> Found by an AI code review agent while looking at the virtio_console fix
+> for the same failure [1]. Reproduced in QEMU by injecting an allocation
+> failure with failslab; the kernel was not modified. The reproducer
+> passes with the fix. The kernel selftests were not run.
 
-Require a returned buffer before accepting VIRTIO_NET_OK.
+Maybe this is correct but I think we should step back and first ask what
+state we want to leave the device in after failed resume.
+My intuition is that we should unregister or at least close the dead
+netdev?
 
-Sashiko found this while reviewing somehthing else and OpenAI codex is
-used for crafting the fix and testing it. The failure has not been
-seen on a real device. With mocked virtqueue operations, a broken
-queue with no returned buffer and an OK status now returns failure.
+> @@ -5830,17 +5857,24 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+>  
+>  	virtio_device_ready(vdev);
+>  
+> +	rtnl_lock();
+>  	if (netif_running(vi->dev)) {
+> -		rtnl_lock();
+>  		err = virtnet_open(vi->dev);
+> -		rtnl_unlock();
+> -		if (err)
+> +		if (err) {
+> +			rtnl_unlock();
+>  			goto err_destroy_pools;
+> +		}
+> +	} else {
+> +		/* The device may have been closed while detached, leaving the
+> +		 * queues stopped by detach. Attach only wakes a running device.
+> +		 */
+> +		netif_tx_start_all_queues(vi->dev);
 
-Fixes: 047b9b94951d ("virtio_net: verify if queue is broken after virtqueue_get_buf()")
-Signed-off-by: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
----
- drivers/net/virtio_net.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 5eef2c315963..294206e5d725 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -3612,6 +3612,7 @@ static bool virtnet_send_command_reply(struct virtnet_info *vi, u8 class, u8 cmd
- {
- 	struct scatterlist *sgs[5], hdr, stat;
- 	u32 out_num = 0, tmp, in_num = 0;
-+	void *token = NULL;
- 	bool ok;
- 	int ret;
- 
-@@ -3651,14 +3652,14 @@ static bool virtnet_send_command_reply(struct virtnet_info *vi, u8 class, u8 cmd
- 	/* Spin for a response, the kick causes an ioport write, trapping
- 	 * into the hypervisor, so the request should be handled immediately.
- 	 */
--	while (!virtqueue_get_buf(vi->cvq, &tmp) &&
-+	while (!(token = virtqueue_get_buf(vi->cvq, &tmp)) &&
- 	       !virtqueue_is_broken(vi->cvq)) {
- 		cond_resched();
- 		cpu_relax();
- 	}
- 
- unlock:
--	ok = vi->ctrl->status == VIRTIO_NET_OK;
-+	ok = token && vi->ctrl->status == VIRTIO_NET_OK;
- 	mutex_unlock(&vi->cvq_lock);
- 	return ok;
- }
+We are starting queues on a device which is not open?
+The comment you(r LLM) added is impenetrable to my human mind.
+It should explain why you're starting queues on a closed device.
 -- 
-2.55.0
-
+pw-bot: cr
