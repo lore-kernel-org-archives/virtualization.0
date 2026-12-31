@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676986;
-	b=dVZZnEfthiBJ5bhk3XvDg7OHYJgTx/raGHEXpSHFTALsLvSUCt5FAN5rPL++23AY8Mw/
-	 emescjbCVqejv76ZWTopdbL++bYRO75ggTR0lQbNZg+4X6D/cVYXraksmIV2fE1pivs/J
-	 iMsIL6hU3bK6Gizz9ouwXSGF5kMj2Oex62P4BvuA6KxAW16JbSv9lekUfKIP7MLH2ZbvX
-	 0luhR147u+oRMgVMr2oiJY5k4JMlzu7E9JXp09rcf4XfFIsqfJiEPs6tbSbI/K2fJqiTp
-	 3T0nNzh81zC0hu/I6oIZUYgnToNt07NO+Yk3jPOxSHX8GiRnZ8uf7Z+hserxUNKSLFw==
+	t=1798682635;
+	b=XjmPvJqFg0wujS+4U5YpLx5gh66+H8YWGCIPrzvxy5Jr8p24OUSpMQzJbpl7d8j6nF8K
+	 tT1/2d+Sd8qzpJTwUzt80n4ueGC+UuMBiwU2QFzBZg2q7McuHLFCRso0CUQN2x5vm/puj
+	 LFj8hL2Bt/fuahBiUMPwrSsJPSdZDtP7EEOpYcss+k6T2hmOov9nDDY8NNaTCqWXncbKl
+	 D+9vE9UyUZ22HK4jfVX+/2TbQB4ltP4YemoY4Gd7Fhpzhl4PEnr9oaNHs7r1PK+V0IG03
+	 mV8MjG/lzSOXfkqOUGI2BciUD0iPBGZhVg9C8ttV9G4qVz8RKlV3MG56XSd1HvH9wvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676986;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=C5NSvOhPQZbU2uorLicsTYGcTk1WcCI4BzciXq67270=;
-	b=ys4j9ZqVr5qpPu2hdw20qg9oQe8WgX7p+Zqta6KUzzobIccZ5ZyL90yeKubyN9dIaJHc
-	 /I9Le8HN+iuxhjvNg0A0p8xJSIitrS9T5nUx3SutO5l08mGJcvsf5Wr6hNhtpZgv/+VBv
-	 yImMVMbVwatqRL0D+HNlxgfmfhMzZP6pDSZzH8DX5efG/EZAV+bpK9uVgFE2E6oeKiaZy
-	 pVMzpb44itcioWUtdb3QJQA9cw8PqH0SQCYrOAUzaLEnJaNi75GJfFom3R81mQ6b6/aZ4
-	 BS5CTsav7tY5DJmM2D6tiR2pEN4lS/CqaUN8xG5SuWC7tm9GtwkSMUdr6jcJwo++NpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682635;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dmohTWPLlfHE+7vDICzNVlxd1mS0GUgrhZu6XpRqVp4=;
+	b=GI6X8KjhZ4sEupNNE4uZnBrne1GDZsGuOtl7u75KoNEQvseQFS6tPx/G+6JwrynAUHjN
+	 p1gA7Z1sqPOi/7nyMiYyAHRs8KOh9FUmBF1EEW4/N3eXgs3g214OrxT5tSuKbCKY2t/Cj
+	 bjJzaQCq29Wi65aBVRgV/ultBx91n6RHP/G0Iet50w4DIMT7R77YpWvBjBlIKTojadqqs
+	 ht6Ht8fsS4ieAtdkqoeFZbiJo8Kf9bXTgXIY51dJ5mddpjMapzG5MjfwURnHKHF/g53Na
+	 K33Z9LqUHC4oCgKWY5iHX38dCU1ea3kwwojVEW1XDNjyLVYiNBPFtgm0V6hN8y3jYmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOFzFN1z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ozYxXVOv;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560F6606A31F;
-	Thu, 31 Dec 2026 00:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4C7606A31F
+	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 02:03:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A4C7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOFzFN1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241E51F000DA;
-	Thu, 31 Dec 2026 00:29:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798676986;
-	bh=C5NSvOhPQZbU2uorLicsTYGcTk1WcCI4BzciXq67270=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eOFzFN1zKS4rg9ZUshp8eRzrdbDrjmSqvmthJDDAD1JHFhe9tQpWxWSvDAscktkYs
-	 RC0V7nIr2Os/+0rWBMgktiPn26g1i3pGe5tyJajcufyY2yH5ERLJveFxkm2ktQVeb/
-	 bsVpQboU+AMEqaXK37x3uWEyNMiljDJNgbs2cxAoFJq8AYhDDG82zVEUsi2Nil9mPm
-	 yY6suZRaIpYSy+amLerr+/E7Mw0JqydceRjk9iyhFOiKzu3lgrLeNcFoP623yYE7sI
-	 pug2yCQHroitvfT7L0JwYuI34c8C4EDUmfmgUsmsfVY7gJBFDrbLCWxIjeZ98Idwff
-	 xIIKR20hBljWg==
-Subject:
- Re: [PATCH net v6 2/3] virtio_net: restore the VLAN filter table on resume
-From: netdev-bot+sashiko@kernel.org
-To: yanhaishuang@cmss.chinamobile.com
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
- eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, kees@kernel.org,
- fan.jiaming@hotmail.com, virtualization@lists.linux.dev, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 00:29:44 +0000
-Message-ID: <179867698472.2435140.14963090288946814017@kernel.org>
-In-Reply-To: <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
-References: <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ozYxXVOv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dm
+	ohTWPLlfHE+7vDICzNVlxd1mS0GUgrhZu6XpRqVp4=; b=ozYxXVOvgN+DgynGex
+	P5ixF36ifrpRpPWhn87PR90JiC+M3FI0MI+KMdf+d4OntcAowQ4weQIsTjRuC130
+	AiNtYhawC2KArmehLmuVPaDh1DrisOmrzJ9K/i8eKiLbTXZyIWJa+bOQ88SQFxfw
+	wn0h1/M3c7bUHsbqMiGe62Pyc=
+Received: from shaos-yushu.wingtecher.com (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgAncDPztzVrzLB8PA--.9319S2;
+	Thu, 31 Dec 2026 10:03:32 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: amit@kernel.org
+Cc: arnd@arndb.de,
+	gregkh@linuxfoundation.org,
+	virtualization@lists.linux.dev
+Subject: [PATCH] virtio_console: bound port name copy to received bytes
+Date: Thu, 31 Dec 2026 02:03:31 +0000
+Message-Id: <20261231020331.1225602-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -67,253 +60,66 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgAncDPztzVrzLB8PA--.9319S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4DWF4rCF1Dur1kJw4kCrg_yoW8Kw18pF
+	WqyFnIyFZrJF43Xa4kAr1DWw4fZws2kF13taykX3sY93WagFn7ta4jva4rWayUAry0yryY
+	yFWktw4IkFnrAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbVyxUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxRTYWs1t-RJpwAA3a
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+VIRTIO_CONSOLE_PORT_NAME is followed by the UTF-8 name without a NUL
+terminator (Virtio 1.4, 5.3.6.2). When a name fills the page-sized
+control buffer, handle_control_message() adds one to the received payload
+length and passes that value to strscpy(). Since the payload is not
+terminated, strscpy() reads one byte past the allocation.
 
-Critical: 0 · High: 0 (1) · Medium: 1 (2) · Low: 1
+Reject control messages shorter than the control header before subtracting
+its size, then duplicate exactly the received name bytes with kmemdup_nul().
+This gives the stored name its terminator without reading beyond the
+received payload.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: c7109c72ab92 ("virtio_console: Use strscpy() to instead of strncpy()")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: x86_64 KASAN `make O=/tmp/virtio-console-fixed-build-20261227 -j8 bzImage`; QEMU 4.2.1 with a 4088-byte port name. The baseline reports a one-byte slab overread; the patched kernel boots and powers off without a KASAN report.
+Reproduction: https://gist.github.com/shaos26/00cbc820cd7d5002efff63f3e5410aeb
 
-New issues:
-- [Medium] A VLAN ID deleted while the device is detached stays set in
-  vi->active_vlans, and virtnet_restore_vlans() programs it back into…
-- [Low] virtio_net: virtnet_restore_vlans() under-reports or skips
-  broken-cvq warning
+ drivers/char/virtio_console.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but if
-  virtnet_restore() fails, a later unbind, hot-unplug or module unload…
-- [Medium] This problem wasn't introduced by this patch, but the restore
-  path does not reapply the guest offload setting after the device reset.
-- [Medium] This problem wasn't introduced by this patch, but global
-  interrupt coalescing values set with ethtool are not sent to the…
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index 69046ae583ba..439a5c002b62 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -1586,6 +1586,9 @@ static void handle_control_message(struct virtio_device *vdev,
+ 	size_t name_size;
+ 	int err;
+ 
++	if (buf->offset > buf->len || buf->len - buf->offset < sizeof(*cpkt))
++		return;
++
+ 	cpkt = (struct virtio_console_control *)(buf->buf + buf->offset);
+ 
+ 	port = find_port_by_id(portdev, virtio32_to_cpu(vdev, cpkt->id));
+@@ -1683,16 +1686,15 @@ static void handle_control_message(struct virtio_device *vdev,
+ 		 * Skip the size of the header and the cpkt to get the size
+ 		 * of the name that was sent
+ 		 */
+-		name_size = buf->len - buf->offset - sizeof(*cpkt) + 1;
++		name_size = buf->len - buf->offset - sizeof(*cpkt);
+ 
+-		port->name = kmalloc(name_size, GFP_KERNEL);
++		port->name = kmemdup_nul(buf->buf + buf->offset + sizeof(*cpkt),
++					 name_size, GFP_KERNEL);
+ 		if (!port->name) {
+ 			dev_err(port->dev,
+ 				"Not enough space to store port name\n");
+ 			break;
+ 		}
+-		strscpy(port->name, buf->buf + buf->offset + sizeof(*cpkt),
+-			name_size);
+ 
+ 		/*
+ 		 * Since we only have one sysfs attribute, 'name',
 
---
-
-virtio_net: restore the VLAN filter table on resume
-
-Suspend resets the device and empties its VLAN filter table, so tagged
-packets are dropped after resume once promiscuous mode is off. This patch
-tracks the VLAN IDs added through ndo_vlan_rx_add_vid() in a bitmap and sends
-them to the device again from virtnet_restore_up().
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 1fab45cd8c5d1..091e26caaee88 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -4008,6 +4012,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
->  	__virtio16 *_vid __free(kfree) = NULL;
->  	struct scatterlist sg;
->  
-> +	clear_bit(vid, vi->active_vlans);
-> +
->  	_vid = kzalloc_obj(*_vid);
->  	if (!_vid)
->  		return -ENOMEM;
-
-[ ... ]
-
-> @@ -5839,6 +5875,9 @@ static int virtnet_restore_up(struct virtio_device *vdev)
->  
->  	virtio_device_ready(vdev);
->  
-> +	/* The device is detached, so active_vlans can't change */
-> +	virtnet_restore_vlans(vi);
-> +
-
-[Severity: Medium]
-Can this program a VLAN ID back into the device after the stack has already
-deleted it?
-
-The bitmap can't change while the device is detached, but the set of VLANs
-the stack wants still can. Between netif_device_detach() in
-virtnet_freeze_down() and netif_device_attach() in virtnet_restore_up(), the
-VLAN core skips the driver callback:
-
-net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
-    ...
-	if (netif_device_present(dev))
-		return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, vid);
-	else
-		return -ENODEV;
-}
-
-so the clear_bit() in virtnet_vlan_rx_kill_vid() never runs. The core entry
-is dropped anyway:
-
-net/8021q/vlan_core.c:__vlan_vid_del() {
-    ...
-	err = vlan_kill_rx_filter_info(dev, proto, vid);
-	if (err && dev->reg_state != NETREG_UNREGISTERING)
-		netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, vid);
-
-	list_del(&vid_info->list);
-	kfree(vid_info);
-    ...
-}
-
-Frozen user tasks don't seem to prevent such a deletion. If a VLAN device was
-moved into a namespace whose last reference was dropped just before suspend,
-the cleanup runs from netns_wq, which is not freezable:
-
-default_device_exit_batch()
-  unregister_vlan_dev()
-    vlan_vid_del(real_dev, ...)
-
-On resume, virtnet_restore_vlans() then sends VIRTIO_NET_CTRL_VLAN_ADD for the
-stale ID, and no VIRTIO_NET_CTRL_VLAN_DEL follows. The device keeps accepting
-that VLAN until the ID is added and removed again or the driver is re-probed,
-and the stale ID is replayed on every later suspend cycle.
-
-Would it work to drop the bits that are no longer in the core VLAN list before
-replaying them, in the same RTNL section that re-attaches the device?
-
->  	rtnl_lock();
->  
->  	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what happens on device removal
-if virtnet_restore() in drivers/net/virtio_net.c fails?
-
-virtnet_freeze() has already removed the CPU hotplug instances and deleted the
-virtqueues. If virtnet_restore_up() or virtnet_cpu_notif_add() then returns an
-error, for example on an allocation failure, virtio_device_restore_priv() in
-drivers/virtio/virtio.c only sets VIRTIO_CONFIG_S_FAILED and leaves the driver
-bound.
-
-A later unbind, hot-unplug or module unload still calls virtnet_remove(),
-which repeats the teardown:
-
-virtio_dev_remove()
-  virtnet_remove()
-    virtnet_cpu_notif_remove()
-      __cpuhp_state_remove_instance()
-        hlist_del(node)
-
-Doesn't this hlist_del() run on a node that the first removal already
-poisoned, and oops with cpus_read_lock() and cpuhp_state_mutex held?
-
-If execution got past that, remove_vq_common()->free_unused_bufs() would use
-the freed virtqueues. As of this commit, vi->rq, vi->sq and vi->ctrl were also
-freed by virtnet_free_queues() during freeze and could be freed again.
-
-The later patch in this series, "virtio_net: keep the XDP program across
-suspend", keeps the queue arrays allocated, which removes the double free of
-the arrays. The second hlist_del() and the stale virtqueue pointers remain.
-
-[Severity: Medium]
-This is a pre-existing issue, but should virtnet_restore_up() in
-drivers/net/virtio_net.c also reapply the guest offload setting here?
-
-The reset and feature negotiation turn all negotiated guest offloads back on.
-If rx-gro-hw was turned off before suspend with:
-
-    ethtool -K <dev> rx-gro-hw off
-
-then virtnet_set_features() sent the reduced mask and saved it in
-vi->guest_offloads, but neither virtnet_restore_up() nor virtnet_restore()
-sends it again. After resume, can the device coalesce packets while the
-feature still reads as off?
-
-The XDP case has the same cause and is fixed by the later patch in this
-series, "virtio_net: keep the XDP program across suspend". That patch only
-calls virtnet_set_guest_offloads() when vi->xdp_enabled is set, so the
-rx-gro-hw case remains at the end of the series.
-
-[Severity: Medium]
-This is also a pre-existing issue, but are the global interrupt coalescing
-values lost across the same reset?
-
-Values set with ethtool -C are sent by virtnet_send_notf_coal_cmds() in
-drivers/net/virtio_net.c and cached in vi->intr_coal_tx and vi->intr_coal_rx.
-Those commands are only sent from the ethtool path, so neither
-virtnet_restore_up() nor virtnet_restore() programs them again.
-
-After resume, ethtool -c still returns the cached values:
-
-	ec->rx_coalesce_usecs = vi->intr_coal_rx.max_usecs;
-	ec->tx_coalesce_usecs = vi->intr_coal_tx.max_usecs;
-
-while the device runs with its reset defaults. The global values are still not
-restored at the end of the series.
-
-[ ... ]
-
-> @@ -5824,6 +5830,36 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
->  
->  static int init_vqs(struct virtnet_info *vi);
->  
-> +static void virtnet_restore_vlans(struct virtnet_info *vi)
-> +{
-> +	unsigned int vid, failed = 0;
-> +	struct scatterlist sg;
-> +	__virtio16 *_vid;
-> +
-> +	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
-> +		return;
-> +
-> +	_vid = kzalloc_obj(*_vid);
-> +	if (!_vid) {
-> +		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
-> +		return;
-> +	}
-> +	sg_init_one(&sg, _vid, sizeof(*_vid));
-> +
-> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-> +		*_vid = cpu_to_virtio16(vi->vdev, vid);
-> +		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
-> +					  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
-> +			failed++;
-> +		if (virtqueue_is_broken(vi->cvq))
-> +			break;
-> +	}
-> +	kfree(_vid);
-> +
-> +	if (failed)
-> +		netdev_warn(vi->dev, "Failed to restore %u VLAN IDs\n", failed);
-> +}
-> +
->  static int virtnet_restore_up(struct virtio_device *vdev)
->  {
->  	struct virtnet_info *vi = vdev->priv;
-
-[Severity: Low]
-This is a minor point, but can this early exit make the warning below
-misleading when the control virtqueue breaks partway through the loop?
-
-The break leaves the loop without counting the VLAN IDs that were never
-sent. If several IDs are set in vi->active_vlans and vi->cvq breaks on
-the first command, virtnet_send_command() returns false, failed becomes
-1, and virtnet_restore_vlans() logs "Failed to restore 1 VLAN IDs" even
-though none of them were restored.
-
-The warning can also be missing altogether. The return value of
-virtnet_send_command_reply() depends only on the status written by the
-device:
-
-	ok = vi->ctrl->status == VIRTIO_NET_OK;
-
-If a command completes with VIRTIO_NET_OK and vi->cvq is then marked
-broken before the virtqueue_is_broken() check here, for example on a
-surprise removal, the loop stops with failed still at 0. The remaining
-IDs are skipped and nothing is logged.
-
-The control virtqueue is already unusable at that point, so only the
-diagnostics are affected, but the message would point whoever is
-debugging dropped tagged packets after resume in the wrong direction.
-
-Would it make sense to include the skipped IDs in the count, or to print
-a separate message saying that the restore was aborted because the
-control virtqueue is broken?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227022852.12286-1-yanhaishuang%40cmss.chinamobile.com
