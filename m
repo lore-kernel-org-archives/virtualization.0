@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683038;
-	b=fLHTYCJp5ivYcrGcdS64RHzrMnC/qIt5WVDY/8jJgfx/sdJJAAX/NSswAAhVf8K14idI
-	 YXvE6F67Mj9EEggvu8xT47kwHiTKB+oVWC82cQ+EtKXec5WUyTHUd699vQNnK4iBVSG5U
-	 Fj4Zd9i5jvsCtVV60nsEhJ2aCdSAZUesJP5ibFxm/I4GBTfwkkTfcs3pDmpdgI/OpHr5V
-	 IfYQlYqaipKLClLLvYNZXkVAa0q14Nrg7vyKl301i7N/9bH4s1+jXdSeuL6xR3pWRBSNO
-	 2ZVaJSfLnmRPu1HfzehkopCRyst90TVv2jve0+082H3U0U19UVNHvmT0pKNzFeZRklw==
+	t=1798683823;
+	b=tLJ5wNb5gMW1DspewMUW5KdnhboIrs71fZY6iVu/8iq/BXRCg35hrIR7v+i/C+b9Z5bA
+	 WyuPLyIySggKoitvM7b93Hj23ffLeeI+E3DWqUR4AL7AJGWSByYVcPsjNXQW/fftYV15A
+	 xtrNh+9AGcJUDIR58/+qjcQlEWITswmngIS8uE9q4nMTSiEMOQDNM1SsMwtmKptrB3ADF
+	 jmABGO0IMGqcYZj0SO2kZGVyvKzzWHmLaIzMGsy1ayUyZ4S+R4GVmv/0lHU5d2cP7dAqC
+	 vpwM+zCMCzF71ld/rH8e2387dbV+Zl/qk6B0p0bqebJ6PvY6MwYjXbUKVBiHSWs2LLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683038;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pNXNSdgRb7SeKpzmtiUjnNLHU//G6IR0VXRichEiLw4=;
-	b=eTovCYv91swXKPUD82Twf/YZrXuDuAAYtx5zJK0ueDyVwOHNTCd550od0UQP3WdiajBn
-	 eHWhWTa3SkMim+Lp44XHpZYcD4POz7zOvdKj4u4W+pOiy1IvlH3HAIppIRSbws14T60/O
-	 6eod8aTUYv+C/frJcUB34kP+R89SrvFBWJHImFRgSZYEEEpbUL9iTDTXRU2aFFTyc1izr
-	 eGE66n2GLG853fSj4HcrhxXhdA3e15XlUomlkfhyBHDvP7OrWnYKMJtnLtzxsintIUUyS
-	 KnWea7UVwRo87UMqpjTO4EO6SjQj+A117LZ0jVtRlslZLhkBtvLVlDXCCLmCh4du/YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683823;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nlM5Ld4TgVpT13sRB2SubuVEKDo7s+ynwU/1ypldQlA=;
+	b=rqrLtSCYGLGmbsFGl37qqiJJjTGBtMBMRgO+6U0BkmyLtASac8itpP2TzPgPnC0+KygZ
+	 jplJHwYcoNTI6t3zjKiHnVSCwadgTnlO+yFPZMIoBoQ8L3itZG1ZVMKo50sucq4SJZi5Q
+	 DFkcl5xcdUuyqnBraXsUNZVzNpSuz2KtVaa+DBQBWXQOTmeyNkCctHCBPu5I7rqw6LqpT
+	 n1hK5f/B1MQrQyfat+LE3dQ5+CW7HjeMvWAJQakUALScwCahPdzRG/CsSIDz2DILHksm3
+	 YI4q7l/A7CgIoG99b+EX1bWXF+UKjmHdVU0O0mpe6xb8MrMwpBUx+zCbbUHhq4rF6Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P41vIV/h";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272B2606A31F
-	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 02:10:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41vIV/h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0FCD1F000DA;
-	Thu, 31 Dec 2026 02:10:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798683038;
-	bh=pNXNSdgRb7SeKpzmtiUjnNLHU//G6IR0VXRichEiLw4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P41vIV/h5bapkPTgRSYHGkSy17i2vhdCzJWBQHeHbs6xxyZoBAE6LsC1Jcbgf7QBg
-	 Qfk32dY8ojfYQXS4MHn51Jf8sW1N6359mCjVOmfwNF0Ba0Nkq1+n9woNQ0QcCr7TUo
-	 zShj/Nm4Vlibss5ku1Q0X30o1Z4p/IQB53at//SSvjK3vaFrh4p4idBUIl3zKRJyZk
-	 hWCNsl0dHzgT18P/KBpFG7K3m3MpuKHOJSLDOLmo3i1Vgso7qUwiJO21UaTBHwJ4U6
-	 JiaxTtHrqSFxflvj5CJ8/5OAMa6WSq/vcIM3czk8kBdsVSmWBpczZJI72CHpSTMe+l
-	 lYiMVEcMUnS0g==
-Message-ID: <sashiko-outbox-293483@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] virtio_console: bound port name copy to received bytes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20261231020331.1225602-1-shawnq1@163.com>
-References: <20261231020331.1225602-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96AE606A684
+	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 02:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96AE606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2e4e885004c111f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:765141ea-8538-49b4-9e57-d33a1d0ab5db,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:4f1e641ff271a49b5a207742318a379c,BulkI
+	D:nil,BulkQuantity:0,SF:102|136|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-
+	100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2e4e885004c111f29a56ed5b684f684d-20261231
+X-User: xiongweimin@kylinos.cn
+Received: from xwm-tianyi510pro-14imb.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <xiongweimin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 2040829109; Thu, 31 Dec 2026 10:23:35 +0800
+From: Xiong Weimin <xiongweimin@kylinos.cn>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev
+Subject: [PATCH net] virtio_net: reject unsupported adaptive RX coalescing
+Date: Thu, 31 Dec 2026 10:23:35 +0800
+Message-ID: <20261231022335.1439685-1-xiongweimin@kylinos.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,26 +70,37 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 02:10:37 +0000
+Content-Transfer-Encoding: 8bit
 
-> VIRTIO_CONSOLE_PORT_NAME is followed by the UTF-8 name without a NUL
-> terminator (Virtio 1.4, 5.3.6.2). When a name fills the page-sized
-> control buffer, handle_control_message() adds one to the received payload
-> length and passes that value to strscpy(). Since the payload is not
-> terminated, strscpy() reads one byte past the allocation.
->=20
-> Reject control messages shorter than the control header before subtracting
-> its size, then duplicate exactly the received name bytes with kmemdup_nul=
-().
-> This gives the stored name its terminator without reading beyond the
-> received payload.
->=20
-> Fixes: c7109c72ab92 ("virtio_console: Use strscpy() to instead of strncpy=
-()")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+On a vdpasim_net device, ethtool -C eth0 adaptive-rx on succeeds
+but ethtool -c eth0 still reports Adaptive RX as off. The same
+happens when setting adaptive RX on an individual queue.
 
-Sashiko has reviewed this patch and found no issues.
+Both setters use virtnet_coal_params_supported() when the
+corresponding notification coalescing feature was not negotiated.
+Reject adaptive RX in that fallback with -EOPNOTSUPP.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231020331.1225=
-602-1-shawnq1@163.com?part=3D1
+In a QEMU guest with vdpasim_net, both requests now report
+"Operation not supported", and adaptive-rx off still succeeds.
+
+Fixes: 6208799553a8 ("virtio-net: support rx netdim")
+
+Signed-off-by: Xiong Weimin <xiongweimin@kylinos.cn>
+---
+ drivers/net/virtio_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 5eef2c3159638d6870227bae887f005c4a2d34fd..ffba54f9e51ff4491c9bb4b84f282d796028c1e1 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -5432,7 +5432,8 @@ static int virtnet_coal_params_supported(struct ethtool_coalesce *ec)
+ 	/* usecs coalescing is supported only if VIRTIO_NET_F_NOTF_COAL
+ 	 * or VIRTIO_NET_F_VQ_NOTF_COAL feature is negotiated.
+ 	 */
+-	if (ec->rx_coalesce_usecs || ec->tx_coalesce_usecs)
++	if (ec->rx_coalesce_usecs || ec->tx_coalesce_usecs ||
++	    ec->use_adaptive_rx_coalesce)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (ec->tx_max_coalesced_frames > 1 ||
