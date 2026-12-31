@@ -1,59 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741207;
-	b=k2KH+nizUcXY2hViOAvmsiHdGJbrq0S56gynutpf5mV1LQkd74X2tSUOz7Ch9F8Re5Dc
-	 aHrjBGJMw70+ZfCaCMq+/Exv3TgVWqkdFOkA+XOoh5YtBxa7R0qhivNCJAp02TYMLQFM6
-	 VXxu/+4d/xMxyAokYitXyHYsMVt8/+clDXXeIesK/TgJ6mNfae9MkXGeZ+ia+v3tccJ/9
-	 36J2zWtmy1Fs9k8+Uz/VjzA+Kp3NNwDpB2wSfDHopmgwOZwcjpKKXj4WinR/OnlLJFkDt
-	 8CeMf+JFCEKvlraqUCvDnRsbAh9bfL8WkJ6HfSKdZ5QE8jN+sycFjE56w0Og6L6F3UA==
+	t=1798745413;
+	b=CIVK9z/dw6ZUpR10kBsnrwaJUXH0SjoPRP74LJY57qpxx3xyFKzCO68Qn2XmrBL8qu79
+	 Myt5+w7BdpyNa6bdx7E5UreRGqcOMIuBiOgtASsaoZQ5Xa7T37p9/oAyv431Tin6m/Sfw
+	 Br5XrjokapNBexMh6PWfAR6Of5AAAA3doNjtwrr4Gjmmp0LfZdfEfMv3BhCZk9LxdrJR1
+	 cEWEkE480kXNYamxySSN+kNzb+HKMraOcmnbTEHloQg1/Y6MMxeZt6HgK+fLME6B0HSje
+	 XzljmUVVvs71cbLd39o24PQWUnPovkqKQrmsT0gShEpMOs9W7LdKTqdqn9QxgaVar+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741207;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cYWrUXqohiVGt8if1y/GIUOtST911KZxezusBtt1RDA=;
-	b=aFM3w+QAT8FkOgP146IwsN/CiboZkqEZU6/FRaNDCNMaooUQbHMmzRbLmiLXctheeaQT
-	 J7TQCdRxg/+keGKRletO+fBQ3FYHYRJVSHVR1GbYfoQ+1ltADzuqeOa2PxH7z6+//tz1u
-	 9EQ+qk+oGsbCVqQ/hJrNQ9vpEY+Hu55X1GvINgPprf1lsiG31zObRed5OwzvAv1cuorGQ
-	 QYg0C8jdzQgrShmZbWbKTrjdLAYKJ3+FrZbKnePaMlOY5z1vWujj0O0SxZWUzfNT+w0wn
-	 B7rtWM/xYCyMYTsS4lGzapSDeQG+bp1bOCw2KHWqM5SH10PTctiau5flXySiLsAy2CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745413;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vV/W1Z4bZIs5jqyvzn1u+Xv/ZL/Vxi5y3rKomqtVdmU=;
+	b=jUR4AWgXBMsRBwSKI/91MP7n+9Y4BqGjg1Ax2z/S8clNNdRF+/Qglmj6S51i7k12u523
+	 +NlMg5skKybHZ/AN4hd001gIE3vB3AHigoeKgHuXltBDKj6qMzMN3acJGKGfNCHRuwSih
+	 uxjuDtMdwcuI33C6h7cZGnxBPeNl9WlhTK7B376HKH3wX3aGBI2PZqiCOuirOKG/pcbbh
+	 3UuAl4ArKbTnd+Bbt/ybpVXehmT6xKHNkwf5R7uHORtLHUZXDzehoLmB4y1kvaTGZU2Ih
+	 0MDZNhhdSFY8vEJPUpblw7xD/6n9+kH/l/gZcvfpOvxU8PuThE3Ipmced4OrDEZjLrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnY+Guwv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBBdTBnC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE64D606A31F;
-	Thu, 31 Dec 2026 18:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6859B606A31F;
+	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnY+Guwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552FE1F000CA;
-	Thu, 31 Dec 2026 18:20:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBBdTBnC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429F31F000CA;
+	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798741206;
-	bh=cYWrUXqohiVGt8if1y/GIUOtST911KZxezusBtt1RDA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YnY+GuwvAromXOWXseE2YzexIJc3dv0VaCbB5IteoOxBNN8LwGj3/tASgj6apxeh4
-	 54yFH8/XzRRoA5l3d6U3OK3b4q+rHgGhej2DFjtIqU29tTzSnBQ7N0qpFvMCbmJ/CD
-	 E9dda/6hhaunpUB/ZaZB4Zm9KvzJaH/LXeDeqf1OniXJu80UP5bGSRSEOnSXOgoavu
-	 Rnp4TVkpmN8icQWRKRzBKW8jMoMculTV8SNIgpAabD61B9eA56odUUPGMjMxdWgYg1
-	 tRKA4isIoj1rb2+ahEVYgZTJziUarKdZJq0gv3a7/rm+RpgBfqqNMVH+Pl8UNgqbju
-	 UACjDbPPikbrg==
-Date: Thu, 31 Dec 2026 10:20:05 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang"
- <jasowangio@gmail.com>, "Eugenio =?UTF-8?B?UMOpcmV6?="
- <eperezma@redhat.com>, "Paolo Abeni" <pabeni@redhat.com>,
- <netdev@vger.kernel.org>, <virtualization@lists.linux.dev>
-Subject: Re: [PATCH net v3] virtio_net: fix teardown and queue access after
- a failed restore
-Message-ID: <20261231102005.6b87517b@kernel.org>
-In-Reply-To: <OS3PR01MB1025181BFDD3132A36DE0D733E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-References: <OS3PR01MB1025190F862B9F9BF43E20297E723A@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-	<20261230121632.6bdd9c58@kernel.org>
-	<OS3PR01MB1025181BFDD3132A36DE0D733E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
+	s=k20260515; t=1798745413;
+	bh=vV/W1Z4bZIs5jqyvzn1u+Xv/ZL/Vxi5y3rKomqtVdmU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=EBBdTBnC6U6OWHYKU6FQsoAHFPVHmiOO9nvJsIskAQwBYxKWrbJ8AElA/H4hSBdZl
+	 N88W99/cYtM3ivbAy+iQg721PsdXvbBZqCiQJj34lcmadOWjYMiS/TgOwrk3OWJqw6
+	 ZJuA7KYBQda1IPQSBk64Q335nKMiDCtZE2LHbqZ6/Z+FbHxsJWREHYVs3ReakqLvlS
+	 NGk4hFtee0/E/7KsYnpeA9OnObaiI+q0QeitCy5k1NpyrH4XGWuMIbK8aO+R6zZVEl
+	 u6QUXk/ZHqzE7i2f2oumoHHYDDtI0mrsc+Z4kwgl3qlx52HNDvpvJdBSD/IbODl36i
+	 ShdIO6YWXcYQw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D0DD380820F;
+	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -63,15 +53,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] hv_sock: release sock lock before sock_put() in
+ hvs_open_connection()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179874541178.4157065.1760526459374522709.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:11 +0000
+References: <20261229055841.218990-1-xyangxi5@gmail.com>
+In-Reply-To: <20261229055841.218990-1-xyangxi5@gmail.com>
+To: Yangxi Xiang <xyangxi5@gmail.com>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ sgarzare@osdev.it, bobbyeshleman@meta.com, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-On Thu, 31 Dec 2026 14:56:05 +0000 Jiaming Fan wrote:
-> So, what do you think, Jakub?
+Hello:
 
-What's your role in this equation if I'm doing the thinking and LLM is
-writing the code?
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-My intuition is that taking the device fully down is the best option.
-Network Manager or systemd is more likely to bring it back up from
-fully closed than correctly guess from no carrier that reset is needed.
+On Tue, 29 Dec 2026 13:58:41 +0800 you wrote:
+> In hvs_open_connection(), vsock_find_bound_socket() takes a reference on
+> sk before lock_sock(sk), but the out: path calls sock_put(sk) before
+> release_sock(sk).
+> 
+> If the socket is closed via __vsock_release() between
+> vsock_find_bound_socket() and lock_sock(sk), it is removed from the
+> bound table and its other references are dropped, leaving
+> hvs_open_connection() with the last reference on sk. When jumping to
+> out: (for example on a state mismatch or vmbus_open() failure),
+> sock_put(sk) can free sk before release_sock(sk), causing a
+> use-after-free.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] hv_sock: release sock lock before sock_put() in hvs_open_connection()
+    https://git.kernel.org/netdev/net/c/46c4a1de2142
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
