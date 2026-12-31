@@ -1,61 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700317;
-	b=Sm32zEc5VpdZ0MBrj4M28cDKut4mOfQDNyjwwjhNRG3aA8qf/lS6WQG/faLKJPIj2H9V
-	 yHpaop11JfpgkXRNOH9Ku+Ilp/dFFrdRQ0RergUcLcjTCwpZ86JL6rbG//uKgvlhXOmev
-	 hWXARwFcLkzJmcFirAuQnCkfQWxKGoNdCIQ+RC/6sH3einhRpkCgLKEHEXBbkJ0bTYFvg
-	 IrE10rhJvQwZac9i0wi/isrifKgb0pyAa+QLq4WBWAqOCfuohnLIFuRFQiw0aSS0cI4tH
-	 OU4HiYKhxyeoQH+0j7c6Gkqu8+NJCBn24qfyakCBXcF7I9QKWHBB2PGpoo5FO5U4p6g==
+	t=1798702286;
+	b=MS8HIkdOmJLfCBfL0sWyIo1PoSEvbYmm0kfjo0gT/0sWDcgVRDhPVHS62RUs8+wi/MY9
+	 2y1Uu2cZpiogcZMlUldkyYzzUtDekgpBXkUHJKwW12EMOPC/Pt1qugJssGpclrP84bxsR
+	 0T00m2Vh2tG0mQ9LHIBYeWIhfLDsSp/YGcUsrueTrzU3Gd7wace0IO/yvYv6A8JAaSw/D
+	 7F6Cx7f7jceskSqT4RVC4yZzo9mO95Qveof+KgNbIfTuqz/e6YTjaym5SRy36dq0rkqKa
+	 3sT/uXD3Qq5JpN0BlYijd7WtPZOZy2ekYYA1W+s92ioPzUF3xl6H+fC0Wd4vIm5L1wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700317;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
-	b=muKCJGXI4cccEJppywghoRZGpSu4wBPrH51ZK1J5x9+JnPussmOdfaJaL7/wsmA30AXW
-	 HdxK9P2LHOrX4+Ilv0SAmlKelhSY0HjH2SVPIRHmYNduGh8+DDQin2TsF9UyxRL82BjaU
-	 w0LrMppClIEywHEZ107vlyLRvDLNZLuAMLKzehgnWyWUB9zrqtn+7U/KBa021vNs5GpCW
-	 g+FT7pV6P/Qx7Kgjh980s0QjHHSPtprivCIrdDzOiILHzHQnuwfTNdG6mbH0gwaQxiClf
-	 /MBLN1CSKZE2HlW3hkGK1rORx9OLTDMgw6Z8loNGltAngsUabgUSfysw9D4BrCoftkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702286;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EieZCqlB4QVDAlTB7HmYDCppEQqEIgQQop8Y05M9bIY=;
+	b=QGz6YxyxzBfexl+Z8TGQRAZK1c42Ks3peTx7WzjC5Dr+iOOgaYMya4EeIpkeLGPBSV3J
+	 l7+m/rjuWrqohmQr5Rdq56CNBK2qOy4KqpH+2S6/xB8rwaKEzhsJp4ca/nRj49PxZabgR
+	 uCZia9EjSpFbgZcL28nw+JnTBKzAKXLs7bMmBo9P5xPztBxWj2e1cVOQVfeuDFHWYOC19
+	 wPEt9J4S/uiJcylEaIPEEUbhuzsuGyvE5rF2X0U53qG0RdcGwj08nJRHl1aV1jdeUylaN
+	 4ewtDbXrBuutDfwHZ6MkURPx31oHaacj6/UVJ6rUeJxxp0/sm1WfYj6pgOyF5uwPBMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2117A606A31F;
-	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrPiJwjR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 110D41F000DA;
-	Thu, 31 Dec 2026 06:58:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798700316;
-	bh=Bx50ClDuZX/eTiYSy1OxsxjvjCw08mO27b+LFwSO/k4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PrPiJwjRgFJrukogGR1eJB1c+P2lnt4RL7CEuPDyuQn2urYtIats4UJdEayyQKObq
-	 tAmtA0pqF5MRwXzii9IVzdn2rfo/MCfeqjLkNIzmdI3tuINnwczWPiwfZLbltMlM6u
-	 yZaP4Hh9241hpMFzgjqRxVuHtHwvkkJMyXNw+9uUmi/J1jnrl/eLyiCQeWrn9lSwWm
-	 FeP0bUhbyf0owuT+JKiRS2xirsK/51szgwffXxoKiBfZMCkZokF9uSN3l5Nu3Lq7fG
-	 reJWs3Rae1csw9AJszh4QVIedw+eM9dNGUMsIKUsWwuqJ41Lia96Q6MMQHgozBJr0e
-	 8xLqVkO8mp0TA==
-Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
- CTRL_GUEST_OFFLOADS
-From: netdev-bot+sashiko@kernel.org
-To: 17868388227@163.com
-Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
- netdev@vger.kernel.org, virtualization@lists.linux.dev,
- xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, byu@xidian.edu.cn, 26031212613@stu.xidian.edu.cn,
- kuba@kernel.org
-Date: Thu, 31 Dec 2026 06:58:35 +0000
-Message-ID: <179870031561.2435140.580110528101943573@kernel.org>
-In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
-References: <20261228065653.506891-1-17868388227@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67FB606A685
+	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 07:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B67FB606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso4863172a12.0
+        for <virtualization@lists.linux.dev>; Wed, 30 Dec 2026 23:31:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798702284; x=1799307084;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EieZCqlB4QVDAlTB7HmYDCppEQqEIgQQop8Y05M9bIY=;
+        b=BG5PqsPa/GvapT8B3qUltkff5btEqpxfVlm2fjVpnXqsXcx6GmFSInb23TRzqvMf+A
+         Y18T+s8fjU5JAnRuakW9eoLB3Zao8T1VXTPN1+PI7Mz9lYz2jaX9ZEXtJTvlR82Sh7Lr
+         /KyzKQTcNZ4Y1CXxY1LnXVA8bnNEhMkDhFDdyrKo51V/lQI05nMMpHodLAaAFg4GwAwT
+         bT0JrL1ERP9++coPbnK+q87KsXip6MxcE631xdZqzo/xLFC0AU2P6jKtoc69kFWEJf+h
+         Up/183CsfzY3cYKGJ10G3qNBKIPMX0ptSPz1tTcm8gNso5CIctBnyUrCxchf11RG0fxv
+         f3GQ==
+X-Forwarded-Encrypted: i=1; AL+hErEraNiqzp2V7Ny20E6a4SfhFmbPtyNltfLSy5xWfxEoE/oMCPbA8V36f1UeLsGDyLFdfEUgl1IM7HYGQwzI3A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uF0eUo+cNFPeXuyD/CHgSg4zOqFJXEpTS6tmQZaF0fvu9jKuSOr
+	UFMcRntmYVPcUwTTmMYQTWUtFyQpADXLD2KsINPhhWlGTJDg3MG/rkog
+X-Gm-Gg: AZFdTZc8b5Jpq7s3XJ10dEEhOZM4yoiSyQZN5v0eFiQ5C35r4RZRsR/WXACuke+7e36
+	PsYmNT028WBwGjtWcQrVHwohVWkgwoqwiu/PtcwX1aYmPjPDo2ty7v/aL7eosIpuc0VAMf2AGas
+	tWfIiQkgLmdWsL7emq8BUsDhs4EYIXgtWllE2H8MptXtHIthsu0IQUiQxYj7VF8Tn1fEh4eLs2u
+	T9DmL4Wbv+sdKYjIfpr6B2YP9GCW+W72kLPD6pssr6KsYhrXucV5QVH5uiAXJWHbMdQbtFZYqLr
+	qcuSdcn1SlvQlGr8ZUPavQoByBzXZ1jKXSGRIn8nX2Fyd8BJ1UwI5eujWzeAzsYAT0s5pVYdCYC
+	/lZTrLE7d4JStdDcThVCxdYFSEME3EMsmNISTOjY6X2Ns9sjhrpgYLrmjnQWhxvGHJhItfi5hKi
+	BZRhvNREE7gMyb/myCl0P3m3LLUv5dJPwgs+eMjfgZuwgt4o7tXyf7aqX70DtGFpvAcURFHVzeh
+	xIblmiCS3lzh20y+FZCndNaqWYxSit1A2EKQgqb+xR7HzVvcxR/SDBBudkQ9mD+M47uXInoAK4f
+	ZbTQDJe2QR96QAyiCJu8ddSAFdl+wazbE0B1D0k6Y0JNzpZ9dCPwFerpz6M7ucgr6m7i7AdK3VO
+	lqw==
+X-Received: by 2002:a17:90a:c10f:b0:3bb:f26d:4b56 with SMTP id 98e67ed59e1d1-3bbf26d4c06mr19443641a91.13.1798702283604;
+        Wed, 30 Dec 2026 23:31:23 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm45676663a91.11.2026.12.30.23.31.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:31:23 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v5 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Thu, 31 Dec 2026 15:31:04 +0800
+Message-Id: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -65,193 +112,105 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+This v5 series hardens all 7 patches based on multi-round per-patch
+blind review, module/Kconfig build-matrix verification, and QEMU
+regression testing:
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 1
+- Patch 1 (watchdog touch budget): default watchdog_touch_budget to 0
+  (opt-in to preserve legacy touch_nmi_watchdog() semantics), scale
+  exemptions by watchdog_hardlockup_miss_thresh across buddy and perf
+  detectors, serialize buddy per-CPU state updates, and gate buddy
+  checks around CPU hotplug teardown.
+- Patch 2 (arm64 paravirt PV_TIME_ST): initialize per-CPU stolen-time
+  baselines before publishing reg->kaddr under raw_spin_lock_irqsave()
+  (unpublishing via RCU before teardown), sample (stolen_time,
+  monotonic_ns) consistently, cap the pause threshold against lockup,
+  RCU CPU stall (rcu_jiffies_till_stall_check() / 2), and workqueue
+  watchdog (wq_watchdog_thresh_secs() / 2) timeouts, and drop stray
+  static_key redeclarations.
+- Patch 3 (WDOG_STOP_ON_PANIC / sbsa_gwdt): add WDOG_ATOMIC_PANIC_STOP
+  so only lockless, atomic-safe ops->stop() callbacks execute from the
+  INT_MAX atomic panic notifier, publish WDOG_HW_RUNNING before
+  ops->start() (clearing on error), and document
+  crash_kexec_post_notifiers.
+- Patch 4 (cpu/hotplug AP stall): select st->thread vs
+  idle_thread_get(cpu) strictly by caller context independently of
+  cpu_online(cpu) while gating trigger_single_cpu_backtrace() on
+  cpu_online(cpu).
+- Patch 5 (arm_pmuv3 cycle counter reservation): make
+  reserve_cycle_for_watchdog read-only (0444), document
+  arm_pmuv3.reserve_cycle_for_watchdog= in kernel-parameters.txt, add
+  memory-barrier pairing comments for cpu_irq/cpu_irq_ops release/
+  acquire ordering, and tighten per-PMU NMI and chained-counter checks.
+- Patch 6 (cross-CPU idle diagnostics & nohz_full heartbeat): report
+  factual remote idle_cpu= and tick_stopped= state without heuristic
+  labels, and prefer HK_TYPE_KERNEL_NOISE / HK_TYPE_DOMAIN housekeeping
+  CPUs with an unpinned 1 Hz timer and unbound system_dfl_long_wq.
+- Patch 7 (KUnit & LKDTM tests): keep upstreamable LKDTM fault-injection
+  triggers (HARDLOCKUP_TOUCH, HARDLOCKUP_DAIF, HARDLOCKUP_WFI,
+  HARDLOCKUP_ALLCPU, CPUHP_AP_STALL, NOHZ_HB_STALL) and 11 KUnit test
+  cases verified both built-in and as loadable modules.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Verified on arm64 across 4 configurations (CONFIG_KUNIT=y buddy,
+CONFIG_HARDLOCKUP_DETECTOR_PERF=y, CONFIG_KUNIT=n, and CONFIG_MODULES=y
+with CONFIG_LKDTM=m + CONFIG_WATCHDOG_KUNIT_TEST=m + modpost: 0 errors),
+QEMU KUnit 11/11 PASS plus runtime fault-injection scenarios, and
+scripts/checkpatch.pl --strict (0 errors, 0 code warnings).
 
-- [High] The guest-offloads control command can still hit
-  BUG_ON(!VIRTIO_NET_F_CTRL_VQ) after this patch.
-- [Medium] For VIRTIO_NET_F_CTRL_GUEST_OFFLOADS, the patch replaces a
-  crash that needs an explicit admin action with an unconditional probe…
-- [Low] The patch combines two independent fixes with different stable
-  ranges in one hunk of virtnet_validate_features().
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  virtnet_config_changed_work() lets a device-supplied config value…
+ .../admin-guide/kernel-parameters.txt         |  55 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 509 ++++++++++-
+ drivers/misc/lkdtm/bugs.c                     | 173 ++++
+ drivers/perf/arm_pmu.c                        |  48 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      | 122 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              | 106 ++-
+ drivers/watchdog/watchdog_dev.c               |  14 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  53 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/rcutiny.h                       |   1 +
+ include/linux/rcutree.h                       |   2 +
+ include/linux/watchdog.h                      |  30 +
+ include/linux/workqueue.h                     |   4 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 136 ++-
+ kernel/rcu/tree_stall.h                       |  12 +
+ kernel/watchdog.c                             | 820 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 536 ++++++++++++
+ kernel/watchdog_perf.c                        | 166 +++-
+ kernel/workqueue.c                            |  13 +
+ lib/Kconfig.debug                             |  16 +
+ 31 files changed, 2849 insertions(+), 93 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
---
 
-virtio-net: require CTRL_VQ for DEVICE_STATS and CTRL_GUEST_OFFLOADS
-
-This patch extends virtnet_validate_features() so that devices offering
-VIRTIO_NET_F_DEVICE_STATS or VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without
-VIRTIO_NET_F_CTRL_VQ are rejected at probe time. The goal is to keep the
-control commands used by those features from reaching the BUG_ON() in
-virtnet_send_command_reply().
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3159638..2551d79741c22 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6733,6 +6733,10 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
->  			     "VIRTIO_NET_F_CTRL_VQ") ||
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-
-[Severity: Low]
-Would it make sense to split this into two patches, each with its own Fixes:
-tag?
-
-The two checks added to virtnet_validate_features() in
-drivers/net/virtio_net.c have different stable ranges:
-
-    Fixes: 3f93522ffab2 (July 2017) covers the CTRL_GUEST_OFFLOADS check
-    Fixes: 941168f8b40e (April 2024) covers the DEVICE_STATS check
-
-Stable trees that predate device stats, such as v6.6, have the first problem
-but do not define VIRTIO_NET_F_DEVICE_STATS, so this line would not compile
-there.
-
-With a split, the CTRL_GUEST_OFFLOADS part could be backported on its own.
-
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
->  			     "VIRTIO_NET_F_CTRL_VQ"))) {
-
-[Severity: High]
-Can the guest offloads command still reach the BUG_ON() when the device
-offers neither VIRTIO_NET_F_CTRL_GUEST_OFFLOADS nor VIRTIO_NET_F_CTRL_VQ?
-
-This check in virtnet_validate_features() only looks at the
-CTRL_GUEST_OFFLOADS bit, but virtnet_probe() in drivers/net/virtio_net.c
-fills vi->guest_offloads without looking at either feature:
-
-	fbit = virtio_offload_to_feature(guest_offloads[i]);
-	if (virtio_has_feature(vi->vdev, fbit))
-		set_bit(guest_offloads[i], &vi->guest_offloads);
-
-virtnet_clear_guest_offloads() and virtnet_restore_guest_offloads() then send
-the command whenever that mask is non-zero:
-
-	if (!vi->guest_offloads)
-		return 0;
-
-	return virtnet_set_guest_offloads(vi, offloads);
-
-virtnet_xdp_set() returns -EOPNOTSUPP when CTRL_GUEST_OFFLOADS is missing,
-but only if one of TSO4, TSO6, ECN, UFO, CSUM, USO4 or USO6 is present. These
-guest_offloads[] entries are not covered by that test:
-
-	VIRTIO_NET_F_GUEST_HDRLEN,
-	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_MAPPED,
-	VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM_MAPPED,
-
-For example, take a device offering VIRTIO_F_VERSION_1 and
-VIRTIO_NET_F_GUEST_HDRLEN, with none of the seven listed bits and neither
-CTRL_GUEST_OFFLOADS nor CTRL_VQ. It passes validation, and the first XDP
-program attach would go:
-
-virtnet_xdp_set()
-  virtnet_clear_guest_offloads()
-    virtnet_set_guest_offloads()
-      virtnet_send_command()
-        virtnet_send_command_reply()
-          BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
-
-Could the offload helpers be made conditional on CTRL_GUEST_OFFLOADS, or the
-virtnet_xdp_set() test be extended to cover every entry in guest_offloads[]?
-
->  		return false;
-
-[Severity: Medium]
-Is failing probe intended for a device that offers
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS without VIRTIO_NET_F_CTRL_VQ?
-
-Before this patch, such a device could bind and pass traffic, provided it
-offered no other feature tied to CTRL_VQ. The only use of the bit in
-virtnet_probe() sends no control command:
-
-	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS) &&
-	    (vi->guest_offloads_capable & GUEST_OFFLOAD_GRO_HW_MASK))
-		dev->hw_features |= NETIF_F_GRO_HW;
-
-The BUG_ON() was only reached later, by an XDP attach or detach in
-virtnet_xdp_set() or a GRO_HW change in virtnet_set_features().
-
-With this check, virtnet_validate() returns -EINVAL and the guest has no
-interface. VDUSE looks like an in-tree source of such feature sets, since
-features_is_valid() in drivers/vdpa/vdpa_user/vduse_dev.c forbids CTRL_VQ for
-net devices and does not filter the bits that depend on it.
-
-DEVICE_STATS is different, because probe always sends
-VIRTIO_NET_CTRL_STATS_QUERY and would have hit the BUG_ON() anyway.
-
-virtnet_validate() already clears optional features it cannot use:
-
-	if (virtio_has_feature(vdev, VIRTIO_NET_F_STANDBY) &&
-	    !virtio_has_feature(vdev, VIRTIO_NET_F_MAC)) {
-		...
-		__virtio_clear_bit(vdev, VIRTIO_NET_F_STANDBY);
-	}
-
-Could CTRL_GUEST_OFFLOADS be cleared the same way, provided the
-virtnet_xdp_set() test also covers every guest offload?
-
-If rejection is intended, could the commit message describe and justify the
-behaviour change, given the Cc: stable tag?
-
->  	}
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can a
-device-supplied config value reach the same BUG_ON() through
-virtnet_config_changed_work() in drivers/net/virtio_net.c?
-
-When VIRTIO_NET_F_STATUS is negotiated, the work item acts on the status
-field without checking for VIRTIO_NET_F_GUEST_ANNOUNCE or
-VIRTIO_NET_F_CTRL_VQ:
-
-	if (v & VIRTIO_NET_S_ANNOUNCE) {
-		netdev_notify_peers(vi->dev);
-		virtnet_ack_link_announce(vi);
-	}
-
-virtnet_ack_link_announce() then sends the command unconditionally:
-
-	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_ANNOUNCE,
-				  VIRTIO_NET_CTRL_ANNOUNCE_ACK, NULL))
-
-If a device offers STATUS without CTRL_VQ and sets VIRTIO_NET_S_ANNOUNCE in
-its config space, bringing the interface up looks sufficient to trigger it:
-
-virtnet_open()
-  virtio_config_driver_enable()
-    virtnet_config_changed()
-      schedules config_work
-
-virtnet_config_changed_work()
-  virtnet_ack_link_announce()
-    virtnet_send_command()
-      virtnet_send_command_reply()
-        BUG_ON(!virtio_has_feature(vi->vdev, VIRTIO_NET_F_CTRL_VQ));
-
-The existing GUEST_ANNOUNCE entry in virtnet_validate_features() does not
-cover this, because the status bit is honoured even when GUEST_ANNOUNCE was
-not offered.
-
-Would it be worth sending the ack only when vi->has_cvq is set and
-GUEST_ANNOUNCE was negotiated?
-
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228065653.506891-1-17868388227%40163.com
+2.39.5 (Apple Git-154)
+
