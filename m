@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682635;
-	b=XjmPvJqFg0wujS+4U5YpLx5gh66+H8YWGCIPrzvxy5Jr8p24OUSpMQzJbpl7d8j6nF8K
-	 tT1/2d+Sd8qzpJTwUzt80n4ueGC+UuMBiwU2QFzBZg2q7McuHLFCRso0CUQN2x5vm/puj
-	 LFj8hL2Bt/fuahBiUMPwrSsJPSdZDtP7EEOpYcss+k6T2hmOov9nDDY8NNaTCqWXncbKl
-	 D+9vE9UyUZ22HK4jfVX+/2TbQB4ltP4YemoY4Gd7Fhpzhl4PEnr9oaNHs7r1PK+V0IG03
-	 mV8MjG/lzSOXfkqOUGI2BciUD0iPBGZhVg9C8ttV9G4qVz8RKlV3MG56XSd1HvH9wvQ==
+	t=1798683038;
+	b=fLHTYCJp5ivYcrGcdS64RHzrMnC/qIt5WVDY/8jJgfx/sdJJAAX/NSswAAhVf8K14idI
+	 YXvE6F67Mj9EEggvu8xT47kwHiTKB+oVWC82cQ+EtKXec5WUyTHUd699vQNnK4iBVSG5U
+	 Fj4Zd9i5jvsCtVV60nsEhJ2aCdSAZUesJP5ibFxm/I4GBTfwkkTfcs3pDmpdgI/OpHr5V
+	 IfYQlYqaipKLClLLvYNZXkVAa0q14Nrg7vyKl301i7N/9bH4s1+jXdSeuL6xR3pWRBSNO
+	 2ZVaJSfLnmRPu1HfzehkopCRyst90TVv2jve0+082H3U0U19UVNHvmT0pKNzFeZRklw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682635;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dmohTWPLlfHE+7vDICzNVlxd1mS0GUgrhZu6XpRqVp4=;
-	b=GI6X8KjhZ4sEupNNE4uZnBrne1GDZsGuOtl7u75KoNEQvseQFS6tPx/G+6JwrynAUHjN
-	 p1gA7Z1sqPOi/7nyMiYyAHRs8KOh9FUmBF1EEW4/N3eXgs3g214OrxT5tSuKbCKY2t/Cj
-	 bjJzaQCq29Wi65aBVRgV/ultBx91n6RHP/G0Iet50w4DIMT7R77YpWvBjBlIKTojadqqs
-	 ht6Ht8fsS4ieAtdkqoeFZbiJo8Kf9bXTgXIY51dJ5mddpjMapzG5MjfwURnHKHF/g53Na
-	 K33Z9LqUHC4oCgKWY5iHX38dCU1ea3kwwojVEW1XDNjyLVYiNBPFtgm0V6hN8y3jYmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683038;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pNXNSdgRb7SeKpzmtiUjnNLHU//G6IR0VXRichEiLw4=;
+	b=eTovCYv91swXKPUD82Twf/YZrXuDuAAYtx5zJK0ueDyVwOHNTCd550od0UQP3WdiajBn
+	 eHWhWTa3SkMim+Lp44XHpZYcD4POz7zOvdKj4u4W+pOiy1IvlH3HAIppIRSbws14T60/O
+	 6eod8aTUYv+C/frJcUB34kP+R89SrvFBWJHImFRgSZYEEEpbUL9iTDTXRU2aFFTyc1izr
+	 eGE66n2GLG853fSj4HcrhxXhdA3e15XlUomlkfhyBHDvP7OrWnYKMJtnLtzxsintIUUyS
+	 KnWea7UVwRo87UMqpjTO4EO6SjQj+A117LZ0jVtRlslZLhkBtvLVlDXCCLmCh4du/YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ozYxXVOv;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P41vIV/h";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4C7606A31F
-	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 02:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A4C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272B2606A31F
+	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 02:10:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ozYxXVOv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dm
-	ohTWPLlfHE+7vDICzNVlxd1mS0GUgrhZu6XpRqVp4=; b=ozYxXVOvgN+DgynGex
-	P5ixF36ifrpRpPWhn87PR90JiC+M3FI0MI+KMdf+d4OntcAowQ4weQIsTjRuC130
-	AiNtYhawC2KArmehLmuVPaDh1DrisOmrzJ9K/i8eKiLbTXZyIWJa+bOQ88SQFxfw
-	wn0h1/M3c7bUHsbqMiGe62Pyc=
-Received: from shaos-yushu.wingtecher.com (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAncDPztzVrzLB8PA--.9319S2;
-	Thu, 31 Dec 2026 10:03:32 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: amit@kernel.org
-Cc: arnd@arndb.de,
-	gregkh@linuxfoundation.org,
-	virtualization@lists.linux.dev
-Subject: [PATCH] virtio_console: bound port name copy to received bytes
-Date: Thu, 31 Dec 2026 02:03:31 +0000
-Message-Id: <20261231020331.1225602-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41vIV/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0FCD1F000DA;
+	Thu, 31 Dec 2026 02:10:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798683038;
+	bh=pNXNSdgRb7SeKpzmtiUjnNLHU//G6IR0VXRichEiLw4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=P41vIV/h5bapkPTgRSYHGkSy17i2vhdCzJWBQHeHbs6xxyZoBAE6LsC1Jcbgf7QBg
+	 Qfk32dY8ojfYQXS4MHn51Jf8sW1N6359mCjVOmfwNF0Ba0Nkq1+n9woNQ0QcCr7TUo
+	 zShj/Nm4Vlibss5ku1Q0X30o1Z4p/IQB53at//SSvjK3vaFrh4p4idBUIl3zKRJyZk
+	 hWCNsl0dHzgT18P/KBpFG7K3m3MpuKHOJSLDOLmo3i1Vgso7qUwiJO21UaTBHwJ4U6
+	 JiaxTtHrqSFxflvj5CJ8/5OAMa6WSq/vcIM3czk8kBdsVSmWBpczZJI72CHpSTMe+l
+	 lYiMVEcMUnS0g==
+Message-ID: <sashiko-outbox-293483@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] virtio_console: bound port name copy to received bytes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Shao" <shawnq1@163.com>
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+ Perez" <eperezma@redhat.com>
+In-Reply-To: <20261231020331.1225602-1-shawnq1@163.com>
+References: <20261231020331.1225602-1-shawnq1@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -60,66 +60,26 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAncDPztzVrzLB8PA--.9319S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4DWF4rCF1Dur1kJw4kCrg_yoW8Kw18pF
-	WqyFnIyFZrJF43Xa4kAr1DWw4fZws2kF13taykX3sY93WagFn7ta4jva4rWayUAry0yryY
-	yFWktw4IkFnrAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbVyxUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzxRTYWs1t-RJpwAA3a
+Date: Thu, 31 Dec 2026 02:10:37 +0000
 
-VIRTIO_CONSOLE_PORT_NAME is followed by the UTF-8 name without a NUL
-terminator (Virtio 1.4, 5.3.6.2). When a name fills the page-sized
-control buffer, handle_control_message() adds one to the received payload
-length and passes that value to strscpy(). Since the payload is not
-terminated, strscpy() reads one byte past the allocation.
+> VIRTIO_CONSOLE_PORT_NAME is followed by the UTF-8 name without a NUL
+> terminator (Virtio 1.4, 5.3.6.2). When a name fills the page-sized
+> control buffer, handle_control_message() adds one to the received payload
+> length and passes that value to strscpy(). Since the payload is not
+> terminated, strscpy() reads one byte past the allocation.
+>=20
+> Reject control messages shorter than the control header before subtracting
+> its size, then duplicate exactly the received name bytes with kmemdup_nul=
+().
+> This gives the stored name its terminator without reading beyond the
+> received payload.
+>=20
+> Fixes: c7109c72ab92 ("virtio_console: Use strscpy() to instead of strncpy=
+()")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
-Reject control messages shorter than the control header before subtracting
-its size, then duplicate exactly the received name bytes with kmemdup_nul().
-This gives the stored name its terminator without reading beyond the
-received payload.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: c7109c72ab92 ("virtio_console: Use strscpy() to instead of strncpy()")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-Tested: x86_64 KASAN `make O=/tmp/virtio-console-fixed-build-20261227 -j8 bzImage`; QEMU 4.2.1 with a 4088-byte port name. The baseline reports a one-byte slab overread; the patched kernel boots and powers off without a KASAN report.
-Reproduction: https://gist.github.com/shaos26/00cbc820cd7d5002efff63f3e5410aeb
-
- drivers/char/virtio_console.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 69046ae583ba..439a5c002b62 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -1586,6 +1586,9 @@ static void handle_control_message(struct virtio_device *vdev,
- 	size_t name_size;
- 	int err;
- 
-+	if (buf->offset > buf->len || buf->len - buf->offset < sizeof(*cpkt))
-+		return;
-+
- 	cpkt = (struct virtio_console_control *)(buf->buf + buf->offset);
- 
- 	port = find_port_by_id(portdev, virtio32_to_cpu(vdev, cpkt->id));
-@@ -1683,16 +1686,15 @@ static void handle_control_message(struct virtio_device *vdev,
- 		 * Skip the size of the header and the cpkt to get the size
- 		 * of the name that was sent
- 		 */
--		name_size = buf->len - buf->offset - sizeof(*cpkt) + 1;
-+		name_size = buf->len - buf->offset - sizeof(*cpkt);
- 
--		port->name = kmalloc(name_size, GFP_KERNEL);
-+		port->name = kmemdup_nul(buf->buf + buf->offset + sizeof(*cpkt),
-+					 name_size, GFP_KERNEL);
- 		if (!port->name) {
- 			dev_err(port->dev,
- 				"Not enough space to store port name\n");
- 			break;
- 		}
--		strscpy(port->name, buf->buf + buf->offset + sizeof(*cpkt),
--			name_size);
- 
- 		/*
- 		 * Since we only have one sysfs attribute, 'name',
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231020331.1225=
+602-1-shawnq1@163.com?part=3D1
