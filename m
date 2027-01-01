@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798833302;
-	b=4XXnKSEfLny4uevjKhVAvD2LBErD0S/t7pAt6sGIhjIODSAT+MOUrYus2fYisJgyOmE0
-	 5Te0sFYwsPOzXWkxlbSCYXtDWOcKVc92pr4Cr3OPOFjYTT1MQmHaQKopEHPz7CeKZu0q6
-	 yld40fuztUJ6xorr83wc1yrRSz8U0uOPGk6Mq7ElhW3oF0xOb9hhRrT89/J6vFWde6VbE
-	 5ukH/YqDEGCOiyPjwfEZRVdS9uvaBA9yJ4ibLVNdaKZxRzVrioVbtXKTcTkH488c3yKuu
-	 4ioBDToUzsFX9Q7b37p5yxnFisoJ2/UO0ImS+MMb6IoWr30crsRyyjOceZaxEuToZrQ==
+	t=1798833303;
+	b=H4LIyomXh1CZ5wO8SReKJI8XsMTrxZu2vCOo2Xs005tZw3F+0mIwhHidYyqVXgBpKTF6
+	 P37Fazpk4GP/ro4EsIfCUB4f+8rROXk/Uyi4bSoYeO8DizW2h4INKLP0vLotAF9u6uAIw
+	 LRNRY07Aj1G87xKuG/Cp/Z0ZdVdUSXtdSZxRioMtkrib+G0jZgTmrPhJAJPs/F48cGi+g
+	 al4wNTE/FUHA4qeo6VR9ROQDMOcTKDjW6/L1ILvPL82ADbeWOkb1QabQrJOloqjIDA0X0
+	 4/WieQpphymcOX05fDSCvQ32rRfRXUbdCP1gLalgBast1LeHClrwe1VIOJ/wGtOfiqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798833302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833303;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/Wg1zQU24gOBygGTzEP+qTI+MvhpHGQwgEw1EAJJ35s=;
-	b=KXIYBhEeh7hbzzehe2DjQgp9euQpZG5TTmIHeICLJHaHAwq6rW6UwnFiogeY8+Ge0nSm
-	 kze6r3etwveAAquTFjB5YHILRlSutrN7AdopVZ3fo7mPoMza+XAZCOh2QiFV/SBYFbE4w
-	 sTKWgqzEG5N0NnXBlihPM3J/is5ZXG//ZJexsV3gN2Ip5tzF9GQ+cqm76wjSzcqtC178T
-	 ifs7RJXnadmXmMEswhrcMeBlcj176lOb9X2JH5oDRJzD1qrTF2NO3dKptBpUo/1JSIRa0
-	 kDT5a6RVBiPJuA5SKW9WU1Ru+nJsao6AV4RX1tnwGcwl4WpJVa82GFB28nmJGmtbuVg==
+	bh=pPGYhtXeUOseoRKMHzsMMlc13H0BkbI+Asw1ZypUDu4=;
+	b=2V5ni+1tpgtj1gEBhvJrUtLvh3OuARUMbQdEIDJCocrCiFFIoCL81j8dsixMdbeTk2w4
+	 EXqC15PPuGGQ9R/zk/VYGuavQlpfVoF2hK64gAZM952gay13pxU9lqMHY+4Ku8Ii3beM7
+	 +c3NBwK5TVIr+63GBHpfcqHERLVSk1Yjwq3sCEVgJKuNhilQjbOR5Zav3S2cbVV2WqebE
+	 8bW89yL0cQO3xLy3D4uS4QVAWz8C5bhNtkeut1lKNp8rucE+VfssLdzWTLWU08Ujstx93
+	 VMyUImuoGI/sF5PfII7FXFyWLju7O3gT2L8HlbhtfZm31XuefaWDTVwx9lyZLOxUhOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbaAeiVQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjII7CL1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1295C606A31F;
-	Fri,  1 Jan 2027 19:55:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4679E606A691
+	for <virtualization@lists.linux.dev>; Fri,  1 Jan 2027 19:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbaAeiVQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0931F000C4;
-	Fri,  1 Jan 2027 19:55:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjII7CL1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C460D1F000C4;
+	Fri,  1 Jan 2027 19:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798833301;
-	bh=/Wg1zQU24gOBygGTzEP+qTI+MvhpHGQwgEw1EAJJ35s=;
+	s=k20260515; t=1798833303;
+	bh=pPGYhtXeUOseoRKMHzsMMlc13H0BkbI+Asw1ZypUDu4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZbaAeiVQ06qTusyQZO6wJUkGRoQ52ETjYDeKz5APJJqDnXLNgBZX4EkyZYWliomTe
-	 1VzLK3duR2sHgFRgY4pQ9zYT86su2QkWYBRKhT8dCnQ6APOMFBcdYE54wesvPm4lHP
-	 08oxnZl3kAi2D27M6GguWp9bwEyIcN7+hZ8efXpHLW5YaTGdJwkhdEsyXUKdowvOcj
-	 U2MbbRKBiMDEcyzzviIUVwMzZBs2Qgf027dmAIIov2QhJ8+sPmTlaGBGKArcJaXoDk
-	 JDRK6DVmb1y0RZsCu56fyVmLF412H93GPGvEdPlTd6MnCKan8kl7ON+W1HFAbgikNW
-	 uU+mQqdIdqAFg==
-Message-ID: <sashiko-outbox-294986@kernel.org>
+	b=EjII7CL1PiyunmBCWXsImJuPQn0WUqPS+8c6KHIuekCPYKNgMz/hcIMEsGTenehJA
+	 kk4Ogjj0gkIRwz1J/e3waFUr8G9aqglBjOYxHQXqoAegJAJhpV6HKwz9Bk/pZxuVbb
+	 xNmZ66tT5AFl4VIWYTTuyZsSYYCU7LECIL8YUa1XycPL1Scj10F6mQozVldOcs5PAd
+	 jg/24jadse/nMlNZhu5rwc2HJbec7bPPpfuds7Xo5piVTyy6vlHypF68wdGddB7gSC
+	 Lnlaqhi9dI2ycZ21gcqLv9MueoCK2Zq8HgFdhJQGuhRVYiYTC10+Ezxob19n/D+eoW
+	 zRWRMTDn4s3Uw==
+Message-ID: <sashiko-outbox-294989@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 1/3] virtio_net: set the number of queues without
- VIRTIO_NET_F_MQ
+Subject: Re: [PATCH net v3 0/3] virtio_net: fix XDP send queue selection
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?w5ZtZXIgTWV0ZSBLYXlh?= <omermetekaya0@gmail.com>
-Cc: virtualization@lists.linux.dev, bpf@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
  Perez" <eperezma@redhat.com>
-In-Reply-To: <20261231195354.463712-2-omermetekaya0@gmail.com>
+In-Reply-To: <20261231195354.463712-1-omermetekaya0@gmail.com>
 References: <20261231195354.463712-1-omermetekaya0@gmail.com>
- <20261231195354.463712-2-omermetekaya0@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -62,84 +60,18 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:55:01 +0000
+Date: Fri, 01 Jan 2027 19:55:02 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] virtio_net: virtnet_set_queues() commits stale RSS table on
-  XDP detach
-- [Medium] virtio_net: virtnet_set_queues() rollback clobbers
-  rss_hash_key_data[0]
---
+Sashiko has finished reviewing this 3-patch series:
 
-commit ad5d408e439c3987170648184a04795f466e6286
-Author: =C3=96mer Mete Kaya <omermetekaya0@gmail.com>
+- Patch 3: no issues found.
+- Patch 1 ("virtio_net: set the number of queues without VIRTIO_..."): 2
+  potential issues (2 Medium)
+- Patch 2 ("virtio_net: release the XDP queues on suspend"): 1 potential
+  issue (1 Medium)
 
-virtio_net: set the number of queues without VIRTIO_NET_F_MQ
-
-This commit updates virtnet_set_queues() to use the RSS control command
-to change the number of queue pairs when VIRTIO_NET_F_MQ is not
-negotiated, including when a user-configured indirection table is in
-place, and returns -EOPNOTSUPP when neither feature is available.  It
-also adjusts virtnet_xdp_set() to use virtnet_can_set_queues() when
-deciding whether dedicated XDP queues can be allocated.
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 0e4e9f471313a..122253fc8fd2c 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -3821,6 +3827,19 @@ static int virtnet_set_queues(struct virtnet_info =
-*vi, u16 queue_pairs)
->  		goto succ;
->  	}
-> =20
-> +	/* Only max_tx_vq changes, the indirection table is set by the user */
-> +	if (!virtio_has_feature(vi->vdev, VIRTIO_NET_F_MQ)) {
-> +		old_rss_trailer =3D vi->rss_trailer;
-> +		vi->rss_trailer.max_tx_vq =3D cpu_to_le16(queue_pairs);
-> +		if (!virtnet_commit_rss_command(vi)) {
-> +			vi->rss_trailer =3D old_rss_trailer;
-
-[Severity: Medium]
-Can this whole-struct assignment overwrite vi->rss_hash_key_data[0] with
-unspecified stack padding?
-
-struct virtio_net_rss_config_trailer has 1 byte of tail padding at offset
-3, overlaid by vi->rss_hash_key_data[0] via TRAILING_OVERLAP().  Writing
-old_rss_trailer back on failure clobbers that key byte with unspecified
-padding and may leak a stack byte through virtnet_get_rxfh().
-
-Saving and restoring only vi->rss_trailer.max_tx_vq avoids touching
-offset 3 (and fixes the same pattern in the earlier rollback block).
-
-> +			dev_warn(&dev->dev, "Fail to set num of queue pairs to %d, because co=
-mmitting RSS failed\n",
-> +				 queue_pairs);
-> +			return -EINVAL;
-> +		}
-> +		goto succ;
-> +	}
-
-[Severity: Medium]
-Does this commit a stale RSS indirection table when XDP is detached?
-
-While XDP is attached with dedicated queues, virtnet_get_rx_ring_count()
-returns the expanded vi->curr_queue_pairs, so ethtool -X can install a
-user indirection table referencing RX queues >=3D curr_qp.
-
-On XDP detach, virtnet_xdp_set() calls virtnet_set_queues(vi, curr_qp)
-without validating the table against curr_qp.  This branch then commits
-max_tx_vq =3D curr_qp while vi->rss_hdr->indirection_table[] still points
-to queues >=3D curr_qp.
-
-If the device rejects entries >=3D max_tx_vq, virtnet_commit_rss_command()
-fails with -EINVAL and XDP cannot be detached.  If it accepts them, flows
-still steer to queues >=3D vi->curr_queue_pairs that virtnet_rx_resume_all()
-and virtnet_open() do not refill, silently dropping packets.
+Detailed reviews have been sent as separate replies to patches 1 and 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231195354.4637=
-12-1-omermetekaya0@gmail.com?part=3D1
+12-1-omermetekaya0@gmail.com
