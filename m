@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798753236;
-	b=5VJeG6eIa4WJ7NsawEzqln/6+nxeAZJlkWVbyz4siMKWSDPRZELYPn1NgvfukGGVa8pA
-	 ft7HzpPfOxIKKLGgwLNmHyPckkTbI8T68Opf8tz7++FXEJAb55av0Yl1EbuNO7BGUgLxt
-	 xb3dAtwvfeujx+XMUzwHDrRC/osi2jy7RSA3Z8QX5GBuU1lf12QhzdKwxWAK0RHUsEk1K
-	 UGZuB2sW4z9cq2BXdoUBXjSwqm0c4O+x19dm3O6DEEDeL9j9pQnT97HbAz2N0rhbb0NQY
-	 ME94SZYm15Bnia6/h19ibgRcr6RS2W+PqYjSX2u9H1eUJ+uhS0ITHcRChPPZz/HK/zg==
+	t=1798765209;
+	b=xK15sIbfDv2T9NDa/niFkeVodKQF13cXQM0WjF4R9HmdYdrJo+cgRo20W8vc0zAEVdZu
+	 4kSvYhWthddNyWJ2lln+mUXT66u91bh7ZoseDdwEsEiyThbRc7hJ8jXyjzHE7PQg89VSl
+	 BHK1SDShYiZfcjSjiQ/nybwMxYkJWIYJ+Ynvae9Uv1l2maNSeSbeJE5DxVmP8TU7XKnw5
+	 QX2C9Gg7355ZNqqlS9HWqBS/e6i2FUoQG30vr8QTVV0jlM952EGwyNWu4pyJo8eWokH3x
+	 H5f+mTv/O0T8Fpjg/AerY6o1j8tUwyfziIAC1+2xVet9EtuGODtNYv829pX6s1L7A6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V2wZYFyWdZYQHUsXWzWAsYFRvi3NVqNlqrWdtWmy3dM=;
-	b=jJwVBjUEWX6+UgnJChDzql62wIYLcWBGjS+cA+OjPR70dGv8Qt5xKDVK7wpv7g46rx/j
-	 Rr4enRv4kiOCGblIoAgmekrOvl98XElQCuOm9KBpHk1YSBx8z9HAsm3puT+icIgr8kzIq
-	 4a/6+a6rW7ZQjI4rcZtITYU/6eupbUvo7ZE8vjo00l1AIeyQdnxxLC+Gp99REM5Plnl9z
-	 E5Yz0kXspRp0S7sbo5YdX+sDZ1tnBB0kMHSWU4knqIoIzxMGhDNeUxAQRKSreIYevA3T/
-	 d6pPK8yBb0acKfmHOfrtfWoxee9ZlzllZyhthtE1haDJNDyaAzxJAkfyy50lZ6R0gjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798765209;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=w2Gj0Cxbybr+3zTxH7cUXf0oXxfpWHumTu7tzToEvQk=;
+	b=EGPyWGkNhpqQq4jZVwCHXqLNTAXPgGKA+hAJde52VuQoQmFgja1H238bFquksff6Moqj
+	 ntmtZ76jbCBTaUezp7TR+XCEobDU2H5ODhOjKyLdB2QwLmkP+oF+4tdKQcvdzfEiXGLzS
+	 i/pJHmZ4pMWN3VjSE7x6gzIkpdUkXwBDUesqhFCOJs21So+2XRDD2Jaca42Tl0OLuN5yU
+	 uznAMwEaoWpQ4uxDcNRwOk5BWaVDhP8Cg7PKz7bjgtrJVy2xRW3k2qr1Zrmar6k/njTqa
+	 ce9wsewTT0avq1mJp2Ip+0cdREB8+r8hMjzHw50goHfymMJ9xCiK+zw1pifc70c2PNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZi4dnYk;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFRTo4X0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808B7606A683
-	for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 21:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 808B7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAD8606A31F;
+	Fri,  1 Jan 2027 01:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZi4dnYk
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so14077776eec.1
-        for <virtualization@lists.linux.dev>; Thu, 31 Dec 2026 13:40:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798753235; x=1799358035; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V2wZYFyWdZYQHUsXWzWAsYFRvi3NVqNlqrWdtWmy3dM=;
-        b=ZZi4dnYk9nOr4tWjZS4fevhK7CjtcyK7JAdrcyOgprUEDKOp0S0/f2/5L36XgSXSxF
-         5JRx7CMIXYgiSrH+Wk27HeLppYdriW1KtMLwv96SFmwyb8pHY4kzb6mQbQ1JaaqZ1sfL
-         +zYYV94yNgT3bjGhFwwlWOM5USsJ4ViIvJSYtFeEuAA8B84QKm8/iXflE2zEp2J6WnhX
-         X3XAicHXA6n8MdDAalDeyr4vedK6qXPm1tb+1iwD8ykyTxVRmCpL6VGy9IoHLFnJ2g5I
-         SlW4QgD9n5cbbDDEH4YZVRHDCxmAAYffqLuNCzeMLYvsAdvXvhAK3yQ0G5SW3dMgPYJJ
-         7L5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798753235; x=1799358035;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V2wZYFyWdZYQHUsXWzWAsYFRvi3NVqNlqrWdtWmy3dM=;
-        b=mrV7jO7HqwfOEg7yVfOhm40MeSwVWgAdg2C3WoXPoV2pdeqNbnfkGIQcuixrSB+oAa
-         D1g9W7f1qEXiTHbwNrxHl2MJo93+tG6j22nkJZtSSbtFMnkXXTRJQedh8foXVgq1mARh
-         IRqzb0F+qMeODVeyVdtuUWL7FLXr6+xE4JizD7Xn0IpWssGJt3Exxlc87qhyClJ+UBAr
-         3NBYJpOlQjrvsvhysxUHHH8RB9FFVMqQHWUae4F0NLHozfJ5kv+TnHmFN8Fm/KUMJWKK
-         HVdRaqzW55rzVTW8WxGMAR+jIVudec4vcGI2ixQD81XaDig5hLXu8fyMhmNks84cyeLL
-         +njQ==
-X-Forwarded-Encrypted: i=1; AL+hErGN5fi+UWF+7lbTpX0j3hgr27NzIuIF2UnTdFp1bOuDf9Fc7CthEy0ypO0z4+hzaJIFd63tJ01Bqborjm2Yhw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFqhHLsTdFqHw7dQVTqeqaNwVPK2OHUjhqAV58KTBNpXcbZA0fo
-	fDjgUC7Gtoq+bdB386ILtk/EpV8w0Y873cwqhvISfXsJMzTIFWfwnKFd
-X-Gm-Gg: AZFdTZft+AR0Uz2w4EHGbHASBXYfbDHBJfu5bnsaJ1/eK0KMAsa7sA4HoiJPtRxZzDk
-	UgVMPldgd2jFYCSUDib3YLkXqwRuH9XbnVRk5mcfDoJlZ61imLA7moeFqPXtJW8x9iz9Z27zcck
-	tL08TYnQVLLriw4J9PcIIVM0zHbCxfStd/YPue94A/PN8HrNFQKDuz1MOPl1wbAIPrmLmCD7aJY
-	4SaDjeZrfJ0zvpTw/zKbpYBovy4ZDwdumkNreukAedQlfYi4NEY2HpitxC4gq2j3OnGxwBDXZlK
-	OEfjZ0UIvwPuokFFIhwlljgZnaFM4sMy/uErK0DpJFMqa9ON5+EnOxz2SNCtCUFl4f/RQYiJvOy
-	e30IF2efB/HiagC1hzffjeVvawFnM1sepY1N06R17TYLMEKKXzWi3kwVeFK/ZGvNXdohs3RlCCT
-	BAtvWTwjaGuz8Da+lCoCLwMI5Aqu9PL/RMhApysTUs35K0vZ6MOpJGWHEvfvZm1AGDEDy0c//Lm
-	v5677RCZcVwy0sUJ7ehggqm1Cq8Z4vXJBEvZVnoezioJ1gzNdfcKuWoLqyhCYtlqV7rGrMFEsnW
-	SNa8dtpG5TZJN7QIVN9XQPdKssfcqAGCmIE=
-X-Received: by 2002:a05:7301:e81:b0:38a:b47a:1a2c with SMTP id 5a478bee46e88-38b2789b702mr49995461eec.17.1798753235455;
-        Thu, 31 Dec 2026 13:40:35 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm140283090eec.24.2026.12.31.13.40.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 13:40:35 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	Mike Christie <michael.christie@oracle.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] vhost-scsi: sync RCU readers when freeing workers
-Date: Fri,  1 Jan 2027 05:40:27 +0800
-Message-ID: <20261231214027.3330766-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231203145.3228893-1-0xbeac@gmail.com>
-References: <20261231203145.3228893-1-0xbeac@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFRTo4X0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433DD1F000D0;
+	Fri,  1 Jan 2027 01:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798765209;
+	bh=w2Gj0Cxbybr+3zTxH7cUXf0oXxfpWHumTu7tzToEvQk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=WFRTo4X0XaqJwlTBKMSwOu9pe/cF5uRmf+s13VYbqUxB3VtwdQjmI+6NsJOyC8VH8
+	 6BzK2Dfz/71MIn6ni+X/Nlzx03QZxI0KOahAyUTW5ZPCuJs5dN4MkuzAZ+6QSG33/q
+	 DDxazd5T59hCZXc3oz3VGbBy6O3bMn55CU1WO/rNhqpblUe51uPjLiHNnxYRm2agvY
+	 STDjGmpJGipQ4fcMKONbrpJWtQnPzCqlk/cE48/oHnhsCSIZnv659fI+AO0JlFTQxa
+	 n1OuGi8vfBUlqgRhrUikYq1whEuJup9brH3L06n8xBI9hile0FIXY4FTFX6TvAbp5c
+	 lVxbJHWln/zjA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CE05380820F;
+	Fri,  1 Jan 2027 01:00:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -104,16 +54,46 @@ List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 net] selftests: virtio_net: fail on MAC assignment type
+ read errors
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179876520778.114942.14318900889898750611.git-patchwork-notify@kernel.org>
+Date: Fri, 01 Jan 2027 01:00:07 +0000
+References: <20261228053828.1970602-1-harshit.m.mogalapalli@oracle.com>
+In-Reply-To: <20261228053828.1970602-1-harshit.m.mogalapalli@oracle.com>
+To: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
+ jiri@resnulli.us, petrm@nvidia.com, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-kselftest@vger.kernel.org
 
-Hi,
+Hello:
 
-Please disregard and drop this patch. Re-checking commit 5efd97e6f0c7
-("vhost: synchronize with RCU readers when freeing workers"),
-vhost_scsi_release() already stops its virtqueues in vhost_dev_stop()
-before calling vhost_dev_cleanup(&vs->dev, false), so sync=false is
-intentional and this race is not reachable.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Sorry for the noise.
+On Sun, 27 Dec 2026 21:38:28 -0800 you wrote:
+> When VIRTIO_NET_F_MAC is filtered out, virtio_net generates a random
+> MAC address. The filtered check in f_mac_test() treats any nonzero
+> exit status from grep as success, so a failure to read
+> addr_assign_type passes the check.
+> 
+> Require a whole-line match for NET_ADDR_RANDOM (1) or NET_ADDR_SET
+> (3) and use check_err() to fail on a mismatch or read error.
+> Userspace can replace the random MAC between rebind and the check,
+> as systemd-udevd can do with MACAddressPolicy=persistent.
+> 
+> [...]
 
-Regards,
-Yuansheng
+Here is the summary with links:
+  - [v2,net] selftests: virtio_net: fail on MAC assignment type read errors
+    https://git.kernel.org/netdev/net-next/c/5bfc6aa65567
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
