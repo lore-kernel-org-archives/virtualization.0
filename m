@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820767;
-	b=zoXrOoqw1SuhHgD8wkIu8wKrxMEomE+duRnnACDOtxKGig0inad1souTFpRyNFnNQOFT
-	 lGad7oZ3M4UQn8XD7oG2fidEt1NXDl9Pw9kFt/SbcEYRR1LZRLY+vnOJ4HsvTXZY4n8y/
-	 hHMiKnbnUY0IVbj5Ce2s4+3u0+tM2t49YEZnJDpa+XgaceJuwZtDHMz3JItsNhCqB+jQM
-	 N8P8MFhHNL/kJh0i4JVUL8IEiTrDJQ99nJO92nXXELon7gAb9ueiQsk0iAsL8OAxOJPEA
-	 luUh7cMTXCkw4RDGV4u6dHv385zt6D+7buBeFA/D/NwmQrBmuKxF6yYolLNTom03ZFw==
+	t=1798832049;
+	b=os+7ihEpxWgPIUciGcBfSjSyfdccW3g+eGZ4udvyeCKCWuVH+UFEMj8GRckxy3KjSky4
+	 IV+7LNmni0ZX18Bk2YugPb+U4cUEl25Sd5r6qLzQsm3N9Ee6fCeRJ/gNRV0i/tmXyA22D
+	 eDWAdmOBdvzWes3TZKxy4TR9pUK2ksM4Oa8ATfDVcSI108ZtiuNPTXo87/qSiYmqkK5Eo
+	 YcTP6tCVy9TDeuCEjU1Lce8/SOLxEq2UnX5pQEMGIdcusR9QVNGAvHe4++XWqp0EBrgJS
+	 +0RpYGSmrQx7FCXcW9quGconw61MgQhBoG6o1pXKcuzwMonp7PAilkfVHTy9HYoPu5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832049;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1Da8bxAD6aOqazjV24HnRLUhTXdZwyq7dRcVAX5rQzM=;
-	b=bUPQR/1wACzjBjBZ97LOMPKrfhcG8p1V6vJXqLw34jr7ya9ognm0TozPMaAukP/lY8Dc
-	 2lK3kI2RcO57xwRCNw61r6TViNEvtwP8Y+a/DhadsA3Y9FhVMcdH4Ko0bYxBVJNf4RQJO
-	 jJxZuGy5mKi+1z9iJrOqU+98HdwMKMmWOLKe5LCz7GdXa1S2pttLOxOFDwSBIA8PL52EI
-	 j4XgCZuOSDYwFKGyIfeM6nncaThicvvWGa2NPrnTDZ0k8KJz5ZqkxW8tMTJ7iMJAyLuxP
-	 d887x+tazoSSA/GQ7jjYYQOzZ7JlNitxEeUdkTvXvURTe9zT709nTnipMAZynXxrCmw==
+	bh=gM/do0nVQvs37nmBMnuuPliW05KPfkYNcPUlFbTWcrA=;
+	b=Qh+8EGzzW+aKisMN4GeyqIAHgaQ5gkWhmBFE57PWV6I7o+AjT2FIRYXBMBwlrNRFfqSv
+	 pwCcpam+mrcdLqYgNR2Ot2PWGX1+EsjAzoAMHw7X47z8xo7htL9wpD9pDK3MbdeGNF3Yt
+	 EhFvs7lZvs3Nx+HMVD8/U9//M/RsCg4AKHzaMZoeyWxXpm9Ys8VaFs3xFv9qT734fA+Aa
+	 kowfnhJXHKlMhw0VX89ATAHjnNk5W53pHbYrTqvY+U49Ol7X7FQvdAz/QstV4vT4nBNu6
+	 /LJfgR4SEC+5h4FIGWHbtbR05dCWmELfUmBLk+P5QBOFeIM8RVyggG9PrJUOzyPulrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mCtEyF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ornizw/M";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D002606A31F
-	for <virtualization@lists.linux.dev>; Fri,  1 Jan 2027 16:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241DA606A31F;
+	Fri,  1 Jan 2027 19:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9mCtEyF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 139BB1F000D2;
-	Fri,  1 Jan 2027 16:26:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ornizw/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4376F1F000C4;
+	Fri,  1 Jan 2027 19:34:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798820767;
-	bh=1Da8bxAD6aOqazjV24HnRLUhTXdZwyq7dRcVAX5rQzM=;
+	s=k20260515; t=1798832048;
+	bh=gM/do0nVQvs37nmBMnuuPliW05KPfkYNcPUlFbTWcrA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q9mCtEyFUWXa87Xum9lRWE48emtp4ncM8tIUAtOafuarhBbTtI2GrqL+prQGr7CLw
-	 PxDhj4A94kosc273DNaDyPGflJ8mo3EojP/IqOPv8744o1hBff9fFyjIigCR66WsrQ
-	 TFFDoKWN2iDbZDNME4z9+XHf3RTN0OKt0PIgxzs3TvrPhQvx/lKN8mXJpj/E8BDRwz
-	 2uqlw1FL1fbPzWk+fjfzhIMXaNsmp7pnj7d1CnWfyyeXMXaST40zu3461tt/sKwJKK
-	 kA+gop80tfPBOXt6DRFZbJjybAMkZomWEblEDMpDTzYdfI1EKRyt9sJqhLlWA3ihZ3
-	 ZJ5l6jz2qG2mA==
-Message-ID: <sashiko-outbox-294850@kernel.org>
+	b=ornizw/MrLLhNVRhwkO7+6j0TuyhxFFYwU2KwJ5pGSM5OvDbws7wVT+IcxUNOGfw2
+	 3ArEmz0tSIozsOtLljkMJqmNaEgW4s2LF/XqOgpzDq6KovmZU3aHC+j5+8RO+SD/LH
+	 KgEL7Jc2NzExg8PnFsOCDFxoxuFFjaiGTEgBzdRa2yx533NbqCGV3kbJGO0txVtWah
+	 Hh0h92IO9JJTDw8WO8QokGpKfTzZA3jzD6UfAEaiI1VKNehjqzPj8f89LvYdPbF2Vw
+	 Vw8Sq0hspLia6nlbyQ9ddVvVaWvYqJTyDXKc3Trb5dJspy8nrkikeH+nJf/wQnuQ3Y
+	 KmPefGoXOD7cg==
+Message-ID: <sashiko-outbox-294977@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] virtio-net: disable DEVICE_STATS and
- CTRL_GUEST_OFFLOADS without CTRL_VQ
+Subject: Re: [PATCH net v2] vsock: drop the transport of a failed connect()
+ in listen()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mingshu Liu" <17868388227@163.com>, virtualization@lists.linux.dev
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261231162529.116793-1-17868388227@163.com>
-References: <20261228065653.506891-1-17868388227@163.com>
- <20261231162529.116793-1-17868388227@163.com>
+To: "Arnav Garg" <gargarnav2007@gmail.com>
+Cc: virtualization@lists.linux.dev, linux-hyperv@vger.kernel.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261231193341.8077-1-gargarnav2007@gmail.com>
+References: <20261231193341.8077-1-gargarnav2007@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: virtualization@lists.linux.dev
@@ -61,63 +61,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 16:26:06 +0000
+Date: Fri, 01 Jan 2027 19:34:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] virtio-net: virtnet_xdp_set() still hits BUG_ON(!CTRL_VQ) on
-  guest offloads
+- [Low] vsock: vsock_listen() deassigns transport before bound check
 --
 
-commit 3dd584a8df6001354ce4011d79ffb94357da4f78
-Author: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+commit 43c6fede32802db8890e0da63ba7dc5ad40ca882
+Author: Arnav Garg <gargarnav2007@gmail.com>
 
-virtio-net: disable DEVICE_STATS and CTRL_GUEST_OFFLOADS without CTRL_VQ
+vsock: drop the transport of a failed connect() in listen()
 
-This commit clears VIRTIO_NET_F_DEVICE_STATS and
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS in virtnet_validate_features() when
-VIRTIO_NET_F_CTRL_VQ is not negotiated, so the device can still probe
-without issuing control virtqueue commands for those features.
+This commit calls vsock_deassign_transport() in vsock_listen() so that a
+socket entering TCP_LISTEN drops any transport left over from a previously
+failed connect().
 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index 5eef2c3159638..b60b06831a840 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6737,6 +6737,15 @@ static bool virtnet_validate_features(struct virti=
-o_device *vdev)
->  		return false;
->  	}
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> index 4d37980f477a5..d755c3361bb46 100644
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -1989,6 +1989,11 @@ static int vsock_listen(struct socket *sock, int b=
+acklog)
 > =20
-> +	if (!virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_VQ)) {
-> +		if (VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
-> +				    "VIRTIO_NET_F_CTRL_VQ"))
-> +			__virtio_clear_bit(vdev, VIRTIO_NET_F_DEVICE_STATS);
-> +		if (VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
-> +				    "VIRTIO_NET_F_CTRL_VQ"))
-> +			__virtio_clear_bit(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS);
+>  	vsk =3D vsock_sk(sk);
+> =20
+> +	/* If a transport is inherited from a failed connect(), drop it.
+> +	 * No point invoking transport->release() for unconnected sockets.
+> +	 */
+> +	vsock_deassign_transport(vsk);
+> +
+>  	if (!vsock_addr_bound(&vsk->local_addr)) {
+>  		err =3D -EINVAL;
+>  		goto out;
 
-[Severity: High]
-Is clearing VIRTIO_NET_F_CTRL_GUEST_OFFLOADS enough to prevent
-virtnet_xdp_set() from hitting BUG_ON(!virtio_has_feature(vi->vdev,
-VIRTIO_NET_F_CTRL_VQ))?
+[Severity: Low]
+Should vsock_deassign_transport(vsk) be called after the vsock_addr_bound()
+check so that a failing listen() does not tear down vsk->transport?
 
-virtnet_probe() populates vi->guest_offloads from guest_offloads[], which
-includes VIRTIO_NET_F_GUEST_HDRLEN, VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO, and
-VIRTIO_NET_F_GUEST_UDP_TUNNEL_GSO_CSUM.  The !VIRTIO_NET_F_CTRL_GUEST_OFFLO=
-ADS
-check in virtnet_xdp_set() omits those three features.
-
-If a device without VIRTIO_NET_F_CTRL_VQ negotiates VIRTIO_NET_F_GUEST_HDRL=
-EN,
-attaching XDP bypasses -EOPNOTSUPP and calls virtnet_clear_guest_offloads().
-That helper only checks !vi->guest_offloads, so it calls
-virtnet_send_command_reply() and panics on the BUG_ON.
-
-Checking vi->guest_offloads in virtnet_xdp_set() when
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS is absent, and guarding
-virtnet_clear_guest_offloads() and virtnet_restore_guest_offloads() on
-VIRTIO_NET_F_CTRL_GUEST_OFFLOADS, would close this path.
+In vsock_connect(), vsock_assign_transport() runs before
+transport->stream_allow() and vsock_auto_bind(), so an unbound socket can
+return to SS_UNCONNECTED with vsk->transport set.  Calling listen() on it
+then fails with -EINVAL while still clearing vsk->transport, which alters
+subsequent setsockopt(SO_ZEROCOPY) results despite the failed syscall.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231162529.1167=
-93-1-17868388227@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231193341.8077=
+-1-gargarnav2007@gmail.com?part=3D1
