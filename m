@@ -1,101 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798797129;
-	b=ircGMAkezwCXYsiOkN6IDP6BtRjKXX4qEWLWgyGz0X3RF+gWtXd0wwrdPZX4q+r0QyxG
-	 3amlILxCXQpP8gfMK9+xgcxXZMwvlmY27V5Fvna/qWt3Z0HYmrezeulk18Bhd1OOzMa9z
-	 x0Pe5j3Gp+ORH+gd345X+efmpMFDkmn473EGF60V2gV7XJAVVJNHjqHysfyiRr2kfyeCe
-	 JZeyzlHn4sH+r6mYW1lktsWVQs/2sTYSSTMkE5rxonM0iz0Ex+FeKCEo8jyJv4QSX0Tdg
-	 H3qqGG6IahJAoNFeUgBGoF2GGUwKzrJMxFvBY4G1SGDNlELk4dP5NdwPRY0WHtw/8bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798797129;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:
-	 Message-ID:To:Cc:In-Reply-To:References:Date:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RIfVs1STFUBOMUvdkgiBFd8Sk/mKCnmhP5Fn53CW+pc=;
-	b=ZVnXmbnL6cjpvdCE88NVoXGmXCFcHAB5eyqeA+DwmLPSBaOvvLp34M2jop63GoKzjo4o
-	 qMvsqOzY1swxTwEh1QpU92iUkoOzlh8yv4ghXYZ+DI08MZ1ZVDK6kHEOcBqpAHCKIT1ha
-	 0LbIbKP/hYTmvcq+s0OLo9jXUDQ+cVJhTUVuzgbYOX5RWuukrc6RelDMNP+jsOTYI6NsL
-	 fqIkpUlH4C4mmkNOJmLxwkLVA+2MtlP1QCUBWT9GOstVYLdp0Cy5NH30gRALZohGePejs
-	 vEXz1jy1T/j33gAHxfBUN7pyCLlgtywDH0cepKPZs4gUGGxAjQN4ZftVE/+mjxRPEnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=I+utl98Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.38
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazolkn19011038.outbound.protection.outlook.com [52.103.43.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798798435;
+	b=stLTBVwb+vFVlB60i5o9uq4KcS9OoMDASDbnAGgzxfwwwDHpz1NF34ssAW2Pr+iRjgyh
+	 kC2/V/BHEM5BOznB0gckLZujNnNtccgSgmp9+BAaLzYExyoLWUq58xc42EuGQiyAa83je
+	 84AkJc+RKZzsIsyO0L45rn8J3KBbeL8SGF9kzGwcc5SfY9PX4TOny1Mlp2Q3GHHfDT5Y1
+	 FLnvqst1qE6E2qnUZKh8GWgMe8Ev831WsBv3JwBKCbA8CFTOEsx5ftv1go26cvmklX5sU
+	 zZa8RoO2e2Pp6f6QdOoGSqjZtO/SDhHOzlKsmDzdnzEIvWlXg80kGO2bQYTh9KjR+tw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
+	b=ek6bzqoBBETlL5VK07N/QpSxURzW1QPHncBFrLNRvet7TaAL/vxdimR4Gs4bExuWpmtL
+	 xKitQIoV5ZhPENd1uEtZgUetcUjDxW2PFcQ4Q8/tALkAGWtIXLWKz/n6bEdJZiv2GryFo
+	 D3oek21cHKxk/BH4IODwZM5vkCfQHzgqVvtQyfo0bzia6G10xUvuJXFQWAXsYHKY/xht9
+	 15FIMRiFIA39gk4J9M9XJPxhjtKXqlde1HN61Lv5mkzPvy+aD5BxpOBBh3/PCXm/3Gg+4
+	 +3zaZ2Iyi0fx8iM+D+mn9JDiuxjc4cla0TyiRLL//lgsb3z0t1/miXyP2pOI4npQg/A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vux2ULb2;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE019606A686
-	for <virtualization@lists.linux.dev>; Fri,  1 Jan 2027 09:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE019606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4883E606A31F
+	for <virtualization@lists.linux.dev>; Fri,  1 Jan 2027 10:13:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4883E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=I+utl98Z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W0kA3fjZ/mkHfIaVTGRZWU2Qb+tbXeKZiAuJ5h0OhcNVANPE7OpezLociJdq4ttNZIYrFyCaDBsKEvuX+83rGDkP8V7e+/BFr94bPBfiLCACJCdwX+MhzVXiWLYfb9PciJZd+i3JNjAmyQwHILLBb4Mmu6zuC0pVFlup2FjrCFpEgr/+Ziy0wy3GLMTfYD1wY0GTvyQjMgX2F+CT7YiJMcsEVgaT63FDoGQu2/CP3a8kyeklaAVpKqWGmqdSLHBGyxdfCalsc72z/j2v+PtMZGstl2gaKDt0aZ1wCrlLbFOa6zA1iDXzSXHbQaPIMNMWCZ30/I/AHB61623ta5cJ4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RIfVs1STFUBOMUvdkgiBFd8Sk/mKCnmhP5Fn53CW+pc=;
- b=P8G8XzeIxXAyJW21Ry216LcoNdVjX/8xM4vA6+sHR+o/j5i34+qotthscva5qr6SQsWP6GflavFVpq4Yl1ZUC7hrg6iWg9fKem/CEPyhtS0GdaO3eNFbyHEjxGNvKhk7fOVWTnzE0KaKzKdE3XBEI06L8MzCf9hLpzNfHA5/PiFLl57RtlIynL1HoHWEFpBRRt8chZgKoCLkOfufKbtLiPOdaSxZUKcLryfAmaXIJch3jAnGlWeTT5TrXUA4Him6jcGMc1TZEMipTkc1VmTXSgUNEVUKR1TJD731y0DV+0AcjIvHuSfFdcVC4vC1FvFtMGNVpWEU7Tawol3SUHzwMw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RIfVs1STFUBOMUvdkgiBFd8Sk/mKCnmhP5Fn53CW+pc=;
- b=I+utl98Zir6hqJujULNMjlU0k0UYMaXM3W6TfpX2gmeB9pssnwKQ9fkEiwjYjK0ObouUqlQxW25Gx4GBRPPzM1nCLPc9DmR/SsXwroNSaOHFMdET/IUSXi5C5jfgXHt9DnbD04ViZl6+KW/K2xFO11yq7S1TUeNaZmb+7MC2YaP2YFuV5hIQlt8WdoVb61T8a6bt5wi6tBnNXhaAp7z5J+wiM+Iu3JEi4xMCmTi86nV3JeUTpEQdFWnywBgscGmnRHtvFl72me3OC0nnRyAJCtG2w+GpMXAu/gipD9n2Te7N3eZOTr9cQz8le0nxaJoMJCalIutVECVpncZwpFhjOw==
-Received: from TYWPR01MB10258.jpnprd01.prod.outlook.com (2603:1096:400:1d5::9)
- by OSBPR01MB156808.jpnprd01.prod.outlook.com (2603:1096:604:42::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.10; Fri, 1 Jan
- 2027 09:52:02 +0000
-Received: from TYWPR01MB10258.jpnprd01.prod.outlook.com
- ([fe80::c9dd:461:aed9:cdc7]) by TYWPR01MB10258.jpnprd01.prod.outlook.com
- ([fe80::c9dd:461:aed9:cdc7%5]) with mapi id 15.21.0779.010; Fri, 1 Jan 2027
- 09:52:02 +0000
-From: "Jiaming Fan" <fan.jiaming@hotmail.com>
-Subject: Re: [PATCH net] virtio_net: reject unsupported adaptive RX coalescing
-Message-ID:
- <TYWPR01MB10258D9C2FD7C9AC14F515409E72EA@TYWPR01MB10258.jpnprd01.prod.outlook.com>
-To: "Xiong Weimin" <xiongweimin@kylinos.cn>
-Cc: "Jiaming Fan" <fan.jiaming@hotmail.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, "Jason Wang" <jasowangio@gmail.com>, 
-	"Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, 
-	"=?utf-8?Q?Eugenio_P=C3=A9rez?=" <eperezma@redhat.com>, 
-	<netdev@vger.kernel.org>, <virtualization@lists.linux.dev>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>
-In-Reply-To: <20270101062919.1583744-1-xiongweimin@kylinos.cn>
-References: <20261231022335.1439685-1-xiongweimin@kylinos.cn>
-	<OS3PR01MB10251895CADEF83FE7B4BD9F5E72FA@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-	<20270101062919.1583744-1-xiongweimin@kylinos.cn>
-Date: Fri, 1 Jan 2027 09:51:57 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: TP0P295CA0059.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:910:3::12) To TYWPR01MB10258.jpnprd01.prod.outlook.com
- (2603:1096:400:1d5::9)
-X-Microsoft-Original-Message-ID:
- <1284360b-af28-497d-a5db-05aae2bbee42@milk.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vux2ULb2
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso6244891f8f.3
+        for <virtualization@lists.linux.dev>; Fri, 01 Jan 2027 02:13:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798798434; x=1799403234; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
+        b=Vux2ULb2DKImkS/hTkMeVbrBZdvd5CSKqfS03bVaiM9mn7GTZ+zZFHoX3k2982tmjo
+         /AB1DOvEC/TMzLJmTMpplA4WpuBwbQ7ZcNCr2iAALFCzbep5dGJL0WU7LL054pPbHa2T
+         N0z4fvG3hr1RVqoP3qm3rGh2dxEXV/568xX61Rp+9Yai1TuS+4nEX+stbqdG6U8+Las4
+         9FgEyvvkX+N7H7mxCdHsrdZ6bMYB0QDnPBEXvjhIVaAzf1DdqJec5rw+ridol+hMicSq
+         9cN1Hm0vZz7a/Oj5+wm6lzEApBL4XuF5tMFhNffSHgfnlGwBXbcmRm6K1W20haPBliLu
+         /XcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798798434; x=1799403234;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8mIGmqO+URXhzufAtzy5SfUMFTWZVKeB3qPXgytKDwQ=;
+        b=wT6+Vuh+e7NZNgAbNAN4vNz1dfdLQxCX9gnXGo9P3SwZOtjQ+dYOXqOrzz2vHui0Si
+         y+NxzDPGgR3II6GycDEgO+10BVCzpxJHNvGA/xuGCQOsEmBL0dJeZLmfO4+nssuD8EZS
+         k4bVoBGZ9rMrgRhrRc/lcNr+nsW/9lTiAP//RzzjLykfbUEmsUEwQg6oqilBwHwNfRZT
+         yFXAgAq7fE2B2Zd58Eh+u9hyyZcvybarWPtohw1VkrKL9cLHkC+ur0E7GlN0rlKbpp2F
+         K06nG/eqZwZEf5ZM4I7uqY5uy5p4dUoz4FkfW0lhqPqBsl00k4RGq1HTky6YgRQ5/aNF
+         MVhg==
+X-Gm-Message-State: AB4q+uFLOKkKHGQAIRJAEHzm+hynOirqpEbp8P1BctN+ybL4m3V93vAr
+	Gkb8BD8Y832zN0cL0ViUIabLgkPReYr1SSHzhqK+lYBoBrfrAm9nygTm
+X-Gm-Gg: AZFdTZdeNPnJwStIHcw6wanfFWTMe2Fp+VLulJneWvYwjFS+xYMtw3p5vaX5wuUsPsT
+	9HY82cvwFMTIkia7/ClOllQO96Cp/l/WzmrNAES/+ph7TwXGWmxW0PUoR4PB2pvORe3uIeV/6Uo
+	WdKBkhoBBtaLw36vIq7w4uYmsaadoGU0rLrZSCvrsSaOGhc7oWgdlSEnu1Z0/DzkLndFnm7M2CR
+	SglVdRAZzXIR9WhCScgkFPh9sbQjffP4Cw4SwIYu6FKBqRoxVzDfjdKqdqu21p/uOUNbKjv2cKQ
+	qmQQ7GDXHnKZIo9mEJnQDb3B1eK4tHBXf3kwdxsdMlKmdVseJ2iQ0eXmnSosHsPBOAKR2Mu09sb
+	Kh3wyNPsNWWG4SR8iEs7C077DpVS++vDSfx1zeeh0Z+zDER2sFkDINwYR23zyT4ZM7whqH8zsa2
+	guxahCnGAqlnXroW5Pg6JUJt7Oh5CvZNsAjl/l3MO2IKlKtDI/5SVxfb0/JBe2EQnup344dWQuX
+	9zns1q9UbiNQCLp42BNoXCcUrL/oJhxS9iNa5NvvWGLEDBPHBXpw5R8wgLNzBhn9QWdIrBV4xLq
+	dUj47Ps8QwqkTguEA1Y9rBL7ARRmELNsMTDjVahMUsNENBNNt20vCb/B7w==
+X-Received: by 2002:a5d:5848:0:b0:4f1:8a0d:7b4f with SMTP id ffacd0b85a97d-4f18a0d817bmr1464809f8f.10.1798798433479;
+        Fri, 01 Jan 2027 02:13:53 -0800 (PST)
+Received: from ami-laptop ([2a02:27b0:5309:1dc0:43c8:a495:ccc:bc4f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm68531858f8f.26.2027.01.01.02.13.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:13:53 -0800 (PST)
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
+To: Shahar Shitrit <shshitrit@nvidia.com>,
+	netdev@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@redhat.com>,
+	pabeni@redhat.com
+Cc: virtualization@lists.linux.dev,
+	parav@nvidia.com,
+	yohadt@nvidia.com,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+	jgg@ziepe.ca,
+	kevin.tian@intel.com,
+	kuba@kernel.org,
+	andrew+netdev@lunn.ch,
+	edumazet@google.com,
+	danielj@nvidia.com,
+	gal@nvidia.com,
+	tariqt@nvidia.com
+Subject: Re: [PATCH v2 0/3] virtio_pci: Lock admin virtqueue info across driver bind and unbind
+Date: Fri,  1 Jan 2027 11:13:41 +0100
+Message-ID: <179879586278.640045.15965305416348055854.virtio-admin-v2-combined@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229161905.37776-1-shshitrit@nvidia.com>
+References: <20261229161905.37776-1-shshitrit@nvidia.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -105,104 +112,268 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TYWPR01MB10258:EE_|OSBPR01MB156808:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28b19e53-0a80-4b25-f01b-08df67ece280
-X-MS-Exchange-SLBlob-MailProps:
-	WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRlynG4eD/9S974zDSDZORcLXegT7YtiVyPtcSMWBNUxR7Pwm46bTkKZcneCQ3cue9FCEGxCUAbWp/nZdEK1AGJrM2DO4Z8ZTqY+pWBpgVMxb4RoqNT49l6du3/usoTFcUQVHAF7XvN/hXKWFxxmO1H+jHpNtN9HwWV0ij8hAAAyJFnrYiTUQSAaETMbsCTns3JSeeuDA+b0jIMbrbyphVBYv1CazFSkSdKRJ4lklF+jeAMmmlTuih86skCWcERNUhDV9Q36oME5d8OkEvYsialA7iURDQ1t7T2siepZ4KL+zLWnWE8nYtA5ZtGlLErKRUYtlEZSp/fJfqBh32gLesCJiwQ80IGg78XtqjtchO+cp9Kw/UdGeU4vQjErolO5CffJPgiPNA31VjAZu3kY/GM9YiU9qOx+PUPzfOh48/qBYmdFX7QCbVzJmIMhwjo3lw4hqQsipWCiSmFdzvKY3GcdxQSLta/hFAsAYH6orVUadpcgD1NndIs5geO1FOX0UQ6WjJ5t5diyLb5rHgO76yyouMuRr2N1eKTU4hVUyqM+sdLr1npC37HG72wXkDV2o+AhqX8y1HPxVyjG/yM+Vy+NN9QcDWrx1zHdfWbIJFZt8t5UvLGh5JaYL+VavZ+G2hwaPJbLxgZaakZH9agEAK9WU6mOiDyDhhgg2+ZL5P9zWxz3a6H+D+Fy2nmGHp8qM+gaObhlQfmBssbTbHQLAjVyGyiGIEwd6e+zUqf88f1mY=
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|12121999013|25031999004|24121999003|15080799012|23021999003|22091999003|55001999006|24021099003|25010399006|5072599009|8060799015|19110799012|6090799003|51005399006|261223233016899003|40105399003|56899033|3412199025|440099028|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?aDkxMEZjVEpsb0FHZkFaRm5FdWYrbkNYdVpxdkoxVDUyK3VNL21iWU0yR1FB?=
- =?utf-8?B?SFI5bjBMZkhXMEM0RkM1SFBEdC8xRzg1dHJiMUFKTkRKQlpIQzg2SjBYdk8z?=
- =?utf-8?B?NWdtaVo5MG94UVdpa0FkNVAvaHlOUEp2eVJmZWZJMEsyTTh3RmZTUUdnNmdI?=
- =?utf-8?B?OUR1VWtEMzh3WDNVS0hoa0RVTHV0QUpVTlRRRkdRNEN6dS9mSGN3RTBNUDdT?=
- =?utf-8?B?WFF6OWQ4Q0JXb3p6dGdKZnp3QjRGZkNQeW1uY1F6YUZKSXVJZG1OcThhTTYw?=
- =?utf-8?B?ZEc1QlJhNUU4dXdiN3ZVQzU2cEljd3B0MUZCRzZIOE5CUzlzUVFNd3ZtNWlm?=
- =?utf-8?B?UGsxVG9iaXUyR0FCSllld0ZZbElkYVBjcUhmU29IUncreVJ2bTRMM2lqeUFu?=
- =?utf-8?B?M1FGRHAvMitISGp0RWtsTzRGVGRMd05PWUpjY09oVStuVXJ0cXVGMittNjhL?=
- =?utf-8?B?aVJCUFUwbTFVekVVbFBBRldwSmkwdkFGaG14V3Y3TTE5cVJnd1RFZUVWd1VU?=
- =?utf-8?B?L0p3TldRckg3Mm4zUEI0QWlmRzRRRWNFdlBuZm1LWlRvKzhTc1FDV3dadkp3?=
- =?utf-8?B?c2gzWjliRWJrc2Y2R0hBeFN0Y0R5RUN0SGRDRUc0U2RVNWpVQTl1aVZUbVNt?=
- =?utf-8?B?dm02SDJ0WWc1c1A0R1E4V2N1ZmZKUTc1RXNiOWZPcEowQmtPTGF4MTBJMVJK?=
- =?utf-8?B?UHNYTExucEpaenhsdVZNZllBOEJlRzFsQjMxa3A3cEpBclhzN3Y0K0p5aE5r?=
- =?utf-8?B?U3N6REZ5TnFJUzR5RTYzWDNoK3lpaW5yZnUrbFlseFJ6c244VWV6VjZjUmJu?=
- =?utf-8?B?T1dQNUNaTEprUWdWU0k2U2hlSWk5a3BoVC9wQ25aQ1VEY2RucWI0YVUwSENZ?=
- =?utf-8?B?bUN0TlR4a1gxdTB3OWtHdjlneDNhQ2tkamFSZjVIMUZNY2tJUlhGeWVtY1V1?=
- =?utf-8?B?MkNtQUNkaFZJdUdNa3JHR3dDekVLWE96WkhEaXc1NGM3MHlDSG81dnJhR2VN?=
- =?utf-8?B?YUR5N0dpQncrZTJTaWJJVzRwbUx3KzNTWm9oYWowSUhQZ0k5SVVCVkJCL0Nx?=
- =?utf-8?B?WTNuM2trRU5UbmxsU0g3Y3BaTmFhVG1rUHd5bU1HTXBQd25sWVRpT1FFTjJs?=
- =?utf-8?B?QnVhemFjd3ROZHdLdVFBeGpxc3VhY21DZVpDemR5VWZ3VDZKSDdjWTgzS1V2?=
- =?utf-8?B?cDdWSXhGWFN3dWdzZmhvcktlZ3l5MHpXSk9GU0UvaXY5MGE2a0pLby9QbmI4?=
- =?utf-8?B?eWMvOVIrUStCQlQvbjZ0endpY0RSTks0MWEvWU1jejJIQWtIZXZabjEycUdM?=
- =?utf-8?B?UVpTUkw2eHBNOGxsYTRtM0w5eml1SGdhYzBiSTM4L1pTVlJ3MUl2MWxhdlJi?=
- =?utf-8?B?WnY2RGNPMzJ0Qmlsei9VTjlNdmRkZ3NqVHJmWjR5WEFZcEgvOW5jTEYxOTdD?=
- =?utf-8?B?RTlxMEVIN3RnbHZxVEtHMVlPSmUwQXlNYk5qY0FsYUtLdlBzRndHaElncTM5?=
- =?utf-8?B?d0ZpcFZnL0ZRWWJ2NUVBK25WV2JPRHhXTHQ5YzhiVFpRYlVPWnhFTjlWWlhZ?=
- =?utf-8?B?bkkrUT09?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bWtPNHltbnVmb1luUWQ0YWFEa1VhTlRUd1lJWnh0eTk0RjFpbGs0SjBLdTQ1?=
- =?utf-8?B?MVl6UDhkTzZXSDBqcEtsUitMRThCN3VKYkZaZ2UwR2J1QzV5T0d0UXdJZDhY?=
- =?utf-8?B?TVYvMnVDQjJNN2prK3pzMGNYTHJaTStLOCtQd05JbFFMWGs5UVEwZGZiekVC?=
- =?utf-8?B?MDBTRkZSNUUxNWlTWkFYUFFHQUZqSVNvRWNuSDJhQ05rV1BYWWNMU2pPbTda?=
- =?utf-8?B?aksza092OE0xZFQrWHZSeEY5YWRYL3U2MzROUjF6cmFvQVltMC9EOVArMEw1?=
- =?utf-8?B?U0VURk9nYW83bER0OHJRM1I1YmM0MElnWnVFRHlTWWtjSzZ2TFdxUXdneU5w?=
- =?utf-8?B?MStnR25xd1hLKzd1QUUyeFlVTVlPSEIwZ3VVQ0tYZCtuVHhjSG1KUktBcFpX?=
- =?utf-8?B?UDV6SkNiRnV1SHptWExvNll2a1FERE5maW9FNGR6ZHB4QTV2TGxKa3V2SjdN?=
- =?utf-8?B?cWpGL3BYelYxeUYvRDhDazZvV3VuY015cnFvbWdQUi9POWhsZS9Fa0ZkVmEr?=
- =?utf-8?B?a0ZpU05KSGxwc2swSElMQisvRGthOWR6eTRBVUJxemtnN3BUWUUrd2NlNTNX?=
- =?utf-8?B?NFQ4aDJSZ3VjVjVrUS9qOHh5eWxhVU8xbFdWVGxlK0JIekxVMzVZbWcwUFFN?=
- =?utf-8?B?VHo1UGhWVXJieUxHVC91a09VK2xjQ2Y2dHRlMHpuaHRzTzBLc3djMzE1MzMv?=
- =?utf-8?B?NU9OQzZlQkJrZVRlVFUvRU8yZFgyVEc5Myt6c3l4bTNyTnkyMFFVSS9sUG9J?=
- =?utf-8?B?dFFacGVRZVVYak5UOTgzOHBNUXBZWUhFSFNYMWJwRUZGVE1IcldXUmd6L0pJ?=
- =?utf-8?B?K0tRNXh3ZmQ3TkhuOFYyM3FjOHJXNVgwYUU0K1YvcEFRUkZHQ0JZSWpmYk9r?=
- =?utf-8?B?Qk9ZZElJa1VhVUk2TmFqUkN6ME1zT1V6TzRFczZRMkN3a2pVUVF0KzBoKzZy?=
- =?utf-8?B?ZExCR1d0QitwZXMxeStvK2hyK1JMQ1FOeitIL3IvUGlINjFUN2ZFREVEL0Fq?=
- =?utf-8?B?cWJudkFNS1dNZXd6K09naGJSQm43S0crKzNFWjVheCtyanNncVBCSFpia21O?=
- =?utf-8?B?VGRLd1EveDhYNmI3bXROWWV1aDlvUUdsN0RGZVJFRDNLK0s1OHI4RnBVdTJB?=
- =?utf-8?B?YnI1SHdzWVJSMlNaMnBudHVhVmorYjNadStCdWtCSjVvcFNJdjViTFlFMEV5?=
- =?utf-8?B?MzVSU29oWlVPU0U0cGpheDdtd1cyTG1DRWJTOEllbjhvcG5MbXExM3Z3TjZC?=
- =?utf-8?B?UmNuNVE3ZVhqYWVrRWxOU0tjb1R6ODFCLzFBUGpDS011d2J6WGNIUTQweVJB?=
- =?utf-8?B?dnJBaWZXVXpPY1pnY0dubmVWRlp0VStneFdJRjJLTGRQRXhaR25GSy9ITWVj?=
- =?utf-8?B?aTRoY2xJVGZNRS8wakVJVTFNcFQ3QnVROHNUb1dCMHdMemEvWjBUenowYUl3?=
- =?utf-8?B?d3ZxdFZQUmZYOVhHWndEQW1YVUxWVTNwMVg0UkdVdW5XOWdmcEZzN2hRbnpD?=
- =?utf-8?B?eXlwVnNnNlpRelA4Nk1aMHhQTmMxbVZ6aEZOd1dJd1E0NDBaTzFjV2p6Z1VC?=
- =?utf-8?B?bXhYbUN5SlFnM0ZYK0NMMzBmVkNwS0o0MDk1QU1SRDVacG5BYW0wcWpEY3c4?=
- =?utf-8?B?UEJ6OTFrM0ZzbE5BNXRIL2hONkV0RnRyb3Jtd0duMjlyQ3ErR3dOeHRsME1S?=
- =?utf-8?B?S0R3QSsxanhFdEI0eXFiRTgvNjFqS284V0NuSlJ5czJ6alB3WWhMbzdpVThm?=
- =?utf-8?B?YTU2NlRkcWFrUmlSd28rS3BOMDV5Sm9uV2NNcHFHbnhXMHY2cTBMT00xV0VT?=
- =?utf-8?B?cHEwcFhxWXFZMnpQOXhTVEJnL014SWRRcWRnQTV2bVY5Wm9BRUdNaHZUZHBw?=
- =?utf-8?B?Nm55YVR1d3M4RDdrMnlZUEJBUlJBSERtWG1QOGFRc0JjUkp5MTMwR21OVnRB?=
- =?utf-8?Q?LZDdsAm1FDAvr8BZbut+yFpbUKKgLS+P?=
-X-OriginatorOrg: sct-15-20-9412-3-msonline-outlook-b83fc.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28b19e53-0a80-4b25-f01b-08df67ece280
-X-MS-Exchange-CrossTenant-AuthSource: TYWPR01MB10258.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 09:52:02.4602
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSBPR01MB156808
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> Hi Jiaming,
->
-> Thanks for the pointers. I'll include the netdev maintainers on v2.
->
-> I spotted the missing adaptive RX check while reviewing the fallback
-> path and reproduced it in a QEMU guest using vdpasim_net.
-> Running ethtool -C eth0 adaptive-rx on returned success, but
-> ethtool -c eth0 still showed adaptive RX as off. I'll add that
-> context and the reproduction steps to the commit message.
->
-> Thanks,
-> Weimin
-You're welcome!
-
-BTW, it's better not to send "naked" replies.=20
-
-Quoting the relevant parts of the previous email helps others follow the di=
-scussion. Just a tip from my own experience :)
+Hi Shahar,=0D
+=0D
+I re-reviewed the v2 series. Re-reviewing 2/3 and 3/3 was=0D
+straightforward, as their diffs are unchanged. Patch 1/3 also looks good=0D
+for the scenarios covered by my tests, with one limitation already=0D
+raised in the Sashiko review (see below).=0D
+=0D
+I also took the liberty to utilize an LLM to reproduce the three issues=0D
+at hand and then test with your three patches. The testing was done on=0D
+Hearth, my own KVM-based VMM. The LLM has implemented minimal host-side=0D
+admin vq capability - just enough to trigger the code affected. This=0D
+also required a small kernel tweak to export an admin vq function which=0D
+would otherwise require real hardware.=0D
+=0D
+See the disclosure below for details on tools used.=0D
+=0D
+Test setup=0D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+All tests used the same minimal PCI virtio device in Hearth and the same=0D
+x86 defconfig with KASAN, PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and=0D
+FAILSLAB. The device advertised VERSION_1, ADMIN_VQ and INDIRECT_DESC,=0D
+with one data virtqueue and an admin virtqueue at index 1, using legacy=0D
+INTx. LIST_QUERY and LIST_USE were issued on every probe. Kernel=0D
+variants and workloads are listed per patch below.=0D
+=0D
+Results=0D
+=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+Console excerpts below omit timestamps; "..." marks elided lines.=0D
+=0D
+1/3: GFP_ATOMIC under the admin virtqueue lock=0D
+----------------------------------------------=0D
+=0D
+  Kernels:=0D
+    unpatched: base f69035c81 (7.4.0-gf69035c81d74), with no test-only=0D
+      instrumentation.=0D
+    patched: base + the full v2 series (7.4.0-g946fae0223da), with no=0D
+      test-only instrumentation.=0D
+=0D
+  Workload:=0D
+    Probe plus 8 unbind/bind cycles of virtio_blk (18 admin commands),=0D
+    in three phases: no fault injection, then the same failslab phase in=0D
+    both kernels (stacktrace filter on virtqueue_add_split and=0D
+    ignore-gfp-wait=3D1), then no injection again.=0D
+=0D
+  Unpatched:=0D
+=0D
+    With the unpatched base kernel, the first admin command triggers a=0D
+    "BUG: sleeping function called from invalid context" report:=0D
+=0D
+      BUG: sleeping function called from invalid context at include/linux/s=
+ched/mm.h:295=0D
+      in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 1, name: swapp=
+er/0=0D
+      preempt_count: 1, expected: 0=0D
+      locks held by swapper/0/1: 2, on CPU#0:=0D
+       #0: ffff88800a0871b0 (&dev->mutex){....}-{4:4}, at: __driver_attach+=
+0x89/0x1f0=0D
+       #1: ffff88800a0876a0 (&vp_dev->admin_vq.lock){....}-{3:3}, at: vp_mo=
+dern_admin_cmd_exec+0x336/0x4b0=0D
+      Call Trace:=0D
+       <TASK>=0D
+       dump_stack_lvl+0x5d/0x80=0D
+       __might_resched.cold+0x126/0x137=0D
+       __kmalloc_noprof+0x54c/0x790=0D
+       virtqueue_add_split+0x881/0xce0=0D
+       virtqueue_add_sgs+0x113/0x180=0D
+       vp_modern_admin_cmd_exec+0x358/0x4b0=0D
+       virtio_pci_admin_cmd_list_init+0x12b/0x220=0D
+       vp_set_status+0x49/0x60=0D
+       virtblk_probe+0xdb8/0x1230=0D
+=0D
+    The allocation is made with GFP_KERNEL from virtqueue_add_split()=0D
+    while admin_vq.lock is held and interrupts are disabled. Lockdep=0D
+    also reports the corresponding IRQ lock inversion:=0D
+=0D
+      WARNING: possible irq lock inversion dependency detected=0D
+      ...=0D
+      swapper/0/1 just changed the state of lock:=0D
+      ffff88800a0876a0 (&vp_dev->admin_vq.lock){-...}-{3:3}, at: vp_modern_=
+avq_done+0x88/0x130=0D
+      but this lock took another, HARDIRQ-unsafe lock in the past:=0D
+       (fs_reclaim){+.+.}-{0:0}=0D
+=0D
+    Failslab was enabled in both runs with ignore-gfp-wait=3D1, which only=
+=0D
+    allows allocations without __GFP_WAIT to fail. The unpatched=0D
+    GFP_KERNEL allocation was therefore ignored, and all 18 admin=0D
+    commands used indirect descriptors.=0D
+=0D
+  Patched:=0D
+=0D
+    With the full v2 series applied, the GFP_ATOMIC indirect-table=0D
+    allocations were eligible for failslab and failed during phase B.=0D
+    The test completed without KASAN, WARNING, lockdep, atomic-sleep or=0D
+    panic reports:=0D
+=0D
+      AVQTEST-KASAN: 0=0D
+      AVQTEST-WARNING: 0=0D
+      AVQTEST-lockdep: 0=0D
+      AVQTEST-atomic-sleep: 0=0D
+      AVQTEST-panic: 0=0D
+=0D
+    The device processed 12 admin commands using indirect descriptors=0D
+    and six using direct descriptors. All six direct-descriptor commands=0D
+    occurred during the failslab phase and completed through the=0D
+    direct-descriptor fallback.=0D
+=0D
+Caveats:=0D
+=0D
+This test covers the LIST_QUERY/LIST_USE workload, but it does not cover=0D
+scatterlists larger than the ring or the -ENOSPC retry path. In=0D
+particular, I have not verified the scenario raised in the Sashiko=0D
+review, where an indirect allocation failure could force the=0D
+direct-descriptor path to retry when the scatterlist cannot fit in the=0D
+ring. I therefore would not consider that concern covered by these=0D
+results.=0D
+=0D
+The nine "-95" probe messages in both kernels are expected=0D
+CAP_ID_LIST_QUERY filtering by supported_cmds, not failures of the=0D
+tested commands.=0D
+=0D
+2/3: use-after-free after driver unbind=0D
+---------------------------------------=0D
+=0D
+  Kernels:=0D
+    unpatched: base + helper (7.4.0-gc5b6be985d48).=0D
+    patched: base + the full v2 series + the same helper=0D
+      (7.4.0-gdf28838135d3).=0D
+=0D
+  Workload:=0D
+    With the test-only helper, issue an admin command from a workqueue=0D
+    while the driver is bound, unbind the driver, issue another command,=0D
+    rebind the driver and issue a final command. Both A/B kernels=0D
+    included the same helper.=0D
+=0D
+  Unpatched:=0D
+=0D
+    With the unpatched base kernel, KASAN reports a use-after-free in=0D
+    vp_modern_admin_cmd_exec() after unbind. The allocation is freed=0D
+    through vp_del_vqs() / virtblk_remove():=0D
+=0D
+      AVQ2-UNBOUND=0D
+      BUG: KASAN: slab-use-after-free in vp_modern_admin_cmd_exec+0x2af/0x4=
+b0=0D
+      Read of size 8 at addr ffff88800a342140 by task kworker/0:2/49=0D
+      ...=0D
+      Call Trace:=0D
+       ...=0D
+       vp_modern_admin_cmd_exec+0x2af/0x4b0=0D
+       ...=0D
+       virtio_pci_admin_cmd_exec_test+0x122/0x190=0D
+       ...=0D
+       avq_test_work_fn+0x17/0x30 [avq_test]=0D
+       ...=0D
+      Freed by task 1:=0D
+       ...=0D
+       kfree+0x241/0x620=0D
+       vp_del_vqs+0x118/0x3a0=0D
+       virtblk_remove+0xa1/0xe0=0D
+       virtio_dev_remove+0x6a/0x100=0D
+       ...=0D
+       unbind_store+0xa9/0xb0=0D
+=0D
+    I observed nine KASAN reports; the remaining reports are in=0D
+    virtqueue_is_broken, virtqueue_add_sgs and virtqueue_add_split. The=0D
+    post-unbind command does not return, rebind wedges, and the VM does=0D
+    not shut down cleanly; run.sh times out with exit 124.=0D
+=0D
+  Patched:=0D
+=0D
+    With the full v2 series applied, the commands return 0, -EIO and 0=0D
+    respectively across the bound, unbound and rebound states:=0D
+=0D
+      bound:        AVQMOD: exec opcode=3D0x0 ret=3D0=0D
+      after unbind: AVQMOD: exec opcode=3D0x0 ret=3D-5=0D
+      after rebind: AVQMOD: exec opcode=3D0x0 ret=3D0=0D
+=0D
+    -EIO after unbind is the expected rejection. The sanitizer summary=0D
+    is clean and the guest shuts down cleanly:=0D
+=0D
+      AVQ2-KASAN: 0=0D
+      AVQ2-WARNING: 0=0D
+      AVQ2-lockdep: 0=0D
+      AVQ2-atomic-sleep: 0=0D
+      AVQ2-panic: 0=0D
+      reboot: Power down=0D
+=0D
+3/3: serialize admin virtqueue setup and cleanup=0D
+------------------------------------------------=0D
+=0D
+  Kernels:=0D
+    unpatched: base + 1/3 + 2/3 + helper (7.4.0-gb2b90ffcdc08).=0D
+    patched: base + the full v2 series + the same helper=0D
+      (7.4.0-gdf28838135d3).=0D
+=0D
+  Workload:=0D
+    With preempt=3Dfull (required to make the race reachable on this UP=0D
+    guest), 8 threads issue admin commands in a loop while init runs 40=0D
+    unbind/bind cycles and samples the triggered and completed counters.=0D
+=0D
+  Unpatched:=0D
+=0D
+    Without 3/3, the test froze at cycle 25:=0D
+=0D
+      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
+      AVQ3-CYCLE-25-BIND-ISSUED=0D
+      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
+      AVQ3-STALLED: completed frozen at 286872 during cycle 25=0D
+      ...=0D
+      AVQ3-WEDGE-SUSPECT: completed frozen at 286872 with loop running=0D
+      AVQ3-AFTER-CYCLES:=0D
+      AVQ3-SAMPLE: triggered=3D286880 completed=3D286872 last_ret=3D0=0D
+=0D
+    The final gap is 8, equal to loop_threads, suggesting that all eight=0D
+    worker threads are wedged inside exec with commands that never=0D
+    completed. The init script still finishes and the VM powers off; the=0D
+    wedged kthreads only block themselves. There are no KASAN, WARNING,=0D
+    lockdep or atomic-sleep reports.=0D
+=0D
+  Patched:=0D
+=0D
+    With 3/3 applied, the workers continued making progress and the=0D
+    final gap is zero:=0D
+=0D
+      AVQ3-ALIVE: completed 436469 -> 509511 with loop running=0D
+      AVQ3-AFTER-CYCLES:=0D
+      AVQ3-SAMPLE: triggered=3D509684 completed=3D509684 last_ret=3D0=0D
+      AVQ3-KASAN: 0=0D
+      AVQ3-WARNING: 0=0D
+      AVQ3-lockdep: 0=0D
+      AVQ3-atomic-sleep: 0=0D
+      AVQ3-panic: 0=0D
+=0D
+    Late commands fail with -EIO instead of wedging, and the guest=0D
+    powers off cleanly.=0D
+=0D
+Disclosure=0D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+Hearth is my own Rust-based KVM VMM. The device-model code, guest=0D
+module, init scripts and reproduction scripts were created with the help=0D
+of the Mistral Vibe agent running on Mistral 5 Flash, Mistral AI. The=0D
+kernel patches under test are yours; I reviewed the generated code and=0D
+used the instrumentation and test results above to validate the relevant=0D
+paths. I can share the VMM changes, guest module and reproduction=0D
+scripts if useful.=0D
+=0D
+Also note that the device is a minimal software model in Hearth, not=0D
+real hardware, but the guest-side code paths are the real ones and all=0D
+printouts above are from the guest kernel.=0D
+=0D
+Conclusion=0D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0D
+=0D
+I have not added Tested-by or Reviewed-by tags pending investigation of=0D
+the Sashiko concern. I can look into the -ENOSPC retry path and large=0D
+scatterlists separately if that would be useful.=0D
+=0D
+Thanks,=0D
+Stjepan=0D
