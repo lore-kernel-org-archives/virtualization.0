@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872561;
-	b=iUmjXoB1+bKpec0daBbVgGJim5OZk8qjUSQykNE79fTANYOCVJSk5yy8wv/v3P2fSRn3
-	 /cdzDSh+jbgKfFX/ourEsaYIacf1dmkgoLI9MR15gsUyMTiFxP7Wau4GuY7T1uAgBtMkL
-	 EFPCOqOu1hnYVBMHWY4xoQANkA+gp3WH2FNe/h4s8bcCqxROoKVGP4XIMwTPeDAtOAycT
-	 jzMOfxtQlTUz6yuOU9JjQhC0WqYWLoCsL5YezIKQedUmIc3qLQNG3uSAjZ+oEPp0MpEPQ
-	 GrF5jpAIIgphsUgZ5VpZ8kmqv4XS/b00QxoPUCgYZ4AUshPjHOnKpBkvOQn6w+aQAFA==
+	t=1798878789;
+	b=qYcFkrxF7xzXh6GsX1FMyu9DMJekbp/uvO/F9RS+KSmlkarVWSD45MFKCpzr7qcoYjLK
+	 J/lRh9KyK9UJOq6yteOmCKRBzW7sBWafU1dYh6cAzeXZIDdurBLGsJfDnUvcAgWYzorLk
+	 g2nSwib8THucNZzIZcNzdzWomSKf4YyNeDUa/759t4KgddbzWD+cMLS0eaUL6sc/0tyF1
+	 G163hlyVpvlGm73e+ILrssU/S1TSdbCl+RqImn1ILgUYP5V6NOEaTh3rioSCrd+GlSIKa
+	 U8s72MNczH+DJdMz7LNTEznUqkRTbclLkhP8wAK1nKGYEQp9wz9Ha1hOu2wF5RHFfcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872561;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9BK8o0YSgqJu+ty721q3K4jiGVl83XlGrzpx7uyDIqo=;
-	b=exKaf4jqh1yONqZXdhrPCvhwUXTUWk5I2R819EOEU0glbaVGAgf8Ue+RH0bFoKfkUZ5r
-	 uzSARvH+W4nsgtURAicIL4lDYV/d1oaPAa8BODEa9sBRGhu0rpKt1h2TXkh4Hw1IzRfz2
-	 BRCfu3BVSh4MV6srKc9yeF862JoQQ/H7j+DAq56QhOQc8Orxoc6vYKQdrivEYx46nl/tF
-	 bFMk9PChv+wEJknqYKQiXbMLgoJxOwJHnNaeYWoRZvDLpALF46rKetbhWbrd/L2joXhDj
-	 3Par9BXpNih0X+FIGZ9lXLTgxtcDt9uxU+m3AgsDYdS0fDfyoCecxPULjMb7tUZVpAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798878789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vF48Wpk7RSCCyFrLumzLtGWg4rZHi0sZ9CzL7mP2bKA=;
+	b=CFAAwdLmjJ2QBs/1f9Zvt8GvzC1RwlCMRjcckWB7axPbI5FxQF7FJs/rbUpKkZS12TtC
+	 AuHZ2ZGxtKkNAJ4jUCFPfb7RxP0akdaWw5BwOR1bmP7ojaSC0Q0zbb3N3A0wTOdsh71hP
+	 GFgqWebV/dfGySaTi71/TaRoilMtsDiJl6wFFOIJ3jJQwumkK6MSmTjI8T7CnNkZQvnc4
+	 knMZrrALJar6Av3keosnvBrb81zvgT2/2JnUxWeFDlLCj3hj5I4nm/sUEq5vJLdrftnUr
+	 67prWszMRQPW98jgLsZmgHuIgPMFY1uuFz7LRRvk7a/nimBA3++vWsKUG/C3dMX/+CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUn+7iT4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wJLCQqwp;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56CCD606A31F;
-	Sat,  2 Jan 2027 06:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60B17606A31F
+	for <virtualization@lists.linux.dev>; Sat,  2 Jan 2027 08:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60B17606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUn+7iT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63411F000C4;
-	Sat,  2 Jan 2027 06:49:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798872560;
-	bh=9BK8o0YSgqJu+ty721q3K4jiGVl83XlGrzpx7uyDIqo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kUn+7iT490uFUXu0WPoEdn4tnoYFYAqBu3XVTTZQdiWx7jbm+//Dt/HfeNYu45dkg
-	 7SojHAuQ6Leu/4uiYOisdh3jw68TXRIgkyS2t0uQT1V4AIkObmhcQKt8TldcpO2izk
-	 32B4QCtz8ETg3g2R9+nIhYFmmcp9zeszL0ytpLQYx/FDqnAsMpw2muWEQ5X158n1Tj
-	 sR8vgjLwTK/pY8yrJ9dL/bWrlYn8T5xY91jc4+ZKWu7bVBWlPoySEE5cnKKWDh8ufm
-	 h//eCD/M7Q7yaDRHSFsunQlDD4oq71zmMYqaIkY0iM8RCpuq9pbvVwQ2tz5Itu9erE
-	 Yt3kWMoHVP5QA==
-Message-ID: <sashiko-outbox-295225@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] vsock/virtio: don't wait for more data than the
- peer can send
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rahul Kumar Rai" <learn.rahul.rai@gmail.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>, "Eugenio
- Perez" <eperezma@redhat.com>
-In-Reply-To: <20270101-gift-53-0101-121718-v1-1-3484b5297c75@gmail.com>
-References: <20270101-gift-53-0101-121718-v1-1-3484b5297c75@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wJLCQqwp
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38aa42d64daso15649073eec.0
+        for <virtualization@lists.linux.dev>; Sat, 02 Jan 2027 00:33:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798878788; x=1799483588; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vF48Wpk7RSCCyFrLumzLtGWg4rZHi0sZ9CzL7mP2bKA=;
+        b=wJLCQqwpG6Y/Nej4p4wVasXmwZ2F/Z0i/7hQc5A7uxxWLkFXGyvp475pO2WcKrOOc4
+         jWDIatSZc0DKT0CLxfAj02h5UUYv06LBCgdWWwHmk284Bd1QK6Zu06dlQQXyHI4Fd2v0
+         NOhoxFp57Q/u9/xjA/ekb5A+drpPfNvH7fDUXsgen09Rm365JmdtVYpys6MOfqftzinA
+         Te+fXUAyqX1lGN8Ci3XDrPHl+DZHFT3/tywYHtfyzV2Py2JOs7mmfmvgzJTvLjZEA9S+
+         C1UMCg1EXlluirknImNX9mMsf5MZliwqE3CGNtUBfY+hCFfDU1glMr7qHc7kKWJ88eoQ
+         PAvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798878788; x=1799483588;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vF48Wpk7RSCCyFrLumzLtGWg4rZHi0sZ9CzL7mP2bKA=;
+        b=PpmXn5xjlyEL+0HFbEO2bQ3yZublmnGp4HS96TODLlm6XaH9mK4UmGYlZq/ZbCWp9n
+         +mwaqDJkNeUxaNpy6aBra5jLVeUuSAndHg++DrSXwzHc47xoQpE35ocg341RAh/JkEgp
+         hhCDcqt44Toh2YEMAUbjBHehIWNt+HsGX7bYGmfsrYXAz/x45MH9XC+oo6MvaSY6rfDS
+         sZb8Mv0OH4T9n0m3/xXcrjYh0U5vLDqPGM57DPrLNK1CPyqO+ed+AgFkbBYfY81NmmWN
+         r02+nR/qv401Ohc4jlrufGHCF9RyE6yFw4rN/Pc9Lha1RVFD9h94Le+O1RAoOcyvd390
+         HgxQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3hAYbRlvotQc3jWXcvyZUY9GlxQlQDeaK4MCjxpiwugMctpU78ATKnrDqIO2ih9e4dvxdLCjt2Vos3izEEQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFfecv7YClYntyh+F1hrbBJ36k8jDSZlsyaLGUPsSoIjIc0R3RB
+	BAf3yNyMrxsA6b7/XT56JZRq2/G2nSXm/ylSrXALonF4F/biOPlHKqjk
+X-Gm-Gg: AZFdTZeLpg11AQFRIcRa4OQCEDwWaLBknmyqIWxd32mSZ59BVc7IcPJd6HAXSDmu59H
+	0w9VNRcN4rOxUCR7N5LLot3JB/I9aF0SFSCcuZOZ89Do1NTQsWbb3yfkBMq6RnLf9X4bn/67Thn
+	dYjzRTQqpa1LwdkZkoJ9xAUms9uGRPA2onUUvZQFA6CAn5mtM04EwDKcZD9HYcEV3tS545jS8T9
+	+NDHXMOmnIiwETygs7N94SzFG6FKwN8nm1Ctl6l0JbeA1ec9Aegp4AN69t5JPKXERqv5hjXxNMD
+	E/G7pubTYb8zDdLEBO4jELJ4Jmn/mDEdw5lcq+EaUo18dHZBbM3FBfVecw0T1tkaAmvsEWPcLJ+
+	7Dlyp305H8YmKp6RZUb6PjbNov772gpyhBpEq9gVvB+Jz3JoVgVZDDA0J+PRXq8DUjPrJHDf8co
+	6zf+GpNdFN4ZJLM1zIxx0tYDPxzqmkJT9dPo/IqQqJDgcSdIXmG5SGPdoFIkYLx+AOheKGHL9WB
+	kAfht4HgDhFUhQG5nGyCSN3abIxk+Wdk89Ao0M3a4jOOXDyAB7QVgvY7BzI7P8uwIdMbDwpXf51
+	CfYmJlrvJT0mSKl2D8oJoeEwwgMT1iN/LsOS
+X-Received: by 2002:a05:7300:d507:b0:386:a8a1:9855 with SMTP id 5a478bee46e88-38b1487aeb9mr49867983eec.1.1798878788164;
+        Sat, 02 Jan 2027 00:33:08 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm53551921eec.5.2027.01.02.00.33.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 00:33:07 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org
+Subject: Re: [PATCH] vhost-scsi: sync RCU readers when freeing workers
+Date: Sat,  2 Jan 2027 16:33:02 +0800
+Message-ID: <20270102083302.642056-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <010001a2d44ffeff-e9f60ba3-f042-4ff8-a87c-1acec0797527-000000@email.amazonses.com>
+References: <20261231203145.3228893-1-0xbeac@gmail.com> <20261231214027.3330766-1-0xbeac@gmail.com> <010001a2d44ffeff-e9f60ba3-f042-4ff8-a87c-1acec0797527-000000@email.amazonses.com>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -61,149 +103,22 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 06:49:20 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] vsock/virtio: blocking recv() hangs for non-multiple
-  SO_RCVLOWAT > window
-- [High] vsock/virtio: partial SKB read deadlocks poll() and send()
-- [Medium] vsock/virtio: missing sk_data_ready() wakeup when TX window
-  shrinks
-- [Medium] vsock/virtio: untrusted peer buf_alloc bypasses SO_RCVLOWAT
-  readiness
-- [Medium] vsock/virtio: unconditional tx_lock in
-  virtio_transport_is_readable() hot path
---
+On Sat, Jan 02, 2027 at 02:52:22AM +0000, Ahmed Abdelfattah wrote:
+> It is the same problem that 803b45f83129 ("vhost: synchronize worker
+> freeing on vhost-net teardown") fixed for vhost-net. Would you like to
+> send the patch again? Sashiko is right about the Fixes tag, I think: it
+> should be 228a27cf78af, as 5efd97e6f0c7 only added the parameter.
 
-commit caf4c4b68b29d39f311a4a6a04c073ef52311193
-Author: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Thanks for digging into this and reproducing it!  I missed the
+target_completion kworker -> vhost_scsi_release_cmd() path when I took
+5efd97e6f0c7's assumption at face value.
 
-vsock/virtio: don't wait for more data than the peer can send
+I also reproduced the same slab-use-after-free on READ completion with
+a delay before worker->ops->wakeup() and verified it is gone with
+sync=true.  I will resend as v2 shortly with the updated explanation
+and Fixes: 228a27cf78af.
 
-This commit adds virtio_transport_is_readable() to cap the readability
-threshold to the effective TX window, and uses it in
-virtio_transport_notify_poll_in() and virtio_transport_recv_connected().
-
-> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virt=
-io_transport_common.c
-> index bd2d43ff12138..9e0aa6abc9e2e 100644
-> --- a/net/vmw_vsock/virtio_transport_common.c
-> +++ b/net/vmw_vsock/virtio_transport_common.c
-> @@ -974,6 +974,22 @@ static u32 virtio_transport_tx_buf_size(struct virti=
-o_vsock_sock *vvs)
->  	return min(vvs->peer_buf_alloc, vvs->buf_alloc);
->  }
-> =20
-> +/* The peer may have a smaller buffer and stop before SO_RCVLOWAT is rea=
-ched.
-> + * Don't wait for more than it can send without a credit update.
-> + */
-> +static bool virtio_transport_is_readable(struct vsock_sock *vsk, size_t =
-target)
-> +{
-> +	struct virtio_vsock_sock *vvs =3D vsk->trans;
-> +	s64 data =3D vsock_stream_has_data(vsk);
-> +	size_t window;
-> +
-> +	spin_lock_bh(&vvs->tx_lock);
-> +	window =3D virtio_transport_tx_buf_size(vvs);
-> +	spin_unlock_bh(&vvs->tx_lock);
-
-[Severity: Medium]
-Does virtio_transport_is_readable() need to acquire vvs->tx_lock before
-checking whether data <=3D 0 or data >=3D target?
-
-As written, every VIRTIO_VSOCK_OP_RW packet in
-virtio_transport_recv_connected() and every vsock_poll() call acquires
-vvs->tx_lock even when the RX queue is empty or the default SO_RCVLOWAT
-of 1 is already met.  On full-duplex connections, that contends with
-virtio_transport_consume_skb_sent() taking vvs->tx_lock on TX completion.
-
-Returning early on data <=3D 0 and data >=3D target would avoid taking
-vvs->tx_lock on the common fast paths.
-
-> +
-> +	return data > 0 && data >=3D min(target, window);
-> +}
-
-[Severity: High]
-Can a partial skb read still deadlock poll() and send() here?
-
-The sender stalls in virtio_transport_has_space() when unacknowledged
-bytes reach window, which on the receiver corresponds to vvs->buf_used +
-(u32)(vvs->fwd_cnt - vvs->last_fwd_cnt), not unread vvs->rx_bytes.
-
-In virtio_transport_stream_do_dequeue(), a partial read of the head skb
-decrements vvs->rx_bytes without unlinking the skb or advancing
-vvs->fwd_cnt, so no credit update is sent.
-
-With a 256 KiB window and SO_RCVLOWAT of 512 KiB, after the sender fills
-256 KiB and blocks, a 4 KiB read drops rx_bytes to 252 KiB while buf_used
-remains 256 KiB.  The next poll() sees data < window and blocks forever
-while the sender waits for credit.
-
-Checking whether vvs->buf_used + (u32)(vvs->fwd_cnt - vvs->last_fwd_cnt)
-has reached window would match the condition that stalls the sender.
-
-[Severity: Medium]
-Can an untrusted peer bypass SO_RCVLOWAT by advertising a tiny buf_alloc?
-
-virtio_transport_space_update() copies hdr->buf_alloc into
-vvs->peer_buf_alloc with no lower bound.  A guest on vhost-vsock can set
-hdr->buf_alloc to 0 or 1 while sending data, collapsing window so any
-1-byte packet triggers sk_data_ready() and EPOLLIN.
-
-That defeats SO_RCVLOWAT coalescing on the host, and if the receiver
-follows EPOLLIN with a blocking recvmsg(), __vsock_stream_recvmsg() still
-waits for the uncapped sock_rcvlowat() target and blocks.
-
-[ ... ]
-
-> @@ -1602,7 +1618,9 @@ virtio_transport_recv_connected(struct sock *sk,
->  			vsock_remove_sock(vsk);
->  			break;
->  		}
-> -		vsock_data_ready(sk);
-> +		if (virtio_transport_is_readable(vsk, sk->sk_rcvlowat) ||
-> +		    sock_flag(sk, SOCK_DONE))
-> +			sk->sk_data_ready(sk);
->  		return err;
-
-[Severity: High]
-Does blocking recvmsg() still hang when SO_RCVLOWAT is larger than window
-and not an exact multiple of it?
-
-Suppose the receiver sets SO_RCVLOWAT to 300 KiB with a 256 KiB window,
-and the sender sends 300 KiB.  After the first 256 KiB arrive,
-__vsock_stream_recvmsg() drains them, triggers a credit update, reduces
-target to 44 KiB, and sleeps in vsock_connectible_wait_data().
-
-When the remaining 44 KiB arrive, virtio_transport_recv_connected()
-compares them against sk->sk_rcvlowat (300 KiB) capped to window (256
-KiB), sees 44 KiB < 256 KiB, and skips sk->sk_data_ready(sk).  The
-reader hangs forever even though all 300 KiB were delivered.
-
->  	case VIRTIO_VSOCK_OP_CREDIT_REQUEST:
->  		virtio_transport_send_credit_update(vsk);
-
-[Severity: Medium]
-Can shrinking the buffer size mid-connection leave a sleeping reader
-stuck without a wakeup?
-
-Suppose 256 KiB are queued with SO_RCVLOWAT of 512 KiB and a 1 MiB
-window, and the peer lowers SO_VM_SOCKETS_BUFFER_SIZE to 256 KiB,
-sending VIRTIO_VSOCK_OP_CREDIT_UPDATE and stalling at 0 TX credit.
-
-virtio_transport_space_update() shrinks vvs->peer_buf_alloc so
-virtio_transport_is_readable() becomes true, but neither
-VIRTIO_VSOCK_OP_CREDIT_UPDATE nor VIRTIO_VSOCK_OP_CREDIT_REQUEST calls
-sk->sk_data_ready(sk), leaving a sleeping poll() or recv() stuck.
-
-The same lost wakeup happens in virtio_transport_notify_buffer_size()
-when the receiver lowers its own vvs->buf_alloc while data is queued
-below SO_RCVLOWAT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-gift-53-01=
-01-121718-v1-1-3484b5297c75@gmail.com?part=3D1
+Regards,
+Yuansheng
