@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798860189;
-	b=Vtunfv+0QWkD7/I/g7Gzx5bk40ePOUgjW6y66OYv85Pacl7oF5N+EVmlLRyCvzSeBXNT
-	 DXVeKiagzy/vsHOy9Wd2uXD/HDw50ngy8nxGX3pWRlIl5rQ9BSV+St5blD8zjJC3m08eI
-	 pCYVT1j+uGzWx47rUGRzIwhS5hDA4vIjctCtoPQy4H/QCkK0sI40XmjSghgvNF7XeyumD
-	 8xhWc5Unqjtc85U514/MDo2BM0kKladuzXTHLdvZ4GxC/d8968dgUukxjii2TTPT9Qpqp
-	 jzRSo1XkiZzhQslSUB4DFRRCBSAcIs6ron8OMKvSHy9Z67UdBb5wdnAbVKbH8weZD3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798860189;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
-	b=0uGY1VUHGD2Ajzny5X4I5N20CUoQc6kLp5C4cbaYPJSWH9z2zA/7AqcJmRHIYqR/gGhY
-	 LDFmWzA4/wTkULvXviLojMSOTYMsGtiA9X/DitV3Tz3H1I4Q2Zmi8rRi4LBOOOLSW0r3g
-	 x8Pr5sbbAri1KXb1QsG9Pgvd5O07Uvn2728wsCvsn4ImjAJ36GVw2hRVPbsjnRvjjWh9e
-	 RFXfv3KD3Fh3GXgr8ItmpuDqT9LvxAnRuco/kaSoxsq5pd00JtQqnnkmrCkHp+mhtWkdx
-	 qPRh5akbl54Oy2JbZtUiYvkwAA0My1cmBIpwyjD0smWoHnrN+m73+2cMpUhzr86bdxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798864706;
+	b=4eOMZ6jrOF7KpBaCrE5xNuSl3BT326OSMUK0bGsE5dVoHbBN1o2x3YzY7kkI3+qmNNhL
+	 3Z6dOp7dd7/KNtdiqMWk2Nj7nFpEB05XbY/YwyR0r9ud8i1ObMw5bHVi1aruw6EOF6b3u
+	 fx5kv2Dnud/nRxMJD6KZTUoljLaZg6B1MfsMAnXpqUtMlEfh+1Hq1hO5n4UajJQpvApnZ
+	 7Bi7KsRFAmMYy698Tt+RlxseEVxwKMANSfFVm4lKIiw8NsN13g7gEhKUD09Tp4eIVRYG6
+	 SQRi68YhRxZAINS6dh/l21IXlYKEmuBZY1elVPeiuYIk1t6RJmODM2O4cZwG6i0nM+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864706;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+	b=dEzOZRx9EjvcgYEkUFQIKjNF27k377NN4tO3Hmpwaj7APdW3QHiFTVaZIj0+PduGdNMm
+	 N7Ifhyu1hTF47wH+to4JCfGNKO9Sp3nwVnnKY+v6c8W/MDmAjtbWKolTNMiusNgcul60f
+	 z177REoLDAC6UcDunxU38Q89o7LCpp5By0xtOAlHSslcTuyaS6PB339/jb7uKPPv4a1P1
+	 N5xGLaclEc42p65ED/B0Ohijo9hUZOZRzRta8s7QLzc5pd6g1mhGiaUJDY5TWfWqsm56c
+	 uoEggYGnk5V9s4WOtCoMzedPI2LOtW1XuME3nSr63fkvOEURkb3ma5At/sMrrPHLjoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAVmbIpc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B40606A31F;
-	Sat,  2 Jan 2027 03:23:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B40606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E5D606A31F
+	for <virtualization@lists.linux.dev>; Sat,  2 Jan 2027 04:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E5D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAVmbIpc
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c649bfee7so682191385a.0
+        for <virtualization@lists.linux.dev>; Fri, 01 Jan 2027 20:38:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798864704; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PeNx9HwYCGgQMhc3LmrsWwUVADlD2inRpFG21lAAu6D5QiLr/4DFTRCFBcpbhb38UH
+         rIdO0uRPWYtzGkiZ+t6PiYCUYwX55gwzZrFweplNcR35AYqvXjC44sappjEXdvzi9C3i
+         JsUlJaowauziznQL2gr1UwTcfMu1Tgj91g4YEyuGgxV9ZSIOwlNZu428Js3ci7AHBoUX
+         xvAb+uGegTHb1hjfpDlWOYASaEN3tD270yzNBGtiv6kRoZY4QhkMpn1WxVz9sMVsRgpv
+         msvaWVA3z4B1ZQiT2fMr8tI7RtE5pCLk5QwkOvQBMREDa2/TMZ/x2k5keKkhmkHkoE2r
+         FBEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+        fh=DLBBnh36TMHu9uiZsxdeD0pU4aJhS4jfwJHBWzsTz8g=;
+        b=sA63riqTRGPkEA9CaSIwKTQImhZGEIoaQRznQZvwGUuMig02pByrLvJ1vuiet7c8/k
+         Pd6vlLJrUF1GenVlBawvBZuEHQ367L4mgDGIv2fb9pN56RxLd0DqCCTqKNGLSLweY2vF
+         8RG/nlH3uzsVdW2zmbuDKRWSVSxyyIgRXGfqpLXu11wxbIWSy11I7f8h5KQuaJe+NYsL
+         e1tB0DsspofdaQ1BGVicpXvChPDrbFmhXtJ7wMbBegrKqlWtVXSIZeA0wwjT5cxhx5sW
+         PvaKvhGd835dI1gCqAIMqKWjmxiWrRxY2AFtZvkwTYvjWbAACWwJkYHYVz9mckp7d764
+         c+Nw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798860189; x=1830396189;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
-  b=K0Tax+Uyd+URcmAqoHR+iqH1aUz442xjAGORpkkBUqUt6pUNS49VZgXk
-   Efgs4ha33L8fU6s2VPY+5iUuM01tso2z/UkIduqozxIRpuepiD9/ZpfYb
-   rMQV4EW2pC3UOL3/8ivP+i9QVuJPv5IR5uNj9kwbYHk+GjkNbsvbJjyRl
-   p4UD91riyuo48njAhxpnmsvCSRfR3BcpEPFc5JJiukL4iEeoazAJ6zKEb
-   IHvrtw4ACohsFKjNNVH55SyIntDvJqNQeHiIsUJyp9liUGQAUMn/RZl5R
-   dPAY5q3B+ayuYHkr3pA/XMq6PukIzl4iKmyDWC2HC9l2/JeRCjkcfIukc
-   g==;
-X-CSE-ConnectionGUID: Vlabcz6ESPmoeQBEwGg14A==
-X-CSE-MsgGUID: Qtjj/KC/TjyX0xF6BogwzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7738387"
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="7738387"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:23:08 -0800
-X-CSE-ConnectionGUID: /4UMTlLhSHqO9mh3MP6/6Q==
-X-CSE-MsgGUID: Q1d/j+SKTf+73hxohTK7Sg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
-   d="scan'208";a="19028131"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa009.jf.intel.com with ESMTP; 01 Jan 2027 19:23:02 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjphr-00000000183-21E6;
-	Sat, 02 Jan 2027 03:22:59 +0000
-Date: Sat, 2 Jan 2027 04:22:43 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20270102041214.5k9PbMXI-lkp@intel.com>
-References: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
+        d=gmail.com; s=20260707; t=1798864704; x=1799469504; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+        b=xAVmbIpc1cBhBoFszBo47tP68vnW5x/GtlSNkfMxtKE7D100XukEr6vn1Zl86yMVeD
+         1YUQxK9SEaq30goWwzkUum8EKzjNcGbsoTSUAjqm/1nD0pyXXtnum0XOYDKQPJdC2Fk4
+         rRhm/el//yKWnbCm+WHmj3e0bX1/3tpvg+P0W3MOFuiIoTkQezdFt11xnpr5ByIIF2rK
+         QNQ+Q/ztK2beOoFgSGrgeAdO4jkZtzPLhDMWlpRVv130mvt8MfWYKVfhi3Eil2qcNX7N
+         w667rHGWKFNKsdSoBOHwlx1QbiHv/xt/yLSePF7TDvNyfQuqvq6S9Jlg8scTBSJCGf7D
+         9MjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798864704; x=1799469504;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S4VZoXdZ4Ta978mhZAmtDUjsyygCAyM2TkLuJp6l2Rg=;
+        b=1ypNXL7h2k0hugunyuZXOECfn4xvC1D2XIc5ys/URHbGa1cqpeFNHiX0JMtBVnc/nl
+         1Z+osvay/zVkgBevn/c2VL8LwbZqdF2+j5LmmN94GJGMQ4sjWle9dcksUWtltlzKug52
+         9LJzKQoNCO7t4Fc8sp/2g79nb72LF4IZnM/Bgz3FlnA+NezeIaWDISCMxGgRc3cTDb0X
+         Iu63Yxi+ulqlqWIAvXGspnQko1FhAqmYoUEPFaq3va/yXMIgkboT/IDggZEZkAd6DvTs
+         gnJYRdlylBSQTFR9VTJITfcEBbb1JVfS3mnI09xFr9VUUR3vz+BG2aot1q/PIUQaRSuz
+         F2Ng==
+X-Forwarded-Encrypted: i=1; AL+hErG/B/BRBZCSAj1MOI4p+7Tj3zPbRA62V1xkp/EP9xB/7dhDQ4M2/fCthJ1fOgoBjpEp+bb1GdW/WUAvlm03Cw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGvzaQLiyHzYJKpp0r909mWp4eW47kOvtCK8TissJGnp/f1u0M+
+	oSvSWFgU1lGD5saDLGWqWZVTObbd/5vGzd4Q2zXvQm0Ja9E0mBSiX9kLSpWqDZniZtw9yGYTPyI
+	44Ng+v8FIcu97He0eeEoRJFQWSFkotVk=
+X-Gm-Gg: AZFdTZepHHUeuMB6Elj9WX49wJxf5Z/Viq5cMmy2KpXPnhVTFr+SDeInUtGoMFnUhZT
+	MnUUesn71JPx/HR/z341tTWLbRgj5w3vLwlePLCdYhYFfTR6hgUtV10DTxRwqT+fortxZN01EMH
+	8oYzPgJTt46wwBvWU9A5BkeU5BXxKbeK3umS0ru32mHYBKjMAnfsfuaEkclujCqyn2XCJzTqebd
+	OgfZby1tHZ+dWSgm73kOTO3k+ZSE4v+ZvcAFpRYwFLNgIzm/gJF9pAomsiWy0XNoPHNWihW7Hsf
+	BO1XhXxxjy/9SeAX89izJo3BDVxMOklGMCSqWqPnYbYcXv+3xkoW7OHQVj7YEZMFSEVCpGNVzcg
+	jyN3o19OVWt5n1smfH1RCU1AOH8TdvKHCGLqmwi5xcVMYSC6fwLeOYOdErw==
+X-Received: by 2002:a05:620a:a8cb:20b0:953:3dab:e00e with SMTP id
+ af79cd13be357-9562d842adamr4224112985a.31.1798864704148; Fri, 01 Jan 2027
+ 20:38:24 -0800 (PST)
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -106,58 +103,50 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
+References: <20270101134009.45637-1-physicalmtea@gmail.com> <010001a2d44ff7c4-1539f6b1-1131-4d53-bd24-2f6d0b4d3956-000000@email.amazonses.com>
+In-Reply-To: <010001a2d44ff7c4-1539f6b1-1131-4d53-bd24-2f6d0b4d3956-000000@email.amazonses.com>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Sat, 2 Jan 2027 12:37:48 +0800
+X-Gm-Features: Aa3M54q_b73ynHg3ByNm9_m43s9nfAYrXmlGnxukX2Dv36hMt-GYRzJSyrM1Y4M
+Message-ID: <CAJwVaM+9Hsto5xOScQ7WTx2yLXGaQW3aDC1zdLLchm5Amh43qA@mail.gmail.com>
+Subject: Re: [PATCH net] vsock/virtio: trim consumed offset bytes in read_skb()
+To: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+Cc: Stefano Garzarella <sgarzare@osdev.it>, Bobby Eshleman <bobbyeshleman@meta.com>, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+	=?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Stefan Hajnoczi <stefanha@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
+	kvm@vger.kernel.org, netdev@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Hongyu,
+>
+> On Fri, 01 Jan 2027 13:40:09 +0000, Jia Jia wrote:
+> > A partial SOCK_STREAM read advances VIRTIO_VSOCK_SKB_CB(skb)->offset
+> > without changing skb->data or skb->len. If the socket is then added to
+> > a sockmap with an SK_SKB verdict program, a later data packet triggers
+> > virtio_transport_read_skb(). It passes the full skb to
+> > sk_psock_verdict_recv(), which ignores the vsock offset.
+>
+> I can confirm this at runtime. I tested on mainline (4282ca8931bb) over
+> loopback, with KASAN and lockdep, and with a verdict program that returns
+> SK_PASS. The test reads a part of a packet, adds the socket to a sockmap,
+> sends 10 more bytes and compares what arrives.
+>
+> Without the patch, the bytes that were already read arrive again in all
+> eight cases with a partial read. For example, with 400 of 1000 bytes
+> read, 1010 bytes arrive instead of 610.
+>
+> With the patch, the data is right in all cases. This includes linear
+> packets and MSG_ZEROCOPY packets with page fragments, cut inside of a
+> page and at a page boundary.
+>
+> Tested-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+>
+> Thanks,
+> Ahmed
 
-kernel test robot noticed the following build warnings:
+Thanks for taking the time to test this, Ahmed.
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261229]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261229-143601
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261229063607.31193-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102041214.5k9PbMXI-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270102041214.5k9PbMXI-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
->> kernel/watchdog.c:562:1-20: watchdog_nohz_arm_mon_locked() asserts &watchdog_nohz_mask_lock is held but lacks __must_hold(&watchdog_nohz_mask_lock) or __must_hold_shared(&watchdog_nohz_mask_lock)
-
-vim +562 kernel/watchdog.c
-
-   559	
-   560	static void watchdog_nohz_arm_mon_locked(void)
-   561	{
- > 562		lockdep_assert_held(&watchdog_nohz_mask_lock);
-   563	
-   564		if (watchdog_nohz_mon_armed)
-   565			return;
-   566	
-   567		/*
-   568		 * Queue onto the unbound system_dfl_long_wq so monitoring respects
-   569		 * HK_TYPE_DOMAIN (isolcpus=domain and dynamic cpuset isolation) and
-   570		 * cannot be starved if a monitored CPU stops preempting kworkers.
-   571		 * The work item re-arms the unpinned global timer via mod_timer()
-   572		 * from a housekeeping CPU.
-   573		 */
-   574		watchdog_nohz_mon_armed = true;
-   575		queue_work(system_dfl_long_wq, &watchdog_nohz_mon_work);
-   576	}
-   577	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Jia
