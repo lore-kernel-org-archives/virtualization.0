@@ -1,76 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.48.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798858342;
-	b=z42UiCjOnh8CtugBI3J4pwyV9HE4Ao6VShisdcNi10up1BSodCOqo/5ioomc99kWSu7s
-	 Y+KFtr3CnDNEpfSd1rOhAm9vvnMUnYEBBTnQD9R6DJjhccoTa8fF2NdAEOq4gtq96TLX0
-	 mIxYCvPwZnw3/sWAbZ3U9t4Xik0hwjbom6tuNRl7PXrZ+HoIoVKz1duYv6aOy8S9K9H9E
-	 +jdrOQw7/AS4IFOlJHgNqfBt5bwdgR5KcSfpZLD4IKJhanwbiNvbDX8JPHt5tOJTUzIH+
-	 zjZTUhMmuK8KHIEOb64g219bzqP+fr5qFaw+1Lnd2HRfnKR91d/yphQ06XHLctdfo0Q==
+	t=1798860189;
+	b=Vtunfv+0QWkD7/I/g7Gzx5bk40ePOUgjW6y66OYv85Pacl7oF5N+EVmlLRyCvzSeBXNT
+	 DXVeKiagzy/vsHOy9Wd2uXD/HDw50ngy8nxGX3pWRlIl5rQ9BSV+St5blD8zjJC3m08eI
+	 pCYVT1j+uGzWx47rUGRzIwhS5hDA4vIjctCtoPQy4H/QCkK0sI40XmjSghgvNF7XeyumD
+	 8xhWc5Unqjtc85U514/MDo2BM0kKladuzXTHLdvZ4GxC/d8968dgUukxjii2TTPT9Qpqp
+	 jzRSo1XkiZzhQslSUB4DFRRCBSAcIs6ron8OMKvSHy9Z67UdBb5wdnAbVKbH8weZD3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798858342;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=dxaVWFTzcUbxR2wobLaCsewoQrUAsWc/f8lLOikE1us=;
-	b=yi4JqwJA9aDUPoyK0gG5hTD7uCQcBtQK/rnXecc+DAix7J8IgWYwnRWRaOSlH+nUAoFj
-	 ZE9U0NKi7SUhPzhEtr3Myx0PL4jsJSxIKEHCY4cAkW1ee9K5k3GZa2a2MHSoJp3NiBpUq
-	 P78kDt9hF7vv//sEdxIemxsN7pqcDxD+LOxk25+v1A7eS11F+yfpyxISqm/63a7NOQK2k
-	 +ncguQdoriJHJRmg6rhRQ9sKZHiJJQcaPC2kTXmC08InhEaN61X1avfCJjw5EhOkgTrjo
-	 a7EJUKunRJs+lHVg/b0j04KaI21FPec9cTQ4uzrS58qfXccC8kZKoyyGNLoWpS1bPBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798860189;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
+	b=0uGY1VUHGD2Ajzny5X4I5N20CUoQc6kLp5C4cbaYPJSWH9z2zA/7AqcJmRHIYqR/gGhY
+	 LDFmWzA4/wTkULvXviLojMSOTYMsGtiA9X/DitV3Tz3H1I4Q2Zmi8rRi4LBOOOLSW0r3g
+	 x8Pr5sbbAri1KXb1QsG9Pgvd5O07Uvn2728wsCvsn4ImjAJ36GVw2hRVPbsjnRvjjWh9e
+	 RFXfv3KD3Fh3GXgr8ItmpuDqT9LvxAnRuco/kaSoxsq5pd00JtQqnnkmrCkHp+mhtWkdx
+	 qPRh5akbl54Oy2JbZtUiYvkwAA0My1cmBIpwyjD0smWoHnrN+m73+2cMpUhzr86bdxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ahmedabdelfattah.dev;
-	spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev;
-	dkim=pass header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=WuP2ZDvt;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=IsZv33+n;
-	arc=none smtp.remote-ip=54.240.48.54
-Received: from a48-54.smtp-out.amazonses.com (a48-54.smtp-out.amazonses.com [54.240.48.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82762606A31F
-	for <virtualization@lists.linux.dev>; Sat,  2 Jan 2027 02:52:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82762606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ahmedabdelfattah.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.ahmedabdelfattah.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B40606A31F;
+	Sat,  2 Jan 2027 03:23:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B40606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ahmedabdelfattah.dev header.i=@ahmedabdelfattah.dev header.a=rsa-sha256 header.s=resend header.b=WuP2ZDvt;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=IsZv33+n
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=ahmedabdelfattah.dev; t=1798858340;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=dxaVWFTzcUbxR2wobLaCsewoQrUAsWc/f8lLOikE1us=;
-	b=WuP2ZDvtONTY6mBJ03mRtG9+S/wGqySwGbvyM36hkdxP6wRvEjYXRMA+UupsP9WW
-	PyyI8HFX/YZ1MjZAD1yclB0uqhynEzYIcuZjhM/WnEFSLh9JBAuSJFoQ/LIsFOlhsHO
-	ADQ8jBFtiqtKsv+jKmsBsydEqF7Q5CUehDeZmZUs=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1798858340;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=dxaVWFTzcUbxR2wobLaCsewoQrUAsWc/f8lLOikE1us=;
-	b=IsZv33+n33epruCLGd5HCzweqVQAo6+zKw511gKKQo/08qJdDaFus1mDOu0SxAPR
-	S47ppILJpo6h1x5h/Xh0BcTcK1qW0tUYA/Zmky18aThHQd8E0pV1prjBXbMMccj/NrG
-	Qm51eQZAgrye2ZkcxNnaawKZjmVSWR/gsp25A/tY=
-In-Reply-To: <20270101134009.45637-1-physicalmtea@gmail.com>
-References: <20270101134009.45637-1-physicalmtea@gmail.com>
-From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-To: Jia Jia <physicalmtea@gmail.com>
-Cc: Stefano Garzarella <sgarzare@osdev.it>, 
-	Bobby Eshleman <bobbyeshleman@meta.com>, 
-	"Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, 
-	=?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, 
-	"David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, virtualization@lists.linux.dev, 
-	kvm@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net] vsock/virtio: trim consumed offset bytes in
- read_skb()
-Message-ID: <010001a2d44ff7c4-1539f6b1-1131-4d53-bd24-2f6d0b4d3956-000000@email.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Sat, 2 Jan 2027 02:52:20 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K0Tax+Uy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798860189; x=1830396189;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IC09q0bmlbbwdT0eMPLTWXqkD3QQBNJZWn7bG76JqDM=;
+  b=K0Tax+Uyd+URcmAqoHR+iqH1aUz442xjAGORpkkBUqUt6pUNS49VZgXk
+   Efgs4ha33L8fU6s2VPY+5iUuM01tso2z/UkIduqozxIRpuepiD9/ZpfYb
+   rMQV4EW2pC3UOL3/8ivP+i9QVuJPv5IR5uNj9kwbYHk+GjkNbsvbJjyRl
+   p4UD91riyuo48njAhxpnmsvCSRfR3BcpEPFc5JJiukL4iEeoazAJ6zKEb
+   IHvrtw4ACohsFKjNNVH55SyIntDvJqNQeHiIsUJyp9liUGQAUMn/RZl5R
+   dPAY5q3B+ayuYHkr3pA/XMq6PukIzl4iKmyDWC2HC9l2/JeRCjkcfIukc
+   g==;
+X-CSE-ConnectionGUID: Vlabcz6ESPmoeQBEwGg14A==
+X-CSE-MsgGUID: Qtjj/KC/TjyX0xF6BogwzA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7738387"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7738387"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 19:23:08 -0800
+X-CSE-ConnectionGUID: /4UMTlLhSHqO9mh3MP6/6Q==
+X-CSE-MsgGUID: Q1d/j+SKTf+73hxohTK7Sg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="19028131"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa009.jf.intel.com with ESMTP; 01 Jan 2027 19:23:02 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjphr-00000000183-21E6;
+	Sat, 02 Jan 2027 03:22:59 +0000
+Date: Sat, 2 Jan 2027 04:22:43 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongyu Xie <xiehongyu1@kylinos.cn>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and
+ nohz_full heartbeat monitor
+Message-ID: <20270102041214.5k9PbMXI-lkp@intel.com>
+References: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
 X-Mailing-List: virtualization@lists.linux.dev
 List-Id: <virtualization.lists.linux.dev>
 List-Post: <mailto:virtualization@lists.linux.dev>
@@ -80,31 +106,58 @@ List-Unsubscribe: <mailto:virtualization+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:virtualization+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.us-east-1.uCKvsN4fow5iTxhgdfCiLkD52dLS8e5zeZeNIHIyObThYgWj6io55JEpA9Lr59BibvMHOQwybONW0pi/CZ0koY1A1i17AG2yWEV8SeTaUDUkRN5zlcaoQEhviEafOoOqtPZhQs319GE3nsx7+JZeBdmAUyq6td6+kg0Qy2oXHvo=:1.us-east-1.pAEstvQcjyhQNKGKcgSlzI7SVR8ZSG5wSmKwiz/A8Dg=:AmazonSES
-X-SES-Outgoing: 2027.01.02-54.240.48.54
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229063607.31193-7-xiehongyu1@kylinos.cn>
 
-On Fri, 01 Jan 2027 13:40:09 +0000, Jia Jia wrote:
-> A partial SOCK_STREAM read advances VIRTIO_VSOCK_SKB_CB(skb)->offset
-> without changing skb->data or skb->len. If the socket is then added to
-> a sockmap with an SK_SKB verdict program, a later data packet triggers
-> virtio_transport_read_skb(). It passes the full skb to
-> sk_psock_verdict_recv(), which ignores the vsock offset.
+Hi Hongyu,
 
-I can confirm this at runtime. I tested on mainline (4282ca8931bb) over
-loopback, with KASAN and lockdep, and with a verdict program that returns
-SK_PASS. The test reads a part of a packet, adds the socket to a sockmap,
-sends 10 more bytes and compares what arrives.
+kernel test robot noticed the following build warnings:
 
-Without the patch, the bytes that were already read arrive again in all
-eight cases with a partial read. For example, with 400 of 1000 bytes
-read, 1010 bytes arrive instead of 610.
+[auto build test WARNING on linus/master]
+[also build test WARNING on next-20261229]
+[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-With the patch, the data is right in all cases. This includes linear
-packets and MSG_ZEROCOPY packets with page fragments, cut inside of a
-page and at a page boundary.
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261229-143601
+base:   linus/master
+patch link:    https://lore.kernel.org/r/20261229063607.31193-7-xiehongyu1%40kylinos.cn
+patch subject: [PATCH v4 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270102/20270102041214.5k9PbMXI-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-Tested-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270102041214.5k9PbMXI-lkp@intel.com/
 
-Thanks,
-Ahmed
+cocci warnings: (new ones prefixed by >>)
+>> kernel/watchdog.c:562:1-20: watchdog_nohz_arm_mon_locked() asserts &watchdog_nohz_mask_lock is held but lacks __must_hold(&watchdog_nohz_mask_lock) or __must_hold_shared(&watchdog_nohz_mask_lock)
+
+vim +562 kernel/watchdog.c
+
+   559	
+   560	static void watchdog_nohz_arm_mon_locked(void)
+   561	{
+ > 562		lockdep_assert_held(&watchdog_nohz_mask_lock);
+   563	
+   564		if (watchdog_nohz_mon_armed)
+   565			return;
+   566	
+   567		/*
+   568		 * Queue onto the unbound system_dfl_long_wq so monitoring respects
+   569		 * HK_TYPE_DOMAIN (isolcpus=domain and dynamic cpuset isolation) and
+   570		 * cannot be starved if a monitored CPU stops preempting kworkers.
+   571		 * The work item re-arms the unpinned global timer via mod_timer()
+   572		 * from a housekeeping CPU.
+   573		 */
+   574		watchdog_nohz_mon_armed = true;
+   575		queue_work(system_dfl_long_wq, &watchdog_nohz_mon_work);
+   576	}
+   577	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
